@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
@@ -21,6 +22,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -31,8 +33,11 @@ object SegmentedListDefaults {
     /** Distance between two groups. */
     val GroupSpacing = 16.dp
 
+    // First, the padding below is made from it
+    private val ContainerPaddingSize = 16.dp
+
     /** Padding inside a [SegmentedContainer]. */
-    val ContainerPadding = PaddingValues(16.dp)
+    val ContainerPadding = PaddingValues(ContainerPaddingSize)
 
     /** Colors of segmented list items: Material's default surface on surfaceContainer. */
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -50,6 +55,28 @@ object SegmentedListDefaults {
     @Composable
     fun shape(index: Int, count: Int): Shape =
         ListItemDefaults.segmentedShapes(index = index, count = count).shape
+
+    /**
+     * Shape of content, e.g. a picture, inside the item at [index] of [count] with [padding]
+     * ([ContainerPadding] of a [SegmentedContainer]): concentric with each of the item's
+     * corners ([ConcentricShape]); a null side is no edge of the item.
+     */
+    @Composable
+    fun contentShape(
+        index: Int,
+        count: Int,
+        start: Dp? = ContainerPaddingSize,
+        top: Dp? = ContainerPaddingSize,
+        end: Dp? = ContainerPaddingSize,
+        bottom: Dp? = ContainerPaddingSize,
+    ): Shape = ConcentricShape(
+        // Material builds the segmented shapes from rounded corners
+        outer = shape(index, count) as CornerBasedShape,
+        start = start,
+        top = top,
+        end = end,
+        bottom = bottom,
+    )
 }
 
 /**

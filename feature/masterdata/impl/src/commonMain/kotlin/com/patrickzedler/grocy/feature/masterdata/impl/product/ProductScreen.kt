@@ -44,7 +44,6 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.patrickzedler.grocy.core.data.masterdata.PictureChange
-import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
@@ -56,6 +55,7 @@ import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
+import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
@@ -102,7 +102,9 @@ import com.patrickzedler.grocy.core.resources.data_save_offline
 import com.patrickzedler.grocy.core.resources.data_saved
 import com.patrickzedler.grocy.core.resources.grocycode_product
 import com.patrickzedler.grocy.core.resources.grocycode_title
+import com.patrickzedler.grocy.core.resources.help_term
 import com.patrickzedler.grocy.core.resources.ic_rounded_arrow_right
+import com.patrickzedler.grocy.core.resources.ic_rounded_barcode
 import com.patrickzedler.grocy.core.resources.ic_rounded_image
 import com.patrickzedler.grocy.core.resources.ic_rounded_inventory_2
 import com.patrickzedler.grocy.core.resources.ic_rounded_receipt_long
@@ -134,6 +136,12 @@ import com.patrickzedler.grocy.core.resources.product_due_type_hint
 import com.patrickzedler.grocy.core.resources.product_edit
 import com.patrickzedler.grocy.core.resources.product_energy
 import com.patrickzedler.grocy.core.resources.product_energy_hint
+import com.patrickzedler.grocy.core.resources.product_facts_failed
+import com.patrickzedler.grocy.core.resources.product_facts_filled
+import com.patrickzedler.grocy.core.resources.product_facts_look_up
+import com.patrickzedler.grocy.core.resources.product_facts_look_up_hint
+import com.patrickzedler.grocy.core.resources.product_facts_looking_up
+import com.patrickzedler.grocy.core.resources.product_facts_not_found
 import com.patrickzedler.grocy.core.resources.product_group_due_date
 import com.patrickzedler.grocy.core.resources.product_group_location
 import com.patrickzedler.grocy.core.resources.product_group_more
@@ -157,13 +165,6 @@ import com.patrickzedler.grocy.core.resources.product_parent
 import com.patrickzedler.grocy.core.resources.product_parent_disabled
 import com.patrickzedler.grocy.core.resources.product_parent_not_allowed
 import com.patrickzedler.grocy.core.resources.product_parent_not_found
-import com.patrickzedler.grocy.core.resources.ic_rounded_barcode
-import com.patrickzedler.grocy.core.resources.product_facts_failed
-import com.patrickzedler.grocy.core.resources.product_facts_filled
-import com.patrickzedler.grocy.core.resources.product_facts_look_up
-import com.patrickzedler.grocy.core.resources.product_facts_look_up_hint
-import com.patrickzedler.grocy.core.resources.product_facts_looking_up
-import com.patrickzedler.grocy.core.resources.product_facts_not_found
 import com.patrickzedler.grocy.core.resources.product_picture
 import com.patrickzedler.grocy.core.resources.product_picture_none
 import com.patrickzedler.grocy.core.resources.product_picture_will_delete
@@ -354,8 +355,8 @@ internal fun ProductScreen(
             ),
             modifier = modifier,
             navigationIcon = {
-                // Beside the list its own back button leaves both
-                if (!frame.isBesideList) NavigateBackButton(onClick = requestBack)
+                // Beside the list only one on the detail it came from, which back returns to
+                if (frame.hasBackButton) NavigateBackButton(onClick = requestBack)
             },
             menuItems = frame.menuItems,
             actionMenuItems = if (viewModel.isNew) {
@@ -422,7 +423,10 @@ internal fun ProductScreen(
                 state is ProductLoadState.NotFound -> Unit
 
                 else -> insetItem(key = "loading") {
-                    Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().padding(32.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         LoadingIndicator()
                     }
                 }
@@ -567,7 +571,7 @@ private fun LazyListScope.productForm(
                             onUnmatchedChange = {
                                 form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
                             },
-                            hint = stringResource(Res.string.product_consume_location_hint),
+                            help = stringResource(Res.string.product_consume_location_hint),
                             optional = true,
                             index = index,
                             count = count,
@@ -580,7 +584,7 @@ private fun LazyListScope.productForm(
                     { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.product_move_on_open),
-                            supporting = stringResource(Res.string.product_move_on_open_hint),
+                            help = stringResource(Res.string.product_move_on_open_hint),
                             checked = form.moveOnOpen,
                             onCheckedChange = { form.moveOnOpen = it },
                             index = index,
@@ -629,7 +633,7 @@ private fun LazyListScope.productForm(
             { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_cumulate_min_stock),
-                    supporting = stringResource(Res.string.product_cumulate_min_stock_hint),
+                    help = stringResource(Res.string.product_cumulate_min_stock_hint),
                     checked = form.cumulateMinStockAmountOfSubProducts,
                     onCheckedChange = { form.cumulateMinStockAmountOfSubProducts = it },
                     index = index,
@@ -640,7 +644,7 @@ private fun LazyListScope.productForm(
                 { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.product_treat_opened_as_out_of_stock),
-                        supporting =
+                        help =
                             stringResource(Res.string.product_treat_opened_as_out_of_stock_hint),
                         checked = form.treatOpenedAsOutOfStock,
                         onCheckedChange = { form.treatOpenedAsOutOfStock = it },
@@ -673,7 +677,7 @@ private fun LazyListScope.productForm(
                     selectedId = form.quIdStock,
                     onSelectedIdChange = form::changeStockUnit,
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_STOCK, it) },
-                    hint = stringResource(Res.string.product_qu_stock_hint),
+                    help = stringResource(Res.string.product_qu_stock_hint),
                     error = fieldErrorText(errors[ProductField.QU_STOCK], required),
                     index = index,
                     count = count,
@@ -686,7 +690,7 @@ private fun LazyListScope.productForm(
                     selectedId = form.quIdPurchase,
                     onSelectedIdChange = { form.quIdPurchase = it },
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PURCHASE, it) },
-                    hint = stringResource(Res.string.product_qu_purchase_hint),
+                    help = stringResource(Res.string.product_qu_purchase_hint),
                     error = fieldErrorText(errors[ProductField.QU_PURCHASE], required),
                     index = index,
                     count = count,
@@ -699,7 +703,7 @@ private fun LazyListScope.productForm(
                     selectedId = form.quIdConsume,
                     onSelectedIdChange = { form.quIdConsume = it },
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_CONSUME, it) },
-                    hint = stringResource(Res.string.product_qu_consume_hint),
+                    help = stringResource(Res.string.product_qu_consume_hint),
                     error = fieldErrorText(errors[ProductField.QU_CONSUME], required),
                     index = index,
                     count = count,
@@ -712,7 +716,7 @@ private fun LazyListScope.productForm(
                     selectedId = form.quIdPrice,
                     onSelectedIdChange = { form.quIdPrice = it },
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PRICE, it) },
-                    hint = stringResource(Res.string.product_qu_price_hint),
+                    help = stringResource(Res.string.product_qu_price_hint),
                     error = fieldErrorText(errors[ProductField.QU_PRICE], required),
                     index = index,
                     count = count,
@@ -726,7 +730,7 @@ private fun LazyListScope.productForm(
             { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_tare_weight_handling),
-                    supporting = stringResource(Res.string.product_tare_weight_handling_hint),
+                    help = stringResource(Res.string.product_tare_weight_handling_hint),
                     checked = form.enableTareWeightHandling,
                     onCheckedChange = { form.enableTareWeightHandling = it },
                     index = index,
@@ -976,14 +980,20 @@ private fun DueDateItems(
             { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_due_type),
-                    hint = stringResource(Res.string.product_due_type_hint) + "\n" +
+                    // Grocy explains each type at its own radio button
+                    help = listOf(
+                        stringResource(Res.string.product_due_type_hint),
                         stringResource(
-                            if (form.dueType == DueType.BEST_BEFORE) {
-                                Res.string.product_due_type_best_before_hint
-                            } else {
-                                Res.string.product_due_type_expiration_hint
-                            },
+                            Res.string.help_term,
+                            stringResource(Res.string.product_due_type_best_before),
+                            stringResource(Res.string.product_due_type_best_before_hint),
                         ),
+                        stringResource(
+                            Res.string.help_term,
+                            stringResource(Res.string.product_due_type_expiration),
+                            stringResource(Res.string.product_due_type_expiration_hint),
+                        ),
+                    ).joinToString("\n\n"),
                     options = DueType.entries,
                     selected = form.dueType,
                     onSelect = { form.dueType = it },
@@ -1008,7 +1018,7 @@ private fun DueDateItems(
                 DaysItem(
                     state = form.defaultDueDays,
                     label = Res.string.product_due_days,
-                    hint = Res.string.product_due_days_hint,
+                    help = Res.string.product_due_days_hint,
                     error = errors[ProductField.DUE_DAYS],
                     min = -1.0,
                     index = index,
@@ -1025,7 +1035,7 @@ private fun DueDateItems(
                 DaysItem(
                     state = form.defaultDueDaysAfterOpen,
                     label = Res.string.product_due_days_after_open,
-                    hint = Res.string.product_due_days_after_open_hint,
+                    help = Res.string.product_due_days_after_open_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
                     min = 0.0,
                     index = index,
@@ -1040,7 +1050,7 @@ private fun DueDateItems(
                 DaysItem(
                     state = form.defaultDueDaysAfterFreezing,
                     label = Res.string.product_due_days_after_freezing,
-                    hint = Res.string.product_due_days_after_freezing_hint,
+                    help = Res.string.product_due_days_after_freezing_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
                     min = -1.0,
                     index = index,
@@ -1055,7 +1065,7 @@ private fun DueDateItems(
                 DaysItem(
                     state = form.defaultDueDaysAfterThawing,
                     label = Res.string.product_due_days_after_thawing,
-                    hint = Res.string.product_due_days_after_thawing_hint,
+                    help = Res.string.product_due_days_after_thawing_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
                     min = 0.0,
                     index = index,
@@ -1069,7 +1079,7 @@ private fun DueDateItems(
             { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_should_not_be_frozen),
-                    supporting = stringResource(Res.string.product_should_not_be_frozen_hint),
+                    help = stringResource(Res.string.product_should_not_be_frozen_hint),
                     checked = form.shouldNotBeFrozen,
                     onCheckedChange = { form.shouldNotBeFrozen = it },
                     index = index,
@@ -1086,7 +1096,7 @@ private fun DueDateItems(
 private fun DaysItem(
     state: TextFieldState,
     label: StringResource,
-    hint: StringResource,
+    help: StringResource,
     error: FieldError?,
     min: Double,
     index: Int,
@@ -1097,7 +1107,7 @@ private fun DaysItem(
     TextItem(
         state = state,
         label = stringResource(label),
-        hint = stringResource(hint),
+        help = stringResource(help),
         error = fieldErrorText(error),
         keyboardType = KeyboardType.Number,
         index = index,
@@ -1131,7 +1141,7 @@ private fun MoreItems(
             { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_not_check_stock_fulfillment),
-                    supporting =
+                    help =
                         stringResource(Res.string.product_not_check_stock_fulfillment_hint),
                     checked = form.notCheckStockFulfillmentForRecipes,
                     onCheckedChange = { form.notCheckStockFulfillmentForRecipes = it },
@@ -1146,7 +1156,7 @@ private fun MoreItems(
             TextItem(
                 state = form.calories,
                 label = stringResource(Res.string.product_energy),
-                hint = stringResource(Res.string.product_energy_hint),
+                help = stringResource(Res.string.product_energy_hint),
                 error = fieldErrorText(errors[ProductField.CALORIES]),
                 suffix = listOfNotNull(state.energyUnit, stockUnit?.name).joinToString(" / "),
                 keyboardType = KeyboardType.Decimal,
@@ -1159,7 +1169,7 @@ private fun MoreItems(
             TextItem(
                 state = form.quickConsumeAmount,
                 label = stringResource(Res.string.product_quick_consume_amount),
-                hint = stringResource(Res.string.product_quick_consume_amount_hint),
+                help = stringResource(Res.string.product_quick_consume_amount_hint),
                 error = fieldErrorText(errors[ProductField.QUICK_CONSUME_AMOUNT]),
                 suffix = stockUnit?.pluralName,
                 keyboardType = KeyboardType.Decimal,
@@ -1173,7 +1183,7 @@ private fun MoreItems(
                 state = form.quickOpenAmount,
                 isLastField = state.userfields.isEmpty(),
                 label = stringResource(Res.string.product_quick_open_amount),
-                hint = stringResource(Res.string.product_quick_open_amount_hint),
+                help = stringResource(Res.string.product_quick_open_amount_hint),
                 error = fieldErrorText(errors[ProductField.QUICK_OPEN_AMOUNT]),
                 suffix = stockUnit?.pluralName,
                 keyboardType = KeyboardType.Decimal,
@@ -1186,7 +1196,7 @@ private fun MoreItems(
             { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_stock_label),
-                    hint = stringResource(Res.string.product_stock_label_hint),
+                    help = stringResource(Res.string.product_stock_label_hint),
                     options = StockLabelType.entries,
                     selected = form.defaultStockLabelType,
                     onSelect = { form.defaultStockLabelType = it },
@@ -1210,7 +1220,7 @@ private fun MoreItems(
             { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_auto_reprint_label),
-                    supporting = stringResource(Res.string.product_auto_reprint_label_hint),
+                    help = stringResource(Res.string.product_auto_reprint_label_hint),
                     checked = form.autoReprintStockLabel,
                     onCheckedChange = { form.autoReprintStockLabel = it },
                     index = index,
@@ -1224,7 +1234,7 @@ private fun MoreItems(
             { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_price_type),
-                    hint = stringResource(Res.string.product_price_type_hint),
+                    help = stringResource(Res.string.product_price_type_hint),
                     options = PurchasePriceType.entries,
                     selected = form.defaultPurchasePriceType,
                     onSelect = { form.defaultPurchasePriceType = it },
@@ -1262,7 +1272,7 @@ private fun MoreItems(
         { index, count ->
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.product_hide_on_stock_overview),
-                supporting = stringResource(Res.string.product_hide_on_stock_overview_hint),
+                help = stringResource(Res.string.product_hide_on_stock_overview_hint),
                 checked = form.hideOnStockOverview,
                 onCheckedChange = { form.hideOnStockOverview = it },
                 index = index,
@@ -1272,7 +1282,7 @@ private fun MoreItems(
         { index, count ->
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.product_no_own_stock),
-                supporting = stringResource(Res.string.product_no_own_stock_hint),
+                help = stringResource(Res.string.product_no_own_stock_hint),
                 checked = form.noOwnStock,
                 onCheckedChange = { form.noOwnStock = it },
                 index = index,

@@ -57,9 +57,16 @@ Stock overview (`stockoverview/` of `feature:stock`, it opens the product overvi
   overview is downloaded again afterwards. A failed download after a booking never reports the
   booking as failed (it would invite booking twice), the next refresh gets it.
 - The floating toolbar: Journal, Stock entries, Reports (with location or price tracking) and
-  Search, scanning as its FAB. Reports opens a menu right above the toolbar (`ReportsMenu`,
+  Search, scanning as its FAB: a FAB menu (`FloatingToolbarWithFabMenu`) of the bookings in
+  Grocy's order, Purchase, Consume, Transfer (only with location tracking, `scanBookingKinds`),
+  Inventory. Each opens its page scanning (`opensScanner` of the `BookingRoute`, see
+  `stock-bookings.md`), beside the start screen like the other pages. Reports opens a menu right above the toolbar (`ReportsMenu`,
   like the calendar's views): "Location Content Sheet" with location tracking, "Spendings" with
-  price tracking (see below). The FAB opens the scan page (`StockScanRoute`, below);
+  price tracking (see below). These
+  pages, and the stock pages and bookings of the product overview's menu, open beside the start
+  screen in place of the overview (`StockPageRoute`, see `master-data.md`), with a back button
+  that returns to it; the start screen keeps
+  marking the stock overview (`Navigator.routeAfter(StartRoute)`);
   "Search for recipes" opens the recipes searched for the product's name (`RecipesRoute`).
 
 ## Stock reports
@@ -96,22 +103,3 @@ circle, `rememberEqualToneChartColors`; at least 6 degrees per slice, `sliceSwee
   between slices. Tapping a slice or a row shows that slice's total and name in the middle and
   dims the others; the list is the chart's table view, the doughnut one image to screen readers
   with its total.
-
-## Scan page
-
-- The stock overview's FAB (`StockScanRoute`, `scan/StockScan*`, also `grocy://scan`): scanning
-  first, the booking afterwards. While waiting for a code the camera is on, with a field below
-  for typed codes or a barcode reader's Enter ("Barcode, grocycode or product name").
-- A code (`scannedCodeOf`): a barcode or grocycode like on Grocy's stock pages, else an active
-  product's exact name; otherwise "Unknown code". The item shows the product and its stock
-  amount, with "Scan again". Below "What do you want to book?" as button group of the bookings
-  it allows (`offeredKinds`): consume and transfer only what is in stock, transfer only with
-  location tracking, an unknown code all of them (consume and transfer can only assign it, like
-  Grocy). A single possible booking is chosen right away.
-- The chosen booking is the page of that kind (`BookingViewModel` with `BookingPreset.code`, the
-  code used like one scanned in its product field, barcode amount and unit included) below,
-  without Grocy's scan mode switch and without the product field once a product is chosen; the
-  FAB books it. Unknown codes get Grocy's "Create or assign product" of that page.
-- Each booking page lives in a `ViewModelStore` of `StockScanViewModel`, so it survives rotation;
-  choosing another kind replaces an unbooked one. After a booking the camera returns for the next
-  code; the booked page stays until the next is chosen, so its message's "Undo" still works.

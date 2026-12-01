@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -328,7 +327,15 @@ internal fun MealPlanEntryCard(
                 RecipePicture(
                     fileName = fileName,
                     load = load,
-                    shape = RoundedCornerShape(CardPictureCornerSize),
+                    // Concentric with the item's corners, the text follows below
+                    shape = SegmentedListDefaults.contentShape(
+                        index = index,
+                        count = count,
+                        start = CardPicturePadding,
+                        top = CardPicturePadding,
+                        end = CardPicturePadding,
+                        bottom = null,
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(
@@ -581,7 +588,6 @@ private val CardPadding = 16.dp
 private val CardPicturePadding = CardPadding / 2
 
 // A step rounder than the inner corners of segmented items
-private val CardPictureCornerSize = 8.dp
 
 // Around the menu button's 48.dp room, so its icon sits 16.dp from the card's edges
 private val CardMenuPadding = 4.dp

@@ -9,7 +9,9 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.formFrame
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
+import com.patrickzedler.grocy.core.navigation.ownScreenMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.equipment_detail_hint
@@ -67,12 +69,14 @@ fun EntryProviderScope<NavKey>.equipmentEntries(
 
     entry<EquipmentDetailRoute>(
         metadata = { route ->
-            if (route.inList) detailPaneMetadata(EQUIPMENT_SCENE) else emptyMap()
+            // Grocy's "Expand to fullscreen" fills the window
+            if (route.inList) detailPaneMetadata(EQUIPMENT_SCENE) else ownScreenMetadata()
         },
     ) { route ->
         EquipmentDetailScreen(
             viewModel = viewModel { EquipmentDetailViewModel(route.id, masterData, equipment) },
-            isBesideList = route.inList && showsDetailBesideList(),
+            isBesideList = showsDetailBesideList(),
+            hasBackButton = hasBackButton(),
             onBackClick = navigator::goBack,
             onEditClick = { navigator.navigate(EquipmentFormRoute(route.id)) },
             onFullscreenClick = {

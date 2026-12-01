@@ -44,6 +44,7 @@ import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.LeaveGuard
 import com.patrickzedler.grocy.core.navigation.Navigator
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.rememberLeaveGuard
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
@@ -70,8 +71,9 @@ import org.jetbrains.compose.resources.stringResource
  *
  * @param menuItems the app's menu items, after the actions on the object in the overflow menu.
  * @param leaveGuard reports that the list beside the form leaves or shows another object.
- * @param isBesideList the form is the detail pane beside its list: no back button of its own,
- *   the list's small app bar.
+ * @param isBesideList the form is the detail pane beside its list: the list's small app bar.
+ * @param hasBackButton a form beside its list has none, unless it lies on the detail it was
+ *   opened from, which back returns to (e.g. a recipe's form from the recipe).
  * @param objectActions copying, merging and deleting the edited object; [onActionDone] gets
  *   what succeeded.
  */
@@ -79,6 +81,7 @@ class FormFrame(
     val menuItems: List<AppBarMenuItem>,
     val leaveGuard: LeaveGuard,
     val isBesideList: Boolean,
+    val hasBackButton: Boolean,
     val objectActions: ObjectActionsViewModel,
     val onBackClick: () -> Unit,
     val onActionDone: (ObjectActionEvent) -> Unit,
@@ -87,7 +90,7 @@ class FormFrame(
 /**
  * The frame of the form of [route] (an object of [entity]): the app menu without the settings
  * and About, whose place the actions on the object take, and the list beside it. A copy opens
- * as [detail] in its place. Without [inList] the form is a screen of its own in every window.
+ * as [detail] in its place.
  */
 @Composable
 fun formFrame(
@@ -95,15 +98,16 @@ fun formFrame(
     route: DetailRoute,
     entity: String,
     repository: MasterDataRepository,
-    inList: Boolean = true,
     detail: (id: Int) -> DetailRoute,
 ): FormFrame {
     val menu = rememberAppMenu()
     AppMenuDialogs(menu)
+    val isBesideList = showsDetailBesideList()
     return FormFrame(
         menuItems = menu.items,
         leaveGuard = navigator.rememberLeaveGuard(route),
-        isBesideList = inList && showsDetailBesideList(),
+        isBesideList = isBesideList,
+        hasBackButton = hasBackButton(),
         objectActions = viewModel { ObjectActionsViewModel(entity, repository) },
         onBackClick = navigator::goBack,
         onActionDone = { event ->
@@ -214,8 +218,8 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
             title = title,
             modifier = modifier,
             navigationIcon = {
-                // Beside the list its own back button leaves both
-                if (!frame.isBesideList) NavigateBackButton(onClick = requestBack)
+                // Beside the list only one on the detail it came from, which back returns to
+                if (frame.hasBackButton) NavigateBackButton(onClick = requestBack)
             },
             menuItems = frame.menuItems,
             actionMenuItems = if (viewModel.isNew || viewModel.load !is ObjectFormLoad.Ready) {

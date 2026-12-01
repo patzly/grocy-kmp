@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
+import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import com.patrickzedler.grocy.core.model.stock.StockEntry
@@ -555,3 +556,10 @@ private fun groupKeyOf(
 
 // Grocy's next due date of products without stock
 private const val UNKNOWN_DUE_DATE = "2888-12-31"
+
+/**
+ * The bookings of the scan button's menu, in Grocy's order: every one, transfer only with
+ * locations like Grocy's menu.
+ */
+internal fun scanBookingKinds(config: ServerConfig): List<BookingKind> =
+    BookingKind.entries.filter { it != BookingKind.TRANSFER || config.stockLocationTracking }

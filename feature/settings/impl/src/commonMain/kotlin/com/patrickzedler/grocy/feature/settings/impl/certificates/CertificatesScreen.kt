@@ -334,7 +334,6 @@ private fun CertificatesPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_certificates),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

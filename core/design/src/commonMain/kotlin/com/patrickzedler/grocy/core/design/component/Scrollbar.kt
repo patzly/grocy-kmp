@@ -41,4 +41,4 @@ fun Modifier.verticalScrollbar(
 internal val ScrollbarThickness = 4.dp
 
 // From the edges of the scrolling area
-internal val ScrollbarInset = 4.dp
+internal val ScrollbarInset = 3.dp

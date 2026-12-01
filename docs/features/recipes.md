@@ -88,12 +88,13 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   `RecipeViewModel`): the card for cooking in a screen of its own like the shopping mode, a
   close button, "Preparation mode" as title, no toolbar or FAB. The overflow menu only holds the
   checkable "Keep screen on", on whenever the mode opens, until it is closed (ViewModel state,
-  never saved). From Material's expanded width (840 dp, `showsSecondColumn`) the picture,
+  never saved). The desired servings are only shown (`recipeHeader(editsServings = false)`):
+  the recipe's card chooses them. From Material's expanded width (840 dp, `showsSecondColumn`) the picture,
   servings and ingredients form the left column and the preparations the right one, each
-  scrolling on its own (`SegmentedListScreen(secondContent)`); narrower screens follow the
-  card's order.
+  scrolling on its own on a surface of its own with the drag handle between them like list and
+  details (`SegmentedListScreen(secondContent)`); narrower screens follow the card's order.
 - Form (`RecipeFormScreen`, `RecipeFormViewModel` on `ObjectFormViewModel`): name, servings
-  (Grocy's hint), "Do not check against the shopping list" (with the shopping list feature),
+  (Grocy's help), "Do not check against the shopping list" (with the shopping list feature),
   "Produces product" (with the stock feature), the preparation (plain text, an unchanged one
   keeps its HTML), the userfields of `recipes` ("Configure userfields" in the toolbar), then
   Grocy's right column: the ingredients list and the included recipes (tap edits in a

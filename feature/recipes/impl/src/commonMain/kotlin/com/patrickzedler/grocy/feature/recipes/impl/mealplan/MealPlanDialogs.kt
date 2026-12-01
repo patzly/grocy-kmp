@@ -212,8 +212,8 @@ private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = lis
             onSelectedIdChange = state::selectProduct,
             onUnmatchedChange = { state.isProductUnmatched = it },
             hint = state.unknownProduct.pendingBarcode
-                ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
-                ?: stringResource(Res.string.product_picker_workflow_hint),
+                ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
+            help = stringResource(Res.string.product_picker_workflow_hint),
             error = if (state.unknownProduct.isNotOffered) {
                 stringResource(Res.string.booking_not_in_stock)
             } else {
@@ -391,7 +391,7 @@ internal fun MealPlanSectionDialog(
                     TextItem(
                         state = state.sortNumber,
                         label = stringResource(Res.string.objects_column_sort_number),
-                        hint = stringResource(Res.string.meal_plan_section_sort_hint),
+                        help = stringResource(Res.string.meal_plan_section_sort_hint),
                         error = fieldErrorText(state.sortNumberError),
                         keyboardType = KeyboardType.Number,
                         index = index,

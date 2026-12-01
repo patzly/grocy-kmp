@@ -31,6 +31,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarAction
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
@@ -112,6 +113,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Grocy's "Stock journal" with undoing bookings and the product's pages in each booking's
  * menu, or its "Stock journal summary" of the sums per product, type and user.
+ * [pane] while it shows beside the start screen.
  */
 @Composable
 internal fun StockJournalScreen(
@@ -120,6 +122,7 @@ internal fun StockJournalScreen(
     menuItems: List<AppBarMenuItem>,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -163,6 +166,8 @@ internal fun StockJournalScreen(
         ),
         modifier = modifier,
         navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        // Opened from the page beside the start screen, back returns to it
+        pane = pane,
         actions = listOf(
             AppBarAction { actionModifier, interactionSource ->
                 AppBarIconButton(

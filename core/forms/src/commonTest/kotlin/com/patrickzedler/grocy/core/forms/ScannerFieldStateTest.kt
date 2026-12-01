@@ -10,8 +10,11 @@ class ScannerFieldStateTest {
 
     private val remembered = mutableListOf<Boolean>()
 
-    private fun state(rememberedOpen: Boolean = false, hasValue: Boolean = false) =
-        ScannerFieldState(rememberedOpen, { remembered += it }, hasValue)
+    private fun state(
+        rememberedOpen: Boolean = false,
+        hasValue: Boolean = false,
+        opensScanner: Boolean = false,
+    ) = ScannerFieldState(rememberedOpen, { remembered += it }, hasValue, opensScanner)
 
     @Test
     fun keyboardUserStartsTypingInTheField() {
@@ -131,6 +134,57 @@ class ScannerFieldStateTest {
 
         state.onScanned()
 
+        assertTrue(remembered.isEmpty())
+    }
+
+    @Test
+    fun openedToScanAKeyboardUsersFormScans() {
+        val state = state(rememberedOpen = false, opensScanner = true)
+
+        assertTrue(state.isOpen)
+        assertNull(state.focusTarget)
+    }
+
+    @Test
+    fun openedToScanItsScansAreNotRemembered() {
+        val state = state(rememberedOpen = false, opensScanner = true)
+
+        state.onScanned()
+
+        assertTrue(remembered.isEmpty())
+    }
+
+    @Test
+    fun openedToScanItScansAgainForTheNextObject() {
+        val state = state(rememberedOpen = false, opensScanner = true)
+        state.onScanned()
+
+        state.onFormReset()
+
+        assertTrue(state.isOpen)
+        assertNull(state.focusTarget)
+    }
+
+    @Test
+    fun openedToScanTheUsersOwnChoiceCounts() {
+        val state = state(rememberedOpen = true, opensScanner = true)
+
+        state.toggle()
+        state.onFormReset()
+
+        assertEquals(listOf(false), remembered)
+        assertFalse(state.isOpen)
+        assertEquals(FormFocusTarget.CODE_FIELD, state.focusTarget)
+    }
+
+    @Test
+    fun openedToScanTypingInTheFieldMeansTheKeyboard() {
+        val state = state(rememberedOpen = false, opensScanner = true)
+
+        state.onFieldFocusChange(isFocused = true)
+        state.onFormReset()
+
+        assertFalse(state.isOpen)
         assertTrue(remembered.isEmpty())
     }
 }

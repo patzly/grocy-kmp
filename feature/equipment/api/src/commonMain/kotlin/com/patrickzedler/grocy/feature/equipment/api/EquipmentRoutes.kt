@@ -14,9 +14,8 @@ import kotlinx.serialization.modules.polymorphic
 data object EquipmentRoute : Route
 
 /**
- * What Grocy's equipment page shows of piece [id]: manual, notes and files. [inList]: beside the
- * list where the window is wide enough; without, a screen of its own, Grocy's "Expand to
- * fullscreen".
+ * What Grocy's equipment page shows of piece [id]: manual, notes and files. Without [inList] a
+ * screen of its own that fills the window, Grocy's "Expand to fullscreen".
  */
 @Serializable
 @SerialName("equipment/details")

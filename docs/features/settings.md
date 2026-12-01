@@ -27,8 +27,8 @@ the Play app with ML Kit, once unlocked), a group "Due dates" follows with the s
 due dates", on by default (`scan_due_dates`, `grocy.scanDueDates`), which hides the date
 scanners of due date fields when off, see `docs/architecture/scanner.md`), Notifications
 (`docs/features/notifications.md`), Shopping mode
-(`ShoppingModeSettingsRoute`, also opened by the shopping mode's menu as a screen of its own
-with `inSettings = false`, which is then titled "Shopping mode settings": auto sync with its
+(`ShoppingModeSettingsRoute`, also opened by the shopping mode's menu beside its list with
+`inSettings = false`, which is then titled "Shopping mode settings": auto sync with its
 interval in seconds, at least
 `ShoppingModeSettings.MIN_SYNC_INTERVAL_SECONDS`, saved once typing pauses and only when valid,
 "Keep screen on" and "Show checked items at the bottom", in the settings below the heading "Shopping
@@ -54,7 +54,8 @@ scene, and the page's back button) returns to the products in one step). The oth
   shown page (`settingsCategoryOf`). A page beside them has neither back button nor menu (the
   categories' bar has both). A page opened from a page (`StockSettingsRoute(inSettings =
   true)`) takes its place beside the categories with a back button to it; opened from the
-  products (`inSettings = false`) it is a screen of its own.
+  products (`inSettings = false`) it lies beside their list. The log (`LogRoute`) opens beside
+  the categories too.
 - Stock settings (`stock/`): every setting of Grocy's stock settings page in its groups, hidden
   by feature flag; each change is saved at once (`MasterDataRepository.saveUserSetting`,
   `UserSettingValue`), typed numbers once typing pauses and only when valid (Grocy's ranges,
@@ -62,7 +63,8 @@ scene, and the page's back button) returns to the products in one step). The oth
   (`UserSettingSaver`, `UserSettingEventEffect`, shared by every page of Grocy's settings).
 - The other pages (`grocy/`, `GrocySettingsPageRoute(GrocySettingsPage)`): one generic page
   described as data (`GrocySettingsPage.groups`: Grocy's headings, checkboxes as switches with
-  Grocy's help texts, "Due soon days" from 0 as number picker with its help below the buttons,
+  Grocy's help texts as help buttons, "Due soon days" from 0 as number picker with its help
+  button in the field,
   the shopping list for products below their min. stock amount only with several lists and
   enabled like Grocy's choice), saved like the stock settings.
 - Grocy's "User settings" (`user/`, `UserSettingsRoute`): the user's language in Grocy
@@ -72,7 +74,8 @@ scene, and the page's back button) returns to the products in one step). The oth
   language of their address.
 
 - Server (`ServerSettingsScreen`): on the demo server first a group of its own with one
-  non-clickable item in `errorContainer`/`onErrorContainer` (warning icon, "Public demo server",
+  non-clickable `DemoServerWarning` on the item's surface, icon and title in `error` (an
+  `errorContainer` stands out too little from `surfaceContainer`) (warning icon, "Public demo server",
   supporting text that everything entered is public until the demo resets its changes once a
   day); then server
   URL and Grocy version, then "Reload configuration" and "Logout". On a demo the URL opens
@@ -117,8 +120,9 @@ scene, and the page's back button) returns to the products in one step). The oth
   (`rememberLocalNetworkAccess`, core:ui): a tap asks for it, or opens the app's settings once
   Android no longer asks or to take it back.
 - Every settings screen uses `SettingsScaffold` (`feature:settings:impl`): `SegmentedListScreen`
-  with back button and the same overflow menu (About, Help, Send feedback, Show logcat / Show
-  log) plus its dialogs. The menu item shapes (`itemShape(i, 4)` in the first group,
+  with back button and the same overflow menu (Help, Send feedback, Show logcat / Show log)
+  plus its dialogs; About is in the start screen's menu only. The menu item shapes
+  (`itemShape(i, 3)` in the first group,
   `itemShape(1, 2)` for the single log item) look wrong but are the only way the ripples of the
   expressive menu groups come out right; keep them.
 - The log item opens `LogRoute`, named by `LogReader.source`, with reload and copy. Android

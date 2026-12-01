@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.NavKey
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.design.component.DetailPlaceholder
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.forms.fieldState
 import com.patrickzedler.grocy.core.forms.formFrame
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
@@ -24,6 +25,7 @@ import com.patrickzedler.grocy.core.resources.objects_select_hint
 import com.patrickzedler.grocy.core.ui.appMenuItems
 import com.patrickzedler.grocy.feature.masterdata.api.ProductRoute
 import com.patrickzedler.grocy.feature.settings.api.ShoppingModeSettingsRoute
+import com.patrickzedler.grocy.feature.shoppinglist.api.SHOPPING_LIST_SCENE
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListFormRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListItemRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
@@ -37,8 +39,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 // List, item forms and list forms share one list-detail scene
-private const val SHOPPING_LIST_SCENE = "shoppinglist"
-
 /**
  * Grocy's shopping list with its item and list forms, which open beside it where the window is
  * wide enough.
@@ -78,7 +78,7 @@ fun EntryProviderScope<NavKey>.shoppingListEntries(
                 onEditListClick = { navigator.openDetail(ShoppingListFormRoute(it)) },
                 onShoppingModeClick = { navigator.navigate(ShoppingModeRoute()) },
                 onPurchase = { purchase, progress ->
-                    navigator.navigate(
+                    navigator.openDetail(
                         PurchaseRoute(
                             productId = purchase.productId,
                             amount = purchase.amount,
@@ -86,22 +86,24 @@ fun EntryProviderScope<NavKey>.shoppingListEntries(
                             shoppingListItemId = purchase.itemId,
                             shoppingListPosition = progress?.position,
                             shoppingListCount = progress?.count,
+                            shoppingListQueue = progress?.queue.orEmpty(),
                         ),
                     )
                 },
             ),
             menuItems = appMenuItems(),
             onBackClick = { navigator.goBack(from = route) },
-            selectedItemId = (navigator.currentRoute as? ShoppingListItemRoute)?.id,
-            isBesideDetail = showsDetailBesideList(),
-            // The back stack changes once a back gesture is done, not while it shows the list
-            isShown = navigator.currentRoute.let {
-                it == route || it is ShoppingListItemRoute || it is ShoppingListFormRoute
+            selectedItemId = when (val detail = navigator.currentRoute) {
+                is ShoppingListItemRoute -> detail.id
+                // The item being added to stock beside the list
+                is PurchaseRoute -> detail.shoppingListItemId
+                else -> null
             },
+            isBesideDetail = showsDetailBesideList(),
         )
     }
 
-    // A screen of its own, the store needs the whole window
+    // Beside the list it was opened from, the shopping list or the start screen
     entry<ShoppingModeRoute> { route ->
         val language = appLanguage()
         ShoppingModeScreen(
@@ -117,17 +119,14 @@ fun EntryProviderScope<NavKey>.shoppingListEntries(
                 )
             },
             onCloseClick = navigator::goBack,
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
             onSettingsClick = {
                 navigator.navigate(ShoppingModeSettingsRoute(inSettings = false))
             },
         )
     }
 
-    entry<ShoppingListItemRoute>(
-        metadata = { route ->
-            if (route.inList) detailPaneMetadata(SHOPPING_LIST_SCENE) else emptyMap()
-        },
-    ) { route ->
+    entry<ShoppingListItemRoute>(metadata = detailPaneMetadata(SHOPPING_LIST_SCENE)) { route ->
         ShoppingListItemScreen(
             viewModel = viewModel {
                 ShoppingListItemViewModel(
@@ -151,7 +150,6 @@ fun EntryProviderScope<NavKey>.shoppingListEntries(
                 route = route,
                 entity = MasterDataRepository.SHOPPING_LIST,
                 repository = repository,
-                inList = route.inList,
             ) { ShoppingListItemRoute(it) },
             onOpenProduct = { request ->
                 navigator.navigate(

@@ -94,7 +94,7 @@ data object NotificationSettingsRoute : DetailRoute
 /** Recent errors of the app: logcat on Android, the errors the web app recorded. */
 @Serializable
 @SerialName("settings/log")
-data object LogRoute : Route
+data object LogRoute : DetailRoute
 
 val settingsRouteSerializers = SerializersModule {
     polymorphic(NavKey::class) {

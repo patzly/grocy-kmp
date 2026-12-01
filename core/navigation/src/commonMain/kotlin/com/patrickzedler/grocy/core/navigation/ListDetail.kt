@@ -65,7 +65,8 @@ fun listPaneMetadata(
     placeholder: @Composable () -> Unit,
 ): Map<String, Any> =
     ListDetailSceneStrategy.listPane(sceneKey = sceneKey, detailPlaceholder = { placeholder() }) +
-        (LIST_PANE_KEY to true)
+        (LIST_PANE_KEY to true) +
+        (SCENE_KEY to sceneKey)
 
 // Marks lists for the pane background, Material's own keys are internal
 internal const val LIST_PANE_KEY = "com.patrickzedler.grocy.listPane"
@@ -85,6 +86,7 @@ internal const val BACK_LEAVES_SCENE_KEY = "com.patrickzedler.grocy.backLeavesSc
 fun detailPaneMetadata(sceneKey: Any, backLeavesScene: Boolean = false): Map<String, Any> =
     ListDetailSceneStrategy.detailPane(sceneKey = sceneKey) +
         (DETAIL_PANE_KEY to true) +
+        (SCENE_KEY to sceneKey) +
         (BACK_LEAVES_SCENE_KEY to backLeavesScene)
 
 /**

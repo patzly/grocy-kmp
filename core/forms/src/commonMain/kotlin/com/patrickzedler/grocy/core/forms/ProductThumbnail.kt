@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -17,12 +15,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_image
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.painterResource
 
 /**
  * A product's picture as square with small corners, the size of a list item's image. Shows the
- * picture icon while loading and when the picture is neither stored nor downloadable.
+ * picture icon while loading and when the picture is neither stored nor downloadable. A picture
+ * shown before comes from memory ([rememberPicture]), in the first frame.
  */
 @Composable
 fun ProductThumbnail(
@@ -30,7 +28,10 @@ fun ProductThumbnail(
     load: suspend (fileName: String) -> ByteArray?,
     modifier: Modifier = Modifier,
 ) {
-    ProductThumbnail(key = fileName, load = { load(fileName) }, modifier = modifier)
+    ProductThumbnail(
+        image = rememberPicture(key = fileName, cacheKey = fileName) { load(fileName) },
+        modifier = modifier,
+    )
 }
 
 /** [ProductThumbnail] of the image [load] reads, read again when [key] changes. */
@@ -40,16 +41,11 @@ fun ProductThumbnail(
     load: suspend () -> ByteArray?,
     modifier: Modifier = Modifier,
 ) {
-    val image by produceState<ImageBitmap?>(null, key) {
-        value = load()?.let { bytes ->
-            try {
-                bytes.decodeToImageBitmap()
-            } catch (_: Exception) {
-                // Not an image Compose can show
-                null
-            }
-        }
-    }
+    ProductThumbnail(image = rememberPicture(key = key, cacheKey = null, load = load), modifier)
+}
+
+@Composable
+private fun ProductThumbnail(image: ImageBitmap?, modifier: Modifier) {
 
     Box(
         modifier = modifier

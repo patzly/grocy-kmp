@@ -19,7 +19,7 @@ sh "$deploy/cloudflare-headers.sh" "$site" > "$site/_headers"
 # A failed upload must fail the job, which a pipe into tee would hide
 export WRANGLER_SEND_METRICS=false
 status=0
-npx --yes wrangler@4.156.0 pages deploy "$site" \
+npx --yes wrangler@4.169.1 pages deploy "$site" \
     --project-name="$project" --branch=main --commit-dirty=true > "$log" 2>&1 || status=$?
 cat "$log"
 [ "$status" -eq 0 ] || exit "$status"

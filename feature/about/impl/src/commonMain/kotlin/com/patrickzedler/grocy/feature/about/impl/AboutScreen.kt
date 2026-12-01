@@ -38,6 +38,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarAction
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -100,12 +101,15 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+/** About the app; beside the start screen it fills the detail [pane], see [hasBackButton]. */
 @Composable
 internal fun AboutScreen(
     viewModel: AboutViewModel,
     versionName: String,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
+    hasBackButton: Boolean = true,
 ) {
     val uriHandler = LocalUriHandler.current
     val unlockState by viewModel.unlockState.collectAsStateWithLifecycle()
@@ -140,6 +144,8 @@ internal fun AboutScreen(
         unlockState = unlockState,
         isCheckingForUpdate = viewModel.isCheckingForUpdate,
         modifier = modifier,
+        pane = pane,
+        hasBackButton = hasBackButton,
         onBackClick = onBackClick,
         onHelpClick = { activeDialog = AppDialog.HELP },
         onRecommendClick = recommend,
@@ -166,6 +172,8 @@ private fun AboutContent(
     unlockState: UnlockState?,
     modifier: Modifier = Modifier,
     isCheckingForUpdate: Boolean = false,
+    pane: ScreenPane? = null,
+    hasBackButton: Boolean = true,
     onBackClick: () -> Unit = {},
     onHelpClick: () -> Unit = {},
     onRecommendClick: () -> Unit = {},
@@ -187,7 +195,8 @@ private fun AboutContent(
     SegmentedListScreen(
         title = stringResource(Res.string.title_about),
         modifier = modifier,
-        navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
+        pane = pane,
         actions = listOf(
             AppBarAction(narrow = true) { actionModifier, interactionSource ->
                 AboutMenu(

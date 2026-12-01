@@ -96,7 +96,7 @@ internal fun UserfieldScreen(
                         state = form.name,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.product_name),
-                        hint = stringResource(Res.string.userfield_name_hint),
+                        help = stringResource(Res.string.userfield_name_hint),
                         error = fieldErrorText(
                             errors[ObjectField.NAME],
                             Res.string.userfield_name_invalid,
@@ -110,7 +110,7 @@ internal fun UserfieldScreen(
                     TextItem(
                         state = form.caption,
                         label = stringResource(Res.string.userfield_caption),
-                        hint = stringResource(Res.string.userfield_caption_hint),
+                        help = stringResource(Res.string.userfield_caption_hint),
                         error = fieldErrorText(
                             errors[ObjectField.CAPTION],
                             Res.string.userfield_caption_required,
@@ -123,7 +123,7 @@ internal fun UserfieldScreen(
                     TextItem(
                         state = form.sortNumber,
                         label = stringResource(Res.string.userfield_sort_number),
-                        hint = stringResource(Res.string.userfield_sort_number_hint),
+                        help = stringResource(Res.string.userfield_sort_number_hint),
                         error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
                         keyboardType = KeyboardType.Number,
                         stepper = NumberStepper(min = 0.0),
@@ -199,7 +199,7 @@ internal fun UserfieldScreen(
                 { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.userfield_mandatory),
-                        supporting = stringResource(Res.string.userfield_mandatory_hint),
+                        help = stringResource(Res.string.userfield_mandatory_hint),
                         checked = form.inputRequired,
                         onCheckedChange = { form.inputRequired = it },
                         index = index,

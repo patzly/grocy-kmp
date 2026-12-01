@@ -405,7 +405,6 @@ private fun GeneralSettingsPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_general),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

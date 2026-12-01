@@ -210,7 +210,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                 TextItem(
                     state = form.baseServings,
                     label = stringResource(Res.string.recipe_servings),
-                    hint = stringResource(Res.string.recipe_servings_hint),
+                    help = stringResource(Res.string.recipe_servings_hint),
                     error = fieldErrorText(errors[ObjectField.AMOUNT]),
                     keyboardType = KeyboardType.Decimal,
                     stepper = NumberStepper.Positive,
@@ -222,7 +222,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                 { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.recipe_not_check_shopping_list),
-                        supporting = stringResource(Res.string.recipe_not_check_shopping_list_hint),
+                        help = stringResource(Res.string.recipe_not_check_shopping_list_hint),
                         checked = form.notCheckShoppingList,
                         onCheckedChange = { form.notCheckShoppingList = it },
                         index = index,
@@ -240,7 +240,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                         selectedId = form.productId,
                         onSelectedIdChange = { form.productId = it },
                         onUnmatchedChange = { form.isProductUnmatched = it },
-                        hint = stringResource(Res.string.recipe_produces_product_hint),
+                        help = stringResource(Res.string.recipe_produces_product_hint),
                         optional = true,
                         index = index,
                         count = count,

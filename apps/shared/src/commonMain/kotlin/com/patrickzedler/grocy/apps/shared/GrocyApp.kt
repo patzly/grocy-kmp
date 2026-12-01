@@ -38,7 +38,6 @@ import com.patrickzedler.grocy.core.ui.AppMenuLinks
 import com.patrickzedler.grocy.core.ui.LocalAppMenuLinks
 import com.patrickzedler.grocy.core.ui.LocalUnlockState
 import com.patrickzedler.grocy.core.ui.dialog.UpdateAvailableDialog
-import com.patrickzedler.grocy.feature.about.api.AboutRoute
 import com.patrickzedler.grocy.feature.about.api.aboutRouteSerializers
 import com.patrickzedler.grocy.feature.about.impl.aboutEntries
 import com.patrickzedler.grocy.feature.login.api.LoginChoiceRoute
@@ -184,12 +183,9 @@ private fun GrocyNavigation(
         graph.routeOpened()
     }
 
-    // The app menu of the features' screens leads to the settings and About
+    // The app menu of the features' screens leads to the settings
     val appMenuLinks = remember(navigator) {
-        AppMenuLinks(
-            onSettingsClick = { navigator.navigate(SettingsRoute) },
-            onAboutClick = { navigator.navigate(AboutRoute) },
-        )
+        AppMenuLinks(onSettingsClick = { navigator.navigate(SettingsRoute) })
     }
     CompositionLocalProvider(LocalAppMenuLinks provides appMenuLinks) {
         GrocyNavDisplay(navigator) {

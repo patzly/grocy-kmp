@@ -26,8 +26,8 @@ class WidgetLinksTest {
     @Test
     fun taskLinksOpenTheTasksAndTheirFormOnItsOwn() {
         assertEquals(TasksRoute, WidgetLinks.routeOfLink(WidgetLinks.tasks()))
-        assertEquals(TaskRoute(inList = false), WidgetLinks.routeOfLink(WidgetLinks.newTask()))
-        assertEquals(TaskRoute(5, inList = false), WidgetLinks.routeOfLink(WidgetLinks.task(5)))
+        assertEquals(TaskRoute(), WidgetLinks.routeOfLink(WidgetLinks.newTask()))
+        assertEquals(TaskRoute(5), WidgetLinks.routeOfLink(WidgetLinks.task(5)))
     }
 
     @Test
@@ -49,7 +49,7 @@ class WidgetLinksTest {
             CalendarRoute(CalendarView.DAY, "2026-11-07", productId = 2),
             WidgetLinks.routeOfLink(WidgetLinks.event(product)),
         )
-        assertEquals(TaskRoute(4, inList = false), WidgetLinks.routeOfLink(WidgetLinks.event(task)))
+        assertEquals(TaskRoute(4), WidgetLinks.routeOfLink(WidgetLinks.event(task)))
         assertEquals(RecipeRoute(3), WidgetLinks.routeOfLink(WidgetLinks.event(recipe)))
         assertEquals(MealPlanRoute("2026-11-07"), WidgetLinks.routeOfLink(WidgetLinks.event(note)))
     }
@@ -62,11 +62,11 @@ class WidgetLinksTest {
             WidgetLinks.routeOfLink(WidgetLinks.shoppingMode(2)),
         )
         assertEquals(
-            ShoppingListItemRoute(listId = 2, inList = false),
+            ShoppingListItemRoute(listId = 2),
             WidgetLinks.routeOfLink(WidgetLinks.newShoppingItem(2)),
         )
         assertEquals(
-            ShoppingListItemRoute(id = 7, inList = false),
+            ShoppingListItemRoute(id = 7),
             WidgetLinks.routeOfLink(WidgetLinks.shoppingItem(7)),
         )
     }

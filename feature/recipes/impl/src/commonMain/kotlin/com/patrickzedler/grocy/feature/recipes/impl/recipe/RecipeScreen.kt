@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -285,8 +286,15 @@ internal fun RecipeDialogs(viewModel: RecipeViewModel, current: RecipeUiState?) 
     }
 }
 
-/** The picture right below the app bar, then the name, servings, energy and costs. */
-internal fun LazyListScope.recipeHeader(state: RecipeUiState, viewModel: RecipeViewModel) {
+/**
+ * The picture right below the app bar, then the name, servings, energy and costs. Only where
+ * [editsServings] the desired servings are a field, else they are just shown.
+ */
+internal fun LazyListScope.recipeHeader(
+    state: RecipeUiState,
+    viewModel: RecipeViewModel,
+    editsServings: Boolean = true,
+) {
     state.recipe.pictureFileName?.let { fileName ->
         // Right below the app bar, as wide as the content and fully rounded
         insetItem(key = "picture") {
@@ -298,7 +306,7 @@ internal fun LazyListScope.recipeHeader(state: RecipeUiState, viewModel: RecipeV
             )
         }
     }
-    overviewGroup(state, viewModel)
+    overviewGroup(state, viewModel, editsServings)
 }
 
 /** The ingredients of [section]: the recipe's own at [index] 0, then the included recipes. */
@@ -380,23 +388,31 @@ internal fun RecipeEvents(viewModel: RecipeViewModel, snackbarHostState: Snackba
  * What Grocy shows above the ingredients: the name with the requirements, desired servings,
  * energy and costs.
  */
-private fun LazyListScope.overviewGroup(state: RecipeUiState, viewModel: RecipeViewModel) {
+private fun LazyListScope.overviewGroup(
+    state: RecipeUiState,
+    viewModel: RecipeViewModel,
+    editsServings: Boolean,
+) {
     segmentedGroup(key = "overview") {
         val fulfillment = state.fulfillment
         val config = state.config
         GroupItems(
             { index, count -> NameItem(state, viewModel.isSavingServings, index, count) },
             { index, count ->
-                TextItem(
-                    state = viewModel.servings,
-                    // Only this field: Done closes the keyboard and shows the changed amounts
-                    isLastField = true,
-                    label = stringResource(Res.string.recipes_desired_servings),
-                    keyboardType = KeyboardType.Decimal,
-                    stepper = NumberStepper.Positive,
-                    index = index,
-                    count = count,
-                )
+                if (editsServings) {
+                    TextItem(
+                        state = viewModel.servings,
+                        // Only this field: Done closes the keyboard and shows the changed amounts
+                        isLastField = true,
+                        label = stringResource(Res.string.recipes_desired_servings),
+                        keyboardType = KeyboardType.Decimal,
+                        stepper = NumberStepper.Positive,
+                        index = index,
+                        count = count,
+                    )
+                } else {
+                    ServingsItem(viewModel.servings.text.toString(), index, count)
+                }
             },
             if (fulfillment != null && (fulfillment.calories > 0 || config.stockPriceTracking)) {
                 { index, count ->
@@ -406,6 +422,19 @@ private fun LazyListScope.overviewGroup(state: RecipeUiState, viewModel: RecipeV
                 null
             },
         )
+    }
+}
+
+/** The desired servings [servings], shown only: they are chosen on the recipe's card. */
+@Composable
+private fun ServingsItem(servings: String, index: Int, count: Int) {
+    ListItem(
+        overlineContent = { Text(stringResource(Res.string.recipes_desired_servings)) },
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = SegmentedListDefaults.colors(),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(servings)
     }
 }
 
@@ -574,8 +603,9 @@ private fun preparationTitle(isOwn: Boolean, recipeName: String): String {
 
 /**
  * An ingredient like Grocy's line: amount, unit and product, below it the stock status as chips
- * and what else Grocy notes (due status, the sub product used, a variable amount, energy and costs, the
- * note). A tap opens the product overview; with Grocy's checkboxes it can be marked as done.
+ * and what else Grocy notes (due status, the sub product used, a variable amount, energy and
+ * costs, the note). A tap opens the product overview; with Grocy's checkboxes it can be marked
+ * as done.
  */
 @Composable
 private fun IngredientItem(

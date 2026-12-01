@@ -141,8 +141,8 @@ private fun ProductItem(
             fieldErrorText(error, Res.string.shopping_list_product_or_note_required)
         },
         hint = form.unknownProduct.pendingBarcode
-            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
-            ?: stringResource(Res.string.product_picker_workflow_hint),
+            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
+        help = stringResource(Res.string.product_picker_workflow_hint),
         // A note alone is an item too
         optional = true,
         index = index,

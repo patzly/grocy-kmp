@@ -80,6 +80,22 @@ class SessionsViewModelTest {
     }
 
     @Test
+    fun loggedOutTheSessionListedFirstLogsIn() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.logout()
+        advanceUntilIdle()
+        var switched = 0
+
+        viewModel.switchTo(anna) { switched++ }
+        advanceUntilIdle()
+
+        assertEquals(anna.connection, credentialStore.connection.value)
+        assertEquals(1, switched)
+        assertNull(viewModel.switching)
+    }
+
+    @Test
     fun theSessionBeingOpenedIsShownUntilItIsThere() = runTest(dispatcher) {
         val viewModel = viewModel()
         advanceUntilIdle()

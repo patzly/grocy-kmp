@@ -39,7 +39,22 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   below it a `surfaceContainer` surface with
   `extraLargeIncreased` corners that holds the list, the background of single screens, so the
   content looks the same in every window size (`paneMargin`, `paneSurface`;
-  `DetailPlaceholder` draws the same surface below the bar's height). Beside its list a form has no back button (the list's leaves both). `showsDetailBesideList` asks the scene, not the window (`PaneBackgroundScene` provides it): a detail another screen opened without its list (e.g. a recipe from the meal plan, a product from a recipe) keeps its back button. Every screen without a pane of its own is `ScreenPane.Single` in windows wide enough for two (`LocalShowsPanes` of `GrocyNavDisplay`, `SegmentedListScreen`): the same surface and small bar in the scrolled color, with the margin on both sides. Forms are `DetailRoute`s opened with `Navigator.openDetail` (replaces the form beside
+  `DetailPlaceholder` draws the same surface below the bar's height). Beside its list a form has no back button (the list's leaves both), unless it was opened from
+another detail, which its back button returns to (`hasBackButton()`, `isOpenedOnDetail()` of
+`core:navigation`; e.g. a recipe's form, the chores journal from a chore's tracking), so two
+pane windows can always go back to the previous screen too. `showsDetailBesideList` asks the
+scene, not the window (`PaneBackgroundScene` provides it).
+- One rule places every screen (`scenePlacements`, applied by `GrocyNavDisplay` through
+  `rememberScenePlacingProvider`): a list starts its scene, its details stay in it; every other
+  screen opens as detail in the scene it was opened from, beside that scene's list in place of
+  the detail shown there, and back returns to that detail (also its back button). So a page
+  without a list of its own (About, the log, the shopping mode, the stock pages, the calendar's
+  list) and a detail of another list (a product from a stock page, a chore's tracking from the
+  calendar) never open as a single screen while a list is open; every route but lists and
+  screens of their own is a `DetailRoute`, so `openDetail` replaces them too. Screens of their own
+  (`ownScreenMetadata`: the meal plan, the recipe's preparation, the calendar but its list,
+  Grocy's "Expand to fullscreen" of a piece of equipment) end the scene, and what opens from
+  them is on its own too; the login has no list. Every screen without a pane of its own is `ScreenPane.Single` in windows wide enough for two (`LocalShowsPanes` of `GrocyNavDisplay`, `SegmentedListScreen`): the same surface and small bar in the scrolled color, with the margin on both sides. Forms are `DetailRoute`s opened with `Navigator.openDetail` (replaces the form beside
   the list, and the details opened from it), lists leave with `goBack(from = route)`. A detail
   opened from a detail (`navigate`, e.g. the stock settings from Grocy's settings) takes its
   place beside the list and back returns to it (`NestedDetailSceneStrategy`: Material's scene
@@ -56,13 +71,15 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   refresh afterwards). Every list item has the narrow three dots button (`ListItemOverflowMenu`
   of `core:design`), products with "Product overview" as first group; forms put the actions as a
   group before Help and Send feedback (`SegmentedListScreen(actionMenuItems)`, the app menu
-  without Settings and About: `rememberAppMenu()` without both). A deleted or merged away object
+  without Settings: `rememberAppMenu()` without it). A deleted or merged away object
   closes its form. Forms get menu, leave guard, back and actions as one `FormFrame`.
 - Date fields (date and datetime userfields, a chore's start date) have a calendar button
   (`DatePickerButton`): Material's date picker, for date and time then its time picker (dial or
   text input); the pure `withPickedDate`/`withPickedTime` write Grocy's format, typing still
   works. Material's time picker dialog fills the window's height beside its dial (landscape
-  layout, e.g. desktop browsers), so it is capped at the specified 384.dp. The product's due
+  layout, e.g. desktop browsers), so it is capped at the specified 384.dp; it is as wide as its
+  content and gives its buttons no more room, so the narrow text input gets Material's minimum
+  dialog width of 280.dp (else "Abbrechen" wrapped the OK button). The product's due
   days fields have one too (`DueDaysPickerButton`): a date from today
   on becomes the days until it (`dueDaysUntil`), e.g. the date printed on the first purchase.
   The default due days field also scans that date (`DueDaysScanButton`, `rememberDueDaysScan`,
@@ -114,9 +131,10 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   outdated), the product list downloads the missing ones after each refresh
   (`downloadMissingThumbnails`), and a refresh deletes those no product shows anymore.
 - Every screen except About and the settings has the app menu in its overflow menu: Settings,
-  About, Help and Send feedback (`appMenuItems()` of `core:ui`, Settings and About leading to
-  the `LocalAppMenuLinks` of `GrocyApp`; forms use `rememberAppMenu` + `AppMenuDialogs` without
-  them; the items go to `SegmentedListScreen(menuItems)`, which puts "Reload" as a group of its
+  Help and Send feedback (`appMenuItems()` of `core:ui`, Settings leading to the
+  `LocalAppMenuLinks` of `GrocyApp`; forms use `rememberAppMenu` + `AppMenuDialogs` without
+  it; About only in the start screen's menu, so the long menus, e.g. the shopping list's, stay
+  shorter; the items go to `SegmentedListScreen(menuItems)`, which puts "Reload" as a group of its
   own before them).
   The feedback dialog reads the unlock state from `LocalUnlockState`, provided by `GrocyApp`.
   Ripples of grouped menus follow the group's corners through

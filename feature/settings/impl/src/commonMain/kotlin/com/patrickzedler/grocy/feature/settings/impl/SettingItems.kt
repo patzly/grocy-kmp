@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperField
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
@@ -19,7 +20,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * A number of Grocy's settings pages as its number picker: the field with minus and plus, the
- * [error] of the typed number below them; [hint] is Grocy's help text of the setting.
+ * [error] of the typed number below them; [help] is Grocy's help text of the setting, the
+ * tooltip of a [HelpButton] in the field.
  */
 @Composable
 internal fun SettingNumberItem(
@@ -30,7 +32,7 @@ internal fun SettingNumberItem(
     index: Int,
     count: Int,
     enabled: Boolean = true,
-    hint: String? = null,
+    help: String? = null,
 ) {
     val errorText = error?.let { settingErrorText(it) }
     SegmentedContainer(index = index, count = count) {
@@ -40,7 +42,6 @@ internal fun SettingNumberItem(
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             error = errorText,
-            supportingText = hint,
         ) { fieldModifier ->
             // The stepper shows the error below its buttons, so they stay centered on the field
             RoundedTextField(
@@ -48,6 +49,7 @@ internal fun SettingNumberItem(
                 modifier = fieldModifier,
                 enabled = enabled,
                 label = { Text(label) },
+                trailingIcon = help?.let { text -> { HelpButton(title = label, text = text) } },
                 isError = errorText != null,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal,

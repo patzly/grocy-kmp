@@ -26,9 +26,10 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
+import com.patrickzedler.grocy.core.design.component.FabMenuItem
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarMenu
-import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
+import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFabMenu
 import com.patrickzedler.grocy.core.design.component.GroupTitle
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -43,11 +44,15 @@ import com.patrickzedler.grocy.core.forms.emptyListItem
 import com.patrickzedler.grocy.core.forms.searchItem
 import com.patrickzedler.grocy.core.forms.showSearchAtTop
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
+import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
+import com.patrickzedler.grocy.core.productcard.icon
+import com.patrickzedler.grocy.core.productcard.title
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.action_undo
@@ -88,14 +93,15 @@ internal class StockOverviewLinks(
     val onStockEntriesClick: () -> Unit,
     val onLocationContentSheetClick: () -> Unit,
     val onSpendingsClick: () -> Unit,
-    val onScanClick: () -> Unit,
+    /** The scan button's menu: the page of a booking, scanning this time. */
+    val onScanBookingClick: (BookingKind) -> Unit,
 )
 
 /**
  * Grocy's "Stock overview": the products in stock or below their min. stock amount as items
  * with their fields as chips, how many and what they are worth below the title, the filters
  * and table options as chips, the search, and Grocy's links in the floating toolbar with
- * scanning as its main action. A tap opens the product overview.
+ * scanning as its main action, a FAB menu of the bookings that open scanning. A tap opens the product overview.
  *
  * [pane]: beside the start screen, whose bar has back and the app menu.
  */
@@ -147,12 +153,18 @@ internal fun StockOverviewScreen(
         // Every product is an item of its group, the group spacing follows the filters
         itemSpacing = ListItemDefaults.SegmentedGap,
         floatingToolbar = { scrollBehavior, toolbarModifier ->
-            FloatingToolbarWithFab(
+            FloatingToolbarWithFabMenu(
                 scrollBehavior = scrollBehavior,
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_barcode_scanner),
                 fabDescription = stringResource(Res.string.stock_overview_scan),
-                onFabClick = links.onScanClick,
+                menuItems = scanBookingKinds(state?.config ?: ServerConfig()).map { kind ->
+                    FabMenuItem(
+                        text = stringResource(kind.title),
+                        painter = painterResource(kind.icon),
+                        onClick = { links.onScanBookingClick(kind) },
+                    )
+                },
             ) {
                 FloatingToolbarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_receipt_long),

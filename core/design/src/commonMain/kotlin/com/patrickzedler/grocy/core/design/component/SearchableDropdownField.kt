@@ -71,14 +71,15 @@ data class DropdownOption(
  * A combobox like Grocy's pickers: the text in the field is the value. Text that names an
  * option (ignoring case) chooses it, an empty field chooses nothing; other text chooses nothing
  * either, keeps standing and shows an error once no suggestion is open (unless
- * [submitsTextOnLeave]), and [onUnmatchedChange] reports it, so a form can refuse to save. The menu only helps typing: it suggests the options
- * that fit the text (forgiving small typos), the arrow shows all of them, and choosing one or
- * typing one completely closes it. Tapping the field itself only focuses it for typing; the
- * arrow opens the menu without focusing it, so choosing needs no keyboard. The keyboard's action
- * takes the best suggestion for typed text and goes on to the next field, the last field of a
- * form submits it instead.
+ * [submitsTextOnLeave]), and [onUnmatchedChange] reports it, so a form can refuse to save. The
+ * menu only helps typing: it suggests the options that fit the text (forgiving small typos), the
+ * arrow shows all of them, and choosing one or typing one completely closes it. Tapping the
+ * field itself only focuses it for typing; the arrow opens the menu without focusing it, so
+ * choosing needs no keyboard. The keyboard's action takes the best suggestion for typed text and
+ * goes on to the next field, the last field of a form submits it instead.
  *
  * @param noneLabel makes the choice optional: offered as first suggestion, it clears the field.
+ * @param help explains the field in the tooltip of a [HelpButton], the first of its actions.
  * @param trailingAction e.g. a scan button, placed before the dropdown arrow.
  * @param focusRequester focuses the field for typing, e.g. the first field of a new object.
  * @param autoFocus takes the focus once when the form opens.
@@ -105,6 +106,7 @@ fun SearchableDropdownField(
     isError: Boolean = false,
     supportingText: String? = null,
     noneLabel: String? = null,
+    help: String? = null,
     trailingAction: (@Composable () -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     autoFocus: Boolean = false,
@@ -298,9 +300,10 @@ fun SearchableDropdownField(
                         },
                     )
                 }
-                if (trailingAction != null) {
+                if (help != null || trailingAction != null) {
                     TextFieldActions {
-                        trailingAction()
+                        if (help != null) HelpButton(title = label, text = help)
+                        trailingAction?.invoke()
                         arrow()
                     }
                 } else {

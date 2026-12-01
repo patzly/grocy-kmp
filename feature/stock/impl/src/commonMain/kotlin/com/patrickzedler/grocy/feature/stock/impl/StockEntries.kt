@@ -5,6 +5,7 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
@@ -21,20 +22,15 @@ import com.patrickzedler.grocy.feature.stock.api.StockEntriesRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalSummaryRoute
 import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
-import com.patrickzedler.grocy.feature.stock.api.StockScanRoute
 import com.patrickzedler.grocy.feature.stock.api.StockSpendingsRoute
 import com.patrickzedler.grocy.feature.stock.api.bookingRoute
-import com.patrickzedler.grocy.feature.stock.impl.booking.BookingPreset
 import com.patrickzedler.grocy.feature.stock.impl.booking.bookingEntries
-import com.patrickzedler.grocy.feature.stock.impl.booking.bookingViewModel
 import com.patrickzedler.grocy.feature.stock.impl.journal.StockJournalScreen
 import com.patrickzedler.grocy.feature.stock.impl.journal.StockJournalViewModel
 import com.patrickzedler.grocy.feature.stock.impl.reports.LocationContentSheetScreen
 import com.patrickzedler.grocy.feature.stock.impl.reports.LocationContentSheetViewModel
 import com.patrickzedler.grocy.feature.stock.impl.reports.SpendingsScreen
 import com.patrickzedler.grocy.feature.stock.impl.reports.SpendingsViewModel
-import com.patrickzedler.grocy.feature.stock.impl.scan.StockScanScreen
-import com.patrickzedler.grocy.feature.stock.impl.scan.StockScanViewModel
 import com.patrickzedler.grocy.feature.stock.impl.stock.StockEntriesScreen
 import com.patrickzedler.grocy.feature.stock.impl.stock.StockEntriesViewModel
 import com.patrickzedler.grocy.feature.stock.impl.stockoverview.StockOverviewItemActions
@@ -54,6 +50,7 @@ fun EntryProviderScope<NavKey>.stockEntries(
     entry<StockOverviewRoute>(metadata = detailPaneMetadata(StartRoute)) {
         val isBesideList = showsDetailBesideList()
         val language = appLanguage()
+        // Its pages open beside the start screen too, on top of it
         val actions = stockPageActions(dependencies, navigator)
         // Outside the product list the form opens on its own
         val openProduct = { id: Int -> navigator.navigate(ProductRoute(id)) }
@@ -70,10 +67,16 @@ fun EntryProviderScope<NavKey>.stockEntries(
             actions = actions,
             links = StockOverviewLinks(
                 onJournalClick = { navigator.navigate(StockJournalRoute()) },
-                onStockEntriesClick = { navigator.navigate(StockEntriesRoute()) },
-                onLocationContentSheetClick = { navigator.navigate(LocationContentSheetRoute) },
+                onStockEntriesClick = {
+                    navigator.navigate(StockEntriesRoute())
+                },
+                onLocationContentSheetClick = {
+                    navigator.navigate(LocationContentSheetRoute)
+                },
                 onSpendingsClick = { navigator.navigate(StockSpendingsRoute) },
-                onScanClick = { navigator.navigate(StockScanRoute) },
+                onScanBookingClick = { kind ->
+                    navigator.navigate(bookingRoute(kind, opensScanner = true))
+                },
             ),
             itemActions = StockOverviewItemActions(
                 onClick = { actions.overview.show(it.productId) },
@@ -95,6 +98,7 @@ fun EntryProviderScope<NavKey>.stockEntries(
     // Grocy's stock pages of a product, or of all products
     entry<StockEntriesRoute> { route ->
         val language = appLanguage()
+        val pane = stockPagePane()
         StockEntriesScreen(
             viewModel = viewModel {
                 StockEntriesViewModel(
@@ -105,45 +109,31 @@ fun EntryProviderScope<NavKey>.stockEntries(
                 )
             },
             actions = stockPageActions(dependencies, navigator),
-            menuItems = appMenuItems(),
+            menuItems = stockPageMenuItems(pane),
             onBackClick = navigator::goBack,
+            pane = pane,
         )
     }
-    entry<StockScanRoute> {
-        val actions = stockPageActions(dependencies, navigator)
-        StockScanScreen(
-            viewModel = viewModel {
-                StockScanViewModel(repository) { kind, code ->
-                    bookingViewModel(kind, BookingPreset(code = code), dependencies)
-                }
-            },
-            actions = actions,
-            menuItems = appMenuItems(),
-            onBackClick = navigator::goBack,
-            // Grocy's "Add as new product": the booking chooses the product when it comes back
-            onOpenProduct = { request ->
-                navigator.navigate(
-                    ProductRoute(request.productId, request.barcode, request.name, true),
-                )
-            },
-        )
-    }
-    entry<LocationContentSheetRoute> {
+    entry<LocationContentSheetRoute> { route ->
         val language = appLanguage()
+        val pane = stockPagePane()
         LocationContentSheetScreen(
             viewModel = viewModel {
                 LocationContentSheetViewModel(repository, dependencies.stockRepository, language)
             },
             actions = stockPageActions(dependencies, navigator),
-            menuItems = appMenuItems(),
+            menuItems = stockPageMenuItems(pane),
             onBackClick = navigator::goBack,
+            pane = pane,
         )
     }
-    entry<StockSpendingsRoute> {
+    entry<StockSpendingsRoute> { route ->
+        val pane = stockPagePane()
         SpendingsScreen(
             viewModel = viewModel { SpendingsViewModel(repository, dependencies.stockRepository) },
-            menuItems = appMenuItems(),
+            menuItems = stockPageMenuItems(pane),
             onBackClick = navigator::goBack,
+            pane = pane,
         )
     }
     entry<StockJournalRoute> { route ->
@@ -154,6 +144,15 @@ fun EntryProviderScope<NavKey>.stockEntries(
     }
 }
 
+/** The pane a stock page fills beside the list it was opened from, null on its own. */
+@Composable
+internal fun stockPagePane(): ScreenPane? = ScreenPane.Detail.takeIf { showsDetailBesideList() }
+
+/** The app menu, which the start screen beside a page has already. */
+@Composable
+private fun stockPageMenuItems(pane: ScreenPane?): List<AppBarMenuItem> =
+    if (pane == null) appMenuItems() else emptyList()
+
 @Composable
 private fun StockJournalEntry(
     productId: Int?,
@@ -162,6 +161,7 @@ private fun StockJournalEntry(
     navigator: Navigator,
 ) {
     val language = appLanguage()
+    val pane = stockPagePane()
     StockJournalScreen(
         viewModel = viewModel {
             StockJournalViewModel(
@@ -173,12 +173,16 @@ private fun StockJournalEntry(
             )
         },
         actions = stockPageActions(dependencies, navigator),
-        menuItems = appMenuItems(),
+        menuItems = stockPageMenuItems(pane),
         onBackClick = navigator::goBack,
+        pane = pane,
     )
 }
 
-/** The product overview, shopping list and labels of a stock page; the form opens on its own. */
+/**
+ * The product overview, shopping list and labels of a stock page; the product's stock pages and
+ * its form open beside the list the page lies beside.
+ */
 @Composable
 internal fun stockPageActions(
     dependencies: StockDependencies,
@@ -191,7 +195,9 @@ internal fun stockPageActions(
         onEditClick = { navigator.navigate(ProductRoute(it)) },
         onStockEntriesClick = { navigator.navigate(StockEntriesRoute(it)) },
         onStockJournalClick = { navigator.navigate(StockJournalRoute(it)) },
-        onStockJournalSummaryClick = { navigator.navigate(StockJournalSummaryRoute(it)) },
+        onStockJournalSummaryClick = {
+            navigator.navigate(StockJournalSummaryRoute(it))
+        },
         onBookingClick = { id, kind -> navigator.navigate(bookingRoute(kind, id)) },
     ),
 )

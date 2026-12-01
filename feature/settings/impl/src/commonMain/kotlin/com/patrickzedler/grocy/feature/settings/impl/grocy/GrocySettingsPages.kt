@@ -35,7 +35,7 @@ import org.jetbrains.compose.resources.StringResource
 internal enum class GrocySwitchSetting(
     val key: String,
     val label: StringResource,
-    val hint: StringResource? = null,
+    val help: StringResource? = null,
     val valueOf: (UserSettings) -> Boolean,
 ) {
     SHOW_CALENDAR(
@@ -66,7 +66,7 @@ internal enum class GrocySwitchSetting(
     INGREDIENT_CHECKBOX(
         "recipes_show_ingredient_checkbox",
         Res.string.recipes_settings_ingredient_checkbox,
-        hint = Res.string.recipes_settings_ingredient_checkbox_hint,
+        help = Res.string.recipes_settings_ingredient_checkbox_hint,
         valueOf = { it.recipesShowIngredientCheckbox },
     ),
     GROUP_INGREDIENTS(

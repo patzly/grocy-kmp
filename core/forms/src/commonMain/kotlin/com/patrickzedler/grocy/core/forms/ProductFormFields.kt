@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -39,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
+import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperField
@@ -96,6 +99,9 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  *   shows its value, tapping it calls this, and the keyboard's way through the form passes it.
  * @param trailingButton a button after [trailingAction] that keeps its own click when
  *   [onFieldClick] makes the rest of the field a button, e.g. a date field's scanner.
+ * @param help explains the field like Grocy's question mark: the tooltip of a [HelpButton], the
+ *   first of the field's actions. [hint] stays for what the user should see without asking, e.g.
+ *   what an entered value means.
  */
 @Composable
 fun TextItem(
@@ -105,6 +111,7 @@ fun TextItem(
     count: Int,
     modifier: Modifier = Modifier,
     hint: String? = null,
+    help: String? = null,
     error: String? = null,
     suffix: String? = null,
     enabled: Boolean = true,
@@ -125,25 +132,51 @@ fun TextItem(
 ) {
     val form = LocalFormFocus.current
     val isDone = isLastField && !multiLine
-    // Where the trailing button starts, so the field's button leaves its click to it
+    val haptic = LocalHapticFeedback.current
+    // Where the buttons at the end start, so the field's button leaves their clicks to them
     val buttonArea = remember { TrailingButtonArea() }
-    val trailing: (@Composable () -> Unit)? = if (trailingButton == null) {
-        trailingAction
-    } else {
-        {
-            val button = @Composable {
-                Box(Modifier.onGloballyPositioned(buttonArea::onButtonPlaced)) {
-                    trailingButton()
+    val end = fieldEndOf(
+        hasHelp = help != null,
+        hasAction = trailingAction != null,
+        hasButton = trailingButton != null,
+        isFieldButton = onFieldClick != null,
+    )
+    val parts = end.parts.map<FieldEndPart, @Composable () -> Unit> { part ->
+        val content: @Composable () -> Unit = when (part) {
+            FieldEndPart.HELP -> { { HelpButton(title = label, text = help.orEmpty()) } }
+            FieldEndPart.ACTION -> trailingAction ?: {}
+            FieldEndPart.BUTTON -> trailingButton ?: {}
+        }
+        when {
+            part == end.measured -> {
+                { Box(Modifier.onGloballyPositioned(buttonArea::onButtonPlaced)) { content() } }
+            }
+            part == FieldEndPart.ACTION && end.actionOpensField -> {
+                {
+                    // Outside of the field's button, it opens what the rest of the field does
+                    Box(
+                        Modifier
+                            .focusProperties { canFocus = false }
+                            .clearAndSetSemantics {}
+                            .clickable(
+                                enabled = enabled,
+                                interactionSource = null,
+                                indication = null,
+                            ) {
+                                haptic.confirm()
+                                onFieldClick?.invoke()
+                            },
+                    ) { content() }
                 }
             }
-            if (trailingAction != null) {
-                TextFieldActions {
-                    trailingAction()
-                    button()
-                }
-            } else {
-                button()
-            }
+            else -> content
+        }
+    }
+    val trailing: (@Composable () -> Unit)? = when (parts.size) {
+        0 -> null
+        1 -> parts.single()
+        else -> {
+            { TextFieldActions { parts.forEach { it() } } }
         }
     }
     SegmentedContainer(index = index, count = count, modifier = modifier) {
@@ -212,7 +245,6 @@ fun TextItem(
         if (onFieldClick != null) {
             val description = listOfNotNull(label, state.text.toString().ifEmpty { null }, error)
                 .joinToString(", ")
-            val haptic = LocalHapticFeedback.current
             Box(Modifier.fillMaxWidth().onGloballyPositioned(buttonArea::onFieldPlaced)) {
                 field(Modifier.fillMaxWidth())
                 val excludedEnd = with(LocalDensity.current) { buttonArea.endWidth.toDp() }
@@ -252,6 +284,44 @@ fun TextItem(
             below()
         }
     }
+}
+
+/** What a [TextItem] shows at its end, in this order. */
+internal enum class FieldEndPart { HELP, ACTION, BUTTON }
+
+/**
+ * The [parts] at the end of a [TextItem]. A field that is a button keeps its click away from
+ * the [measured] part and all after it; an action among them ([actionOpensField]) then opens
+ * what the rest of the field does, e.g. a date field's calendar icon after its help.
+ */
+internal data class FieldEnd(
+    val parts: List<FieldEndPart>,
+    val measured: FieldEndPart?,
+    val actionOpensField: Boolean,
+)
+
+internal fun fieldEndOf(
+    hasHelp: Boolean,
+    hasAction: Boolean,
+    hasButton: Boolean,
+    isFieldButton: Boolean,
+): FieldEnd {
+    val parts = listOfNotNull(
+        FieldEndPart.HELP.takeIf { hasHelp },
+        FieldEndPart.ACTION.takeIf { hasAction },
+        FieldEndPart.BUTTON.takeIf { hasButton },
+    )
+    // The first part with its own click; the field's button covers everything before it
+    val measured = if (isFieldButton) {
+        parts.firstOrNull { it != FieldEndPart.ACTION }
+    } else {
+        null
+    }
+    return FieldEnd(
+        parts = parts,
+        measured = measured,
+        actionOpensField = measured == FieldEndPart.HELP && hasAction,
+    )
 }
 
 /** The width at the end of a field that its trailing button takes, up to the field's end. */
@@ -295,8 +365,8 @@ private fun HintText(hint: String?) {
 /**
  * A choice of objects as segmented item [index] of [count], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
- * option, so the form can refuse to save; [focusRequester] focuses the field for typing. The
- * other focus parameters are [SearchableDropdownField]'s.
+ * option, so the form can refuse to save; [focusRequester] focuses the field for typing. [help]
+ * is like [TextItem]'s. The other focus parameters are [SearchableDropdownField]'s.
  */
 @Composable
 fun DropdownItem(
@@ -309,6 +379,7 @@ fun DropdownItem(
     count: Int,
     modifier: Modifier = Modifier,
     hint: String? = null,
+    help: String? = null,
     error: String? = null,
     optional: Boolean = false,
     enabled: Boolean = true,
@@ -335,6 +406,7 @@ fun DropdownItem(
             isError = error != null,
             supportingText = error,
             noneLabel = if (optional) stringResource(Res.string.data_none) else null,
+            help = help,
             trailingAction = trailingAction,
             focusRequester = focusRequester,
             autoFocus = autoFocus,
@@ -355,7 +427,10 @@ fun DropdownItem(
     }
 }
 
-/** A choice between a few values as connected buttons, with a headline and [hint] above. */
+/**
+ * A choice between a few values as connected buttons, with a headline and [hint] above; [help]
+ * explains it in the tooltip of a [HelpButton] at the end of the headline.
+ */
 @Composable
 fun <T> ChoiceItem(
     label: String,
@@ -366,9 +441,24 @@ fun <T> ChoiceItem(
     index: Int,
     count: Int,
     hint: String? = null,
+    help: String? = null,
 ) {
     SegmentedContainer(index = index, count = count) {
-        SegmentedTexts(headline = label, supporting = hint)
+        if (help == null) {
+            SegmentedTexts(headline = label, supporting = hint)
+        } else {
+            Row(verticalAlignment = Alignment.Top) {
+                SegmentedTexts(modifier = Modifier.weight(1f), headline = label, supporting = hint)
+                HelpButton(
+                    title = label,
+                    text = help,
+                    // Beside the headline's first line, without making the item higher
+                    lineHeight = with(LocalDensity.current) {
+                        MaterialTheme.typography.bodyLarge.lineHeight.toDp()
+                    },
+                )
+            }
+        }
         Spacer(Modifier.height(12.dp))
         ConnectedButtonGroup(
             options = options,

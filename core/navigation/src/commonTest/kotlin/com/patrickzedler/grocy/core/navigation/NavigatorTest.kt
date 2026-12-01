@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.Serializable
 
@@ -34,6 +35,32 @@ class NavigatorTest {
         navigator.goBack()
 
         assertEquals(listOf(First, Second), backStack.toList())
+    }
+
+    @Test
+    fun restoreKeepsTheCommonStartAndShowsTheRest() {
+        navigator.navigate(Second)
+        navigator.navigate(Third)
+
+        navigator.restore(listOf(First, Third))
+
+        assertEquals(listOf(First, Third), backStack.toList())
+    }
+
+    @Test
+    fun restoreReplacesABackStackWithAnotherStart() {
+        navigator.navigate(Second)
+
+        navigator.restore(listOf(Third, Second))
+
+        assertEquals(listOf(Third, Second), backStack.toList())
+    }
+
+    @Test
+    fun restoreOfAnEmptyBackStackChangesNothing() {
+        navigator.restore(emptyList())
+
+        assertEquals(listOf(First), backStack.toList())
     }
 
     @Test
@@ -163,6 +190,15 @@ class NavigatorTest {
         navigator.openDetail(Detail(2))
 
         assertEquals(listOf(First, Second, Detail(2)), backStack.toList())
+    }
+
+    @Test
+    fun routeAfterIsTheRouteOpenedOnIt() {
+        navigator.openDetail(Detail(1))
+        navigator.navigate(Detail(2))
+
+        assertEquals(Detail(1), navigator.routeAfter(First))
+        assertNull(navigator.routeAfter(Detail(2)))
     }
 
     @Serializable

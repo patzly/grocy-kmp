@@ -3,9 +3,12 @@
 Grocy's calendar page (`/calendar`), `feature:calendar`. Grocy shows it with FullCalendar, this is
 its own Material 3 Expressive version that does the same.
 
-- Route: `CalendarRoute(view, day, productId)` (`feature:calendar:api`), a screen of its own that
-  uses the whole window like the meal plan. Without arguments it opens today in the view the user
-  chose last; the widgets open it in a view on a day, a product's event with its overview. The
+- Route: `CalendarRoute(view, day, productId)` (`feature:calendar:api`). In its list view it lies
+  beside the list it was opened from, e.g. the start screen; every other view is a screen of its
+  own that uses the whole window like the meal plan (`CalendarRoute.fillsWindow`). The start
+  screen opens it in the view the user chose last (`StartSection.route(calendarView)`), so that
+  decides once per opening; changing the view keeps where it lies. Without a view it opens today
+  in the view the user chose last; the widgets open it in a view on a day, a product's event with its overview. The
   start screen opens it from its section "Calendar" after the equipment (with
   `FEATURE_FLAG_CALENDAR`), which tells how many events today has.
 - Events (`calendarEventsOf`, `core:model`, Grocy's `CalendarService`): products in stock on their

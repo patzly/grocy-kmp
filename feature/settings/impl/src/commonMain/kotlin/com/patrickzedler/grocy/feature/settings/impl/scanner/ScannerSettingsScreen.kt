@@ -262,7 +262,6 @@ private fun ScannerSettingsPreview(isMlKitUnlocked: Boolean) {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_scanner),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

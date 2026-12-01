@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.forms.fieldState
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
@@ -74,11 +75,7 @@ fun EntryProviderScope<NavKey>.choresEntries(
         )
     }
 
-    entry<ChoreTrackingRoute>(
-        metadata = { route ->
-            if (route.inList) detailPaneMetadata(CHORES_SCENE) else emptyMap()
-        },
-    ) { route ->
+    entry<ChoreTrackingRoute>(metadata = detailPaneMetadata(CHORES_SCENE)) { route ->
         ChoreTrackingScreen(
             viewModel = viewModel {
                 ChoreTrackingViewModel(
@@ -92,7 +89,8 @@ fun EntryProviderScope<NavKey>.choresEntries(
                 )
             },
             menuItems = appMenuItems(),
-            isBesideList = route.inList && showsDetailBesideList(),
+            isBesideList = showsDetailBesideList(),
+            hasBackButton = hasBackButton(),
             onBackClick = navigator::goBack,
             overview = viewModel { ChoreOverviewViewModel(masterData, chores) },
             overviewLinks = ChoreOverviewLinks(
@@ -103,6 +101,7 @@ fun EntryProviderScope<NavKey>.choresEntries(
     }
 
     entry<ChoresJournalRoute>(metadata = detailPaneMetadata(CHORES_SCENE)) { route ->
+        val isBesideList = showsDetailBesideList()
         ChoresJournalScreen(
             viewModel = viewModel {
                 ChoresJournalViewModel(
@@ -113,10 +112,11 @@ fun EntryProviderScope<NavKey>.choresEntries(
                 )
             },
             menuItems = appMenuItems(),
-            isBesideList = showsDetailBesideList(),
+            isBesideList = isBesideList,
             onBackClick = navigator::goBack,
             overview = viewModel { ChoreOverviewViewModel(masterData, chores) },
             onEditClick = { navigator.navigate(ChoreRoute(it)) },
+            hasBackButton = hasBackButton(),
         )
     }
 }
@@ -130,5 +130,4 @@ internal fun selectedChoreOf(route: NavKey): Int? = when (route) {
 
 /** Whether [route] shows the overview, also beside it, not a page on top of it. */
 internal fun isInChoresScene(route: NavKey): Boolean =
-    route == ChoresOverviewRoute || route is ChoresJournalRoute ||
-        (route is ChoreTrackingRoute && route.inList)
+    route == ChoresOverviewRoute || route is ChoresJournalRoute || route is ChoreTrackingRoute

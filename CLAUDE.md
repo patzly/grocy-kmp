@@ -7,7 +7,7 @@ Compose Multiplatform. Targets: Android (phone, Wear OS) and Web (Kotlin/Wasm). 
 Current state: login (demo, QR code, manual, Home Assistant ingress on Android), the barcode
 scanner, scanning printed due dates (Play app), update checks, the start screen, About, the settings (General, Server, Grocy settings,
 Network with Tor, HTTP proxy and the local network permission on Android, Behavior, Scanner),
-Grocy's stock overview with its reports (location content sheet, spendings) and scan page,
+Grocy's stock overview with its reports (location content sheet, spendings) and scan menu,
 master data with all their forms, the stock bookings,
 the shopping list and its shopping mode, the recipes with their cards and forms and the import from
 recipe sites (Android), the meal plan, the
@@ -35,7 +35,7 @@ tasks need.
 - `docs/features/shopping-list.md`: the shopping list, its offline check offs and notes, the
   shopping mode.
 - `docs/features/stock-overview.md`: Grocy's stock overview page, its reports (location content
-  sheet, spendings) and the scan page.
+  sheet, spendings) and the scan button's menu.
 - `docs/features/recipes.md`: the recipes list and gallery, the recipe card, its form and
   dialogs, the meal plan dialog.
 - `docs/features/meal-plan.md`: the meal plan's week (agenda and grid), its entries, actions,
@@ -333,6 +333,8 @@ object. Platform specifics come in through `PlatformDependencies` (`AndroidPlatf
   lists, `SwipeActionBox` for gestures (every swipe action also in the item's menu and its
   accessibility actions), `rememberStatusColors` for Grocy's highlighted rows (always together
   with a text).
+- Grocy's question mark help texts go into the `help` of form items (`HelpButton`, a rich
+  tooltip), never into a visible `hint`, which is for what the user must see; `docs/ui.md`.
 - Version numbers (app, Grocy) and other numbers read as columns use tabular figures
   (`TextStyle.withTabularNumbers()`), every digit equally wide.
 - Web pages show the hand cursor over clickable things, Compose does not: every button, item,

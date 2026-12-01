@@ -119,7 +119,7 @@ internal fun StockEntryDialog(
                         TextItem(
                             state = state.price,
                             label = stringResource(Res.string.data_price),
-                            hint = stringResource(Res.string.data_per_stock_unit),
+                            help = stringResource(Res.string.data_per_stock_unit),
                             error = fieldErrorText(errors[StockEntryField.PRICE]),
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper(min = 0.0),

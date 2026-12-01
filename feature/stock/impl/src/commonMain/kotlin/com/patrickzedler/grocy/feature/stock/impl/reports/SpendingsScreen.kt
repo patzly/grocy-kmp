@@ -36,6 +36,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
@@ -93,6 +94,7 @@ import org.jetbrains.compose.resources.stringResource
  * Grocy's stock report "Spendings": "Group by", the date range and, grouped by product, the
  * product group as chips; the doughnut of the totals and Grocy's table as list below it, each
  * row with its slice's color, its total and its share.
+ * [pane] while it shows beside the start screen.
  */
 @Composable
 internal fun SpendingsScreen(
@@ -100,6 +102,7 @@ internal fun SpendingsScreen(
     menuItems: List<AppBarMenuItem>,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -110,6 +113,8 @@ internal fun SpendingsScreen(
         title = stringResource(Res.string.stock_report_spendings),
         modifier = modifier,
         navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        // Opened from the page beside the start screen, back returns to it
+        pane = pane,
         menuItems = menuItems,
         isRefreshing = isRefreshing,
         onRefresh = viewModel::refresh,

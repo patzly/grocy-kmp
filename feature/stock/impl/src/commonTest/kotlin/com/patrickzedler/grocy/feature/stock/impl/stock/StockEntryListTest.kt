@@ -138,4 +138,18 @@ class StockEntryListTest {
         assertEquals(1.0, priceToStockFactor(milk.copy(quIdPrice = 3), resolved))
         assertEquals(6.0, priceToStockFactor(milk, resolved))
     }
+
+    @Test
+    fun allEntriesLeadWithTheProductAndTheAmountBelow() {
+        val texts = stockEntryTexts("Milk", "2 Pieces", showsProduct = true)
+
+        assertEquals("Milk" to "2 Pieces", texts)
+    }
+
+    @Test
+    fun oneProductsEntriesLeadWithTheAmount() {
+        val texts = stockEntryTexts("Milk", "2 Pieces", showsProduct = false)
+
+        assertEquals("2 Pieces" to null, texts)
+    }
 }

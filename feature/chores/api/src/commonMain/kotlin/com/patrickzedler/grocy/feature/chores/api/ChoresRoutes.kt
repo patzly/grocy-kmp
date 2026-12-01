@@ -14,15 +14,12 @@ import kotlinx.serialization.modules.polymorphic
 data object ChoresOverviewRoute : Route
 
 /**
- * Grocy's "Chore tracking", with chore [choreId] preselected if given. [inList]: beside the
- * chores overview where the window is wide enough; without, a screen of its own, e.g. what the
- * start screen opens in narrow windows.
+ * Grocy's "Chore tracking", with chore [choreId] preselected if given.
  */
 @Serializable
 @SerialName("choretracking")
 data class ChoreTrackingRoute(
     val choreId: Int? = null,
-    val inList: Boolean = true,
 ) : DetailRoute
 
 /** Grocy's "Chores journal", of chore [choreId] only if given, beside the chores overview. */

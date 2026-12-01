@@ -22,10 +22,9 @@ import org.jetbrains.compose.resources.stringResource
 /** The app's [UnlockState] for dialogs that show the Play extras, provided at the app's root. */
 val LocalUnlockState = staticCompositionLocalOf<UnlockState?> { null }
 
-/** Where the app menu's Settings and About lead, the app's own screens. */
+/** Where the app menu's Settings lead, the app's own screen. */
 class AppMenuLinks(
     val onSettingsClick: () -> Unit,
-    val onAboutClick: () -> Unit,
 )
 
 /** The [AppMenuLinks] of [appMenuItems], provided at the app's root. */
@@ -42,10 +41,11 @@ class AppMenu internal constructor(
 }
 
 /**
- * Settings, About, Help and Send feedback: the overflow menu of every screen except About and
- * the settings, which have their own. Pass [AppMenu.items] to the screen's app bar and show
- * [AppMenuDialogs] for Help and feedback. Without [onSettingsClick] and [onAboutClick] only Help
- * and Send feedback remain, e.g. for forms, whose menu is about their object.
+ * Settings, Help and Send feedback: the overflow menu of every screen except About and the
+ * settings, which have their own. Only the start screen adds About ([onAboutClick]), so the
+ * other menus stay short. Pass [AppMenu.items] to the screen's app bar and show
+ * [AppMenuDialogs] for Help and feedback. Without [onSettingsClick] only Help and Send feedback
+ * remain, e.g. for forms, whose menu is about their object.
  */
 @Composable
 fun rememberAppMenu(
@@ -88,16 +88,13 @@ fun AppMenuDialogs(menu: AppMenu) {
 }
 
 /**
- * The full app menu of a screen, Settings and About leading to [LocalAppMenuLinks], with the
- * dialogs of Help and Send feedback.
+ * The app menu of a screen, Settings leading to [LocalAppMenuLinks], with the dialogs of Help
+ * and Send feedback.
  */
 @Composable
 fun appMenuItems(): List<AppBarMenuItem> {
     val links = LocalAppMenuLinks.current
-    val menu = rememberAppMenu(
-        onSettingsClick = links?.onSettingsClick,
-        onAboutClick = links?.onAboutClick,
-    )
+    val menu = rememberAppMenu(onSettingsClick = links?.onSettingsClick)
     AppMenuDialogs(menu)
     return menu.items
 }

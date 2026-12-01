@@ -112,8 +112,6 @@ internal class ShoppingListLinks(
  * main action.
  *
  * @param selectedItemId the item shown beside the list, marked in it while [isBesideDetail].
- * @param isShown whether the list is the screen the user sees, not one that only shows
- *   during a back gesture.
  */
 @Composable
 internal fun ShoppingListScreen(
@@ -125,7 +123,6 @@ internal fun ShoppingListScreen(
     modifier: Modifier = Modifier,
     selectedItemId: Int? = null,
     isBesideDetail: Boolean = false,
-    isShown: Boolean = true,
 ) {
     // What happens on the list needs no notification while the user is looking at it
     LifecycleStartEffect(viewModel) {
@@ -147,9 +144,6 @@ internal fun ShoppingListScreen(
         onErrorShown = viewModel::onErrorShown,
     )
     ShoppingListEvents(viewModel, snackbarHostState, links.onPurchase)
-    // Back from a purchase of "Add all list items to stock" goes on with the next item, only
-    // once back is done: a back gesture shows the list before it may still be cancelled
-    LaunchedEffect(viewModel, isShown) { if (isShown) viewModel.onShown() }
     // Back closes the search first and stays on the list
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),

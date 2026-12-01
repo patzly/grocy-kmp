@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.patrickzedler.grocy.core.design.component.DetailPlaceholder
+import com.patrickzedler.grocy.core.model.calendar.CalendarView
 import com.patrickzedler.grocy.core.model.start.StartSection
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Navigator
@@ -20,6 +21,7 @@ import com.patrickzedler.grocy.feature.about.api.AboutRoute
 import com.patrickzedler.grocy.feature.batteries.api.BatteriesOverviewRoute
 import com.patrickzedler.grocy.feature.batteries.api.BatteryTrackingRoute
 import com.patrickzedler.grocy.feature.calendar.api.CalendarRoute
+import com.patrickzedler.grocy.feature.calendar.api.fillsWindow
 import com.patrickzedler.grocy.feature.chores.api.ChoreTrackingRoute
 import com.patrickzedler.grocy.feature.chores.api.ChoresOverviewRoute
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentRoute
@@ -41,9 +43,9 @@ import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
 import com.patrickzedler.grocy.feature.stock.api.TransferRoute
 import com.patrickzedler.grocy.feature.tasks.api.TaskRoute
 import com.patrickzedler.grocy.feature.tasks.api.TasksRoute
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.flow.map
 
 fun EntryProviderScope<NavKey>.startEntry(
     dependencies: StartDependencies,
@@ -82,13 +84,16 @@ fun EntryProviderScope<NavKey>.startEntry(
             onSessionSwitched = { navigator.replaceAll(StartRoute) },
             isDemoServer = server?.isDemo == true,
             isBesideDetail = isBesideDetail,
-            shownSection = startSectionOf(navigator.currentRoute),
+            // Also while a page opened from it lies on top, e.g. the stock overview's pages
+            shownSection = navigator.routeAfter(StartRoute)?.let(::startSectionOf),
             // The shopping list, the recipes and the chores are list-detail scenes of their
             // own, the meal plan needs the whole window
             onSectionClick = { section ->
-                when (val route = section.route) {
-                    is DetailRoute -> navigator.openDetail(route)
-                    else -> navigator.navigate(route)
+                val route = section.route(dependencies.calendarOptions.view.value)
+                if (section.opensBesideStart(route)) {
+                    navigator.openDetail(route as DetailRoute)
+                } else {
+                    navigator.navigate(route)
                 }
             },
             onSettingsClick = { navigator.navigate(SettingsRoute) },
@@ -119,78 +124,91 @@ fun EntryProviderScope<NavKey>.startEntry(
     }
 }
 
-/** The page a section opens: beside the start screen for a [DetailRoute], else on its own. */
-internal val StartSection.route: Route
-    get() = when (this) {
-        StartSection.STOCK_OVERVIEW -> StockOverviewRoute
-        StartSection.SHOPPING_LIST -> ShoppingListRoute()
-        StartSection.RECIPES -> RecipesRoute()
-        StartSection.MEAL_PLAN -> MealPlanRoute()
-        StartSection.CHORES -> ChoresOverviewRoute
-        StartSection.TASKS -> TasksRoute
-        StartSection.BATTERIES -> BatteriesOverviewRoute
-        StartSection.EQUIPMENT -> EquipmentRoute
-        StartSection.CALENDAR -> CalendarRoute()
-        StartSection.MASTER_DATA -> MasterDataRoute
-    }
+/**
+ * The page a section opens; the calendar in the view the user chose last ([calendarView]),
+ * which decides whether it lies beside the start screen.
+ */
+internal fun StartSection.route(calendarView: CalendarView? = null): Route = when (this) {
+    StartSection.STOCK_OVERVIEW -> StockOverviewRoute
+    StartSection.SHOPPING_LIST -> ShoppingListRoute()
+    StartSection.RECIPES -> RecipesRoute()
+    StartSection.MEAL_PLAN -> MealPlanRoute()
+    StartSection.CHORES -> ChoresOverviewRoute
+    StartSection.TASKS -> TasksRoute
+    StartSection.BATTERIES -> BatteriesOverviewRoute
+    StartSection.EQUIPMENT -> EquipmentRoute
+    StartSection.CALENDAR -> CalendarRoute(view = calendarView)
+    StartSection.MASTER_DATA -> MasterDataRoute
+}
+
+/**
+ * Whether the section's [route] lies beside the start screen in place of the one shown there; the
+ * lists are scenes of their own, the meal plan and the calendar but its list fill the window.
+ */
+internal fun StartSection.opensBesideStart(route: Route): Boolean =
+    route is DetailRoute && (route !is CalendarRoute || !route.fillsWindow)
 
 /** The stock page of the start screen's button [this], beside the start screen. */
 internal val StockAction.route: BookingRoute
     get() = when (this) {
-        StockAction.PURCHASE -> PurchaseRoute(besideStart = true)
-        StockAction.CONSUME -> ConsumeRoute(besideStart = true)
-        StockAction.TRANSFER -> TransferRoute(besideStart = true)
-        StockAction.INVENTORY -> InventoryRoute(besideStart = true)
+        StockAction.PURCHASE -> PurchaseRoute()
+        StockAction.CONSUME -> ConsumeRoute()
+        StockAction.TRANSFER -> TransferRoute()
+        StockAction.INVENTORY -> InventoryRoute()
     }
 
 /**
  * What "Add item" of the start screen's shopping list [listId] opens: where details show
  * beside their list ([isBesideDetail]) the shopping list with the new item beside it, else
- * the item form alone, which stays a screen of its own when the window grows.
+ * the item form alone, beside the start screen once the window grows.
  */
 internal fun shoppingListAddRoutes(listId: Int?, isBesideDetail: Boolean): List<Route> =
     if (isBesideDetail) {
         listOf(ShoppingListRoute(listId), ShoppingListItemRoute(listId = listId))
     } else {
-        listOf(ShoppingListItemRoute(listId = listId, inList = false))
+        listOf(ShoppingListItemRoute(listId = listId))
     }
 
 /**
  * What the start screen's "Chore tracking" opens: where details show beside their list
  * ([isBesideDetail]) the chores overview with the tracking beside it, else the tracking alone,
- * which stays a screen of its own when the window grows.
+ * beside the start screen once the window grows.
  */
 internal fun choreTrackingRoutes(isBesideDetail: Boolean): List<Route> =
     if (isBesideDetail) {
         listOf(ChoresOverviewRoute, ChoreTrackingRoute())
     } else {
-        listOf(ChoreTrackingRoute(inList = false))
+        listOf(ChoreTrackingRoute())
     }
 
 /**
  * What the start screen's "Create task" opens: where details show beside their list
- * ([isBesideDetail]) the tasks with the form beside them, else the form alone, which stays a
- * screen of its own when the window grows.
+ * ([isBesideDetail]) the tasks with the form beside them, else the form alone, beside the
+ * start screen once the window grows.
  */
 internal fun taskCreateRoutes(isBesideDetail: Boolean): List<Route> =
     if (isBesideDetail) {
         listOf(TasksRoute, TaskRoute())
     } else {
-        listOf(TaskRoute(inList = false))
+        listOf(TaskRoute())
     }
 
 /**
  * What the start screen's "Battery tracking" opens: where details show beside their list
  * ([isBesideDetail]) the batteries overview with the tracking beside it, else the tracking alone,
- * which stays a screen of its own when the window grows.
+ * beside the start screen once the window grows.
  */
 internal fun batteryTrackingRoutes(isBesideDetail: Boolean): List<Route> =
     if (isBesideDetail) {
         listOf(BatteriesOverviewRoute, BatteryTrackingRoute())
     } else {
-        listOf(BatteryTrackingRoute(inList = false))
+        listOf(BatteryTrackingRoute())
     }
 
 /** The section whose page [route] is, null for other routes. */
 internal fun startSectionOf(route: NavKey): StartSection? =
-    StartSection.entries.firstOrNull { it.route == route }
+    if (route is CalendarRoute) {
+        StartSection.CALENDAR
+    } else {
+        StartSection.entries.firstOrNull { it.route() == route }
+    }

@@ -14,15 +14,12 @@ import kotlinx.serialization.modules.polymorphic
 data object BatteriesOverviewRoute : Route
 
 /**
- * Grocy's "Battery tracking", with battery [batteryId] preselected if given. [inList]: beside the
- * batteries overview where the window is wide enough; without, a screen of its own, e.g. what the
- * start screen opens in narrow windows.
+ * Grocy's "Battery tracking", with battery [batteryId] preselected if given.
  */
 @Serializable
 @SerialName("batterytracking")
 data class BatteryTrackingRoute(
     val batteryId: Int? = null,
-    val inList: Boolean = true,
 ) : DetailRoute
 
 /** Grocy's "Batteries journal", of battery [batteryId] only if given, beside the overview. */

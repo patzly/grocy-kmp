@@ -39,11 +39,19 @@ internal fun Modifier.paneMargin(pane: ScreenPane): Modifier = padding(
  * The rounded surface of a [ScreenPane] below its app bar. It ends above the navigation bar and
  * the keyboard (both are consumed for the content) with the margin below it.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun Modifier.paneSurface(): Modifier = this
+internal fun Modifier.paneSurface(): Modifier = paneSurfaceBounds().paneSurfaceShape()
+
+/** Where [paneSurface] lies, for a pane split into [paneSurfaceShape]s side by side. */
+@Composable
+internal fun Modifier.paneSurfaceBounds(): Modifier = this
     .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.keyboard))
     .padding(bottom = PaneMargin)
+
+/** The rounded surfaceContainer of [paneSurface] itself. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun Modifier.paneSurfaceShape(): Modifier = this
     .clip(MaterialTheme.shapes.extraLargeIncreased)
     .background(MaterialTheme.colorScheme.surfaceContainer)
 

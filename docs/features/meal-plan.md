@@ -70,6 +70,6 @@ Grocy's meal plan page (`/mealplan`) and its sections (`/mealplansections`), par
 - Sections (`MealPlanSectionsScreen`, `MealPlanSectionsViewModel`): "Configure sections" of the
   app bar's menu; Grocy's table without its internal default section: name, sort number and
   time; a tap edits in Grocy's form as dialog (name required, whole sort number from 0 with
-  Grocy's hint, time with Material's time picker, "HH:MM" like Grocy's time input), the menu
+  Grocy's help, time with Material's time picker, "HH:MM" like Grocy's time input), the menu
   deletes after Grocy's question, "Add" creates one.
 - Not taken over: Grocy's "Print" (the browser's print of the page).

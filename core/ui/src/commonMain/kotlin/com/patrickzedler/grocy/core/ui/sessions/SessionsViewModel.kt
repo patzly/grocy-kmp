@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
+import com.patrickzedler.grocy.core.data.auth.AuthState
 import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import kotlinx.coroutines.Job
@@ -60,8 +61,9 @@ class SessionsViewModel(
             try {
                 // Its login is never cut in half, so it may still finish
                 previous?.join()
-                // Back to the open session before another one was stored: nothing to load
-                val open = authRepository.sessions.first().firstOrNull()
+                // Back to the open session before another one was stored: nothing to load. Logged
+                // out, the session listed first is no open one and logs in like the others
+                val open = authRepository.authState.first() as? AuthState.LoggedIn
                 if (open?.connection == session.connection) return@launch
                 authRepository.switchTo(session)
                 // Until the list has followed, the profile would show the former session again

@@ -115,8 +115,8 @@ internal fun IngredientDialog(
                         onSelectedIdChange = state::selectProduct,
                         onUnmatchedChange = { state.isProductUnmatched = it },
                         hint = state.unknownProduct.pendingBarcode
-                            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
-                            ?: stringResource(Res.string.product_picker_workflow_hint),
+                            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
+                        help = stringResource(Res.string.product_picker_workflow_hint),
                         error = if (state.unknownProduct.isNotOffered) {
                             stringResource(Res.string.booking_not_in_stock)
                         } else {
@@ -156,7 +156,7 @@ internal fun IngredientDialog(
                             headline = stringResource(
                                 Res.string.recipe_ingredient_only_check_single_unit,
                             ),
-                            supporting = stringResource(
+                            help = stringResource(
                                 Res.string.recipe_ingredient_only_check_single_unit_hint,
                             ),
                             checked = state.onlyCheckSingleUnitInStock,
@@ -206,7 +206,7 @@ internal fun IngredientDialog(
                     TextItem(
                         state = state.variableAmount,
                         label = stringResource(Res.string.recipe_ingredient_variable_amount),
-                        hint = stringResource(Res.string.recipe_ingredient_variable_amount_hint),
+                        help = stringResource(Res.string.recipe_ingredient_variable_amount_hint),
                         index = index,
                         count = count,
                     )
@@ -243,7 +243,7 @@ internal fun IngredientDialog(
                     TextItem(
                         state = state.group,
                         label = stringResource(Res.string.recipe_ingredient_group),
-                        hint = stringResource(Res.string.recipe_ingredient_group_hint),
+                        help = stringResource(Res.string.recipe_ingredient_group_hint),
                         index = index,
                         count = count,
                     )
@@ -263,7 +263,7 @@ internal fun IngredientDialog(
                             state = state.priceFactor,
                             isLastField = true,
                             label = stringResource(Res.string.recipe_ingredient_price_factor),
-                            hint = stringResource(Res.string.recipe_ingredient_price_factor_hint),
+                            help = stringResource(Res.string.recipe_ingredient_price_factor_hint),
                             error = fieldErrorText(errors[IngredientField.PRICE_FACTOR]),
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper.Positive,

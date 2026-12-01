@@ -27,6 +27,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
@@ -102,6 +103,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Grocy's "Stock entries": the entries of every product (one product's, opened from it) with
  * consuming, opening and editing each, and the product's pages in each entry's menu.
+ * [pane] while it shows beside the start screen.
  */
 @Composable
 internal fun StockEntriesScreen(
@@ -110,6 +112,7 @@ internal fun StockEntriesScreen(
     menuItems: List<AppBarMenuItem>,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -129,6 +132,8 @@ internal fun StockEntriesScreen(
         title = stringResource(Res.string.product_stock_entries),
         modifier = modifier,
         navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        // Opened from the page beside the start screen, back returns to it
+        pane = pane,
         menuItems = menuItems,
         snackbarHostState = snackbarHostState,
         isRefreshing = refresh.showsPullIndicator(state?.hasEntries == true),
@@ -401,14 +406,21 @@ private fun StockEntryListItem(
             it.unit,
         )
     }
+    val opened = stringResource(Res.string.stock_entry_opened)
+    val (headline, amountLine) = stockEntryTexts(
+        productName = item.productName,
+        amount = if (item.entry.open) "${item.amount} · $opened" else item.amount,
+        // One product's page names it in its filter already
+        showsProduct = state.filter.productId == null,
+    )
     val lines = listOfNotNull(
+        amountLine,
         dueLine,
         item.locationName,
         listOfNotNull(item.storeName, priceLine).joinToString(" · ").ifEmpty { null },
         item.purchasedDay?.let { stringResource(Res.string.stock_entry_purchased, formatDate(it)) },
         item.entry.note,
     )
-    val opened = stringResource(Res.string.stock_entry_opened)
 
     SegmentedListItem(
         onClick = {
@@ -419,12 +431,6 @@ private fun StockEntryListItem(
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
-        // One product's page names it in its filter already
-        overlineContent = if (state.filter.productId == null) {
-            { Text(item.productName) }
-        } else {
-            null
-        },
         leadingContent = status?.let {
             {
                 LeadingTrailingContentWrapper {
@@ -439,7 +445,7 @@ private fun StockEntryListItem(
         supportingContent = { SupportingLines(lines) },
         trailingContent = { ItemButtons(buttons, menuGroups) },
     ) {
-        Text(if (item.entry.open) "${item.amount} · $opened" else item.amount)
+        Text(headline)
     }
 }
 

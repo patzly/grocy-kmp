@@ -443,13 +443,13 @@ private fun NoticeItem(
             },
         )
     }
+    // The message in the error color on the item's surface, an error container stands out too
+    // little from the background around it
     val colors = if (isError) {
-        val contentColor = MaterialTheme.colorScheme.onErrorContainer
+        val error = MaterialTheme.colorScheme.error
         ListItemDefaults.segmentedColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-            contentColor = contentColor,
-            leadingContentColor = contentColor,
-            supportingContentColor = contentColor,
+            leadingContentColor = error,
+            supportingContentColor = error,
         )
     } else {
         SegmentedListDefaults.colors()

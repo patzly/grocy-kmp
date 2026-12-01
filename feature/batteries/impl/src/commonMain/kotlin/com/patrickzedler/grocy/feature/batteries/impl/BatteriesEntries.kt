@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.forms.fieldState
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
@@ -78,11 +79,7 @@ fun EntryProviderScope<NavKey>.batteriesEntries(
         )
     }
 
-    entry<BatteryTrackingRoute>(
-        metadata = { route ->
-            if (route.inList) detailPaneMetadata(BATTERIES_SCENE) else emptyMap()
-        },
-    ) { route ->
+    entry<BatteryTrackingRoute>(metadata = detailPaneMetadata(BATTERIES_SCENE)) { route ->
         BatteryTrackingScreen(
             viewModel = viewModel {
                 BatteryTrackingViewModel(
@@ -96,7 +93,8 @@ fun EntryProviderScope<NavKey>.batteriesEntries(
                 )
             },
             menuItems = appMenuItems(),
-            isBesideList = route.inList && showsDetailBesideList(),
+            isBesideList = showsDetailBesideList(),
+            hasBackButton = hasBackButton(),
             onBackClick = navigator::goBack,
             overview = viewModel { BatteryOverviewViewModel(masterData, batteries) },
             overviewLinks = BatteryOverviewLinks(
@@ -107,6 +105,7 @@ fun EntryProviderScope<NavKey>.batteriesEntries(
     }
 
     entry<BatteriesJournalRoute>(metadata = detailPaneMetadata(BATTERIES_SCENE)) { route ->
+        val isBesideList = showsDetailBesideList()
         BatteriesJournalScreen(
             viewModel = viewModel {
                 BatteriesJournalViewModel(
@@ -117,10 +116,11 @@ fun EntryProviderScope<NavKey>.batteriesEntries(
                 )
             },
             menuItems = appMenuItems(),
-            isBesideList = showsDetailBesideList(),
+            isBesideList = isBesideList,
             onBackClick = navigator::goBack,
             overview = viewModel { BatteryOverviewViewModel(masterData, batteries) },
             onEditClick = { navigator.navigate(BatteryRoute(it)) },
+            hasBackButton = hasBackButton(),
         )
     }
 }
@@ -135,4 +135,4 @@ internal fun selectedBatteryOf(route: NavKey): Int? = when (route) {
 /** Whether [route] shows the overview, also beside it, not a page on top of it. */
 internal fun isInBatteriesScene(route: NavKey): Boolean =
     route == BatteriesOverviewRoute || route is BatteriesJournalRoute ||
-        (route is BatteryTrackingRoute && route.inList)
+        route is BatteryTrackingRoute

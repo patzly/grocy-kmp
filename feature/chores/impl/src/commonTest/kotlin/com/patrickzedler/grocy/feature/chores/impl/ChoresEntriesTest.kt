@@ -35,6 +35,5 @@ class ChoresEntriesTest {
     @Test
     fun theOverviewIsHiddenBelowPagesOnTop() {
         assertFalse(isInChoresScene(ChoreRoute(1)))
-        assertFalse(isInChoresScene(ChoreTrackingRoute(inList = false)))
     }
 }

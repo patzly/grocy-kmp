@@ -17,27 +17,39 @@ import kotlinx.serialization.modules.polymorphic
 @SerialName("stockoverview")
 data object StockOverviewRoute : DetailRoute
 
+/**
+ * One of Grocy's stock pages, a [DetailRoute] without a list of its own: it opens beside the
+ * list it was opened from, e.g. beside the start screen from its buttons and the stock overview.
+ */
+sealed interface StockPageRoute : DetailRoute
+
 /** Grocy's "Stock entries", only those of [productId] if given. */
 @Serializable
 @SerialName("stockentries")
-data class StockEntriesRoute(val productId: Int? = null) : Route
+data class StockEntriesRoute(
+    val productId: Int? = null,
+) : StockPageRoute
 
 /** Grocy's "Stock journal", only the bookings of [productId] if given. */
 @Serializable
 @SerialName("stockjournal")
-data class StockJournalRoute(val productId: Int? = null) : Route
+data class StockJournalRoute(
+    val productId: Int? = null,
+) : StockPageRoute
 
 /** Grocy's "Stock journal summary", only of [productId] if given. */
 @Serializable
 @SerialName("stockjournal/summary")
-data class StockJournalSummaryRoute(val productId: Int? = null) : Route
+data class StockJournalSummaryRoute(
+    val productId: Int? = null,
+) : StockPageRoute
 
 /**
  * Grocy's "Purchase", the product [productId] preselected if given. From a shopping list item
  * ([shoppingListItemId]) with its [amount] (stock unit) in the unit [quId]; the item is removed
  * once the purchase is booked, like Grocy's "Add this item to stock". "Add all list items to
- * stock" books item [shoppingListPosition] of [shoppingListCount]. [besideStart] as for every
- * stock page.
+ * stock" books item [shoppingListPosition] of [shoppingListCount], the items of
+ * [shoppingListQueue] follow once it is booked or skipped.
  */
 @Serializable
 @SerialName("purchase")
@@ -48,79 +60,70 @@ data class PurchaseRoute(
     val shoppingListItemId: Int? = null,
     val shoppingListPosition: Int? = null,
     val shoppingListCount: Int? = null,
-    override val besideStart: Boolean = false,
+    val shoppingListQueue: List<Int> = emptyList(),
+    override val opensScanner: Boolean = false,
 ) : BookingRoute
 
-/**
- * Grocy's "Consume"; [locationId] and [stockId] preselect a location and a stock entry.
- * [besideStart] as for every stock page.
- */
+/** Grocy's "Consume"; [locationId] and [stockId] preselect a location and a stock entry. */
 @Serializable
 @SerialName("consume")
 data class ConsumeRoute(
     val productId: Int? = null,
     val locationId: Int? = null,
     val stockId: String? = null,
-    override val besideStart: Boolean = false,
+    override val opensScanner: Boolean = false,
 ) : BookingRoute
 
-/**
- * Grocy's "Transfer"; [locationId] and [stockId] preselect the source and a stock entry.
- * [besideStart] as for every stock page.
- */
+/** Grocy's "Transfer"; [locationId] and [stockId] preselect the source and a stock entry. */
 @Serializable
 @SerialName("transfer")
 data class TransferRoute(
     val productId: Int? = null,
     val locationId: Int? = null,
     val stockId: String? = null,
-    override val besideStart: Boolean = false,
+    override val opensScanner: Boolean = false,
 ) : BookingRoute
 
-/**
- * Grocy's "Inventory", the product [productId] preselected if given. [besideStart] as for every
- * stock page.
- */
+/** Grocy's "Inventory", the product [productId] preselected if given. */
 @Serializable
 @SerialName("inventory")
 data class InventoryRoute(
     val productId: Int? = null,
-    override val besideStart: Boolean = false,
+    override val opensScanner: Boolean = false,
 ) : BookingRoute
-
-/**
- * Scanning first: a scanned product, then the booking the user chooses for it (purchase,
- * consume, transfer or inventory) with that booking's fields. The stock overview's main action.
- */
-@Serializable
-@SerialName("scan")
-data object StockScanRoute : Route
 
 /** Grocy's "Location Content Sheet": every location with the products in stock there. */
 @Serializable
 @SerialName("locationcontentsheet")
-data object LocationContentSheetRoute : Route
+data object LocationContentSheetRoute : StockPageRoute
 
 /** Grocy's stock report "Spendings": what purchases cost in a date range, as a pie chart. */
 @Serializable
 @SerialName("stockreports/spendings")
-data object StockSpendingsRoute : Route
+data object StockSpendingsRoute : StockPageRoute
 
 /**
- * One of Grocy's stock pages Purchase, Consume, Transfer and Inventory: opened from the start
- * screen's buttons ([besideStart]) the page shows beside the start screen where the window is
- * wide enough, replacing the section shown there; from elsewhere a screen of its own.
+ * One of Grocy's stock pages Purchase, Consume, Transfer and Inventory ([StockPageRoute]).
+ * [opensScanner]: it opens scanning, from the stock overview's scan button, this time only;
+ * otherwise as the user left the page's scanner last.
  */
-sealed interface BookingRoute : DetailRoute {
-    val besideStart: Boolean
+sealed interface BookingRoute : StockPageRoute {
+    val opensScanner: Boolean
 }
 
-/** The route of Grocy's stock page of [kind], the product [productId] preselected if given. */
-fun bookingRoute(kind: BookingKind, productId: Int? = null): Route = when (kind) {
-    BookingKind.PURCHASE -> PurchaseRoute(productId)
-    BookingKind.CONSUME -> ConsumeRoute(productId)
-    BookingKind.TRANSFER -> TransferRoute(productId)
-    BookingKind.INVENTORY -> InventoryRoute(productId)
+/**
+ * The route of Grocy's stock page of [kind], the product [productId] preselected if given;
+ * [opensScanner] as for every [BookingRoute].
+ */
+fun bookingRoute(
+    kind: BookingKind,
+    productId: Int? = null,
+    opensScanner: Boolean = false,
+): BookingRoute = when (kind) {
+    BookingKind.PURCHASE -> PurchaseRoute(productId, opensScanner = opensScanner)
+    BookingKind.CONSUME -> ConsumeRoute(productId, opensScanner = opensScanner)
+    BookingKind.TRANSFER -> TransferRoute(productId, opensScanner = opensScanner)
+    BookingKind.INVENTORY -> InventoryRoute(productId, opensScanner = opensScanner)
 }
 
 val stockRouteSerializers = SerializersModule {
@@ -133,7 +136,6 @@ val stockRouteSerializers = SerializersModule {
         subclass(ConsumeRoute::class, ConsumeRoute.serializer())
         subclass(TransferRoute::class, TransferRoute.serializer())
         subclass(InventoryRoute::class, InventoryRoute.serializer())
-        subclass(StockScanRoute::class, StockScanRoute.serializer())
         subclass(LocationContentSheetRoute::class, LocationContentSheetRoute.serializer())
         subclass(StockSpendingsRoute::class, StockSpendingsRoute.serializer())
     }

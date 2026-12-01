@@ -22,7 +22,6 @@ class TasksEntriesTest {
     fun aFormBesideTheListKeepsItShownOthersDoNot() {
         assertTrue(isInTasksScene(TasksRoute))
         assertTrue(isInTasksScene(TaskRoute(3)))
-        assertFalse(isInTasksScene(TaskRoute(inList = false)))
         assertFalse(isInTasksScene(TaskCategoriesRoute))
     }
 }

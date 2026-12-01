@@ -5,14 +5,15 @@ import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
 import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
 import com.patrickzedler.grocy.core.data.chores.ChoresRepository
 import com.patrickzedler.grocy.core.data.equipment.EquipmentRepository
-import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.server.ServerState
+import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
+import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import kotlinx.coroutines.flow.StateFlow
 
@@ -38,4 +39,7 @@ interface StartDependencies {
 
     /** The logged in server, read at app start, for the demo's warning. */
     val server: StateFlow<ServerState?>
+
+    /** The calendar's view chosen last, which decides where the calendar opens. */
+    val calendarOptions: CalendarOptionsRepository
 }

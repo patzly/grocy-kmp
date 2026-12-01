@@ -193,7 +193,7 @@ private fun PicturePreview(load: PictureLoad) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 320.dp)
-                        .clip(MaterialTheme.shapes.medium),
+                        .clip(SegmentedListDefaults.contentShape(index = 0, count = 1)),
                 )
                 PictureLoad.None, PictureLoad.Failed -> Text(
                     text = stringResource(

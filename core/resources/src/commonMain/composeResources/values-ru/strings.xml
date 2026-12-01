@@ -6,6 +6,8 @@
   <string name="title_about">О приложении</string>
   <string name="title_feedback">Отзыв</string>
   <string name="title_help">Справка</string>
+  <string name="field_help">Справка: %1$s</string>
+  <string name="help_term">%1$s: %2$s</string>
   <string name="title_licenses">Лицензии открытого ПО</string>
   <string name="title_logcat">Logcat</string>
   <string name="title_log">Журнал</string>
@@ -13,6 +15,11 @@
 
   <!-- Dialogs -->
   <string name="dialog_pane_title">Диалоговое окно</string>
+  <string name="split_handle">Маркер перетаскивания между столбцами</string>
+  <string name="split_state">Текущее разделение, первый столбец %1$d процентов</string>
+  <string name="split_action">Изменить разделение на %1$d процентов</string>
+  <string name="fab_menu_expanded">Развёрнуто</string>
+  <string name="fab_menu_collapsed">Свёрнуто</string>
 
   <!-- Common actions -->
   <string name="action_back">Назад</string>
@@ -435,10 +442,6 @@
   <string name="spendings_chart_description">Круговая диаграмма расходов, всего %1$s</string>
   <string name="location_sheet_only_in_stock">Показывать только продукты в наличии</string>
   <string name="stock_overview_scan">Сканировать</string>
-  <string name="stock_scan_code">Штрихкод, grocycode или название продукта</string>
-  <string name="stock_scan_unknown">Неизвестный код</string>
-  <string name="stock_scan_stock_amount">Количество в запасе: %1$s</string>
-  <string name="stock_scan_choose">Что вы хотите провести?</string>
   <string name="stock_overview_not_fresh">Не свежие</string>
   <string name="stock_overview_below_min_stock">Меньше мин. заданного кол-ва</string>
   <string name="stock_overview_in_stock">В запасе</string>
@@ -1053,7 +1056,6 @@
   <string name="shopping_list_adding_item">Добавляется элемент списка покупок %1$s %2$s</string>
   <string name="shopping_list_add_item">Добавить элемент</string>
   <string name="shopping_list_group_done">Готово</string>
-  <string name="shopping_list_item_not_booked">%1$s не добавлен в запасы. Пропустить и перейти к следующему элементу или отменить?</string>
   <string name="booking_shopping_list_hint">Проверьте данные и подтвердите покупку. После этого элемент будет удалён из списка покупок.</string>
   <string name="shopping_mode">Режим покупок</string>
   <string name="shopping_list_unknown_as_note">Сохранять неизвестные продукты как заметки</string>

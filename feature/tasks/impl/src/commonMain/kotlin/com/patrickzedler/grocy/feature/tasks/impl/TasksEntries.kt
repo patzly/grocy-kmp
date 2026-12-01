@@ -71,11 +71,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(
         )
     }
 
-    entry<TaskRoute>(
-        metadata = { route ->
-            if (route.inList) detailPaneMetadata(TASKS_SCENE) else emptyMap()
-        },
-    ) { route ->
+    entry<TaskRoute>(metadata = detailPaneMetadata(TASKS_SCENE)) { route ->
         TaskScreen(
             viewModel = viewModel { TaskFormViewModel(route.id, masterData, tasks) },
             frame = formFrame(
@@ -83,7 +79,6 @@ fun EntryProviderScope<NavKey>.tasksEntries(
                 route = route,
                 entity = MasterDataRepository.TASKS,
                 repository = masterData,
-                inList = route.inList,
             ) { TaskRoute(it) },
             onConfigureUserfieldsClick = {
                 navigator.navigate(UserfieldsRoute(MasterDataRepository.TASKS))
@@ -97,4 +92,4 @@ internal fun selectedTaskOf(route: NavKey): Int? = (route as? TaskRoute)?.id
 
 /** Whether [route] shows the list, also beside it, not a page on top of it. */
 internal fun isInTasksScene(route: NavKey): Boolean =
-    route == TasksRoute || (route is TaskRoute && route.inList)
+    route == TasksRoute || route is TaskRoute

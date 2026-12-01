@@ -79,6 +79,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun EquipmentDetailScreen(
     viewModel: EquipmentDetailViewModel,
     isBesideList: Boolean,
+    hasBackButton: Boolean = !isBesideList,
     onBackClick: () -> Unit,
     onEditClick: () -> Unit,
     onFullscreenClick: () -> Unit,
@@ -89,7 +90,7 @@ internal fun EquipmentDetailScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val links = LocalAppMenuLinks.current
-    val appMenu = rememberAppMenu(links?.onSettingsClick, links?.onAboutClick)
+    val appMenu = rememberAppMenu(onSettingsClick = links?.onSettingsClick)
     var isMenuOpen by remember { mutableStateOf(false) }
     val isPdfCovered = isMenuOpen || appMenu.isDialogOpen ||
         snackbarHostState.currentSnackbarData != null
@@ -119,7 +120,7 @@ internal fun EquipmentDetailScreen(
     SegmentedListScreen(
         title = current?.equipment?.name.orEmpty(),
         modifier = modifier,
-        navigationIcon = { if (!isBesideList) NavigateBackButton(onClick = onBackClick) },
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
         actions = buildList {
             if (file is FileState.Loaded) {
                 add(

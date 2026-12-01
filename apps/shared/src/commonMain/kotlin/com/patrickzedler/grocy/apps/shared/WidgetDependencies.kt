@@ -64,8 +64,8 @@ internal object WidgetLinks {
         return when (parts.first()) {
             TASKS -> TasksRoute.takeIf { parts.size == 1 }
             TASK -> when (parts.size) {
-                1 -> TaskRoute(inList = false)
-                2 -> parts[1].toIntOrNull()?.let { TaskRoute(it, inList = false) }
+                1 -> TaskRoute()
+                2 -> parts[1].toIntOrNull()?.let { TaskRoute(it) }
                 else -> null
             }
             CALENDAR -> {
@@ -80,8 +80,8 @@ internal object WidgetLinks {
             EVENT -> eventRouteOf(parts)
             SHOPPING_LIST -> ShoppingListRoute().takeIf { parts.size == 1 }
             SHOPPING_MODE -> idOf(parts)?.let { ShoppingModeRoute(listId = it) }
-            SHOPPING_NEW -> idOf(parts)?.let { ShoppingListItemRoute(listId = it, inList = false) }
-            SHOPPING_ITEM -> idOf(parts)?.let { ShoppingListItemRoute(id = it, inList = false) }
+            SHOPPING_NEW -> idOf(parts)?.let { ShoppingListItemRoute(listId = it) }
+            SHOPPING_ITEM -> idOf(parts)?.let { ShoppingListItemRoute(id = it) }
             else -> null
         }
     }

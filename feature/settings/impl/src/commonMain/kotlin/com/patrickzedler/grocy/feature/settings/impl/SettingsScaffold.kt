@@ -40,7 +40,6 @@ import com.patrickzedler.grocy.core.resources.action_send_feedback
 import com.patrickzedler.grocy.core.resources.action_show_log
 import com.patrickzedler.grocy.core.resources.action_show_logcat
 import com.patrickzedler.grocy.core.resources.ic_rounded_more_vert
-import com.patrickzedler.grocy.core.resources.title_about
 import com.patrickzedler.grocy.core.resources.title_help
 import com.patrickzedler.grocy.core.ui.AppDialog
 import com.patrickzedler.grocy.core.ui.AppDialogHost
@@ -55,7 +54,6 @@ internal class SettingsMenuViewModel(unlockRepository: UnlockRepository) : ViewM
 
 /** What the overflow menu of every settings screen leads to. */
 internal class SettingsMenuActions(
-    val onAboutClick: () -> Unit,
     val onLogClick: () -> Unit,
     /** Names the log entry: logcat on Android, the app's own log in browsers. */
     val logSource: LogSource,
@@ -63,7 +61,7 @@ internal class SettingsMenuActions(
 
 /**
  * A settings screen: [SegmentedListScreen] with back button and the same overflow menu
- * everywhere (About, Help, Send feedback, Show logcat), including its dialogs. As [pane] of the
+ * everywhere (Help, Send feedback, Show logcat), including its dialogs. As [pane] of the
  * settings' list-detail layout a page beside the categories has neither: the categories' bar
  * has both. A page opened from such a page keeps its back button ([hasBackButton]).
  */
@@ -175,21 +173,12 @@ private fun SettingsMenu(
         ) {
             val groupCount = 2
             // With a second group the ripples of the first one only look connected to it like this
-            val firstGroupItemCount = 4
+            val firstGroupItemCount = 3
 
             DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = groupCount)) {
                 SettingsMenuItem(
-                    text = stringResource(Res.string.title_about),
-                    index = 0,
-                    count = firstGroupItemCount,
-                    onClick = {
-                        showMenu = false
-                        menuActions.onAboutClick()
-                    },
-                )
-                SettingsMenuItem(
                     text = stringResource(Res.string.title_help),
-                    index = 1,
+                    index = 0,
                     count = firstGroupItemCount,
                     onClick = {
                         showMenu = false
@@ -198,7 +187,7 @@ private fun SettingsMenu(
                 )
                 SettingsMenuItem(
                     text = stringResource(Res.string.action_send_feedback),
-                    index = 2,
+                    index = 1,
                     count = firstGroupItemCount,
                     onClick = {
                         showMenu = false

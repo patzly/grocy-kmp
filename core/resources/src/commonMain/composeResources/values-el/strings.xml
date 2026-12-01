@@ -6,6 +6,8 @@
   <string name="title_about">Σχετικά</string>
   <string name="title_feedback">Σχόλια</string>
   <string name="title_help">Βοήθεια</string>
+  <string name="field_help">Βοήθεια: %1$s</string>
+  <string name="help_term">%1$s: %2$s</string>
   <string name="title_licenses">Άδειες ανοιχτού κώδικα</string>
   <string name="title_logcat">Logcat</string>
   <string name="title_log">Αρχείο καταγραφής</string>
@@ -13,6 +15,11 @@
 
   <!-- Dialogs -->
   <string name="dialog_pane_title">Παράθυρο διαλόγου</string>
+  <string name="split_handle">Λαβή μεταφοράς ανάμεσα στις στήλες</string>
+  <string name="split_state">Τρέχων διαχωρισμός, πρώτη στήλη %1$d τοις εκατό</string>
+  <string name="split_action">Αλλαγή διαχωρισμού σε %1$d τοις εκατό</string>
+  <string name="fab_menu_expanded">Αναπτυγμένο</string>
+  <string name="fab_menu_collapsed">Συμπτυγμένο</string>
 
   <!-- Common actions -->
   <string name="action_back">Πίσω</string>
@@ -395,10 +402,6 @@
   <string name="spendings_chart_description">Γράφημα πίτας των δαπανών, σύνολο %1$s</string>
   <string name="location_sheet_only_in_stock">Εμφάνιση μόνο προϊόντων σε απόθεμα</string>
   <string name="stock_overview_scan">Σάρωση</string>
-  <string name="stock_scan_code">Γραμμωτός κώδικας, grocycode ή όνομα προϊόντος</string>
-  <string name="stock_scan_unknown">Άγνωστος κωδικός</string>
-  <string name="stock_scan_stock_amount">Ποσότητα αποθέματος: %1$s</string>
-  <string name="stock_scan_choose">Τι θέλετε να καταχωρίσετε;</string>
   <string name="stock_overview_not_fresh">Όχι φρέσκα</string>
   <string name="stock_overview_below_min_stock">Κάτω από την ελάχ. ποσότητα αποθέματος</string>
   <string name="stock_overview_in_stock">Σε απόθεμα</string>
@@ -997,7 +1000,6 @@
   <string name="shopping_list_adding_item">Προσθήκη στοιχείου λίστας αγορών %1$s από %2$s</string>
   <string name="shopping_list_add_item">Πρόσθεσε είδος</string>
   <string name="shopping_list_group_done">Ολοκληρώθηκε</string>
-  <string name="shopping_list_item_not_booked">Το %1$s δεν προστέθηκε στο απόθεμα. Παράλειψη και συνέχεια με το επόμενο είδος ή ακύρωση;</string>
   <string name="booking_shopping_list_hint">Ελέγξτε τα στοιχεία και επιβεβαιώστε την αγορά. Στη συνέχεια το είδος αφαιρείται από τη λίστα με τα ψώνια.</string>
   <string name="shopping_mode">Λειτουργία αγορών</string>
   <string name="shopping_list_unknown_as_note">Αποθήκευση άγνωστων προϊόντων ως σημειώσεων</string>

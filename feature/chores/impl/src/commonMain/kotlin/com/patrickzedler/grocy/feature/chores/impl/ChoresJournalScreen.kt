@@ -108,6 +108,7 @@ import org.jetbrains.compose.resources.stringResource
  * Grocy's "Chores journal": its filters and table options as chips, each execution with Grocy's
  * "Undo chore execution"; skipped ones say so, late ones are red and undone ones muted like
  * Grocy's rows. A tap opens the chore's overview as dialog.
+ * [hasBackButton]: beside the list only where it lies on the overview it came from.
  */
 @Composable
 internal fun ChoresJournalScreen(
@@ -118,6 +119,7 @@ internal fun ChoresJournalScreen(
     overview: ChoreOverviewViewModel,
     onEditClick: (choreId: Int) -> Unit,
     modifier: Modifier = Modifier,
+    hasBackButton: Boolean = !isBesideList,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -161,7 +163,8 @@ internal fun ChoresJournalScreen(
     SegmentedListScreen(
         title = stringResource(Res.string.chores_journal_title),
         modifier = modifier,
-        navigationIcon = { if (!isBesideList) NavigateBackButton(onClick = onBackClick) },
+        // Beside the list only on the overview it came from, which back returns to
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
         actions = listOf(
             AppBarAction { actionModifier, interactionSource ->
                 AppBarIconButton(

@@ -5,11 +5,11 @@ Grocy's chores overview (`/choresoverview`), chore tracking (`/choretracking`) a
 list stay in `feature:masterdata`, the chores settings in `feature:settings`.
 
 - Routes (`feature:chores:api`): `ChoresOverviewRoute` is the list pane of a list-detail scene of
-  its own (scene key "chores"), `ChoreTrackingRoute(choreId, inList)` and
+  its own (scene key "chores"), `ChoreTrackingRoute(choreId)` and
   `ChoresJournalRoute(choreId)` its details. The start screen opens the overview from its section
   and the tracking from the section's only button (`docs/features/start-screen.md`): in wide
-  windows the overview with the tracking beside it, in narrow ones the tracking alone
-  (`inList = false`), which stays a screen of its own when the window grows. The overview's
+  windows the overview with the tracking beside it, in narrow ones the tracking alone, beside the
+  start screen once the window grows. The overview's
   placeholder is `chores_detail_hint`. The chore form and the settings are scenes of their own.
 - Data (`ChoresRepository`, database version 11): `chores_current` (`/chores`, Grocy's view with
   everything the server computes: next execution, assignment, rescheduled, reassigned; chores

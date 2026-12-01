@@ -187,7 +187,7 @@ private fun LazyListScope.stockSettings(
         )
         SwitchItem(
             label = Res.string.stock_settings_show_all_out_of_stock,
-            hint = Res.string.stock_settings_show_all_out_of_stock_hint,
+            help = Res.string.stock_settings_show_all_out_of_stock_hint,
             setting = StockSwitchSetting.SHOW_ALL_OUT_OF_STOCK,
             form = form,
             viewModel = viewModel,
@@ -206,7 +206,7 @@ private fun LazyListScope.stockSettings(
         )
         SwitchItem(
             label = Res.string.stock_settings_show_purchased_date,
-            hint = Res.string.stock_settings_show_purchased_date_hint,
+            help = Res.string.stock_settings_show_purchased_date_hint,
             setting = StockSwitchSetting.SHOW_PURCHASED_DATE,
             form = form,
             viewModel = viewModel,
@@ -269,7 +269,7 @@ private fun LazyListScope.stockSettings(
             )
             SwitchItem(
                 label = Res.string.stock_settings_auto_decimal_separator,
-                hint = Res.string.stock_settings_auto_decimal_separator_hint,
+                help = Res.string.stock_settings_auto_decimal_separator_hint,
                 setting = StockSwitchSetting.AUTO_DECIMAL_SEPARATOR,
                 form = form,
                 viewModel = viewModel,
@@ -329,11 +329,11 @@ private fun SwitchItem(
     viewModel: StockSettingsViewModel,
     index: Int,
     count: Int,
-    hint: StringResource? = null,
+    help: StringResource? = null,
 ) {
     SegmentedSwitchItem(
         headline = stringResource(label),
-        supporting = hint?.let { stringResource(it) },
+        help = help?.let { stringResource(it) },
         checked = form.switches[setting] == true,
         onCheckedChange = { viewModel.setSwitch(setting, it) },
         index = index,

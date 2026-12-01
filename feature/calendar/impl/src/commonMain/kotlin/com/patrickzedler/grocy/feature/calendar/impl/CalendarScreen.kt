@@ -54,6 +54,7 @@ import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarMenu
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -103,7 +104,8 @@ import org.jetbrains.compose.resources.stringResource
  * through their periods, by swiping or the toolbar's arrows; what heads them stays while below it
  * scrolls. Changing the view moves what both show (events, days) into its new place. Grocy's
  * events have no duration, so all of them are chips like Google's tasks. A tap on an event opens
- * what it is about, a product's overview over the calendar.
+ * what it is about, a product's overview over the calendar. Beside a list it fills the detail
+ * [pane], with a back button only where [hasBackButton].
  */
 @Composable
 internal fun CalendarScreen(
@@ -113,6 +115,8 @@ internal fun CalendarScreen(
     onEventClick: (CalendarEvent) -> Unit,
     menuItems: List<AppBarMenuItem>,
     onBackClick: () -> Unit,
+    pane: ScreenPane? = null,
+    hasBackButton: Boolean = true,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -185,7 +189,7 @@ internal fun CalendarScreen(
     SegmentedListScreen(
         title = stringResource(Res.string.calendar_title),
         subtitle = current?.let { periodSubtitle(it, view, listRows, listState) },
-        navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
         actionMenuItems = listOf(
             AppBarMenuItem(
                 text = stringResource(Res.string.calendar_share),
@@ -196,6 +200,7 @@ internal fun CalendarScreen(
             },
         ),
         menuItems = menuItems,
+        pane = pane,
         listState = listState,
         snackbarHostState = snackbarHostState,
         isRefreshing = refresh.isRefreshing,

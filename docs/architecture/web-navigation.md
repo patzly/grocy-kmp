@@ -10,25 +10,38 @@ Entry decorators, the navigationevent version and the browser history of the web
   of the other platforms): older versions crashed when a popup (an item's menu) closed during a
   predictive back gesture; `NavigationEventVersionTest` guards it.
 - Web: `BrowserHistoryInput` (a `NavigationEventInput`, installed by `GrocyNavDisplay` through
-  `BrowserBackIntegration`) mirrors the back stack into the browser history, one entry per
-  screen (`SceneInfo`) plus one for an open dialog or popup. Browser back and the Android back
-  gesture of the installed web app therefore go back inside the app and only leave it from the
-  first screen. Forward moves are reverted. Every entry stores `{ index, stack }` (the back stack
-  as JSON, `BackStackCodec`) and the URL shows the screen as hash: the route's `@SerialName` is
-  its path, its arguments not at their default the query (`#/settings/general`,
+  `BrowserBackIntegration`) mirrors the app's back stack (not Navigation 3's scenes, which do
+  not tell list-detail steps apart and change with the window's width) into the browser
+  history. Every entry stores `{ index, stack, trail }`: the back stack as JSON
+  (`BackStackCodec`) and the back stack sizes of all entries of the app up to it (`-1` for a
+  dialog's entry); the URL shows the screen as hash: the route's `@SerialName` is its path, its
+  arguments not at their default the query (`#/settings/general`,
   `#/masterdata/product?productId=5`, the first screen keeps the plain address;
-  `RouteSerializersTest` checks paths are URL-like and unique). A reload restores the entry's back stack
-  (`rememberNavigator`, only if it starts with the start route of the current login state) and
-  stays on its entry, whose index stays until the app's history says where it is (the back
-  stack's size does not tell, a two-pane scene shows two entries; guessing from it went back
-  past the app's first entry and left the page); on a dialog's entry it returns to the screen below. A pasted URL without
-  stored back stack starts on the first screen. When the first screen changes in place (login),
-  no handler reports it, so `onBackStackChanged` rewrites the entry; so does a page replaced
-  inside a scene of several entries (Consume taking the stock overview's place beside the start
-  screen), whose place in the dispatcher's history stays: two frames after the change, unless
-  the dispatcher reported a move meanwhile, so a navigation never writes into the previous
-  entry. A back the
-  browser animated itself (`hasUAVisualTransition`) skips the app's pop transition. Browsers
-  expose no gesture progress, so the web cannot run Compose's predictive back animation.
+  `RouteSerializersTest` checks paths are URL-like and unique). The rules, the same in every
+  window size:
+  - A back stack that grows (one screen or several at once) pushes one entry; a change that
+    keeps the number of screens (another detail beside its list, the first screen after login,
+    a page replaced beside the start screen) rewrites the current entry, so back never walks
+    through details looked at before.
+  - Back in the app (its back arrows, a form closing after saving) moves the browser back to
+    the entry with as many screens; the entries after it stay for the forward button.
+  - Browser back by one entry is the system back: the input hands it to the dispatcher, so the
+    app does what Android's back gesture does (closes a dialog first, asks about unsaved
+    changes, Material's list-detail scene leaves list and detail together). Where the app is
+    two frames later decides the entry: rewritten, or pushed again when the app stayed.
+  - Browser forward and jumps of several entries show the back stack their entry stored
+    (`Navigator.restore`, the common start stays); entries of another login state are refused.
+    A dialog's entry reached by forward becomes its screen's, a dialog cannot open again.
+  - An open dialog or popup (the dispatcher's current info is no `SceneInfo`, looked at one
+    frame later because replaced screens briefly look like dialogs) gets an entry of its own,
+    so back closes it first; closed in the app, the browser goes back from it.
+  A reload restores the entry's back stack (`rememberNavigator`, only if it starts with the
+  start route of the current login state) and stays on its entry; on a dialog's entry it
+  returns to the screen below, a back stack the app could not restore returns to the entry of
+  as many screens. Browsers move asynchronously: the input queues its pushes, rewrites and
+  moves and waits for each move's arrival (one second at most, a move past the end is ignored
+  silently); a move of the user meanwhile cancels the rest. A back the browser animated itself
+  (`hasUAVisualTransition`) skips the app's pop transition. Browsers expose no gesture
+  progress, so the web cannot run Compose's predictive back animation.
   From `beforeunload` until the next `pageshow` `WindowBrowserHistory` moves nothing: closing a
   dialog while the page reloads (language change) would otherwise cancel the reload.

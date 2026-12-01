@@ -252,7 +252,7 @@ internal fun ChoreScreen(
                         withTime = !form.trackDateOnly,
                         state = form.startDate,
                         label = stringResource(Res.string.chore_start_date),
-                        hint = stringResource(Res.string.chore_start_date_hint),
+                        help = stringResource(Res.string.chore_start_date_hint),
                         error = fieldErrorText(
                             errors[ObjectField.START_DATE],
                             Res.string.chore_start_date_required,
@@ -264,7 +264,7 @@ internal fun ChoreScreen(
                 { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.chore_track_date_only),
-                        supporting = stringResource(Res.string.chore_track_date_only_hint),
+                        help = stringResource(Res.string.chore_track_date_only_hint),
                         checked = form.trackDateOnly,
                         onCheckedChange = { form.trackDateOnly = it },
                         index = index,
@@ -274,7 +274,7 @@ internal fun ChoreScreen(
                 { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.chore_rollover),
-                        supporting = stringResource(Res.string.chore_rollover_hint),
+                        help = stringResource(Res.string.chore_rollover_hint),
                         checked = form.rollover,
                         onCheckedChange = { form.rollover = it },
                         index = index,

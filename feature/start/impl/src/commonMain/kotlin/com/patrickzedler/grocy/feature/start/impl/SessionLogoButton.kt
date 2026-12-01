@@ -1,6 +1,8 @@
 package com.patrickzedler.grocy.feature.start.impl
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
@@ -69,6 +71,13 @@ internal fun swipeCommits(offset: Float, distance: Float): Boolean =
     distance > 0f && offset >= distance * SWIPE_COMMIT_FRACTION
 
 /**
+ * How long the logo and the profile circle crossfade: as fast as the ripple's hover and press
+ * layer while the circle [appearing], so both come at once, and as slow as that layer leaves.
+ */
+internal fun profileFadeMillis(appearing: Boolean): Int =
+    if (appearing) PROFILE_APPEAR_MILLIS else PROFILE_DISAPPEAR_MILLIS
+
+/**
  * The logo of the start screen, which turns into the profile circle of [session] while pressed,
  * hovered with a mouse and while its dialog is open ([isDialogOpen]). A tap opens the dialog
  * ([onClick]) once the circle is there. Like the account particle of Google's apps a swipe down
@@ -96,8 +105,6 @@ internal fun SessionLogoButton(
     val offset = remember { Animatable(0f) }
     val distance = with(LocalDensity.current) { SwipeDistance.toPx() }
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    // A quick crossfade in place, the logo and the circle never grow or shrink
-    val fade = tween<Float>(durationMillis = FADE_MILLIS)
     val currentNext by rememberUpdatedState(next)
     val currentOnSwipeTo by rememberUpdatedState(onSwipeTo)
 
@@ -115,10 +122,14 @@ internal fun SessionLogoButton(
     val showsProfile = session != null &&
         (isPressed || isHovered || isDialogOpen || isDragging || isHolding)
     val transition = updateTransition(showsProfile, label = "profile")
-    val logoAlpha by transition.animateFloat({ fade }, label = "logo alpha") {
+    // A crossfade in place, the logo and the circle never grow or shrink
+    val fade: @Composable Transition.Segment<Boolean>.() -> FiniteAnimationSpec<Float> = {
+        tween(durationMillis = profileFadeMillis(appearing = targetState))
+    }
+    val logoAlpha by transition.animateFloat(fade, label = "logo alpha") {
         if (it) 0f else 1f
     }
-    val profileAlpha by transition.animateFloat({ fade }, label = "profile alpha") {
+    val profileAlpha by transition.animateFloat(fade, label = "profile alpha") {
         if (it) 1f else 0f
     }
 
@@ -239,7 +250,10 @@ internal fun SessionLogoButton(
 
 private const val SWIPE_RESISTANCE = 0.6f
 private const val SWIPE_COMMIT_FRACTION = 0.5f
-private const val FADE_MILLIS = 150
+
+// Material's ripple state layer: 15 ms in, 150 ms out
+private const val PROFILE_APPEAR_MILLIS = 15
+private const val PROFILE_DISAPPEAR_MILLIS = 150
 
 private const val PROFILE_HOLD_MILLIS = 1_400L
 

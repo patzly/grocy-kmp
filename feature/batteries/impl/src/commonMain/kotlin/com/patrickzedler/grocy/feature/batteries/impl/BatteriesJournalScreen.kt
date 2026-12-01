@@ -97,6 +97,7 @@ import org.jetbrains.compose.resources.stringResource
  * Grocy's "Batteries journal": its filters and table options as chips, each charge cycle with
  * Grocy's "Undo charge cycle"; undone ones muted like Grocy's rows. A tap opens the battery's
  * overview as dialog.
+ * [hasBackButton]: beside the list only where it lies on the overview it came from.
  */
 @Composable
 internal fun BatteriesJournalScreen(
@@ -107,6 +108,7 @@ internal fun BatteriesJournalScreen(
     overview: BatteryOverviewViewModel,
     onEditClick: (batteryId: Int) -> Unit,
     modifier: Modifier = Modifier,
+    hasBackButton: Boolean = !isBesideList,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -150,7 +152,8 @@ internal fun BatteriesJournalScreen(
     SegmentedListScreen(
         title = stringResource(Res.string.batteries_journal_title),
         modifier = modifier,
-        navigationIcon = { if (!isBesideList) NavigateBackButton(onClick = onBackClick) },
+        // Beside the list only on the overview it came from, which back returns to
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
         actions = listOf(
             AppBarAction { actionModifier, interactionSource ->
                 AppBarIconButton(

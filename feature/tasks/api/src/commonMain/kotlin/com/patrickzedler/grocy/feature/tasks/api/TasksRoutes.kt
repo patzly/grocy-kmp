@@ -14,15 +14,12 @@ import kotlinx.serialization.modules.polymorphic
 data object TasksRoute : Route
 
 /**
- * Grocy's form of task [id], of a new task without one. [inList]: beside the tasks where the
- * window is wide enough; without, a screen of its own, e.g. what the start screen opens in narrow
- * windows.
+ * Grocy's form of task [id], of a new task without one.
  */
 @Serializable
 @SerialName("task")
 data class TaskRoute(
     val id: Int? = null,
-    val inList: Boolean = true,
 ) : DetailRoute
 
 val tasksRouteSerializers = SerializersModule {

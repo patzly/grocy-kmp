@@ -1,10 +1,14 @@
 package com.patrickzedler.grocy.feature.stock.impl.booking
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -20,8 +24,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +49,8 @@ import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
+import com.patrickzedler.grocy.core.design.component.clickCursor
+import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
@@ -153,6 +161,7 @@ import com.patrickzedler.grocy.core.resources.product_stock_label_single
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.resources.shopping_list_add_to_stock
 import com.patrickzedler.grocy.core.resources.shopping_list_adding_item
+import com.patrickzedler.grocy.core.resources.shopping_list_skip
 import com.patrickzedler.grocy.core.resources.stock_booking_failed
 import com.patrickzedler.grocy.core.resources.stock_entry_opened
 import com.patrickzedler.grocy.core.resources.stock_entry_spoiled
@@ -169,7 +178,9 @@ import org.jetbrains.compose.resources.stringResource
  * One of Grocy's stock pages: the form in Grocy's field order as segmented groups, the product
  * chosen by name, barcode or grocycode (typed or scanned), the booking as FAB and its message
  * with "Undo" as snackbar. [actions] show the chosen product's overview like Grocy's card.
- * [pane] while it shows beside the start screen.
+ * [pane] while it shows beside the start screen or the shopping list, without back button
+ * unless it lies on the page it came from ([hasBackButton]). [onSkip] is Grocy's "Skip"
+ * of "Add all list items to stock": the item stays on the list, the next one's purchase opens.
  */
 @Composable
 internal fun BookingScreen(
@@ -181,6 +192,8 @@ internal fun BookingScreen(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     pane: ScreenPane? = null,
+    hasBackButton: Boolean = pane == null,
+    onSkip: (() -> Unit)? = null,
 ) {
     val options by viewModel.options.collectAsStateWithLifecycle()
     val form = viewModel.form
@@ -206,7 +219,7 @@ internal fun BookingScreen(
             title = stringResource(kind.title),
             modifier = modifier,
             // Beside the start screen it needs no back button of its own
-            navigationIcon = { if (pane == null) NavigateBackButton(onClick = onBackClick) },
+            navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
             menuItems = menuItems,
             pane = pane,
             listState = listState,
@@ -247,7 +260,7 @@ internal fun BookingScreen(
             },
         ) {
             if (currentOptions == null) return@SegmentedListScreen
-            bookingForm(viewModel = viewModel, options = currentOptions)
+            bookingForm(viewModel = viewModel, options = currentOptions, onSkip = onSkip)
         }
 
     }
@@ -263,7 +276,7 @@ internal fun BookingScreen(
 
 /** Grocy's "Create or assign product" of the page's product field. */
 @Composable
-internal fun BookingUnknownProductDialog(
+private fun BookingUnknownProductDialog(
     viewModel: BookingViewModel,
     options: BookingOptions?,
     onOpenProduct: (ProductFormRequest) -> Unit,
@@ -281,26 +294,23 @@ internal fun BookingUnknownProductDialog(
 }
 
 /**
- * The page's form in Grocy's field order. [showsScanMode] and [showsProductPicker] leave out
- * Grocy's scan mode and the product field where a page chose the product already (the scan
- * page, which shows it above).
+ * The page's form in Grocy's field order. [onSkip] skips the shopping list item of the purchase.
  */
-internal fun LazyListScope.bookingForm(
+private fun LazyListScope.bookingForm(
     viewModel: BookingViewModel,
     options: BookingOptions,
-    showsScanMode: Boolean = true,
-    showsProductPicker: Boolean = true,
+    onSkip: (() -> Unit)? = null,
 ) {
     val kind = viewModel.kind
     val form = viewModel.form
     viewModel.shoppingListItem?.let { item ->
-        segmentedGroup(key = "shopping-list-item") { ShoppingListItemHint(item) }
+        segmentedGroup(key = "shopping-list-item") { ShoppingListItemHint(item, onSkip) }
     }
-    if (showsScanMode && (kind == BookingKind.PURCHASE || kind == BookingKind.CONSUME)) {
+    if (kind == BookingKind.PURCHASE || kind == BookingKind.CONSUME) {
         segmentedGroup(key = "scan-mode") {
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.booking_scan_mode),
-                supporting = stringResource(Res.string.booking_scan_mode_hint),
+                help = stringResource(Res.string.booking_scan_mode_hint),
                 checked = viewModel.isScanMode(options),
                 onCheckedChange = viewModel::setScanMode,
                 index = 0,
@@ -310,7 +320,7 @@ internal fun LazyListScope.bookingForm(
     }
     segmentedGroup(key = "product") {
         GroupItems(
-            productItem(viewModel, options).takeIf { showsProductPicker },
+            productItem(viewModel, options),
             exactAmountItem(viewModel),
             amountItem(viewModel, options),
             unitItem(viewModel),
@@ -379,8 +389,8 @@ private fun productItem(
         onSelectedIdChange = viewModel::selectProduct,
         onUnmatchedChange = { form.isProductUnmatched = it },
         hint = viewModel.unknownProduct.pendingBarcode
-            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
-            ?: stringResource(Res.string.product_picker_workflow_hint),
+            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
+        help = stringResource(Res.string.product_picker_workflow_hint),
         error = when {
             viewModel.unknownProduct.isNotOffered ->
                 stringResource(Res.string.booking_not_in_stock)
@@ -587,7 +597,7 @@ private fun toLocationItem(viewModel: BookingViewModel, options: BookingOptions)
 private fun specificEntrySwitchItem(viewModel: BookingViewModel): GroupItem = { index, count ->
     SegmentedSwitchItem(
         headline = stringResource(Res.string.booking_use_specific_entry),
-        supporting = stringResource(Res.string.booking_use_specific_entry_hint),
+        help = stringResource(Res.string.booking_use_specific_entry_hint),
         checked = viewModel.form.useSpecificEntry,
         onCheckedChange = viewModel::setUseSpecificEntry,
         enabled = viewModel.form.context is ProductContext.Ready,
@@ -671,7 +681,7 @@ private fun recipeItem(viewModel: BookingViewModel, options: BookingOptions): Gr
             selectedId = form.recipeId,
             onSelectedIdChange = { form.recipeId = it },
             onUnmatchedChange = { form.isRecipeUnmatched = it },
-            hint = stringResource(Res.string.booking_recipe_hint),
+            help = stringResource(Res.string.booking_recipe_hint),
             optional = true,
             index = index,
             count = count,
@@ -848,12 +858,14 @@ private fun locationItem(viewModel: BookingViewModel, options: BookingOptions): 
 /**
  * What a purchase from the shopping list does: Grocy's "Adding shopping list item 1 of 4" (or
  * "Add this item to stock" for one item) and that booking it removes the item from the list.
- * Not clickable, in the secondary container colors, so it reads as note and not as setting.
+ * Not clickable, in the secondary container colors, so it reads as note and not as setting;
+ * [onSkip] adds Grocy's "Skip" at its bottom end.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ShoppingListItemHint(item: ShoppingListItemPurchase) {
+private fun ShoppingListItemHint(item: ShoppingListItemPurchase, onSkip: (() -> Unit)?) {
     val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    val haptic = LocalHapticFeedback.current
     ListItem(
         modifier = Modifier.fillMaxWidth(),
         leadingContent = {
@@ -864,7 +876,30 @@ private fun ShoppingListItemHint(item: ShoppingListItemPurchase) {
                 )
             }
         },
-        supportingContent = { Text(stringResource(Res.string.booking_shopping_list_hint)) },
+        supportingContent = {
+            Column {
+                Text(stringResource(Res.string.booking_shopping_list_hint))
+                if (onSkip != null) {
+                    Button(
+                        onClick = {
+                            haptic.confirm()
+                            onSkip()
+                        },
+                        modifier = Modifier
+                            .align(Alignment.End)
+                            .padding(top = 12.dp)
+                            .clickCursor(),
+                        shapes = ButtonDefaults.shapes(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary,
+                        ),
+                    ) {
+                        Text(stringResource(Res.string.shopping_list_skip))
+                    }
+                }
+            }
+        },
         shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
         colors = ListItemDefaults.segmentedColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -931,19 +966,14 @@ private suspend fun noteText(note: BookingNote): String = when (note) {
     BookingNote.Thawed -> getString(Res.string.booking_thawed)
 }
 
-/**
- * Shows the page's messages: bookings with "Undo" and Grocy's warnings, errors. [onBooked]
- * learns of every booking, before its message.
- */
+/** Shows the page's messages: bookings with "Undo" and Grocy's warnings, errors. */
 @Composable
-internal fun BookingEvents(
+private fun BookingEvents(
     viewModel: BookingViewModel,
     snackbarHostState: SnackbarHostState,
     onOpenProduct: (ProductFormRequest) -> Unit,
     onDone: () -> Unit,
-    onBooked: () -> Unit = {},
 ) {
-    val currentOnBooked by rememberUpdatedState(onBooked)
     val language = LocalLocale.current.toLanguageTag()
     LaunchedEffect(viewModel) {
         var shown: Job? = null
@@ -955,7 +985,6 @@ internal fun BookingEvents(
                 return@collect
             }
             shown?.cancel()
-            if (event is BookingEvent.Booked || event is BookingEvent.Opened) currentOnBooked()
             val decimals = viewModel.options.value?.settings?.stockDecimalPlacesAmounts ?: 4
             fun amount(value: Double, unit: QuantityUnit?) =
                 amountText(value, unit, decimals, language)

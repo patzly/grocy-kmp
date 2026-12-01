@@ -23,7 +23,6 @@ import com.patrickzedler.grocy.feature.stock.api.PurchaseRoute
 import com.patrickzedler.grocy.feature.stock.api.StockEntriesRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalRoute
 import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
-import com.patrickzedler.grocy.feature.stock.api.StockScanRoute
 import com.patrickzedler.grocy.feature.stock.api.StockSpendingsRoute
 import com.patrickzedler.grocy.feature.stock.api.TransferRoute
 import com.patrickzedler.grocy.feature.tasks.api.TaskRoute
@@ -40,7 +39,7 @@ internal object DeepLinks {
 
     /** Every page a link opens, for the documentation and its test. */
     val pages: List<String> = listOf(
-        "start", "stockOverview", "scan", "purchase", "consume", "transfer", "inventory",
+        "start", "stockOverview", "purchase", "consume", "transfer", "inventory",
         "stockEntries", "stockJournal", "locationContentSheet", "spendings", "shoppingList",
         "shoppingMode", "recipes", "recipe", "mealPlan", "chores", "choreTracking", "tasks",
         "task", "batteries", "batteryTracking", "equipment", "calendar", "settings",
@@ -61,7 +60,6 @@ internal object DeepLinks {
     private fun Ids.routeOf(page: String): Route? = when (page) {
         "start" -> StartRoute
         "stockoverview" -> StockOverviewRoute
-        "scan" -> StockScanRoute
         "purchase" -> PurchaseRoute(productId = id(PRODUCT))
         "consume" -> ConsumeRoute(productId = id(PRODUCT))
         "transfer" -> TransferRoute(productId = id(PRODUCT))
@@ -76,13 +74,13 @@ internal object DeepLinks {
         "recipe" -> id(ID)?.let(::RecipeRoute)
         "mealplan" -> MealPlanRoute()
         "chores" -> ChoresOverviewRoute
-        // On its own, so back returns to where the link was opened
-        "choretracking" -> ChoreTrackingRoute(id(CHORE), inList = false)
+        // Beside the list open at the moment, so back returns to where the link was opened
+        "choretracking" -> ChoreTrackingRoute(id(CHORE))
         "tasks" -> TasksRoute
-        "task" -> TaskRoute(id(ID), inList = false)
+        "task" -> TaskRoute(id(ID))
         "batteries" -> BatteriesOverviewRoute
-        "batterytracking" -> BatteryTrackingRoute(id(BATTERY), inList = false)
-        "equipment" -> id(ID)?.let { EquipmentDetailRoute(it, inList = false) } ?: EquipmentRoute
+        "batterytracking" -> BatteryTrackingRoute(id(BATTERY))
+        "equipment" -> id(ID)?.let { EquipmentDetailRoute(it) } ?: EquipmentRoute
         "calendar" -> CalendarRoute()
         "settings" -> SettingsRoute
         else -> null

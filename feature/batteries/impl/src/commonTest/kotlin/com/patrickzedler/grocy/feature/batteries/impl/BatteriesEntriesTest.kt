@@ -24,7 +24,6 @@ class BatteriesEntriesTest {
         assertTrue(isInBatteriesScene(BatteriesOverviewRoute))
         assertTrue(isInBatteriesScene(BatteriesJournalRoute()))
         assertTrue(isInBatteriesScene(BatteryTrackingRoute()))
-        assertFalse(isInBatteriesScene(BatteryTrackingRoute(inList = false)))
         assertFalse(isInBatteriesScene(BatteryRoute(1)))
     }
 }

@@ -123,15 +123,19 @@ fun smallIconButtonSize(width: IconButtonWidthOption = IconButtonWidthOption.Uni
  * Several actions at the end of a text field, spaced by the rules of a button group of narrow
  * icon buttons: [ButtonGroupSpacing] between their containers. Material's text fields expect a
  * single trailing icon and no button group, so this is a plain row. Its actions apply
- * [fieldActionSize]; the outer edges keep the room of a single button.
+ * [fieldActionSize]; the outer edges keep the room of a single button. Inside another one (a
+ * field's actions after its [HelpButton]) it only adds its actions to that row.
  */
 @Composable
 fun TextFieldActions(content: @Composable RowScope.() -> Unit) {
+    val isNested = LocalGroupPlace.current == GroupPlace.FieldAction
     CompositionLocalProvider(LocalGroupPlace provides GroupPlace.FieldAction) {
         Row(
-            modifier = Modifier.padding(
-                horizontal = touchTargetRoom(IconButtonWidthOption.Narrow),
-            ),
+            modifier = if (isNested) {
+                Modifier
+            } else {
+                Modifier.padding(horizontal = touchTargetRoom(IconButtonWidthOption.Narrow))
+            },
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupSpacing),
             verticalAlignment = Alignment.CenterVertically,
             content = content,

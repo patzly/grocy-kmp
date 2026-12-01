@@ -5,9 +5,11 @@ Grocy's Purchase, Consume, Transfer and Inventory pages. Moved from CLAUDE.md.
 Stock bookings (`booking/` of `feature:stock`, routes `PurchaseRoute`, `ConsumeRoute`,
 `TransferRoute`, `InventoryRoute` of `feature:stock:api`, `bookingRoute(BookingKind)` for one
 of them, from the start screen's buttons and the product overview's menu):
-- `BookingRoute`s are `DetailRoute`s: with `besideStart` (the start screen's buttons) beside the
-  start screen from Material's expanded width on, in place of the section shown there and
-  without back button (`ScreenPane.Detail`); from elsewhere a screen of its own.
+- `BookingRoute`s are `StockPageRoute`s (`DetailRoute`s without a list of their own): from
+  Material's expanded width on beside the list they were opened from (`master-data.md`), e.g.
+  the start screen's buttons in place of the section shown there without back button, the
+  shopping list's "Add this item to stock", or on top of the page they came from with one
+  (`ScreenPane.Detail`).
 - One `BookingViewModel(kind)` and `BookingScreen` for Grocy's four pages, every field of
   Grocy's form in its order as segmented groups (`BookingForm`), hidden by feature flag and
   user setting like Grocy; the booking is the FAB, "Mark as opened" of the consume page a
@@ -42,7 +44,9 @@ of them, from the start screen's buttons and the product overview's menu):
   Grocy's pages (the server moves them to the new entries), the used barcode gets the typed
   price as last price. The form resets like Grocy's page (each keeps what Grocy keeps).
 - Focus and scanner (`BookingViewModel.scanner`, rules in `docs/focus.md`): each page opens with
-  its scanner or the focus in the product field, as it was used last; a chosen product moves on to
+  its scanner or the focus in the product field, as it was used last, or scanning this time only
+  when opened from the stock overview's scan menu (`BookingRoute.opensScanner`,
+  `ScannerFieldState(opensScanner)`); a chosen product moves on to
   the amount; `keyboardEndField` is the field whose keyboard action books; after a booking the
   page starts over at the top. A code typed into the field (or by a barcode reader, ending with
   Enter) works like a scanned one.
@@ -52,10 +56,12 @@ of them, from the start screen's buttons and the product overview's menu):
 - From a shopping list item (`PurchaseRoute(productId, amount, quId, shoppingListItemId)`) the
   purchase opens with the item's amount in its unit, books itself with
   `shopping_list_to_stock_workflow_auto_submit_when_prefilled` when complete, removes the item
-  (`ShoppingListRepository.deleteItem`) and goes back. A note in `secondaryContainer` at the top
-  (`BookingViewModel.shoppingListItem`) says what happens: Grocy's "Add this item to stock", or
-  "Adding shopping list item %s of %s" for "Add all list items to stock"
-  (`shoppingListPosition`, `shoppingListCount` of the route), and that booking removes the item.
+  (`ShoppingListRepository.deleteItem`) and goes back, or for "Add all list items to stock" on
+  to the next item of `shoppingListQueue` (`docs/features/shopping-list.md`). A note in
+  `secondaryContainer` at the top (`BookingViewModel.shoppingListItem`) says what happens:
+  Grocy's "Add this item to stock", or "Adding shopping list item %s of %s" for "Add all list
+  items to stock" (`shoppingListPosition`, `shoppingListCount` of the route) with Grocy's "Skip"
+  as button at its bottom end, and that booking removes the item.
 - Grocy's "Create or assign product" (`BookingViewModel.unknownProduct`, rules in
   `docs/features/master-data.md`): consume and transfer only assign, like Grocy. A barcode added
   this way is saved with the booking. A purchase updates that barcode; only with "Use amount for

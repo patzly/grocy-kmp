@@ -32,8 +32,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.patrickzedler.grocy.core.data.util.RefreshState
@@ -41,6 +41,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.GroupTitle
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -83,6 +84,7 @@ internal fun ShoppingModeScreen(
     onCloseClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
 ) {
     // What happens on the list needs no notification while the user is looking at it
     LifecycleStartEffect(viewModel) {
@@ -111,6 +113,7 @@ internal fun ShoppingModeScreen(
     SegmentedListScreen(
         title = stringResource(Res.string.shopping_mode),
         modifier = modifier,
+        pane = pane,
         navigationIcon = {
             AppBarIconButton(
                 painter = painterResource(Res.drawable.ic_rounded_close),

@@ -11,6 +11,7 @@ import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConvers
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
@@ -485,5 +486,22 @@ class StockOverviewListTest {
         assertEquals(1, list.groups.size)
         assertNull(list.groups.single().title)
         assertTrue(build(query = "nothing like this").groups.isEmpty())
+    }
+
+    @Test
+    fun theScanMenuOffersEveryBookingInGrocysOrder() {
+        val kinds = scanBookingKinds(ServerConfig(stockLocationTracking = true))
+
+        assertEquals(BookingKind.entries, kinds)
+    }
+
+    @Test
+    fun theScanMenuHasNoTransferWithoutLocations() {
+        val kinds = scanBookingKinds(ServerConfig(stockLocationTracking = false))
+
+        assertEquals(
+            listOf(BookingKind.PURCHASE, BookingKind.CONSUME, BookingKind.INVENTORY),
+            kinds,
+        )
     }
 }

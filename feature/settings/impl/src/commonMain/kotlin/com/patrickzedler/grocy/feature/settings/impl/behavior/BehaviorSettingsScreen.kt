@@ -204,7 +204,6 @@ private fun BehaviorSettingsPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_behavior),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

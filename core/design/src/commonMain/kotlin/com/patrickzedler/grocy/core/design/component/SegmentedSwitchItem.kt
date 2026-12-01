@@ -1,20 +1,24 @@
 package com.patrickzedler.grocy.core.design.component
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 
 /**
  * A segmented item that toggles a setting with a switch at its end; the whole item is the
- * touch target.
+ * touch target. [help] explains it in the tooltip of a [HelpButton] before the switch.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -26,6 +30,7 @@ fun SegmentedSwitchItem(
     count: Int,
     modifier: Modifier = Modifier,
     supporting: String? = null,
+    help: String? = null,
     enabled: Boolean = true,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -48,10 +53,26 @@ fun SegmentedSwitchItem(
         supportingContent = supporting?.let { { Text(it) } },
         trailingContent = {
             LeadingTrailingContentWrapper {
-                Switch(checked = checked, onCheckedChange = null, enabled = enabled)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(HelpSpacing),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // Stays usable while the switch is off limits, it may explain why
+                    if (help != null) {
+                        // As high as the switch, so the item keeps its height and alignment
+                        HelpButton(title = headline, text = help, lineHeight = SwitchHeight)
+                    }
+                    Switch(checked = checked, onCheckedChange = null, enabled = enabled)
+                }
             }
         },
     ) {
         Text(headline)
     }
 }
+
+// What a button group keeps between its containers
+private val HelpSpacing = 12.dp
+
+// Material's switch track
+private val SwitchHeight = 32.dp

@@ -248,6 +248,26 @@ class BookingViewModelTest {
     }
 
     @Test
+    fun openedToScanAKeyboardUserScansEveryBookingWithoutItBeingRemembered() =
+        runTest(dispatcher) {
+            val remembered = mutableListOf<Boolean>()
+            val viewModel = viewModel(
+                BookingKind.CONSUME,
+                scanner = ScannerFieldState(false, { remembered += it }, opensScanner = true),
+            )
+            assertTrue(viewModel.scanner.isOpen)
+
+            viewModel.onScanned("grcy:p:1")
+            advanceUntilIdle()
+            viewModel.scanner.onFocusHandled()
+            viewModel.book()
+            advanceUntilIdle()
+
+            assertTrue(viewModel.scanner.isOpen)
+            assertTrue(remembered.isEmpty())
+        }
+
+    @Test
     fun keyboardUserGoesBackToTheProductFieldAfterBooking() = runTest(dispatcher) {
         val viewModel = viewModel(BookingKind.CONSUME)
         viewModel.scanner.onFocusHandled()

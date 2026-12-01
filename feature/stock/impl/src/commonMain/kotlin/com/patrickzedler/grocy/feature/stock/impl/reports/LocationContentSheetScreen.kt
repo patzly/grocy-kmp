@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
@@ -43,6 +44,7 @@ import org.jetbrains.compose.resources.stringResource
  * Grocy's "Location Content Sheet": a group per location with its products and their amounts,
  * the opened part below; "Show only in stock products" as chip. A tap opens the product
  * overview, like on Grocy's other stock pages.
+ * [pane] while it shows beside the start screen.
  */
 @Composable
 internal fun LocationContentSheetScreen(
@@ -51,6 +53,7 @@ internal fun LocationContentSheetScreen(
     menuItems: List<AppBarMenuItem>,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -67,6 +70,8 @@ internal fun LocationContentSheetScreen(
         title = stringResource(Res.string.stock_report_location_content_sheet),
         modifier = modifier,
         navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        // Opened from the page beside the start screen, back returns to it
+        pane = pane,
         menuItems = menuItems,
         snackbarHostState = snackbarHostState,
         isRefreshing = refresh.showsPullIndicator(state?.hasStock == true),

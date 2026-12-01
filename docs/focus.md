@@ -45,6 +45,10 @@ item, recipe ingredient, meal plan product, barcode dialog, chore and battery tr
   cover the FAB, one tap on which books.
 - Tapping into the field while scanning means "the keyboard": the scanner closes and that is
   remembered.
+- Opened to scan (the stock overview's scan menu, `opensScanner`): the form scans this time
+  whatever was remembered, also after each booking, and its scans change nothing remembered;
+  the next normal opening is as before. Only the user's own choice there (the scanner button,
+  typing in the field) is remembered as usual and ends the scanning.
 - A form opened with its value (a preset product, an edited item) needs neither. It does not
   change what is remembered.
 - A code the page does not offer keeps scanning; a code that needs an answer (Grocy's "Create or
@@ -93,6 +97,8 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 - Enter submits like in Grocy's forms, except where the field uses it itself: a picker takes its
   suggestion first, Enter again submits. In multi-line fields Ctrl or Cmd with Enter submits. All
   of this comes with `RoundedTextField` inside a form.
+- A `HelpButton` shows its tooltip while it has the keyboard's focus, Escape closes it; touch
+  input passes it like every button.
 - Tab reaches every control in order. Never make a control unfocusable to skip it on the way,
   touch input skips buttons by itself (`clickable` is not focusable in touch mode).
 - The search closes with Escape, its keyboard action only closes the keyboard.

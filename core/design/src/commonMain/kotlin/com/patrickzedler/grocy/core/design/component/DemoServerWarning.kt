@@ -21,20 +21,19 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The warning that the app is logged in to Grocy's public demo: everything entered there is
- * public until the daily reset. A group of its own in the error colors, so it cannot be
- * overlooked or taken for a setting; with [onClick] it leads somewhere, e.g. the server
- * settings.
+ * public until the daily reset. A group of its own with its icon and title in the error color,
+ * so it cannot be overlooked or taken for a setting; on the item's surface, since an error
+ * container stands out too little from the background around it. With [onClick] it leads
+ * somewhere, e.g. the server settings.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val contentColor = MaterialTheme.colorScheme.onErrorContainer
+    val error = MaterialTheme.colorScheme.error
     val shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1)
     val colors = ListItemDefaults.segmentedColors(
-        containerColor = MaterialTheme.colorScheme.errorContainer,
-        contentColor = contentColor,
-        leadingContentColor = contentColor,
-        supportingContentColor = contentColor,
+        contentColor = error,
+        leadingContentColor = error,
     )
     val leading = @Composable {
         LeadingTrailingContentWrapper {

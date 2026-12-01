@@ -310,7 +310,7 @@ class ShoppingListViewModelTest {
     }
 
     @Test
-    fun addingAllToStockOpensOnePurchaseAfterTheOther() = runTest(dispatcher) {
+    fun addingAllToStockOpensTheFirstPurchaseWithTheOthersQueued() = runTest(dispatcher) {
         environment.server.respond(
             "/api/objects/shopping_list",
             body = """[{"id":5,"product_id":1,"shopping_list_id":1,"amount":6,"qu_id":2},""" +
@@ -321,38 +321,32 @@ class ShoppingListViewModelTest {
         viewModel.events.test {
             viewModel.addAllToStock()
             advanceUntilIdle()
+
             // Dairy first, then the ungrouped Bread
             val first = assertIs<ShoppingListEvent.OpenPurchase>(awaitItem())
             assertEquals(ShoppingListPurchase(5, 1, 6.0, 2), first.purchase)
-            assertEquals(PurchaseProgress(position = 1, count = 2), first.progress)
-
-            // Booked: the purchase removed the item, the next one opens
-            environment.shoppingListRepository.deleteItem(5)
-            viewModel.onShown()
-            advanceUntilIdle()
-            val second = assertIs<ShoppingListEvent.OpenPurchase>(awaitItem()).purchase
-            assertEquals(ShoppingListPurchase(7, 2, 1.0, 1), second)
-
-            // Left without booking: Grocy's skip or stop
-            viewModel.onShown()
-            advanceUntilIdle()
-            val skipped = assertIs<ShoppingListDialog.StockItemSkipped>(viewModel.dialog)
-            assertEquals(2, skipped.position)
-            assertEquals("Bread", skipped.name)
-            viewModel.skipStockItem()
-            advanceUntilIdle()
-            expectNoEvents()
+            assertEquals(
+                PurchaseProgress(position = 1, count = 2, queue = listOf(7)),
+                first.progress,
+            )
         }
-        assertNull(viewModel.dialog)
     }
 
     @Test
-    fun shownAgainWithoutWorkflowDoesNothing() = runTest(dispatcher) {
+    fun addingOneItemToStockHasNoProgress() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/objects/shopping_list",
+            body = """[{"id":5,"product_id":1,"shopping_list_id":1,"amount":6,"qu_id":2}]""",
+        )
         val viewModel = viewModel()
-
-        viewModel.onShown()
         advanceUntilIdle()
+        val row = viewModel.state.value!!.groups.flatMap { it.rows }.single()
 
-        assertNull(viewModel.dialog)
+        viewModel.events.test {
+            viewModel.addToStock(row)
+            advanceUntilIdle()
+
+            assertNull(assertIs<ShoppingListEvent.OpenPurchase>(awaitItem()).progress)
+        }
     }
 }

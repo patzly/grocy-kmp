@@ -25,10 +25,10 @@ class CalendarEntriesTest {
 
     @Test
     fun eventsOpenWhatTheyAreAbout() {
-        assertEquals(TaskRoute(5, inList = false), routeOf(event(CalendarEventKind.TASK)))
-        assertEquals(ChoreTrackingRoute(5, inList = false), routeOf(event(CalendarEventKind.CHORE)))
+        assertEquals(TaskRoute(5), routeOf(event(CalendarEventKind.TASK)))
+        assertEquals(ChoreTrackingRoute(5), routeOf(event(CalendarEventKind.CHORE)))
         assertEquals(
-            BatteryTrackingRoute(5, inList = false),
+            BatteryTrackingRoute(5),
             routeOf(event(CalendarEventKind.BATTERY)),
         )
         assertEquals(RecipeRoute(5), routeOf(event(CalendarEventKind.MEAL_PLAN_RECIPE)))

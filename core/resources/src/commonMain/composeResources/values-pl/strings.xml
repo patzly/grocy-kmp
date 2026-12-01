@@ -6,6 +6,8 @@
   <string name="title_about">O aplikacji</string>
   <string name="title_feedback">Opinia</string>
   <string name="title_help">Pomoc</string>
+  <string name="field_help">Pomoc: %1$s</string>
+  <string name="help_term">%1$s: %2$s</string>
   <string name="title_licenses">Licencje open source</string>
   <string name="title_logcat">Logcat</string>
   <string name="title_log">Dziennik</string>
@@ -13,6 +15,11 @@
 
   <!-- Dialogs -->
   <string name="dialog_pane_title">Okno dialogowe</string>
+  <string name="split_handle">Uchwyt przeciągania między kolumnami</string>
+  <string name="split_state">Obecny podział, pierwsza kolumna %1$d procent</string>
+  <string name="split_action">Zmień podział na %1$d procent</string>
+  <string name="fab_menu_expanded">Rozwinięte</string>
+  <string name="fab_menu_collapsed">Zwinięte</string>
 
   <!-- Common actions -->
   <string name="action_back">Wstecz</string>
@@ -435,10 +442,6 @@
   <string name="spendings_chart_description">Wykres kołowy wydatków, łącznie %1$s</string>
   <string name="location_sheet_only_in_stock">Pokaż tylko produkty znajdujące sie w inwentarzu</string>
   <string name="stock_overview_scan">Skanuj</string>
-  <string name="stock_scan_code">Kod kreskowy, grocycode lub nazwa produktu</string>
-  <string name="stock_scan_unknown">Nieznany kod</string>
-  <string name="stock_scan_stock_amount">Ilość w zapasie: %1$s</string>
-  <string name="stock_scan_choose">Co chcesz zaksięgować?</string>
   <string name="stock_overview_not_fresh">Nieświeże</string>
   <string name="stock_overview_below_min_stock">Poniżej min. ilości zapasów</string>
   <string name="stock_overview_in_stock">Na stanie</string>
@@ -1053,7 +1056,6 @@
   <string name="shopping_list_adding_item">%2$s - %1$s - dodaję pozycję do listy zakupów</string>
   <string name="shopping_list_add_item">Dodaj pozycję</string>
   <string name="shopping_list_group_done">Zrobione</string>
-  <string name="shopping_list_item_not_booked">%1$s nie zostało dodane do zapasów. Pominąć i przejść do następnej pozycji, czy anulować?</string>
   <string name="booking_shopping_list_hint">Sprawdź dane i potwierdź zakup. Następnie pozycja zostanie usunięta z listy zakupów.</string>
   <string name="shopping_mode">Tryb zakupów</string>
   <string name="shopping_list_unknown_as_note">Zapisuj nieznane produkty jako notatki</string>

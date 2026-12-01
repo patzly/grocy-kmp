@@ -7,17 +7,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
+import com.patrickzedler.grocy.core.forms.rememberPicture
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_image
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.painterResource
 
 /**
@@ -31,16 +28,8 @@ internal fun RecipePicture(
     shape: Shape,
     modifier: Modifier = Modifier,
 ) {
-    val image by produceState<ImageBitmap?>(null, fileName) {
-        value = load(fileName)?.let { bytes ->
-            try {
-                bytes.decodeToImageBitmap()
-            } catch (_: Exception) {
-                // Not an image Compose can show
-                null
-            }
-        }
-    }
+    // Shown before, it comes from memory in the first frame
+    val image = rememberPicture(key = fileName, cacheKey = fileName) { load(fileName) }
 
     Box(
         modifier = modifier

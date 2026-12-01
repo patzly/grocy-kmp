@@ -182,7 +182,7 @@ internal fun SimpleObjectScreen(
                     { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.location_is_freezer),
-                            supporting = stringResource(Res.string.location_is_freezer_hint),
+                            help = stringResource(Res.string.location_is_freezer_hint),
                             checked = form.isFreezer,
                             onCheckedChange = { form.isFreezer = it },
                             index = index,
@@ -210,7 +210,7 @@ internal fun SimpleObjectScreen(
                             state = form.chargeIntervalDays,
                             isLastField = !viewModel.hasUserfields,
                             label = stringResource(Res.string.battery_charge_interval),
-                            hint = stringResource(Res.string.battery_charge_interval_hint),
+                            help = stringResource(Res.string.battery_charge_interval_hint),
                             error = fieldErrorText(errors[ObjectField.CHARGE_INTERVAL]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 0.0),

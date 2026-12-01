@@ -351,7 +351,7 @@ class StartViewModelTest {
             batteryTrackingRoutes(isBesideDetail = true),
         )
         assertEquals(
-            listOf(BatteryTrackingRoute(inList = false)),
+            listOf(BatteryTrackingRoute()),
             batteryTrackingRoutes(isBesideDetail = false),
         )
     }

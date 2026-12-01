@@ -61,7 +61,6 @@ import com.patrickzedler.grocy.feature.stock.api.PurchaseRoute
 import com.patrickzedler.grocy.feature.stock.api.StockEntriesRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalSummaryRoute
-import com.patrickzedler.grocy.feature.stock.api.StockScanRoute
 import com.patrickzedler.grocy.feature.stock.api.StockSpendingsRoute
 import com.patrickzedler.grocy.feature.stock.api.LocationContentSheetRoute
 import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
@@ -105,16 +104,17 @@ class RouteSerializersTest {
         ProductGroupsRoute,
         ProductGroupRoute(id = 3),
         ChoresOverviewRoute,
-        ChoreTrackingRoute(choreId = 3, inList = false),
+        ChoreTrackingRoute(choreId = 3),
         ChoresJournalRoute(choreId = 3),
         BatteriesOverviewRoute,
-        BatteryTrackingRoute(batteryId = 3, inList = false),
+        BatteryTrackingRoute(batteryId = 3),
         BatteriesJournalRoute(batteryId = 3),
         EquipmentRoute,
+        EquipmentDetailRoute(id = 3),
         EquipmentDetailRoute(id = 3, inList = false),
         EquipmentFormRoute(id = 3),
         TasksRoute,
-        TaskRoute(id = 3, inList = false),
+        TaskRoute(id = 3),
         ChoresRoute,
         ChoreRoute(id = 3),
         BatteriesRoute,
@@ -142,17 +142,17 @@ class RouteSerializersTest {
         TransferRoute(productId = 7, locationId = 2, stockId = "abc"),
         InventoryRoute(),
         InventoryRoute(productId = 7),
-        PurchaseRoute(besideStart = true),
-        ConsumeRoute(besideStart = true),
-        TransferRoute(besideStart = true),
-        InventoryRoute(besideStart = true),
+        PurchaseRoute(opensScanner = true),
+        ConsumeRoute(opensScanner = true),
+        TransferRoute(opensScanner = true),
+        InventoryRoute(opensScanner = true),
         ShoppingListRoute(),
         ShoppingModeRoute(listId = 2),
         ShoppingListRoute(listId = 2),
         ShoppingListItemRoute(),
         ShoppingListItemRoute(id = 5),
         ShoppingListItemRoute(listId = 2, productId = 7),
-        ShoppingListItemRoute(listId = 2, inList = false),
+        ShoppingListItemRoute(listId = 2),
         ShoppingListFormRoute(),
         ShoppingListFormRoute(id = 2),
         RecipesRoute(),
@@ -166,7 +166,6 @@ class RouteSerializersTest {
         StockJournalRoute(),
         StockJournalRoute(productId = 7),
         StockJournalSummaryRoute(productId = 7),
-        StockScanRoute,
         LocationContentSheetRoute,
         StockSpendingsRoute,
     )

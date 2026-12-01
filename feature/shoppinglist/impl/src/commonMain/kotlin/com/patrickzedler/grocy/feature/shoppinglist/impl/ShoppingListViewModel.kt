@@ -39,8 +39,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Which item of "Add all list items to stock" a purchase books: [position] of [count]. */
-internal data class PurchaseProgress(val position: Int, val count: Int)
+/**
+ * Which item of "Add all list items to stock" a purchase books: [position] of [count], the items
+ * of [queue] follow.
+ */
+internal data class PurchaseProgress(val position: Int, val count: Int, val queue: List<Int>)
 
 /** What failed, for Grocy's messages. */
 internal enum class ShoppingListAction {
@@ -69,10 +72,6 @@ internal sealed interface ShoppingListDialog {
     data class ClearList(val listId: Int, val name: String?) : ShoppingListDialog
 
     data class DeleteList(val listId: Int, val name: String) : ShoppingListDialog
-
-    /** A purchase of "Add all list items to stock" was left without booking. */
-    data class StockItemSkipped(val position: Int, val count: Int, val name: String) :
-        ShoppingListDialog
 }
 
 /** Grocy's "Notes" of the shown list, edited as plain text. */
@@ -132,9 +131,6 @@ internal class ShoppingListViewModel(
 
     private val eventChannel = Channel<ShoppingListEvent>(Channel.BUFFERED)
     val events: Flow<ShoppingListEvent> = eventChannel.receiveAsFlow()
-
-    /** "Add all list items to stock": the items still to book and where it is. */
-    private var stockWorkflow: StockWorkflow? = null
 
     private val refreshController = RefreshController(viewModelScope) {
         refreshShoppingList(masterData, stock, shoppingLists)
@@ -318,68 +314,23 @@ internal class ShoppingListViewModel(
     /** Grocy's "Add this item to stock": its purchase, whose booking removes the item. */
     fun addToStock(row: ShoppingListRow) {
         val purchase = row.purchase ?: return
-        stockWorkflow = null
         viewModelScope.launch { eventChannel.send(ShoppingListEvent.OpenPurchase(purchase)) }
     }
 
     /**
      * Grocy's "Add all list items to stock": the purchase of every product item shown, one
-     * after the other. The next opens once the previous was booked (its item is gone).
+     * after the other. The purchase opens the next one once it is booked or skipped, leaving it
+     * stops like closing Grocy's dialog.
      */
     fun addAllToStock() {
-        val current = state.value ?: return
-        val purchases = current.purchases
-        if (purchases.isEmpty()) return
-        val names = current.groups.flatMap { it.rows }.associate { it.id to it.title }
-        stockWorkflow = StockWorkflow(purchases, names)
-        openStockItem()
-    }
-
-    /** The list is shown again, e.g. back from a purchase of "Add all list items to stock". */
-    fun onShown() {
-        val workflow = stockWorkflow?.takeIf { it.isAwaitingPurchase } ?: return
-        workflow.isAwaitingPurchase = false
-        viewModelScope.launch {
-            val item = workflow.current
-            val wasBooked = shoppingLists.items.first().none { it.id == item.itemId }
-            if (wasBooked) {
-                nextStockItem()
-            } else {
-                // Left without booking: skip it like Grocy's "Skip", or stop
-                dialog = ShoppingListDialog.StockItemSkipped(
-                    position = workflow.index + 1,
-                    count = workflow.purchases.size,
-                    name = workflow.names[item.itemId].orEmpty(),
-                )
-            }
-        }
-    }
-
-    /** Grocy's "Skip": the item stays on the list, the next one's purchase opens. */
-    fun skipStockItem() {
-        dialog = null
-        nextStockItem()
-    }
-
-    /** Stops "Add all list items to stock", like closing Grocy's dialog. */
-    fun stopStockWorkflow() {
-        dialog = null
-        stockWorkflow = null
-    }
-
-    private fun nextStockItem() {
-        val workflow = stockWorkflow ?: return
-        workflow.index++
-        if (workflow.index < workflow.purchases.size) openStockItem() else stockWorkflow = null
-    }
-
-    private fun openStockItem() {
-        val workflow = stockWorkflow ?: return
-        workflow.isAwaitingPurchase = true
-        viewModelScope.launch {
-            val progress = PurchaseProgress(workflow.index + 1, workflow.purchases.size)
-            eventChannel.send(ShoppingListEvent.OpenPurchase(workflow.current, progress))
-        }
+        val purchases = state.value?.purchases.orEmpty()
+        val first = purchases.firstOrNull() ?: return
+        val progress = PurchaseProgress(
+            position = 1,
+            count = purchases.size,
+            queue = purchases.drop(1).map { it.itemId },
+        )
+        viewModelScope.launch { eventChannel.send(ShoppingListEvent.OpenPurchase(first, progress)) }
     }
 
     fun showSearch() {
@@ -404,17 +355,6 @@ internal class ShoppingListViewModel(
 
     private fun updateOptions(transform: (ShoppingListOptions) -> ShoppingListOptions) {
         viewModelScope.launch { optionsRepository.update(transform) }
-    }
-
-    private class StockWorkflow(
-        val purchases: List<ShoppingListPurchase>,
-        val names: Map<Int, String>,
-    ) {
-        var index = 0
-        var isAwaitingPurchase = false
-
-        val current: ShoppingListPurchase
-            get() = purchases[index]
     }
 
     private companion object {

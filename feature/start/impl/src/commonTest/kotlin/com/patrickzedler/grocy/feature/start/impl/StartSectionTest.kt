@@ -1,8 +1,9 @@
 package com.patrickzedler.grocy.feature.start.impl
 
+import com.patrickzedler.grocy.core.model.calendar.CalendarView
+import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.start.StartLayout
 import com.patrickzedler.grocy.core.model.start.StartSection
-import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.calendar_nothing_today
@@ -44,21 +45,58 @@ class StartSectionTest {
 
     @Test
     fun sectionsOpenTheirPage() {
-        assertEquals(StockOverviewRoute, StartSection.STOCK_OVERVIEW.route)
-        assertEquals(ShoppingListRoute(), StartSection.SHOPPING_LIST.route)
-        assertEquals(MasterDataRoute, StartSection.MASTER_DATA.route)
-        assertEquals(RecipesRoute(), StartSection.RECIPES.route)
-        assertEquals(MealPlanRoute(), StartSection.MEAL_PLAN.route)
-        assertEquals(ChoresOverviewRoute, StartSection.CHORES.route)
-        assertEquals(TasksRoute, StartSection.TASKS.route)
-        assertEquals(CalendarRoute(), StartSection.CALENDAR.route)
+        assertEquals(StockOverviewRoute, StartSection.STOCK_OVERVIEW.route())
+        assertEquals(ShoppingListRoute(), StartSection.SHOPPING_LIST.route())
+        assertEquals(MasterDataRoute, StartSection.MASTER_DATA.route())
+        assertEquals(RecipesRoute(), StartSection.RECIPES.route())
+        assertEquals(MealPlanRoute(), StartSection.MEAL_PLAN.route())
+        assertEquals(ChoresOverviewRoute, StartSection.CHORES.route())
+        assertEquals(TasksRoute, StartSection.TASKS.route())
+        assertEquals(CalendarRoute(), StartSection.CALENDAR.route())
         // List-detail scenes of their own, never beside the start screen
-        assertFalse(StartSection.SHOPPING_LIST.route is DetailRoute)
-        assertFalse(StartSection.RECIPES.route is DetailRoute)
-        assertFalse(StartSection.CHORES.route is DetailRoute)
-        assertFalse(StartSection.TASKS.route is DetailRoute)
+        assertFalse(StartSection.SHOPPING_LIST.route() is DetailRoute)
+        assertFalse(StartSection.RECIPES.route() is DetailRoute)
+        assertFalse(StartSection.CHORES.route() is DetailRoute)
+        assertFalse(StartSection.TASKS.route() is DetailRoute)
         // The meal plan needs the whole window
-        assertFalse(StartSection.MEAL_PLAN.route is DetailRoute)
+        assertFalse(StartSection.MEAL_PLAN.route() is DetailRoute)
+    }
+
+    @Test
+    fun theCalendarInItsListLiesBesideTheStartScreen() {
+        val route = StartSection.CALENDAR.route(CalendarView.LIST)
+
+        assertEquals(CalendarRoute(view = CalendarView.LIST), route)
+        assertTrue(StartSection.CALENDAR.opensBesideStart(route))
+    }
+
+    @Test
+    fun theCalendarInAnyOtherViewFillsTheWindow() {
+        val opensBeside = CalendarView.entries.filter { it != CalendarView.LIST }.map {
+            StartSection.CALENDAR.opensBesideStart(StartSection.CALENDAR.route(it))
+        }
+
+        assertEquals(listOf(false), opensBeside.distinct())
+    }
+
+    @Test
+    fun theCalendarMarksItsSectionInEveryView() {
+        assertEquals(
+            StartSection.CALENDAR,
+            startSectionOf(CalendarRoute(view = CalendarView.MONTH, day = "2026-12-01")),
+        )
+    }
+
+    @Test
+    fun theMealPlanAndTheListsNeverLieBesideTheStartScreen() {
+        val sections = listOf(
+            StartSection.MEAL_PLAN,
+            StartSection.SHOPPING_LIST,
+            StartSection.RECIPES,
+            StartSection.CHORES,
+        )
+
+        assertEquals(listOf(false), sections.map { it.opensBesideStart(it.route()) }.distinct())
     }
 
     @Test
@@ -68,10 +106,10 @@ class StartSectionTest {
 
     @Test
     fun stockActionsOpenTheirPageBesideTheStartScreen() {
-        assertEquals(PurchaseRoute(besideStart = true), StockAction.PURCHASE.route)
-        assertEquals(ConsumeRoute(besideStart = true), StockAction.CONSUME.route)
-        assertEquals(TransferRoute(besideStart = true), StockAction.TRANSFER.route)
-        assertEquals(InventoryRoute(besideStart = true), StockAction.INVENTORY.route)
+        assertEquals(PurchaseRoute(), StockAction.PURCHASE.route)
+        assertEquals(ConsumeRoute(), StockAction.CONSUME.route)
+        assertEquals(TransferRoute(), StockAction.TRANSFER.route)
+        assertEquals(InventoryRoute(), StockAction.INVENTORY.route)
     }
 
     @Test
@@ -85,7 +123,7 @@ class StartSectionTest {
     @Test
     fun addItemOpensTheItemAloneInNarrowWindows() {
         assertEquals(
-            listOf(ShoppingListItemRoute(listId = 2, inList = false)),
+            listOf(ShoppingListItemRoute(listId = 2)),
             shoppingListAddRoutes(listId = 2, isBesideDetail = false),
         )
     }
@@ -101,7 +139,7 @@ class StartSectionTest {
     @Test
     fun choreTrackingOpensAloneInNarrowWindows() {
         assertEquals(
-            listOf(ChoreTrackingRoute(inList = false)),
+            listOf(ChoreTrackingRoute()),
             choreTrackingRoutes(isBesideDetail = false),
         )
     }
@@ -114,7 +152,7 @@ class StartSectionTest {
     @Test
     fun creatingATaskOpensAloneInNarrowWindows() {
         assertEquals(
-            listOf(TaskRoute(inList = false)),
+            listOf(TaskRoute()),
             taskCreateRoutes(isBesideDetail = false),
         )
     }

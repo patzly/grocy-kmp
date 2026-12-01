@@ -26,7 +26,8 @@ import org.jetbrains.compose.resources.stringResource
  * The preparation mode: the recipe card for cooking in a screen of its own with a close button,
  * without toolbar. Wide screens show the picture, servings and ingredients on the left and the
  * preparation on the right, each scrolling on its own; narrower ones show the card's order.
- * The overflow menu only holds "Keep screen on", on whenever the mode opens.
+ * The servings are only shown, the recipe's card chooses them. The overflow menu only holds
+ * "Keep screen on", on whenever the mode opens.
  */
 @Composable
 internal fun RecipePreparationScreen(
@@ -74,7 +75,7 @@ internal fun RecipePreparationScreen(
             },
         ) {
             if (current == null) return@SegmentedListScreen
-            recipeHeader(current, viewModel)
+            recipeHeader(current, viewModel, editsServings = false)
             current.sections.forEachIndexed { index, section ->
                 recipeIngredients(
                     section = section,

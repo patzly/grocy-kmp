@@ -15,7 +15,7 @@ own, see `meal-plan.md`), then Grocy's chores overview (with the chores feature,
 own, a list-detail scene of its own: how many, then Grocy's messages overdue, due today, due soon
 and assigned to me; as its only action "Chore tracking", a wide filled icon button with a start
 arrow, `ChoreTrackingButton`; from Material's expanded width on beside the overview, both opened
-at once, narrower as a screen of its own: `choreTrackingRoutes`; see `chores.md`) and in the same
+at once, narrower the tracking alone: `choreTrackingRoutes`; see `chores.md`) and in the same
 group Grocy's tasks (with the tasks feature, a list-detail scene of its own: how many to do, then
 Grocy's messages overdue, due today and due soon; as its only action "Create task", a wide filled
 icon button with a plus, `TaskCreateButton`, opened like the chore tracking: `taskCreateRoutes`;
@@ -24,7 +24,8 @@ own: how many, then Grocy's messages overdue, due today and due soon; as its onl
 tracking", a wide filled icon button with a good battery, `BatteryTrackingButton`, opened like
 the chore tracking: `batteryTrackingRoutes`; see `batteries.md`) and Grocy's equipment (with the
 equipment feature, a list-detail scene of its own: how many; see `equipment.md`) and Grocy's calendar
-(with the calendar feature, a screen of its own: how many events today; see `calendar.md`), then
+(with the calendar feature: how many events today; beside the start screen when the user chose
+its list last, else a screen of its own; see `calendar.md`), then
 Master data, each telling about
 its data as supporting text (`SupportingBulletList` of `core:design`, numbers of 0 left out;
 `StartViewModel` downloads master data and stock overview when it opens): the products in stock
@@ -33,16 +34,18 @@ within the due soon days, overdue, expired, below min. stock amount with how man
 on shopping lists; `stockSummaryOf` of `core:model`, counted like Grocy's messages; below them
 Grocy's Purchase, Consume, Transfer (with location tracking) and Inventory as a standard button
 group of wide filled (primary) icon buttons, `StockActionButtons`, the last ones in the menu of a filled overflow button when the item is too narrow;
-they open with `besideStart`, beside the start screen like its sections, `StockAction.route`), the items still to buy (with several lists
+they open beside the start screen like its sections, `StockAction.route`), the items still to buy (with several lists
 holding some, per list as "Name (count)"; below it a standard button group of two wide filled
 (primary) icon buttons, `ShoppingListButtons`: Grocy's "Add item", a plain plus, opening
 `ShoppingListItemRoute` for the list the shopping list shows or Grocy's default list
 (`StartViewModel.quickAddListId`; from Material's expanded width on beside that shopping list,
-both opened at once, narrower as a screen of its own with `inList = false`, so it stays one
-when the window grows: `shoppingListAddRoutes`), and the shopping mode (`storefront`, `ShoppingModeRoute`)), and the
+both opened at once, narrower the form alone, beside the start screen once the window grows:
+`shoppingListAddRoutes`), and the shopping mode (`storefront`, `ShoppingModeRoute`, beside the
+start screen)), and the
 objects of each master data category the server has in one line joined by commas
 (`MasterDataCount`, `start_list_join`); the settings open as their own scene from the app
-menu like on every other screen (Settings above About); from
+menu like on every other screen, About only from here (Settings above About; beside the start
+screen like its sections); from
 Material's expanded width on a list-detail scene like the settings: `StartSection`, the
 section's page (`StockOverviewRoute`, `MasterDataRoute`, both `DetailRoute`s) opens beside it,
 `start_select_hint` until then; the shopping list and the recipes are list-detail scenes of

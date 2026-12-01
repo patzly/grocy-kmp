@@ -66,6 +66,7 @@ internal fun BatteryTrackingScreen(
     viewModel: BatteryTrackingViewModel,
     menuItems: List<AppBarMenuItem>,
     isBesideList: Boolean,
+    hasBackButton: Boolean = !isBesideList,
     onBackClick: () -> Unit,
     overview: BatteryOverviewViewModel,
     overviewLinks: BatteryOverviewLinks,
@@ -109,7 +110,7 @@ internal fun BatteryTrackingScreen(
         SegmentedListScreen(
             title = stringResource(Res.string.battery_tracking_title),
             modifier = modifier,
-            navigationIcon = { if (!isBesideList) NavigateBackButton(onClick = onBackClick) },
+            navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
             menuItems = menuItems,
             pane = ScreenPane.Detail.takeIf { isBesideList },
             listState = listState,

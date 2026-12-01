@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -67,6 +68,12 @@ class Navigator internal constructor(
     // The first of the details on top, the one opened beside the list
     private fun firstDetailIndex(): Int = backStack.indexOfLast { it !is DetailRoute } + 1
 
+    /** The route opened on [route], e.g. the detail shown beside a list; null on top. */
+    fun routeAfter(route: NavKey): NavKey? {
+        val index = backStack.lastIndexOf(route)
+        return if (index == -1) null else backStack.getOrNull(index + 1)
+    }
+
     /**
      * Leaves [route] and everything opened on top of it, e.g. a list with its detail beside it;
      * entries with unsaved changes on top are asked first.
@@ -94,6 +101,25 @@ class Navigator internal constructor(
 
     internal fun unregister(route: NavKey, guard: LeaveGuard) {
         if (leaveGuards[route] === guard) leaveGuards.remove(route)
+    }
+
+    /**
+     * Shows [stack] as back stack, e.g. the one a browser history entry stored, in one change:
+     * the entries both have in common stay, so their screens keep their state.
+     */
+    internal fun restore(stack: List<NavKey>) {
+        if (stack.isEmpty() || backStack.toList() == stack) return
+        Snapshot.withMutableSnapshot {
+            val common = backStack.zip(stack).takeWhile { (shown, wanted) -> shown == wanted }.size
+            if (common == 0) {
+                // Add first: the back stack must never be empty
+                backStack.addAll(stack)
+                backStack.subList(0, backStack.size - stack.size).clear()
+            } else {
+                backStack.subList(common, backStack.size).clear()
+                backStack.addAll(stack.drop(common))
+            }
+        }
     }
 
     /**

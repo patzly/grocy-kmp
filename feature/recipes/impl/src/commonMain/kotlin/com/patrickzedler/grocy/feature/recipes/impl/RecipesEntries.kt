@@ -12,6 +12,7 @@ import com.patrickzedler.grocy.core.forms.formFrame
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
+import com.patrickzedler.grocy.core.navigation.ownScreenMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.productcard.ProductLinks
 import com.patrickzedler.grocy.core.productcard.rememberStockPageActions
@@ -32,13 +33,13 @@ import com.patrickzedler.grocy.feature.recipes.impl.actions.RecipeActionsViewMod
 import com.patrickzedler.grocy.feature.recipes.impl.form.RecipeFormScreen
 import com.patrickzedler.grocy.feature.recipes.impl.form.RecipeFormViewModel
 import com.patrickzedler.grocy.feature.recipes.impl.list.RecipesLinks
+import com.patrickzedler.grocy.feature.recipes.impl.list.RecipesScreen
+import com.patrickzedler.grocy.feature.recipes.impl.list.RecipesViewModel
 import com.patrickzedler.grocy.feature.recipes.impl.mealplan.MealPlanLinks
 import com.patrickzedler.grocy.feature.recipes.impl.mealplan.MealPlanScreen
 import com.patrickzedler.grocy.feature.recipes.impl.mealplan.MealPlanSectionsScreen
 import com.patrickzedler.grocy.feature.recipes.impl.mealplan.MealPlanSectionsViewModel
 import com.patrickzedler.grocy.feature.recipes.impl.mealplan.MealPlanViewModel
-import com.patrickzedler.grocy.feature.recipes.impl.list.RecipesScreen
-import com.patrickzedler.grocy.feature.recipes.impl.list.RecipesViewModel
 import com.patrickzedler.grocy.feature.recipes.impl.recipe.RecipeLinks
 import com.patrickzedler.grocy.feature.recipes.impl.recipe.RecipePreparationScreen
 import com.patrickzedler.grocy.feature.recipes.impl.recipe.RecipeScreen
@@ -151,7 +152,7 @@ fun EntryProviderScope<NavKey>.recipesEntries(
     }
 
     // A screen of its own, the kitchen needs the whole window
-    entry<RecipePreparationRoute> { route ->
+    entry<RecipePreparationRoute>(metadata = ownScreenMetadata()) { route ->
         val language = appLanguage()
         RecipePreparationScreen(
             viewModel = viewModel {
@@ -174,7 +175,7 @@ fun EntryProviderScope<NavKey>.recipesEntries(
     }
 
     // The whole window for the week, no list beside it
-    entry<MealPlanRoute> { route ->
+    entry<MealPlanRoute>(metadata = ownScreenMetadata()) { route ->
         MealPlanScreen(
             viewModel = viewModel {
                 MealPlanViewModel(

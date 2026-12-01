@@ -520,7 +520,6 @@ private fun ServerSettingsDemoPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_server),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

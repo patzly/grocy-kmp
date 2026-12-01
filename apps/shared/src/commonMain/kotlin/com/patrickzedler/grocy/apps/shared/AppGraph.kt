@@ -523,6 +523,8 @@ class AppGraph(
             get() = serverRepository.serverConfig
         override val server: StateFlow<ServerState?>
             get() = serverRepository.server
+        override val calendarOptions: CalendarOptionsRepository
+            get() = calendarOptionsRepository
     }
 
     internal val masterDataDependencies: MasterDataDependencies = object : MasterDataDependencies {

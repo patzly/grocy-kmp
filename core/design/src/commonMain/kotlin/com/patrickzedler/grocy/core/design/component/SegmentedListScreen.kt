@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -362,135 +361,164 @@ fun SegmentedListScreen(
             MaterialTheme.colorScheme.surfaceContainer
         },
     ) { padding ->
-        // Below the list only the part of the navigation bar the keyboard leaves visible; a pane's
-        // surface ends above both
-        val bottomInsets = if (shownPane != null) {
-            PaddingValues()
-        } else {
-            WindowInsets.navigationBars.exclude(WindowInsets.keyboard).asPaddingValues()
-        }
-        // A pane's surface starts below the bar, so do its list and the loading indicator
-        val barPadding = if (shownPane != null) 0.dp else padding.calculateTopPadding()
-        val topPadding = barPadding + SegmentedListDefaults.GroupSpacing
-        val pullToRefreshState = rememberPullToRefreshState()
-        PullToRefreshBox(
-            isRefreshing = isRefreshing,
-            onRefresh = { onRefresh?.invoke() },
-            modifier = if (shownPane != null) {
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = padding.calculateTopPadding())
-                    .paneSurface()
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // Two lists side by side, each on a surface of its own in a pane like list and details
+            val isSplit = body == null && secondContent != null && showsSecondColumn(maxWidth)
+            // Below the list only the part of the navigation bar the keyboard leaves visible; a
+            // pane's surface ends above both
+            val bottomInsets = if (shownPane != null) {
+                PaddingValues()
             } else {
-                Modifier.fillMaxSize()
-            },
-            state = pullToRefreshState,
-            enabled = onRefresh != null && !usesMouse,
-            indicator = {
-                // Slides out from below the app bar
-                PullToRefreshDefaults.LoadingIndicator(
-                    state = pullToRefreshState,
-                    isRefreshing = isRefreshing,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = barPadding),
-                )
-            },
-        ) {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                if (floatingToolbar != null) {
-                    // First for the accessibility order, so its actions are reached without the
-                    // list. A direct child of this box: hiding moves it below the bottom edge.
-                    floatingToolbar(
-                        toolbarScrollBehavior,
-                        Modifier
-                            .align(Alignment.BottomCenter)
-                            .windowInsetsPadding(WindowInsets.navigationBars)
-                            // The bar itself, not its layout, the screen offset above the bottom
-                            .offset(y = -(FloatingToolbarDefaults.ScreenOffset - ToolbarBarInset))
-                            // Read during placement, in step with the keyboard's animation
-                            .offset {
-                                IntOffset(
-                                    x = 0,
-                                    y = toolbarKeyboardShift(
-                                        keyboard = keyboardInsets.getBottom(this),
-                                        navigationBar = navigationBarInsets.getBottom(this),
-                                        isPane = shownPane != null,
-                                        paneMargin = PaneMargin.roundToPx(),
-                                    ),
-                                )
-                            }
-                            .zIndex(1f),
+                WindowInsets.navigationBars.exclude(WindowInsets.keyboard).asPaddingValues()
+            }
+            // A pane's surface starts below the bar, so do its list and the loading indicator
+            val barPadding = if (shownPane != null) 0.dp else padding.calculateTopPadding()
+            val topPadding = barPadding + SegmentedListDefaults.GroupSpacing
+            val pullToRefreshState = rememberPullToRefreshState()
+            PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = { onRefresh?.invoke() },
+                modifier = if (shownPane != null) {
+                    Modifier
+                        .fillMaxSize()
+                        .padding(top = padding.calculateTopPadding())
+                        .paneSurfaceBounds()
+                        .then(if (isSplit) Modifier else Modifier.paneSurfaceShape())
+                } else {
+                    Modifier.fillMaxSize()
+                },
+                state = pullToRefreshState,
+                enabled = onRefresh != null && !usesMouse,
+                indicator = {
+                    // Slides out from below the app bar
+                    PullToRefreshDefaults.LoadingIndicator(
+                        state = pullToRefreshState,
+                        isRefreshing = isRefreshing,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = barPadding),
                     )
-                }
-                val contentPadding = remember(topPadding, bottomInsets, toolbarSpace) {
-                    ScreenContentPadding(
-                        top = topPadding,
-                        bottomInsets = bottomInsets,
-                        spacing = SegmentedListDefaults.GroupSpacing + toolbarSpace,
-                    )
-                }
-                // Over the list's part between the app bar and the navigation bar (a pane's
-                // surface), beside the cutouts at the [sides]
-                @Composable
-                fun ScreenList(
-                    state: LazyListState,
-                    sides: WindowInsetsSides,
-                    modifier: Modifier,
-                    items: LazyListScope.() -> Unit,
-                ) {
-                    Box(modifier) {
-                        InsetLazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                // Before consuming the scaffold padding: it ends above the keyboard
-                                .windowInsetsPadding(WindowInsets.keyboard)
-                                .consumeWindowInsets(padding),
-                            state = state,
-                            contentPadding = contentPadding,
-                            verticalArrangement = Arrangement.spacedBy(itemSpacing),
-                            content = items,
-                        )
-                        Box(
+                },
+            ) {
+                Box(Modifier.fillMaxSize()) {
+                    if (floatingToolbar != null) {
+                        // First for the accessibility order, so its actions are reached without the
+                        // list. A direct child of this box: hiding moves it below the bottom edge.
+                        floatingToolbar(
+                            toolbarScrollBehavior,
                             Modifier
-                                .matchParentSize()
-                                .windowInsetsPadding(WindowInsets.keyboard)
-                                .padding(top = barPadding)
-                                .padding(bottomInsets)
-                                .then(
-                                    if (shownPane != null) {
-                                        Modifier
-                                    } else {
-                                        Modifier.windowInsetsPadding(
-                                            WindowInsets.safeDrawing.only(sides),
-                                        )
-                                    },
+                                .align(Alignment.BottomCenter)
+                                .windowInsetsPadding(WindowInsets.navigationBars)
+                                // The bar itself, not its layout, the screen offset above the
+                                // bottom
+                                .offset(
+                                    y = -(FloatingToolbarDefaults.ScreenOffset - ToolbarBarInset),
                                 )
-                                .verticalScrollbar(state),
+                                // Read during placement, in step with the keyboard's animation
+                                .offset {
+                                    IntOffset(
+                                        x = 0,
+                                        y = toolbarKeyboardShift(
+                                            keyboard = keyboardInsets.getBottom(this),
+                                            navigationBar = navigationBarInsets.getBottom(this),
+                                            isPane = shownPane != null,
+                                            paneMargin = PaneMargin.roundToPx(),
+                                        ),
+                                    )
+                                }
+                                .zIndex(1f),
                         )
                     }
-                }
-                val horizontal = WindowInsetsSides.Horizontal
-                when {
-                    body != null -> Box(
-                        Modifier
-                            .fillMaxSize()
-                            .consumeWindowInsets(padding),
+                    val contentPadding = remember(topPadding, bottomInsets, toolbarSpace) {
+                        ScreenContentPadding(
+                            top = topPadding,
+                            bottomInsets = bottomInsets,
+                            spacing = SegmentedListDefaults.GroupSpacing + toolbarSpace,
+                        )
+                    }
+                    // Over the list's part between the app bar and the navigation bar (a pane's
+                    // surface), beside the cutouts at the [sides]
+                    @Composable
+                    fun ScreenList(
+                        state: LazyListState,
+                        sides: WindowInsetsSides,
+                        modifier: Modifier,
+                        items: LazyListScope.() -> Unit,
                     ) {
-                        body(ScreenBodyPadding(barPadding, contentPadding))
+                        Box(modifier) {
+                            InsetLazyColumn(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    // Before consuming the scaffold padding: it ends above the
+                                    // keyboard
+                                    .windowInsetsPadding(WindowInsets.keyboard)
+                                    .consumeWindowInsets(padding),
+                                state = state,
+                                contentPadding = contentPadding,
+                                verticalArrangement = Arrangement.spacedBy(itemSpacing),
+                                content = items,
+                            )
+                            Box(
+                                Modifier
+                                    .matchParentSize()
+                                    .windowInsetsPadding(WindowInsets.keyboard)
+                                    .padding(top = barPadding)
+                                    .padding(bottomInsets)
+                                    .then(
+                                        if (shownPane != null) {
+                                            Modifier
+                                        } else {
+                                            Modifier.windowInsetsPadding(
+                                                WindowInsets.safeDrawing.only(sides),
+                                            )
+                                        },
+                                    )
+                                    .verticalScrollbar(state),
+                            )
+                        }
                     }
-                    secondContent == null ->
-                        ScreenList(listState, horizontal, Modifier.fillMaxSize(), content)
-                    showsSecondColumn(maxWidth) -> Row(Modifier.fillMaxSize()) {
-                        val start = WindowInsetsSides.Start
-                        val end = WindowInsetsSides.End
-                        ScreenList(listState, start, Modifier.weight(1f), content)
-                        ScreenList(secondListState, end, Modifier.weight(1f), secondContent)
-                    }
-                    // One list on narrow screens, the second content following the first
-                    else -> ScreenList(listState, horizontal, Modifier.fillMaxSize()) {
-                        content()
-                        secondContent()
+                    val horizontal = WindowInsetsSides.Horizontal
+                    when {
+                        body != null -> Box(
+                            Modifier
+                                .fillMaxSize()
+                                .consumeWindowInsets(padding),
+                        ) {
+                            body(ScreenBodyPadding(barPadding, contentPadding))
+                        }
+                        secondContent == null ->
+                            ScreenList(listState, horizontal, Modifier.fillMaxSize(), content)
+                        isSplit -> {
+                            val surface = if (shownPane != null) {
+                                Modifier.paneSurfaceShape()
+                            } else {
+                                Modifier
+                            }
+                            SplitColumns(
+                                modifier = Modifier.fillMaxSize(),
+                                start = { columnModifier ->
+                                    ScreenList(
+                                        listState,
+                                        WindowInsetsSides.Start,
+                                        columnModifier.then(surface),
+                                        content,
+                                    )
+                                },
+                                end = { columnModifier ->
+                                    ScreenList(
+                                        secondListState,
+                                        WindowInsetsSides.End,
+                                        columnModifier.then(surface),
+                                        secondContent,
+                                    )
+                                },
+                            )
+                        }
+                        // One list on narrow screens, the second content following the first
+                        else -> ScreenList(listState, horizontal, Modifier.fillMaxSize()) {
+                            content()
+                            secondContent()
+                        }
                     }
                 }
             }

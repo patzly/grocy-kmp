@@ -90,7 +90,11 @@ fun GrocyNavDisplay(
             sceneStrategies = listOf(rememberListDetailStrategy()),
             // Both panes on one background, also between them
             sceneDecoratorStrategies = listOf(rememberPaneBackgroundDecorator()),
-            entryProvider = entryProvider { entries() },
+            // Screens without a list of their own open beside the list they came from
+            entryProvider = rememberScenePlacingProvider(
+                backStack = navigator.backStack,
+                provider = entryProvider { entries() },
+            ),
             transitionSpec = { forwardTransition },
             popTransitionSpec = { if (skipPopTransition) NoTransition else backwardTransition },
             predictivePopTransitionSpec = { backwardTransition },

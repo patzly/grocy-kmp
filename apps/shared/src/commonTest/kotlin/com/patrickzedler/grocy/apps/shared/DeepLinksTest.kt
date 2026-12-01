@@ -8,7 +8,6 @@ import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
 import com.patrickzedler.grocy.feature.stock.api.ConsumeRoute
 import com.patrickzedler.grocy.feature.stock.api.PurchaseRoute
 import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
-import com.patrickzedler.grocy.feature.stock.api.StockScanRoute
 import com.patrickzedler.grocy.feature.tasks.api.TaskRoute
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +20,7 @@ class DeepLinksTest {
     fun pageLinksOpenTheirPageWhateverTheCase() {
         assertEquals(StockOverviewRoute, DeepLinks.routeOf("grocy://stockOverview"))
         assertEquals(StockOverviewRoute, DeepLinks.routeOf("GROCY://STOCKOVERVIEW/"))
-        assertEquals(StockScanRoute, DeepLinks.routeOf("grocy:scan"))
+        assertEquals(StockOverviewRoute, DeepLinks.routeOf("grocy:stockoverview"))
     }
 
     @Test
@@ -40,14 +39,14 @@ class DeepLinksTest {
             DeepLinks.routeOf("grocy://purchase?Product=4&other=x"),
         )
         assertEquals(
-            ChoreTrackingRoute(3, inList = false),
+            ChoreTrackingRoute(3),
             DeepLinks.routeOf("grocy://choreTracking?chore=3"),
         )
-        assertEquals(TaskRoute(inList = false), DeepLinks.routeOf("grocy://task"))
+        assertEquals(TaskRoute(), DeepLinks.routeOf("grocy://task"))
         assertEquals(RecipeRoute(5), DeepLinks.routeOf("grocy://recipe?id=5"))
         assertEquals(ShoppingListRoute(2), DeepLinks.routeOf("grocy://shoppingList?list=2"))
         assertEquals(
-            EquipmentDetailRoute(8, inList = false),
+            EquipmentDetailRoute(8),
             DeepLinks.routeOf("grocy://equipment?id=8"),
         )
         assertEquals(EquipmentRoute, DeepLinks.routeOf("grocy://equipment"))

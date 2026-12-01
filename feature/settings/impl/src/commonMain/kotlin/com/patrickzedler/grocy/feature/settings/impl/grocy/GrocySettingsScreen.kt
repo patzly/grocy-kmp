@@ -175,7 +175,6 @@ private fun GrocySettingsPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_grocy),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

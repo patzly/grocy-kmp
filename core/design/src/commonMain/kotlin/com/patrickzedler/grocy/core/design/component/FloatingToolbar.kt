@@ -1,25 +1,52 @@
 package com.patrickzedler.grocy.core.design.component
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenuPopupPositionProvider
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FloatingActionButtonMenu
+import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.FloatingToolbarScrollBehavior
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleFloatingActionButton
+import androidx.compose.material3.ToggleFloatingActionButtonDefaults
+import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
+import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.fab_menu_collapsed
+import com.patrickzedler.grocy.core.resources.fab_menu_expanded
+import com.patrickzedler.grocy.core.resources.ic_rounded_close
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Material 3 Expressive floating toolbar with the screen's main action as FAB at its end, for
@@ -58,6 +85,177 @@ fun FloatingToolbarWithFab(
         colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
         scrollBehavior = scrollBehavior,
         content = content,
+    )
+}
+
+/** An entry of the FAB menu of a [FloatingToolbarWithFabMenu]. */
+class FabMenuItem(
+    val text: String,
+    val painter: Painter,
+    val onClick: () -> Unit,
+)
+
+/**
+ * [FloatingToolbarWithFab] whose FAB opens Material 3 Expressive's FAB menu of [menuItems] above
+ * it, the first item on top; the FAB turns into its close button meanwhile. Choosing an item,
+ * the FAB, back, Escape or a tap outside closes the menu.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun FloatingToolbarWithFabMenu(
+    scrollBehavior: FloatingToolbarScrollBehavior,
+    fabPainter: Painter,
+    fabDescription: String,
+    menuItems: List<FabMenuItem>,
+    modifier: Modifier = Modifier,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val density = LocalDensity.current
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
+    val menuColors = fabMenuColors(MaterialTheme.colorScheme)
+    val stateText = stringResource(
+        if (expanded) Res.string.fab_menu_expanded else Res.string.fab_menu_collapsed,
+    )
+    val closePainter = painterResource(Res.drawable.ic_rounded_close)
+
+    HorizontalFloatingToolbar(
+        expanded = true,
+        floatingActionButton = {
+            Box {
+                HapticTooltipBox(text = fabDescription) {
+                    ToggleFloatingActionButton(
+                        checked = expanded,
+                        onCheckedChange = {
+                            haptic.confirm()
+                            expanded = it
+                        },
+                        modifier = Modifier
+                            .semantics {
+                                contentDescription = fabDescription
+                                stateDescription = stateText
+                            }
+                            .clickCursor(),
+                        containerColor = ToggleFloatingActionButtonDefaults.containerColor(
+                            initialColor = menuColors.fabContainer,
+                            finalColor = menuColors.openFabContainer,
+                        ),
+                    ) {
+                        val checked = checkedProgress > 0.5f
+                        Icon(
+                            painter = if (checked) closePainter else fabPainter,
+                            contentDescription = null,
+                            modifier = Modifier.animateIcon(
+                                checkedProgress = { checkedProgress },
+                                color = ToggleFloatingActionButtonDefaults.iconColor(
+                                    initialColor = menuColors.fabContent,
+                                    finalColor = menuColors.openFabContent,
+                                ),
+                            ),
+                        )
+                    }
+                }
+                // Always there, so the items animate in and out; it only takes input when open
+                Popup(
+                    popupPositionProvider = remember(density) { FabMenuPositionProvider(density) },
+                    onDismissRequest = { expanded = false },
+                    properties = PopupProperties(focusable = expanded),
+                ) {
+                    FloatingActionButtonMenu(expanded = expanded, button = {}) {
+                        menuItems.forEach { item ->
+                            FloatingActionButtonMenuItem(
+                                onClick = {
+                                    haptic.confirm()
+                                    expanded = false
+                                    item.onClick()
+                                },
+                                text = { Text(item.text) },
+                                icon = { Icon(item.painter, contentDescription = null) },
+                                modifier = Modifier.clickCursor(),
+                                containerColor = menuColors.itemContainer,
+                                contentColor = menuColors.itemContent,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        modifier = modifier,
+        colors = colors,
+        scrollBehavior = scrollBehavior,
+        content = content,
+    )
+}
+
+/** The colors of a FAB menu: one of Material's sets for the closed FAB, open FAB and items. */
+internal class FabMenuColors(
+    val fabContainer: Color,
+    val fabContent: Color,
+    val openFabContainer: Color,
+    val openFabContent: Color,
+    val itemContainer: Color,
+    val itemContent: Color,
+)
+
+/**
+ * Material's tertiary set of the FAB menu, whose closed FAB is the vibrant toolbar's FAB, so it
+ * looks like every other toolbar FAB and keeps its color family when it opens.
+ */
+internal fun fabMenuColors(scheme: ColorScheme): FabMenuColors = FabMenuColors(
+    fabContainer = scheme.tertiaryContainer,
+    fabContent = scheme.onTertiaryContainer,
+    openFabContainer = scheme.tertiary,
+    openFabContent = scheme.onTertiary,
+    itemContainer = scheme.tertiaryContainer,
+    itemContent = scheme.onTertiaryContainer,
+)
+
+/** Right above the FAB and ending with it, like Material's FAB menu above its button. */
+private class FabMenuPositionProvider(private val density: Density) : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize,
+    ): IntOffset = with(density) {
+        fabMenuPosition(
+            anchor = anchorBounds,
+            windowWidth = windowSize.width,
+            menu = popupContentSize,
+            isRtl = layoutDirection == LayoutDirection.Rtl,
+            distance = FabMenuDistance.roundToPx(),
+            endInset = FabMenuEndInset.roundToPx(),
+            sideMargin = MenuSideMargin.roundToPx(),
+            topMargin = MenuTopMargin.roundToPx(),
+        )
+    }
+}
+
+/**
+ * Where a FAB menu above [anchor] goes: its bottom [distance] above the anchor, its items ending
+ * at the anchor's end (the menu reaches [endInset] beyond them), within the window's sides, and
+ * below [topMargin] if it is too high to fit.
+ */
+internal fun fabMenuPosition(
+    anchor: IntRect,
+    windowWidth: Int,
+    menu: IntSize,
+    isRtl: Boolean,
+    distance: Int,
+    endInset: Int,
+    sideMargin: Int,
+    topMargin: Int,
+): IntOffset {
+    val start = if (isRtl) anchor.left - endInset else anchor.right + endInset - menu.width
+    val lastX = windowWidth - sideMargin - menu.width
+    return IntOffset(
+        x = if (lastX < sideMargin) {
+            (windowWidth - menu.width) / 2
+        } else {
+            start.coerceIn(sideMargin, lastX)
+        },
+        y = (anchor.top - distance - menu.height).coerceAtLeast(topMargin),
     )
 }
 
@@ -159,5 +357,12 @@ internal fun menuPositionAboveAnchor(
 
 // From the button's touch target: the 8.dp of toolbar above it, then the 8.dp to the menu
 private val FloatingToolbarMenuDistance = 16.dp
+
+// Material's gap between the FAB menu's items above the button, plus a little: the toolbar beside
+// the FAB is higher than it and came too close to the items
+private val FabMenuDistance = 12.dp
+
+// Material's FAB menu pads its items at the sides
+private val FabMenuEndInset = 16.dp
 private val MenuSideMargin = 8.dp
 private val MenuTopMargin = 48.dp

@@ -71,6 +71,7 @@ internal fun ChoreTrackingScreen(
     viewModel: ChoreTrackingViewModel,
     menuItems: List<AppBarMenuItem>,
     isBesideList: Boolean,
+    hasBackButton: Boolean = !isBesideList,
     onBackClick: () -> Unit,
     overview: ChoreOverviewViewModel,
     overviewLinks: ChoreOverviewLinks,
@@ -119,7 +120,7 @@ internal fun ChoreTrackingScreen(
         SegmentedListScreen(
             title = stringResource(Res.string.chore_tracking_title),
             modifier = modifier,
-            navigationIcon = { if (!isBesideList) NavigateBackButton(onClick = onBackClick) },
+            navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
             menuItems = menuItems,
             pane = ScreenPane.Detail.takeIf { isBesideList },
             listState = listState,

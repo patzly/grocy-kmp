@@ -6,6 +6,8 @@
   <string name="title_about">À propos</string>
   <string name="title_feedback">Commentaires</string>
   <string name="title_help">Aide</string>
+  <string name="field_help">Aide : %1$s</string>
+  <string name="help_term">%1$s : %2$s</string>
   <string name="title_licenses">Licences open source</string>
   <string name="title_logcat">Logcat</string>
   <string name="title_log">Journal</string>
@@ -13,6 +15,11 @@
 
   <!-- Dialogs -->
   <string name="dialog_pane_title">Boîte de dialogue</string>
+  <string name="split_handle">Poignée de déplacement entre les colonnes</string>
+  <string name="split_state">Répartition actuelle, première colonne %1$d pour cent</string>
+  <string name="split_action">Changer la répartition à %1$d pour cent</string>
+  <string name="fab_menu_expanded">Développé</string>
+  <string name="fab_menu_collapsed">Réduit</string>
 
   <!-- Common actions -->
   <string name="action_back">Retour</string>
@@ -415,10 +422,6 @@
   <string name="spendings_chart_description">Diagramme circulaire des dépenses, %1$s au total</string>
   <string name="location_sheet_only_in_stock">Ne montrer que les produits en stock</string>
   <string name="stock_overview_scan">Scanner</string>
-  <string name="stock_scan_code">Code-barres, grocycode ou nom du produit</string>
-  <string name="stock_scan_unknown">Code inconnu</string>
-  <string name="stock_scan_stock_amount">Quantité en stock : %1$s</string>
-  <string name="stock_scan_choose">Que voulez-vous enregistrer ?</string>
   <string name="stock_overview_not_fresh">Pas frais</string>
   <string name="stock_overview_below_min_stock">En dessous du seuil de stock minimum</string>
   <string name="stock_overview_in_stock">En stock</string>
@@ -1025,7 +1028,6 @@
   <string name="shopping_list_adding_item">Ajout :%1$s de %2$s à la liste de courses</string>
   <string name="shopping_list_add_item">Ajouter un produit</string>
   <string name="shopping_list_group_done">Fait</string>
-  <string name="shopping_list_item_not_booked">%1$s n'a pas été ajouté au stock. Ignorer ce produit et passer au suivant, ou annuler ?</string>
   <string name="booking_shopping_list_hint">Vérifiez les informations et confirmez l'achat. Le produit est ensuite retiré de la liste de courses.</string>
   <string name="shopping_mode">Mode courses</string>
   <string name="shopping_list_unknown_as_note">Enregistrer les produits inconnus comme notes</string>

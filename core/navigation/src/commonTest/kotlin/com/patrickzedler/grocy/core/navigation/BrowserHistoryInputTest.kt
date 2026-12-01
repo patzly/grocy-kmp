@@ -1,17 +1,20 @@
 package com.patrickzedler.grocy.core.navigation
 
+import androidx.navigation3.runtime.NavKey
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventHandler
 import androidx.navigationevent.NavigationEventInfo
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -20,12 +23,12 @@ import kotlinx.coroutines.test.runTest
 class BrowserHistoryInputTest {
 
     private val dispatcher = NavigationEventDispatcher()
-    private var app = FakeBackStack()
     private var userAgentTransitions = 0
 
     // Not backgroundScope: advanceUntilIdle leaves its work undone
     private var inputScope: CoroutineScope? = null
     private lateinit var input: BrowserHistoryInput
+    private lateinit var app: FakeApp
 
     @AfterTest
     fun tearDown() {
@@ -33,48 +36,167 @@ class BrowserHistoryInputTest {
         dispatcher.dispose()
     }
 
-    private fun TestScope.connect(browser: FakeBrowser, initialIndex: Int = app.size - 1) {
+    private fun TestScope.connect(
+        browser: FakeBrowser = FakeBrowser(),
+        stack: List<NavKey> = listOf(START),
+    ) {
         val scope = CoroutineScope(StandardTestDispatcher(testScheduler) + Job())
         inputScope = scope
+        app = FakeApp(stack, scope)
         dispatcher.addHandler(app)
         input = BrowserHistoryInput(
             history = browser,
-            initialIndex = initialIndex,
+            backStack = { app.stack },
+            restore = app::show,
             scope = scope,
             awaitFrame = { delay(FRAME) },
             isScreen = { it is ScreenInfo },
             onUserAgentTransition = { userAgentTransitions++ },
         )
+        app.input = input
         dispatcher.addInput(input)
         advanceUntilIdle()
     }
 
     @Test
-    fun everyScreenGetsOneBrowserEntry() = runTest {
+    fun everyScreenOpenedGetsOneEntry() = runTest {
         val browser = FakeBrowser()
         connect(browser)
 
-        app.navigate()
-        app.navigate()
+        app.show(listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
         advanceUntilIdle()
 
-        assertEquals(listOf<Int?>(0, 1, 2), browser.entries)
+        assertEquals(3, browser.entries.size)
         assertEquals(2, browser.position)
+        assertEquals(listOf(START, RECIPES, RECIPE_A), browser.shown.stack)
     }
 
     @Test
-    fun browserBackGoesBackInTheApp() = runTest {
+    fun screensOpenedAtOnceAreOneStep() = runTest {
         val browser = FakeBrowser()
         connect(browser)
-        app.navigate()
-        app.navigate()
+
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        advanceUntilIdle()
+
+        assertEquals(2, browser.entries.size)
+    }
+
+    @Test
+    fun anotherDetailBesideTheListRewritesItsEntry() = runTest {
+        val browser = FakeBrowser()
+        connect(browser, listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        advanceUntilIdle()
+
+        app.show(listOf(START, RECIPES, RECIPE_B))
+        advanceUntilIdle()
+
+        assertEquals(2, browser.entries.size)
+        assertEquals(listOf(START, RECIPES, RECIPE_B), browser.shown.stack)
+    }
+
+    @Test
+    fun browserBackIsTheAppsBack() = runTest {
+        val browser = FakeBrowser()
+        connect(browser, listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        app.show(listOf(START, RECIPES, RECIPE_B))
         advanceUntilIdle()
 
         browser.userBack()
         advanceUntilIdle()
 
-        assertEquals(2, app.size)
+        // Like Android's back: the detail closes, not the detail looked at before
+        assertEquals(listOf(START, RECIPES), app.stack)
+        assertEquals(0, browser.position)
+    }
+
+    @Test
+    fun appBackMovesTheBrowserBackAndKeepsForward() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        advanceUntilIdle()
+
+        // The list pane's back arrow leaves list and detail
+        app.show(listOf(START))
+        advanceUntilIdle()
+
+        assertEquals(0, browser.position)
+        assertEquals(3, browser.entries.size)
+        assertEquals(listOf(START), app.stack)
+    }
+
+    @Test
+    fun browserForwardShowsTheScreensAgain() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        app.show(listOf(START))
+        advanceUntilIdle()
+
+        browser.userForward()
+        advanceUntilIdle()
+        val afterFirst = app.stack
+        browser.userForward()
+        advanceUntilIdle()
+
+        assertEquals(listOf(START, RECIPES), afterFirst)
+        assertEquals(listOf(START, RECIPES, RECIPE_A), app.stack)
+        assertEquals(2, browser.position)
+        assertEquals(3, browser.entries.size)
+    }
+
+    @Test
+    fun browserForwardAfterBrowserBackShowsTheScreenAgain() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        advanceUntilIdle()
+        browser.userBack()
+        advanceUntilIdle()
+
+        browser.userForward()
+        advanceUntilIdle()
+
+        assertEquals(listOf(START, RECIPES), app.stack)
         assertEquals(1, browser.position)
+    }
+
+    @Test
+    fun jumpBackSeveralEntriesShowsThatScreen() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        app.show(listOf(START, RECIPES, RECIPE_A))
+        advanceUntilIdle()
+
+        browser.userGo(-2)
+        advanceUntilIdle()
+
+        assertEquals(listOf(START), app.stack)
+        assertEquals(0, browser.position)
+    }
+
+    @Test
+    fun appStayingOnBackPutsItsScreenBackIntoTheHistory() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        advanceUntilIdle()
+        // E.g. it asks about unsaved changes first
+        app.refusesBack = true
+
+        browser.userBack()
+        advanceUntilIdle()
+
+        assertEquals(listOf(START, RECIPES), app.stack)
+        assertEquals(1, browser.position)
+        assertEquals(listOf(START, RECIPES), browser.shown.stack)
     }
 
     @Test
@@ -83,60 +205,15 @@ class BrowserHistoryInputTest {
         connect(browser)
 
         // No entry of the app is left to go back to, so the browser leaves the page
-        assertEquals(listOf<Int?>(0), browser.entries)
+        assertEquals(1, browser.entries.size)
         assertEquals(0, browser.position)
     }
 
     @Test
-    fun appBackMovesTheBrowserBackWithoutAnotherAppBack() = runTest {
+    fun browserBackClosesADialogBeforeTheScreen() = runTest {
         val browser = FakeBrowser()
         connect(browser)
-        app.navigate()
-        app.navigate()
-        advanceUntilIdle()
-
-        app.back()
-        advanceUntilIdle()
-
-        assertEquals(2, app.size)
-        assertEquals(1, browser.position)
-    }
-
-    @Test
-    fun replacingTheBackStackReturnsTheBrowserToTheFirstEntry() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        app.navigate()
-        advanceUntilIdle()
-
-        app.replaceAll()
-        advanceUntilIdle()
-
-        assertEquals(1, app.size)
-        assertEquals(0, browser.position)
-    }
-
-    @Test
-    fun browserForwardIsReverted() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        app.navigate()
-        advanceUntilIdle()
-        browser.userBack()
-        advanceUntilIdle()
-
-        browser.userForward()
-        advanceUntilIdle()
-
-        assertEquals(1, app.size)
-        assertEquals(0, browser.position)
-    }
-
-    @Test
-    fun browserBackClosesAnOverlayBeforeTheScreen() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        app.navigate()
+        app.show(listOf(START, RECIPES))
         val dialog = FakeDialog()
         dispatcher.addHandler(dialog)
         advanceUntilIdle()
@@ -146,12 +223,12 @@ class BrowserHistoryInputTest {
         advanceUntilIdle()
 
         assertTrue(dialog.isDismissed)
-        assertEquals(2, app.size)
+        assertEquals(listOf(START, RECIPES), app.stack)
         assertEquals(1, browser.position)
     }
 
     @Test
-    fun overlayDismissedInTheAppRemovesItsEntry() = runTest {
+    fun dialogClosedInTheAppLeavesItsEntry() = runTest {
         val browser = FakeBrowser()
         connect(browser)
         val dialog = FakeDialog()
@@ -165,136 +242,119 @@ class BrowserHistoryInputTest {
     }
 
     @Test
-    fun reloadWithoutRestoredScreensReturnsTheBrowserToTheFirstScreen() = runTest {
-        val browser = FakeBrowser(entries = listOf(0, 1, 2), position = 2)
-
-        connect(browser)
-
-        assertEquals(0, browser.position)
-        assertEquals(1, app.size)
-    }
-
-    @Test
-    fun reloadKeepsTheBrowserOnTheRestoredScreen() = runTest {
-        val browser = FakeBrowser(entries = listOf(0, 1, 2), position = 2)
-        app = FakeBackStack(initialSize = 3)
-
-        connect(browser)
-
-        assertEquals(2, browser.position)
-        assertEquals(listOf<Int?>(0, 1, 2), browser.entries)
-    }
-
-    @Test
-    fun reloadOnADialogEntryReturnsToItsScreen() = runTest {
-        // Dialogs are gone after a reload, their entry sits above the screen's
-        val browser = FakeBrowser(entries = listOf(0, 1, 2), position = 2)
-        app = FakeBackStack(initialSize = 2)
-
-        connect(browser)
-
-        assertEquals(1, browser.position)
-    }
-
-    @Test
-    fun reloadOfASceneWithTwoPanesKeepsTheBrowserOnItsEntry() = runTest {
-        // Start screen and master data share the first scene, the products are the second
-        val browser = FakeBrowser(entries = listOf(0, 1), position = 1)
-        app = FakeBackStack(initialSize = 2)
-
-        connect(browser, initialIndex = 2)
-
-        assertEquals(1, browser.position)
-        assertEquals(listOf<Int?>(0, 1), browser.entries)
-        assertEquals(2, app.size)
-    }
-
-    @Test
-    fun restoredScreensGoBackThroughTheirEntries() = runTest {
-        val browser = FakeBrowser(entries = listOf(0, 1, 2), position = 2)
-        app = FakeBackStack(initialSize = 3)
-        connect(browser)
-
-        browser.userBack()
-        advanceUntilIdle()
-
-        assertEquals(2, app.size)
-    }
-
-    @Test
-    fun anotherScreenAtTheSameIndexRewritesTheEntry() = runTest {
+    fun forwardToAClosedDialogsEntryShowsItsScreen() = runTest {
         val browser = FakeBrowser()
         connect(browser)
-        app.navigate()
+        app.show(listOf(START, RECIPES))
+        val dialog = FakeDialog()
+        dispatcher.addHandler(dialog)
+        advanceUntilIdle()
+        dialog.remove()
         advanceUntilIdle()
 
-        // E.g. a login replaces the back stack: the first entry must show the new screen
-        app.replaceAll()
+        browser.userForward()
         advanceUntilIdle()
 
+        assertEquals(listOf(START, RECIPES), app.stack)
+        assertFalse(browser.shown.isOverlay)
+    }
+
+    @Test
+    fun dialogOpeningAScreenReplacesItsEntry() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        val dialog = FakeDialog()
+        dispatcher.addHandler(dialog)
+        advanceUntilIdle()
+
+        dialog.remove()
+        app.show(listOf(START, RECIPES))
+        advanceUntilIdle()
+
+        assertEquals(1, browser.position)
+        assertEquals(listOf(START, RECIPES), browser.shown.stack)
+        assertFalse(browser.shown.isOverlay)
+    }
+
+    @Test
+    fun anotherLoginStateIsNotShownByForward() = runTest {
+        val browser = FakeBrowser()
+        connect(browser)
+        app.show(listOf(START, RECIPES))
+        advanceUntilIdle()
+        // Logout: the login replaces everything
+        app.show(listOf(LOGIN))
+        advanceUntilIdle()
+
+        browser.userForward()
+        advanceUntilIdle()
+
+        assertEquals(listOf(LOGIN), app.stack)
         assertEquals(0, browser.position)
-        assertEquals(0, browser.replacedAt.last())
     }
 
     @Test
     fun newFirstScreenRewritesTheFirstEntry() = runTest {
         val browser = FakeBrowser()
-        connect(browser)
-        val writes = browser.replacedAt.size
+        connect(browser, listOf(LOGIN))
 
-        // E.g. the login replaced by the start screen, which the dispatcher does not report
-        input.onBackStackChanged(lastIndex = 0)
+        app.show(listOf(START))
+        advanceUntilIdle()
 
-        assertEquals(listOf(0), browser.replacedAt.drop(writes))
+        assertEquals(1, browser.entries.size)
+        assertEquals(listOf(START), browser.shown.stack)
     }
 
     @Test
-    fun halfDoneNavigationDoesNotRewriteThePreviousEntry() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        val writes = browser.replacedAt.size
+    fun reloadKeepsTheBrowserOnItsEntry() = runTest {
+        val entries = listOf(
+            HistoryEntry(listOf(START), listOf(1)),
+            HistoryEntry(listOf(START, RECIPES), listOf(1, 2)),
+        )
+        val browser = FakeBrowser(entries)
 
-        // The back stack grew, the dispatcher reports the new screen with its frame
-        input.onBackStackChanged(lastIndex = 1)
-        app.navigate()
+        connect(browser, listOf(START, RECIPES))
+        val afterReload = browser.position
+        browser.userBack()
         advanceUntilIdle()
 
-        assertTrue(0 !in browser.replacedAt.drop(writes))
-        assertEquals(listOf<Int?>(0, 1), browser.entries)
+        assertEquals(1, afterReload)
+        assertEquals(listOf(START), app.stack)
+        assertEquals(0, browser.position)
     }
 
     @Test
-    fun anotherPageInTheSameSceneRewritesItsEntry() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        val writes = browser.replacedAt.size
+    fun reloadWithoutRestoredScreensReturnsToTheFirstEntry() = runTest {
+        val entries = listOf(
+            HistoryEntry(listOf(START), listOf(1)),
+            HistoryEntry(listOf(START, RECIPES), listOf(1, 2)),
+        )
+        val browser = FakeBrowser(entries)
 
-        // E.g. Consume replacing the stock overview beside the start screen: two back stack
-        // entries in one scene, which keeps its place in the dispatcher's history
-        input.onBackStackChanged(lastIndex = 1)
-        advanceUntilIdle()
+        // The app could not restore the back stack, e.g. after a logout in another tab
+        connect(browser, listOf(START))
 
-        assertEquals(listOf(0), browser.replacedAt.drop(writes))
+        assertEquals(0, browser.position)
     }
 
     @Test
-    fun entryOfAnOpenOverlayIsNotRewritten() = runTest {
-        val browser = FakeBrowser()
-        connect(browser)
-        dispatcher.addHandler(FakeDialog())
-        advanceUntilIdle()
-        val writes = browser.replacedAt.size
+    fun reloadOnADialogsEntryReturnsToItsScreen() = runTest {
+        val entries = listOf(
+            HistoryEntry(listOf(START), listOf(1)),
+            HistoryEntry(listOf(START), listOf(1, HistoryEntry.OVERLAY)),
+        )
+        val browser = FakeBrowser(entries)
 
-        input.onBackStackChanged(lastIndex = 0)
+        connect(browser, listOf(START))
 
-        assertEquals(emptyList(), browser.replacedAt.drop(writes))
+        assertEquals(0, browser.position)
     }
 
     @Test
     fun animatedBrowserBackIsReported() = runTest {
         val browser = FakeBrowser()
         connect(browser)
-        app.navigate()
+        app.show(listOf(START, RECIPES))
         advanceUntilIdle()
 
         browser.userBack(hasUserAgentTransition = true)
@@ -307,7 +367,7 @@ class BrowserHistoryInputTest {
     fun plainBrowserBackIsNotReportedAsAnimated() = runTest {
         val browser = FakeBrowser()
         connect(browser)
-        app.navigate()
+        app.show(listOf(START, RECIPES))
         advanceUntilIdle()
 
         browser.userBack()
@@ -316,37 +376,36 @@ class BrowserHistoryInputTest {
         assertEquals(0, userAgentTransitions)
     }
 
-    private data class ScreenInfo(val index: Int) : NavigationEventInfo()
+    private data class Screen(val name: String) : NavKey
+
+    private object ScreenInfo : NavigationEventInfo()
 
     private object DialogInfo : NavigationEventInfo()
 
-    /** The app's back stack as NavDisplay reports it, updated at once instead of recomposing. */
-    private class FakeBackStack(initialSize: Int = 1) : NavigationEventHandler<ScreenInfo>(
-        initialInfo = ScreenInfo(0),
-        isBackEnabled = false,
+    /**
+     * The app's back stack with NavDisplay's back handling: back closes the top screen. Changes
+     * reach the input a moment later, like the snapshot flow of the real one.
+     */
+    private class FakeApp(
+        initial: List<NavKey>,
+        private val scope: CoroutineScope,
+    ) : NavigationEventHandler<NavigationEventInfo>(
+        initialInfo = ScreenInfo,
+        isBackEnabled = initial.size > 1,
     ) {
-        var size = 1
+        var stack = initial
             private set
+        var refusesBack = false
+        lateinit var input: BrowserHistoryInput
 
-        init {
-            update(initialSize)
+        fun show(newStack: List<NavKey>) {
+            stack = newStack
+            isBackEnabled = newStack.size > 1
+            scope.launch { input.onBackStackChanged(newStack) }
         }
 
-        fun navigate() = update(size + 1)
-
-        fun back() = update(size - 1)
-
-        fun replaceAll() = update(1)
-
-        override fun onBackCompleted() = back()
-
-        private fun update(newSize: Int) {
-            size = newSize
-            setInfo(
-                currentInfo = ScreenInfo(size - 1),
-                backInfo = (size - 2 downTo 0).map(::ScreenInfo),
-            )
-            isBackEnabled = size > 1
+        override fun onBackCompleted() {
+            if (!refusesBack) show(stack.dropLast(1))
         }
     }
 
@@ -366,30 +425,28 @@ class BrowserHistoryInputTest {
 
     /** Browser history that reports moves asynchronously, like real browsers. */
     private class FakeBrowser(
-        entries: List<Int?> = listOf(null),
+        entries: List<HistoryEntry?> = listOf(null),
         position: Int = entries.lastIndex,
     ) : BrowserHistory {
         val entries = entries.toMutableList()
         var position = position
             private set
 
-        /** Positions of the entries [replaceState] rewrote, oldest first. */
-        val replacedAt = mutableListOf<Int>()
+        val shown: HistoryEntry get() = entries[position]!!
 
         override val popStates = MutableSharedFlow<PopState>(extraBufferCapacity = 16)
 
-        override val currentIndex: Int?
+        override val current: HistoryEntry?
             get() = entries[position]
 
-        override fun pushState(index: Int) {
+        override fun pushState(entry: HistoryEntry) {
             while (entries.lastIndex > position) entries.removeAt(entries.lastIndex)
-            entries += index
+            entries += entry
             position++
         }
 
-        override fun replaceState(index: Int) {
-            entries[position] = index
-            replacedAt += position
+        override fun replaceState(entry: HistoryEntry) {
+            entries[position] = entry
         }
 
         override fun go(delta: Int) {
@@ -404,13 +461,21 @@ class BrowserHistoryInputTest {
             popStates.tryEmit(PopState(entries[position], hasUserAgentTransition))
         }
 
-        fun userForward() {
-            position++
+        fun userForward() = userGo(1)
+
+        fun userGo(delta: Int) {
+            position += delta
             popStates.tryEmit(PopState(entries[position], hasUserAgentTransition = false))
         }
     }
 
     private companion object {
         const val FRAME = 16L
+
+        val LOGIN = Screen("login")
+        val START = Screen("start")
+        val RECIPES = Screen("recipes")
+        val RECIPE_A = Screen("recipe a")
+        val RECIPE_B = Screen("recipe b")
     }
 }

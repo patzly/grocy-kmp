@@ -704,7 +704,7 @@ private fun PictureItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = MaxPictureHeight)
-                    .clip(MaterialTheme.shapes.medium),
+                    .clip(SegmentedListDefaults.contentShape(index = 0, count = 1)),
             )
 
             PictureState.Loading -> Box(

@@ -5,7 +5,8 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
 
 - Routes (`feature:equipment:api`): `EquipmentRoute` is the list pane of a list-detail scene of its
   own (scene key "equipment"), `EquipmentDetailRoute(id, inList)` and `EquipmentFormRoute(id)` its
-  details. `inList = false` is Grocy's "Expand to fullscreen", a screen of its own. Grocy selects the
+  details. `inList = false` is Grocy's "Expand to fullscreen", a screen of its own that fills the
+  window (`ownScreenMetadata`); a link's piece lies beside the list open at the moment. Grocy selects the
   first row, the app shows the placeholder (`equipment_detail_hint`) like its other scenes: opening a
   manual downloads a file nobody asked for.
 - Data (database version 13): `equipment` from `objects/equipment`. Saving is online only and stores

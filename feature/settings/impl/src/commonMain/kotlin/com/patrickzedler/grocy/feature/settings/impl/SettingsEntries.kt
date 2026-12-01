@@ -9,26 +9,30 @@ import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_settings
 import com.patrickzedler.grocy.core.resources.settings_select_hint
-import com.patrickzedler.grocy.feature.about.api.AboutRoute
+import com.patrickzedler.grocy.feature.settings.api.BehaviorSettingsRoute
+import com.patrickzedler.grocy.feature.settings.api.CertificateSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.GeneralSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsPageRoute
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.LogRoute
-import com.patrickzedler.grocy.feature.settings.api.CertificateSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.NetworkSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.NotificationSettingsRoute
-import com.patrickzedler.grocy.feature.settings.api.BehaviorSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.ScannerSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.ServerSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.ShoppingModeSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.StockSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.UserSettingsRoute
+import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsScreen
+import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsViewModel
+import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesScreen
+import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesViewModel
 import com.patrickzedler.grocy.feature.settings.impl.general.GeneralSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.general.GeneralSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.grocy.GrocySettingsLinks
@@ -38,14 +42,10 @@ import com.patrickzedler.grocy.feature.settings.impl.grocy.GrocySettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.grocy.GrocySettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.log.LogScreen
 import com.patrickzedler.grocy.feature.settings.impl.log.LogViewModel
-import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesScreen
-import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesViewModel
 import com.patrickzedler.grocy.feature.settings.impl.network.NetworkSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.network.NetworkSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationSettingsViewModel
-import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsScreen
-import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.server.ServerSettingsScreen
@@ -64,7 +64,6 @@ fun EntryProviderScope<NavKey>.settingsEntries(
     navigator: Navigator,
 ) {
     val menuActions = SettingsMenuActions(
-        onAboutClick = { navigator.navigate(AboutRoute) },
         onLogClick = { navigator.navigate(LogRoute) },
         logSource = dependencies.logReader.source,
     )
@@ -175,7 +174,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
     }
 
     // Beside the categories when opened from Grocy's settings, or from the products in wide
-    // windows together with both; a screen of its own from the products in narrow ones
+    // windows together with both; from the products in narrow ones beside their list
     entry<StockSettingsRoute>(
         metadata = { route ->
             if (route.inSettings) {
@@ -196,7 +195,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
                     navigator.goBack()
                 }
             },
-            pane = ScreenPane.Detail.takeIf { route.inSettings && showsDetailBesideList() },
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
         )
     }
 
@@ -246,7 +245,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
         )
     }
 
-    // Beside the categories, or from the shopping mode a screen of its own
+    // Beside the categories, or from the shopping mode beside its list
     entry<ShoppingModeSettingsRoute>(
         metadata = { route ->
             if (route.inSettings) detailPaneMetadata(SettingsRoute) else emptyMap()
@@ -260,7 +259,8 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             menuActions = menuActions,
             onBackClick = navigator::goBack,
             inSettings = route.inSettings,
-            pane = ScreenPane.Detail.takeIf { route.inSettings && showsDetailBesideList() },
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+            hasBackButton = hasBackButton(),
         )
     }
 
@@ -286,6 +286,8 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             viewModel = viewModel { LogViewModel(dependencies.logReader) },
             menuViewModel = settingsMenuViewModel(dependencies),
             onBackClick = navigator::goBack,
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+            hasBackButton = hasBackButton(),
         )
     }
 }

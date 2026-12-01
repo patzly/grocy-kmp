@@ -10,10 +10,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   fruits' fixed colors harmonized with primary (`grocyLogoColors`).
 - Every vertically scrolling list, form, dialog and menu shows Material's
   `nonInteractiveScrollbar` through `Modifier.verticalScrollbar` (`core:design`): no track, a
-  4.dp fully round thumb in Material's default `outline` at 70 % while scrolling, 4.dp from the
+  4.dp fully round thumb in Material's default `outline` at 70 % while scrolling, 3.dp from the
   end edge and as far from the top and bottom (`ScrollbarInset`), where the rounded corners of
   panes and menus cover it; `SegmentedListScreen` lays it between app bar and navigation bar
-  (beside side cutouts), dialogs 4.dp from their edge between the dividers, also lists that
+  (beside side cutouts), dialogs 3.dp from their edge between the dividers, also lists that
   scroll a dialog themselves (`dialogListScrollbar`, in the dialog's end padding). Material's
   scrollbar cannot be dragged, on purpose no own one that can. Lazy lists use
   `LazyListScrollIndicatorState` instead of Compose's estimate (the visible items' average
@@ -65,6 +65,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   menu, dialog or snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`,
   `AppMenu.isDialogOpen`); without a viewer (`navigator.pdfViewerEnabled`) `onFailed`
   lets the screen offer the download. `rememberFilePicker(mimeType)` chooses any file.
+- Pictures (`ProductThumbnail`, `RecipePicture`) go through `rememberPicture` (`core:forms`): it
+  keeps decoded pictures by file name in an LRU cache of 64 MB for the whole app, so a screen
+  opened again shows them in its first frame (Grocy gives every upload a new name, a name never
+  shows an old picture), and decodes new ones off the main thread where there is another one.
 - `KeepScreenOn(enabled)` (`core:ui`): the window's `keepScreenOn` on Android, a screen wake lock
   in browsers that offer one (requested again whenever the page becomes visible).
 - Font is Google Sans Flex from Compose Resources. On web fonts load async;
@@ -126,11 +130,21 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   use `SwipeActionBox` (Gmail's look, the action runs on letting go beyond the threshold, the
   item springs back); every swipe action must also be in the item's menu and its accessibility
   actions.
+- A picture or other clipped content with padding inside an item gets corners concentric with
+  the item's: `SegmentedListDefaults.contentShape(index, count, ...)` (`ConcentricShape`, each
+  corner `max(item radius - padding, 0)`, on its own, since segmented items have different
+  radii per corner; a null side is no edge of the item, e.g. text below a picture). Never a
+  fixed `MaterialTheme.shapes` there.
 - Reuse components from `core:design` (`SegmentedListScreen`, `segmentedGroup`,
   `SegmentedContainer`, `AppBarIconButton`, `InsetLazyColumn` + `insetItem` with max width
   640.dp, `RoundedTextField`, `ConnectedButtonGroup`, `NavigateBackButton`, `HapticTooltipBox`,
   `TextDialog`, `FormattedText`, `FloatingToolbarWithFab` + `FloatingToolbarIconButton` for the
-  floatingToolbar slot of `SegmentedListScreen` (its bar 16 dp above the bottom and the last
+  floatingToolbar slot of `SegmentedListScreen`, or `FloatingToolbarWithFabMenu` whose FAB opens
+  Material's FAB menu (`ToggleFloatingActionButton`, the items in a popup above it, their end at
+  the FAB's end, `fabMenuPosition`; the popup stays composed so the items animate, focusable
+  only while open: back, Escape and a tap outside close it; Material's tertiary set,
+  `fabMenuColors`, whose closed FAB is the vibrant toolbar's). Either lies in that slot with its
+  bar 16 dp above the bottom (and the last
   item 16 dp above the bar: Material lays a toolbar with FAB out 80 dp high and centers the 64 dp
   bar in it, so the layout lies 8 dp lower; it hides
   while scrolling down only in windows of compact height below 480 dp, a phone in landscape,
@@ -138,7 +152,9 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   margin higher, `snackbarSpace`) and follow it while it
   slides out and back in, `snackbarLift`; `ScreenSnackbar` spans one of two panes up to that margin, elsewhere it has
   Material's limit of 624 dp, which Material's own composable always applies (`snackbarMaxWidth`); `secondContent` adds a second list beside the first
-  from 840 dp width, `showsSecondColumn`), `SegmentedSwitchItem`,
+  from 840 dp width, `showsSecondColumn`, laid out like list and details: each on its own pane
+  surface, Material's `VerticalDragHandle` in the 24 dp between them, `SplitColumns` with the
+  anchors and key, screen reader and haptic behaviour of the list-detail panes), `SegmentedSwitchItem`,
   `SupportingLines` for every multi-line supporting content in lazy lists (Material sizes items
   by the slot's baselines, a reused column kept those of its former line count, so items stayed
   too high), `SupportingBulletList` for a text with a bulleted list in that slot (wrapping
@@ -162,6 +178,27 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   focus only while the keyboard is in use (`rememberKeyboardInput`: Android's input mode, on the
   web the last of `keydown` and `pointerdown`), because a screen opened by a click focuses its
   first button (the back button) by itself.
+- Grocy's question marks (`data-toggle="tooltip"` next to a label, the `hint` of its number,
+  date and object pickers) are `HelpButton`s (`core:design`): an icon button (`ic_rounded_help`,
+  `onSurfaceVariant`) with Material's `RichTooltip` (the field's label as title), a container
+  without caret like Material 3 Expressive's rich tooltips, at least 16.dp from the window's
+  sides (`HelpTooltipPosition`; Material's placement let it touch them). Items take them as
+  `help`: `TextItem`, `DateTextItem`, `DropdownItem` (`SearchableDropdownField`), `ChoiceItem`,
+  `SegmentedSwitchItem` and the number picker of Grocy's settings. Where it sits: in fields the
+  first of the actions at the end (nested action rows join its row), in switch items before the
+  switch, in `ChoiceItem` at the end of the headline without making it higher (`lineHeight`); it
+  costs no height anywhere. Its size: always a narrow small button, like the actions of fields
+  beside it (an extra small one looked odd beside them and on its own). A field that is
+  a button (dates) keeps its click away from the help (`fieldEndOf`), its calendar icon after it
+  opens the picker itself. A tap or click opens the tooltip until a tap beside it or on the
+  button again, mouse hover shows it while hovering (a click keeps it), keyboard focus shows it
+  while focused, Escape closes it (`HelpTooltipToggle`); screen readers hear it open, Material's
+  tooltip is a live region.
+  `help` is for Grocy's help texts and other explanations of what a field does; `hint` stays
+  for what the user must see without asking: what an entered value means (conversions, the
+  schedule), why a field is off, warnings, input formats while typing. The app's own settings
+  keep their descriptions as supporting text like Android's settings, Grocy's settings pages use
+  help buttons like Grocy.
 
 ## `FormattedText` markup
 

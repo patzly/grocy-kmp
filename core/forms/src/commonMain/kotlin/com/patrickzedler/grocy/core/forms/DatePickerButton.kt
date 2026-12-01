@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.forms
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
@@ -423,7 +424,14 @@ fun PickTimeDialog(
         },
     ) {
         if (showInput) {
-            TimeInput(state = pickerState)
+            // Material's dialog is as wide as its content and gives its buttons no more room:
+            // beside the narrow input, longer labels like "Abbrechen" wrapped the OK button
+            Box(
+                modifier = Modifier.widthIn(min = TimeInputMinWidth),
+                contentAlignment = Alignment.Center,
+            ) {
+                TimeInput(state = pickerState)
+            }
         } else {
             TimePicker(state = pickerState, layoutType = layoutType)
         }
@@ -431,6 +439,9 @@ fun PickTimeDialog(
 }
 
 private val LandscapeTimeDialogMaxHeight = 384.dp
+
+// Material's minimum width of dialogs
+private val TimeInputMinWidth = 280.dp
 
 /**
  * A date as segmented item [index] of [count], in [state] always in Grocy's format as far as it
@@ -450,6 +461,7 @@ fun DateTextItem(
     modifier: Modifier = Modifier,
     withTime: Boolean = false,
     hint: String? = null,
+    help: String? = null,
     error: String? = null,
     enabled: Boolean = true,
     focusRequester: FocusRequester? = null,
@@ -499,6 +511,7 @@ fun DateTextItem(
             modifier = modifier,
             withTime = withTime,
             hint = hint,
+            help = help,
             error = error,
             enabled = enabled,
             focusRequester = focusRequester,
@@ -517,6 +530,7 @@ fun DateTextItem(
             modifier = modifier,
             withTime = withTime,
             hint = hint,
+            help = help,
             error = error,
             enabled = enabled,
             scanButton = scanButton,
@@ -534,6 +548,7 @@ private fun PickedDateItem(
     modifier: Modifier,
     withTime: Boolean,
     hint: String?,
+    help: String?,
     error: String?,
     enabled: Boolean,
     scanButton: (@Composable () -> Unit)?,
@@ -554,6 +569,7 @@ private fun PickedDateItem(
         count = count,
         modifier = modifier,
         hint = hint,
+        help = help,
         error = error,
         enabled = enabled,
         trailingAction = {
@@ -586,6 +602,7 @@ private fun TypedDateItem(
     modifier: Modifier,
     withTime: Boolean,
     hint: String?,
+    help: String?,
     error: String?,
     enabled: Boolean,
     focusRequester: FocusRequester?,
@@ -621,6 +638,7 @@ private fun TypedDateItem(
         count = count,
         modifier = modifier,
         hint = hint,
+        help = help,
         // Grocy's format in the message would not be what is typed here
         error = if (error != null && typed.isNotEmpty() &&
             grocyDateOfTyped(typed, order, withTime) == null

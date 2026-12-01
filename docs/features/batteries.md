@@ -6,11 +6,11 @@ batteries journal (`/batteriesjournal`), `feature:batteries` with `BatteriesRepo
 `feature:settings`.
 
 - Routes (`feature:batteries:api`): `BatteriesOverviewRoute` is the list pane of a list-detail scene
-  of its own (scene key "batteries"), `BatteryTrackingRoute(batteryId, inList)` and
+  of its own (scene key "batteries"), `BatteryTrackingRoute(batteryId)` and
   `BatteriesJournalRoute(batteryId)` its details. The start screen opens the overview from its
   section and the tracking from the section's only button (`docs/features/start-screen.md`): in wide
-  windows the overview with the tracking beside it, in narrow ones the tracking alone
-  (`inList = false`). The overview's placeholder is `batteries_detail_hint`.
+  windows the overview with the tracking beside it, in narrow ones the tracking alone, beside the
+  start screen once the window grows. The overview's placeholder is `batteries_detail_hint`.
 - Data (database version 13): `batteries_current` (`/batteries`, Grocy's view; batteries without an
   interval answer "2999-12-31", which means no next charge cycle, as does a battery never charged),
   `battery_charge_cycles` (the journal; a download of a date range replaces that range),

@@ -29,9 +29,9 @@ internal actual fun BrowserBackIntegration(
 
     val input = remember(scope, navigator) {
         BrowserHistoryInput(
-            history = WindowBrowserHistory(navigator),
-            // One scene per back stack entry, as long as no scene shows several
-            initialIndex = navigator.backStack.lastIndex,
+            history = WindowBrowserHistory(navigator.backStackCodec),
+            backStack = { navigator.backStack.toList() },
+            restore = navigator::restore,
             scope = scope,
             awaitFrame = { withFrameNanos {} },
             isScreen = { it is SceneInfo<*> },
@@ -44,27 +44,27 @@ internal actual fun BrowserBackIntegration(
     }
     LaunchedEffect(input) {
         snapshotFlow { navigator.backStack.toList() }
-            .collect { input.onBackStackChanged(it.lastIndex) }
+            .collect { input.onBackStackChanged(it) }
     }
 }
 
 internal actual fun restoredBackStack(codec: BackStackCodec): List<NavKey>? =
     historyStateBackStack()?.let(codec::decode)
 
-/** Entries store `{ index, stack }`, the URL shows the screen as hash. */
+/** Entries store `{ index, stack, trail }`, the URL shows the screen as hash. */
 @OptIn(ExperimentalWasmJsInterop::class)
-private class WindowBrowserHistory(private val navigator: Navigator) : BrowserHistory {
+private class WindowBrowserHistory(private val codec: BackStackCodec?) : BrowserHistory {
 
     init {
         trackPageLeave()
     }
 
-    override val currentIndex: Int?
-        get() = historyStateIndex().takeIf { it >= 0 }
+    override val current: HistoryEntry?
+        get() = entryOf(historyStateBackStack(), historyStateTrail())
 
     override val popStates: Flow<PopState> = callbackFlow {
-        val listener = addPopStateListener { index, hasUserAgentTransition ->
-            trySend(PopState(index.takeIf { it >= 0 }, hasUserAgentTransition))
+        val listener = addPopStateListener { stack, trail, hasUserAgentTransition ->
+            trySend(PopState(entryOf(stack, trail), hasUserAgentTransition))
         }
         awaitClose { removePopStateListener(listener) }
     }
@@ -72,12 +72,12 @@ private class WindowBrowserHistory(private val navigator: Navigator) : BrowserHi
     // A move while the page is being left, e.g. closing the dialog of a language change that
     // reloads, would cancel that navigation
 
-    override fun pushState(index: Int) {
-        if (!isLeavingPage()) write(index, ::historyPushState)
+    override fun pushState(entry: HistoryEntry) {
+        if (!isLeavingPage()) write(entry, ::historyPushState)
     }
 
-    override fun replaceState(index: Int) {
-        if (!isLeavingPage()) write(index, ::historyReplaceState)
+    override fun replaceState(entry: HistoryEntry) {
+        if (!isLeavingPage()) write(entry, ::historyReplaceState)
     }
 
     override fun go(delta: Int) {
@@ -85,10 +85,23 @@ private class WindowBrowserHistory(private val navigator: Navigator) : BrowserHi
         if (delta != 0 && !isLeavingPage()) historyGo(delta)
     }
 
-    private fun write(index: Int, state: (index: Int, stack: String?, hash: String) -> Unit) {
-        val codec = navigator.backStackCodec
-        val backStack = navigator.backStack.toList()
-        state(index, codec?.encode(backStack), codec?.hash(backStack).orEmpty())
+    private fun write(
+        entry: HistoryEntry,
+        state: (index: Int, stack: String?, trail: String, hash: String) -> Unit,
+    ) {
+        state(
+            entry.index,
+            codec?.encode(entry.stack),
+            entry.trail.joinToString(","),
+            codec?.hash(entry.stack).orEmpty(),
+        )
+    }
+
+    /** Null for entries of others or of another app version. */
+    private fun entryOf(stack: String?, trail: String?): HistoryEntry? {
+        val backStack = stack?.let { codec?.decode(it) } ?: return null
+        val sizes = trail?.split(',')?.map { it.toIntOrNull() ?: return null } ?: return null
+        return HistoryEntry(backStack, sizes).takeIf { sizes.isNotEmpty() }
     }
 }
 
@@ -108,18 +121,6 @@ private external fun trackPageLeave()
 @JsFun("() => window.grocyLeavingPage === true")
 private external fun isLeavingPage(): Boolean
 
-/** Index stored in the current history entry, -1 if it holds something else. */
-@OptIn(ExperimentalWasmJsInterop::class)
-@JsFun(
-    """() => {
-        const state = history.state;
-        return state !== null && typeof state === 'object' && Number.isInteger(state.index)
-            ? state.index
-            : -1;
-    }""",
-)
-private external fun historyStateIndex(): Int
-
 /** Back stack stored in the current history entry, null if it holds none. */
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun(
@@ -132,26 +133,38 @@ private external fun historyStateIndex(): Int
 )
 private external fun historyStateBackStack(): String?
 
+/** Back stack sizes stored in the current history entry, null if it holds none. */
+@OptIn(ExperimentalWasmJsInterop::class)
+@JsFun(
+    """() => {
+        const state = history.state;
+        return state !== null && typeof state === 'object' && typeof state.trail === 'string'
+            ? state.trail
+            : null;
+    }""",
+)
+private external fun historyStateTrail(): String?
+
 /** An empty [hash] removes the hash, path and query stay. */
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun(
-    """(index, stack, hash) => history.pushState(
-        { index, stack },
+    """(index, stack, trail, hash) => history.pushState(
+        { index, stack, trail },
         '',
         location.pathname + location.search + hash,
     )""",
 )
-private external fun historyPushState(index: Int, stack: String?, hash: String)
+private external fun historyPushState(index: Int, stack: String?, trail: String, hash: String)
 
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun(
-    """(index, stack, hash) => history.replaceState(
-        { index, stack },
+    """(index, stack, trail, hash) => history.replaceState(
+        { index, stack, trail },
         '',
         location.pathname + location.search + hash,
     )""",
 )
-private external fun historyReplaceState(index: Int, stack: String?, hash: String)
+private external fun historyReplaceState(index: Int, stack: String?, trail: String, hash: String)
 
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun("(delta) => history.go(delta)")
@@ -163,16 +176,17 @@ private external fun historyGo(delta: Int)
     """(callback) => {
         const listener = (event) => {
             const state = event.state;
-            const index = state !== null && typeof state === 'object'
-                && Number.isInteger(state.index) ? state.index : -1;
-            callback(index, event.hasUAVisualTransition === true);
+            const isApp = state !== null && typeof state === 'object';
+            const stack = isApp && typeof state.stack === 'string' ? state.stack : null;
+            const trail = isApp && typeof state.trail === 'string' ? state.trail : null;
+            callback(stack, trail, event.hasUAVisualTransition === true);
         };
         window.addEventListener('popstate', listener);
         return listener;
     }""",
 )
 private external fun addPopStateListener(
-    callback: (index: Int, hasUserAgentTransition: Boolean) -> Unit,
+    callback: (stack: String?, trail: String?, hasUserAgentTransition: Boolean) -> Unit,
 ): JsAny
 
 @OptIn(ExperimentalWasmJsInterop::class)

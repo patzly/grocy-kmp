@@ -129,6 +129,17 @@ internal fun buildStockEntryItems(
         )
 }
 
+/**
+ * The headline and the line above the others of an entry's row: like the journal the product
+ * leads with its amount below, unless the page shows one product only ([showsProduct] false),
+ * which its filter names already, so the amount leads. [amount] already says whether it is open.
+ */
+internal fun stockEntryTexts(
+    productName: String,
+    amount: String,
+    showsProduct: Boolean,
+): Pair<String, String?> = if (showsProduct) productName to amount else amount to null
+
 /** Stock units in one price unit of the product, 1 without a known conversion. */
 internal fun priceToStockFactor(
     product: Product,

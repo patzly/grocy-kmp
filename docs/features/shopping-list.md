@@ -6,7 +6,7 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
 - `ShoppingListRoute(listId)` is the list pane of a list-detail scene of its own (scene key
   "shoppinglist"), the item form `ShoppingListItemRoute(id, listId, productId)` and the list form
   `ShoppingListFormRoute(id)` its details (`DetailRoute`s; the start screen's quick add in
-  narrow windows is a screen of its own, `inList = false`). A new item without preset product
+  narrow windows opens the form alone, beside the start screen once the window grows). A new item without preset product
   starts with the product field or its scanner as last used, an edited item or a preset product with the amount (`ScannerFieldState`, `docs/focus.md`); both
   forms close after creating (`ObjectFormViewModel.closesWhenCreated`), a new item without list
   goes to Grocy's first list by name, a list created in its form becomes the shown one
@@ -33,14 +33,14 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   Grocy's thermal printer, `ServerConfig.thermalPrinter`). Left out on purpose: the month
   calendar, browser printing, collapsing groups, sorting by other columns than the name, and
   "create or assign product" for unknown barcodes (a scan only picks known products).
-- "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`,
-  whose booking removes the item (`ShoppingListRepository.deleteItem`); "Add all list items to
-  stock" opens one purchase after the other: when the list shows again, a removed item opens the
-  next one, an item still there asks Grocy's "Adding shopping list item %s of %s" (saying that
-  the item was not added to stock) with Skip or Cancel. The list counts as shown again only once
-  the back stack has it on top (`isShown`): a back gesture shows it while it may still be
-  cancelled, which flashed the question. The purchases get their place in the workflow
-  (`PurchaseProgress`), which the purchase page shows.
+- "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`
+  as detail beside the list (`openDetail`, the list it was opened from; the list marks the
+  item), whose booking removes the item
+  (`ShoppingListRepository.deleteItem`). "Add all list items to stock" opens the first purchase
+  with the other items' ids as `shoppingListQueue` (`PurchaseProgress`); like Grocy's dialog, a
+  booked or skipped item (Grocy's "Skip", a button in the purchase's note) opens the next one
+  in its place (`nextShoppingListPurchase`: items gone meanwhile or without product are passed
+  over), leaving the purchase stops without asking, like closing Grocy's dialog.
 - Checking off works offline (product requirement): `setDone` writes the local `done` and a
   queued entry (`pending_shopping_list_done`, the item id as key) in one transaction and sends
   it in the app scope; the replay PUTs only `{"done":0|1}`, drops the entry on a 4xx (the item is
@@ -62,8 +62,8 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   unchanged, the same retries); downloads and saved lists keep queued notes on top. The notes
   item shows `notesSyncStates` like a row its check off.
 - Shopping mode (`ShoppingModeRoute`, `ShoppingModeScreen`, `ShoppingModeViewModel`), opened by
-  the start screen's `storefront` button and the shopping list's toolbar: a screen of its own
-  with a close button, "Shopping mode" as title without subtitle, no search or toolbar. Its
+  the start screen's `storefront` button and the shopping list's toolbar: beside the list it
+  was opened from (`master-data.md`) with a close button, "Shopping mode" as title without subtitle, no search or toolbar. Its
   overflow menu holds "Reload", then the checkable "Auto sync" and "Shopping mode settings" in
   one group. The shopping list's chips (list, status and table options are the same, not
   separate settings) and rows in large type (`LocalChipSize` large: title medium chips; titles

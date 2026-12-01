@@ -42,6 +42,7 @@ internal fun ShoppingModeSettingsScreen(
     inSettings: Boolean,
     modifier: Modifier = Modifier,
     pane: ScreenPane? = null,
+    hasBackButton: Boolean = pane != ScreenPane.Detail,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
 
@@ -52,6 +53,7 @@ internal fun ShoppingModeSettingsScreen(
         onBackClick = onBackClick,
         modifier = modifier,
         pane = pane,
+        hasBackButton = hasBackButton,
     ) {
         // Empty for the moment until the stored settings are read
         settings?.let { shoppingModeSettings(viewModel, it, inSettings) }

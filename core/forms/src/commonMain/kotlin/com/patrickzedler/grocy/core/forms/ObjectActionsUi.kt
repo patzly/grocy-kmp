@@ -326,7 +326,7 @@ private fun MergeDialog(
                     onUnmatchedChange = { keepUnmatched = it },
                     index = 0,
                     count = 2,
-                    hint = stringResource(texts.keepHint),
+                    help = stringResource(texts.keepHint),
                     error = required.takeIf { tried && keepId == null && !keepUnmatched },
                 )
                 DropdownItem(
@@ -337,7 +337,7 @@ private fun MergeDialog(
                     onUnmatchedChange = { removeUnmatched = it },
                     index = 1,
                     count = 2,
-                    hint = stringResource(texts.removeHint),
+                    help = stringResource(texts.removeHint),
                     error = when {
                         !tried || removeUnmatched -> null
                         removeId == null -> required

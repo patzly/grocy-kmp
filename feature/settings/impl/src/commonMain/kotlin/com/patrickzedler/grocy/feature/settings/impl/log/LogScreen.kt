@@ -53,6 +53,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.ButtonGroupOverflowIndicator
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
+import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
@@ -79,13 +80,18 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Reload sits in the app bar, so this screen has no overflow menu like the settings. */
+/**
+ * Reload sits in the app bar, so this screen has no overflow menu like the settings. Beside the
+ * settings it fills the detail [pane], opened from a page there with [hasBackButton].
+ */
 @Composable
 internal fun LogScreen(
     viewModel: LogViewModel,
     menuViewModel: SettingsMenuViewModel,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    pane: ScreenPane? = null,
+    hasBackButton: Boolean = true,
 ) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
@@ -101,6 +107,8 @@ internal fun LogScreen(
     LogContent(
         source = viewModel.source,
         log = viewModel.log,
+        pane = pane,
+        hasBackButton = hasBackButton,
         onBackClick = onBackClick,
         onReloadClick = viewModel::reload,
         onCopyClick = { text ->
@@ -115,6 +123,8 @@ internal fun LogScreen(
 private fun LogContent(
     source: LogSource,
     log: String?,
+    pane: ScreenPane?,
+    hasBackButton: Boolean,
     onBackClick: () -> Unit,
     onReloadClick: () -> Unit,
     onCopyClick: (String) -> Unit,
@@ -129,7 +139,8 @@ private fun LogContent(
             },
         ),
         modifier = modifier,
-        navigationIcon = { NavigateBackButton(onClick = onBackClick) },
+        navigationIcon = { if (hasBackButton) NavigateBackButton(onClick = onBackClick) },
+        pane = pane,
         actions = listOf(
             AppBarAction { actionModifier, interactionSource ->
                 AppBarIconButton(
@@ -352,6 +363,8 @@ private fun LogScreenPreview() {
     GrocyTheme {
         LogContent(
             source = LogSource.LOGCAT,
+            pane = null,
+            hasBackButton = true,
             log = "E/AndroidRuntime: FATAL EXCEPTION: main\n" +
                 "E/AndroidRuntime: java.lang.IllegalStateException: Preview",
             onBackClick = {},

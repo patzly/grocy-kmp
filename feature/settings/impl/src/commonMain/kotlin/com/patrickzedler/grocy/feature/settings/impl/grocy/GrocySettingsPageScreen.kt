@@ -95,7 +95,7 @@ private fun SettingItem(
     when (setting) {
         is GrocySetting.Switch -> SegmentedSwitchItem(
             headline = stringResource(setting.setting.label),
-            supporting = setting.setting.hint?.let { stringResource(it) },
+            help = setting.setting.help?.let { stringResource(it) },
             checked = form.switches[setting.setting] == true,
             onCheckedChange = { viewModel.setSwitch(setting.setting, it) },
             index = index,
@@ -104,7 +104,7 @@ private fun SettingItem(
 
         is GrocySetting.DueSoonDays -> SettingNumberItem(
             label = stringResource(Res.string.stock_settings_due_soon_days),
-            hint = stringResource(Res.string.settings_due_soon_days_hint),
+            help = stringResource(Res.string.settings_due_soon_days_hint),
             state = form.dueSoonDays.getValue(setting.setting),
             stepper = NumberStepper(min = 0.0),
             error = form.errors[setting.setting],

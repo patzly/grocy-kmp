@@ -346,7 +346,6 @@ private fun NetworkSettingsPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.settings_network),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

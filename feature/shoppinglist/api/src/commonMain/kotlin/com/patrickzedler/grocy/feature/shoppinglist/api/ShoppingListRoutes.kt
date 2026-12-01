@@ -8,6 +8,12 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
+/**
+ * The list-detail scene of the shopping list: details of other features with this key open
+ * beside it, e.g. the purchase of "Add this item to stock".
+ */
+const val SHOPPING_LIST_SCENE = "shoppinglist"
+
 /** Grocy's "Shopping list", the list [listId] (the first one without). */
 @Serializable
 @SerialName("shoppinglist")
@@ -15,9 +21,7 @@ data class ShoppingListRoute(val listId: Int? = null) : Route
 
 /**
  * Grocy's shopping list item form: edits item [id], or creates an item on list [listId] (the
- * first one without) with product [productId] preselected if given. [inList]: beside its list
- * where the window is wide enough; without, a screen of its own, e.g. the start screen's quick
- * add in narrow windows.
+ * first one without) with product [productId] preselected if given.
  */
 @Serializable
 @SerialName("shoppinglist/item")
@@ -25,7 +29,6 @@ data class ShoppingListItemRoute(
     val id: Int? = null,
     val listId: Int? = null,
     val productId: Int? = null,
-    val inList: Boolean = true,
 ) : DetailRoute
 
 /** Grocy's shopping list form: renames list [id], or creates a list without. */
@@ -35,11 +38,11 @@ data class ShoppingListFormRoute(val id: Int? = null) : DetailRoute
 
 /**
  * The shopping mode: list [listId] (the shown one without) in large type for the store, checked
- * off with a tap and synced while people shop together; a screen of its own.
+ * off with a tap and synced while people shop together; beside the list it was opened from.
  */
 @Serializable
 @SerialName("shoppinglist/shopping-mode")
-data class ShoppingModeRoute(val listId: Int? = null) : Route
+data class ShoppingModeRoute(val listId: Int? = null) : DetailRoute
 
 val shoppingListRouteSerializers = SerializersModule {
     polymorphic(NavKey::class) {

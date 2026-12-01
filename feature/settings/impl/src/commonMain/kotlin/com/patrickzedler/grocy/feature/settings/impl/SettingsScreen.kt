@@ -228,7 +228,6 @@ private fun SettingsScreenPreview() {
         SettingsScaffoldContent(
             title = stringResource(Res.string.title_settings),
             menuActions = SettingsMenuActions(
-                onAboutClick = {},
                 onLogClick = {},
                 logSource = LogSource.LOGCAT,
             ),

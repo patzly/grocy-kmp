@@ -5,10 +5,10 @@ of `core:data`. Task categories stay in `feature:masterdata`, the tasks settings
 `feature:settings`.
 
 - Routes (`feature:tasks:api`): `TasksRoute` is the list pane of a list-detail scene of its own
-  (scene key "tasks"), `TaskRoute(id, inList)` the form beside it. The start screen opens the list
+  (scene key "tasks"), `TaskRoute(id)` the form beside it. The start screen opens the list
   from its section and a new task from the section's only button (`docs/features/start-screen.md`):
-  in wide windows the list with the form beside it, in narrow ones the form alone
-  (`inList = false`), which stays a screen of its own when the window grows. The placeholder is
+  in wide windows the list with the form beside it, in narrow ones the form alone, which lies
+  beside the start screen when the window grows. The placeholder is
   `tasks_detail_hint`. Everything hides with `FEATURE_FLAG_TASKS`.
 - Data (`TasksRepository`, database version 12): `tasks` from `objects/tasks`, also the done ones
   Grocy's `/tasks` leaves out, so "Show done tasks" needs no download and works offline. A refresh
