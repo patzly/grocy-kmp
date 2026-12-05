@@ -8,3 +8,10 @@ updates:
     directory: /apps/web/docker
     schedule:
       interval: weekly
+    ignore:
+      # Odd nginx minors (1.31, 1.33, ...) are mainline, only even ones are stable: Dependabot
+      # brings the stable branch's patches, the next stable branch is updated by hand
+      - dependency-name: nginxinc/nginx-unprivileged
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major

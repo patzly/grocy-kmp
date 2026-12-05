@@ -143,6 +143,9 @@ and permanent denial correctly on Android and on the web.
   secrets encrypted at rest and never logged, safe defaults everywhere.
 - Use stable dependency versions only. The exception is the design stack: Compose
   Multiplatform and the Material 3 Expressive libraries use the newest pre-release.
+- Updating all dependencies includes the web image's nginx (`apps/web/docker/Dockerfile`):
+  Dependabot only brings patches of the current stable branch, so check for a newer stable
+  branch (even minor, e.g. 1.32) and switch to it with its digest; odd minors are mainline.
 
 ### Data and offline behaviour (Android and Wear OS)
 

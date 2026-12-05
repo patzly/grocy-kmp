@@ -25,7 +25,8 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   deployment with `check-site.sh`. Pages redirects `index.html` to the directory: `sw.js` stores
   responses unredirected, browsers refuse redirected ones for navigations.
 - Web image (`apps/web/docker`): the distribution in `nginxinc/nginx-unprivileged` (port 8080,
-  pinned by digest, Dependabot updates it). `nginx.conf`: gzip, `no-cache` for everything except
+  pinned by digest, Dependabot brings the patches of its stable branch; a new stable branch, an
+  even minor, is updated by hand). `nginx.conf`: gzip, `no-cache` for everything except
   the content-hashed `<20 hex>.wasm/.js` (a year, immutable), the manifest's type, `nosniff`,
   `no-referrer`, `frame-ancestors 'none'`; no CSP beyond that, the app connects to any Grocy
   server. `apps/web/.dockerignore` sends only the two inputs. URLs use a hash
