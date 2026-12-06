@@ -15,6 +15,8 @@ import com.patrickzedler.grocy.core.model.masterdata.Battery
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
+import com.patrickzedler.grocy.core.model.sync.QueuedChargeCycle
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -206,5 +208,50 @@ class BatteriesListsTest {
 
         assertEquals("2024-11-04", batteriesJournalSince(today, BATTERIES_JOURNAL_DEFAULT_MONTHS))
         assertNull(batteriesJournalSince(today, BATTERIES_JOURNAL_ALL_MONTHS))
+    }
+
+    @Test
+    fun aBatteryChargedOfflineIsNoLongerDueAndShowsItsSync() {
+        val queued = QueuedChargeCycle(5, 1, "2026-11-02 11:00:00")
+
+        val rows = buildBatteriesOverview(
+            BatteriesOverviewData(
+                current = data.current,
+                batteries = data.batteries,
+                userfields = data.userfields,
+                queued = listOf(queued),
+            ),
+            null,
+            TableColumn.Own(BatteriesOverviewSortField.NEXT_CHARGE) to true,
+            TableColumn.Own(BatteriesOverviewGrouping.NONE),
+            "",
+            now,
+            dueSoonDays = 5,
+        ).single().rows
+
+        val remote = rows.first { it.battery.id == 1 }
+        assertNull(remote.dueStatus)
+        assertEquals(queued, remote.queued)
+        assertEquals(SyncState.SENDING, remote.sync)
+    }
+
+    @Test
+    fun chargeCyclesTrackedOfflineAreRowsOfTheirOwnUntilSent() {
+        val rows = buildBatteriesJournal(
+            cycles,
+            batteries,
+            emptyList(),
+            BatteriesJournalFilter(),
+            "",
+            queue = BatteriesJournalQueue(
+                cycles = listOf(QueuedChargeCycle(4, 2, "2026-10-04 08:00:00")),
+                undoSyncStates = mapOf(3 to SyncState.FAILED),
+            ),
+        ).single().rows
+
+        assertEquals(listOf(-4, 3, 2), rows.map { it.cycle.id })
+        assertEquals(4L, rows.first().queueId)
+        assertEquals(SyncState.SENDING, rows.first().sync)
+        assertEquals(SyncState.FAILED, rows[1].sync)
     }
 }

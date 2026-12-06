@@ -1,15 +1,23 @@
 package com.patrickzedler.grocy.apps.wear
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.wear.compose.foundation.CurvedTextStyle
+import androidx.wear.compose.material3.ButtonColors
+import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.CheckboxButtonDefaults
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.SplitCheckboxButtonColors
 import androidx.wear.compose.material3.Typography
 import androidx.wear.compose.material3.dynamicColorScheme
 import com.patrickzedler.grocy.core.resources.Res
@@ -29,12 +37,63 @@ internal fun GrocyWearTheme(content: @Composable () -> Unit) {
         Font(Res.font.google_sans_flex_regular, FontWeight.Normal),
         Font(Res.font.google_sans_flex_medium, FontWeight.Medium),
     )
+    val colorScheme = dynamicColorScheme(LocalContext.current) ?: GrocyColorScheme
     MaterialTheme(
-        colorScheme = dynamicColorScheme(LocalContext.current) ?: GrocyColorScheme,
+        colorScheme = colorScheme,
         typography = remember(googleSansFlex) { Typography().withFontFamily(googleSansFlex) },
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(
+            LocalWearStatusColors provides remember(colorScheme) { wearStatusColors(colorScheme) },
+            content = content,
+        )
+    }
 }
+
+/** A container and what is drawn on it. */
+@Immutable
+internal data class StatusColor(val container: Color, val content: Color)
+
+/**
+ * Grocy's highlighted rows on the watch, always together with a text: overdue and expired in the
+ * error colors, due today in tertiary, due soon in secondary.
+ */
+@Immutable
+internal data class WearStatusColors(
+    val overdue: StatusColor,
+    val dueToday: StatusColor,
+    val dueSoon: StatusColor,
+)
+
+/** The status colors of [scheme]. */
+internal fun wearStatusColors(scheme: ColorScheme) = WearStatusColors(
+    overdue = StatusColor(scheme.errorContainer, scheme.onErrorContainer),
+    dueToday = StatusColor(scheme.tertiaryContainer, scheme.onTertiaryContainer),
+    dueSoon = StatusColor(scheme.secondaryContainer, scheme.onSecondaryContainer),
+)
+
+internal val LocalWearStatusColors = staticCompositionLocalOf { wearStatusColors(ColorScheme()) }
+
+/** A button in this status's colors, its texts and icon too. */
+@Composable
+internal fun StatusColor.buttonColors(): ButtonColors = ButtonDefaults.buttonColors(
+    containerColor = container,
+    contentColor = content,
+    secondaryContentColor = content,
+    iconColor = content,
+)
+
+/** An unchecked split checkbox in this status's colors, its split part a shade apart. */
+@Composable
+internal fun StatusColor.splitCheckboxColors(): SplitCheckboxButtonColors =
+    CheckboxButtonDefaults.splitCheckboxButtonColors(
+        uncheckedContainerColor = container,
+        uncheckedContentColor = content,
+        uncheckedSecondaryContentColor = content,
+        uncheckedSplitContainerColor = content.copy(alpha = SPLIT_ALPHA).compositeOver(container),
+        uncheckedBoxColor = content,
+    )
+
+private const val SPLIT_ALPHA = 0.12f
 
 /**
  * Every style in [fontFamily]. Material's `Typography(fontFamily)` is not enough: it only fills

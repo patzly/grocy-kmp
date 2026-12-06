@@ -1,6 +1,5 @@
 package com.patrickzedler.grocy.feature.recipes.impl.mealplan
 
-import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +9,7 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.settings.ScannerFormsRepository
+import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
 import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
@@ -26,6 +26,7 @@ import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
 import com.patrickzedler.grocy.core.model.recipes.mealPlanWeekStart
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.isoDateOf
 import com.patrickzedler.grocy.core.model.text.localeFirstDayOfWeek
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -52,6 +53,8 @@ internal data class MealPlanUiState(
     val config: ServerConfig,
     val amountDecimals: Int,
     val priceDecimals: Int,
+    /** The entries marked done or undone here that the server has not taken yet, by id. */
+    val syncStates: Map<Int, SyncState> = emptyMap(),
 ) {
     val isCurrentWeek: Boolean
         get() = today in week.start..week.end
@@ -170,7 +173,8 @@ internal class MealPlanViewModel(
         masterData.serverConfig,
         masterData.userSettings,
         anchorDay,
-    ) { data, config, settings, anchor ->
+        mealPlan.syncStates,
+    ) { data, config, settings, anchor, syncStates ->
         val today = today()
         MealPlanUiState(
             week = buildMealPlanWeek(weekStartOf(anchor, config, today), today, data),
@@ -178,6 +182,7 @@ internal class MealPlanViewModel(
             config = config,
             amountDecimals = settings.stockDecimalPlacesAmounts,
             priceDecimals = settings.stockDecimalPlacesPricesDisplay,
+            syncStates = syncStates,
         )
     }
         .flowOn(computeDispatcher)

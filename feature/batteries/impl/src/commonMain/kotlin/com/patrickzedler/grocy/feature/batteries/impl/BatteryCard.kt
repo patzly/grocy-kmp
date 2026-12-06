@@ -16,10 +16,10 @@ import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapp
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
-import com.patrickzedler.grocy.core.forms.dateTimeWithRelative
 import com.patrickzedler.grocy.core.model.batteries.BatteryDetails
 import com.patrickzedler.grocy.core.model.batteries.CurrentBattery
 import com.patrickzedler.grocy.core.model.masterdata.Battery
+import com.patrickzedler.grocy.core.model.text.dateTimeWithRelative
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.batteries_last_charged

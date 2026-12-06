@@ -13,6 +13,9 @@ interface ChoreDao {
     @Query("SELECT * FROM chores_current ORDER BY name COLLATE NOCASE")
     fun observeCurrent(): Flow<List<CurrentChoreEntity>>
 
+    @Query("SELECT * FROM chores_current WHERE chore_id = :choreId")
+    suspend fun current(choreId: Int): CurrentChoreEntity?
+
     @Query("DELETE FROM chores_current")
     suspend fun deleteCurrent()
 
@@ -31,6 +34,9 @@ interface ChoreDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertExecutions(executions: List<ChoreExecutionEntity>)
+
+    @Query("SELECT * FROM chores_log WHERE id = :id")
+    suspend fun execution(id: Int): ChoreExecutionEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertExecution(execution: ChoreExecutionEntity)

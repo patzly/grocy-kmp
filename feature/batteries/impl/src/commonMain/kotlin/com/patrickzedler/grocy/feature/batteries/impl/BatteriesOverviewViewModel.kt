@@ -25,6 +25,7 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
+import com.patrickzedler.grocy.core.model.sync.withoutQueuedCycles
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,6 +91,8 @@ internal class BatteriesOverviewViewModel(
         batteries.current,
         masterData.batteries,
         masterData.userfields(MasterDataRepository.BATTERIES),
+        batteries.queuedChargeCycles,
+        batteries.syncStates,
         ::BatteriesOverviewData,
     )
 
@@ -127,7 +130,11 @@ internal class BatteriesOverviewViewModel(
                 now = time,
                 dueSoonDays = dueSoonDays,
             ),
-            summary = batteriesSummaryOf(data.current, time, dueSoonDays),
+            summary = batteriesSummaryOf(
+                data.current.withoutQueuedCycles(data.queued),
+                time,
+                dueSoonDays,
+            ),
             status = list.status,
             sortField = sort.first,
             ascending = sort.second,

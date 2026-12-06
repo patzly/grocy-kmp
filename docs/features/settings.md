@@ -73,6 +73,16 @@ scene, and the page's back button) returns to the products in one step). The oth
   (`GrocyLanguageDialog`, names in their language); disabled on demos, which always show the
   language of their address.
 
+- Pending changes (`PendingRoute`, `PendingScreen`, `PendingViewModel`): like a mail app's
+  outbox, no category of its own. Its entry (`PendingChangesItem` of `core:design`, "3 changes
+  waiting for a connection", in the error colors once sending failed or an execution was not
+  sent) shows on the start screen below the demo warning and at the top of the server settings
+  only while `PendingRepository.overview` is not empty. The page: what happens and the rule
+  against doing anything twice, "Send now" (loading while it runs), then the changes by area
+  (chores, batteries, tasks, meal plan, shopping list; a list's check offs counted together)
+  with what, when, where they stand and "Discard" after a question, which brings back what
+  they changed; then "Not sent" with the executions someone else tracked meanwhile, who and
+  when, each hidden by its button or all at once.
 - Server (`ServerSettingsScreen`): on the demo server first a group of its own with one
   non-clickable `DemoServerWarning` on the item's surface, icon and title in `error` (an
   `errorContainer` stands out too little from `surfaceContainer`) (warning icon, "Public demo server",

@@ -24,9 +24,11 @@
       android:name="com.google.android.wearable.standalone"
       android:value="true" />
 
+    <!-- One instance: a tile's tap opens its page in the running app instead of a second one -->
     <activity
       android:name=".MainActivity"
-      android:exported="true">
+      android:exported="true"
+      android:launchMode="singleTask">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -59,6 +61,148 @@
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
         android:resource="@drawable/tile_shopping_list_preview" />
+    </service>
+
+    <service
+      android:name=".DueTodayTileService"
+      android:description="@string/tile_due_today_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_due_today"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_due_today_preview" />
+    </service>
+
+    <service
+      android:name=".ChoresTileService"
+      android:description="@string/tile_chores_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_chores"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_chores_preview" />
+    </service>
+
+    <service
+      android:name=".TasksTileService"
+      android:description="@string/tile_tasks_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_tasks"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_tasks_preview" />
+    </service>
+
+    <service
+      android:name=".BatteriesTileService"
+      android:description="@string/tile_batteries_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_batteries"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_batteries_preview" />
+    </service>
+
+    <service
+      android:name=".DueProductsTileService"
+      android:description="@string/tile_due_products_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_due_products"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_due_products_preview" />
+    </service>
+
+    <service
+      android:name=".MealPlanTileService"
+      android:description="@string/tile_meal_plan_description"
+      android:exported="true"
+      android:icon="@drawable/ic_launcher_monochrome"
+      android:label="@string/tile_meal_plan"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/tile_meal_plan_preview" />
+    </service>
+
+    <!-- Changes in the app update the complications at once, the period catches others' -->
+    <service
+      android:name=".ShoppingListComplicationService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_shopping_cart"
+      android:label="@string/tile_shopping_list"
+      android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter>
+        <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+      </intent-filter>
+      <meta-data
+        android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+        android:value="SHORT_TEXT,RANGED_VALUE" />
+      <meta-data
+        android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+        android:value="1800" />
+    </service>
+
+    <service
+      android:name=".DueTodayComplicationService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_today"
+      android:label="@string/tile_due_today"
+      android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter>
+        <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+      </intent-filter>
+      <meta-data
+        android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+        android:value="SHORT_TEXT" />
+      <meta-data
+        android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+        android:value="1800" />
+    </service>
+
+    <service
+      android:name=".DueProductsComplicationService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_kitchen"
+      android:label="@string/tile_due_products"
+      android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter>
+        <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+      </intent-filter>
+      <meta-data
+        android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+        android:value="SHORT_TEXT" />
+      <meta-data
+        android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+        android:value="1800" />
     </service>
   </application>
 </manifest>

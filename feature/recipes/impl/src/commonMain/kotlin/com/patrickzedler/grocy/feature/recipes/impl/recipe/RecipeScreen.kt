@@ -66,10 +66,10 @@ import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost

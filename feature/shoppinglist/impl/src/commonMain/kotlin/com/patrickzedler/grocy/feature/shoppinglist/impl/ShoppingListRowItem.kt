@@ -2,7 +2,6 @@
 
 package com.patrickzedler.grocy.feature.shoppinglist.impl
 
-import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,41 +9,31 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
@@ -53,7 +42,7 @@ import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.ListDetailItem
 import com.patrickzedler.grocy.core.forms.labelled
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_amount
@@ -66,24 +55,18 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_label
 import com.patrickzedler.grocy.core.resources.ic_rounded_payments
 import com.patrickzedler.grocy.core.resources.ic_rounded_sell
 import com.patrickzedler.grocy.core.resources.ic_rounded_storefront
-import com.patrickzedler.grocy.core.resources.ic_rounded_sync
-import com.patrickzedler.grocy.core.resources.ic_rounded_sync_problem
 import com.patrickzedler.grocy.core.resources.product_barcodes
 import com.patrickzedler.grocy.core.resources.product_overview
 import com.patrickzedler.grocy.core.resources.products_sort_store
 import com.patrickzedler.grocy.core.resources.shopping_list_add_to_stock
 import com.patrickzedler.grocy.core.resources.shopping_list_delete_item
 import com.patrickzedler.grocy.core.resources.shopping_list_edit_item
-import com.patrickzedler.grocy.core.resources.shopping_list_item_not_sent
-import com.patrickzedler.grocy.core.resources.shopping_list_item_sending
 import com.patrickzedler.grocy.core.resources.shopping_list_last_price_total
 import com.patrickzedler.grocy.core.resources.shopping_list_last_price_unit
 import com.patrickzedler.grocy.core.resources.shopping_list_mark_done
 import com.patrickzedler.grocy.core.resources.shopping_list_mark_undone
 import com.patrickzedler.grocy.core.resources.stock_entry_price
 import com.patrickzedler.grocy.core.resources.stock_overview_below_min_stock
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -122,7 +105,7 @@ internal fun ShoppingListRowItem(
     row: ShoppingListRow,
     style: ShoppingListRowStyle,
     selected: Boolean?,
-    sync: ShoppingListItemSync?,
+    sync: SyncState?,
     index: Int,
     count: Int,
     actions: ShoppingListRowActions,
@@ -211,7 +194,7 @@ internal fun ShoppingListRowItem(
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Title(row: ShoppingListRow, sync: ShoppingListItemSync?) {
+private fun Title(row: ShoppingListRow, sync: SyncState?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = row.title,
@@ -227,62 +210,6 @@ private fun Title(row: ShoppingListRow, sync: ShoppingListItemSync?) {
         )
         SyncIndicator(sync)
     }
-}
-
-/**
- * The state of a change the server has not taken yet ([sync]) after a title, faded in and out.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-internal fun SyncIndicator(sync: ShoppingListItemSync?, iconSize: Dp = SyncIconSize) {
-    Crossfade(
-        targetState = shownSync(sync),
-        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
-    ) { shown ->
-        shown?.let { SyncIcon(it, iconSize) }
-    }
-}
-
-/**
- * [sync] as it shows: sending only once it takes a moment, so a check off the server takes
- * right away does not flash an icon; a failure shows at once.
- */
-@Composable
-private fun shownSync(sync: ShoppingListItemSync?): ShoppingListItemSync? {
-    var shown by remember { mutableStateOf(sync.takeIf { it == ShoppingListItemSync.FAILED }) }
-    LaunchedEffect(sync) {
-        if (sync == ShoppingListItemSync.SENDING && shown == null) delay(SendingIconDelay)
-        shown = sync
-    }
-    return shown
-}
-
-/** Being sent in the muted color, failed in the error color, read as text like the chips. */
-@Composable
-private fun SyncIcon(sync: ShoppingListItemSync, size: Dp) {
-    val (icon, tint, label) = when (sync) {
-        ShoppingListItemSync.SENDING -> Triple(
-            Res.drawable.ic_rounded_sync,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            Res.string.shopping_list_item_sending,
-        )
-        ShoppingListItemSync.FAILED -> Triple(
-            Res.drawable.ic_rounded_sync_problem,
-            MaterialTheme.colorScheme.error,
-            Res.string.shopping_list_item_not_sent,
-        )
-    }
-    val description = stringResource(label)
-    Icon(
-        painter = painterResource(icon),
-        contentDescription = null,
-        tint = tint,
-        modifier = Modifier
-            .padding(start = SyncIconGap)
-            .size(size)
-            // A description would replace the item's name for screen readers
-            .clearAndSetSemantics { text = AnnotatedString(description) },
-    )
 }
 
 /** Grocy's buttons of a row: done and edit, then the stock, then delete. */
@@ -413,9 +340,3 @@ private fun fieldChips(row: ShoppingListRow, style: ShoppingListRowStyle): List<
 }
 
 private const val NOTE_LINES = 3
-
-// Like the cart icon after a product's name in the stock overview
-private val SyncIconSize = 18.dp
-private val SyncIconGap = 6.dp
-
-private val SendingIconDelay = 500.milliseconds

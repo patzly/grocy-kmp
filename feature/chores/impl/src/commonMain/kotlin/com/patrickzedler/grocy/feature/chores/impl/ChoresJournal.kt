@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.feature.chores.impl
 
 import com.patrickzedler.grocy.core.forms.userfieldText
-import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.chores.ChoreExecution
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalField
@@ -10,6 +9,9 @@ import com.patrickzedler.grocy.core.model.chores.ChoresJournalOptions
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalSortField
 import com.patrickzedler.grocy.core.model.masterdata.Chore
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.QueuedChoreExecution
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.model.text.monthsBefore
 
@@ -32,7 +34,10 @@ internal data class ChoresJournalFilter(
         get() = choreId != null || months != CHORES_JOURNAL_DEFAULT_MONTHS
 }
 
-/** One row of Grocy's chores journal. */
+/**
+ * One row of Grocy's chores journal. An execution tracked offline and not sent yet has its
+ * [queueId] (and a negative id), [sync] tells where it or the undo of a sent one stands.
+ */
 internal data class ChoresJournalItem(
     val execution: ChoreExecution,
     val choreName: String,
@@ -40,6 +45,15 @@ internal data class ChoresJournalItem(
     val userName: String?,
     /** The userfields Grocy shows as table columns with a value, as caption and text. */
     val userfields: List<Pair<String, String>>,
+    val queueId: Long? = null,
+    val sync: SyncState? = null,
+)
+
+/** What was tracked here and not sent yet, and where it and the undos of sent ones stand. */
+internal data class ChoresJournalQueue(
+    val executions: List<QueuedChoreExecution> = emptyList(),
+    val syncStates: Map<Long, SyncState> = emptyMap(),
+    val undoSyncStates: Map<Int, SyncState> = emptyMap(),
 )
 
 /** Rows below a group title; [title] is null without grouping and for an unknown user. */
@@ -115,11 +129,22 @@ internal fun buildChoresJournal(
     query: String,
     sort: Pair<ChoresJournalSortField, Boolean> = ChoresJournalSortField.TRACKED_TIME to false,
     grouping: ChoresJournalGrouping = ChoresJournalGrouping.NONE,
+    queue: ChoresJournalQueue = ChoresJournalQueue(),
 ): List<ChoresJournalGroup> {
     val choresById = chores.associateBy { it.id }
     val usersById = users.associateBy { it.id }
     val columns = userfields.filter { it.showAsColumnInTables }
-    val items = executions
+    // Shown like the executions they become once sent, with negative ids of their own
+    val queued = queue.executions.associate { pending ->
+        ChoreExecution(
+            id = -pending.queueId.toInt(),
+            choreId = pending.choreId,
+            trackedTime = pending.trackedTime,
+            doneByUserId = pending.doneByUserId,
+            skipped = pending.skipped,
+        ) to pending.queueId
+    }
+    val items = (executions + queued.keys)
         .filter { filter.choreId == null || it.choreId == filter.choreId }
         .mapNotNull { execution ->
             // Executions of deleted chores have no name to show, like Grocy's table
@@ -133,6 +158,10 @@ internal fun buildChoresJournal(
                     userfieldText(field, execution.userfields[field.name])
                         ?.let { field.caption to it }
                 },
+                queueId = queued[execution],
+                sync = queued[execution]
+                    ?.let { queue.syncStates[it] ?: SyncState.SENDING }
+                    ?: queue.undoSyncStates[execution.id],
             )
         }
     val rows = sorted(search(items, query), sort)

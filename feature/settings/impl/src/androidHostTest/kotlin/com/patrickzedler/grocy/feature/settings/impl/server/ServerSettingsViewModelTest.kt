@@ -9,6 +9,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.demoServerFor
+import com.patrickzedler.grocy.core.model.sync.PendingOverview
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer.Companion.grocyReleaseJson
@@ -21,6 +22,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -72,6 +74,7 @@ class ServerSettingsViewModelTest {
             serverRepository = serverRepository,
             authRepository = authRepository,
             demoServerSwitcher = DemoServerSwitcher(authRepository, serverRepository),
+            pending = MutableStateFlow(PendingOverview()),
         )
     }
 

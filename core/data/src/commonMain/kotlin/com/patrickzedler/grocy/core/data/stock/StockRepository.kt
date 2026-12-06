@@ -87,6 +87,20 @@ class StockRepository(
     }
 
     /**
+     * Downloads only the stock amounts with their next due dates, what the watch counts its due
+     * products from without the rest of the stock overview.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
+     */
+    suspend fun refreshAmounts() {
+        val amounts = api.stock(requireConnection())
+        database.withWriteTransaction {
+            masterDataDao.deleteStock()
+            masterDataDao.insertStock(amounts.map { it.toEntity() })
+        }
+    }
+
+    /**
      * Downloads what Grocy's stock overview shows besides the master data: the stock amounts,
      * the products below their min. stock amount, last purchases, average prices, the amounts
      * per location and the products on shopping lists, each as the server computed it.
@@ -217,17 +231,28 @@ class StockRepository(
         amount: Double,
         spoiled: Boolean,
         withShoppingLists: Boolean,
-    ): String? = bookOnOverview(withShoppingLists) {
+        amountsOnly: Boolean = false,
+    ): String? = bookOnOverview(withShoppingLists, amountsOnly) {
         api.consumeProduct(it, productId, amount, spoiled)
     }
 
     /** Marks [amount] (in the stock unit) of a product as opened; returns its transaction. */
-    suspend fun openProduct(productId: Int, amount: Double, withShoppingLists: Boolean): String? =
-        bookOnOverview(withShoppingLists) { api.openProduct(it, productId, amount) }
+    suspend fun openProduct(
+        productId: Int,
+        amount: Double,
+        withShoppingLists: Boolean,
+        amountsOnly: Boolean = false,
+    ): String? = bookOnOverview(withShoppingLists, amountsOnly) {
+        api.openProduct(it, productId, amount)
+    }
 
     /** Undoes every booking of the transaction [transactionId]. */
-    suspend fun undoTransaction(transactionId: String, withShoppingLists: Boolean) {
-        bookOnOverview(withShoppingLists) { api.undoTransaction(it, transactionId) }
+    suspend fun undoTransaction(
+        transactionId: String,
+        withShoppingLists: Boolean,
+        amountsOnly: Boolean = false,
+    ) {
+        bookOnOverview(withShoppingLists, amountsOnly) { api.undoTransaction(it, transactionId) }
     }
 
     /**
@@ -329,13 +354,17 @@ class StockRepository(
         return result
     }
 
-    /** Runs a booking, then downloads the stock overview it changed. */
+    /**
+     * Runs a booking, then downloads the stock overview it changed, with [amountsOnly] only the
+     * amounts, which is all the watch shows.
+     */
     private suspend fun <T> bookOnOverview(
         withShoppingLists: Boolean,
+        amountsOnly: Boolean,
         block: suspend (ServerConnection) -> T,
     ): T {
         val result = block(requireConnection())
-        afterBooking { refreshOverview(withShoppingLists) }
+        afterBooking { if (amountsOnly) refreshAmounts() else refreshOverview(withShoppingLists) }
         return result
     }
 

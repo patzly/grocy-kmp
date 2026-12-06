@@ -12,9 +12,11 @@ of `core:data`. Task categories stay in `feature:masterdata`, the tasks settings
   `tasks_detail_hint`. Everything hides with `FEATURE_FLAG_TASKS`.
 - Data (`TasksRepository`, database version 12): `tasks` from `objects/tasks`, also the done ones
   Grocy's `/tasks` leaves out, so "Show done tasks" needs no download and works offline. A refresh
-  also downloads the task categories and the logged in user. Saving, completing and undoing are
-  online only and store the task as the server answers (a failed download never fails the change);
-  saving never sends `done`, which only Grocy's own endpoints change. Deleting goes through
+  also downloads the task categories and the logged in user. Completing and undoing work offline:
+  stored at once, queued and replayed (`syncStates`, `docs/architecture/database.md`); a row
+  waiting shows `SyncIndicator` (`core:design`) after its name. Saving is
+  online only and stores the task as the server answers; it never sends `done`, which only
+  Grocy's own endpoints change. Deleting goes through
   `MasterDataRepository.deleteObject(TASKS, id)` and `ObjectActionsViewModel`, the same question
   and errors as every object.
 - List (`TasksScreen`, `TasksViewModel`, pure `buildTasksOverview`): the number of tasks to do below

@@ -13,6 +13,9 @@ interface BatteryDao {
     @Query("SELECT * FROM batteries_current")
     fun observeCurrent(): Flow<List<CurrentBatteryEntity>>
 
+    @Query("SELECT * FROM batteries_current WHERE battery_id = :batteryId")
+    suspend fun current(batteryId: Int): CurrentBatteryEntity?
+
     @Query("DELETE FROM batteries_current")
     suspend fun deleteCurrent()
 
@@ -31,6 +34,9 @@ interface BatteryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChargeCycles(cycles: List<BatteryChargeCycleEntity>)
+
+    @Query("SELECT * FROM battery_charge_cycles WHERE id = :id")
+    suspend fun chargeCycle(id: Int): BatteryChargeCycleEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertChargeCycle(cycle: BatteryChargeCycleEntity)

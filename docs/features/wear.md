@@ -1,7 +1,118 @@
 # Wear OS app
 
-`apps:wear`: shows and checks off the shopping list. Screens and `WearGraph` there; logic in
-`core:wear`, tested in `allTests`.
+`apps:wear`: a start page with the areas of Grocy, the shopping list to check off and add to by
+voice or keyboard, chores and batteries to track, tasks to complete, due products to consume or
+open, today's and tomorrow's meal plan with its recipes and cooking steps, tiles and
+complications. Screens, tiles, complications and `WearGraph` there; logic in `core:wear`, tested
+in `allTests`.
+
+Deliberately not on the watch: purchase, inventory, transfer, the scanner, master data and
+forms, manuals, the calendar. Each screen is checked on a small (192 dp) and a large (227 dp)
+round display, also with large text.
+
+## Start page
+
+- `WearHome` counts what each area has from the database, with the user's "due soon" days and
+  the functions of the phone's start screen (`choresSummaryOf`, `tasksSummaryOf`,
+  `batteriesSummaryOf`, `stockSummaryOf`), so watch, phone and notifications agree. Tracked
+  offline counts as done (`currentNotQueued`). An area tells nothing until it has data or this
+  process downloaded it, so an empty table never claims "Nothing due".
+- Order: shopping list, chores, tasks, due products, meal plan, batteries; areas the server turned
+  off (`WearSection.isAvailable`) are left out. With only the shopping list left the app opens it
+  directly, as before. Something overdue or expired puts the button in the error colors.
+- Coming to the front downloads only what the counts need, each area on its own so one failing
+  keeps the others: the shopping list with its names, configuration and user settings (always,
+  it brings the configuration), `/chores`, the tasks, `/stock` alone
+  (`StockRepository.refreshAmounts`), the meal plan, `/batteries`. The edge button reloads.
+- Pending changes: `WearGraph` sends every queue at start and when a network comes, like the
+  phone. While something waits or was discarded a card leads to `WearPendingScreen`, the phone's
+  page on the watch (same `PendingRepository`): changes by area with their state, a tap asks
+  whether to discard (`AlertDialog`), discarded executions with why, a tap hides them, the edge
+  button sends everything.
+- Navigation 3 with typed `@Serializable` routes (`WearRoutes.kt`) and Wear's
+  `rememberSwipeDismissableSceneStrategy`; a logout from the phone leaves only the start page.
+- `WearStatusColors` (in `GrocyWearTheme`): overdue/expired error, due today tertiary, due soon
+  secondary containers, always together with a text.
+
+## Chores and batteries
+
+- One pair of pages for both (`WearDueScreens.kt`, `WearDueKind` holds their texts and icons) on
+  `WearDueSource`, which `WearChores` and `WearBatteries` implement over the repositories of
+  `core:data`; the ViewModels are `WearDueListViewModel` and `WearDueDetailViewModel`.
+- List (`wearDueList`): Grocy's groups Overdue, Due today, Due soon (the user's "due soon" days,
+  `choreDueStatusOf`, which batteries share) in the status colors, sorted by the next time, then
+  "Done" with what was tracked offline and waits (sync icon, "Done, being sent"). Not due yet and
+  without a schedule only under "Show all", which says how many it hides; Grocy's "Assigned to
+  me" while the server assigns chores. Opening it downloads the overview; the chores and users
+  only once per process and again when the overview names an unknown one
+  (`MasterDataRepository.refreshChoresAndUsers`), the batteries bring their names along.
+  Offline with nothing stored it says it could not connect.
+- Detail: next time, last tracked, last done by, assigned to, how often (the server's card,
+  downloaded when it opens). The edge button is Grocy's main button: chores track the next
+  schedule unless the user swapped Grocy's buttons (`choresOverviewSwapTrackingButtons`), then
+  now; batteries track now. "Skip" for scheduled chores. Afterwards "Undo" takes back what was
+  booked on the page until it is left, also while it is still queued. Every booking ends in a
+  `SuccessConfirmationDialog` or `FailureConfirmationDialog`. While something tracked offline
+  waits, tracking again is disabled: the next time is the server's to compute.
+- Offline everything goes through the queue of the repositories, like on the phone.
+
+## Tasks
+
+- `WearTasks` over `TasksRepository`, `WearTasksViewModel` and `WearTaskViewModel`, the pages in
+  `WearTasksScreens.kt`.
+- List (`wearTasksState`): what is not done grouped like Grocy's tasks page (Overdue, Due today,
+  Due soon by the user's days, `taskDueStatusOf`) in the status colors and sorted by due date;
+  due later only under "Show all"; then those without a date. Each row is a
+  `SplitCheckboxButton`: the check mark completes the task now, taking it away is Grocy's undo;
+  the rest of the row opens the task. Due date and category below the name.
+- What was checked off on the list stays at its end, crossed out, until the list is left
+  (`WearTasks.doneHere`, cleared when the list opens; the detail page adds to it too). Offline
+  the check stays with the sync icon until the server has it, like the shopping list.
+- Detail: due date, category, the description as plain text (`htmlToPlainText`, now in
+  `core:model` with the date texts); the edge button completes or undoes it.
+
+## Due products
+
+- `WearDueProducts` builds the list from Grocy's `/stock` (amounts with each product's next due
+  date, `StockRepository.refreshAmounts`), the same the start page counts, with `dueProductsOf` of
+  `core:model`: expired, overdue, due soon by `stockDueSoonDays`, only shown products with stock
+  of their own, like Grocy's stock overview filters. A row: name, amount in the stock unit, due
+  date relative, the default location with location tracking (`refreshLocations`, once per
+  process); expired and overdue in the error colors, due soon in secondary.
+- Opening the list downloads the amounts; the products only when one is unknown. Offline the
+  stored list stays.
+- `WearProductScreen`: amount, opened amount, next due date and default location, then Grocy's
+  quick buttons of the stock overview row with its rules (`canConsume`, `canOpen`,
+  `canConsumeAll`: tare weight handling and "disable open" leave them out). The edge button
+  consumes the quick consume amount, a `ButtonGroup` opens (quick open amount) or consumes it as
+  spoiled, "Consume all" asks first in an `AlertDialog`. Amounts are named in the consume unit,
+  booked in the stock unit.
+- Online only; afterwards only the amounts are downloaded again (`amountsOnly`), a product
+  consumed completely leaves the list. "Undo" takes back the last booking of the page through its
+  transaction until the page is left. Success and failure (offline, rejected) confirm like the
+  chores.
+
+## Meal plan
+
+- `WearMealPlan` builds today and tomorrow from the stored meal plan like the phone's week: the
+  entries in the order of their sections (`ListSubHeader` with Grocy's time), then as planned;
+  entries of deleted recipes or products are left out. Each a `TitleCard`: a recipe with its
+  servings and, with the stock feature, whether the stock covers it (the fulfillment of Grocy's
+  shadow recipe at the planned servings), a product with its amount, a note; done ones faded
+  with a check mark, the sync icon while waiting to be sent.
+- Opening it sends what is queued and downloads the meal plan and the recipes with what Grocy
+  computed for them (`RecipesRepository.refresh`), the products when one planned is unknown.
+- `WearMealEntryScreen`: the edge button marks the entry done or undone, offline too through
+  the queue of `MealPlanRepository`. A recipe shows its servings, its status, "Cook", the
+  ingredients at the planned servings in their unit (Grocy resolves them at the desired
+  servings, the watch scales them; not covered by the stock in the error color, checked like
+  Grocy: any amount with "only check if any amount is in stock", else all of it) and Grocy's
+  "Consume all ingredients needed by this recipe" after asking, online only (`consumeRecipe`
+  with the shadow recipe, which marks the entry done).
+- `WearCookingScreen`: `cookingSteps` splits the preparation (HTML) into steps: every list item
+  (nested ones too), paragraph and heading; plain text at its blank lines. One page per step in
+  large type, `HorizontalPagerScaffold` with its page indicator; the screen stays on only while
+  the steps are shown. Recipes without preparation have no "Cook".
 
 ## Login
 
@@ -33,7 +144,7 @@
   chosen one (kept across processes in `WearGraph`), like the phone's shopping mode with group
   titles (`ListSubHeader`), done items in a last group and amounts in the item's unit. Several
   lists make the title a button to choose (`ListChoiceScreen`).
-- Options: the edge button at the end of the list opens `WearOptionsScreen`, a scrolling list
+- Options: the button at the end of the list opens `WearOptionsScreen`, a scrolling list
   because Wear OS has no menus: reload and what is on or off (auto sync, done items last) right
   there, settings with several values (sync interval, group by, status) as buttons showing their
   value, each with a screen of its own under the same title. A choice takes effect at once and
@@ -41,20 +152,33 @@
   `ShoppingListOptions` and `ShoppingModeSettings` and their defaults. Left out: the shown fields
   (one line of details fits), keeping the screen on (battery), the status below min. stock amount
   (would need the whole stock).
-- Offline first with the phone's `ShoppingListRepository`: a check off is stored and queued, replayed
-  per item; a row shows the `sync` or `sync_problem` icon until the server has it.
+- Adding: the list's edge button (microphone) opens the system's text input
+  (`rememberRemoteInput`: voice, keyboard, handwriting or the phone's keyboard). `WearShoppingAdd`
+  reads a leading whole number as the amount ("2 milk", "2x milk", 1 to 99, else 1) and suggests
+  at most 5 active products, ignoring case and accents: exact names, then a word starting with
+  it, then containing it, then names said within it ("fresh milk"). `WearAddScreen` shows them as
+  `RadioButton`s with their stock, last "Add as note" with the whole text; one exact match or no
+  match at all chooses itself, so the edge button "Add" is all it takes. The amount (only for
+  products) is in the product's purchase unit on its own page, a `Stepper` that the crown and
+  bezel also turn (`rotarySteps`). Online only: a product through Grocy's "Add to shopping list"
+  (amount converted to the stock unit, which adds to an item of it on the list), a note as a new
+  item of the shown list. Success confirms and returns to the list; offline or failed shows a
+  failure confirmation and stays. Names come from the list's master data download, nothing more.
+- Offline first with the phone's `ShoppingListRepository`: a check off is stored and queued,
+  replayed per item; a row shows the `sync` or `sync_problem` icon until the server has it.
 - Coming to the front downloads the list, auto sync (on by default, every 10 s) the items while
   the app is visible (`syncWhileShown`). Master data never as a whole: what names, groups and
   counts items (`refreshShoppingListNames`) once per process and when an item names something
   missing.
-- Compose for Wear OS Material 3: `AppScaffold`, `SwipeDismissableNavHost`, `ScreenScaffold` with
+- Compose for Wear OS Material 3: `AppScaffold`, Navigation 3, `ScreenScaffold` with
   `EdgeButton`, `TransformingLazyColumn`, `CheckboxButton`; rotary input comes with the list.
 - `GrocyWearTheme`: the watch face's colors where the system offers them (`dynamicColorScheme`,
   API 35 and newer with the setting on), otherwise `WearPalette`, the phone's green in Wear's tones
-  on black. Google Sans Flex from `core:resources` in every style (`withFontFamily`): Material's
-  `Typography(fontFamily)` skips the styles that name the system's Roboto Flex, which is all of them.
+  on black. Google Sans Flex from `core:resources` in every style (`withFontFamily`):
+  Material's `Typography(fontFamily)` skips the styles that name the system's Roboto Flex, which
+  is all of them.
 
-## Tile
+## Tiles
 
 `ShoppingListTileService` (`Material3TileService`, Wear OS Tiles): list name, a ring of what is
 done, how many items are left and the next three, a tap on the card or the edge button opens the
@@ -64,3 +188,39 @@ Freshness 15 min for changes made elsewhere. The system's dynamic theme or `Wear
 cannot load fonts, so the text asks the system font for full roundness (Wear OS 6 and newer). The
 preview in the tile picker is `drawable-nodpi/tile_shopping_list_preview.png`, update it when the
 layout changes.
+
+Six more tiles (`AreaTileService`, one subclass per tile for the manifest): Due today (chores and
+tasks overdue or due today together), Chores, Tasks, Batteries, Due products, Meal plan (what is
+left today). `WearTiles` builds them in `core:wear` from the start page's counts and the areas'
+own lists (`wearTileState`): the counts as headline, then the next items in the order of the
+areas' pages, two on small screens and three from 225 dp, overdue and expired ones in the error
+colors. A tap on an item opens its page with the area below it (intent extras
+`EXTRA_SECTION`/`EXTRA_ID`, `MainActivity` is `singleTask` and passes them to `WearApp`,
+`WearTileTarget.routes`), the edge button opens the area. Logged out they ask for the phone, an
+area the server switched off says so. Each answers from the database, then `WearTiles.refresh`
+downloads only its areas at most once a minute (the meal plan tile not the recipes); `WearGraph`
+requests an update whenever a tile's state changes. The start page and the tiles share their
+counting texts (`areaStatusParts`). Previews `drawable-nodpi/tile_*_preview.png` are rendered
+from HTML with headless Chromium; update them when the layout changes. The edge button of Due
+today opens the chores, or the tasks when the server has no chores; items of an area switched
+off since stay out.
+
+## Complications
+
+Three numbers for watch faces (`AreaComplicationService` on
+`SuspendingComplicationDataSourceService`, one subclass each): Shopping list (items left; also
+`RANGED_VALUE` with the ring of what is done), Due today (chores and tasks overdue or due today,
+like its tile) and Due products (expired, overdue and due soon). Each is `SHORT_TEXT` with the
+area's icon as `MONOCHROMATIC_IMAGE`, a tap opens the area. `WearComplications` in `core:wear`
+counts them from the start page's states (`wearComplicationState`); a dash while nothing was
+downloaded, logged out or switched off. The screen reader hears the name and the start page's
+sentences (`complicationTexts`). Like the tiles they answer from the database and download with the
+tiles' limit of once a minute; `WearGraph` asks for an update whenever a number changes
+(`ComplicationDataSourceUpdateRequester`), watch faces themselves only every 30 minutes, for changes
+made elsewhere. The names in the watch face's list are the tiles'.
+
+## Open
+
+- Large installations: the watch downloads all products with the shopping list's names (adding
+  suggests from them). If that is too much for a watch's memory, download only names and IDs.
+- Number words ("two milk") are not read as an amount; voice input mostly gives digits.

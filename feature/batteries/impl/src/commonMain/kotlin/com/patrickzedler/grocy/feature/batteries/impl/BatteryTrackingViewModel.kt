@@ -177,8 +177,8 @@ internal class BatteryTrackingViewModel(
         viewModelScope.launch {
             var event: BatteryEvent? = null
             val error = changeErrorOf {
-                val id = batteries.track(battery.id, time, inputs.changedValues())
-                event = BatteryEvent.Tracked(battery.id, battery.name, time, id)
+                val tracked = batteries.track(battery.id, time, inputs.changedValues())
+                event = BatteryEvent.Tracked(battery.id, battery.name, time, tracked)
             }
             isSaving = false
             if (event != null) startOver()
@@ -192,10 +192,9 @@ internal class BatteryTrackingViewModel(
     /** Grocy's "Undo" of the message. */
     fun undo(event: BatteryEvent.Tracked) {
         viewModelScope.launch {
-            val error = changeErrorOf { batteries.undo(event.cycleId, event.batteryId) }
-            eventChannel.send(
-                BatteryTrackingEvent.Result(error?.let(BatteryEvent::Failed) ?: BatteryEvent.Undone),
-            )
+            val error = changeErrorOf { batteries.undo(event.tracked, event.batteryId) }
+            val result = error?.let(BatteryEvent::Failed) ?: BatteryEvent.Undone
+            eventChannel.send(BatteryTrackingEvent.Result(result))
         }
     }
 

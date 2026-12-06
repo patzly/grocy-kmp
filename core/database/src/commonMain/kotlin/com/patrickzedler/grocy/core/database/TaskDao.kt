@@ -19,6 +19,9 @@ interface TaskDao {
     @Insert
     suspend fun insertTasks(tasks: List<TaskEntity>)
 
+    @Query("SELECT * FROM tasks WHERE id = :id")
+    suspend fun task(id: Int): TaskEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertTask(task: TaskEntity)
 

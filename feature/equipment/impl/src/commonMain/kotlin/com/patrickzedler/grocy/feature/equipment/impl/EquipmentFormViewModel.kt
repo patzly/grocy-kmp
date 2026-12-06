@@ -12,9 +12,9 @@ import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormState
 import com.patrickzedler.grocy.core.forms.ObjectFormViewModel
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
-import com.patrickzedler.grocy.core.forms.plainTextToHtml
 import com.patrickzedler.grocy.core.model.equipment.Equipment
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
+import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 import kotlinx.coroutines.flow.first
 
 /** The form's inputs as typed. */

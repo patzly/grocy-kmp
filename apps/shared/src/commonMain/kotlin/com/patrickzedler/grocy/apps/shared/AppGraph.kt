@@ -1,92 +1,94 @@
 package com.patrickzedler.grocy.apps.shared
 
-import com.patrickzedler.grocy.core.data.settings.CertificateRepository
-import com.patrickzedler.grocy.core.data.settings.CertificateTrustGate
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
+import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
+import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
 import com.patrickzedler.grocy.core.data.chores.ChoresRepository
+import com.patrickzedler.grocy.core.data.equipment.EquipmentRepository
 import com.patrickzedler.grocy.core.data.language.AppLanguageStore
 import com.patrickzedler.grocy.core.data.log.LogReader
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.notifications.NotificationRepository
 import com.patrickzedler.grocy.core.data.notifications.RepositoryNotificationDataSource
+import com.patrickzedler.grocy.core.data.notifications.ShoppingListNotificationRepository
 import com.patrickzedler.grocy.core.data.productfacts.ProductFactsRepository
+import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
+import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.scanner.ScannerRepository
 import com.patrickzedler.grocy.core.data.server.GROCY_GITHUB_REPOSITORY
 import com.patrickzedler.grocy.core.data.server.ServerRepository
 import com.patrickzedler.grocy.core.data.server.ServerState
 import com.patrickzedler.grocy.core.data.settings.AppearanceRepository
-import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
-import com.patrickzedler.grocy.core.data.equipment.EquipmentRepository
 import com.patrickzedler.grocy.core.data.settings.BatteriesJournalOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.BatteriesOverviewOptionsRepository
-import com.patrickzedler.grocy.core.data.settings.EquipmentOptionsRepository
+import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
+import com.patrickzedler.grocy.core.data.settings.CertificateRepository
+import com.patrickzedler.grocy.core.data.settings.CertificateTrustGate
 import com.patrickzedler.grocy.core.data.settings.ChoresJournalOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ChoresOverviewOptionsRepository
-import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
-import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
-import com.patrickzedler.grocy.core.data.settings.TasksOverviewOptionsRepository
-import com.patrickzedler.grocy.core.data.tasks.TasksRepository
-import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.EquipmentOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.RecipesOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ScannerFormsRepository
 import com.patrickzedler.grocy.core.data.settings.SettingsStore
-import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
-import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
-import com.patrickzedler.grocy.core.data.settings.RecipesOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.data.settings.StockOverviewOptionsRepository
-import com.patrickzedler.grocy.core.data.notifications.ShoppingListNotificationRepository
+import com.patrickzedler.grocy.core.data.settings.TasksOverviewOptionsRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
-import com.patrickzedler.grocy.core.data.widget.WidgetDataRefresher
 import com.patrickzedler.grocy.core.data.stock.StockRepository
+import com.patrickzedler.grocy.core.data.sync.DiscardedExecutionsRepository
+import com.patrickzedler.grocy.core.data.sync.PendingRepository
+import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.data.update.UpdateRepository
+import com.patrickzedler.grocy.core.data.widget.WidgetDataRefresher
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
+import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
-import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.network.GitHubReleases
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.LocalNetworkGate
-import com.patrickzedler.grocy.core.network.createGrocyHttpClient
-import com.patrickzedler.grocy.core.network.TlsOptions
-import com.patrickzedler.grocy.core.network.areCertificatesSupported
-import com.patrickzedler.grocy.core.model.ScannerEngine
-import com.patrickzedler.grocy.core.model.network.TrustedCertificate
-import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.network.ProductFactsApi
 import com.patrickzedler.grocy.core.network.RecipeImportApi
+import com.patrickzedler.grocy.core.network.TlsOptions
+import com.patrickzedler.grocy.core.network.areCertificatesSupported
+import com.patrickzedler.grocy.core.network.createGrocyHttpClient
 import com.patrickzedler.grocy.core.network.isRecipeImportSupported
 import com.patrickzedler.grocy.core.scanner.BarcodeDecoderFactory
 import com.patrickzedler.grocy.core.scanner.TextRecognizerFactory
 import com.patrickzedler.grocy.feature.about.impl.AboutDependencies
 import com.patrickzedler.grocy.feature.batteries.impl.BatteriesDependencies
+import com.patrickzedler.grocy.feature.calendar.impl.CalendarDependencies
 import com.patrickzedler.grocy.feature.chores.impl.ChoresDependencies
 import com.patrickzedler.grocy.feature.equipment.impl.EquipmentDependencies
-import com.patrickzedler.grocy.feature.calendar.impl.CalendarDependencies
-import com.patrickzedler.grocy.feature.tasks.impl.TasksDependencies
 import com.patrickzedler.grocy.feature.login.impl.LoginDependencies
 import com.patrickzedler.grocy.feature.masterdata.impl.MasterDataDependencies
-import com.patrickzedler.grocy.feature.settings.impl.SettingsDependencies
 import com.patrickzedler.grocy.feature.recipes.impl.RecipesDependencies
+import com.patrickzedler.grocy.feature.settings.impl.SettingsDependencies
 import com.patrickzedler.grocy.feature.shoppinglist.impl.ShoppingListDependencies
 import com.patrickzedler.grocy.feature.start.impl.StartDependencies
 import com.patrickzedler.grocy.feature.stock.impl.StockDependencies
+import com.patrickzedler.grocy.feature.tasks.impl.TasksDependencies
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -198,8 +200,10 @@ class AppGraph(
         MealPlanRepository(
             api = grocyApi,
             database = platform.database,
+            scope = appScope,
             connection = { platform.credentialStore.connection.first() },
             recipes = recipesRepository,
+            networkAvailable = platform.networkAvailable,
         )
     }
 
@@ -208,8 +212,15 @@ class AppGraph(
         BatteriesRepository(
             api = grocyApi,
             database = platform.database,
+            scope = appScope,
             connection = { platform.credentialStore.connection.first() },
+            networkAvailable = platform.networkAvailable,
         )
+    }
+
+    /** Executions tracked offline that someone else tracked meanwhile, until the user saw it. */
+    internal val discardedExecutionsRepository by lazy {
+        DiscardedExecutionsRepository(platform.database)
     }
 
     /** Grocy's equipment; its files are downloaded when shown. */
@@ -241,7 +252,9 @@ class AppGraph(
         TasksRepository(
             api = grocyApi,
             database = platform.database,
+            scope = appScope,
             connection = { platform.credentialStore.connection.first() },
+            networkAvailable = platform.networkAvailable,
         )
     }
 
@@ -250,7 +263,9 @@ class AppGraph(
         ChoresRepository(
             api = grocyApi,
             database = platform.database,
+            scope = appScope,
             connection = { platform.credentialStore.connection.first() },
+            networkAvailable = platform.networkAvailable,
         )
     }
 
@@ -455,7 +470,24 @@ class AppGraph(
             get() = this@AppGraph.authRepository
     }
 
+    /** Everything done offline that waits to be sent, for its page and the entries to it. */
+    internal val pendingRepository by lazy {
+        PendingRepository(
+            scope = appScope,
+            shoppingLists = shoppingListRepository,
+            tasks = tasksRepository,
+            mealPlan = mealPlanRepository,
+            recipes = recipesRepository,
+            chores = choresRepository,
+            batteries = batteriesRepository,
+            masterData = masterDataRepository,
+            discardedExecutions = discardedExecutionsRepository,
+        )
+    }
+
     internal val settingsDependencies: SettingsDependencies = object : SettingsDependencies {
+        override val pendingRepository: PendingRepository
+            get() = this@AppGraph.pendingRepository
         override val startLayoutRepository: StartLayoutRepository
             get() = this@AppGraph.startLayoutRepository
         override val settingsStore: SettingsStore
@@ -495,6 +527,8 @@ class AppGraph(
     }
 
     internal val startDependencies: StartDependencies = object : StartDependencies {
+        override val pendingRepository: PendingRepository
+            get() = this@AppGraph.pendingRepository
         override val startLayoutRepository: StartLayoutRepository
             get() = this@AppGraph.startLayoutRepository
         override val authRepository: AuthRepository
@@ -678,9 +712,13 @@ class AppGraph(
     }
 
     init {
-        // Items checked off and notes edited offline when the app was last used; creating the
-        // repository also makes it send them whenever the device gets a network
+        // What was done offline when the app was last used; creating the repositories also
+        // makes them send it whenever the device gets a network
         shoppingListRepository.sendPendingInBackground()
+        tasksRepository.sendPendingInBackground()
+        mealPlanRepository.sendPendingInBackground()
+        choresRepository.sendPendingInBackground()
+        batteriesRepository.sendPendingInBackground()
         // Catches up what was missed while the app could not run and keeps the alarm set
         notificationRepository.start()
         shoppingListNotifications.start()

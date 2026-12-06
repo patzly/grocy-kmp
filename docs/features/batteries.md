@@ -15,8 +15,11 @@ batteries journal (`/batteriesjournal`), `feature:batteries` with `BatteriesRepo
   interval answer "2999-12-31", which means no next charge cycle, as does a battery never charged),
   `battery_charge_cycles` (the journal; a download of a date range replaces that range),
   `battery_details` (`/batteries/{id}`, per battery). A refresh also stores the batteries themselves
-  (`objects/batteries`), the overview has no names of its own. Tracking and undoing are online only
-  and download what the server computed afterwards (`afterChange`, a failed download never fails the
+  (`objects/batteries`), the overview has no names of its own. Tracking and undoing work offline,
+  queued with their time and never sent twice (`docs/architecture/database.md`); a battery
+  tracked offline shows "Charged, being sent" in place of its next charge, like the chores,
+  and the journal its queued charge cycles; once the server
+  took them the app downloads what it computed (`afterChange`, a failed download never fails the
   change); nothing about the next charge cycle is computed locally.
 - Overview (`BatteriesOverviewScreen`, `BatteriesOverviewViewModel`, pure `buildBatteriesOverview`):
   the number of batteries below the title. Chips: status with the numbers of Grocy's colored messages

@@ -9,12 +9,12 @@ import com.patrickzedler.grocy.core.data.equipment.EquipmentRepository
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.model.equipment.Equipment
 import com.patrickzedler.grocy.core.model.equipment.isPdf
 import com.patrickzedler.grocy.core.model.equipment.userfieldFileNameOf
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Job

@@ -33,7 +33,7 @@ internal sealed interface TaskEvent {
 
 /**
  * Grocy's buttons of a task's row: "Mark task as completed" with the current time and "Undo task".
- * Both are online only.
+ * Both work offline, the row shows until the server took them.
  */
 @Stable
 internal class TaskActions(

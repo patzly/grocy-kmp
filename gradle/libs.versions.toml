@@ -67,9 +67,12 @@ npm-zxing-wasm = "3.1.8"
 
 # Wear OS
 androidx-wear-compose = "1.7.2"
+# Navigation 3 of the watch, the version JetBrains' Navigation 3 brings to the phone
+androidx-navigation3 = "1.2.0"
 androidx-wear-input = "1.2.0"
 androidx-wear-tiles = "1.6.2"
 androidx-wear-protolayout = "1.4.2"
+androidx-wear-watchface = "1.3.0"
 # The Wearable Data Layer that hands the login from the phone to the watch
 play-services-wearable = "20.0.1"
 
@@ -163,11 +166,13 @@ room3-gradlePlugin = { module = "androidx.room3:room3-gradle-plugin", version.re
 # Wear OS UI
 androidx-wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "androidx-wear-compose" }
 androidx-wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "androidx-wear-compose" }
-androidx-wear-compose-navigation = { module = "androidx.wear.compose:compose-navigation", version.ref = "androidx-wear-compose" }
+androidx-wear-compose-navigation3 = { module = "androidx.wear.compose:compose-navigation3", version.ref = "androidx-wear-compose" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "androidx-navigation3" }
 androidx-wear-input = { module = "androidx.wear:wear-input", version.ref = "androidx-wear-input" }
 androidx-wear-tiles = { module = "androidx.wear.tiles:tiles", version.ref = "androidx-wear-tiles" }
 androidx-wear-protolayout = { module = "androidx.wear.protolayout:protolayout", version.ref = "androidx-wear-protolayout" }
 androidx-wear-protolayout-material3 = { module = "androidx.wear.protolayout:protolayout-material3", version.ref = "androidx-wear-protolayout" }
+androidx-wear-watchface-complications-data-source = { module = "androidx.wear.watchface:watchface-complications-data-source-ktx", version.ref = "androidx-wear-watchface" }
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "play-services-wearable" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }
 

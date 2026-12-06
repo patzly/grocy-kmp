@@ -21,7 +21,6 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
-import com.patrickzedler.grocy.core.forms.dateTimeText
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FormDialog
@@ -30,6 +29,8 @@ import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.User
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
+import com.patrickzedler.grocy.core.model.text.dateTimeText
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_ok
 import com.patrickzedler.grocy.core.resources.action_undo
@@ -40,6 +41,7 @@ import com.patrickzedler.grocy.core.resources.chores_next_tracking
 import com.patrickzedler.grocy.core.resources.chores_reschedule
 import com.patrickzedler.grocy.core.resources.chores_track_failed
 import com.patrickzedler.grocy.core.resources.chores_tracked
+import com.patrickzedler.grocy.core.resources.chores_tracked_queued
 import com.patrickzedler.grocy.core.resources.chores_undone
 import com.patrickzedler.grocy.core.resources.grocycode_print_failed
 import com.patrickzedler.grocy.core.resources.grocycode_printed
@@ -87,7 +89,10 @@ internal fun ChoreActionsHost(
     }
 }
 
-/** Grocy's "Tracked execution of chore %s on %s" with "Undo". */
+/**
+ * Grocy's "Tracked execution of chore %s on %s" with "Undo"; tracked offline, it says it is sent
+ * once the server can be reached.
+ */
 internal suspend fun showTracked(
     event: ChoreEvent.Tracked,
     snackbarHostState: SnackbarHostState,
@@ -95,7 +100,11 @@ internal suspend fun showTracked(
 ) {
     val result = snackbarHostState.showNewestSnackbar(
         message = getString(
-            Res.string.chores_tracked,
+            if (event.tracked is TrackedExecution.Queued) {
+                Res.string.chores_tracked_queued
+            } else {
+                Res.string.chores_tracked
+            },
             event.choreName,
             dateTimeText(event.trackedTime, event.trackDateOnly),
         ),

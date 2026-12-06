@@ -1046,8 +1046,54 @@
   <string name="shopping_list_notes_empty">Még nincsenek jegyzetek</string>
   <string name="shopping_list_status_done">%1$d kész</string>
   <string name="shopping_list_status_undone">%1$d nincs kész</string>
-  <string name="shopping_list_item_sending">Küldés a szervernek</string>
-  <string name="shopping_list_item_not_sent">Még nincs elküldve a szervernek, automatikusan újrapróbálkozik</string>
+  <string name="sync_sending">Küldés a szervernek</string>
+  <string name="sync_not_sent">Még nincs elküldve a szervernek, automatikusan újrapróbálkozik</string>
+  <string name="chores_done_sending">Kész, küldés folyamatban</string>
+  <string name="chores_skipped_sending">Kihagyva, küldés folyamatban</string>
+  <string name="chores_tracked_queued">A(z) %1$s házimunka elvégzése rögzítve: %2$s, elküldjük, amint a szerver elérhető</string>
+  <string name="batteries_charged_sending">Feltöltve, küldés folyamatban</string>
+  <string name="batteries_tracked_queued">A(z) %1$s elem töltési ciklusa rögzítve: %2$s, elküldjük, amint a szerver elérhető</string>
+  <string name="pending_title">Függő módosítások</string>
+  <string name="pending_explanation">Ezek a módosítások offline készültek, és elküldjük őket, amint a szerver elérhető.</string>
+  <string name="pending_rule">Ha valaki más közben rögzített egy házimunkát vagy elemet, a te elvégzésedet nem küldjük el, hogy semmi ne legyen kétszer rögzítve.</string>
+  <string name="pending_send_now">Küldés most</string>
+  <string name="pending_discard_title">Elveted a módosítást?</string>
+  <string name="pending_discard_message">A(z) %1$s módosítását nem küldjük el a szerverre, és itt visszavonjuk.</string>
+  <string name="pending_empty">Minden elküldve</string>
+  <string name="pending_chore_done">Elvégezve</string>
+  <string name="pending_chore_undone">Elvégzés visszavonva</string>
+  <string name="pending_battery_charged">Töltési ciklus rögzítve</string>
+  <string name="pending_battery_undone">Töltési ciklus visszavonva</string>
+  <string name="pending_task_done">Befejezve</string>
+  <string name="pending_task_undone">Újra teendő</string>
+  <string name="pending_meal_plan_done">Késznek jelölve</string>
+  <string name="pending_meal_plan_undone">Nem késznek jelölve</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d tétel módosítva</item>
+    <item quantity="other">%1$d tétel módosítva</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Jegyzetek módosítva</string>
+  <string name="pending_unknown_name">Ismeretlen</string>
+  <string name="pending_discarded_title">Nincs elküldve</string>
+  <string name="pending_discarded_by">%1$s rögzítette ekkor: %2$s, a te %3$s-i elvégzésed nem lett elküldve</string>
+  <string name="pending_discarded">Újra rögzítve ekkor: %1$s, a te %2$s-i elvégzésed nem lett elküldve</string>
+  <string name="pending_dismiss">Elrejtés</string>
+  <string name="pending_dismiss_all">Összes elrejtése</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d módosítás kapcsolatra vár</item>
+    <item quantity="other">%1$d módosítás kapcsolatra vár</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d elvégzés nincs elküldve</item>
+    <item quantity="other">%1$d elvégzés nincs elküldve</item>
+  </plurals>
+  <string name="pending_sending_failed">A küldés sikertelen, automatikusan újrapróbáljuk</string>
+  <string name="pending_discarded_message">A(z) %1$s elemet közben valaki más rögzítette, a tiéd nem lett elküldve</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d elvégzés nem lett elküldve, közben valaki más rögzítette</item>
+    <item quantity="other">%1$d elvégzés nem lett elküldve, közben mások rögzítették</item>
+  </plurals>
+  <string name="pending_show">Megjelenítés</string>
   <string name="recipes_title">Receptek</string>
   <plurals name="start_recipes_count">
     <item quantity="one">%1$d recepted van</item>
@@ -1443,6 +1489,50 @@
   <string name="wear_login_connect">Csatlakozás</string>
   <string name="wear_login_failed">Nem sikerült csatlakozni a szerverhez</string>
   <string name="wear_list_empty">A bevásárlólista üres</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d késésben</item>
+    <item quantity="other">%1$d késésben</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d ma</item>
+    <item quantity="other">%1$d ma</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d hamarosan</item>
+    <item quantity="other">%1$d hamarosan</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d lejárt</item>
+    <item quantity="other">%1$d lejárt</item>
+  </plurals>
+  <string name="wear_nothing_due">Nincs teendő</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Mára még %1$d van hátra</item>
+    <item quantity="other">Mára még %1$d van hátra</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Mára minden kész</string>
+  <string name="wear_due_later">Később</string>
+  <string name="wear_show_all">Összes mutatása</string>
+  <string name="wear_chore_done">Kész</string>
+  <string name="wear_battery_charged">Feltöltve</string>
+  <string name="wear_undone">Visszavonva</string>
+  <string name="wear_track_failed">Nincs rögzítve</string>
+  <string name="wear_undo_failed">Nincs visszavonva</string>
+  <string name="wear_no_due_date">Nincs határidő</string>
+  <string name="wear_show_details">Részletek mutatása</string>
+  <string name="wear_add_input">Termék vagy jegyzet</string>
+  <string name="wear_add_as_note">Hozzáadás jegyzetként</string>
+  <string name="wear_in_stock">%1$s készleten</string>
+  <string name="wear_added">Hozzáadva</string>
+  <string name="wear_add_failed">Nincs hozzáadva</string>
+  <string name="wear_offline">Nincs kapcsolat</string>
+  <string name="wear_consumed">Felhasználva</string>
+  <string name="wear_booking_failed">Nincs könyvelve</string>
+  <string name="wear_open">Megnyitás</string>
+  <string name="wear_tomorrow">Holnap</string>
+  <string name="wear_cook">Főzés</string>
+  <string name="wear_step">%1$d./%2$d lépés</string>
+  <string name="wear_area_off">A szerveren kikapcsolva</string>
   <string name="userobject_create">%1$s létrehozása</string>
   <string name="userobject_edit">%1$s szerkesztése</string>
   <string name="objects_delete_userobject">Biztosan törli ezt a felhasználói objektumot?</string>

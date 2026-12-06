@@ -296,12 +296,27 @@ class MealPlanViewModelTest {
         environment.server.unreachable = true
 
         viewModel.events.test {
+            viewModel.delete(viewModel.item(1).entry)
+            advanceUntilIdle()
+
+            assertEquals(MealPlanAction.DELETE, assertIs<MealPlanEvent.Failed>(awaitItem()).action)
+        }
+        assertFalse(viewModel.isRunning)
+    }
+
+    @Test
+    fun markingDoneOfflineShowsItDone() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        environment.server.unreachable = true
+
+        viewModel.events.test {
             viewModel.setDone(viewModel.item(1).entry, done = true)
             advanceUntilIdle()
 
-            assertEquals(MealPlanAction.DONE, assertIs<MealPlanEvent.Failed>(awaitItem()).action)
+            expectNoEvents()
         }
-        assertFalse(viewModel.isRunning)
+        assertTrue(viewModel.item(1).entry.done)
     }
 
     @Test

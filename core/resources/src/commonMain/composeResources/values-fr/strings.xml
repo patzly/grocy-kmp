@@ -1074,8 +1074,58 @@
   <string name="shopping_list_notes_empty">Aucune note pour l’instant</string>
   <string name="shopping_list_status_done">%1$d terminé(s)</string>
   <string name="shopping_list_status_undone">%1$d non terminé(s)</string>
-  <string name="shopping_list_item_sending">Envoi au serveur en cours</string>
-  <string name="shopping_list_item_not_sent">Pas encore envoyé au serveur, nouvel essai automatique</string>
+  <string name="sync_sending">Envoi au serveur en cours</string>
+  <string name="sync_not_sent">Pas encore envoyé au serveur, nouvel essai automatique</string>
+  <string name="chores_done_sending">Fait, en cours d'envoi</string>
+  <string name="chores_skipped_sending">Ignoré, en cours d'envoi</string>
+  <string name="chores_tracked_queued">Exécution de la corvée %1$s enregistrée le %2$s, envoyée dès que le serveur est accessible</string>
+  <string name="batteries_charged_sending">Chargée, en cours d'envoi</string>
+  <string name="batteries_tracked_queued">Cycle de charge de la pile %1$s enregistré le %2$s, envoyé dès que le serveur est accessible</string>
+  <string name="pending_title">Modifications en attente</string>
+  <string name="pending_explanation">Ces modifications ont été faites hors ligne et seront envoyées dès que le serveur sera accessible.</string>
+  <string name="pending_rule">Si quelqu'un d'autre a enregistré une corvée ou une pile entre-temps, votre exécution n'est pas envoyée, afin que rien ne soit enregistré deux fois.</string>
+  <string name="pending_send_now">Envoyer maintenant</string>
+  <string name="pending_discard_title">Abandonner la modification ?</string>
+  <string name="pending_discard_message">La modification de %1$s n'est pas envoyée au serveur et est annulée ici.</string>
+  <string name="pending_empty">Tout a été envoyé</string>
+  <string name="pending_chore_done">Exécutée</string>
+  <string name="pending_chore_undone">Exécution annulée</string>
+  <string name="pending_battery_charged">Cycle de charge enregistré</string>
+  <string name="pending_battery_undone">Cycle de charge annulé</string>
+  <string name="pending_task_done">Terminée</string>
+  <string name="pending_task_undone">De nouveau à faire</string>
+  <string name="pending_meal_plan_done">Marqué comme fait</string>
+  <string name="pending_meal_plan_undone">Marqué comme non fait</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d article modifié</item>
+    <item quantity="many">%1$d articles modifiés</item>
+    <item quantity="other">%1$d articles modifiés</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Notes modifiées</string>
+  <string name="pending_unknown_name">Inconnu</string>
+  <string name="pending_discarded_title">Non envoyé</string>
+  <string name="pending_discarded_by">%1$s l'a enregistré le %2$s, la vôtre du %3$s n'a pas été envoyée</string>
+  <string name="pending_discarded">Enregistré de nouveau le %1$s, la vôtre du %2$s n'a pas été envoyée</string>
+  <string name="pending_dismiss">Masquer</string>
+  <string name="pending_dismiss_all">Tout masquer</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d modification en attente de connexion</item>
+    <item quantity="many">%1$d modifications en attente de connexion</item>
+    <item quantity="other">%1$d modifications en attente de connexion</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d exécution non envoyée</item>
+    <item quantity="many">%1$d exécutions non envoyées</item>
+    <item quantity="other">%1$d exécutions non envoyées</item>
+  </plurals>
+  <string name="pending_sending_failed">L'envoi a échoué, nouvelle tentative automatique</string>
+  <string name="pending_discarded_message">%1$s a été enregistré entre-temps par quelqu'un d'autre, le vôtre n'a pas été envoyé</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d exécution n'a pas été envoyée, quelqu'un d'autre l'a enregistrée entre-temps</item>
+    <item quantity="many">%1$d exécutions n'ont pas été envoyées, d'autres les ont enregistrées entre-temps</item>
+    <item quantity="other">%1$d exécutions n'ont pas été envoyées, d'autres les ont enregistrées entre-temps</item>
+  </plurals>
+  <string name="pending_show">Afficher</string>
   <string name="recipes_title">Recettes</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Vous avez %1$d recette</item>
@@ -1494,6 +1544,55 @@
   <string name="wear_login_connect">Connecter</string>
   <string name="wear_login_failed">Connexion au serveur impossible</string>
   <string name="wear_list_empty">La liste de courses est vide</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d en retard</item>
+    <item quantity="many">%1$d en retard</item>
+    <item quantity="other">%1$d en retard</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d aujourd'hui</item>
+    <item quantity="many">%1$d aujourd'hui</item>
+    <item quantity="other">%1$d aujourd'hui</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d bientôt</item>
+    <item quantity="many">%1$d bientôt</item>
+    <item quantity="other">%1$d bientôt</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d périmé</item>
+    <item quantity="many">%1$d périmés</item>
+    <item quantity="other">%1$d périmés</item>
+  </plurals>
+  <string name="wear_nothing_due">Rien à faire</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Encore %1$d pour aujourd'hui</item>
+    <item quantity="many">Encore %1$d pour aujourd'hui</item>
+    <item quantity="other">Encore %1$d pour aujourd'hui</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Tout est fait pour aujourd'hui</string>
+  <string name="wear_due_later">Plus tard</string>
+  <string name="wear_show_all">Tout afficher</string>
+  <string name="wear_chore_done">Fait</string>
+  <string name="wear_battery_charged">Chargée</string>
+  <string name="wear_undone">Annulé</string>
+  <string name="wear_track_failed">Non enregistré</string>
+  <string name="wear_undo_failed">Non annulé</string>
+  <string name="wear_no_due_date">Sans échéance</string>
+  <string name="wear_show_details">Afficher les détails</string>
+  <string name="wear_add_input">Produit ou note</string>
+  <string name="wear_add_as_note">Ajouter comme note</string>
+  <string name="wear_in_stock">%1$s en stock</string>
+  <string name="wear_added">Ajouté</string>
+  <string name="wear_add_failed">Non ajouté</string>
+  <string name="wear_offline">Pas de connexion</string>
+  <string name="wear_consumed">Consommé</string>
+  <string name="wear_booking_failed">Non enregistré</string>
+  <string name="wear_open">Ouvrir</string>
+  <string name="wear_tomorrow">Demain</string>
+  <string name="wear_cook">Cuisiner</string>
+  <string name="wear_step">Étape %1$d sur %2$d</string>
+  <string name="wear_area_off">Désactivé sur le serveur</string>
   <string name="userobject_create">Créer %1$s</string>
   <string name="userobject_edit">Modifier %1$s</string>
   <string name="objects_delete_userobject">Voulez-vous vraiment supprimer cet objet utilisateur ?</string>

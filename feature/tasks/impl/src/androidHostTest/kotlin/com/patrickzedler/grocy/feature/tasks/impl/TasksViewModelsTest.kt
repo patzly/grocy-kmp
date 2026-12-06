@@ -3,13 +3,13 @@ package com.patrickzedler.grocy.feature.tasks.impl
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.settings.TasksOverviewOptionsRepository
-import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormEvent
 import com.patrickzedler.grocy.core.forms.ObjectFormLoad
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.tasks.TaskDueStatus
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewGrouping
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewOptions
@@ -145,8 +145,8 @@ class TasksViewModelsTest {
         val viewModel = list()
         val mow = viewModel.state.value!!.groups.single().rows.first().task
         environment.server.respond(
-            "/api/objects/tasks/1",
-            body = MasterDataJson.COMPLETED_TASK,
+            "/api/objects/tasks",
+            body = "[${MasterDataJson.COMPLETED_TASK}]",
         )
 
         viewModel.actions.events.test {
@@ -154,8 +154,13 @@ class TasksViewModelsTest {
             advanceUntilIdle()
 
             assertEquals(TaskEvent.Completed(1, "Mow the lawn", now), awaitItem())
-            assertEquals(listOf("Buy seeds"), viewModel.state.value!!.names())
+            assertFalse("Mow the lawn" in viewModel.state.value!!.names())
 
+            // The server has it done now, so the undo is sent
+            environment.server.respond(
+                "/api/objects/tasks/1",
+                body = MasterDataJson.COMPLETED_TASK,
+            )
             viewModel.actions.undo(1)
             advanceUntilIdle()
             expectNoEvents()
@@ -167,7 +172,7 @@ class TasksViewModelsTest {
     }
 
     @Test
-    fun completingOfflineSaysSo() = runTest(dispatcher) {
+    fun completingOfflineIsDoneAtOnce() = runTest(dispatcher) {
         val viewModel = list()
         val mow = viewModel.state.value!!.groups.single().rows.first().task
         environment.server.unreachable = true
@@ -176,8 +181,9 @@ class TasksViewModelsTest {
             viewModel.actions.complete(mow)
             advanceUntilIdle()
 
-            assertEquals(TaskEvent.Failed(ChangeError.Offline), awaitItem())
+            assertEquals(TaskEvent.Completed(1, "Mow the lawn", now), awaitItem())
         }
+        assertEquals(listOf("Buy seeds"), viewModel.state.value!!.names())
     }
 
     @Test
@@ -300,5 +306,18 @@ class TasksViewModelsTest {
 
         assertEquals(listOf(1), taskCategoryChoices(all, null).map { it.id })
         assertEquals(listOf(1, 2), taskCategoryChoices(all, 2).map { it.id })
+    }
+
+    @Test
+    fun aTaskCompletedOfflineShowsThatItWaitsToBeSent() = runTest(dispatcher) {
+        val viewModel = list()
+        viewModel.setFilter { it.copy(showDone = true) }
+        val mow = viewModel.state.value!!.groups.single().rows.first().task
+        environment.server.unreachable = true
+
+        viewModel.actions.complete(mow)
+        advanceUntilIdle()
+
+        assertEquals(mapOf(1 to SyncState.FAILED), viewModel.state.value!!.syncStates)
     }
 }

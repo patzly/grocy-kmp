@@ -373,6 +373,7 @@ private fun LazyListScope.taskItems(
                 count = group.rows.size,
                 actions = rowActions,
                 selected = if (isBesideDetail) row.task.id == selectedTaskId else null,
+                sync = state.syncStates[row.task.id],
             )
         }
     }

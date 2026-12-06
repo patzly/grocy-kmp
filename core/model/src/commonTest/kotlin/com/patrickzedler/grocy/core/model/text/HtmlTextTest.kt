@@ -1,4 +1,4 @@
-package com.patrickzedler.grocy.core.forms
+package com.patrickzedler.grocy.core.model.text
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

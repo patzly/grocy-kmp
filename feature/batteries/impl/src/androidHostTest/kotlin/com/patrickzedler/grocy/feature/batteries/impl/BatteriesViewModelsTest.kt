@@ -4,12 +4,12 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.settings.BatteriesJournalOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.BatteriesOverviewOptionsRepository
-import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalGrouping
 import com.patrickzedler.grocy.core.model.batteries.BatteriesOverviewGrouping
 import com.patrickzedler.grocy.core.model.batteries.BatteryDueStatus
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
@@ -130,7 +130,7 @@ class BatteriesViewModelsTest {
 
             val tracked = assertIs<BatteryEvent.Tracked>(awaitItem())
             assertEquals(now, tracked.trackedTime)
-            assertEquals(23, tracked.cycleId)
+            assertEquals(TrackedExecution.Sent(23), tracked.tracked)
 
             viewModel.actions.undo(tracked)
             advanceUntilIdle()
@@ -157,7 +157,7 @@ class BatteriesViewModelsTest {
     }
 
     @Test
-    fun offlineTrackingSaysSo() = runTest(dispatcher) {
+    fun offlineTrackingIsQueued() = runTest(dispatcher) {
         val viewModel = overviewViewModel()
         advanceUntilIdle()
         environment.server.unreachable = true
@@ -166,10 +166,8 @@ class BatteriesViewModelsTest {
             viewModel.actions.track(1, "Remote")
             advanceUntilIdle()
 
-            assertEquals(
-                ChangeError.Offline,
-                assertIs<BatteryEvent.Failed>(awaitItem()).error,
-            )
+            val event = assertIs<BatteryEvent.Tracked>(awaitItem())
+            assertIs<TrackedExecution.Queued>(event.tracked)
         }
     }
 
@@ -285,7 +283,7 @@ class BatteriesViewModelsTest {
         assertEquals(listOf(22, 21), state.groups.single().rows.map { it.cycle.id })
 
         viewModel.events.test {
-            viewModel.undo(state.groups.single().rows.first().cycle)
+            viewModel.undo(state.groups.single().rows.first())
             advanceUntilIdle()
             assertEquals(BatteriesJournalEvent.Undone, awaitItem())
         }
@@ -301,7 +299,7 @@ class BatteriesViewModelsTest {
         environment.batteriesRepository.refresh()
         val viewModel = journalViewModel()
         advanceUntilIdle()
-        val undone = viewModel.state.value!!.groups.single().rows.last().cycle
+        val undone = viewModel.state.value!!.groups.single().rows.last()
 
         viewModel.undo(undone)
         advanceUntilIdle()

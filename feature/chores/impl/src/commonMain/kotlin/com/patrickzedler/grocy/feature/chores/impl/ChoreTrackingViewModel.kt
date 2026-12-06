@@ -218,14 +218,14 @@ internal class ChoreTrackingViewModel(
         viewModelScope.launch {
             var event: ChoreEvent? = null
             val error = changeErrorOf {
-                val id = chores.track(
+                val tracked = chores.track(
                     choreId = chore.id,
                     trackedTime = time,
                     doneByUserId = doneByUserId,
                     skipped = skipped,
                     userfields = inputs.changedValues(),
                 )
-                event = ChoreEvent.Tracked(chore.id, chore.name, time, chore.trackDateOnly, id)
+                event = ChoreEvent.Tracked(chore.id, chore.name, time, chore.trackDateOnly, tracked)
             }
             isSaving = false
             if (event != null) startOver()
@@ -239,7 +239,7 @@ internal class ChoreTrackingViewModel(
     /** Grocy's "Undo" of the message. */
     fun undo(event: ChoreEvent.Tracked) {
         viewModelScope.launch {
-            val error = changeErrorOf { chores.undo(event.executionId, event.choreId) }
+            val error = changeErrorOf { chores.undo(event.tracked, event.choreId) }
             eventChannel.send(
                 ChoreTrackingEvent.Result(error?.let(ChoreEvent::Failed) ?: ChoreEvent.Undone),
             )

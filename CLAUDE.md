@@ -14,7 +14,9 @@ recipe sites (Android), the meal plan, the
 chores with their tracking and journal, the tasks, the batteries with their tracking and journal,
 the equipment with its manuals, the calendar, the daily notifications, new products filled in from open product
 databases, the home screen widgets (task list, calendar month and list), `grocy://` deep links
-and NFC tags, the Wear OS app with the shopping list and its tile.
+and NFC tags, offline check offs and executions with the page of pending changes, the Wear OS
+app (start page, shopping list with adding by voice, chores, tasks, due products, meal plan with
+recipes and cooking steps, batteries, their tiles and complications).
 
 ## Details
 
@@ -55,7 +57,8 @@ tasks need.
 - `docs/features/master-data.md`: master data lists and forms, list-detail scenes, menus, pull to
   refresh, products, barcodes, conversions.
 - `docs/features/product-facts.md`: Open Food Facts and its sister databases, what they fill in.
-- `docs/features/wear.md`: the Wear OS app, its login from the phone and offline check offs.
+- `docs/features/wear.md`: the Wear OS app, its areas, tiles and complications, its login from
+  the phone and offline check offs.
 - `docs/features/settings.md`: settings categories, Grocy settings, server, appearance, language.
 - `docs/features/deep-links.md`: `grocy://` links and NFC tags, their pages and parameters.
 - `docs/architecture/build.md`: build logic, yarn.lock, convention plugins, adding a feature.
@@ -126,8 +129,12 @@ titles sits directly on the `surfaceContainer` background.
   across configuration changes) and all Material 3 / Material 3 Expressive rules for each form
   factor, for navigation, design and usability.
 - Use Navigation 3 scene strategies for automatic list-detail layouts.
-- The Wear OS app only shows and checks off the shopping list, but must follow all Material 3
-  Expressive for Wear OS standards just as strictly.
+- The Wear OS app covers what is quick to do on the wrist: the shopping list (check off, add by
+  voice), chores, tasks, due products, the meal plan with its recipes and batteries, with tiles
+  and complications. Not on the watch: purchase, inventory, transfer, the scanner, master data
+  and forms, manuals, the calendar. It must follow all Material 3 Expressive for Wear OS
+  standards just as strictly; check each screen on a small and a large round display, also with
+  large text.
 - The web app must behave like the Android app wherever the browser allows it, ideally including
   login and scanning.
 
@@ -147,17 +154,24 @@ and permanent denial correctly on Android and on the web.
   Dependabot only brings patches of the current stable branch, so check for a newer stable
   branch (even minor, e.g. 1.32) and switch to it with its digest; odd minors are mainline.
 
-### Data and offline behaviour (Android and Wear OS)
+### Data and offline behaviour (Android, Wear OS and the web)
 
 - Database: Room 3 (`androidx.room3`, Kotlin Multiplatform), stable since 3.0.0. Use the
   latest stable 3.0.x, not the 3.1 alphas. It also ships Wasm artifacts.
 - Follow Google's offline-first architecture: the local database is the source of truth for the
   UI, the network syncs into it.
 - Transactions that change server state through calculations (consume, purchase, open, transfer,
-  inventory, ...) are online-only. When offline, show an offline error. Never calculate the new
-  server state locally.
-- Exception: checking off shopping list items must work offline. Persist the local state and
-  queue the actions, then run them against the server as soon as the device is online again.
+  inventory, consume a recipe, add to the shopping list, ...) are online-only. When offline, show
+  an offline error. Never calculate the new server state locally.
+- Exception: marks and executions the server needs no calculation of ours for must work offline:
+  checking off shopping list items and editing their notes, completing and undoing tasks,
+  marking meal plan entries done, tracking, skipping and undoing chores, tracking and undoing
+  batteries. Persist the local state and queue the actions, then run them against the server as
+  soon as the device is online again. A queued chore execution or battery charge is sent with
+  the time it was done and is discarded, with a notice to the user, when the server got another
+  execution or charge of it since the one the device knew when it was tracked, so nothing is done
+  twice. The next due date and assignee stay the server's to calculate; until the replay the UI
+  shows the item as done and waiting to be sent.
 - Syncing must not overwrite changes made by others in the meantime (items added, removed or
   changed by someone else). Replay the user's own per-item actions against the current server
   state and refresh afterwards, so the result makes sense for everyone involved.
@@ -245,8 +259,9 @@ core/
   scanner/       BarcodeScanner composable, BarcodeDecoder interface, ZXing on Android + Web
   scanner-mlkit/ ML Kit implementation of BarcodeDecoder, closed source, only for android-play
   update-play/   Google Play in-app updates (PlayAppUpdater), closed source, only for android-play
-  wear/          the watch's login sync (Wearable Data Layer, closed source) and WearViewModel, only
-                 for android-play and apps:wear
+  wear/          the watch's logic (start page, areas, tiles, complications, ViewModels) and its
+                 login sync (Wearable Data Layer, closed source), only for android-play and
+                 apps:wear
   testing/       test fakes (FakeGrocyServer, FakeCredentialStore, ...), only a commonTest dependency
 feature/<name>/
   api/           @Serializable routes + <name>RouteSerializers (no UI)

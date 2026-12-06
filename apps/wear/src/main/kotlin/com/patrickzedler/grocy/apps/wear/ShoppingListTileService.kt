@@ -134,7 +134,7 @@ class ShoppingListTileService : Material3TileService(
     }
 }
 
-private val GrocyTileColorScheme = ColorScheme(
+internal val GrocyTileColorScheme = ColorScheme(
     primary = WearPalette.primary.toInt().argb,
     primaryDim = WearPalette.primaryDim.toInt().argb,
     primaryContainer = WearPalette.primaryContainer.toInt().argb,

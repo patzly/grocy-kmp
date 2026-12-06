@@ -12,14 +12,14 @@ import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingItemAmounts
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingItemAmounts
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.normalizedForSearch
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.network.GrocyApiException
@@ -45,7 +45,7 @@ data class WearShoppingItem(
     /** Amount, unit and note, null if there is nothing to add to the title. */
     val details: String?,
     val done: Boolean,
-    val sync: ShoppingListItemSync?,
+    val sync: SyncState?,
 )
 
 /** What a group of rows is named by. */
@@ -97,7 +97,7 @@ internal data class WearShoppingData(
     val lists: List<ShoppingList> = emptyList(),
     val selectedListId: Int? = null,
     val items: List<ShoppingListItem> = emptyList(),
-    val syncStates: Map<Int, ShoppingListItemSync> = emptyMap(),
+    val syncStates: Map<Int, SyncState> = emptyMap(),
     val names: WearShoppingNames = WearShoppingNames(),
     val config: ServerConfig = ServerConfig(),
     val userSettings: UserSettings = UserSettings(),

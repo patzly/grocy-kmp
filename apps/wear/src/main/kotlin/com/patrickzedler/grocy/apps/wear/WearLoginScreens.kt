@@ -1,10 +1,5 @@
 package com.patrickzedler.grocy.apps.wear
 
-import android.app.RemoteInput
-import android.content.Intent
-import android.view.inputmethod.EditorInfo
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -32,8 +27,6 @@ import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import androidx.wear.input.RemoteInputIntentHelper
-import androidx.wear.input.wearableExtender
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.login_choice_demo_server
 import com.patrickzedler.grocy.core.resources.wear_login_api_key
@@ -46,8 +39,6 @@ import com.patrickzedler.grocy.core.resources.login_manual_url_invalid
 import com.patrickzedler.grocy.core.wear.WearLoginError
 import com.patrickzedler.grocy.core.wear.WearViewModel
 import org.jetbrains.compose.resources.stringResource
-
-private const val INPUT_KEY = "value"
 
 /**
  * Waits for the login the phone hands over by itself; the way to the phone's keyboard is for
@@ -201,29 +192,5 @@ internal fun ManualLoginScreen(
                 }
             }
         }
-    }
-}
-
-/** Opens the system's text input with a label, [onResult] gets what was entered. */
-@Composable
-private fun rememberRemoteInput(onResult: (String) -> Unit): (String) -> Unit {
-    val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.StartActivityForResult(),
-    ) { result ->
-        result.data?.let(RemoteInput::getResultsFromIntent)
-            ?.getCharSequence(INPUT_KEY)
-            ?.let { onResult(it.toString()) }
-    }
-    return { label ->
-        val input = RemoteInput.Builder(INPUT_KEY)
-            .setLabel(label)
-            .wearableExtender {
-                setEmojisAllowed(false)
-                setInputActionType(EditorInfo.IME_ACTION_DONE)
-            }
-            .build()
-        val intent: Intent = RemoteInputIntentHelper.createActionRemoteInputIntent()
-        RemoteInputIntentHelper.putRemoteInputsExtra(intent, listOf(input))
-        launcher.launch(intent)
     }
 }

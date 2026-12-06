@@ -200,6 +200,8 @@ data class ShoppingListItemEntity(
 data class PendingShoppingListDoneEntity(
     @PrimaryKey @ColumnInfo(name = "item_id") val itemId: Int,
     val done: Boolean,
+    /** What the item was before the user's first change, which discarding it brings back. */
+    @ColumnInfo(name = "previous_done") val previousDone: Boolean? = null,
 )
 
 /**
@@ -210,6 +212,8 @@ data class PendingShoppingListDoneEntity(
 data class PendingShoppingListNotesEntity(
     @PrimaryKey @ColumnInfo(name = "list_id") val listId: Int,
     val description: String,
+    /** The notes before the user's first change, which discarding them brings back. */
+    @ColumnInfo(name = "previous_description") val previousDescription: String? = null,
 )
 
 @Entity(tableName = "stock")

@@ -43,6 +43,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
@@ -55,6 +56,7 @@ import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
 import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
 import com.patrickzedler.grocy.core.model.recipes.RecipeFulfillment
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDayAndMonth
 import com.patrickzedler.grocy.core.model.text.formatDecimal
@@ -292,7 +294,7 @@ internal fun MealPlanEntryRow(
                 }
             },
         ) {
-            EntryName(item)
+            EntryName(item, sync = state.syncStates[item.entry.id])
         }
     }
 }
@@ -350,7 +352,14 @@ internal fun MealPlanEntryCard(
                 // Like the recipe gallery's cards: the menu at the name's end, 16.dp around it
                 val nameStyle = MaterialTheme.typography.bodyLargeEmphasized
                 Row(Modifier.padding(top = CardPadding)) {
-                    Box(Modifier.weight(1f)) { EntryName(item, maxLines = 3, style = nameStyle) }
+                    Box(Modifier.weight(1f)) {
+                        EntryName(
+                            item = item,
+                            sync = state.syncStates[item.entry.id],
+                            maxLines = 3,
+                            style = nameStyle,
+                        )
+                    }
                     ListItemOverflowMenu(
                         groups = menuGroups,
                         modifier = Modifier.centeredOnFirstLine(
@@ -374,22 +383,32 @@ internal fun sectionLabel(section: MealPlanSection): String? {
     return listOfNotNull(section.name, section.timeInfo).joinToString(" · ")
 }
 
+/** The entry's name, with the state of a done or undone the server has not taken yet ([sync]). */
 @Composable
 private fun EntryName(
     item: MealPlanItem,
+    sync: SyncState?,
     maxLines: Int = Int.MAX_VALUE,
     style: TextStyle = LocalTextStyle.current,
 ) {
     val done = item.entry.done
-    Text(
-        text = item.name,
-        // Grocy crosses done entries out and mutes them
-        textDecoration = if (done) TextDecoration.LineThrough else null,
-        color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else LocalContentColor.current,
-        maxLines = maxLines,
-        overflow = TextOverflow.Ellipsis,
-        style = style,
-    )
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = item.name,
+            modifier = Modifier.weight(1f, fill = false),
+            // Grocy crosses done entries out and mutes them
+            textDecoration = if (done) TextDecoration.LineThrough else null,
+            color = if (done) {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                LocalContentColor.current
+            },
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            style = style,
+        )
+        SyncIndicator(sync)
+    }
 }
 
 /** "Done" for screen readers and Grocy's done button as accessibility action. */

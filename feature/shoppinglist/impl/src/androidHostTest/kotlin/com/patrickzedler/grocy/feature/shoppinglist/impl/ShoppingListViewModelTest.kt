@@ -7,8 +7,8 @@ import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
@@ -128,7 +128,7 @@ class ShoppingListViewModelTest {
 
         assertTrue(viewModel.rows.first { it.id == 5 }.done)
         assertEquals(
-            mapOf(5 to ShoppingListItemSync.FAILED),
+            mapOf(5 to SyncState.FAILED),
             viewModel.state.value?.syncStates,
         )
 
@@ -260,7 +260,7 @@ class ShoppingListViewModelTest {
 
         assertNull(viewModel.notes)
         assertEquals("Bring bags\nand coins", viewModel.state.value?.notes)
-        assertEquals(ShoppingListItemSync.FAILED, viewModel.state.value?.notesSync)
+        assertEquals(SyncState.FAILED, viewModel.state.value?.notesSync)
         environment.server.unreachable = false
         viewModel.refresh()
         advanceUntilIdle()

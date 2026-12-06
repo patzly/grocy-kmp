@@ -140,10 +140,10 @@ fun Userobject.toEntity() = UserobjectEntity(id, userentityId, encodeUserfieldVa
 
 fun UserobjectEntity.toModel() = Userobject(id, userentityId, decodeUserfieldValues(userfields))
 
-private fun encodeUserfieldValues(values: Map<String, String?>): String =
+internal fun encodeUserfieldValues(values: Map<String, String?>): String =
     Json.encodeToString(userfieldValuesSerializer, values)
 
-private fun decodeUserfieldValues(json: String): Map<String, String?> = try {
+internal fun decodeUserfieldValues(json: String): Map<String, String?> = try {
     Json.decodeFromString(userfieldValuesSerializer, json)
 } catch (_: SerializationException) {
     emptyMap()

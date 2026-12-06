@@ -25,6 +25,7 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
+import com.patrickzedler.grocy.core.model.sync.withoutQueued
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,12 +91,12 @@ internal class ChoresOverviewViewModel(
     private val query = snapshotFlow { searchState.text.toString() }.distinctUntilChanged()
 
     private val data = combine(
-        chores.current,
-        masterData.chores,
-        masterData.users,
+        combine(chores.current, masterData.chores, masterData.users, ::Triple),
         masterData.userfields(MasterDataRepository.CHORES),
-    ) { current, all, users, userfields ->
-        ChoresOverviewData(current, all, users, userfields)
+        chores.queuedExecutions,
+        chores.syncStates,
+    ) { (current, all, users), userfields, queued, syncStates ->
+        ChoresOverviewData(current, all, users, userfields, queued, syncStates)
     }
 
     private val listOptions = combine(
@@ -135,7 +136,12 @@ internal class ChoresOverviewViewModel(
                 now = time,
                 dueSoonDays = dueSoonDays,
             ),
-            summary = choresSummaryOf(data.current, time, dueSoonDays, userId),
+            summary = choresSummaryOf(
+                data.current.withoutQueued(data.queued),
+                time,
+                dueSoonDays,
+                userId,
+            ),
             filter = list.filter,
             sortField = sort.first,
             ascending = sort.second,

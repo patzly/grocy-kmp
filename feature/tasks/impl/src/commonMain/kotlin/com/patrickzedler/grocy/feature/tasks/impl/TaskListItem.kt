@@ -5,6 +5,7 @@ package com.patrickzedler.grocy.feature.tasks.impl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -24,6 +26,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.FieldChip
@@ -32,6 +35,7 @@ import com.patrickzedler.grocy.core.forms.ItemButton
 import com.patrickzedler.grocy.core.forms.ItemButtons
 import com.patrickzedler.grocy.core.forms.ListDetailItem
 import com.patrickzedler.grocy.core.forms.labelled
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.tasks.Task
 import com.patrickzedler.grocy.core.model.tasks.TaskDueStatus
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewField
@@ -80,6 +84,7 @@ internal fun TaskListItem(
     count: Int,
     actions: TaskRowActions,
     selected: Boolean?,
+    sync: SyncState?,
     modifier: Modifier = Modifier,
 ) {
     val task = row.task
@@ -140,11 +145,15 @@ internal fun TaskListItem(
                 )
             },
         ) {
-            Text(
-                text = task.name,
-                modifier = Modifier.alpha(contentAlpha),
-                textDecoration = if (task.done) TextDecoration.LineThrough else null,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = task.name,
+                    modifier = Modifier.weight(1f, fill = false).alpha(contentAlpha),
+                    textDecoration = if (task.done) TextDecoration.LineThrough else null,
+                )
+                // Completed or undone offline and not sent yet
+                SyncIndicator(sync)
+            }
         }
     }
 }

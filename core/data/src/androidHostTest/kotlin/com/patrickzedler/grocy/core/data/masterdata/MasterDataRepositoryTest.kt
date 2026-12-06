@@ -61,6 +61,39 @@ class MasterDataRepositoryTest {
     }
 
     @Test
+    fun choresAndUsersAreDownloadedWithoutTheRest() = runTest {
+        repository.refreshChoresAndUsers()
+
+        assertEquals(
+            listOf("Old chore", "Vacuum"),
+            repository.chores.first().map { it.name }.sorted(),
+        )
+        assertEquals(listOf("Alice", "Bob"), repository.users.first().map { it.displayName })
+        assertEquals(
+            setOf("/api/objects/chores", "/api/users"),
+            server.requestedPaths.toSet(),
+        )
+    }
+
+    @Test
+    fun locationsAreDownloadedWithoutTheRest() = runTest {
+        repository.refreshLocations()
+
+        assertEquals(listOf("Fridge", "Pantry"), repository.locations.first().map { it.name })
+        assertEquals(setOf("/api/objects/locations"), server.requestedPaths.toSet())
+    }
+
+    @Test
+    fun choresWithoutThePermissionForUsersKeepTheStoredUsers() = runTest {
+        repository.refresh()
+        server.respond("/api/users", status = HttpStatusCode.Forbidden)
+
+        repository.refreshChoresAndUsers()
+
+        assertEquals(2, repository.users.first().size)
+    }
+
+    @Test
     fun thumbnailIsStoredForOfflineUse() = runTest {
         repository.refresh()
         server.respond(breadPicture, body = "jpeg")

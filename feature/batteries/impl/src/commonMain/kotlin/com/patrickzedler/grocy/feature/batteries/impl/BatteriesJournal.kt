@@ -8,6 +8,8 @@ import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalSortField
 import com.patrickzedler.grocy.core.model.batteries.BatteryChargeCycle
 import com.patrickzedler.grocy.core.model.masterdata.Battery
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.sync.QueuedChargeCycle
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.model.text.monthsBefore
 
@@ -36,6 +38,17 @@ internal data class BatteriesJournalItem(
     val batteryName: String,
     /** The userfields Grocy shows as table columns with a value, as caption and text. */
     val userfields: List<Pair<String, String>>,
+    /** Tracked offline and not sent yet as this queue entry, with a negative id. */
+    val queueId: Long? = null,
+    /** Where it, or the undo of a sent one, stands. */
+    val sync: SyncState? = null,
+)
+
+/** What was tracked here and not sent yet, and where it and the undos of sent ones stand. */
+internal data class BatteriesJournalQueue(
+    val cycles: List<QueuedChargeCycle> = emptyList(),
+    val syncStates: Map<Long, SyncState> = emptyMap(),
+    val undoSyncStates: Map<Int, SyncState> = emptyMap(),
 )
 
 /** Rows below a group title; [title] is null without grouping. */
@@ -89,10 +102,19 @@ internal fun buildBatteriesJournal(
     sort: Pair<BatteriesJournalSortField, Boolean> =
         BatteriesJournalSortField.TRACKED_TIME to false,
     grouping: BatteriesJournalGrouping = BatteriesJournalGrouping.NONE,
+    queue: BatteriesJournalQueue = BatteriesJournalQueue(),
 ): List<BatteriesJournalGroup> {
     val names = batteries.associate { it.id to it.name }
     val columns = userfields.filter { it.showAsColumnInTables }
-    val items = cycles
+    // Shown like the charge cycles they become once sent, with negative ids of their own
+    val queued = queue.cycles.associate { pending ->
+        BatteryChargeCycle(
+            id = -pending.queueId.toInt(),
+            batteryId = pending.batteryId,
+            trackedTime = pending.trackedTime,
+        ) to pending.queueId
+    }
+    val items = (cycles + queued.keys)
         .filter { filter.batteryId == null || it.batteryId == filter.batteryId }
         .mapNotNull { cycle ->
             // Charge cycles of deleted batteries have no name to show, like Grocy's table
@@ -104,6 +126,10 @@ internal fun buildBatteriesJournal(
                     userfieldText(field, cycle.userfields[field.name])
                         ?.let { field.caption to it }
                 },
+                queueId = queued[cycle],
+                sync = queued[cycle]
+                    ?.let { queue.syncStates[it] ?: SyncState.SENDING }
+                    ?: queue.undoSyncStates[cycle.id],
             )
         }
     val rows = sorted(search(items, query), sort)

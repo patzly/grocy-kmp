@@ -6,9 +6,10 @@ import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
+import com.patrickzedler.grocy.core.model.sync.SyncState
+import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
@@ -98,12 +99,31 @@ class WearViewModelTest {
         )
     }
 
-    private fun TestScope.viewModel(): WearViewModel = WearViewModel(
-        auth = auth,
-        shopping = shoppingList(),
-        sync = WearConnectionSync(store, auth, marker),
-        phone = phone,
-    ).also { advanceUntilIdle() }
+    private fun TestScope.viewModel(): WearViewModel {
+        val shopping = shoppingList()
+        return WearViewModel(
+            auth = auth,
+            shopping = shopping,
+            home = WearHome(
+                shoppingList = shopping,
+                masterData = environment.repository,
+                chores = environment.choresRepository,
+                tasks = environment.tasksRepository,
+                stock = environment.stockRepository,
+                mealPlan = environment.mealPlanRepository,
+                batteries = environment.batteriesRepository,
+                today = { epochDayOf("2026-11-02")!! },
+                now = { "2026-11-02 12:00:00" },
+            ),
+            sync = WearConnectionSync(store, auth, marker),
+            phone = phone,
+        ).also { advanceUntilIdle() }
+    }
+
+    private fun WearViewModel.home() = assertIs<WearState.LoggedIn>(state.value).home
+
+    private fun WearHomeState.status(section: WearSection) =
+        sections.single { it.section == section }.status
 
     @Test
     fun loggedOutItAsksThePhone() = runTest(dispatcher) {
@@ -137,8 +157,59 @@ class WearViewModelTest {
         val paths = environment.server.requestedPaths
         assertTrue("/api/objects/products" in paths)
         assertTrue("/api/objects/product_groups" in paths)
-        assertTrue("/api/stock" !in paths)
         assertTrue("/api/objects/chores" !in paths)
+        assertTrue("/api/objects/locations" !in paths)
+    }
+
+    @Test
+    fun theStartPageDownloadsOnlyWhatItCounts() = runTest(dispatcher) {
+        store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
+
+        val home = viewModel().home()
+
+        assertEquals(WearSectionStatus.Due(1, 0, 0), home.status(WearSection.CHORES))
+        assertEquals(WearSectionStatus.Planned(2, 0), home.status(WearSection.MEAL_PLAN))
+        assertIs<WearSectionStatus.Due>(home.status(WearSection.TASKS))
+        assertIs<WearSectionStatus.Due>(home.status(WearSection.BATTERIES))
+        assertIs<WearSectionStatus.DueProducts>(home.status(WearSection.DUE_PRODUCTS))
+        val paths = environment.server.requestedPaths
+        // Not the stock overview's reports, not the recipes
+        assertTrue("/api/stock/volatile" !in paths)
+        assertTrue("/api/objects/products_last_purchased" !in paths)
+        assertTrue("/api/objects/recipes" !in paths)
+    }
+
+    @Test
+    fun anAreaThatFailsKeepsTheOthers() = runTest(dispatcher) {
+        store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
+        environment.server.respond("/api/chores", status = HttpStatusCode.InternalServerError)
+
+        val home = viewModel().home()
+
+        assertEquals(WearSectionStatus.Unknown, home.status(WearSection.CHORES))
+        assertIs<WearSectionStatus.Due>(home.status(WearSection.TASKS))
+    }
+
+    @Test
+    fun areasTheServerTurnedOffAreNeitherShownNorDownloaded() = runTest(dispatcher) {
+        store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
+        environment.server.respond(
+            "/api/system/config",
+            body = """{"FEATURE_FLAG_CHORES":false,"FEATURE_FLAG_BATTERIES":false}""",
+        )
+        val viewModel = viewModel()
+        environment.server.requests.clear()
+
+        viewModel.refreshNow()
+        advanceUntilIdle()
+
+        val sections = viewModel.home().sections.map { it.section }
+        assertTrue(WearSection.CHORES !in sections)
+        assertTrue(WearSection.BATTERIES !in sections)
+        val paths = environment.server.requestedPaths
+        assertTrue("/api/chores" !in paths)
+        assertTrue("/api/batteries" !in paths)
+        assertTrue("/api/objects/tasks" in paths)
     }
 
     @Test
@@ -161,7 +232,7 @@ class WearViewModelTest {
             .flatMap { it.items }
             .first { it.id == item.id }
         assertEquals(!item.done, updated.done)
-        assertEquals(ShoppingListItemSync.FAILED, updated.sync)
+        assertEquals(SyncState.FAILED, updated.sync)
     }
 
     @Test

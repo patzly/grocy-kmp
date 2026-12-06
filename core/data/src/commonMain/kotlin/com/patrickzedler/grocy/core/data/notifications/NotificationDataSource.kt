@@ -118,7 +118,8 @@ class RepositoryNotificationDataSource(
             NotificationKind.CHORES -> NotificationSummary(
                 kind = kind,
                 sections = choresNotificationSections(
-                    chores = chores.current.first(),
+                    // Tracked offline counts as done, like on the screens
+                    chores = chores.currentNotQueued.first(),
                     settings = settings,
                     dueSoonDays = userSettings.choresDueSoonDays,
                     now = grocyDateTimeOf(now),
@@ -140,7 +141,7 @@ class RepositoryNotificationDataSource(
             NotificationKind.BATTERIES -> NotificationSummary(
                 kind = kind,
                 sections = batteriesNotificationSections(
-                    current = batteries.current.first(),
+                    current = batteries.currentNotQueued.first(),
                     batteries = masterData.batteries.first(),
                     settings = settings,
                     dueSoonDays = userSettings.batteriesDueSoonDays,

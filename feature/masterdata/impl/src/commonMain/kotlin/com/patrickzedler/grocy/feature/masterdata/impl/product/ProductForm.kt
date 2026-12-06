@@ -1,9 +1,7 @@
 package com.patrickzedler.grocy.feature.masterdata.impl.product
 
 import com.patrickzedler.grocy.core.forms.FieldError
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.forms.minimumAmount
-import com.patrickzedler.grocy.core.forms.plainTextToHtml
 import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.PurchasePriceType
@@ -12,7 +10,9 @@ import com.patrickzedler.grocy.core.model.server.ProductPresets
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 
 /** The product form's inputs as typed, before validation. */
 internal data class ProductFormValues(

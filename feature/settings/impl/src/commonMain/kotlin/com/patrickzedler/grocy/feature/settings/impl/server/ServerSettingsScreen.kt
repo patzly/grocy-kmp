@@ -38,6 +38,7 @@ import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.DemoServerWarning
 import com.patrickzedler.grocy.core.design.component.FormattedText
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.PendingChangesItem
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
@@ -113,11 +114,13 @@ internal fun ServerSettingsScreen(
     menuActions: SettingsMenuActions,
     onBackClick: () -> Unit,
     onGrocySettingsClick: () -> Unit,
+    onPendingClick: () -> Unit,
     onRestart: () -> Unit,
     modifier: Modifier = Modifier,
     pane: ScreenPane? = null,
 ) {
     val server by viewModel.server.collectAsStateWithLifecycle()
+    val pending by viewModel.pending.collectAsStateWithLifecycle()
     val reloadState by viewModel.reloadState.collectAsStateWithLifecycle()
     val config by viewModel.config.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -195,6 +198,17 @@ internal fun ServerSettingsScreen(
     ) {
         // Empty only for the moment until the stored login is read
         server?.let {
+            // What waits to be sent leads to its page, only while there is any
+            if (!pending.isEmpty) {
+                segmentedGroup(key = "pending") {
+                    PendingChangesItem(
+                        overview = pending,
+                        index = 0,
+                        count = 1,
+                        onClick = onPendingClick,
+                    )
+                }
+            }
             serverSettings(
                 server = it,
                 config = config,

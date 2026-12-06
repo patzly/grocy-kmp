@@ -19,6 +19,7 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.UserSettings
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewField
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewGrouping
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewOptions
@@ -59,6 +60,8 @@ internal data class TasksUiState(
     val dueSoonDays: Int,
     /** False until the first download stored any task. */
     val hasTasks: Boolean,
+    /** The tasks completed or undone here that the server has not taken yet, by id. */
+    val syncStates: Map<Int, SyncState> = emptyMap(),
 ) {
     val isEmpty: Boolean
         get() = groups.isEmpty()
@@ -104,7 +107,11 @@ internal class TasksViewModel(
         query,
     ) { settings, options, filter, query -> ListOptions(settings, options, filter, query) }
 
-    val state: StateFlow<TasksUiState?> = combine(data, listOptions) { data, list ->
+    val state: StateFlow<TasksUiState?> = combine(
+        data,
+        listOptions,
+        tasks.syncStates,
+    ) { data, list, syncStates ->
         val dueSoonDays = list.settings.tasksDueSoonDays
         val available = availableTaskFields(data.userfields.any { it.showAsColumnInTables })
         val shown = available.filter { it in list.options.fields }
@@ -137,6 +144,7 @@ internal class TasksViewModel(
             users = data.users,
             dueSoonDays = dueSoonDays,
             hasTasks = data.tasks.isNotEmpty(),
+            syncStates = syncStates,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 

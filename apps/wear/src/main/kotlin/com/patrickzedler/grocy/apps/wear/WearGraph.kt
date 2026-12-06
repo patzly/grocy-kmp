@@ -1,31 +1,55 @@
 package com.patrickzedler.grocy.apps.wear
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.os.Build
 import androidx.wear.tiles.TileService
+import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
 import com.patrickzedler.grocy.core.data.auth.AuthState
+import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
+import com.patrickzedler.grocy.core.data.chores.ChoresRepository
 import com.patrickzedler.grocy.core.data.credentials.AndroidCredentialStore
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
+import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.settings.AndroidSettingsStore
 import com.patrickzedler.grocy.core.data.settings.CertificateRepository
 import com.patrickzedler.grocy.core.data.settings.CertificateTrustGate
 import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
+import com.patrickzedler.grocy.core.data.stock.StockRepository
+import com.patrickzedler.grocy.core.data.sync.DiscardedExecutionsRepository
+import com.patrickzedler.grocy.core.data.sync.PendingRepository
+import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.database.createGrocyDatabase
+import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.LocalNetworkGate
 import com.patrickzedler.grocy.core.network.TlsOptions
 import com.patrickzedler.grocy.core.network.createGrocyHttpClient
 import com.patrickzedler.grocy.core.wear.DataLayerPhoneLink
 import com.patrickzedler.grocy.core.wear.PhoneLoginMarker
+import com.patrickzedler.grocy.core.wear.WearBatteries
+import com.patrickzedler.grocy.core.wear.WearChores
+import com.patrickzedler.grocy.core.wear.WearComplication
+import com.patrickzedler.grocy.core.wear.WearComplicationState
+import com.patrickzedler.grocy.core.wear.WearComplications
 import com.patrickzedler.grocy.core.wear.WearConnectionSync
+import com.patrickzedler.grocy.core.wear.WearDueProducts
+import com.patrickzedler.grocy.core.wear.WearHome
+import com.patrickzedler.grocy.core.wear.WearMealPlan
+import com.patrickzedler.grocy.core.wear.WearShoppingAdd
 import com.patrickzedler.grocy.core.wear.WearShoppingList
+import com.patrickzedler.grocy.core.wear.WearTile
+import com.patrickzedler.grocy.core.wear.WearTileState
+import com.patrickzedler.grocy.core.wear.WearTiles
+import com.patrickzedler.grocy.core.wear.WearTasks
 import com.patrickzedler.grocy.core.wear.WearTileSummary
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -78,19 +102,58 @@ class WearGraph(context: Context) {
 
     private val database = createGrocyDatabase(appContext)
 
+    private val connection: suspend () -> ServerConnection? = { credentialStore.connection.first() }
+
     val masterData = MasterDataRepository(
         api = api,
         database = database,
-        connection = { credentialStore.connection.first() },
+        connection = connection,
     )
 
     val shopping = ShoppingListRepository(
         api = api,
         database = database,
         scope = scope,
-        connection = { credentialStore.connection.first() },
+        connection = connection,
         networkAvailable = networkAvailable(),
     )
+
+    private val choresRepository = ChoresRepository(
+        api = api,
+        database = database,
+        scope = scope,
+        connection = connection,
+        networkAvailable = networkAvailable(),
+    )
+
+    private val tasksRepository = TasksRepository(
+        api = api,
+        database = database,
+        scope = scope,
+        connection = connection,
+        networkAvailable = networkAvailable(),
+    )
+
+    private val batteriesRepository = BatteriesRepository(
+        api = api,
+        database = database,
+        scope = scope,
+        connection = connection,
+        networkAvailable = networkAvailable(),
+    )
+
+    private val recipes = RecipesRepository(api, database, connection)
+
+    private val mealPlan = MealPlanRepository(
+        api = api,
+        database = database,
+        scope = scope,
+        connection = connection,
+        recipes = recipes,
+        networkAvailable = networkAvailable(),
+    )
+
+    private val stock = StockRepository(api, database, connection)
 
     val auth = AuthRepository(
         credentialStore = credentialStore,
@@ -105,6 +168,87 @@ class WearGraph(context: Context) {
         options = ShoppingListOptionsRepository(settingsStore, scope),
         modeSettings = ShoppingModeSettingsRepository(settingsStore, scope),
         language = Locale.getDefault().language,
+    )
+
+    /** Adds what was said or typed to the shown shopping list. */
+    val shoppingAdd = WearShoppingAdd(
+        shopping = shopping,
+        masterData = masterData,
+        shoppingList = shoppingList,
+        language = Locale.getDefault().language,
+    )
+
+    /** The start page with what each area counts. */
+    val home = WearHome(
+        shoppingList = shoppingList,
+        masterData = masterData,
+        chores = choresRepository,
+        tasks = tasksRepository,
+        stock = stock,
+        mealPlan = mealPlan,
+        batteries = batteriesRepository,
+    )
+
+    /** The chores' list and detail pages. */
+    val chores = WearChores(choresRepository, masterData)
+
+    /** The tasks' list and detail pages. */
+    val tasks = WearTasks(tasksRepository, masterData)
+
+    /** The due products' list and detail pages. */
+    val dueProducts = WearDueProducts(
+        stock = stock,
+        masterData = masterData,
+        language = Locale.getDefault().language,
+    )
+
+    /** Today's and tomorrow's meal plan with its recipes. */
+    val mealPlanPages = WearMealPlan(
+        mealPlan = mealPlan,
+        recipes = recipes,
+        masterData = masterData,
+        language = Locale.getDefault().language,
+    )
+
+    /** The batteries' list and detail pages. */
+    val batteries = WearBatteries(batteriesRepository, masterData)
+
+    /** The tiles of the areas besides the shopping list's. */
+    val tiles = WearTiles(
+        home = home,
+        chores = chores,
+        tasks = tasks,
+        batteries = batteries,
+        dueProducts = dueProducts,
+        mealPlan = mealPlanPages,
+    )
+
+    /** What [tile] shows, logged out while nobody is. */
+    fun tileState(tile: WearTile): Flow<WearTileState> =
+        combine(auth.authState, tiles.state(tile)) { auth, state ->
+            if (auth is AuthState.LoggedIn) state else WearTileState.LoggedOut
+        }.distinctUntilChanged()
+
+    /** The numbers for the watch face. */
+    val complications = WearComplications(home, shoppingList, tiles)
+
+    /** What [complication] shows, logged out while nobody is. */
+    fun complicationState(complication: WearComplication): Flow<WearComplicationState> =
+        combine(auth.authState, complications.state(complication)) { auth, state ->
+            if (auth is AuthState.LoggedIn) state else WearComplicationState.LoggedOut
+        }.distinctUntilChanged()
+
+    /** Everything done offline that waits to be sent, like the phone's page of it. */
+    val pending = PendingRepository(
+        scope = scope,
+        shoppingLists = shopping,
+        tasks = tasksRepository,
+        mealPlan = mealPlan,
+        recipes = recipes,
+        chores = choresRepository,
+        batteries = batteriesRepository,
+        masterData = masterData,
+        discardedExecutions = DiscardedExecutionsRepository(database),
     )
 
     /** What the tile shows, null while nobody is logged in. */
@@ -139,6 +283,12 @@ class WearGraph(context: Context) {
     }
 
     init {
+        // What was done offline when the app last ran; afterwards whenever a network comes
+        shopping.sendPendingInBackground()
+        tasksRepository.sendPendingInBackground()
+        mealPlan.sendPendingInBackground()
+        choresRepository.sendPendingInBackground()
+        batteriesRepository.sendPendingInBackground()
         // Connections that exist were made with the former certificates
         scope.launch {
             certificates.settings.filterNotNull().drop(1).collect { tlsOptions.notifyChanged() }
@@ -153,11 +303,28 @@ class WearGraph(context: Context) {
                 listPreferences.edit().putInt(KEY_LIST, it).apply()
             }
         }
-        // The tile asks for itself only rarely, a changed list should show up right away
+        // The tiles ask for themselves only rarely, a change should show up right away
         scope.launch {
             tileSummary.drop(1).collect {
                 TileService.getUpdater(appContext)
                     .requestUpdate(ShoppingListTileService::class.java)
+            }
+        }
+        WearTile.entries.forEach { tile ->
+            scope.launch {
+                tileState(tile).drop(1).collect {
+                    TileService.getUpdater(appContext).requestUpdate(tile.serviceClass())
+                }
+            }
+        }
+        // Watch faces ask only every half hour, a changed number should show up right away
+        WearComplication.entries.forEach { complication ->
+            scope.launch {
+                val requester = ComplicationDataSourceUpdateRequester.create(
+                    appContext,
+                    ComponentName(appContext, complication.serviceClass()),
+                )
+                complicationState(complication).drop(1).collect { requester.requestUpdateAll() }
             }
         }
     }

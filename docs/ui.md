@@ -130,6 +130,9 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   use `SwipeActionBox` (Gmail's look, the action runs on letting go beyond the threshold, the
   item springs back); every swipe action must also be in the item's menu and its accessibility
   actions.
+- Changes made offline: `SyncIndicator(sync)` after a row's title (sending muted after 500 ms,
+  failed in `error` at once, read as text) and `PendingChangesItem`, the entry to the page of
+  pending changes, shown only while something waits or was not sent.
 - A picture or other clipped content with padding inside an item gets corners concentric with
   the item's: `SegmentedListDefaults.contentShape(index, count, ...)` (`ConcentricShape`, each
   corner `max(item radius - padding, 0)`, on its own, since segmented items have different

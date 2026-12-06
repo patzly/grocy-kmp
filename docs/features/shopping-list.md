@@ -53,9 +53,12 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   (`ShoppingListRepository.FIRST_RETRY_DELAY`, `firstRetryDelay = null` in tests that run until
   idle). `syncStates` tells per item whether its check off is being sent (`SENDING`) or its last
   attempt failed (`FAILED`, kept in memory, so after a restart it is sending until tried); the
-  row shows it after the title like the stock overview's cart (18.dp, 6.dp gap): `sync` in
+  row shows it after the title with `SyncIndicator` (`core:design`, also used by tasks, chores,
+  batteries and the meal plan), like the stock overview's cart (18.dp, 6.dp gap): `sync` in
   onSurfaceVariant only after 500 ms (an answer right away flashes nothing), `sync_problem` in
-  `error` at once, both read as text.
+  `error` at once, both read as text. Sending goes through the shared `PendingSender`
+  (`docs/architecture/database.md`); the page of pending changes counts a list's queued check
+  offs together and can discard them, which brings back what the items were.
 - The list's notes work offline too (`ShoppingListRepository.saveNotes`): stored at once with a
   queued entry (`pending_shopping_list_notes`, the list id as key), replayed like the check offs
   (PUT of only `description`, dropped on a 4xx, kept on a 5xx or offline, removed only while

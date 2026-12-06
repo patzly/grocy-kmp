@@ -42,6 +42,14 @@ class StockRepositoryTest {
     }
 
     @Test
+    fun amountsRefreshStoresOnlyTheStockAmounts() = runTest {
+        repository.refreshAmounts()
+
+        assertEquals("2026-10-20", masterData.stock.first().single().bestBeforeDate)
+        assertEquals(listOf("/api/stock"), server.requestedPaths)
+    }
+
+    @Test
     fun overviewRefreshStoresWhatTheServerComputedPerProduct() = runTest {
         repository.refreshOverview(withShoppingLists = true)
 
@@ -138,6 +146,16 @@ class StockRepositoryTest {
 
         assertEquals(1, server.requestsTo("/api/stock/transactions/t10/undo", HttpMethod.Post).size)
         assertTrue(masterData.stock.first().isEmpty())
+    }
+
+    @Test
+    fun theWatchsBookingsDownloadOnlyTheAmounts() = runTest {
+        server.respond("/api/stock", body = "[]")
+
+        repository.consumeProduct(1, 1.0, false, withShoppingLists = true, amountsOnly = true)
+
+        assertTrue(masterData.stock.first().isEmpty())
+        assertTrue(server.requestedPaths.none { it.startsWith("/api/stock/volatile") })
     }
 
     @Test

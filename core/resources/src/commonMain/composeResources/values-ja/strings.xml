@@ -1018,8 +1018,50 @@
   <string name="shopping_list_notes_empty">まだメモがありません</string>
   <string name="shopping_list_status_done">完了 %1$d</string>
   <string name="shopping_list_status_undone">未完了 %1$d</string>
-  <string name="shopping_list_item_sending">サーバーに送信中</string>
-  <string name="shopping_list_item_not_sent">サーバーに未送信、自動的に再試行します</string>
+  <string name="sync_sending">サーバーに送信中</string>
+  <string name="sync_not_sent">サーバーに未送信、自動的に再試行します</string>
+  <string name="chores_done_sending">完了、送信中</string>
+  <string name="chores_skipped_sending">スキップ、送信中</string>
+  <string name="chores_tracked_queued">家事 %1$s の実行を %2$s に記録しました。サーバーに接続でき次第送信します</string>
+  <string name="batteries_charged_sending">充電済み、送信中</string>
+  <string name="batteries_tracked_queued">電池 %1$s の充電サイクルを %2$s に記録しました。サーバーに接続でき次第送信します</string>
+  <string name="pending_title">保留中の変更</string>
+  <string name="pending_explanation">これらの変更はオフラインで行われ、サーバーに接続でき次第送信されます。</string>
+  <string name="pending_rule">その間に他の人が家事や電池を記録した場合、二重に記録されないよう、あなたの実行は送信されません。</string>
+  <string name="pending_send_now">今すぐ送信</string>
+  <string name="pending_discard_title">変更を破棄しますか？</string>
+  <string name="pending_discard_message">%1$s の変更はサーバーに送信されず、ここで取り消されます。</string>
+  <string name="pending_empty">すべて送信済み</string>
+  <string name="pending_chore_done">実行済み</string>
+  <string name="pending_chore_undone">実行を取り消し</string>
+  <string name="pending_battery_charged">充電サイクルを記録</string>
+  <string name="pending_battery_undone">充電サイクルを取り消し</string>
+  <string name="pending_task_done">完了</string>
+  <string name="pending_task_undone">再び未完了</string>
+  <string name="pending_meal_plan_done">完了にしました</string>
+  <string name="pending_meal_plan_undone">未完了にしました</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="other">%1$d 件の項目を変更</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">メモを変更</string>
+  <string name="pending_unknown_name">不明</string>
+  <string name="pending_discarded_title">未送信</string>
+  <string name="pending_discarded_by">%1$s が %2$s に記録しました。%3$s のあなたの実行は送信されませんでした</string>
+  <string name="pending_discarded">%1$s に再び記録されました。%2$s のあなたの実行は送信されませんでした</string>
+  <string name="pending_dismiss">非表示</string>
+  <string name="pending_dismiss_all">すべて非表示</string>
+  <plurals name="pending_waiting">
+    <item quantity="other">%1$d 件の変更が接続待ち</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="other">%1$d 件の実行が未送信</item>
+  </plurals>
+  <string name="pending_sending_failed">送信に失敗しました。自動的に再試行します</string>
+  <string name="pending_discarded_message">%1$s はその間に他の人が記録したため、あなたの実行は送信されませんでした</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="other">%1$d 件の実行が送信されませんでした。その間に他の人が記録しました</item>
+  </plurals>
+  <string name="pending_show">表示</string>
   <string name="recipes_title">レシピ</string>
   <plurals name="start_recipes_count">
     <item quantity="other">レシピが %1$d 件あります</item>
@@ -1392,6 +1434,45 @@
   <string name="wear_login_connect">接続</string>
   <string name="wear_login_failed">サーバーに接続できませんでした</string>
   <string name="wear_list_empty">買い物リストは空です</string>
+  <plurals name="wear_overdue">
+    <item quantity="other">期限超過 %1$d</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="other">今日 %1$d</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="other">まもなく %1$d</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="other">期限切れ %1$d</item>
+  </plurals>
+  <string name="wear_nothing_due">期限の近いものはありません</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="other">今日の残り %1$d 件</item>
+  </plurals>
+  <string name="wear_meal_plan_done">今日の予定はすべて完了</string>
+  <string name="wear_due_later">後で</string>
+  <string name="wear_show_all">すべて表示</string>
+  <string name="wear_chore_done">完了</string>
+  <string name="wear_battery_charged">充電済み</string>
+  <string name="wear_undone">取り消しました</string>
+  <string name="wear_track_failed">記録できませんでした</string>
+  <string name="wear_undo_failed">取り消せませんでした</string>
+  <string name="wear_no_due_date">期限なし</string>
+  <string name="wear_show_details">詳細を表示</string>
+  <string name="wear_add_input">製品またはメモ</string>
+  <string name="wear_add_as_note">メモとして追加</string>
+  <string name="wear_in_stock">在庫 %1$s</string>
+  <string name="wear_added">追加しました</string>
+  <string name="wear_add_failed">追加されませんでした</string>
+  <string name="wear_offline">接続なし</string>
+  <string name="wear_consumed">消費しました</string>
+  <string name="wear_booking_failed">記録されませんでした</string>
+  <string name="wear_open">開封</string>
+  <string name="wear_tomorrow">明日</string>
+  <string name="wear_cook">調理</string>
+  <string name="wear_step">ステップ %1$d/%2$d</string>
+  <string name="wear_area_off">サーバーでオフになっています</string>
   <string name="userobject_create">%1$s を作成</string>
   <string name="userobject_edit">%1$s を編集</string>
   <string name="objects_delete_userobject">このユーザーオブジェクトを削除しますか？</string>

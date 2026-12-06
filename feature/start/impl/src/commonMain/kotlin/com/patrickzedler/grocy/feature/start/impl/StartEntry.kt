@@ -29,6 +29,7 @@ import com.patrickzedler.grocy.feature.masterdata.api.MasterDataRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserobjectsRoute
 import com.patrickzedler.grocy.feature.recipes.api.MealPlanRoute
 import com.patrickzedler.grocy.feature.recipes.api.RecipesRoute
+import com.patrickzedler.grocy.feature.settings.api.PendingRoute
 import com.patrickzedler.grocy.feature.settings.api.ServerSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListItemRoute
@@ -77,6 +78,7 @@ fun EntryProviderScope<NavKey>.startEntry(
                     layout = dependencies.startLayoutRepository.layout,
                     calendarEvents = dependencies.calendarRepository.events,
                     connection = dependencies.server.map { it?.connection },
+                    pending = dependencies.pendingRepository.overview,
                 )
             },
             sessionsViewModel = viewModel { SessionsViewModel(dependencies.authRepository) },
@@ -120,6 +122,7 @@ fun EntryProviderScope<NavKey>.startEntry(
                 navigator.navigateAll(listOf(SettingsRoute, ServerSettingsRoute))
             },
             onAboutClick = { navigator.navigate(AboutRoute) },
+            onPendingClick = { navigator.navigate(PendingRoute) },
         )
     }
 }

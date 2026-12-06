@@ -1017,8 +1017,50 @@
   <string name="shopping_list_notes_empty">尚無備註</string>
   <string name="shopping_list_status_done">已完成 %1$d</string>
   <string name="shopping_list_status_undone">未完成 %1$d</string>
-  <string name="shopping_list_item_sending">正在傳送到伺服器</string>
-  <string name="shopping_list_item_not_sent">尚未傳送到伺服器，將自動重試</string>
+  <string name="sync_sending">正在傳送到伺服器</string>
+  <string name="sync_not_sent">尚未傳送到伺服器，將自動重試</string>
+  <string name="chores_done_sending">已完成，正在傳送</string>
+  <string name="chores_skipped_sending">已略過，正在傳送</string>
+  <string name="chores_tracked_queued">家務 %1$s 的執行已於 %2$s 記錄，伺服器可連線時傳送</string>
+  <string name="batteries_charged_sending">已充電，正在傳送</string>
+  <string name="batteries_tracked_queued">電池 %1$s 的充電週期已於 %2$s 記錄，伺服器可連線時傳送</string>
+  <string name="pending_title">待傳送的變更</string>
+  <string name="pending_explanation">這些變更是在離線時進行的，伺服器一可連線就會傳送。</string>
+  <string name="pending_rule">如果期間有其他人記錄了某項家務或電池，你的執行不會傳送，以免重複記錄。</string>
+  <string name="pending_send_now">立即傳送</string>
+  <string name="pending_discard_title">捨棄變更？</string>
+  <string name="pending_discard_message">對 %1$s 的變更不會傳送到伺服器，並在此復原。</string>
+  <string name="pending_empty">已全部傳送</string>
+  <string name="pending_chore_done">已執行</string>
+  <string name="pending_chore_undone">已復原執行</string>
+  <string name="pending_battery_charged">已記錄充電週期</string>
+  <string name="pending_battery_undone">已復原充電週期</string>
+  <string name="pending_task_done">已完成</string>
+  <string name="pending_task_undone">重新待辦</string>
+  <string name="pending_meal_plan_done">已標示為完成</string>
+  <string name="pending_meal_plan_undone">已標示為未完成</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="other">已變更 %1$d 個項目</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">已變更備註</string>
+  <string name="pending_unknown_name">不明</string>
+  <string name="pending_discarded_title">未傳送</string>
+  <string name="pending_discarded_by">%1$s 已於 %2$s 記錄，你在 %3$s 的執行未傳送</string>
+  <string name="pending_discarded">已於 %1$s 再次記錄，你在 %2$s 的執行未傳送</string>
+  <string name="pending_dismiss">隱藏</string>
+  <string name="pending_dismiss_all">全部隱藏</string>
+  <plurals name="pending_waiting">
+    <item quantity="other">%1$d 項變更等待連線</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="other">%1$d 次執行未傳送</item>
+  </plurals>
+  <string name="pending_sending_failed">傳送失敗，將自動重試</string>
+  <string name="pending_discarded_message">%1$s 期間已由其他人記錄，你的執行未傳送</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="other">%1$d 次執行未傳送，期間已由其他人記錄</item>
+  </plurals>
+  <string name="pending_show">顯示</string>
   <string name="recipes_title">食譜</string>
   <plurals name="start_recipes_count">
     <item quantity="other">你有 %1$d 個食譜</item>
@@ -1391,6 +1433,45 @@
   <string name="wear_login_connect">連線</string>
   <string name="wear_login_failed">無法連線到伺服器</string>
   <string name="wear_list_empty">購物清單是空的</string>
+  <plurals name="wear_overdue">
+    <item quantity="other">逾期 %1$d 項</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="other">今天 %1$d 項</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="other">即將 %1$d 項</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="other">已過期 %1$d 項</item>
+  </plurals>
+  <string name="wear_nothing_due">沒有到期事項</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="other">今天還剩 %1$d 項</item>
+  </plurals>
+  <string name="wear_meal_plan_done">今天全部完成</string>
+  <string name="wear_due_later">稍後</string>
+  <string name="wear_show_all">顯示全部</string>
+  <string name="wear_chore_done">完成</string>
+  <string name="wear_battery_charged">已充電</string>
+  <string name="wear_undone">已復原</string>
+  <string name="wear_track_failed">未記錄</string>
+  <string name="wear_undo_failed">未復原</string>
+  <string name="wear_no_due_date">無截止日期</string>
+  <string name="wear_show_details">顯示詳細資料</string>
+  <string name="wear_add_input">產品或備註</string>
+  <string name="wear_add_as_note">新增為備註</string>
+  <string name="wear_in_stock">庫存 %1$s</string>
+  <string name="wear_added">已新增</string>
+  <string name="wear_add_failed">未新增</string>
+  <string name="wear_offline">無連線</string>
+  <string name="wear_consumed">已消耗</string>
+  <string name="wear_booking_failed">未記錄</string>
+  <string name="wear_open">開啟</string>
+  <string name="wear_tomorrow">明天</string>
+  <string name="wear_cook">烹飪</string>
+  <string name="wear_step">第 %1$d 步，共 %2$d 步</string>
+  <string name="wear_area_off">已在伺服器上關閉</string>
   <string name="userobject_create">建立 %1$s</string>
   <string name="userobject_edit">編輯 %1$s</string>
   <string name="objects_delete_userobject">確定要刪除此使用者物件嗎？</string>

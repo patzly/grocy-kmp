@@ -16,9 +16,15 @@ list stay in `feature:masterdata`, the chores settings in `feature:settings`.
   without a schedule have no next execution, older servers answer "2999-12-31"), `chores_log`
   (the journal; a download of a date range replaces that range), `chore_details` (`/chores/{id}`,
   what the card shows, per chore) and the logged in user (`server_values`, for "assigned to me" and
-  "Done by"). Tracking, undoing and rescheduling are online only and download what the server
-  computed afterwards (`afterChange`, a failed download never fails the change); nothing about
-  the next execution is computed locally.
+  "Done by"). Tracking and undoing work offline, queued with their time and discarded with a
+  notice when someone else tracked the chore meanwhile (`docs/architecture/database.md`);
+  rescheduling is online only. A chore tracked offline shows "Done, being sent" (or "Skipped,
+  …") in place of its next execution with `SyncIndicator`, no due color, and counts as done;
+  the message says it is sent once the server can be reached; the journal shows queued
+  executions as rows of their own (negative ids, "Undo" forgets them) and queued undos with
+  their sync state. Once the server took a change the app downloads what it computed
+  (`afterChange`, a failed download never fails the change); nothing about the next execution
+  is computed locally.
 - Overview (`ChoresOverviewScreen`, `ChoresOverviewViewModel`, pure `buildChoresOverview`):
   the number of chores below the title. Chips: status with the numbers of Grocy's colored messages
   in its menu ("Due soon" includes what is due today like Grocy's hidden column, and hides with 0

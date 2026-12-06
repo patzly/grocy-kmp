@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">רשימת קניות</string>
   <string name="tile_shopping_list_description">מה נשאר ברשימת הקניות שלך</string>
+  <string name="tile_due_today">להיום</string>
+  <string name="tile_due_today_description">מטלות בית ומשימות באיחור ואלה שמועדן היום</string>
+  <string name="tile_chores">מטלות בית</string>
+  <string name="tile_chores_description">מטלות הבית שהגיע מועדן</string>
+  <string name="tile_tasks">משימות</string>
+  <string name="tile_tasks_description">המשימות שהגיע מועדן</string>
+  <string name="tile_batteries">סוללות</string>
+  <string name="tile_batteries_description">הסוללות שהגיע מועדן</string>
+  <string name="tile_due_products">מוצרים שתוקפם מסתיים</string>
+  <string name="tile_due_products_description">מוצרים שפג תוקפם, באיחור ושתוקפם מסתיים בקרוב</string>
+  <string name="tile_meal_plan">תוכנית ארוחות</string>
+  <string name="tile_meal_plan_description">תוכנית הארוחות של היום</string>
 </resources>

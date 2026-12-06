@@ -10,16 +10,16 @@ import com.patrickzedler.grocy.core.forms.AmountUnit
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormState
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.forms.minimumAmount
 import com.patrickzedler.grocy.core.forms.numberError
-import com.patrickzedler.grocy.core.forms.plainTextToHtml
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.recipes.Recipe
 import com.patrickzedler.grocy.core.model.recipes.RecipeIngredient
 import com.patrickzedler.grocy.core.model.recipes.RecipeNesting
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 import kotlin.math.pow
 import kotlin.math.roundToLong
 

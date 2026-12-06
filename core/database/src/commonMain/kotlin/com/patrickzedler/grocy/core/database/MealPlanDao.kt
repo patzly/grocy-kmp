@@ -25,6 +25,9 @@ interface MealPlanDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertEntry(entry: MealPlanEntryEntity)
 
+    @Query("SELECT * FROM meal_plan WHERE id = :id")
+    suspend fun entry(id: Int): MealPlanEntryEntity?
+
     @Query("DELETE FROM meal_plan WHERE id = :id")
     suspend fun deleteEntry(id: Int)
 

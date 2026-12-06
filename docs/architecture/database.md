@@ -19,7 +19,40 @@ Schema history and the web database driver. Moved from CLAUDE.md.
   AutoMigration; version 12 the tasks (`tasks`; `TaskDao`, `TasksRepository`), an AutoMigration;
   version 13 the batteries overview, journal and cards and the equipment (`batteries_current`,
   `battery_charge_cycles`, `battery_details`, `equipment`; `BatteryDao`, `EquipmentDao`,
-  `BatteriesRepository`, `EquipmentRepository`), an AutoMigration.
+  `BatteriesRepository`, `EquipmentRepository`), an AutoMigration; version 14 the objects of
+  userentities; version 15 the queues of what was done offline to tasks, the meal plan, chores
+  and batteries (`pending_task_done`, `pending_meal_plan_done`, `pending_chore_executions`,
+  `pending_charge_cycles`, `pending_execution_undos`) and the executions discarded because
+  someone else tracked them meanwhile (`discarded_executions`; `PendingDao`), an AutoMigration.
+- Offline changes (CLAUDE.md, "Data and offline behaviour"): every queue is sent by the
+  repository that owns it with `PendingSender` (`core:data` `sync`): when asked (the change
+  itself, `AppGraph` at app start, a refresh), whenever the device gets a network and, while an
+  attempt failed, by itself after `PendingRetry.FIRST_DELAY` (15 s), doubled up to 5 min.
+  `PendingFailures` replays a queue in order: a 4xx drops the entry (the object is gone or
+  refused), offline or a 5xx keeps it and everything after it and marks them `SyncState.FAILED`
+  (in memory, sending again after a restart); an entry is removed only while unchanged. Each
+  repository sends and stores downloads under one mutex, and downloads put what is still
+  queued on top of the server's state.
+- Tasks and meal plan entries store the user's choice at once and replay it; a task already as
+  the user chose on the server is left alone, so someone else's done time stays. Chore
+  executions and battery charge cycles are sent at once when the server can be reached and
+  nothing of that object waits before them (`sendingWhileReachable`), otherwise queued with
+  their time and the last tracked time the device knew (`knownLastTrackedOf`, a second
+  offline execution counts the first). The replay asks the server's last tracked time first
+  (`queuedExecutionReplayOf`): not newer sends it, its own time means an earlier attempt got
+  through (nothing is sent), anything else discards it into `DiscardedExecutionsRepository`
+  for a notice. `track` answers `TrackedExecution.Sent` or `.Queued`; undoing a queued one
+  forgets it, or undoes what it became if it was sent meanwhile. Undos of sent executions are
+  queued too and show as undone in the journal until the server has them.
+- Every queue keeps what it changed before the user's first change (`previous_done`,
+  `previous_description`), so discarding an entry brings that back (`discardPending…`,
+  `cancelQueued`, `cancelQueuedUndo`). `PendingRepository` (`core:data` `sync`) combines every
+  queue, its sync states, the names and `DiscardedExecutionsRepository` into a `PendingOverview`
+  (`pendingOverviewOf`, a list's check offs counted together), kept from app start in the app
+  scope; it sends everything (`sendAll`, each repository's `sendPendingNow`) and discards by
+  `PendingTarget`. Executions tracked offline count as done until sent
+  (`currentNotQueued`, `withoutQueued`): the overviews' counts, the start screen, the
+  notifications and the calendar never show them as due.
 - Android: `BundledSQLiteDriver`, file `grocy.db`. Web: `WebWorkerSQLiteDriver` with the worker
   `core/database/web-worker/worker.js` (npm package `grocy-sqlite-worker` on top of
   `@sqlite.org/sqlite-wasm`, androidx's message protocol). It stores the database in OPFS with

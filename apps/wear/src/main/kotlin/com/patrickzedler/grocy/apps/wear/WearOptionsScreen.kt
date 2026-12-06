@@ -47,10 +47,10 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A setting with several values, a screen of its own. */
-internal enum class WearOption(val route: String) {
-    GROUPING("options/grouping"),
-    STATUS("options/status"),
-    SYNC_INTERVAL("options/interval"),
+internal enum class WearOption {
+    GROUPING,
+    STATUS,
+    SYNC_INTERVAL,
 }
 
 /**

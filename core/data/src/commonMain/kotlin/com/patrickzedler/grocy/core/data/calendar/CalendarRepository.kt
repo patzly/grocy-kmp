@@ -38,8 +38,9 @@ class CalendarRepository(
     /** Every event of the features the server has, by day. */
     val events: Flow<List<CalendarEvent>> = combine(
         combine(masterData.serverConfig, masterData.products, masterData.stock, ::Triple),
-        combine(tasks.tasks, chores.current, masterData.users, ::Triple),
-        combine(batteries.current, masterData.batteries, ::Pair),
+        // Tracked offline has no next execution until the server computed it
+        combine(tasks.tasks, chores.currentNotQueued, masterData.users, ::Triple),
+        combine(batteries.currentNotQueued, masterData.batteries, ::Pair),
         combine(mealPlan.entries, mealPlan.sections, recipes.recipes, ::Triple),
     ) { (config, products, amounts), (taskList, choreList, users), (current, batteryList), meals ->
         val (entries, sections, recipeList) = meals

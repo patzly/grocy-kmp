@@ -13,6 +13,8 @@ import com.patrickzedler.grocy.core.model.batteries.batteryDueStatusOf
 import com.patrickzedler.grocy.core.model.masterdata.Battery
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.sync.QueuedChargeCycle
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 
 /** One row of Grocy's batteries overview. */
@@ -24,6 +26,10 @@ internal data class BatteryRow(
     val userfields: List<Pair<String, String>>,
     /** Their texts by the field's name, what sorting and grouping by them use. */
     val userfieldTexts: Map<String, String> = emptyMap(),
+    /** A charge cycle tracked here and not sent yet: charged until the server has it. */
+    val queued: QueuedChargeCycle? = null,
+    /** Where [queued] stands. */
+    val sync: SyncState? = null,
 )
 
 /** Rows below a group title; [title] is null without grouping and for rows without a value. */
@@ -38,6 +44,9 @@ internal class BatteriesOverviewData(
     val current: List<CurrentBattery>,
     val batteries: List<Battery>,
     val userfields: List<Userfield>,
+    /** The charge cycles tracked here and not sent yet, and where they stand by queue id. */
+    val queued: List<QueuedChargeCycle> = emptyList(),
+    val syncStates: Map<Long, SyncState> = emptyMap(),
 )
 
 /** The columns the server's userfields [hasUserfieldColumns] offer. */
@@ -122,18 +131,24 @@ internal fun buildBatteriesOverview(
     val batteries = data.batteries.associateBy { it.id }
     val columns = data.userfields.filter { it.showAsColumnInTables }
     val sortable = sortableUserfieldColumns(data.userfields)
+    val queued = data.queued.associateBy { it.batteryId }
     val rows = data.current.mapNotNull { current ->
         val battery = batteries[current.batteryId] ?: return@mapNotNull null
+        val waiting = queued[current.batteryId]
         BatteryRow(
             current = current,
             battery = battery,
-            dueStatus = batteryDueStatusOf(current.nextEstimatedChargeTime, now, dueSoonDays),
+            // Charged once the server has it, whose next charge is not known before
+            dueStatus = batteryDueStatusOf(current.nextEstimatedChargeTime, now, dueSoonDays)
+                .takeIf { waiting == null },
             userfields = columns.mapNotNull { field ->
                 userfieldText(field, battery.userfields[field.name])?.let { field.caption to it }
             },
             userfieldTexts = columns.mapNotNull { field ->
                 userfieldText(field, battery.userfields[field.name])?.let { field.name to it }
             }.toMap(),
+            queued = waiting,
+            sync = waiting?.let { data.syncStates[it.queueId] ?: SyncState.SENDING },
         )
     }
     val filtered = rows.filter { row ->

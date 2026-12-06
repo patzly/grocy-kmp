@@ -2,6 +2,10 @@ package com.patrickzedler.grocy.core.data.shoppinglist
 
 import androidx.room3.withWriteTransaction
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.data.sync.PendingFailures
+import com.patrickzedler.grocy.core.data.sync.PendingRetry
+import com.patrickzedler.grocy.core.data.sync.PendingSender
+import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingShoppingListDoneEntity
 import com.patrickzedler.grocy.core.database.PendingShoppingListNotesEntity
@@ -13,31 +17,24 @@ import com.patrickzedler.grocy.core.model.notifications.ShoppingListChanges
 import com.patrickzedler.grocy.core.model.notifications.shoppingListChangesOf
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSummary
 import com.patrickzedler.grocy.core.model.shoppinglist.shoppingListSummaryOf
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.GrocyApiException
-import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -54,7 +51,7 @@ import kotlinx.coroutines.sync.withLock
  * @param connection the logged in server, null after a logout.
  * @param networkAvailable emits whenever the device gets a network, which sends the queue.
  * @param firstRetryDelay how long a check off that failed waits for the next attempt, doubled
- *   up to [MAX_RETRY_DELAY] while it keeps failing; null never retries by itself.
+ *   up to [PendingRetry.MAX_DELAY] while it keeps failing; null never retries by itself.
  */
 class ShoppingListRepository(
     private val api: GrocyApi,
@@ -62,7 +59,7 @@ class ShoppingListRepository(
     private val scope: CoroutineScope,
     private val connection: suspend () -> ServerConnection?,
     networkAvailable: Flow<Unit> = emptyFlow(),
-    firstRetryDelay: Duration? = FIRST_RETRY_DELAY,
+    firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
 ) {
 
     private val dao = database.shoppingListDao()
@@ -81,36 +78,18 @@ class ShoppingListRepository(
         dao.observeItems().map { list -> list.map { it.toModel() } }
 
     // Items whose queued check off could not be sent the last time it was tried
-    private val failedItemIds = MutableStateFlow(emptySet<Int>())
+    private val failedItems = PendingFailures<Int>()
 
     // Lists whose queued notes could not be sent the last time they were tried
-    private val failedListIds = MutableStateFlow(emptySet<Int>())
+    private val failedLists = PendingFailures<Int>()
 
     /** The items whose check off the server has not taken yet, by id. */
-    val syncStates: Flow<Map<Int, ShoppingListItemSync>> =
-        combine(dao.observePendingDone(), failedItemIds) { pending, failed ->
-            pending.associate { entry ->
-                val state = if (entry.itemId in failed) {
-                    ShoppingListItemSync.FAILED
-                } else {
-                    ShoppingListItemSync.SENDING
-                }
-                entry.itemId to state
-            }
-        }
+    val syncStates: Flow<Map<Int, SyncState>> =
+        failedItems.states(dao.observePendingDone().map { list -> list.map { it.itemId } })
 
     /** The lists whose notes the server has not taken yet, by id. */
-    val notesSyncStates: Flow<Map<Int, ShoppingListItemSync>> =
-        combine(dao.observePendingNotes(), failedListIds) { pending, failed ->
-            pending.associate { entry ->
-                val state = if (entry.listId in failed) {
-                    ShoppingListItemSync.FAILED
-                } else {
-                    ShoppingListItemSync.SENDING
-                }
-                entry.listId to state
-            }
-        }
+    val notesSyncStates: Flow<Map<Int, SyncState>> =
+        failedLists.states(dao.observePendingNotes().map { list -> list.map { it.listId } })
 
     /** How many items each list has and how many are not done, e.g. for the start screen. */
     val summary: Flow<ShoppingListSummary> = combine(lists, items, ::shoppingListSummaryOf)
@@ -136,25 +115,18 @@ class ShoppingListRepository(
      */
     val selectedListId: StateFlow<Int?> = mutableSelectedListId.asStateFlow()
 
-    init {
-        scope.launch { networkAvailable.collect { sendPendingInBackground() } }
-        // Also where the network stays but the server was down, ever less often
-        if (firstRetryDelay != null) {
-            scope.launch { retryWhileFailing(firstRetryDelay) }
-        }
-    }
-
-    private suspend fun retryWhileFailing(firstDelay: Duration) {
-        combine(failedItemIds, failedListIds) { items, lists ->
-            items.isNotEmpty() || lists.isNotEmpty()
-        }.distinctUntilChanged().collectLatest { failing ->
-            var wait = firstDelay
-            while (failing) {
-                delay(wait)
-                sendPendingInBackground()
-                wait = (wait * 2).coerceAtMost(MAX_RETRY_DELAY)
-            }
-        }
+    private val sender = PendingSender(
+        scope = scope,
+        networkAvailable = networkAvailable,
+        firstRetryDelay = firstRetryDelay,
+        failing = combine(failedItems.isFailing, failedLists.isFailing) { items, lists ->
+            items || lists
+        },
+    ) {
+        val sent = mutex.withLock { sendPending(requireConnection()) }
+        // What others changed meanwhile shows too, notes as Grocy cleaned them up
+        if (sent.notes) refreshLists()
+        if (sent.doneItems || sent.notes) refreshItems()
     }
 
     fun selectList(listId: Int) {
@@ -212,11 +184,14 @@ class ShoppingListRepository(
      */
     suspend fun setDone(itemId: Int, done: Boolean) {
         database.withWriteTransaction {
+            // What the server has is what the item was before the first change queued
+            val previous = dao.pendingDoneOf(itemId)?.previousDone
+                ?: dao.observeItem(itemId).first()?.done
             dao.setItemDone(itemId, done)
-            dao.upsertPendingDone(PendingShoppingListDoneEntity(itemId, done))
+            dao.upsertPendingDone(PendingShoppingListDoneEntity(itemId, done, previous))
         }
         // A new choice is being sent, whatever happened to the last one
-        failedItemIds.update { it - itemId }
+        failedItems.clear(itemId)
         sendPendingInBackground()
     }
 
@@ -226,11 +201,43 @@ class ShoppingListRepository(
      */
     suspend fun saveNotes(listId: Int, html: String) {
         database.withWriteTransaction {
+            val previous = dao.pendingNotesOf(listId)?.previousDescription
+                ?: dao.observeList(listId).first()?.description
             dao.setListDescription(listId, html)
-            dao.upsertPendingNotes(PendingShoppingListNotesEntity(listId, html))
+            dao.upsertPendingNotes(PendingShoppingListNotesEntity(listId, html, previous))
         }
-        failedListIds.update { it - listId }
+        failedLists.clear(listId)
         sendPendingInBackground()
+    }
+
+    /**
+     * Forgets the check offs of list [listId] that were not sent yet; its items are as before
+     * the user's first change again, what the server has.
+     */
+    suspend fun discardPendingDone(listId: Int) {
+        val discarded = mutex.withLock {
+            database.withWriteTransaction {
+                val items = dao.observeItems().first().filter { it.listId == listId }
+                    .associateBy { it.id }
+                dao.pendingDone().filter { it.itemId in items }.onEach { pending ->
+                    dao.setItemDone(pending.itemId, pending.previousDone ?: !pending.done)
+                    dao.deletePendingDoneOf(pending.itemId)
+                }
+            }
+        }
+        discarded.forEach { failedItems.clear(it.itemId) }
+    }
+
+    /** Forgets the notes of list [listId] that were not sent yet, they are as before again. */
+    suspend fun discardPendingNotes(listId: Int) {
+        mutex.withLock {
+            database.withWriteTransaction {
+                val pending = dao.pendingNotesOf(listId) ?: return@withWriteTransaction
+                pending.previousDescription?.let { dao.setListDescription(listId, it) }
+                dao.deletePendingNotesOf(listId)
+            }
+        }
+        failedLists.clear(listId)
     }
 
     /**
@@ -238,14 +245,12 @@ class ShoppingListRepository(
      * wait.
      */
     fun sendPendingInBackground() {
-        scope.launch {
-            ignoringServerErrors {
-                val sent = mutex.withLock { sendPending(requireConnection()) }
-                // What others changed meanwhile shows too, notes as Grocy cleaned them up
-                if (sent.notes) refreshLists()
-                if (sent.doneItems || sent.notes) refreshItems()
-            }
-        }
+        sender.sendInBackground()
+    }
+
+    /** Sends what was queued and returns once that is done or failed, e.g. "Send now". */
+    suspend fun sendPendingNow() {
+        sender.sendNow()
     }
 
     /** Sends the queued check offs, then the queued notes. */
@@ -260,48 +265,25 @@ class ShoppingListRepository(
      * done state the user chose; an item that is gone (Grocy refuses it) drops its check off.
      * Returns whether anything was sent.
      */
-    private suspend fun sendPendingDone(connection: ServerConnection): Boolean {
-        val pending = dao.pendingDone()
-        for ((index, entry) in pending.withIndex()) {
-            try {
-                api.setShoppingListItemDone(connection, entry.itemId, entry.done)
-            } catch (e: GrocyApiException) {
-                // Rejected for good, e.g. removed by someone else; the server may recover
-                if (e !is GrocyApiException.HttpError || e.statusCode >= HTTP_SERVER_ERROR) {
-                    failedItemIds.update { failed ->
-                        failed + pending.drop(index).map { it.itemId }
-                    }
-                    throw e
-                }
-            }
-            dao.deletePendingDone(entry.itemId, entry.done)
-            failedItemIds.update { it - entry.itemId }
-        }
-        return pending.isNotEmpty()
-    }
+    private suspend fun sendPendingDone(connection: ServerConnection): Boolean =
+        failedItems.replay(
+            pending = dao.pendingDone(),
+            key = { it.itemId },
+            send = { api.setShoppingListItemDone(connection, it.itemId, it.done) },
+            remove = { dao.deletePendingDone(it.itemId, it.done) },
+        )
 
     /**
      * Replays the user's own notes: each list gets the notes the user wrote last; a list that is
      * gone (Grocy refuses it) drops them. Returns whether anything was sent.
      */
-    private suspend fun sendPendingNotes(connection: ServerConnection): Boolean {
-        val pending = dao.pendingNotes()
-        for ((index, entry) in pending.withIndex()) {
-            try {
-                api.saveShoppingListDescription(connection, entry.listId, entry.description)
-            } catch (e: GrocyApiException) {
-                if (e !is GrocyApiException.HttpError || e.statusCode >= HTTP_SERVER_ERROR) {
-                    failedListIds.update { failed ->
-                        failed + pending.drop(index).map { it.listId }
-                    }
-                    throw e
-                }
-            }
-            dao.deletePendingNotes(entry.listId, entry.description)
-            failedListIds.update { it - entry.listId }
-        }
-        return pending.isNotEmpty()
-    }
+    private suspend fun sendPendingNotes(connection: ServerConnection): Boolean =
+        failedLists.replay(
+            pending = dao.pendingNotes(),
+            key = { it.listId },
+            send = { api.saveShoppingListDescription(connection, it.listId, it.description) },
+            remove = { dao.deletePendingNotes(it.listId, it.description) },
+        )
 
     /** Downloads the lists again, e.g. after notes were sent. */
     private suspend fun refreshLists(): Unit = mutex.withLock {
@@ -390,7 +372,7 @@ class ShoppingListRepository(
             dao.deleteItem(itemId)
             dao.deletePendingDoneOf(itemId)
         }
-        failedItemIds.update { it - itemId }
+        failedItems.clear(itemId)
     }
 
     /**
@@ -460,7 +442,7 @@ class ShoppingListRepository(
             dao.deleteItemsOfList(listId)
             dao.deletePendingNotesOf(listId)
         }
-        failedListIds.update { it - listId }
+        failedLists.clear(listId)
     }
 
     /** Prints the list on the server's thermal printer. */
@@ -483,25 +465,8 @@ class ShoppingListRepository(
         private const val ITEMS_DOWNLOADED = "shopping_list_items_downloaded"
         /** Grocy's entity of the lists, e.g. of their userfields. */
         const val SHOPPING_LISTS = "shopping_lists"
-
-        private const val HTTP_SERVER_ERROR = 500
-
-        // Retries of changes that failed while the device kept its network
-        val FIRST_RETRY_DELAY = 15.seconds
-        val MAX_RETRY_DELAY = 5.minutes
     }
 
     /** What a replay sent, so only that is downloaded again. */
     private data class SentChanges(val doneItems: Boolean, val notes: Boolean)
-}
-
-/** Runs [block]; a server that cannot be reached or refuses leaves things for later. */
-private suspend fun ignoringServerErrors(block: suspend () -> Unit) {
-    try {
-        block()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: GrocyApiException) {
-        // The next refresh or change tries again
-    }
 }

@@ -15,6 +15,7 @@ import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.SettingsStore
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
+import com.patrickzedler.grocy.core.data.sync.PendingRepository
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 
 interface SettingsDependencies {
@@ -55,6 +56,9 @@ interface SettingsDependencies {
 
     /** How the user arranged the start screen, read at app start. */
     val startLayoutRepository: StartLayoutRepository
+
+    /** What was done offline and waits to be sent, and the executions discarded meanwhile. */
+    val pendingRepository: PendingRepository
 
     /** After the configuration or the network settings changed, so everything uses them. */
     fun restartApp()

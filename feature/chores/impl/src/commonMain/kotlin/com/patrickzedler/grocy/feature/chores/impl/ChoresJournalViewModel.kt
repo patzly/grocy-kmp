@@ -17,7 +17,6 @@ import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.User
-import com.patrickzedler.grocy.core.model.chores.ChoreExecution
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalField
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalGrouping
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalOptions
@@ -101,13 +100,26 @@ internal class ChoresJournalViewModel(
         ::JournalData,
     )
 
-    val state: StateFlow<ChoresJournalUiState?> = combine(
+    private val queue = combine(
+        chores.queuedExecutions,
+        chores.syncStates,
+        chores.undoSyncStates,
+        ::ChoresJournalQueue,
+    )
+
+    private val executions = combine(
         since.flatMapLatest { chores.executions(it) },
+        queue,
+        ::Pair,
+    )
+
+    val state: StateFlow<ChoresJournalUiState?> = combine(
+        executions,
         data,
         filter,
         query,
         optionsRepository.options.filterNotNull(),
-    ) { executions: List<ChoreExecution>, journal, current, search, options ->
+    ) { (executions, queue), journal, current, search, options ->
         val available = availableChoresJournalFields(
             config = journal.config,
             hasUserfieldColumns = journal.userfields.any { it.showAsColumnInTables },
@@ -126,6 +138,7 @@ internal class ChoresJournalViewModel(
                 query = search,
                 sort = sort,
                 grouping = grouping,
+                queue = queue,
             ),
             chores = journal.chores.filter { it.active || it.id == current.choreId }
                 .sortedBy { it.name.lowercase() },
@@ -185,12 +198,19 @@ internal class ChoresJournalViewModel(
         searchState.clearText()
     }
 
-    /** Grocy's "Undo chore execution". */
-    fun undo(execution: ChoreExecution) {
+    /** Grocy's "Undo chore execution"; one not sent yet is just not sent. */
+    fun undo(item: ChoresJournalItem) {
+        val execution = item.execution
         if (isUndoing || execution.undone) return
         isUndoing = true
         viewModelScope.launch {
-            val error = changeErrorOf { chores.undo(execution.id, execution.choreId) }
+            val error = changeErrorOf {
+                if (item.queueId != null) {
+                    chores.cancelQueued(item.queueId)
+                } else {
+                    chores.undo(execution.id, execution.choreId)
+                }
+            }
             isUndoing = false
             eventChannel.send(
                 if (error == null) ChoresJournalEvent.Undone else ChoresJournalEvent.Failed(error),

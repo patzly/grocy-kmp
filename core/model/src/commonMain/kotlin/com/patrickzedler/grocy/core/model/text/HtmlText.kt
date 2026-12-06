@@ -1,4 +1,4 @@
-package com.patrickzedler.grocy.core.forms
+package com.patrickzedler.grocy.core.model.text
 
 /** Grocy keeps descriptions as HTML; the form edits them as plain text. */
 fun htmlToPlainText(html: String): String {

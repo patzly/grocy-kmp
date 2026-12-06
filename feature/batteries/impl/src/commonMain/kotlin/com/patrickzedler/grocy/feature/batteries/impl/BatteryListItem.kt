@@ -5,6 +5,7 @@ package com.patrickzedler.grocy.feature.batteries.impl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -12,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -21,20 +23,22 @@ import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.ItemButton
 import com.patrickzedler.grocy.core.forms.ItemButtons
 import com.patrickzedler.grocy.core.forms.ListDetailItem
-import com.patrickzedler.grocy.core.forms.dateTimeWithRelative
 import com.patrickzedler.grocy.core.forms.labelled
-import com.patrickzedler.grocy.core.forms.relativeDateTimeLabel
 import com.patrickzedler.grocy.core.model.batteries.BatteriesOverviewField
 import com.patrickzedler.grocy.core.model.batteries.BatteryDueStatus
 import com.patrickzedler.grocy.core.model.masterdata.Battery
+import com.patrickzedler.grocy.core.model.text.dateTimeWithRelative
+import com.patrickzedler.grocy.core.model.text.relativeDateTimeLabel
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.batteries_charged_sending
 import com.patrickzedler.grocy.core.resources.batteries_last_charged
 import com.patrickzedler.grocy.core.resources.batteries_next_charge
 import com.patrickzedler.grocy.core.resources.batteries_track
@@ -50,6 +54,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_build
 import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
 import com.patrickzedler.grocy.core.resources.ic_rounded_event
 import com.patrickzedler.grocy.core.resources.ic_rounded_history
+import com.patrickzedler.grocy.core.resources.ic_rounded_sync
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -124,7 +129,11 @@ internal fun BatteryListItem(
                 )
             },
         ) {
-            Text(battery.name)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(battery.name, Modifier.weight(1f, fill = false))
+                // Tracked offline and not sent yet
+                SyncIndicator(row.sync)
+            }
         }
     }
 }
@@ -198,7 +207,15 @@ private fun batteryChips(row: BatteryRow, style: BatteryRowStyle): List<FieldChi
                     icon = Res.drawable.ic_rounded_history,
                 )
             }
-            BatteriesOverviewField.NEXT_CHARGE ->
+            // The server computes the next one once it has the charge cycle tracked here
+            BatteriesOverviewField.NEXT_CHARGE -> if (row.queued != null) {
+                val text = stringResource(Res.string.batteries_charged_sending)
+                chips += FieldChip(
+                    text = text,
+                    description = labelled(stringResource(Res.string.batteries_next_charge), text),
+                    icon = Res.drawable.ic_rounded_sync,
+                )
+            } else {
                 row.current.nextEstimatedChargeTime?.let { next ->
                     chips += FieldChip(
                         text = relativeDateTimeLabel(next, today),
@@ -210,6 +227,7 @@ private fun batteryChips(row: BatteryRow, style: BatteryRowStyle): List<FieldChi
                         status = row.dueStatus?.let { statusColor(it, colors) },
                     )
                 }
+            }
             BatteriesOverviewField.USERFIELDS -> row.userfields.forEach { (caption, value) ->
                 chips += FieldChip(
                     text = value,

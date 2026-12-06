@@ -40,19 +40,23 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         connection = connection,
     )
 
+    // What was done offline is sent on the test dispatcher too, so advanceUntilIdle finishes it;
+    // retries would keep it from ever being idle while offline
+    private val sendingScope = CoroutineScope(dispatcher)
+
     val mealPlanRepository = MealPlanRepository(
         api = server.api,
         database = database,
+        scope = sendingScope,
         connection = connection,
         recipes = recipesRepository,
+        firstRetryDelay = null,
     )
 
-    // Check offs are sent on the test dispatcher too, so advanceUntilIdle finishes them; retries
-    // would keep it from ever being idle while offline
     val shoppingListRepository = ShoppingListRepository(
         api = server.api,
         database = database,
-        scope = CoroutineScope(dispatcher),
+        scope = sendingScope,
         connection = connection,
         firstRetryDelay = null,
     )
@@ -60,19 +64,25 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
     val choresRepository = ChoresRepository(
         api = server.api,
         database = database,
+        scope = sendingScope,
         connection = connection,
+        firstRetryDelay = null,
     )
 
     val tasksRepository = TasksRepository(
         api = server.api,
         database = database,
+        scope = sendingScope,
         connection = connection,
+        firstRetryDelay = null,
     )
 
     val batteriesRepository = BatteriesRepository(
         api = server.api,
         database = database,
+        scope = sendingScope,
         connection = connection,
+        firstRetryDelay = null,
     )
 
     val equipmentRepository = EquipmentRepository(

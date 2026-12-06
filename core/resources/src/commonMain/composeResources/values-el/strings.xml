@@ -1046,8 +1046,54 @@
   <string name="shopping_list_notes_empty">Δεν υπάρχουν ακόμη σημειώσεις</string>
   <string name="shopping_list_status_done">%1$d ολοκληρωμένα</string>
   <string name="shopping_list_status_undone">%1$d μη ολοκληρωμένα</string>
-  <string name="shopping_list_item_sending">Αποστέλλεται στον διακομιστή</string>
-  <string name="shopping_list_item_not_sent">Δεν έχει σταλεί ακόμη στον διακομιστή, θα γίνει αυτόματα νέα προσπάθεια</string>
+  <string name="sync_sending">Αποστέλλεται στον διακομιστή</string>
+  <string name="sync_not_sent">Δεν έχει σταλεί ακόμη στον διακομιστή, θα γίνει αυτόματα νέα προσπάθεια</string>
+  <string name="chores_done_sending">Έγινε, αποστέλλεται</string>
+  <string name="chores_skipped_sending">Παραλείφθηκε, αποστέλλεται</string>
+  <string name="chores_tracked_queued">Η εκτέλεση της δουλειάς %1$s καταγράφηκε στις %2$s, θα σταλεί μόλις ο διακομιστής είναι προσβάσιμος</string>
+  <string name="batteries_charged_sending">Φορτίστηκε, αποστέλλεται</string>
+  <string name="batteries_tracked_queued">Ο κύκλος φόρτισης της μπαταρίας %1$s καταγράφηκε στις %2$s, θα σταλεί μόλις ο διακομιστής είναι προσβάσιμος</string>
+  <string name="pending_title">Εκκρεμείς αλλαγές</string>
+  <string name="pending_explanation">Αυτές οι αλλαγές έγιναν εκτός σύνδεσης και θα σταλούν μόλις ο διακομιστής είναι προσβάσιμος.</string>
+  <string name="pending_rule">Αν κάποιος άλλος κατέγραψε στο μεταξύ μια δουλειά ή μπαταρία, η δική σου εκτέλεση δεν στέλνεται, ώστε τίποτα να μην καταγραφεί δύο φορές.</string>
+  <string name="pending_send_now">Αποστολή τώρα</string>
+  <string name="pending_discard_title">Απόρριψη αλλαγής;</string>
+  <string name="pending_discard_message">Η αλλαγή στο %1$s δεν θα σταλεί στον διακομιστή και αναιρείται εδώ.</string>
+  <string name="pending_empty">Όλα στάλθηκαν</string>
+  <string name="pending_chore_done">Εκτελέστηκε</string>
+  <string name="pending_chore_undone">Η εκτέλεση αναιρέθηκε</string>
+  <string name="pending_battery_charged">Ο κύκλος φόρτισης καταγράφηκε</string>
+  <string name="pending_battery_undone">Ο κύκλος φόρτισης αναιρέθηκε</string>
+  <string name="pending_task_done">Ολοκληρώθηκε</string>
+  <string name="pending_task_undone">Ξανά προς υλοποίηση</string>
+  <string name="pending_meal_plan_done">Σημειώθηκε ως ολοκληρωμένο</string>
+  <string name="pending_meal_plan_undone">Σημειώθηκε ως μη ολοκληρωμένο</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d αντικείμενο άλλαξε</item>
+    <item quantity="other">%1$d αντικείμενα άλλαξαν</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Οι σημειώσεις άλλαξαν</string>
+  <string name="pending_unknown_name">Άγνωστο</string>
+  <string name="pending_discarded_title">Δεν στάλθηκε</string>
+  <string name="pending_discarded_by">Ο/Η %1$s το κατέγραψε στις %2$s, η δική σου από %3$s δεν στάλθηκε</string>
+  <string name="pending_discarded">Καταγράφηκε ξανά στις %1$s, η δική σου από %2$s δεν στάλθηκε</string>
+  <string name="pending_dismiss">Απόκρυψη</string>
+  <string name="pending_dismiss_all">Απόκρυψη όλων</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d αλλαγή περιμένει σύνδεση</item>
+    <item quantity="other">%1$d αλλαγές περιμένουν σύνδεση</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d εκτέλεση δεν στάλθηκε</item>
+    <item quantity="other">%1$d εκτελέσεις δεν στάλθηκαν</item>
+  </plurals>
+  <string name="pending_sending_failed">Η αποστολή απέτυχε, θα δοκιμαστεί ξανά αυτόματα</string>
+  <string name="pending_discarded_message">Το %1$s καταγράφηκε στο μεταξύ από κάποιον άλλο, η δική σου εκτέλεση δεν στάλθηκε</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d εκτέλεση δεν στάλθηκε, κάποιος άλλος την κατέγραψε στο μεταξύ</item>
+    <item quantity="other">%1$d εκτελέσεις δεν στάλθηκαν, άλλοι τις κατέγραψαν στο μεταξύ</item>
+  </plurals>
+  <string name="pending_show">Εμφάνιση</string>
   <string name="recipes_title">Συνταγές</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Έχετε %1$d συνταγή</item>
@@ -1443,6 +1489,50 @@
   <string name="wear_login_connect">Σύνδεση</string>
   <string name="wear_login_failed">Δεν ήταν δυνατή η σύνδεση στον διακομιστή</string>
   <string name="wear_list_empty">Η λίστα αγορών είναι κενή</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d εκπρόθεσμο</item>
+    <item quantity="other">%1$d εκπρόθεσμα</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d σήμερα</item>
+    <item quantity="other">%1$d σήμερα</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d σύντομα</item>
+    <item quantity="other">%1$d σύντομα</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d ληγμένο</item>
+    <item quantity="other">%1$d ληγμένα</item>
+  </plurals>
+  <string name="wear_nothing_due">Τίποτα εκκρεμές</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Απομένει %1$d για σήμερα</item>
+    <item quantity="other">Απομένουν %1$d για σήμερα</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Όλα έγιναν για σήμερα</string>
+  <string name="wear_due_later">Αργότερα</string>
+  <string name="wear_show_all">Εμφάνιση όλων</string>
+  <string name="wear_chore_done">Έγινε</string>
+  <string name="wear_battery_charged">Φορτίστηκε</string>
+  <string name="wear_undone">Αναιρέθηκε</string>
+  <string name="wear_track_failed">Δεν καταχωρίστηκε</string>
+  <string name="wear_undo_failed">Δεν αναιρέθηκε</string>
+  <string name="wear_no_due_date">Χωρίς ημερομηνία λήξης</string>
+  <string name="wear_show_details">Εμφάνιση λεπτομερειών</string>
+  <string name="wear_add_input">Προϊόν ή σημείωση</string>
+  <string name="wear_add_as_note">Προσθήκη ως σημείωση</string>
+  <string name="wear_in_stock">%1$s σε απόθεμα</string>
+  <string name="wear_added">Προστέθηκε</string>
+  <string name="wear_add_failed">Δεν προστέθηκε</string>
+  <string name="wear_offline">Χωρίς σύνδεση</string>
+  <string name="wear_consumed">Καταναλώθηκε</string>
+  <string name="wear_booking_failed">Δεν καταχωρήθηκε</string>
+  <string name="wear_open">Άνοιγμα</string>
+  <string name="wear_tomorrow">Αύριο</string>
+  <string name="wear_cook">Μαγείρεμα</string>
+  <string name="wear_step">Βήμα %1$d από %2$d</string>
+  <string name="wear_area_off">Απενεργοποιημένο στον διακομιστή</string>
   <string name="userobject_create">Δημιουργία %1$s</string>
   <string name="userobject_edit">Επεξεργασία %1$s</string>
   <string name="objects_delete_userobject">Θέλετε σίγουρα να διαγράψετε αυτό το αντικείμενο χρήστη;</string>

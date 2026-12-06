@@ -1046,8 +1046,54 @@
   <string name="shopping_list_notes_empty">Ingen notater ennå</string>
   <string name="shopping_list_status_done">%1$d fullført</string>
   <string name="shopping_list_status_undone">%1$d ikke fullført</string>
-  <string name="shopping_list_item_sending">Sendes til serveren</string>
-  <string name="shopping_list_item_not_sent">Ikke sendt til serveren ennå, prøver igjen automatisk</string>
+  <string name="sync_sending">Sendes til serveren</string>
+  <string name="sync_not_sent">Ikke sendt til serveren ennå, prøver igjen automatisk</string>
+  <string name="chores_done_sending">Gjort, sendes</string>
+  <string name="chores_skipped_sending">Hoppet over, sendes</string>
+  <string name="chores_tracked_queued">Utførelse av gjøremålet %1$s registrert %2$s, sendes når serveren kan nås</string>
+  <string name="batteries_charged_sending">Ladet, sendes</string>
+  <string name="batteries_tracked_queued">Ladesyklus for batteriet %1$s registrert %2$s, sendes når serveren kan nås</string>
+  <string name="pending_title">Ventende endringer</string>
+  <string name="pending_explanation">Disse endringene ble gjort uten nett og sendes så snart serveren kan nås.</string>
+  <string name="pending_rule">Hvis noen andre har registrert et gjøremål eller et batteri i mellomtiden, sendes ikke din utførelse, slik at ingenting registreres to ganger.</string>
+  <string name="pending_send_now">Send nå</string>
+  <string name="pending_discard_title">Forkaste endringen?</string>
+  <string name="pending_discard_message">Endringen av %1$s sendes ikke til serveren og tas tilbake her.</string>
+  <string name="pending_empty">Alt er sendt</string>
+  <string name="pending_chore_done">Utført</string>
+  <string name="pending_chore_undone">Utførelse angret</string>
+  <string name="pending_battery_charged">Ladesyklus registrert</string>
+  <string name="pending_battery_undone">Ladesyklus angret</string>
+  <string name="pending_task_done">Fullført</string>
+  <string name="pending_task_undone">Å gjøre igjen</string>
+  <string name="pending_meal_plan_done">Merket som gjort</string>
+  <string name="pending_meal_plan_undone">Merket som ikke gjort</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d vare endret</item>
+    <item quantity="other">%1$d varer endret</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Notater endret</string>
+  <string name="pending_unknown_name">Ukjent</string>
+  <string name="pending_discarded_title">Ikke sendt</string>
+  <string name="pending_discarded_by">%1$s registrerte det %2$s, din fra %3$s ble ikke sendt</string>
+  <string name="pending_discarded">Registrert igjen %1$s, din fra %2$s ble ikke sendt</string>
+  <string name="pending_dismiss">Skjul</string>
+  <string name="pending_dismiss_all">Skjul alle</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d endring venter på tilkobling</item>
+    <item quantity="other">%1$d endringer venter på tilkobling</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d utførelse ikke sendt</item>
+    <item quantity="other">%1$d utførelser ikke sendt</item>
+  </plurals>
+  <string name="pending_sending_failed">Sending mislyktes, prøver igjen automatisk</string>
+  <string name="pending_discarded_message">%1$s ble registrert av noen andre i mellomtiden, din ble ikke sendt</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d utførelse ble ikke sendt, noen andre registrerte den i mellomtiden</item>
+    <item quantity="other">%1$d utførelser ble ikke sendt, andre registrerte dem i mellomtiden</item>
+  </plurals>
+  <string name="pending_show">Vis</string>
   <string name="recipes_title">Oppskrifter</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Du har %1$d oppskrift</item>
@@ -1443,6 +1489,50 @@
   <string name="wear_login_connect">Koble til</string>
   <string name="wear_login_failed">Kunne ikke koble til serveren</string>
   <string name="wear_list_empty">Handlelisten er tom</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d forfalt</item>
+    <item quantity="other">%1$d forfalt</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d i dag</item>
+    <item quantity="other">%1$d i dag</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d snart</item>
+    <item quantity="other">%1$d snart</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d utløpt</item>
+    <item quantity="other">%1$d utløpt</item>
+  </plurals>
+  <string name="wear_nothing_due">Ingenting forfaller</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">%1$d igjen i dag</item>
+    <item quantity="other">%1$d igjen i dag</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Alt er gjort for i dag</string>
+  <string name="wear_due_later">Senere</string>
+  <string name="wear_show_all">Vis alle</string>
+  <string name="wear_chore_done">Utført</string>
+  <string name="wear_battery_charged">Ladet</string>
+  <string name="wear_undone">Angret</string>
+  <string name="wear_track_failed">Ikke registrert</string>
+  <string name="wear_undo_failed">Ikke angret</string>
+  <string name="wear_no_due_date">Uten forfallsdato</string>
+  <string name="wear_show_details">Vis detaljer</string>
+  <string name="wear_add_input">Produkt eller notat</string>
+  <string name="wear_add_as_note">Legg til som notat</string>
+  <string name="wear_in_stock">%1$s på lager</string>
+  <string name="wear_added">Lagt til</string>
+  <string name="wear_add_failed">Ikke lagt til</string>
+  <string name="wear_offline">Ingen tilkobling</string>
+  <string name="wear_consumed">Forbrukt</string>
+  <string name="wear_booking_failed">Ikke bokført</string>
+  <string name="wear_open">Åpne</string>
+  <string name="wear_tomorrow">I morgen</string>
+  <string name="wear_cook">Lag mat</string>
+  <string name="wear_step">Trinn %1$d av %2$d</string>
+  <string name="wear_area_off">Slått av på serveren</string>
   <string name="userobject_create">Opprett %1$s</string>
   <string name="userobject_edit">Rediger %1$s</string>
   <string name="objects_delete_userobject">Er du sikker på at du vil slette dette brukerobjektet?</string>

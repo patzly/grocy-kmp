@@ -1046,8 +1046,54 @@
   <string name="shopping_list_notes_empty">Märkmeid veel pole</string>
   <string name="shopping_list_status_done">%1$d tehtud</string>
   <string name="shopping_list_status_undone">%1$d tegemata</string>
-  <string name="shopping_list_item_sending">Saadetakse serverisse</string>
-  <string name="shopping_list_item_not_sent">Serverisse veel saatmata, proovitakse automaatselt uuesti</string>
+  <string name="sync_sending">Saadetakse serverisse</string>
+  <string name="sync_not_sent">Serverisse veel saatmata, proovitakse automaatselt uuesti</string>
+  <string name="chores_done_sending">Tehtud, saadetakse</string>
+  <string name="chores_skipped_sending">Vahele jäetud, saadetakse</string>
+  <string name="chores_tracked_queued">Majapidamistöö %1$s tegemine registreeritud %2$s, saadetakse, kui server on kättesaadav</string>
+  <string name="batteries_charged_sending">Laetud, saadetakse</string>
+  <string name="batteries_tracked_queued">Patarei %1$s laadimistsükkel registreeritud %2$s, saadetakse, kui server on kättesaadav</string>
+  <string name="pending_title">Ootel muudatused</string>
+  <string name="pending_explanation">Need muudatused tehti võrguühenduseta ja saadetakse kohe, kui server on kättesaadav.</string>
+  <string name="pending_rule">Kui keegi teine on vahepeal majapidamistöö või patarei registreerinud, sinu tegemist ei saadeta, et midagi kaks korda ei registreeritaks.</string>
+  <string name="pending_send_now">Saada kohe</string>
+  <string name="pending_discard_title">Kas loobuda muudatusest?</string>
+  <string name="pending_discard_message">Muudatust üksusel %1$s ei saadeta serverisse ja see võetakse siin tagasi.</string>
+  <string name="pending_empty">Kõik saadetud</string>
+  <string name="pending_chore_done">Tehtud</string>
+  <string name="pending_chore_undone">Tegemine tühistatud</string>
+  <string name="pending_battery_charged">Laadimistsükkel registreeritud</string>
+  <string name="pending_battery_undone">Laadimistsükkel tühistatud</string>
+  <string name="pending_task_done">Lõpetatud</string>
+  <string name="pending_task_undone">Taas tegemata</string>
+  <string name="pending_meal_plan_done">Märgitud tehtuks</string>
+  <string name="pending_meal_plan_undone">Märgitud tegemata</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d kirje muudetud</item>
+    <item quantity="other">%1$d kirjet muudetud</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Märkmed muudetud</string>
+  <string name="pending_unknown_name">Tundmatu</string>
+  <string name="pending_discarded_title">Saatmata</string>
+  <string name="pending_discarded_by">%1$s registreeris selle %2$s, sinu oma %3$s jäi saatmata</string>
+  <string name="pending_discarded">Uuesti registreeritud %1$s, sinu oma %2$s jäi saatmata</string>
+  <string name="pending_dismiss">Peida</string>
+  <string name="pending_dismiss_all">Peida kõik</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d muudatus ootab ühendust</item>
+    <item quantity="other">%1$d muudatust ootab ühendust</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d tegemine saatmata</item>
+    <item quantity="other">%1$d tegemist saatmata</item>
+  </plurals>
+  <string name="pending_sending_failed">Saatmine ebaõnnestus, proovitakse automaatselt uuesti</string>
+  <string name="pending_discarded_message">%1$s registreeris vahepeal keegi teine, sinu oma jäi saatmata</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d tegemine jäi saatmata, keegi teine registreeris selle vahepeal</item>
+    <item quantity="other">%1$d tegemist jäi saatmata, teised registreerisid need vahepeal</item>
+  </plurals>
+  <string name="pending_show">Näita</string>
   <string name="recipes_title">Retseptid</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Sul on %1$d retsept</item>
@@ -1443,6 +1489,50 @@
   <string name="wear_login_connect">Ühenda</string>
   <string name="wear_login_failed">Serveriga ei saanud ühendust</string>
   <string name="wear_list_empty">Ostunimekiri on tühi</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d hilinenud</item>
+    <item quantity="other">%1$d hilinenud</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d täna</item>
+    <item quantity="other">%1$d täna</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d varsti</item>
+    <item quantity="other">%1$d varsti</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d aegunud</item>
+    <item quantity="other">%1$d aegunud</item>
+  </plurals>
+  <string name="wear_nothing_due">Pole midagi teha</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Täna on jäänud %1$d</item>
+    <item quantity="other">Täna on jäänud %1$d</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Tänaseks kõik tehtud</string>
+  <string name="wear_due_later">Hiljem</string>
+  <string name="wear_show_all">Näita kõiki</string>
+  <string name="wear_chore_done">Tehtud</string>
+  <string name="wear_battery_charged">Laetud</string>
+  <string name="wear_undone">Tagasi võetud</string>
+  <string name="wear_track_failed">Ei salvestatud</string>
+  <string name="wear_undo_failed">Ei võetud tagasi</string>
+  <string name="wear_no_due_date">Tähtajata</string>
+  <string name="wear_show_details">Näita üksikasju</string>
+  <string name="wear_add_input">Toode või märkus</string>
+  <string name="wear_add_as_note">Lisa märkusena</string>
+  <string name="wear_in_stock">%1$s laos</string>
+  <string name="wear_added">Lisatud</string>
+  <string name="wear_add_failed">Ei lisatud</string>
+  <string name="wear_offline">Ühendus puudub</string>
+  <string name="wear_consumed">Tarbitud</string>
+  <string name="wear_booking_failed">Ei kirjendatud</string>
+  <string name="wear_open">Ava</string>
+  <string name="wear_tomorrow">Homme</string>
+  <string name="wear_cook">Valmista</string>
+  <string name="wear_step">Samm %1$d/%2$d</string>
+  <string name="wear_area_off">Serveris välja lülitatud</string>
   <string name="userobject_create">Loo %1$s</string>
   <string name="userobject_edit">Muuda: %1$s</string>
   <string name="objects_delete_userobject">Kas soovid selle kasutajaobjekti kindlasti kustutada?</string>

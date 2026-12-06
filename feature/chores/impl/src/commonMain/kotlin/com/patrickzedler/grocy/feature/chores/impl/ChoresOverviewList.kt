@@ -16,6 +16,8 @@ import com.patrickzedler.grocy.core.model.masterdata.ChorePeriodType
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.QueuedChoreExecution
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 
 /** Grocy's status and assignment filters of its chores overview. */
@@ -38,6 +40,10 @@ internal data class ChoreRow(
     val userfields: List<Pair<String, String>>,
     /** Their texts by the field's name, what sorting and grouping by them use. */
     val userfieldTexts: Map<String, String> = emptyMap(),
+    /** The newest execution tracked here and not sent yet: done until the server has it. */
+    val queued: QueuedChoreExecution? = null,
+    /** Where [queued] stands. */
+    val sync: SyncState? = null,
 )
 
 /** Rows below a group title; [title] is null without grouping and for unassigned rows. */
@@ -53,6 +59,9 @@ internal class ChoresOverviewData(
     val chores: List<Chore>,
     val users: List<User>,
     val userfields: List<Userfield>,
+    /** The executions tracked here and not sent yet, and where they stand by queue id. */
+    val queued: List<QueuedChoreExecution> = emptyList(),
+    val syncStates: Map<Long, SyncState> = emptyMap(),
 )
 
 /** The columns [config]'s features and the server's userfields [hasUserfieldColumns] offer. */
@@ -144,11 +153,15 @@ internal fun buildChoresOverview(
     val users = data.users.associateBy { it.id }
     val columns = data.userfields.filter { it.showAsColumnInTables }
     val sortable = sortableUserfieldColumns(data.userfields)
+    val queued = data.queued.associateBy { it.choreId }
     val rows = data.current.map { chore ->
         val master = chores[chore.choreId]
+        val waiting = queued[chore.choreId]
         ChoreRow(
             chore = chore,
-            dueStatus = choreDueStatusOf(chore.nextEstimatedExecutionTime, now, dueSoonDays),
+            // Done once the server has it, whose next execution is not known before
+            dueStatus = choreDueStatusOf(chore.nextEstimatedExecutionTime, now, dueSoonDays)
+                .takeIf { waiting == null },
             assignedUserName = chore.assignedUserId?.let { users[it]?.displayName },
             canSkip = master?.periodType != ChorePeriodType.MANUALLY,
             userfields = columns.mapNotNull { field ->
@@ -159,6 +172,8 @@ internal fun buildChoresOverview(
                 userfieldText(field, master?.userfields?.get(field.name))
                     ?.let { field.name to it }
             }.toMap(),
+            queued = waiting,
+            sync = waiting?.let { data.syncStates[it.queueId] ?: SyncState.SENDING },
         )
     }
     val filtered = rows.filter { row ->

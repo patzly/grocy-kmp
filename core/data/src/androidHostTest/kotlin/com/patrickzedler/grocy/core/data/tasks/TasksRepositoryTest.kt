@@ -3,8 +3,8 @@ package com.patrickzedler.grocy.core.data.tasks
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.tasks.Task
-import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.MasterDataJson
 import io.ktor.http.HttpMethod
@@ -13,11 +13,12 @@ import io.ktor.http.content.TextContent
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
@@ -27,12 +28,16 @@ import kotlinx.serialization.json.jsonPrimitive
 
 class TasksRepositoryTest {
 
-    private val server = FakeGrocyServer()
-    private val database = createInMemoryGrocyDatabase()
+    // Unconfined everywhere, so what is sent in the background is done right away
+    private val dispatcher = UnconfinedTestDispatcher()
+    private val server = FakeGrocyServer(requestDispatcher = dispatcher)
+    private val database = createInMemoryGrocyDatabase(queryContext = dispatcher)
     private val repository = TasksRepository(
-        server.api,
-        database,
-        { ServerConnection.ApiKey("https://grocy.test", "k") },
+        api = server.api,
+        database = database,
+        scope = CoroutineScope(dispatcher),
+        connection = { ServerConnection.ApiKey("https://grocy.test", "k") },
+        firstRetryDelay = null,
     )
 
     @AfterTest
@@ -46,7 +51,7 @@ class TasksRepositoryTest {
         }
 
     @Test
-    fun refreshStoresTasksWithTheDoneOnesCategoriesAndTheUser() = runTest {
+    fun refreshStoresTasksWithTheDoneOnesCategoriesAndTheUser() = runTest(dispatcher) {
         repository.refresh()
 
         val tasks = repository.tasks.first()
@@ -67,7 +72,7 @@ class TasksRepositoryTest {
     }
 
     @Test
-    fun refreshReplacesTasksDeletedOnTheServer() = runTest {
+    fun refreshReplacesTasksDeletedOnTheServer() = runTest(dispatcher) {
         repository.refresh()
         server.respond("/api/objects/tasks", body = "[]")
 
@@ -77,7 +82,7 @@ class TasksRepositoryTest {
     }
 
     @Test
-    fun aNewTaskIsPostedAndStoredAsTheServerAnswers() = runTest {
+    fun aNewTaskIsPostedAndStoredAsTheServerAnswers() = runTest(dispatcher) {
         val task = Task(
             id = MasterDataRepository.NEW_OBJECT_ID,
             name = "Plant",
@@ -98,7 +103,7 @@ class TasksRepositoryTest {
     }
 
     @Test
-    fun savingNeverSendsWhetherTheTaskIsDone() = runTest {
+    fun savingNeverSendsWhetherTheTaskIsDone() = runTest(dispatcher) {
         repository.save(Task(id = 1, name = "Mow the lawn", done = true))
 
         val body = bodyOf("/api/objects/tasks/1", HttpMethod.Put).single()
@@ -108,7 +113,7 @@ class TasksRepositoryTest {
     }
 
     @Test
-    fun changedUserfieldsAreSent() = runTest {
+    fun changedUserfieldsAreSent() = runTest(dispatcher) {
         repository.save(Task(id = 1, name = "Mow the lawn"), mapOf("area" to "Front"))
 
         val body = bodyOf("/api/userfields/tasks/1", HttpMethod.Put).single()
@@ -116,40 +121,107 @@ class TasksRepositoryTest {
     }
 
     @Test
-    fun completingSendsTheTimeAndStoresWhatTheServerAnswers() = runTest {
+    fun completingSendsTheTimeAndStoresWhatTheServerAnswers() = runTest(dispatcher) {
         repository.refresh()
-        server.respond("/api/objects/tasks/1", body = MasterDataJson.COMPLETED_TASK)
+        server.respond("/api/objects/tasks", body = "[${MasterDataJson.COMPLETED_TASK}]")
 
         repository.complete(1, "2026-11-02 12:00:00")
 
         val body = bodyOf("/api/tasks/1/complete").single()
         assertEquals("2026-11-02 12:00:00", body.getValue("done_time").jsonPrimitive.content)
-        assertTrue(repository.tasks.first().first { it.id == 1 }.done)
+        assertTrue(repository.tasks.first().single().done)
+        assertEquals(emptyMap(), repository.syncStates.first())
     }
 
     @Test
-    fun undoingStoresWhatTheServerAnswers() = runTest {
+    fun undoingSendsItAndStoresWhatTheServerAnswers() = runTest(dispatcher) {
         repository.refresh()
-        server.respond("/api/objects/tasks/3", body = MasterDataJson.UNDONE_TASK)
+        server.respond("/api/objects/tasks", body = "[${MasterDataJson.UNDONE_TASK}]")
 
         repository.undo(3)
 
         assertEquals(1, server.requestsTo("/api/tasks/3/undo", HttpMethod.Post).size)
-        assertFalse(repository.tasks.first().first { it.id == 3 }.done)
+        assertFalse(repository.tasks.first().single().done)
     }
 
     @Test
-    fun aFailedDownloadAfterCompletingDoesNotFailIt() = runTest {
+    fun completingOfflineShowsTheTaskDoneAndQueuesIt() = runTest(dispatcher) {
         repository.refresh()
-        server.respond("/api/objects/tasks/1", status = HttpStatusCode.InternalServerError)
+        server.unreachable = true
 
         repository.complete(1, "2026-11-02 12:00:00")
 
+        val task = repository.tasks.first().first { it.id == 1 }
+        assertTrue(task.done)
+        assertEquals("2026-11-02 12:00:00", task.doneTimestamp)
+        assertEquals(mapOf(1 to SyncState.FAILED), repository.syncStates.first())
+    }
+
+    @Test
+    fun aQueuedCompletionIsSentWithItsTimeOnceTheServerCanBeReached() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.complete(1, "2026-11-02 12:00:00")
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.sendPendingInBackground()
+
+        val body = bodyOf("/api/tasks/1/complete").single()
+        assertEquals("2026-11-02 12:00:00", body.getValue("done_time").jsonPrimitive.content)
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun completingAndUndoingOfflineSendsOnlyTheLastChoice() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.complete(1, "2026-11-02 12:00:00")
+        repository.undo(1)
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.sendPendingInBackground()
+
+        // The server's task is still to do, so nothing needs to be sent
+        assertTrue(server.requestsTo("/api/tasks/1/complete", HttpMethod.Post).isEmpty())
+        assertTrue(server.requestsTo("/api/tasks/1/undo", HttpMethod.Post).isEmpty())
         assertFalse(repository.tasks.first().first { it.id == 1 }.done)
     }
 
     @Test
-    fun aRejectedCompletionFails() = runTest {
+    fun aTaskSomeoneElseCompletedMeanwhileKeepsTheirTime() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.complete(1, "2026-11-02 18:00:00")
+        server.respond("/api/objects/tasks/1", body = MasterDataJson.COMPLETED_TASK)
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.sendPendingInBackground()
+
+        assertTrue(server.requestsTo("/api/tasks/1/complete", HttpMethod.Post).isEmpty())
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun aServerErrorKeepsTheCompletionQueued() = runTest(dispatcher) {
+        repository.refresh()
+        server.respond(
+            "/api/tasks/1/complete",
+            status = HttpStatusCode.InternalServerError,
+            method = HttpMethod.Post,
+        )
+
+        repository.complete(1, "2026-11-02 12:00:00")
+
+        assertTrue(repository.tasks.first().first { it.id == 1 }.done)
+        assertEquals(mapOf(1 to SyncState.FAILED), repository.syncStates.first())
+    }
+
+    @Test
+    fun aRejectedCompletionIsDroppedAndTheServersTaskShows() = runTest(dispatcher) {
+        repository.refresh()
         server.respond(
             "/api/tasks/1/complete",
             status = HttpStatusCode.BadRequest,
@@ -157,13 +229,14 @@ class TasksRepositoryTest {
             method = HttpMethod.Post,
         )
 
-        assertFailsWith<GrocyApiException.HttpError> {
-            repository.complete(1, "2026-11-02 12:00:00")
-        }
+        repository.complete(1, "2026-11-02 12:00:00")
+
+        assertEquals(emptyMap(), repository.syncStates.first())
+        assertFalse(repository.tasks.first().first { it.id == 1 }.done)
     }
 
     @Test
-    fun deletingGoesThroughTheMasterDataRepository() = runTest {
+    fun deletingGoesThroughTheMasterDataRepository() = runTest(dispatcher) {
         val masterData = MasterDataRepository(
             server.api,
             database,
@@ -176,5 +249,21 @@ class TasksRepositoryTest {
 
         assertEquals(1, server.requestsTo("/api/objects/tasks/1", HttpMethod.Delete).size)
         assertTrue(repository.tasks.first().none { it.id == 1 })
+    }
+
+    @Test
+    fun discardingAQueuedCompletionBringsBackTheTask() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.complete(1, "2026-11-02 12:00:00")
+        repository.undo(1)
+        repository.complete(1, "2026-11-02 13:00:00")
+
+        repository.discardPending(1)
+
+        val task = repository.tasks.first().first { it.id == 1 }
+        assertFalse(task.done)
+        assertEquals(null, task.doneTimestamp)
+        assertEquals(emptyMap(), repository.syncStates.first())
     }
 }

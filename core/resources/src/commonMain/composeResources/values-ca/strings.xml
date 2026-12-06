@@ -1074,8 +1074,58 @@
   <string name="shopping_list_notes_empty">Encara no hi ha notes</string>
   <string name="shopping_list_status_done">%1$d completats</string>
   <string name="shopping_list_status_undone">%1$d no completats</string>
-  <string name="shopping_list_item_sending">S'està enviant al servidor</string>
-  <string name="shopping_list_item_not_sent">Encara no s'ha enviat al servidor, es tornarà a provar automàticament</string>
+  <string name="sync_sending">S'està enviant al servidor</string>
+  <string name="sync_not_sent">Encara no s'ha enviat al servidor, es tornarà a provar automàticament</string>
+  <string name="chores_done_sending">Fet, s'està enviant</string>
+  <string name="chores_skipped_sending">Omès, s'està enviant</string>
+  <string name="chores_tracked_queued">Execució de la tasca %1$s registrada el %2$s, s'enviarà quan el servidor sigui accessible</string>
+  <string name="batteries_charged_sending">Carregada, s'està enviant</string>
+  <string name="batteries_tracked_queued">Cicle de càrrega de la bateria %1$s registrat el %2$s, s'enviarà quan el servidor sigui accessible</string>
+  <string name="pending_title">Canvis pendents</string>
+  <string name="pending_explanation">Aquests canvis s'han fet sense connexió i s'enviaran tan bon punt el servidor sigui accessible.</string>
+  <string name="pending_rule">Si algú altre ha registrat una tasca o una bateria mentrestant, la teva execució no s'envia, perquè res no es registri dues vegades.</string>
+  <string name="pending_send_now">Envia ara</string>
+  <string name="pending_discard_title">Vols descartar el canvi?</string>
+  <string name="pending_discard_message">El canvi de %1$s no s'envia al servidor i es desfà aquí.</string>
+  <string name="pending_empty">Tot s'ha enviat</string>
+  <string name="pending_chore_done">Executada</string>
+  <string name="pending_chore_undone">Execució desfeta</string>
+  <string name="pending_battery_charged">Cicle de càrrega registrat</string>
+  <string name="pending_battery_undone">Cicle de càrrega desfet</string>
+  <string name="pending_task_done">Completada</string>
+  <string name="pending_task_undone">Pendent de nou</string>
+  <string name="pending_meal_plan_done">Marcat com a fet</string>
+  <string name="pending_meal_plan_undone">Marcat com a no fet</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d element canviat</item>
+    <item quantity="many">%1$d elements canviats</item>
+    <item quantity="other">%1$d elements canviats</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Notes canviades</string>
+  <string name="pending_unknown_name">Desconegut</string>
+  <string name="pending_discarded_title">No enviat</string>
+  <string name="pending_discarded_by">%1$s ho va registrar el %2$s, la teva del %3$s no s'ha enviat</string>
+  <string name="pending_discarded">Registrat de nou el %1$s, la teva del %2$s no s'ha enviat</string>
+  <string name="pending_dismiss">Amaga</string>
+  <string name="pending_dismiss_all">Amaga-ho tot</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d canvi esperant connexió</item>
+    <item quantity="many">%1$d canvis esperant connexió</item>
+    <item quantity="other">%1$d canvis esperant connexió</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d execució no enviada</item>
+    <item quantity="many">%1$d execucions no enviades</item>
+    <item quantity="other">%1$d execucions no enviades</item>
+  </plurals>
+  <string name="pending_sending_failed">L'enviament ha fallat, es tornarà a provar automàticament</string>
+  <string name="pending_discarded_message">Algú altre ha registrat %1$s mentrestant, la teva no s'ha enviat</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d execució no s'ha enviat, algú altre l'ha registrada mentrestant</item>
+    <item quantity="many">%1$d execucions no s'han enviat, altres les han registrades mentrestant</item>
+    <item quantity="other">%1$d execucions no s'han enviat, altres les han registrades mentrestant</item>
+  </plurals>
+  <string name="pending_show">Mostra</string>
   <string name="recipes_title">Receptes</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Tens %1$d recepta</item>
@@ -1494,6 +1544,55 @@
   <string name="wear_login_connect">Connecta</string>
   <string name="wear_login_failed">No s'ha pogut connectar al servidor</string>
   <string name="wear_list_empty">La llista de la compra és buida</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d amb retard</item>
+    <item quantity="many">%1$d amb retard</item>
+    <item quantity="other">%1$d amb retard</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d avui</item>
+    <item quantity="many">%1$d avui</item>
+    <item quantity="other">%1$d avui</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d aviat</item>
+    <item quantity="many">%1$d aviat</item>
+    <item quantity="other">%1$d aviat</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d caducat</item>
+    <item quantity="many">%1$d caducats</item>
+    <item quantity="other">%1$d caducats</item>
+  </plurals>
+  <string name="wear_nothing_due">Res pendent</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Queda %1$d per avui</item>
+    <item quantity="many">Queden %1$d per avui</item>
+    <item quantity="other">Queden %1$d per avui</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Tot fet per avui</string>
+  <string name="wear_due_later">Més endavant</string>
+  <string name="wear_show_all">Mostra-ho tot</string>
+  <string name="wear_chore_done">Fet</string>
+  <string name="wear_battery_charged">Carregada</string>
+  <string name="wear_undone">Desfet</string>
+  <string name="wear_track_failed">No registrat</string>
+  <string name="wear_undo_failed">No desfet</string>
+  <string name="wear_no_due_date">Sense data de venciment</string>
+  <string name="wear_show_details">Mostra els detalls</string>
+  <string name="wear_add_input">Producte o nota</string>
+  <string name="wear_add_as_note">Afegeix com a nota</string>
+  <string name="wear_in_stock">%1$s en estoc</string>
+  <string name="wear_added">Afegit</string>
+  <string name="wear_add_failed">No s’ha afegit</string>
+  <string name="wear_offline">Sense connexió</string>
+  <string name="wear_consumed">Consumit</string>
+  <string name="wear_booking_failed">No registrat</string>
+  <string name="wear_open">Obre</string>
+  <string name="wear_tomorrow">Demà</string>
+  <string name="wear_cook">Cuina</string>
+  <string name="wear_step">Pas %1$d de %2$d</string>
+  <string name="wear_area_off">Desactivat al servidor</string>
   <string name="userobject_create">Crea %1$s</string>
   <string name="userobject_edit">Edita %1$s</string>
   <string name="objects_delete_userobject">Segur que vols suprimir aquest objecte d'usuari?</string>

@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.model.recipes.MealPlanEntry
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
 import com.patrickzedler.grocy.core.model.recipes.MealPlanRecipeType
 import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
@@ -18,7 +19,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.int
@@ -27,11 +30,20 @@ import kotlinx.serialization.json.jsonPrimitive
 
 class MealPlanRepositoryTest {
 
-    private val server = FakeGrocyServer()
-    private val database = createInMemoryGrocyDatabase()
+    // Unconfined everywhere, so what is sent in the background is done right away
+    private val dispatcher = UnconfinedTestDispatcher()
+    private val server = FakeGrocyServer(requestDispatcher = dispatcher)
+    private val database = createInMemoryGrocyDatabase(queryContext = dispatcher)
     private val connection = { ServerConnection.ApiKey("https://grocy.test", "k") }
     private val recipes = RecipesRepository(server.api, database, connection)
-    private val repository = MealPlanRepository(server.api, database, connection, recipes)
+    private val repository = MealPlanRepository(
+        api = server.api,
+        database = database,
+        scope = CoroutineScope(dispatcher),
+        connection = connection,
+        recipes = recipes,
+        firstRetryDelay = null,
+    )
 
     @AfterTest
     fun tearDown() {
@@ -44,7 +56,7 @@ class MealPlanRepositoryTest {
         }
 
     @Test
-    fun refreshStoresTheEntriesAndSections() = runTest {
+    fun refreshStoresTheEntriesAndSections() = runTest(dispatcher) {
         repository.refresh()
 
         assertEquals(listOf(1, 2, 3), repository.entries.first().map { it.id })
@@ -58,7 +70,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun theRecipesRefreshStoresWhatGrocyComputedForTheMealPlan() = runTest {
+    fun theRecipesRefreshStoresWhatGrocyComputedForTheMealPlan() = runTest(dispatcher) {
         recipes.refresh()
 
         val stored = repository.mealPlanRecipes.first().associateBy { it.id }
@@ -73,7 +85,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun entriesStayOfflineWhenTheirRefreshFails() = runTest {
+    fun entriesStayOfflineWhenTheirRefreshFails() = runTest(dispatcher) {
         repository.refresh()
         server.respond("/api/objects/meal_plan", HttpStatusCode.InternalServerError)
 
@@ -83,7 +95,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun aSavedEntryIsStoredAsTheServerReturnsItAndTheCostsComeAgain() = runTest {
+    fun aSavedEntryIsStoredAsTheServerReturnsItAndTheCostsComeAgain() = runTest(dispatcher) {
         val entry = MealPlanEntry(
             id = GrocyApi.NEW_OBJECT_ID,
             day = "2026-11-04",
@@ -106,7 +118,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun deletingRemovesTheEntry() = runTest {
+    fun deletingRemovesTheEntry() = runTest(dispatcher) {
         repository.refresh()
         server.respond(
             "/api/objects/meal_plan",
@@ -120,7 +132,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun copyingADayCreatesItsEntriesOnTheOtherDayNotDone() = runTest {
+    fun copyingADayCreatesItsEntriesOnTheOtherDayNotDone() = runTest(dispatcher) {
         server.respond(
             "/api/objects/meal_plan",
             body = """[{"id":3,"day":"2026-11-03","type":"note","note":"Eat out",""" +
@@ -137,7 +149,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun consumingAPlannedRecipeConsumesItsShadowRecipeAndMarksItDone() = runTest {
+    fun consumingAPlannedRecipeConsumesItsShadowRecipeAndMarksItDone() = runTest(dispatcher) {
         repository.consumeRecipe(entryId = 1, shadowRecipeId = -3)
 
         assertEquals(1, server.requestsTo("/api/recipes/-3/consume", HttpMethod.Post).size)
@@ -146,7 +158,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun theWeeksMissingProductsGoOnTheShoppingListThroughItsRecipe() = runTest {
+    fun theWeeksMissingProductsGoOnTheShoppingListThroughItsRecipe() = runTest(dispatcher) {
         repository.putMissingOnShoppingList(-1)
 
         val path = "/api/recipes/-1/add-not-fulfilled-products-to-shoppinglist"
@@ -154,7 +166,7 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun aSavedSectionIsStored() = runTest {
+    fun aSavedSectionIsStored() = runTest(dispatcher) {
         val section = MealPlanSection(GrocyApi.NEW_OBJECT_ID, "Dinner", 3, "19:00")
 
         repository.saveSection(section)
@@ -164,11 +176,76 @@ class MealPlanRepositoryTest {
     }
 
     @Test
-    fun aFailedDownloadAfterAChangeNeverFailsTheChange() = runTest {
+    fun aFailedDownloadAfterAChangeNeverFailsTheChange() = runTest(dispatcher) {
         server.respond("/api/recipes/fulfillment", HttpStatusCode.InternalServerError)
 
         repository.setDone(3, done = false)
 
         assertEquals(1, server.requestsTo("/api/objects/meal_plan/3", HttpMethod.Put).size)
+    }
+
+    @Test
+    fun markingDoneOfflineShowsItAndQueuesIt() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+
+        repository.setDone(1, done = true)
+
+        assertTrue(repository.entries.first().first { it.id == 1 }.done)
+        assertEquals(mapOf(1 to SyncState.FAILED), repository.syncStates.first())
+    }
+
+    @Test
+    fun aQueuedDoneIsSentOnceTheServerCanBeReached() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.setDone(1, done = true)
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.sendPendingInBackground()
+
+        val body = server.requestsTo("/api/objects/meal_plan/1", HttpMethod.Put).single().body
+        assertEquals("""{"done":1}""", (body as TextContent).text)
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun aDoneOfAnEntryGoneMeanwhileIsDropped() = runTest(dispatcher) {
+        repository.refresh()
+        server.respond(
+            "/api/objects/meal_plan/1",
+            status = HttpStatusCode.NotFound,
+            method = HttpMethod.Put,
+        )
+
+        repository.setDone(1, done = true)
+
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun consumingAPlannedRecipeForgetsItsQueuedDone() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.setDone(1, done = false)
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.consumeRecipe(entryId = 1, shadowRecipeId = -3)
+
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun discardingAQueuedDoneBringsBackTheEntry() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.setDone(1, done = true)
+
+        repository.discardPending(1)
+
+        assertEquals(false, repository.entries.first().first { it.id == 1 }.done)
+        assertEquals(emptyMap(), repository.syncStates.first())
     }
 }

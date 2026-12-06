@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.grocy.android.application)
     alias(libs.plugins.compose.compiler)
+    // The routes are kept across process death as serialized keys
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -28,11 +30,15 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.wear.compose.foundation)
     implementation(libs.androidx.wear.compose.material3)
-    implementation(libs.androidx.wear.compose.navigation)
+    implementation(libs.androidx.wear.compose.navigation3)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.jetbrains.lifecycle.viewmodel.navigation3)
+    implementation(libs.kotlinx.serialization.core)
     implementation(libs.androidx.wear.input)
     implementation(libs.androidx.wear.protolayout)
     implementation(libs.androidx.wear.protolayout.material3)
     implementation(libs.androidx.wear.tiles)
+    implementation(libs.androidx.wear.watchface.complications.data.source)
     implementation(libs.jetbrains.lifecycle.runtime.compose)
     implementation(libs.jetbrains.lifecycle.viewmodel.compose)
     implementation(libs.play.services.wearable)

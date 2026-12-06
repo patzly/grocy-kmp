@@ -13,6 +13,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.model.DemoServer
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.PendingOverview
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.feature.settings.impl.DemoServerSwitcher
 import kotlin.time.TimeSource
@@ -32,6 +33,8 @@ internal class ServerSettingsViewModel(
     private val serverRepository: ServerRepository,
     private val authRepository: AuthRepository,
     private val demoServerSwitcher: DemoServerSwitcher,
+    /** What waits to be sent, which the page leads to while there is any. */
+    val pending: StateFlow<PendingOverview>,
     timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
 

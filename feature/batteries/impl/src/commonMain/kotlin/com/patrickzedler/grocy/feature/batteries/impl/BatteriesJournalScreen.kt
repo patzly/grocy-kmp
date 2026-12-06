@@ -5,9 +5,10 @@ package com.patrickzedler.grocy.feature.batteries.impl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextDecoration
@@ -34,12 +36,12 @@ import com.patrickzedler.grocy.core.design.component.GroupTitle
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
-import com.patrickzedler.grocy.core.forms.dateTimeText
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FieldChip
@@ -59,6 +61,7 @@ import com.patrickzedler.grocy.core.forms.showsPullIndicator
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalField
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalGrouping
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalSortField
+import com.patrickzedler.grocy.core.model.text.dateTimeText
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.batteries_journal_title
@@ -222,7 +225,7 @@ internal fun BatteriesJournalScreen(
                         index = index,
                         count = group.rows.size,
                         canUndo = !viewModel.isUndoing,
-                        onUndoClick = { viewModel.undo(item.cycle) },
+                        onUndoClick = { viewModel.undo(item) },
                         onBatteryClick = { overview.show(item.cycle.batteryId, item.batteryName) },
                         onEditClick = { onEditClick(item.cycle.batteryId) },
                     )
@@ -373,11 +376,15 @@ private fun BatteriesJournalListItem(
             )
         },
     ) {
-        Text(
-            text = item.batteryName,
-            modifier = Modifier.alpha(contentAlpha),
-            textDecoration = if (cycle.undone) TextDecoration.LineThrough else null,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = item.batteryName,
+                modifier = Modifier.weight(1f, fill = false).alpha(contentAlpha),
+                textDecoration = if (cycle.undone) TextDecoration.LineThrough else null,
+            )
+            // Tracked or undone offline and not sent yet
+            SyncIndicator(item.sync)
+        }
     }
 }
 

@@ -69,6 +69,9 @@ interface ShoppingListDao {
     @Query("DELETE FROM pending_shopping_list_done WHERE item_id = :itemId")
     suspend fun deletePendingDoneOf(itemId: Int)
 
+    @Query("SELECT * FROM pending_shopping_list_done WHERE item_id = :itemId")
+    suspend fun pendingDoneOf(itemId: Int): PendingShoppingListDoneEntity?
+
     @Query("SELECT * FROM pending_shopping_list_notes")
     suspend fun pendingNotes(): List<PendingShoppingListNotesEntity>
 
@@ -87,4 +90,7 @@ interface ShoppingListDao {
 
     @Query("DELETE FROM pending_shopping_list_notes WHERE list_id = :listId")
     suspend fun deletePendingNotesOf(listId: Int)
+
+    @Query("SELECT * FROM pending_shopping_list_notes WHERE list_id = :listId")
+    suspend fun pendingNotesOf(listId: Int): PendingShoppingListNotesEntity?
 }

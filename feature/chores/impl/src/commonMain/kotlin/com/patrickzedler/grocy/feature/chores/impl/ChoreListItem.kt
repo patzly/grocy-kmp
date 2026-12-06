@@ -5,6 +5,7 @@ package com.patrickzedler.grocy.feature.chores.impl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -13,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -22,10 +24,9 @@ import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
-import com.patrickzedler.grocy.core.forms.relativeDateTimeLabel
-import com.patrickzedler.grocy.core.forms.dateTimeWithRelative
 import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.ItemButton
 import com.patrickzedler.grocy.core.forms.ItemButtons
@@ -34,18 +35,22 @@ import com.patrickzedler.grocy.core.forms.labelled
 import com.patrickzedler.grocy.core.model.chores.ChoreDueStatus
 import com.patrickzedler.grocy.core.model.chores.ChoresOverviewField
 import com.patrickzedler.grocy.core.model.chores.CurrentChore
+import com.patrickzedler.grocy.core.model.text.dateTimeWithRelative
+import com.patrickzedler.grocy.core.model.text.relativeDateTimeLabel
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.chore_edit
 import com.patrickzedler.grocy.core.resources.chore_journal
 import com.patrickzedler.grocy.core.resources.chore_overview
 import com.patrickzedler.grocy.core.resources.chores_assigned_to
+import com.patrickzedler.grocy.core.resources.chores_done_sending
 import com.patrickzedler.grocy.core.resources.chores_last_tracked
 import com.patrickzedler.grocy.core.resources.chores_next_tracking
 import com.patrickzedler.grocy.core.resources.chores_reassigned
 import com.patrickzedler.grocy.core.resources.chores_reschedule
 import com.patrickzedler.grocy.core.resources.chores_rescheduled
 import com.patrickzedler.grocy.core.resources.chores_skip_next
+import com.patrickzedler.grocy.core.resources.chores_skipped_sending
 import com.patrickzedler.grocy.core.resources.chores_track_next
 import com.patrickzedler.grocy.core.resources.chores_track_now
 import com.patrickzedler.grocy.core.resources.grocycode_chore
@@ -59,6 +64,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_history
 import com.patrickzedler.grocy.core.resources.ic_rounded_person
 import com.patrickzedler.grocy.core.resources.ic_rounded_play_arrow
 import com.patrickzedler.grocy.core.resources.ic_rounded_swap_horiz
+import com.patrickzedler.grocy.core.resources.ic_rounded_sync
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -149,7 +155,11 @@ internal fun ChoreListItem(
                 )
             },
         ) {
-            Text(chore.name)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(chore.name, Modifier.weight(1f, fill = false))
+                // Tracked offline and not sent yet
+                SyncIndicator(row.sync)
+            }
         }
     }
 }
@@ -219,7 +229,21 @@ private fun choreChips(row: ChoreRow, style: ChoreRowStyle): List<FieldChip> {
     val chips = mutableListOf<FieldChip>()
     for (field in style.fields) {
         when (field) {
-            ChoresOverviewField.NEXT_ESTIMATED_TRACKING ->
+            // The server computes the next one once it has the execution tracked here
+            ChoresOverviewField.NEXT_ESTIMATED_TRACKING -> if (row.queued != null) {
+                val text = stringResource(
+                    if (row.queued.skipped) {
+                        Res.string.chores_skipped_sending
+                    } else {
+                        Res.string.chores_done_sending
+                    },
+                )
+                chips += FieldChip(
+                    text = text,
+                    description = labelled(stringResource(Res.string.chores_next_tracking), text),
+                    icon = Res.drawable.ic_rounded_sync,
+                )
+            } else {
                 chore.nextEstimatedExecutionTime?.let { next ->
                     val rescheduled = stringResource(Res.string.chores_rescheduled)
                         .takeIf { chore.isRescheduled }
@@ -240,6 +264,7 @@ private fun choreChips(row: ChoreRow, style: ChoreRowStyle): List<FieldChip> {
                         status = row.dueStatus?.let { statusColor(it, colors) },
                     )
                 }
+            }
             ChoresOverviewField.LAST_TRACKED -> chore.lastTrackedTime?.let { last ->
                 chips += FieldChip(
                     text = relativeDateTimeLabel(last, today, dateOnly),

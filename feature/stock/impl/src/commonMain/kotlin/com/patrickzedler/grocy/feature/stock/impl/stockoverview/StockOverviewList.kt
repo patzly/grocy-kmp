@@ -2,7 +2,6 @@ package com.patrickzedler.grocy.feature.stock.impl.stockoverview
 
 import androidx.compose.runtime.Immutable
 import com.patrickzedler.grocy.core.forms.EntryPrice
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -25,6 +24,7 @@ import com.patrickzedler.grocy.core.model.stock.dueStatusOf
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import com.patrickzedler.grocy.core.model.text.normalizedForSearch
 import com.patrickzedler.grocy.feature.stock.impl.stock.priceToStockFactor
 import com.patrickzedler.grocy.feature.stock.impl.stock.toStockFactor

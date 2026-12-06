@@ -1,12 +1,12 @@
 package com.patrickzedler.grocy.feature.masterdata.impl.product
 
 import com.patrickzedler.grocy.core.forms.FieldError
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.server.ProductPresets
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

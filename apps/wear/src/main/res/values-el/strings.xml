@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">Λίστα με τα ψώνια</string>
   <string name="tile_shopping_list_description">Τι απομένει στη λίστα με τα ψώνια σου</string>
+  <string name="tile_due_today">Λήγει σήμερα</string>
+  <string name="tile_due_today_description">Εκπρόθεσμες δουλειές και εργασίες και όσες λήγουν σήμερα</string>
+  <string name="tile_chores">Δουλειές</string>
+  <string name="tile_chores_description">Οι δουλειές που λήγουν</string>
+  <string name="tile_tasks">Εργασίες</string>
+  <string name="tile_tasks_description">Οι εργασίες που λήγουν</string>
+  <string name="tile_batteries">Μπαταρίες</string>
+  <string name="tile_batteries_description">Οι μπαταρίες που λήγουν</string>
+  <string name="tile_due_products">Προϊόντα που λήγουν</string>
+  <string name="tile_due_products_description">Ληγμένα, εκπρόθεσμα και προϊόντα που λήγουν σύντομα</string>
+  <string name="tile_meal_plan">Πρόγραμμα γευμάτων</string>
+  <string name="tile_meal_plan_description">Το σημερινό πρόγραμμα γευμάτων</string>
 </resources>

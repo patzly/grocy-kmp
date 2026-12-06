@@ -1045,8 +1045,54 @@
   <string name="shopping_list_notes_empty">Henüz not yok</string>
   <string name="shopping_list_status_done">%1$d tamamlandı</string>
   <string name="shopping_list_status_undone">%1$d tamamlanmadı</string>
-  <string name="shopping_list_item_sending">Sunucuya gönderiliyor</string>
-  <string name="shopping_list_item_not_sent">Henüz sunucuya gönderilmedi, otomatik olarak yeniden denenecek</string>
+  <string name="sync_sending">Sunucuya gönderiliyor</string>
+  <string name="sync_not_sent">Henüz sunucuya gönderilmedi, otomatik olarak yeniden denenecek</string>
+  <string name="chores_done_sending">Yapıldı, gönderiliyor</string>
+  <string name="chores_skipped_sending">Atlandı, gönderiliyor</string>
+  <string name="chores_tracked_queued">%1$s ev işinin yapılışı %2$s tarihinde kaydedildi, sunucuya ulaşılınca gönderilecek</string>
+  <string name="batteries_charged_sending">Şarj edildi, gönderiliyor</string>
+  <string name="batteries_tracked_queued">%1$s pilinin şarj döngüsü %2$s tarihinde kaydedildi, sunucuya ulaşılınca gönderilecek</string>
+  <string name="pending_title">Bekleyen değişiklikler</string>
+  <string name="pending_explanation">Bu değişiklikler çevrimdışı yapıldı ve sunucuya ulaşılır ulaşılmaz gönderilecek.</string>
+  <string name="pending_rule">Bu arada başka biri bir ev işini veya pili kaydettiyse, hiçbir şey iki kez kaydedilmesin diye senin yapışın gönderilmez.</string>
+  <string name="pending_send_now">Şimdi gönder</string>
+  <string name="pending_discard_title">Değişiklik atılsın mı?</string>
+  <string name="pending_discard_message">%1$s değişikliği sunucuya gönderilmez ve burada geri alınır.</string>
+  <string name="pending_empty">Her şey gönderildi</string>
+  <string name="pending_chore_done">Yapıldı</string>
+  <string name="pending_chore_undone">Yapış geri alındı</string>
+  <string name="pending_battery_charged">Şarj döngüsü kaydedildi</string>
+  <string name="pending_battery_undone">Şarj döngüsü geri alındı</string>
+  <string name="pending_task_done">Tamamlandı</string>
+  <string name="pending_task_undone">Yeniden yapılacak</string>
+  <string name="pending_meal_plan_done">Yapıldı olarak işaretlendi</string>
+  <string name="pending_meal_plan_undone">Yapılmadı olarak işaretlendi</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d öğe değişti</item>
+    <item quantity="other">%1$d öğe değişti</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Notlar değişti</string>
+  <string name="pending_unknown_name">Bilinmiyor</string>
+  <string name="pending_discarded_title">Gönderilmedi</string>
+  <string name="pending_discarded_by">%1$s bunu %2$s tarihinde kaydetti, senin %3$s tarihli yapışın gönderilmedi</string>
+  <string name="pending_discarded">%1$s tarihinde yeniden kaydedildi, senin %2$s tarihli yapışın gönderilmedi</string>
+  <string name="pending_dismiss">Gizle</string>
+  <string name="pending_dismiss_all">Tümünü gizle</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d değişiklik bağlantı bekliyor</item>
+    <item quantity="other">%1$d değişiklik bağlantı bekliyor</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d yapış gönderilmedi</item>
+    <item quantity="other">%1$d yapış gönderilmedi</item>
+  </plurals>
+  <string name="pending_sending_failed">Gönderme başarısız oldu, otomatik olarak yeniden denenecek</string>
+  <string name="pending_discarded_message">%1$s bu arada başka biri tarafından kaydedildi, seninki gönderilmedi</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d yapış gönderilmedi, bu arada başka biri kaydetti</item>
+    <item quantity="other">%1$d yapış gönderilmedi, bu arada başkaları kaydetti</item>
+  </plurals>
+  <string name="pending_show">Göster</string>
   <string name="recipes_title">Tarifler</string>
   <plurals name="start_recipes_count">
     <item quantity="one">%1$d tarifin var</item>
@@ -1442,6 +1488,50 @@
   <string name="wear_login_connect">Bağlan</string>
   <string name="wear_login_failed">Sunucuya bağlanılamadı</string>
   <string name="wear_list_empty">Alışveriş listesi boş</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d gecikmiş</item>
+    <item quantity="other">%1$d gecikmiş</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d bugün</item>
+    <item quantity="other">%1$d bugün</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d yakında</item>
+    <item quantity="other">%1$d yakında</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d süresi dolmuş</item>
+    <item quantity="other">%1$d süresi dolmuş</item>
+  </plurals>
+  <string name="wear_nothing_due">Yapılacak bir şey yok</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Bugün için %1$d kaldı</item>
+    <item quantity="other">Bugün için %1$d kaldı</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Bugünlük her şey tamam</string>
+  <string name="wear_due_later">Daha sonra</string>
+  <string name="wear_show_all">Tümünü göster</string>
+  <string name="wear_chore_done">Tamamlandı</string>
+  <string name="wear_battery_charged">Şarj edildi</string>
+  <string name="wear_undone">Geri alındı</string>
+  <string name="wear_track_failed">Kaydedilmedi</string>
+  <string name="wear_undo_failed">Geri alınamadı</string>
+  <string name="wear_no_due_date">Son tarih yok</string>
+  <string name="wear_show_details">Ayrıntıları göster</string>
+  <string name="wear_add_input">Ürün veya not</string>
+  <string name="wear_add_as_note">Not olarak ekle</string>
+  <string name="wear_in_stock">Stokta %1$s</string>
+  <string name="wear_added">Eklendi</string>
+  <string name="wear_add_failed">Eklenmedi</string>
+  <string name="wear_offline">Bağlantı yok</string>
+  <string name="wear_consumed">Tüketildi</string>
+  <string name="wear_booking_failed">Kaydedilmedi</string>
+  <string name="wear_open">Aç</string>
+  <string name="wear_tomorrow">Yarın</string>
+  <string name="wear_cook">Pişir</string>
+  <string name="wear_step">Adım %1$d / %2$d</string>
+  <string name="wear_area_off">Sunucuda kapalı</string>
   <string name="userobject_create">%1$s oluştur</string>
   <string name="userobject_edit">%1$s düzenle</string>
   <string name="objects_delete_userobject">Bu kullanıcı nesnesini silmek istediğinizden emin misiniz?</string>

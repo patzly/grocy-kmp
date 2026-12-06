@@ -1045,8 +1045,54 @@
   <string name="shopping_list_notes_empty">Inga anteckningar ännu</string>
   <string name="shopping_list_status_done">%1$d klara</string>
   <string name="shopping_list_status_undone">%1$d ej klara</string>
-  <string name="shopping_list_item_sending">Skickas till servern</string>
-  <string name="shopping_list_item_not_sent">Inte skickad till servern ännu, försöker igen automatiskt</string>
+  <string name="sync_sending">Skickas till servern</string>
+  <string name="sync_not_sent">Inte skickad till servern ännu, försöker igen automatiskt</string>
+  <string name="chores_done_sending">Klart, skickas</string>
+  <string name="chores_skipped_sending">Hoppades över, skickas</string>
+  <string name="chores_tracked_queued">Utförande av sysslan %1$s registrerat %2$s, skickas när servern kan nås</string>
+  <string name="batteries_charged_sending">Laddat, skickas</string>
+  <string name="batteries_tracked_queued">Laddningscykel för batteriet %1$s registrerad %2$s, skickas när servern kan nås</string>
+  <string name="pending_title">Väntande ändringar</string>
+  <string name="pending_explanation">De här ändringarna gjordes offline och skickas så snart servern kan nås.</string>
+  <string name="pending_rule">Om någon annan har registrerat en syssla eller ett batteri under tiden skickas inte ditt utförande, så att inget registreras två gånger.</string>
+  <string name="pending_send_now">Skicka nu</string>
+  <string name="pending_discard_title">Kasta ändringen?</string>
+  <string name="pending_discard_message">Ändringen av %1$s skickas inte till servern och tas tillbaka här.</string>
+  <string name="pending_empty">Allt har skickats</string>
+  <string name="pending_chore_done">Utförd</string>
+  <string name="pending_chore_undone">Utförande ångrat</string>
+  <string name="pending_battery_charged">Laddningscykel registrerad</string>
+  <string name="pending_battery_undone">Laddningscykel ångrad</string>
+  <string name="pending_task_done">Slutförd</string>
+  <string name="pending_task_undone">Att göra igen</string>
+  <string name="pending_meal_plan_done">Markerad som klar</string>
+  <string name="pending_meal_plan_undone">Markerad som inte klar</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d vara ändrad</item>
+    <item quantity="other">%1$d varor ändrade</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Anteckningar ändrade</string>
+  <string name="pending_unknown_name">Okänd</string>
+  <string name="pending_discarded_title">Inte skickat</string>
+  <string name="pending_discarded_by">%1$s registrerade det %2$s, ditt från %3$s skickades inte</string>
+  <string name="pending_discarded">Registrerat igen %1$s, ditt från %2$s skickades inte</string>
+  <string name="pending_dismiss">Dölj</string>
+  <string name="pending_dismiss_all">Dölj alla</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d ändring väntar på anslutning</item>
+    <item quantity="other">%1$d ändringar väntar på anslutning</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d utförande inte skickat</item>
+    <item quantity="other">%1$d utföranden inte skickade</item>
+  </plurals>
+  <string name="pending_sending_failed">Sändningen misslyckades, försöker igen automatiskt</string>
+  <string name="pending_discarded_message">%1$s registrerades av någon annan under tiden, ditt skickades inte</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d utförande skickades inte, någon annan registrerade det under tiden</item>
+    <item quantity="other">%1$d utföranden skickades inte, andra registrerade dem under tiden</item>
+  </plurals>
+  <string name="pending_show">Visa</string>
   <string name="recipes_title">Recept</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Du har %1$d recept</item>
@@ -1442,6 +1488,50 @@
   <string name="wear_login_connect">Anslut</string>
   <string name="wear_login_failed">Det gick inte att ansluta till servern</string>
   <string name="wear_list_empty">Inköpslistan är tom</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d försenad</item>
+    <item quantity="other">%1$d försenade</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d i dag</item>
+    <item quantity="other">%1$d i dag</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d snart</item>
+    <item quantity="other">%1$d snart</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d utgången</item>
+    <item quantity="other">%1$d utgångna</item>
+  </plurals>
+  <string name="wear_nothing_due">Inget att göra</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">%1$d kvar i dag</item>
+    <item quantity="other">%1$d kvar i dag</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Allt klart för i dag</string>
+  <string name="wear_due_later">Senare</string>
+  <string name="wear_show_all">Visa alla</string>
+  <string name="wear_chore_done">Klart</string>
+  <string name="wear_battery_charged">Laddat</string>
+  <string name="wear_undone">Ångrat</string>
+  <string name="wear_track_failed">Inte registrerat</string>
+  <string name="wear_undo_failed">Inte ångrat</string>
+  <string name="wear_no_due_date">Inget förfallodatum</string>
+  <string name="wear_show_details">Visa detaljer</string>
+  <string name="wear_add_input">Produkt eller anteckning</string>
+  <string name="wear_add_as_note">Lägg till som anteckning</string>
+  <string name="wear_in_stock">%1$s i lager</string>
+  <string name="wear_added">Tillagd</string>
+  <string name="wear_add_failed">Inte tillagd</string>
+  <string name="wear_offline">Ingen anslutning</string>
+  <string name="wear_consumed">Förbrukad</string>
+  <string name="wear_booking_failed">Inte bokförd</string>
+  <string name="wear_open">Öppna</string>
+  <string name="wear_tomorrow">I morgon</string>
+  <string name="wear_cook">Laga mat</string>
+  <string name="wear_step">Steg %1$d av %2$d</string>
+  <string name="wear_area_off">Avstängt på servern</string>
   <string name="userobject_create">Skapa %1$s</string>
   <string name="userobject_edit">Redigera %1$s</string>
   <string name="objects_delete_userobject">Vill du verkligen ta bort det här användarobjektet?</string>

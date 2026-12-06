@@ -96,6 +96,14 @@ data object NotificationSettingsRoute : DetailRoute
 @SerialName("settings/log")
 data object LogRoute : DetailRoute
 
+/**
+ * What was done offline and waits to be sent, and the executions discarded meanwhile; opened
+ * from the start screen and the server settings while there is any.
+ */
+@Serializable
+@SerialName("pending")
+data object PendingRoute : DetailRoute
+
 val settingsRouteSerializers = SerializersModule {
     polymorphic(NavKey::class) {
         subclass(SettingsRoute::class, SettingsRoute.serializer())
@@ -112,5 +120,6 @@ val settingsRouteSerializers = SerializersModule {
         subclass(ScannerSettingsRoute::class, ScannerSettingsRoute.serializer())
         subclass(NotificationSettingsRoute::class, NotificationSettingsRoute.serializer())
         subclass(LogRoute::class, LogRoute.serializer())
+        subclass(PendingRoute::class, PendingRoute.serializer())
     }
 }

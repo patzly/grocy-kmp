@@ -1074,8 +1074,58 @@
   <string name="shopping_list_notes_empty">אין הערות עדיין</string>
   <string name="shopping_list_status_done">%1$d בוצעו</string>
   <string name="shopping_list_status_undone">%1$d לא בוצעו</string>
-  <string name="shopping_list_item_sending">נשלח לשרת</string>
-  <string name="shopping_list_item_not_sent">עדיין לא נשלח לשרת, יתבצע ניסיון חוזר אוטומטית</string>
+  <string name="sync_sending">נשלח לשרת</string>
+  <string name="sync_not_sent">עדיין לא נשלח לשרת, יתבצע ניסיון חוזר אוטומטית</string>
+  <string name="chores_done_sending">בוצע, נשלח</string>
+  <string name="chores_skipped_sending">דולג, נשלח</string>
+  <string name="chores_tracked_queued">ביצוע המטלה %1$s נרשם ב־%2$s, יישלח כשהשרת יהיה זמין</string>
+  <string name="batteries_charged_sending">נטען, נשלח</string>
+  <string name="batteries_tracked_queued">מחזור טעינה של הסוללה %1$s נרשם ב־%2$s, יישלח כשהשרת יהיה זמין</string>
+  <string name="pending_title">שינויים ממתינים</string>
+  <string name="pending_explanation">השינויים האלה נעשו במצב לא מקוון ויישלחו ברגע שהשרת יהיה זמין.</string>
+  <string name="pending_rule">אם מישהו אחר רשם בינתיים מטלה או סוללה, הביצוע שלך לא נשלח, כדי ששום דבר לא יירשם פעמיים.</string>
+  <string name="pending_send_now">שליחה עכשיו</string>
+  <string name="pending_discard_title">לבטל את השינוי?</string>
+  <string name="pending_discard_message">השינוי ב־%1$s לא יישלח לשרת ויבוטל כאן.</string>
+  <string name="pending_empty">הכול נשלח</string>
+  <string name="pending_chore_done">בוצע</string>
+  <string name="pending_chore_undone">הביצוע בוטל</string>
+  <string name="pending_battery_charged">מחזור טעינה נרשם</string>
+  <string name="pending_battery_undone">מחזור הטעינה בוטל</string>
+  <string name="pending_task_done">הושלמה</string>
+  <string name="pending_task_undone">שוב לביצוע</string>
+  <string name="pending_meal_plan_done">סומן כבוצע</string>
+  <string name="pending_meal_plan_undone">סומן כלא בוצע</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">פריט %1$d שונה</item>
+    <item quantity="two">%1$d פריטים שונו</item>
+    <item quantity="other">%1$d פריטים שונו</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">ההערות שונו</string>
+  <string name="pending_unknown_name">לא ידוע</string>
+  <string name="pending_discarded_title">לא נשלח</string>
+  <string name="pending_discarded_by">%1$s רשם/ה זאת ב־%2$s, שלך מ־%3$s לא נשלח</string>
+  <string name="pending_discarded">נרשם שוב ב־%1$s, שלך מ־%2$s לא נשלח</string>
+  <string name="pending_dismiss">הסתרה</string>
+  <string name="pending_dismiss_all">הסתרת הכול</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">שינוי %1$d ממתין לחיבור</item>
+    <item quantity="two">%1$d שינויים ממתינים לחיבור</item>
+    <item quantity="other">%1$d שינויים ממתינים לחיבור</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">ביצוע %1$d לא נשלח</item>
+    <item quantity="two">%1$d ביצועים לא נשלחו</item>
+    <item quantity="other">%1$d ביצועים לא נשלחו</item>
+  </plurals>
+  <string name="pending_sending_failed">השליחה נכשלה, יתבצע ניסיון חוזר אוטומטית</string>
+  <string name="pending_discarded_message">%1$s נרשם בינתיים על ידי מישהו אחר, שלך לא נשלח</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">ביצוע %1$d לא נשלח, מישהו אחר רשם אותו בינתיים</item>
+    <item quantity="two">%1$d ביצועים לא נשלחו, אחרים רשמו אותם בינתיים</item>
+    <item quantity="other">%1$d ביצועים לא נשלחו, אחרים רשמו אותם בינתיים</item>
+  </plurals>
+  <string name="pending_show">הצגה</string>
   <string name="recipes_title">מתכונים</string>
   <plurals name="start_recipes_count">
     <item quantity="one">יש לך %1$d מתכון</item>
@@ -1494,6 +1544,55 @@
   <string name="wear_login_connect">התחברות</string>
   <string name="wear_login_failed">לא ניתן היה להתחבר לשרת</string>
   <string name="wear_list_empty">רשימת הקניות ריקה</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d באיחור</item>
+    <item quantity="two">%1$d באיחור</item>
+    <item quantity="other">%1$d באיחור</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d היום</item>
+    <item quantity="two">%1$d היום</item>
+    <item quantity="other">%1$d היום</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d בקרוב</item>
+    <item quantity="two">%1$d בקרוב</item>
+    <item quantity="other">%1$d בקרוב</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d שפג תוקפו</item>
+    <item quantity="two">%1$d שפג תוקפם</item>
+    <item quantity="other">%1$d שפג תוקפם</item>
+  </plurals>
+  <string name="wear_nothing_due">שום דבר לא ממתין</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">נותר %1$d להיום</item>
+    <item quantity="two">נותרו %1$d להיום</item>
+    <item quantity="other">נותרו %1$d להיום</item>
+  </plurals>
+  <string name="wear_meal_plan_done">הכול בוצע להיום</string>
+  <string name="wear_due_later">מאוחר יותר</string>
+  <string name="wear_show_all">הצג הכול</string>
+  <string name="wear_chore_done">בוצע</string>
+  <string name="wear_battery_charged">נטענה</string>
+  <string name="wear_undone">בוטל</string>
+  <string name="wear_track_failed">לא נרשם</string>
+  <string name="wear_undo_failed">לא בוטל</string>
+  <string name="wear_no_due_date">ללא תאריך יעד</string>
+  <string name="wear_show_details">הצג פרטים</string>
+  <string name="wear_add_input">מוצר או הערה</string>
+  <string name="wear_add_as_note">הוספה כהערה</string>
+  <string name="wear_in_stock">%1$s במלאי</string>
+  <string name="wear_added">נוסף</string>
+  <string name="wear_add_failed">לא נוסף</string>
+  <string name="wear_offline">אין חיבור</string>
+  <string name="wear_consumed">נצרך</string>
+  <string name="wear_booking_failed">לא נרשם</string>
+  <string name="wear_open">פתיחה</string>
+  <string name="wear_tomorrow">מחר</string>
+  <string name="wear_cook">בישול</string>
+  <string name="wear_step">שלב %1$d מתוך %2$d</string>
+  <string name="wear_area_off">כבוי בשרת</string>
   <string name="userobject_create">יצירת %1$s</string>
   <string name="userobject_edit">עריכת %1$s</string>
   <string name="objects_delete_userobject">למחוק את אובייקט המשתמש הזה?</string>

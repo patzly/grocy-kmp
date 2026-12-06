@@ -4,7 +4,6 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
-import com.patrickzedler.grocy.core.forms.htmlToPlainText
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
@@ -18,10 +17,11 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
+import com.patrickzedler.grocy.core.model.sync.SyncState
+import com.patrickzedler.grocy.core.model.text.htmlToPlainText
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -60,9 +60,9 @@ internal data class ShoppingListUiState(
     /** The list's notes as plain text. */
     val notes: String,
     /** Whether the server has not taken the list's notes yet, null once it has. */
-    val notesSync: ShoppingListItemSync? = null,
+    val notesSync: SyncState? = null,
     /** The items whose check off the server has not taken yet, by id. */
-    val syncStates: Map<Int, ShoppingListItemSync>,
+    val syncStates: Map<Int, SyncState>,
     /** False until a download stored any list. */
     val hasData: Boolean,
 ) {
@@ -215,8 +215,8 @@ internal fun shownList(
 private data class ListsPart(
     val lists: List<ShoppingList>,
     val selectedId: Int?,
-    val syncStates: Map<Int, ShoppingListItemSync>,
-    val notesSyncStates: Map<Int, ShoppingListItemSync>,
+    val syncStates: Map<Int, SyncState>,
+    val notesSyncStates: Map<Int, SyncState>,
 )
 
 private data class ListView(val query: String, val doneGroup: Boolean)

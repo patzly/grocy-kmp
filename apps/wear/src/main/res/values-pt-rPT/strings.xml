@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">Lista de compras</string>
   <string name="tile_shopping_list_description">O que falta na sua lista de compras</string>
+  <string name="tile_due_today">Termina hoje</string>
+  <string name="tile_due_today_description">Lides e tarefas em atraso e as que terminam hoje</string>
+  <string name="tile_chores">Lides</string>
+  <string name="tile_chores_description">As lides pendentes</string>
+  <string name="tile_tasks">Tarefas</string>
+  <string name="tile_tasks_description">As tarefas pendentes</string>
+  <string name="tile_batteries">Pilhas</string>
+  <string name="tile_batteries_description">As pilhas pendentes</string>
+  <string name="tile_due_products">Produtos a expirar</string>
+  <string name="tile_due_products_description">Produtos expirados, fora de prazo e a expirar em breve</string>
+  <string name="tile_meal_plan">Plano de refeições</string>
+  <string name="tile_meal_plan_description">O plano de refeições de hoje</string>
 </resources>

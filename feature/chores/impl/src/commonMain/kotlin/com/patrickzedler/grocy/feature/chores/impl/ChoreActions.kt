@@ -11,6 +11,7 @@ import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.model.chores.CurrentChore
 import com.patrickzedler.grocy.core.model.chores.choreTrackedTime
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
 import com.patrickzedler.grocy.core.model.text.normalizedDate
@@ -23,13 +24,13 @@ import kotlinx.coroutines.launch
 
 /** What an action on a chore did, for Grocy's messages. */
 internal sealed interface ChoreEvent {
-    /** [executionId] undoes it. */
+    /** [tracked] undoes it, sent or still queued. */
     data class Tracked(
         val choreId: Int,
         val choreName: String,
         val trackedTime: String,
         val trackDateOnly: Boolean,
-        val executionId: Int,
+        val tracked: TrackedExecution,
     ) : ChoreEvent
 
     data object Undone : ChoreEvent
@@ -113,13 +114,13 @@ internal class ChoreActions(
         scope.launch {
             var event: ChoreEvent? = null
             val error = changeErrorOf {
-                val id = repository.track(chore.choreId, trackedTime, skipped = skipped)
+                val tracked = repository.track(chore.choreId, trackedTime, skipped = skipped)
                 event = ChoreEvent.Tracked(
                     chore.choreId,
                     chore.name,
                     trackedTime,
                     chore.trackDateOnly,
-                    id,
+                    tracked,
                 )
             }
             tracking -= chore.choreId
@@ -130,7 +131,7 @@ internal class ChoreActions(
     /** Grocy's "Undo" of a message. */
     fun undo(event: ChoreEvent.Tracked) {
         scope.launch {
-            val error = changeErrorOf { repository.undo(event.executionId, event.choreId) }
+            val error = changeErrorOf { repository.undo(event.tracked, event.choreId) }
             eventChannel.send(error?.let(ChoreEvent::Failed) ?: ChoreEvent.Undone)
         }
     }

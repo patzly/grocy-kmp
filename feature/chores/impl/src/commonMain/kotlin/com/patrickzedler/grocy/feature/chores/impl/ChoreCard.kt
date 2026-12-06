@@ -16,11 +16,11 @@ import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapp
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
-import com.patrickzedler.grocy.core.forms.dateTimeWithRelative
 import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.chores.ChoreDetails
 import com.patrickzedler.grocy.core.model.chores.CurrentChore
 import com.patrickzedler.grocy.core.model.masterdata.Chore
+import com.patrickzedler.grocy.core.model.text.dateTimeWithRelative
 import com.patrickzedler.grocy.core.model.text.durationOf
 import com.patrickzedler.grocy.core.model.text.formatDuration
 import com.patrickzedler.grocy.core.model.text.todayEpochDay

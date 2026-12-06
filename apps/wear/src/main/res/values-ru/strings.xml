@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">Список покупок</string>
   <string name="tile_shopping_list_description">Что осталось в списке покупок</string>
+  <string name="tile_due_today">На сегодня</string>
+  <string name="tile_due_today_description">Просроченные и сегодняшние дела и задачи</string>
+  <string name="tile_chores">Дела по дому</string>
+  <string name="tile_chores_description">Дела по дому к выполнению</string>
+  <string name="tile_tasks">Задачи</string>
+  <string name="tile_tasks_description">Задачи к выполнению</string>
+  <string name="tile_batteries">Батарейки</string>
+  <string name="tile_batteries_description">Батарейки к зарядке</string>
+  <string name="tile_due_products">Скоро истекающие продукты</string>
+  <string name="tile_due_products_description">Истёкшие, просроченные и скоро истекающие продукты</string>
+  <string name="tile_meal_plan">План питания</string>
+  <string name="tile_meal_plan_description">План питания на сегодня</string>
 </resources>

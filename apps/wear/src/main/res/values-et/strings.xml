@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">Ostunimekiri</string>
   <string name="tile_shopping_list_description">Mis ostunimekirjas veel alles on</string>
+  <string name="tile_due_today">Täna tähtaeg</string>
+  <string name="tile_due_today_description">Hilinenud ja täna tähtajaga majapidamistööd ning ülesanded</string>
+  <string name="tile_chores">Majapidamistööd</string>
+  <string name="tile_chores_description">Tähtajaga majapidamistööd</string>
+  <string name="tile_tasks">Ülesanded</string>
+  <string name="tile_tasks_description">Tähtajaga ülesanded</string>
+  <string name="tile_batteries">Patareid</string>
+  <string name="tile_batteries_description">Tähtajaga patareid</string>
+  <string name="tile_due_products">Peagi aeguvad tooted</string>
+  <string name="tile_due_products_description">Aegunud, tähtaja ületanud ja peagi aeguvad tooted</string>
+  <string name="tile_meal_plan">Toiduplaan</string>
+  <string name="tile_meal_plan_description">Tänane toiduplaan</string>
 </resources>

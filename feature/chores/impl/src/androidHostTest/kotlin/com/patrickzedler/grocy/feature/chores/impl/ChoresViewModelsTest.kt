@@ -8,18 +8,20 @@ import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.ScannerFieldState
 import com.patrickzedler.grocy.core.model.chores.ChoreDueStatus
-import com.patrickzedler.grocy.core.model.chores.ChoresOverviewField
-import com.patrickzedler.grocy.core.model.chores.ChoresOverviewGrouping
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalField
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalGrouping
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalOptions
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalSortField
+import com.patrickzedler.grocy.core.model.chores.ChoresOverviewField
+import com.patrickzedler.grocy.core.model.chores.ChoresOverviewGrouping
 import com.patrickzedler.grocy.core.model.chores.ChoresOverviewOptions
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.content.TextContent
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -235,7 +237,7 @@ class ChoresViewModelsTest {
 
             val event = assertIs<ChoreEvent.Tracked>(awaitItem())
             assertEquals("2026-11-02 08:00:00", event.trackedTime)
-            assertEquals(13, event.executionId)
+            assertEquals(TrackedExecution.Sent(13), event.tracked)
         }
         val body = executeBodies().single()
         assertEquals("2026-11-02 08:00:00", body["tracked_time"]!!.jsonPrimitive.content)
@@ -299,7 +301,7 @@ class ChoresViewModelsTest {
     }
 
     @Test
-    fun trackingOfflineTellsSo() = runTest(dispatcher) {
+    fun trackingOfflineIsQueued() = runTest(dispatcher) {
         val viewModel = overview()
         val vacuum = viewModel.state.value!!.groups.single().rows.first().chore
         environment.server.unreachable = true
@@ -308,7 +310,8 @@ class ChoresViewModelsTest {
             viewModel.actions.track(vacuum, atNextSchedule = true)
             advanceUntilIdle()
 
-            assertEquals(ChoreEvent.Failed(ChangeError.Offline), awaitItem())
+            val event = assertIs<ChoreEvent.Tracked>(awaitItem())
+            assertIs<TrackedExecution.Queued>(event.tracked)
         }
     }
 
@@ -484,7 +487,7 @@ class ChoresViewModelsTest {
         )
 
         viewModel.events.test {
-            viewModel.undo(viewModel.state.value!!.groups.single().rows.single().execution)
+            viewModel.undo(viewModel.state.value!!.groups.single().rows.single())
             advanceUntilIdle()
             assertEquals(ChoresJournalEvent.Undone, awaitItem())
         }
@@ -597,18 +600,21 @@ class ChoresViewModelsTest {
     }
 
     @Test
-    fun aFailedTrackingKeepsTheForm() = runTest(dispatcher) {
+    fun aRejectedTrackingKeepsTheForm() = runTest(dispatcher) {
         val viewModel = tracking(presetChoreId = 1)
-        environment.server.unreachable = true
+        environment.server.respond(
+            "/api/chores/1/execute",
+            status = HttpStatusCode.BadRequest,
+            body = """{"error_message":"Chore does not exist"}""",
+            method = HttpMethod.Post,
+        )
 
         viewModel.events.test {
             viewModel.track()
             advanceUntilIdle()
 
-            assertEquals(
-                ChoreTrackingEvent.Result(ChoreEvent.Failed(ChangeError.Offline)),
-                awaitItem(),
-            )
+            val result = assertIs<ChoreTrackingEvent.Result>(awaitItem())
+            assertIs<ChoreEvent.Failed>(result.event)
         }
         assertEquals(1, viewModel.choreId)
     }

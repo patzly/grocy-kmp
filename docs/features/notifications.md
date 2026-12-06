@@ -13,6 +13,8 @@ sentences), each opens the feature's page.
   today, due soon; due soon of chores, tasks and batteries off by default), "Only what is assigned to
   me" and "Show now". Kept on the device (`SettingsStore`, `stored()` strings, DataStore
   `notification_settings`, `grocy.notificationSettings` on the web).
+- Chores and batteries tracked offline count as done (`currentNotQueued`), like on the
+  screens, until the server has them.
 - Text (`notificationTextOf`): a line per topic, the start screen's sentence continued with up to
   three names, with a full stop like every other sentence: "6 products are due within the next 5
   days: Eggs, Paprika, Cucumber and 3 more." (`notificationNames`).

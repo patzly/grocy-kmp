@@ -1,11 +1,12 @@
 package com.patrickzedler.grocy.core.data.shoppinglist
 
+import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListCount
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.MasterDataJson
@@ -110,7 +111,7 @@ class ShoppingListRepositoryTest {
         repository.setDone(5, done = true)
 
         assertTrue(repository.items.first().first { it.id == 5 }.done)
-        assertEquals(mapOf(5 to ShoppingListItemSync.FAILED), repository.syncStates.first())
+        assertEquals(mapOf(5 to SyncState.FAILED), repository.syncStates.first())
     }
 
     @Test
@@ -202,7 +203,7 @@ class ShoppingListRepositoryTest {
 
         repository.setDone(5, done = true)
 
-        assertEquals(mapOf(5 to ShoppingListItemSync.FAILED), repository.syncStates.first())
+        assertEquals(mapOf(5 to SyncState.FAILED), repository.syncStates.first())
     }
 
     @Test
@@ -229,7 +230,7 @@ class ShoppingListRepositoryTest {
         // The app starts again, nothing was tried yet in this process
         val restarted = repository()
 
-        assertEquals(mapOf(5 to ShoppingListItemSync.SENDING), restarted.syncStates.first())
+        assertEquals(mapOf(5 to SyncState.SENDING), restarted.syncStates.first())
     }
 
     @Test
@@ -258,16 +259,16 @@ class ShoppingListRepositoryTest {
         )
         repository.setDone(5, done = true)
 
-        advanceTimeBy(ShoppingListRepository.FIRST_RETRY_DELAY + 1.milliseconds)
+        advanceTimeBy(PendingRetry.FIRST_DELAY + 1.milliseconds)
         assertEquals(2, doneRequests(5).size)
-        advanceTimeBy(ShoppingListRepository.FIRST_RETRY_DELAY + 1.milliseconds)
+        advanceTimeBy(PendingRetry.FIRST_DELAY + 1.milliseconds)
         assertEquals(2, doneRequests(5).size)
         server.respond(
             path = "/api/objects/shopping_list/5",
             status = HttpStatusCode.NoContent,
             method = HttpMethod.Put,
         )
-        advanceTimeBy(ShoppingListRepository.FIRST_RETRY_DELAY)
+        advanceTimeBy(PendingRetry.FIRST_DELAY)
 
         assertEquals(3, doneRequests(5).size)
         assertEquals(emptyMap(), repository.syncStates.first())
@@ -408,7 +409,7 @@ class ShoppingListRepositoryTest {
         repository.saveNotes(2, "<p>Nails</p>")
 
         assertEquals("<p>Nails</p>", repository.list(2).first()?.description)
-        assertEquals(mapOf(2 to ShoppingListItemSync.FAILED), repository.notesSyncStates.first())
+        assertEquals(mapOf(2 to SyncState.FAILED), repository.notesSyncStates.first())
     }
 
     @Test
@@ -514,5 +515,36 @@ class ShoppingListRepositoryTest {
         assertEquals("2", url.parameters["list"])
         assertEquals("true", url.parameters["printHeader"])
         assertFalse(server.unreachable)
+    }
+
+    @Test
+    fun discardingAListsCheckOffsBringsBackWhatTheServerHas() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        val before = repository.items.first().first { it.id == 5 }.done
+        server.unreachable = true
+        repository.setDone(5, done = !before)
+        // A second change keeps what the item was before the first
+        repository.setDone(5, done = before)
+        repository.setDone(5, done = !before)
+
+        repository.discardPendingDone(listId = repository.items.first().first { it.id == 5 }.listId)
+
+        assertEquals(before, repository.items.first().first { it.id == 5 }.done)
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun discardingNotesBringsBackTheFormerOnes() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        val before = repository.lists.first().first().description
+        server.unreachable = true
+        repository.saveNotes(1, "<p>Offline</p>")
+
+        repository.discardPendingNotes(1)
+
+        assertEquals(before, repository.lists.first().first().description)
+        assertEquals(emptyMap(), repository.notesSyncStates.first())
     }
 }

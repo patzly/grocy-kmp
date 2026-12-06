@@ -14,6 +14,8 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.QueuedChoreExecution
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -314,5 +316,54 @@ class ChoresOverviewListTest {
             TableColumn.Own(ChoresOverviewGrouping.NONE),
             effectiveChoreGrouping(options, availableChoreGroupings(ServerConfig(), emptyList())),
         )
+    }
+
+    @Test
+    fun aChoreTrackedOfflineIsNoLongerDueAndShowsItsSync() {
+        val queued = QueuedChoreExecution(5, 3, "2026-11-02 11:00:00", skipped = true)
+
+        val rows = buildChoresOverview(
+            data = ChoresOverviewData(
+                current = data.current,
+                chores = data.chores,
+                users = data.users,
+                userfields = data.userfields,
+                queued = listOf(queued),
+                syncStates = mapOf(5L to SyncState.FAILED),
+            ),
+            filter = ChoresFilter(),
+            sort = TableColumn.Own(nextFirst.first) to nextFirst.second,
+            grouping = TableColumn.Own(ChoresOverviewGrouping.NONE),
+            query = "",
+            now = "2026-11-02 12:00:00",
+            dueSoonDays = 5,
+        ).single().rows
+
+        val oven = rows.first { it.chore.choreId == 3 }
+        assertNull(oven.dueStatus)
+        assertEquals(queued, oven.queued)
+        assertEquals(SyncState.FAILED, oven.sync)
+        assertNull(rows.first { it.chore.choreId == 1 }.sync)
+    }
+
+    @Test
+    fun aChoreTrackedOfflineLeavesTheOverdueFilter() {
+        val rows = buildChoresOverview(
+            data = ChoresOverviewData(
+                current = data.current,
+                chores = data.chores,
+                users = data.users,
+                userfields = data.userfields,
+                queued = listOf(QueuedChoreExecution(5, 3, "2026-11-02 11:00:00")),
+            ),
+            filter = ChoresFilter(status = ChoreDueStatus.OVERDUE),
+            sort = TableColumn.Own(nextFirst.first) to nextFirst.second,
+            grouping = TableColumn.Own(ChoresOverviewGrouping.NONE),
+            query = "",
+            now = "2026-11-02 12:00:00",
+            dueSoonDays = 5,
+        )
+
+        assertTrue(rows.none { group -> group.rows.any { it.chore.choreId == 3 } })
     }
 }

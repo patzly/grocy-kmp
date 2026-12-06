@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.batteries.BatteriesSummary
 import com.patrickzedler.grocy.core.model.batteries.batteriesSummaryOf
+import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.chores.ChoresSummary
 import com.patrickzedler.grocy.core.model.chores.choresSummaryOf
 import com.patrickzedler.grocy.core.model.masterdata.Product
@@ -28,7 +29,6 @@ import com.patrickzedler.grocy.core.model.recipes.Recipe
 import com.patrickzedler.grocy.core.model.recipes.RecipeFulfillment
 import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
 import com.patrickzedler.grocy.core.model.recipes.mealPlanNamesOf
-import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSummary
@@ -36,6 +36,7 @@ import com.patrickzedler.grocy.core.model.start.StartLayout
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import com.patrickzedler.grocy.core.model.stock.StockSummary
 import com.patrickzedler.grocy.core.model.stock.stockSummaryOf
+import com.patrickzedler.grocy.core.model.sync.PendingOverview
 import com.patrickzedler.grocy.core.model.tasks.TasksSummary
 import com.patrickzedler.grocy.core.model.tasks.tasksSummaryOf
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
@@ -196,6 +197,8 @@ internal class StartViewModel(
     private val now: () -> String = { grocyDateTimeOf(localNowMillis()) },
     /** The logged in server, whose change makes everything shown the former server's. */
     connection: Flow<ServerConnection?> = emptyFlow(),
+    /** What was done offline and waits to be sent, read at app start. */
+    val pending: StateFlow<PendingOverview> = MutableStateFlow(PendingOverview()),
 ) : ViewModel() {
 
     private val refreshController = RefreshController(viewModelScope) {
@@ -237,15 +240,16 @@ internal class StartViewModel(
         ::Pair,
     )
 
+    // Tracked offline counts as done, also before the server has it
     private val choresPart = combine(
-        chores.current,
+        chores.currentNotQueued,
         chores.currentUserId,
         tasks.tasks,
         ::Triple,
     )
 
     private val batteriesPart = combine(
-        batteries.current,
+        batteries.currentNotQueued,
         equipment.equipment,
         ::Pair,
     )

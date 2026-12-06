@@ -35,6 +35,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarLogo
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.DemoServerWarning
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.PendingChangesItem
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
@@ -45,25 +46,26 @@ import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.model.batteries.BatteriesSummary
 import com.patrickzedler.grocy.core.model.chores.ChoresSummary
+import com.patrickzedler.grocy.core.model.nextSession
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSummary
 import com.patrickzedler.grocy.core.model.start.StartLayout
 import com.patrickzedler.grocy.core.model.start.StartSection
 import com.patrickzedler.grocy.core.model.stock.StockSummary
+import com.patrickzedler.grocy.core.model.sync.PendingOverview
 import com.patrickzedler.grocy.core.model.tasks.TasksSummary
 import com.patrickzedler.grocy.core.model.text.formatCurrency
-import com.patrickzedler.grocy.core.model.nextSession
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.app_name
-import com.patrickzedler.grocy.core.resources.equipment_count
 import com.patrickzedler.grocy.core.resources.calendar_events_today
 import com.patrickzedler.grocy.core.resources.calendar_nothing_today
+import com.patrickzedler.grocy.core.resources.equipment_count
 import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
 import com.patrickzedler.grocy.core.resources.masterdata_batteries_count
 import com.patrickzedler.grocy.core.resources.masterdata_chores_count
-import com.patrickzedler.grocy.core.resources.shopping_list_list_with_count
 import com.patrickzedler.grocy.core.resources.objects_empty
 import com.patrickzedler.grocy.core.resources.recipes_empty
+import com.patrickzedler.grocy.core.resources.shopping_list_list_with_count
 import com.patrickzedler.grocy.core.resources.start_batteries_due_soon
 import com.patrickzedler.grocy.core.resources.start_batteries_due_today
 import com.patrickzedler.grocy.core.resources.start_batteries_overdue
@@ -142,9 +144,11 @@ internal fun StartScreen(
     onBatteryTrackingClick: () -> Unit,
     onUserentityClick: (name: String) -> Unit,
     onAboutClick: () -> Unit,
+    onPendingClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
+    val pending by viewModel.pending.collectAsStateWithLifecycle()
     val config by viewModel.serverConfig.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val layout by viewModel.layout.collectAsStateWithLifecycle()
@@ -193,11 +197,19 @@ internal fun StartScreen(
         onErrorShown = viewModel::onErrorShown,
     )
 
+    DiscardedExecutionsEffect(
+        discarded = pending.discarded,
+        snackbarHostState = snackbarHostState,
+        onShowClick = onPendingClick,
+    )
+
     StartContent(
         // Nothing for the moment until the arrangement is read, instead of the default jumping
         groups = layout?.groups(config).orEmpty(),
         stockActions = StockAction.entries.filter { config?.let(it.isAvailable) != false },
         isDemoServer = isDemoServer,
+        pending = pending,
+        onPendingClick = onPendingClick,
         state = state,
         isRefreshing = refresh.isRefreshing,
         snackbarHostState = snackbarHostState,
@@ -236,6 +248,8 @@ private fun StartContent(
     groups: List<List<StartSection>>,
     stockActions: List<StockAction>,
     isDemoServer: Boolean,
+    pending: PendingOverview,
+    onPendingClick: () -> Unit,
     state: StartUiState?,
     isRefreshing: Boolean,
     snackbarHostState: SnackbarHostState,
@@ -270,6 +284,17 @@ private fun StartContent(
         if (isDemoServer) {
             segmentedGroup(key = "demo") {
                 DemoServerWarning(onClick = onDemoWarningClick)
+            }
+        }
+        // Only while something waits to be sent or was not sent, like a mail app's outbox
+        if (!pending.isEmpty) {
+            segmentedGroup(key = "pending") {
+                PendingChangesItem(
+                    overview = pending,
+                    index = 0,
+                    count = 1,
+                    onClick = onPendingClick,
+                )
             }
         }
         // Like Grocy's sidebar: the user's own entities right above the master data
@@ -831,6 +856,8 @@ private fun StartScreenPreview() {
             groups = StartLayout.Default.groups(null),
             stockActions = StockAction.entries,
             isDemoServer = true,
+            pending = PendingOverview(),
+            onPendingClick = {},
             state = null,
             isRefreshing = false,
             snackbarHostState = remember { SnackbarHostState() },

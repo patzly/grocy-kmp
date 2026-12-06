@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">Liste de courses</string>
   <string name="tile_shopping_list_description">Ce qu\'il reste sur votre liste de courses</string>
+  <string name="tile_due_today">Échéance aujourd’hui</string>
+  <string name="tile_due_today_description">Corvées et tâches en retard et celles à faire aujourd’hui</string>
+  <string name="tile_chores">Corvées</string>
+  <string name="tile_chores_description">Les corvées à faire</string>
+  <string name="tile_tasks">Tâches</string>
+  <string name="tile_tasks_description">Les tâches à faire</string>
+  <string name="tile_batteries">Piles</string>
+  <string name="tile_batteries_description">Les piles à recharger</string>
+  <string name="tile_due_products">Produits à consommer</string>
+  <string name="tile_due_products_description">Produits périmés, en retard et bientôt à consommer</string>
+  <string name="tile_meal_plan">Menu</string>
+  <string name="tile_meal_plan_description">Le menu du jour</string>
 </resources>

@@ -23,6 +23,7 @@ import com.patrickzedler.grocy.feature.settings.api.GrocySettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.LogRoute
 import com.patrickzedler.grocy.feature.settings.api.NetworkSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.NotificationSettingsRoute
+import com.patrickzedler.grocy.feature.settings.api.PendingRoute
 import com.patrickzedler.grocy.feature.settings.api.ScannerSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.ServerSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
@@ -46,6 +47,8 @@ import com.patrickzedler.grocy.feature.settings.impl.network.NetworkSettingsScre
 import com.patrickzedler.grocy.feature.settings.impl.network.NetworkSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationSettingsViewModel
+import com.patrickzedler.grocy.feature.settings.impl.pending.PendingScreen
+import com.patrickzedler.grocy.feature.settings.impl.pending.PendingViewModel
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.server.ServerSettingsScreen
@@ -114,6 +117,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
                     serverRepository = dependencies.serverRepository,
                     authRepository = dependencies.authRepository,
                     demoServerSwitcher = dependencies.demoServerSwitcher(),
+                    pending = dependencies.pendingRepository.overview,
                 )
             },
             certificatesViewModel = certificatesViewModel(dependencies),
@@ -121,6 +125,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             menuActions = menuActions,
             onBackClick = navigator::goBack,
             onGrocySettingsClick = { navigator.navigate(GrocySettingsRoute) },
+            onPendingClick = { navigator.navigate(PendingRoute) },
             onRestart = dependencies::restartApp,
             pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
         )
@@ -278,6 +283,15 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             menuActions = menuActions,
             onBackClick = navigator::goBack,
             pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+        )
+    }
+
+    entry<PendingRoute> {
+        PendingScreen(
+            viewModel = viewModel { PendingViewModel(dependencies.pendingRepository) },
+            onBackClick = navigator::goBack,
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+            hasBackButton = hasBackButton(),
         )
     }
 

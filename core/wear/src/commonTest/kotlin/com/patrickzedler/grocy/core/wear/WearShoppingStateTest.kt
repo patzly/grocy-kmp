@@ -10,10 +10,10 @@ import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
-import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItemSync
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -65,7 +65,7 @@ class WearShoppingStateTest {
         names: WearShoppingNames = this.names,
         lists: List<ShoppingList> = listOf(ShoppingList(1, "Shop")),
         selected: Int? = null,
-        syncStates: Map<Int, ShoppingListItemSync> = emptyMap(),
+        syncStates: Map<Int, SyncState> = emptyMap(),
     ) = wearShoppingState(
         data = WearShoppingData(
             lists = lists,
@@ -175,14 +175,14 @@ class WearShoppingStateTest {
                 item(3, productId = 3, amount = 1.0),
             ),
             grouping = ShoppingListGrouping.NONE,
-            syncStates = mapOf(3 to ShoppingListItemSync.SENDING),
+            syncStates = mapOf(3 to SyncState.SENDING),
         )
 
         val rows = state.groups.single().items
         assertEquals(listOf("Bananas", "Bread", "Stamps"), rows.map { it.title })
         assertEquals("2 Pieces · ripe", rows[0].details)
         assertEquals("1 Piece", rows[1].details)
-        assertEquals(ShoppingListItemSync.SENDING, rows[1].sync)
+        assertEquals(SyncState.SENDING, rows[1].sync)
         assertNull(rows[2].details)
     }
 

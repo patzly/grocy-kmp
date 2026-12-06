@@ -1,6 +1,5 @@
 package com.patrickzedler.grocy.feature.chores.impl
 
-import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.chores.ChoreExecution
 import com.patrickzedler.grocy.core.model.chores.ChoresJournalField
@@ -10,6 +9,9 @@ import com.patrickzedler.grocy.core.model.chores.ChoresJournalSortField
 import com.patrickzedler.grocy.core.model.masterdata.Chore
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
+import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.model.sync.QueuedChoreExecution
+import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -230,5 +232,34 @@ class ChoresJournalTest {
             ChoresJournalSortField.CHORE to true,
             effectiveChoresJournalSort(options, emptyList()),
         )
+    }
+
+    @Test
+    fun executionsTrackedOfflineAreRowsOfTheirOwnUntilSent() {
+        val rows = buildChoresJournal(
+            executions = executions,
+            chores = chores,
+            users = users,
+            userfields = userfields,
+            filter = ChoresJournalFilter(),
+            query = "",
+            queue = ChoresJournalQueue(
+                executions = listOf(
+                    QueuedChoreExecution(7, 1, "2026-10-25 08:00:00", doneByUserId = 2),
+                ),
+                syncStates = mapOf(7L to SyncState.FAILED),
+                undoSyncStates = mapOf(3 to SyncState.SENDING),
+            ),
+        ).flatMap { it.rows }
+
+        val queued = rows.first()
+        assertEquals(-7, queued.execution.id)
+        assertEquals(7L, queued.queueId)
+        assertEquals("Vacuum", queued.choreName)
+        assertEquals("Bob", queued.userName)
+        assertEquals(SyncState.FAILED, queued.sync)
+        // The undo of a sent one waits too
+        assertEquals(SyncState.SENDING, rows.first { it.execution.id == 3 }.sync)
+        assertNull(rows.first { it.execution.id == 2 }.queueId)
     }
 }

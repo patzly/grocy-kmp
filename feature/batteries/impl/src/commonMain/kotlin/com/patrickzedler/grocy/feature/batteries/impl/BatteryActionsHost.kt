@@ -7,11 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.actionMessage
-import com.patrickzedler.grocy.core.forms.dateTimeText
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
+import com.patrickzedler.grocy.core.model.text.dateTimeText
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_undo
 import com.patrickzedler.grocy.core.resources.batteries_track_failed
 import com.patrickzedler.grocy.core.resources.batteries_tracked
+import com.patrickzedler.grocy.core.resources.batteries_tracked_queued
 import com.patrickzedler.grocy.core.resources.batteries_undone
 import com.patrickzedler.grocy.core.resources.grocycode_print_failed
 import com.patrickzedler.grocy.core.resources.grocycode_printed
@@ -40,7 +42,10 @@ internal fun BatteryActionsHost(actions: BatteryActions, snackbarHostState: Snac
     }
 }
 
-/** Grocy's "Tracked charge cycle of battery %s on %s" with "Undo". */
+/**
+ * Grocy's "Tracked charge cycle of battery %s on %s" with "Undo"; tracked offline, it says it is
+ * sent once the server can be reached.
+ */
 internal suspend fun showTracked(
     event: BatteryEvent.Tracked,
     snackbarHostState: SnackbarHostState,
@@ -48,7 +53,11 @@ internal suspend fun showTracked(
 ) {
     val result = snackbarHostState.showNewestSnackbar(
         message = getString(
-            Res.string.batteries_tracked,
+            if (event.tracked is TrackedExecution.Queued) {
+                Res.string.batteries_tracked_queued
+            } else {
+                Res.string.batteries_tracked
+            },
             event.batteryName,
             dateTimeText(event.trackedTime),
         ),

@@ -19,7 +19,6 @@ import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalField
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalGrouping
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalOptions
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalSortField
-import com.patrickzedler.grocy.core.model.batteries.BatteryChargeCycle
 import com.patrickzedler.grocy.core.model.masterdata.Battery
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -96,13 +95,26 @@ internal class BatteriesJournalViewModel(
         ::Pair,
     )
 
-    val state: StateFlow<BatteriesJournalUiState?> = combine(
+    private val queue = combine(
+        batteries.queuedChargeCycles,
+        batteries.syncStates,
+        batteries.undoSyncStates,
+        ::BatteriesJournalQueue,
+    )
+
+    private val cycles = combine(
         since.flatMapLatest { batteries.chargeCycles(it) },
+        queue,
+        ::Pair,
+    )
+
+    val state: StateFlow<BatteriesJournalUiState?> = combine(
+        cycles,
         data,
         filter,
         query,
         optionsRepository.options.filterNotNull(),
-    ) { cycles: List<BatteryChargeCycle>, (all, userfields), current, search, options ->
+    ) { (cycles, queue), (all, userfields), current, search, options ->
         val available = availableBatteriesJournalFields(
             hasUserfieldColumns = userfields.any { it.showAsColumnInTables },
         )
@@ -117,6 +129,7 @@ internal class BatteriesJournalViewModel(
                 query = search,
                 sort = sort,
                 grouping = options.grouping,
+                queue = queue,
             ),
             batteries = all.filter { it.active || it.id == current.batteryId }
                 .sortedBy { it.name.lowercase() },
@@ -176,11 +189,19 @@ internal class BatteriesJournalViewModel(
     }
 
     /** Grocy's "Undo charge cycle". */
-    fun undo(cycle: BatteryChargeCycle) {
+    fun undo(item: BatteriesJournalItem) {
+        val cycle = item.cycle
         if (isUndoing || cycle.undone) return
         isUndoing = true
         viewModelScope.launch {
-            val error = changeErrorOf { batteries.undo(cycle.id, cycle.batteryId) }
+            // One not sent yet is just not sent
+            val error = changeErrorOf {
+                if (item.queueId != null) {
+                    batteries.cancelQueued(item.queueId)
+                } else {
+                    batteries.undo(cycle.id, cycle.batteryId)
+                }
+            }
             isUndoing = false
             eventChannel.send(
                 if (error == null) {

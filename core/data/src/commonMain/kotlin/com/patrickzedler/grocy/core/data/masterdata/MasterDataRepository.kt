@@ -281,6 +281,46 @@ class MasterDataRepository(
         }
     }
 
+    /**
+     * Downloads only the locations, for the watch, which names the default location of its due
+     * products and never needs the rest of the master data.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline; the local
+     *   data stays as it was.
+     */
+    suspend fun refreshLocations() {
+        val locations = api.locations(requireConnection())
+        database.withWriteTransaction {
+            dao.deleteLocations()
+            dao.insertLocations(locations.map { it.toEntity() })
+        }
+    }
+
+    /**
+     * Downloads only the chores and the users they are assigned to, for the watch, which never
+     * needs the rest of the master data.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline; the local
+     *   data stays as it was.
+     */
+    suspend fun refreshChoresAndUsers() {
+        val connection = requireConnection()
+        val (chores, users) = coroutineScope {
+            val chores = async { api.chores(connection) }
+            val users = async { usersOrNull(connection) }
+            chores.await() to users.await()
+        }
+        database.withWriteTransaction {
+            dao.deleteChores()
+            dao.insertChores(chores.map { it.toEntity() })
+            // Without the permission the stored users stay, like in refresh
+            users?.let {
+                dao.deleteUsers()
+                dao.insertUsers(it.map { user -> user.toEntity() })
+            }
+        }
+    }
+
     private suspend fun storeResolvedConversions(resolved: List<ResolvedQuantityUnitConversion>) {
         dao.deleteResolvedQuantityUnitConversions()
         dao.insertResolvedQuantityUnitConversions(resolved.map { it.toEntity() })

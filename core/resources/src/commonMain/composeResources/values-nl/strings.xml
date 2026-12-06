@@ -1046,8 +1046,54 @@
   <string name="shopping_list_notes_empty">Nog geen notities</string>
   <string name="shopping_list_status_done">%1$d afgerond</string>
   <string name="shopping_list_status_undone">%1$d niet afgerond</string>
-  <string name="shopping_list_item_sending">Wordt naar de server verzonden</string>
-  <string name="shopping_list_item_not_sent">Nog niet naar de server verzonden, wordt automatisch opnieuw geprobeerd</string>
+  <string name="sync_sending">Wordt naar de server verzonden</string>
+  <string name="sync_not_sent">Nog niet naar de server verzonden, wordt automatisch opnieuw geprobeerd</string>
+  <string name="chores_done_sending">Gedaan, wordt verzonden</string>
+  <string name="chores_skipped_sending">Overgeslagen, wordt verzonden</string>
+  <string name="chores_tracked_queued">Uitvoering van klus %1$s vastgelegd op %2$s, wordt verzonden zodra de server bereikbaar is</string>
+  <string name="batteries_charged_sending">Opgeladen, wordt verzonden</string>
+  <string name="batteries_tracked_queued">Laadcyclus van batterij %1$s vastgelegd op %2$s, wordt verzonden zodra de server bereikbaar is</string>
+  <string name="pending_title">Openstaande wijzigingen</string>
+  <string name="pending_explanation">Deze wijzigingen zijn offline gemaakt en worden verzonden zodra de server bereikbaar is.</string>
+  <string name="pending_rule">Als iemand anders intussen een klus of batterij heeft vastgelegd, wordt jouw uitvoering niet verzonden, zodat niets twee keer wordt vastgelegd.</string>
+  <string name="pending_send_now">Nu verzenden</string>
+  <string name="pending_discard_title">Wijziging verwerpen?</string>
+  <string name="pending_discard_message">De wijziging van %1$s wordt niet naar de server verzonden en hier teruggedraaid.</string>
+  <string name="pending_empty">Alles verzonden</string>
+  <string name="pending_chore_done">Uitgevoerd</string>
+  <string name="pending_chore_undone">Uitvoering ongedaan gemaakt</string>
+  <string name="pending_battery_charged">Laadcyclus vastgelegd</string>
+  <string name="pending_battery_undone">Laadcyclus ongedaan gemaakt</string>
+  <string name="pending_task_done">Voltooid</string>
+  <string name="pending_task_undone">Weer te doen</string>
+  <string name="pending_meal_plan_done">Gemarkeerd als gedaan</string>
+  <string name="pending_meal_plan_undone">Gemarkeerd als niet gedaan</string>
+  <plurals name="pending_shopping_list_items">
+    <item quantity="one">%1$d item gewijzigd</item>
+    <item quantity="other">%1$d items gewijzigd</item>
+  </plurals>
+  <string name="pending_shopping_list_notes">Notities gewijzigd</string>
+  <string name="pending_unknown_name">Onbekend</string>
+  <string name="pending_discarded_title">Niet verzonden</string>
+  <string name="pending_discarded_by">%1$s heeft het vastgelegd op %2$s, die van jou van %3$s is niet verzonden</string>
+  <string name="pending_discarded">Opnieuw vastgelegd op %1$s, die van jou van %2$s is niet verzonden</string>
+  <string name="pending_dismiss">Verbergen</string>
+  <string name="pending_dismiss_all">Alles verbergen</string>
+  <plurals name="pending_waiting">
+    <item quantity="one">%1$d wijziging wacht op verbinding</item>
+    <item quantity="other">%1$d wijzigingen wachten op verbinding</item>
+  </plurals>
+  <plurals name="pending_not_sent">
+    <item quantity="one">%1$d uitvoering niet verzonden</item>
+    <item quantity="other">%1$d uitvoeringen niet verzonden</item>
+  </plurals>
+  <string name="pending_sending_failed">Verzenden mislukt, wordt automatisch opnieuw geprobeerd</string>
+  <string name="pending_discarded_message">%1$s is intussen door iemand anders vastgelegd, die van jou is niet verzonden</string>
+  <plurals name="pending_discarded_messages">
+    <item quantity="one">%1$d uitvoering is niet verzonden, iemand anders heeft die intussen vastgelegd</item>
+    <item quantity="other">%1$d uitvoeringen zijn niet verzonden, anderen hebben die intussen vastgelegd</item>
+  </plurals>
+  <string name="pending_show">Tonen</string>
   <string name="recipes_title">Recepten</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Je hebt %1$d recept</item>
@@ -1443,6 +1489,50 @@
   <string name="wear_login_connect">Verbinden</string>
   <string name="wear_login_failed">Kan geen verbinding maken met de server</string>
   <string name="wear_list_empty">De boodschappenlijst is leeg</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d te laat</item>
+    <item quantity="other">%1$d te laat</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d vandaag</item>
+    <item quantity="other">%1$d vandaag</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d binnenkort</item>
+    <item quantity="other">%1$d binnenkort</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d verlopen</item>
+    <item quantity="other">%1$d verlopen</item>
+  </plurals>
+  <string name="wear_nothing_due">Niets te doen</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">Nog %1$d voor vandaag</item>
+    <item quantity="other">Nog %1$d voor vandaag</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Alles gedaan voor vandaag</string>
+  <string name="wear_due_later">Later</string>
+  <string name="wear_show_all">Alles tonen</string>
+  <string name="wear_chore_done">Gedaan</string>
+  <string name="wear_battery_charged">Opgeladen</string>
+  <string name="wear_undone">Ongedaan gemaakt</string>
+  <string name="wear_track_failed">Niet geregistreerd</string>
+  <string name="wear_undo_failed">Niet ongedaan gemaakt</string>
+  <string name="wear_no_due_date">Geen vervaldatum</string>
+  <string name="wear_show_details">Details tonen</string>
+  <string name="wear_add_input">Product of notitie</string>
+  <string name="wear_add_as_note">Toevoegen als notitie</string>
+  <string name="wear_in_stock">%1$s op voorraad</string>
+  <string name="wear_added">Toegevoegd</string>
+  <string name="wear_add_failed">Niet toegevoegd</string>
+  <string name="wear_offline">Geen verbinding</string>
+  <string name="wear_consumed">Verbruikt</string>
+  <string name="wear_booking_failed">Niet geboekt</string>
+  <string name="wear_open">Openen</string>
+  <string name="wear_tomorrow">Morgen</string>
+  <string name="wear_cook">Koken</string>
+  <string name="wear_step">Stap %1$d van %2$d</string>
+  <string name="wear_area_off">Uitgeschakeld op de server</string>
   <string name="userobject_create">%1$s maken</string>
   <string name="userobject_edit">%1$s bewerken</string>
   <string name="objects_delete_userobject">Weet je zeker dat je dit gebruikersobject wilt verwijderen?</string>

@@ -31,7 +31,10 @@ sealed interface WearState {
 
     data object LoggedOut : WearState
 
-    data class LoggedIn(val shopping: WearShoppingState) : WearState
+    data class LoggedIn(
+        val shopping: WearShoppingState,
+        val home: WearHomeState = WearHomeState(),
+    ) : WearState
 }
 
 /** The login entered on the watch. */
@@ -48,13 +51,14 @@ enum class WearLoginError {
 }
 
 /**
- * The watch's screen state: the login and one shopping list to show and check off. Offline first
- * like the phone: check offs are stored and queued, then replayed per item against the server's
- * current state ([WearShoppingList]).
+ * The watch's screen state: the login, the start page and one shopping list to show and check
+ * off. Offline first like the phone: check offs are stored and queued, then replayed per item
+ * against the server's current state ([WearShoppingList]).
  */
 class WearViewModel(
     private val auth: AuthRepository,
     private val shopping: WearShoppingList,
+    private val home: WearHome,
     private val sync: WearConnectionSync,
     private val phone: PhoneLink,
 ) : ViewModel() {
@@ -65,10 +69,14 @@ class WearViewModel(
     private val mutableLogin = MutableStateFlow(WearLoginForm())
     val login: StateFlow<WearLoginForm> = mutableLogin.asStateFlow()
 
-    val state: StateFlow<WearState> = combine(auth.authState, shopping.state) { auth, shopping ->
+    val state: StateFlow<WearState> = combine(
+        auth.authState,
+        shopping.state,
+        home.state,
+    ) { auth, shopping, home ->
         when (auth) {
             AuthState.LoggedOut -> WearState.LoggedOut
-            is AuthState.LoggedIn -> WearState.LoggedIn(shopping)
+            is AuthState.LoggedIn -> WearState.LoggedIn(shopping, home)
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, WearState.Loading)
 
@@ -81,7 +89,7 @@ class WearViewModel(
         }
     }
 
-    /** The app comes to the front: the list may have changed, or the phone may have a login. */
+    /** The app comes to the front: the data may have changed, or the phone may have a login. */
     fun onStart() {
         viewModelScope.launch {
             if (auth.authState.first() is AuthState.LoggedIn) refresh() else askPhone()
@@ -97,7 +105,7 @@ class WearViewModel(
         }
     }
 
-    /** Sends what is queued and downloads the lists; offline the stored ones stay. */
+    /** Sends what is queued and downloads what the start page counts; offline it stays. */
     fun refreshNow() {
         viewModelScope.launch { refresh() }
     }
@@ -106,11 +114,11 @@ class WearViewModel(
         if (mutableIsRefreshing.value) return
         mutableIsRefreshing.value = true
         try {
-            shopping.refresh()
+            home.refresh()
         } catch (e: CancellationException) {
             throw e
         } catch (_: GrocyApiException) {
-            // Offline the stored list goes on working, the rows show what is not sent yet
+            // Offline the stored data goes on working, the rows show what is not sent yet
         } finally {
             mutableIsRefreshing.value = false
         }

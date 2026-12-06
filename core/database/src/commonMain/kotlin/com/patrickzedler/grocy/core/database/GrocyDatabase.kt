@@ -57,8 +57,14 @@ import androidx.room3.RoomDatabaseConstructor
         BatteryDetailsEntity::class,
         EquipmentEntity::class,
         UserobjectEntity::class,
+        PendingTaskDoneEntity::class,
+        PendingMealPlanDoneEntity::class,
+        PendingChoreExecutionEntity::class,
+        PendingChargeCycleEntity::class,
+        PendingExecutionUndoEntity::class,
+        DiscardedExecutionEntity::class,
     ],
-    version = 14,
+    version = 15,
     autoMigrations = [
         // 2 adds product_thumbnails
         AutoMigration(from = 1, to = 2),
@@ -90,6 +96,10 @@ import androidx.room3.RoomDatabaseConstructor
         AutoMigration(from = 12, to = 13),
         // 14 adds the objects of userentities with their field values
         AutoMigration(from = 13, to = 14),
+        // 15 adds what was done offline to tasks, the meal plan, chores and batteries and not
+        // sent yet, the executions discarded because someone else tracked them meanwhile and
+        // what queued check offs and notes were before, so discarding them brings that back
+        AutoMigration(from = 14, to = 15),
     ],
 )
 @ConstructedBy(GrocyDatabaseConstructor::class)
@@ -111,6 +121,8 @@ abstract class GrocyDatabase : RoomDatabase() {
     abstract fun batteryDao(): BatteryDao
 
     abstract fun equipmentDao(): EquipmentDao
+
+    abstract fun pendingDao(): PendingDao
 }
 
 // Room generates the actual objects for every platform

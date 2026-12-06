@@ -2,4 +2,16 @@
 <resources>
   <string name="tile_shopping_list">购物清单</string>
   <string name="tile_shopping_list_description">购物清单上还剩什么</string>
+  <string name="tile_due_today">今天到期</string>
+  <string name="tile_due_today_description">逾期和今天到期的家务与任务</string>
+  <string name="tile_chores">家务</string>
+  <string name="tile_chores_description">到期的家务</string>
+  <string name="tile_tasks">任务</string>
+  <string name="tile_tasks_description">到期的任务</string>
+  <string name="tile_batteries">电池</string>
+  <string name="tile_batteries_description">到期的电池</string>
+  <string name="tile_due_products">即将到期的产品</string>
+  <string name="tile_due_products_description">已过期、逾期和即将到期的产品</string>
+  <string name="tile_meal_plan">膳食计划</string>
+  <string name="tile_meal_plan_description">今天的膳食计划</string>
 </resources>

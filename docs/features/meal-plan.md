@@ -16,8 +16,11 @@ Grocy's meal plan page (`/mealplan`) and its sections (`/mealplansections`), par
   to Sunday) and a shadow recipe per planned recipe (`mealplan-shadow`, "YYYY-MM-DD#<entry
   id>", at the entry's servings). `RecipesRepository.refresh` downloads them
   (`objects/recipes?query[]=type!=normal`) with their `recipes/fulfillment` rows into
-  `meal_plan_recipes`; nothing is computed locally. Every change is online only and downloads
-  entries and those recipes again (`afterChange`, a failed download never fails the change).
+  `meal_plan_recipes`; nothing is computed locally. Marking an entry done or undone works offline
+  (stored at once, queued, `syncStates`, `SyncIndicator` after the entry's name); every other
+  change is online only. Once the server took
+  a change the app downloads entries and those recipes again (`afterChange`, a failed download
+  never fails the change).
   Normal recipe lists filter the type on the client too.
 - Weeks (`mealPlanWeekStart`): Grocy's `MEAL_PLAN_FIRST_DAY_OF_WEEK` (0 Sunday to 6, -1
   today's weekday), else `CALENDAR_FIRST_DAY_OF_WEEK`, else the language's first day

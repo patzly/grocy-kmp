@@ -4,6 +4,7 @@ import androidx.compose.runtime.Stable
 import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
+import com.patrickzedler.grocy.core.model.sync.TrackedExecution
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
 import kotlinx.coroutines.CoroutineScope
@@ -14,12 +15,12 @@ import kotlinx.coroutines.launch
 
 /** What an action on a battery did, for Grocy's messages. */
 internal sealed interface BatteryEvent {
-    /** [cycleId] undoes it. */
+    /** [tracked] undoes it, sent or still queued. */
     data class Tracked(
         val batteryId: Int,
         val batteryName: String,
         val trackedTime: String,
-        val cycleId: Int,
+        val tracked: TrackedExecution,
     ) : BatteryEvent
 
     data object Undone : BatteryEvent
@@ -53,8 +54,8 @@ internal class BatteryActions(
         scope.launch {
             var event: BatteryEvent? = null
             val error = changeErrorOf {
-                val id = repository.track(batteryId, trackedTime)
-                event = BatteryEvent.Tracked(batteryId, batteryName, trackedTime, id)
+                val tracked = repository.track(batteryId, trackedTime)
+                event = BatteryEvent.Tracked(batteryId, batteryName, trackedTime, tracked)
             }
             tracking -= batteryId
             eventChannel.send(event ?: BatteryEvent.Failed(requireNotNull(error)))
@@ -64,7 +65,7 @@ internal class BatteryActions(
     /** Grocy's "Undo" of a message. */
     fun undo(event: BatteryEvent.Tracked) {
         scope.launch {
-            val error = changeErrorOf { repository.undo(event.cycleId, event.batteryId) }
+            val error = changeErrorOf { repository.undo(event.tracked, event.batteryId) }
             eventChannel.send(error?.let(BatteryEvent::Failed) ?: BatteryEvent.Undone)
         }
     }

@@ -13,6 +13,7 @@ import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
+import com.patrickzedler.grocy.core.data.sync.PendingRepository
 import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,9 @@ interface StartDependencies {
     val calendarRepository: CalendarRepository
     val stockRepository: StockRepository
     val shoppingListRepository: ShoppingListRepository
+
+    /** What was done offline and waits to be sent, and the executions discarded meanwhile. */
+    val pendingRepository: PendingRepository
 
     /** How the user arranged the screen, read at app start. */
     val startLayoutRepository: StartLayoutRepository
