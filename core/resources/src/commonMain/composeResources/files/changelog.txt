@@ -8,11 +8,11 @@ Grocy has been rebuilt from the ground up. This is the first release of the new 
 - Pages, forms and lists like in Grocy's web frontend, so you find your way immediately
 - A start screen with everything at a glance, in the order you choose
 - Layouts for phones, foldables, tablets and desktops
-- Shopping lists and their shopping mode also work offline
+- Works offline: check off the shopping list, complete tasks, track chores and batteries and mark meal plan entries done without a connection, sent when you are back online without overwriting what others changed
 - Daily notifications about what is due
 - Home screen widgets for the shopping list, tasks and calendar
 - Several accounts and servers, switched with a swipe on the profile picture
-- A Wear OS app with the shopping list and a tile
+- A Wear OS app with the shopping list (also adding by voice), chores, tasks, due products, the meal plan with recipes step by step and batteries, with tiles and watch face complications
 - A web app with the same features, installable from the browser
 
 #### What changes for you?

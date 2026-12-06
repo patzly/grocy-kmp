@@ -6,6 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DueDateScanTest {
 
@@ -47,5 +48,28 @@ class DueDateScanTest {
         assertEquals("7", field.text.toString())
         assertFalse(scan.isOpen)
         assertEquals(today - 2, scan.invalidDate)
+    }
+
+    @Test
+    fun buttonOpensAndClosesTheCameraWhereDatesCanBeScanned() {
+        val scan = DueDaysScan(TextFieldState("7"))
+
+        scan.onButtonClick(canScan = true)
+        val opened = scan.isOpen
+        scan.onButtonClick(canScan = true)
+
+        assertTrue(opened)
+        assertFalse(scan.isOpen)
+        assertFalse(scan.showsUnlock)
+    }
+
+    @Test
+    fun buttonWithoutTheUnlockKeyOffersTheUnlockApp() {
+        val scan = DueDaysScan(TextFieldState("7"))
+
+        scan.onButtonClick(canScan = false)
+
+        assertTrue(scan.showsUnlock)
+        assertFalse(scan.isOpen)
     }
 }

@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -51,6 +53,9 @@ import com.patrickzedler.grocy.core.resources.product_due_days_scan_invalid
 import com.patrickzedler.grocy.core.resources.product_due_days_scan_invalid_title
 import com.patrickzedler.grocy.core.scanner.LocalTextRecognizerFactory
 import com.patrickzedler.grocy.core.scanner.TextScanner
+import com.patrickzedler.grocy.core.ui.AppDialog
+import com.patrickzedler.grocy.core.ui.AppDialogHost
+import com.patrickzedler.grocy.core.ui.LocalUnlockState
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -60,6 +65,27 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun canScanDueDates(): Boolean = LocalTextRecognizerFactory.current != null
+
+/**
+ * Whether due date fields show their scan button without scanning, to offer the unlock app that
+ * scans due dates: the Play app without its key. GrocyApp provides it.
+ */
+val LocalDueDateUnlockOffer = staticCompositionLocalOf { false }
+
+/** Whether due date fields show their scan button: to scan, or to offer the unlock app. */
+@Composable
+internal fun showsDueDateScanButton(): Boolean =
+    canScanDueDates() || LocalDueDateUnlockOffer.current
+
+/** The unlock app's dialog, which a scan button opens while due dates cannot be scanned yet. */
+@Composable
+internal fun DueDateUnlockDialog(onDismissRequest: () -> Unit) {
+    AppDialogHost(
+        dialog = AppDialog.UNLOCK,
+        unlockState = LocalUnlockState.current,
+        onDialogChange = { if (it == null) onDismissRequest() },
+    )
+}
 
 /**
  * The days a due days field gets for the scanned date [epochDay]: the days from [today] until it,
@@ -191,6 +217,14 @@ class DueDaysScan internal constructor(private val state: TextFieldState) {
     var isOpen by mutableStateOf(false)
         internal set
 
+    /** Whether the unlock app's dialog is shown, after a tap while dates cannot be scanned. */
+    internal var showsUnlock by mutableStateOf(false)
+
+    /** A tap on its button: opens or closes the camera, else offers the unlock app. */
+    internal fun onButtonClick(canScan: Boolean) {
+        if (canScan) isOpen = !isOpen else showsUnlock = true
+    }
+
     /** The scanned date that is not after today, while its dialog is shown. */
     internal var invalidDate by mutableStateOf<Long?>(null)
 
@@ -213,22 +247,26 @@ class DueDaysScan internal constructor(private val state: TextFieldState) {
         }
 }
 
-/** The date scanner of the due days field of [state], null where dates cannot be scanned. */
+/**
+ * The date scanner of the due days field of [state], null where dates cannot be scanned and no
+ * unlock app is offered.
+ */
 @Composable
 fun rememberDueDaysScan(state: TextFieldState): DueDaysScan? {
     val scan = rememberSaveable(
         state,
         saver = listSaver<DueDaysScan, Any>(
-            save = { listOfNotNull(it.isOpen, it.invalidDate) },
+            save = { listOfNotNull(it.isOpen, it.showsUnlock, it.invalidDate) },
             restore = { values ->
                 DueDaysScan(state).apply {
                     isOpen = values[0] as Boolean
-                    invalidDate = values.getOrNull(1) as Long?
+                    showsUnlock = values[1] as Boolean
+                    invalidDate = values.getOrNull(2) as Long?
                 }
             },
         ),
     ) { DueDaysScan(state) }
-    return scan.takeIf { canScanDueDates() }
+    return scan.takeIf { showsDueDateScanButton() }
 }
 
 /**
@@ -237,11 +275,19 @@ fun rememberDueDaysScan(state: TextFieldState): DueDaysScan? {
  */
 @Composable
 fun DueDaysScanButton(scan: DueDaysScan) {
+    val canScan = canScanDueDates()
+    // Losing the key closes the camera, which could not read anything anymore
+    LaunchedEffect(canScan) {
+        if (!canScan) scan.isOpen = false
+    }
     DateScanButton(
         isScannerOpen = scan.isOpen,
         description = stringResource(Res.string.product_due_days_scan),
-        onClick = { scan.isOpen = !scan.isOpen },
+        onClick = { scan.onButtonClick(canScan) },
     )
+    if (scan.showsUnlock) {
+        DueDateUnlockDialog(onDismissRequest = { scan.showsUnlock = false })
+    }
     scan.invalidDate?.let { epochDay ->
         TextDialog(
             title = stringResource(Res.string.product_due_days_scan_invalid_title),

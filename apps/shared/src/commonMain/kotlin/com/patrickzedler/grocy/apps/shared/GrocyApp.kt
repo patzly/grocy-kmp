@@ -30,6 +30,7 @@ import com.patrickzedler.grocy.core.navigation.rememberNavigator
 import com.patrickzedler.grocy.core.scanner.BarcodeDecoderFactory
 import com.patrickzedler.grocy.core.forms.DateInputSettings
 import com.patrickzedler.grocy.core.forms.LocalDateInput
+import com.patrickzedler.grocy.core.forms.LocalDueDateUnlockOffer
 import com.patrickzedler.grocy.core.forms.LocalEverythingDownloaded
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.scanner.LocalBarcodeDecoderFactory
@@ -104,6 +105,7 @@ fun GrocyApp(
         val barcodeDecoderFactory by graph.barcodeDecoderFactory
             .collectAsStateWithLifecycle(initialValue = BarcodeDecoderFactory.Zxing)
         val scansDueDates by graph.scansDueDates.collectAsStateWithLifecycle()
+        val offersDueDateUnlock by graph.offersDueDateUnlock.collectAsStateWithLifecycle()
 
         val pointerKind = rememberPointerKindState()
         val unlockState by graph.unlockRepository.unlockState.collectAsStateWithLifecycle()
@@ -115,6 +117,7 @@ fun GrocyApp(
         CompositionLocalProvider(
             LocalBarcodeDecoderFactory provides barcodeDecoderFactory,
             LocalTextRecognizerFactory provides graph.textRecognizer.takeIf { scansDueDates },
+            LocalDueDateUnlockOffer provides offersDueDateUnlock,
             LocalEverythingDownloaded provides isEverythingDownloaded,
             LocalPointerKind provides pointerKind,
             LocalUnlockState provides unlockState,

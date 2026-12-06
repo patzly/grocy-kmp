@@ -173,4 +173,30 @@ class ScannerRepositoryTest {
 
         assertTrue(repository().scansDueDates.value)
     }
+
+    @Test
+    fun withoutTheUnlockKeyDueDateFieldsOfferTheUnlockApp() = runTest {
+        assertTrue(repository().offersDueDateUnlock.value)
+    }
+
+    @Test
+    fun onceUnlockedDueDateFieldsOfferNoUnlockApp() = runTest {
+        checker.keyInstalled = true
+
+        assertFalse(repository().offersDueDateUnlock.value)
+    }
+
+    @Test
+    fun fossAndWebOfferNoUnlockAppForDueDates() = runTest {
+        assertFalse(repository(hasUnlockApp = false, canReadText = false).offersDueDateUnlock.value)
+    }
+
+    @Test
+    fun turnedOffDueDateScanningOffersNoUnlockApp() = runTest {
+        val repository = repository()
+
+        repository.setScanDueDates(false)
+
+        assertFalse(repository.offersDueDateUnlock.value)
+    }
 }

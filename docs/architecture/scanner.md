@@ -73,3 +73,7 @@ matrix print that is hard to read.
   never fills a field. A date with an alternative pauses the camera and asks with two buttons.
 - `DateTextItem(scanDueDate = true)` (bookings, stock entries) and the product's default due
   days (`rememberDueDaysScan`) open the camera below the field (`DueDateScanner`).
+- To promote the unlock app, the Play app without the key shows these buttons anyway
+  (`ScannerRepository.offersDueDateUnlock`, provided as `LocalDueDateUnlockOffer`); a tap opens
+  the unlock dialog instead of the camera. FOSS and web, which cannot read text, show none, and
+  neither does anyone who turned "Scan due dates" off.

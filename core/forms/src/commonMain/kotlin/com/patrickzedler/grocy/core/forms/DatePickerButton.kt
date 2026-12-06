@@ -450,7 +450,8 @@ private val TimeInputMinWidth = 280.dp
  * typed in the order of [LocalDateInput].
  *
  * @param scanDueDate offers the camera below the field that reads the due date printed on a
- *   package, where the app can read text ([canScanDueDates]).
+ *   package, where the app can read text ([canScanDueDates]); in the Play app without the unlock
+ *   key its button offers the unlock app instead ([LocalDueDateUnlockOffer]).
  */
 @Composable
 fun DateTextItem(
@@ -472,16 +473,20 @@ fun DateTextItem(
 ) {
     val input = LocalDateInput.current
     val scans = scanDueDate && enabled && canScanDueDates()
+    val showsScanButton = scanDueDate && enabled && showsDueDateScanButton()
     var isScannerOpen by rememberSaveable { mutableStateOf(false) }
+    var showsUnlock by rememberSaveable { mutableStateOf(false) }
     // A field turned off, e.g. never overdue, closes its camera
     LaunchedEffect(scans) {
         if (!scans) isScannerOpen = false
     }
-    val scanButton: (@Composable () -> Unit)? = if (scans) {
+    val scanButton: (@Composable () -> Unit)? = if (showsScanButton) {
         {
             DueDateScanButton(
                 isScannerOpen = isScannerOpen,
-                onClick = { isScannerOpen = !isScannerOpen },
+                onClick = {
+                    if (scans) isScannerOpen = !isScannerOpen else showsUnlock = true
+                },
                 enabled = enabled,
             )
         }
@@ -500,6 +505,9 @@ fun DateTextItem(
         }
     } else {
         null
+    }
+    if (showsUnlock) {
+        DueDateUnlockDialog(onDismissRequest = { showsUnlock = false })
     }
     if (input.keyboard) {
         TypedDateItem(

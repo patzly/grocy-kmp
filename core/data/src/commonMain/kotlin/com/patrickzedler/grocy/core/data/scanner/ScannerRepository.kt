@@ -60,6 +60,15 @@ class ScannerRepository(
             chosen == true && canScanDueDates(unlockState)
         }.stateIn(scope, SharingStarted.Eagerly, false)
 
+    /**
+     * Whether due date fields show their scan button only to offer the unlock app: the platform
+     * can read text, but the key is missing; false for the moment until that is read.
+     */
+    val offersDueDateUnlock: StateFlow<Boolean> =
+        combine(scanDueDates, unlockRepository.unlockState) { chosen, unlockState ->
+            chosen == true && canReadText && unlockState?.isUnlocked == false
+        }.stateIn(scope, SharingStarted.Eagerly, false)
+
     /** Whether [unlockState] and the platform allow reading due dates at all. */
     fun canScanDueDates(unlockState: UnlockState?): Boolean =
         canReadText && unlockState?.isUnlocked == true

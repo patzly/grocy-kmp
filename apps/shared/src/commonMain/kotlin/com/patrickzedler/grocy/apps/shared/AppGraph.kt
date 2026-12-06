@@ -462,6 +462,11 @@ class AppGraph(
     /** Whether due date fields offer their scanner, read at app start. */
     internal val scansDueDates: StateFlow<Boolean> by lazy { scannerRepository.scansDueDates }
 
+    /** Whether due date fields offer the unlock app instead, read at app start. */
+    internal val offersDueDateUnlock: StateFlow<Boolean> by lazy {
+        scannerRepository.offersDueDateUnlock
+    }
+
     /** Reads due dates where [scansDueDates], provided to every date scanner by GrocyApp. */
     internal val textRecognizer: TextRecognizerFactory? = platform.textRecognizer
 
