@@ -7,7 +7,8 @@ import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.os.Build
-import androidx.wear.tiles.TileService
+import android.util.Log
+import androidx.glance.wear.GlanceWearWidget
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
 import com.patrickzedler.grocy.core.data.auth.AuthState
@@ -46,12 +47,13 @@ import com.patrickzedler.grocy.core.wear.WearHome
 import com.patrickzedler.grocy.core.wear.WearMealPlan
 import com.patrickzedler.grocy.core.wear.WearShoppingAdd
 import com.patrickzedler.grocy.core.wear.WearShoppingList
-import com.patrickzedler.grocy.core.wear.WearTile
-import com.patrickzedler.grocy.core.wear.WearTileState
-import com.patrickzedler.grocy.core.wear.WearTiles
+import com.patrickzedler.grocy.core.wear.WearAreaWidget
+import com.patrickzedler.grocy.core.wear.WearWidgetState
+import com.patrickzedler.grocy.core.wear.WearAreaWidgets
 import com.patrickzedler.grocy.core.wear.WearTasks
-import com.patrickzedler.grocy.core.wear.WearTileSummary
+import com.patrickzedler.grocy.core.wear.WearWidgetSummary
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -213,8 +215,8 @@ class WearGraph(context: Context) {
     /** The batteries' list and detail pages. */
     val batteries = WearBatteries(batteriesRepository, masterData)
 
-    /** The tiles of the areas besides the shopping list's. */
-    val tiles = WearTiles(
+    /** The widgets of the areas besides the shopping list's. */
+    val widgets = WearAreaWidgets(
         home = home,
         chores = chores,
         tasks = tasks,
@@ -223,14 +225,14 @@ class WearGraph(context: Context) {
         mealPlan = mealPlanPages,
     )
 
-    /** What [tile] shows, logged out while nobody is. */
-    fun tileState(tile: WearTile): Flow<WearTileState> =
-        combine(auth.authState, tiles.state(tile)) { auth, state ->
-            if (auth is AuthState.LoggedIn) state else WearTileState.LoggedOut
+    /** What [widget] shows, logged out while nobody is. */
+    fun widgetState(widget: WearAreaWidget): Flow<WearWidgetState> =
+        combine(auth.authState, widgets.state(widget)) { auth, state ->
+            if (auth is AuthState.LoggedIn) state else WearWidgetState.LoggedOut
         }.distinctUntilChanged()
 
     /** The numbers for the watch face. */
-    val complications = WearComplications(home, shoppingList, tiles)
+    val complications = WearComplications(home, shoppingList, widgets)
 
     /** What [complication] shows, logged out while nobody is. */
     fun complicationState(complication: WearComplication): Flow<WearComplicationState> =
@@ -251,9 +253,9 @@ class WearGraph(context: Context) {
         discardedExecutions = DiscardedExecutionsRepository(database),
     )
 
-    /** What the tile shows, null while nobody is logged in. */
-    val tileSummary: Flow<WearTileSummary?> =
-        combine(auth.authState, shoppingList.tileSummary) { auth, summary ->
+    /** What the widget shows, null while nobody is logged in. */
+    val widgetSummary: Flow<WearWidgetSummary?> =
+        combine(auth.authState, shoppingList.widgetSummary) { auth, summary ->
             summary.takeIf { auth is AuthState.LoggedIn }
         }.distinctUntilChanged()
 
@@ -294,7 +296,7 @@ class WearGraph(context: Context) {
             certificates.settings.filterNotNull().drop(1).collect { tlsOptions.notifyChanged() }
         }
         val listPreferences = appContext.getSharedPreferences("wear_list", Context.MODE_PRIVATE)
-        // Kept across processes, so the tile and a new start show the list chosen last
+        // Kept across processes, so the widget and a new start show the list chosen last
         if (listPreferences.contains(KEY_LIST)) {
             shopping.selectList(listPreferences.getInt(KEY_LIST, 0))
         }
@@ -303,18 +305,15 @@ class WearGraph(context: Context) {
                 listPreferences.edit().putInt(KEY_LIST, it).apply()
             }
         }
-        // The tiles ask for themselves only rarely, a change should show up right away
+        // The widgets ask for themselves only rarely, a change should show up right away
         scope.launch {
-            tileSummary.drop(1).collect {
-                TileService.getUpdater(appContext)
-                    .requestUpdate(ShoppingListTileService::class.java)
-            }
+            val widget = ShoppingListWidget()
+            widgetSummary.drop(1).collect { widget.pushUpdate(appContext) }
         }
-        WearTile.entries.forEach { tile ->
+        WearAreaWidget.entries.forEach { area ->
             scope.launch {
-                tileState(tile).drop(1).collect {
-                    TileService.getUpdater(appContext).requestUpdate(tile.serviceClass())
-                }
+                val widget = area.glanceWidget()
+                widgetState(area).drop(1).collect { widget.pushUpdate(appContext) }
             }
         }
         // Watch faces ask only every half hour, a changed number should show up right away
@@ -345,5 +344,19 @@ class WearGraph(context: Context) {
 
     private companion object {
         const val KEY_LIST = "list_id"
+    }
+}
+
+/**
+ * Asks the system to show this widget's new content. A failed update leaves the old content until
+ * the next change or the system's own request, it must not end the collecting of changes.
+ */
+private suspend fun GlanceWearWidget.pushUpdate(context: Context) {
+    try {
+        triggerUpdateAll(context)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w("WearGraph", "Widget update failed: ${e.javaClass.simpleName}")
     }
 }

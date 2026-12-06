@@ -188,7 +188,7 @@ internal fun WearPendingScreen(viewModel: WearPendingViewModel) {
             content = { list(it) },
         )
     } else {
-        ScreenScaffold(scrollState = listState, content = { list(it) })
+        ScreenScaffold(scrollState = listState, content = { list(it.withCenteredEnd()) })
     }
 
     val change = discarding

@@ -2,7 +2,7 @@ package com.patrickzedler.grocy.core.wear
 
 /**
  * The watch's colors where the system offers none from the watch face, as ARGB values for the app
- * and its tile: the green of the phone app (hue 154) in the tones Wear OS gives each color role,
+ * and its widget: the green of the phone app (hue 154) in the tones Wear OS gives each color role,
  * which are built for a black background and differ from the phone's.
  */
 object WearPalette {

@@ -35,10 +35,20 @@ class WearHomeStateTest {
         sections.single { it.section == section }.status
 
     @Test
-    fun everyAreaOfTheServerShowsInItsOrder() {
+    fun everyAreaOfTheServerShowsInThePhonesOrder() {
         val state = state(WearHomeData())
 
-        assertEquals(WearSection.entries, state.sections.map { it.section })
+        assertEquals(
+            listOf(
+                WearSection.DUE_PRODUCTS,
+                WearSection.SHOPPING_LIST,
+                WearSection.MEAL_PLAN,
+                WearSection.CHORES,
+                WearSection.TASKS,
+                WearSection.BATTERIES,
+            ),
+            state.sections.map { it.section },
+        )
         assertFalse(state.isOnlyShoppingList)
     }
 
@@ -89,7 +99,7 @@ class WearHomeStateTest {
 
     @Test
     fun theShoppingListCountsWhatIsLeftToBuy() {
-        val summary = WearTileSummary("Shop", total = 5, left = 2, nextItems = emptyList())
+        val summary = WearWidgetSummary("Shop", total = 5, left = 2, nextItems = emptyList())
 
         val state = state(WearHomeData(shoppingList = summary))
 
@@ -110,7 +120,6 @@ class WearHomeStateTest {
             .single { it.section == WearSection.CHORES }
 
         assertEquals(WearSectionStatus.Due(overdue = 1, dueToday = 1, dueSoon = 1), section.status)
-        assertTrue(section.isAlert)
     }
 
     @Test
@@ -125,7 +134,6 @@ class WearHomeStateTest {
             .single { it.section == WearSection.TASKS }
 
         assertEquals(WearSectionStatus.Due(overdue = 0, dueToday = 1, dueSoon = 1), section.status)
-        assertFalse(section.isAlert)
     }
 
     @Test
@@ -162,7 +170,6 @@ class WearHomeStateTest {
             WearSectionStatus.DueProducts(expired = 1, overdue = 1, dueSoon = 1),
             section.status,
         )
-        assertTrue(section.isAlert)
     }
 
     @Test

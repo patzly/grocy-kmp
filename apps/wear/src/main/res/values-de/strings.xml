@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Einkaufszettel</string>
-  <string name="tile_shopping_list_description">Was auf deinem Einkaufszettel noch fehlt</string>
-  <string name="tile_due_today">Heute fällig</string>
-  <string name="tile_due_today_description">Überfällige und heute fällige Hausarbeiten und Aufgaben</string>
-  <string name="tile_chores">Hausarbeiten</string>
-  <string name="tile_chores_description">Die fälligen Hausarbeiten</string>
-  <string name="tile_tasks">Aufgaben</string>
-  <string name="tile_tasks_description">Die fälligen Aufgaben</string>
-  <string name="tile_batteries">Batterien</string>
-  <string name="tile_batteries_description">Die fälligen Batterien</string>
-  <string name="tile_due_products">Bald fällige Produkte</string>
-  <string name="tile_due_products_description">Abgelaufene, überfällige und bald fällige Produkte</string>
-  <string name="tile_meal_plan">Speiseplan</string>
-  <string name="tile_meal_plan_description">Der heutige Speiseplan</string>
+  <string name="widget_shopping_list">Einkaufszettel</string>
+  <string name="widget_shopping_list_description">Was auf deinem Einkaufszettel noch fehlt</string>
+  <string name="widget_chores_and_tasks">Hausarbeiten &amp; Aufgaben</string>
+  <string name="widget_chores_and_tasks_description">Überfällige und heute fällige Hausarbeiten und Aufgaben</string>
+  <string name="widget_chores">Hausarbeiten</string>
+  <string name="widget_chores_description">Die fälligen Hausarbeiten</string>
+  <string name="widget_tasks">Aufgaben</string>
+  <string name="widget_tasks_description">Die fälligen Aufgaben</string>
+  <string name="widget_batteries">Batterien</string>
+  <string name="widget_batteries_description">Die fälligen Batterien</string>
+  <string name="widget_stock">Bestand</string>
+  <string name="widget_stock_description">Abgelaufene, überfällige und bald fällige Produkte</string>
+  <string name="widget_meal_plan">Speiseplan</string>
+  <string name="widget_meal_plan_description">Der heutige Speiseplan</string>
 </resources>

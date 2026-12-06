@@ -253,11 +253,11 @@ class WearShoppingStateTest {
     }
 
     @Test
-    fun theTileSaysWhatIsLeftAndWhatComesNext() {
-        val summary = wearTileSummary(state())
+    fun theWidgetSaysWhatIsLeftAndWhatComesNext() {
+        val summary = wearWidgetSummary(state())
 
         assertEquals(
-            WearTileSummary(
+            WearWidgetSummary(
                 listName = "Shop",
                 total = 4,
                 left = 3,
@@ -268,18 +268,18 @@ class WearShoppingStateTest {
     }
 
     @Test
-    fun theTileNamesAtMostThreeItemsAndSkipsUnknownOnes() {
+    fun theWidgetNamesAtMostThreeItemsAndSkipsUnknownOnes() {
         val many = (1..5).map { item(it, productId = 1) } + item(6, productId = 999)
 
-        val summary = wearTileSummary(state(items = many))
+        val summary = wearWidgetSummary(state(items = many))
 
         assertEquals(3, summary.nextItems.size)
         assertEquals(6, summary.left)
     }
 
     @Test
-    fun theTileOfADoneListNamesNothing() {
-        val summary = wearTileSummary(state(items = listOf(item(1, productId = 1, done = true))))
+    fun theWidgetOfADoneListNamesNothing() {
+        val summary = wearWidgetSummary(state(items = listOf(item(1, productId = 1, done = true))))
 
         assertEquals(0, summary.left)
         assertEquals(1, summary.total)

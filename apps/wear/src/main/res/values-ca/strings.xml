@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Llista de la compra</string>
-  <string name="tile_shopping_list_description">El que et queda a la llista de la compra</string>
-  <string name="tile_due_today">Venç avui</string>
-  <string name="tile_due_today_description">Tasques domèstiques i tasques endarrerides i les que vencen avui</string>
-  <string name="tile_chores">Tasques domèstiques</string>
-  <string name="tile_chores_description">Les tasques domèstiques que vencen</string>
-  <string name="tile_tasks">Tasques</string>
-  <string name="tile_tasks_description">Les tasques que vencen</string>
-  <string name="tile_batteries">Bateries</string>
-  <string name="tile_batteries_description">Les bateries que vencen</string>
-  <string name="tile_due_products">Productes que vencen</string>
-  <string name="tile_due_products_description">Productes caducats, vençuts i que vencen aviat</string>
-  <string name="tile_meal_plan">Pla de menjars</string>
-  <string name="tile_meal_plan_description">El pla de menjars d’avui</string>
+  <string name="widget_shopping_list">Llista de la compra</string>
+  <string name="widget_shopping_list_description">El que et queda a la llista de la compra</string>
+  <string name="widget_chores_and_tasks">Feines i tasques</string>
+  <string name="widget_chores_and_tasks_description">Tasques domèstiques i tasques endarrerides i les que vencen avui</string>
+  <string name="widget_chores">Tasques domèstiques</string>
+  <string name="widget_chores_description">Les tasques domèstiques que vencen</string>
+  <string name="widget_tasks">Tasques</string>
+  <string name="widget_tasks_description">Les tasques que vencen</string>
+  <string name="widget_batteries">Bateries</string>
+  <string name="widget_batteries_description">Les bateries que vencen</string>
+  <string name="widget_stock">Existències</string>
+  <string name="widget_stock_description">Productes caducats, vençuts i que vencen aviat</string>
+  <string name="widget_meal_plan">Pla de menjars</string>
+  <string name="widget_meal_plan_description">El pla de menjars d’avui</string>
 </resources>

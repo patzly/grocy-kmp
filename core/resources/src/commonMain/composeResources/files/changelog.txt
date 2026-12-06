@@ -12,7 +12,7 @@ Grocy has been rebuilt from the ground up. This is the first release of the new 
 - Daily notifications about what is due
 - Home screen widgets for the shopping list, tasks and calendar
 - Several accounts and servers, switched with a swipe on the profile picture
-- A Wear OS app with the shopping list (also adding by voice), chores, tasks, due products, the meal plan with recipes step by step and batteries, with tiles and watch face complications
+- A Wear OS app with the shopping list (also adding by voice), chores, tasks, due products, the meal plan with recipes step by step and batteries, with widgets and watch face complications
 - A web app with the same features, installable from the browser
 
 #### What changes for you?

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Nákupný zoznam</string>
-  <string name="tile_shopping_list_description">Čo ešte zostáva na nákupnom zozname</string>
-  <string name="tile_due_today">Dnes splatné</string>
-  <string name="tile_due_today_description">Oneskorené domáce práce a úlohy a tie, ktoré sú splatné dnes</string>
-  <string name="tile_chores">Domáce práce</string>
-  <string name="tile_chores_description">Splatné domáce práce</string>
-  <string name="tile_tasks">Úlohy</string>
-  <string name="tile_tasks_description">Splatné úlohy</string>
-  <string name="tile_batteries">Batérie</string>
-  <string name="tile_batteries_description">Splatné batérie</string>
-  <string name="tile_due_products">Čoskoro exspirujúce produkty</string>
-  <string name="tile_due_products_description">Exspirované, po termíne a čoskoro exspirujúce produkty</string>
-  <string name="tile_meal_plan">Jedálny plán</string>
-  <string name="tile_meal_plan_description">Dnešný jedálny plán</string>
+  <string name="widget_shopping_list">Nákupný zoznam</string>
+  <string name="widget_shopping_list_description">Čo ešte zostáva na nákupnom zozname</string>
+  <string name="widget_chores_and_tasks">Povinnosti a úlohy</string>
+  <string name="widget_chores_and_tasks_description">Oneskorené domáce práce a úlohy a tie, ktoré sú splatné dnes</string>
+  <string name="widget_chores">Domáce práce</string>
+  <string name="widget_chores_description">Splatné domáce práce</string>
+  <string name="widget_tasks">Úlohy</string>
+  <string name="widget_tasks_description">Splatné úlohy</string>
+  <string name="widget_batteries">Batérie</string>
+  <string name="widget_batteries_description">Splatné batérie</string>
+  <string name="widget_stock">Zásoba</string>
+  <string name="widget_stock_description">Exspirované, po termíne a čoskoro exspirujúce produkty</string>
+  <string name="widget_meal_plan">Jedálny plán</string>
+  <string name="widget_meal_plan_description">Dnešný jedálny plán</string>
 </resources>

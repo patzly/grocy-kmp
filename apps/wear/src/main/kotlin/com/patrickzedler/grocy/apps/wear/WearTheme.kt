@@ -20,6 +20,11 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.SplitCheckboxButtonColors
 import androidx.wear.compose.material3.Typography
 import androidx.wear.compose.material3.dynamicColorScheme
+import com.materialkolor.hct.Hct
+import com.materialkolor.ktx.harmonize
+import com.materialkolor.ktx.toColor
+import com.materialkolor.ktx.toHct
+import com.materialkolor.palettes.TonalPalette
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.google_sans_flex_medium
 import com.patrickzedler.grocy.core.resources.google_sans_flex_regular
@@ -49,13 +54,13 @@ internal fun GrocyWearTheme(content: @Composable () -> Unit) {
     }
 }
 
-/** A container and what is drawn on it. */
+/** A container and what is drawn on it, and [color] for text in this status on a surface. */
 @Immutable
-internal data class StatusColor(val container: Color, val content: Color)
+internal data class StatusColor(val container: Color, val content: Color, val color: Color)
 
 /**
- * Grocy's highlighted rows on the watch, always together with a text: overdue and expired in the
- * error colors, due today in tertiary, due soon in secondary.
+ * Grocy's highlighted rows on the watch like on the phone, always together with a text: overdue
+ * and expired red, due today blue, due soon yellow.
  */
 @Immutable
 internal data class WearStatusColors(
@@ -64,12 +69,33 @@ internal data class WearStatusColors(
     val dueSoon: StatusColor,
 )
 
-/** The status colors of [scheme]. */
+/** The status colors of [scheme], turned towards its primary color like the phone's. */
 internal fun wearStatusColors(scheme: ColorScheme) = WearStatusColors(
-    overdue = StatusColor(scheme.errorContainer, scheme.onErrorContainer),
-    dueToday = StatusColor(scheme.tertiaryContainer, scheme.onTertiaryContainer),
-    dueSoon = StatusColor(scheme.secondaryContainer, scheme.onSecondaryContainer),
+    overdue = statusColorOf(RED_HUE, scheme.primary),
+    dueToday = statusColorOf(BLUE_HUE, scheme.primary),
+    dueSoon = statusColorOf(YELLOW_HUE, scheme.primary),
 )
+
+/**
+ * The status color of [hue] (HCT) as the phone's dark theme makes it (`statusColorOf` of
+ * `core:design`, which the watch does not depend on for one function): harmonized with
+ * [primary] and as colorful as it, in the tones of Material's dark primary roles.
+ */
+internal fun statusColorOf(hue: Double, primary: Color): StatusColor {
+    val harmonized = Hct.from(hue, HARMONIZE_CHROMA, SOURCE_TONE).toColor().harmonize(primary)
+    val palette = TonalPalette.fromHueAndChroma(harmonized.toHct().hue, primary.toHct().chroma)
+    fun tone(tone: Int) = Color(palette.tone(tone))
+    return StatusColor(container = tone(30), content = tone(90), color = tone(80))
+}
+
+// The phone's hues (core:design): CAM16's unique hues, neither of their neighbours
+internal const val RED_HUE = 20.14
+internal const val YELLOW_HUE = 90.0
+internal const val BLUE_HUE = 237.53
+
+// Colorful enough that harmonizing finds the hue at every tone, like the phone's
+private const val HARMONIZE_CHROMA = 48.0
+private const val SOURCE_TONE = 50.0
 
 internal val LocalWearStatusColors = staticCompositionLocalOf { wearStatusColors(ColorScheme()) }
 
@@ -128,7 +154,7 @@ internal fun Typography.withFontFamily(fontFamily: FontFamily): Typography {
     )
 }
 
-private val GrocyColorScheme = ColorScheme(
+internal val GrocyColorScheme = ColorScheme(
     primary = Color(WearPalette.primary),
     primaryDim = Color(WearPalette.primaryDim),
     primaryContainer = Color(WearPalette.primaryContainer),

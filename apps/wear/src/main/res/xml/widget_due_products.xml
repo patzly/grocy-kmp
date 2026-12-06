@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wearwidget-provider
+  description="@string/widget_stock_description"
+  icon="@drawable/ic_launcher_monochrome"
+  label="@string/widget_stock"
+  preferredType="LARGE">
+
+  <container
+    type="SMALL"
+    previewImage="@drawable/widget_due_products_small_preview" />
+
+  <container
+    type="LARGE"
+    previewImage="@drawable/widget_due_products_large_preview" />
+
+</wearwidget-provider>

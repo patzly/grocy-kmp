@@ -14,7 +14,6 @@ import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.chores_status_due_today
 import com.patrickzedler.grocy.core.resources.wear_area_off
 import com.patrickzedler.grocy.core.resources.wear_login_waiting
 import com.patrickzedler.grocy.core.wear.WearComplication
@@ -44,7 +43,11 @@ abstract class AreaComplicationService(
         }
         val texts = complicationTexts(
             state = state,
-            title = getString(complication.title),
+            title = when (complication) {
+                // The complication's name in the picker, chores and tasks together
+                WearComplication.DUE_TODAY -> getString(R.string.widget_chores_and_tasks)
+                else -> getString(complication.sections.single().title)
+            },
             plural = { text, count -> getPluralString(text, count, count) },
             string = { getString(it) },
         )
@@ -141,25 +144,19 @@ internal inline fun complicationTexts(
 
 private const val NO_NUMBER = "–"
 
-private val WearComplication.title: StringResource
-    get() = when (this) {
-        WearComplication.DUE_TODAY -> Res.string.chores_status_due_today
-        else -> sections.single().title
-    }
-
-/** The name in the watch face's list, the same as the tile's. */
+/** The name in the watch face's list, the same as the widget's. */
 private val WearComplication.label: Int
     get() = when (this) {
-        WearComplication.SHOPPING_LIST -> R.string.tile_shopping_list
-        WearComplication.DUE_TODAY -> R.string.tile_due_today
-        WearComplication.DUE_PRODUCTS -> R.string.tile_due_products
+        WearComplication.SHOPPING_LIST -> R.string.widget_shopping_list
+        WearComplication.DUE_TODAY -> R.string.widget_chores_and_tasks
+        WearComplication.DUE_PRODUCTS -> R.string.widget_stock
     }
 
 private val WearComplication.icon: Int
     get() = when (this) {
-        WearComplication.SHOPPING_LIST -> R.drawable.ic_tile_shopping_cart
-        WearComplication.DUE_TODAY -> R.drawable.ic_tile_today
-        WearComplication.DUE_PRODUCTS -> R.drawable.ic_tile_kitchen
+        WearComplication.SHOPPING_LIST -> R.drawable.ic_widget_shopping_cart
+        WearComplication.DUE_TODAY -> R.drawable.ic_widget_today
+        WearComplication.DUE_PRODUCTS -> R.drawable.ic_widget_kitchen
     }
 
 /** The complication of the given area; the manifest names each one. */

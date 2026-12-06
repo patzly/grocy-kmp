@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">買い物リスト</string>
-  <string name="tile_shopping_list_description">買い物リストの残り</string>
-  <string name="tile_due_today">今日が期限</string>
-  <string name="tile_due_today_description">期限切れと今日が期限の家事とタスク</string>
-  <string name="tile_chores">家事</string>
-  <string name="tile_chores_description">期限の家事</string>
-  <string name="tile_tasks">タスク</string>
-  <string name="tile_tasks_description">期限のタスク</string>
-  <string name="tile_batteries">電池</string>
-  <string name="tile_batteries_description">期限の電池</string>
-  <string name="tile_due_products">期限が近い製品</string>
-  <string name="tile_due_products_description">期限切れ、期限超過、期限間近の製品</string>
-  <string name="tile_meal_plan">献立</string>
-  <string name="tile_meal_plan_description">今日の献立</string>
+  <string name="widget_shopping_list">買い物リスト</string>
+  <string name="widget_shopping_list_description">買い物リストの残り</string>
+  <string name="widget_chores_and_tasks">家事とタスク</string>
+  <string name="widget_chores_and_tasks_description">期限切れと今日が期限の家事とタスク</string>
+  <string name="widget_chores">家事</string>
+  <string name="widget_chores_description">期限の家事</string>
+  <string name="widget_tasks">タスク</string>
+  <string name="widget_tasks_description">期限のタスク</string>
+  <string name="widget_batteries">電池</string>
+  <string name="widget_batteries_description">期限の電池</string>
+  <string name="widget_stock">ストック</string>
+  <string name="widget_stock_description">期限切れ、期限超過、期限間近の製品</string>
+  <string name="widget_meal_plan">献立</string>
+  <string name="widget_meal_plan_description">今日の献立</string>
 </resources>

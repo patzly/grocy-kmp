@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Lista zakupów</string>
-  <string name="tile_shopping_list_description">Co zostało na Twojej liście zakupów</string>
-  <string name="tile_due_today">Na dziś</string>
-  <string name="tile_due_today_description">Zaległe obowiązki i zadania oraz te na dziś</string>
-  <string name="tile_chores">Obowiązki</string>
-  <string name="tile_chores_description">Obowiązki do wykonania</string>
-  <string name="tile_tasks">Zadania</string>
-  <string name="tile_tasks_description">Zadania do wykonania</string>
-  <string name="tile_batteries">Baterie</string>
-  <string name="tile_batteries_description">Baterie do naładowania</string>
-  <string name="tile_due_products">Produkty z bliskim terminem</string>
-  <string name="tile_due_products_description">Produkty przeterminowane, po terminie i z bliskim terminem</string>
-  <string name="tile_meal_plan">Plan posiłków</string>
-  <string name="tile_meal_plan_description">Dzisiejszy plan posiłków</string>
+  <string name="widget_shopping_list">Lista zakupów</string>
+  <string name="widget_shopping_list_description">Co zostało na Twojej liście zakupów</string>
+  <string name="widget_chores_and_tasks">Obowiązki i zadania</string>
+  <string name="widget_chores_and_tasks_description">Zaległe obowiązki i zadania oraz te na dziś</string>
+  <string name="widget_chores">Obowiązki</string>
+  <string name="widget_chores_description">Obowiązki do wykonania</string>
+  <string name="widget_tasks">Zadania</string>
+  <string name="widget_tasks_description">Zadania do wykonania</string>
+  <string name="widget_batteries">Baterie</string>
+  <string name="widget_batteries_description">Baterie do naładowania</string>
+  <string name="widget_stock">Zapasy</string>
+  <string name="widget_stock_description">Produkty przeterminowane, po terminie i z bliskim terminem</string>
+  <string name="widget_meal_plan">Plan posiłków</string>
+  <string name="widget_meal_plan_description">Dzisiejszy plan posiłków</string>
 </resources>

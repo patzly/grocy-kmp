@@ -203,7 +203,7 @@ class WearMealPlan(
     }
 
     /**
-     * Sends what is queued and downloads only the meal plan, what the tile needs.
+     * Sends what is queued and downloads only the meal plan, what the widget needs.
      *
      * @throws GrocyApiException e.g. when offline; what is stored stays.
      */

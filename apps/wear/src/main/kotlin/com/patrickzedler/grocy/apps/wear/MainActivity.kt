@@ -4,30 +4,30 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.patrickzedler.grocy.core.wear.WearTileTarget
+import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
 
-    // What a tile asked to open, until the app opened it
-    private val tileTarget = MutableStateFlow<WearTileTarget?>(null)
+    // What a widget asked to open, until the app opened it
+    private val widgetTarget = MutableStateFlow<WearWidgetTarget?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val graph = (application as WearApplication).graph
         // A recreated activity keeps its pages, the tap that started it was handled
-        if (savedInstanceState == null) tileTarget.value = intent.tileTarget()
+        if (savedInstanceState == null) widgetTarget.value = intent.widgetTarget()
         setContent {
-            WearApp(graph, tileTarget, onTileTargetOpened = { tileTarget.value = null })
+            WearApp(graph, widgetTarget, onWidgetTargetOpened = { widgetTarget.value = null })
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        tileTarget.value = intent.tileTarget()
+        widgetTarget.value = intent.widgetTarget()
     }
 
-    private fun Intent.tileTarget(): WearTileTarget? = wearTileTargetOf(
+    private fun Intent.widgetTarget(): WearWidgetTarget? = wearWidgetTargetOf(
         section = getStringExtra(EXTRA_SECTION),
         id = if (hasExtra(EXTRA_ID)) getIntExtra(EXTRA_ID, 0) else null,
     )

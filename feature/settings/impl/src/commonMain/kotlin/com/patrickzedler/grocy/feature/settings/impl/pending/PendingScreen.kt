@@ -2,14 +2,18 @@ package com.patrickzedler.grocy.feature.settings.impl.pending
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.design.GrocyTheme
-import com.patrickzedler.grocy.core.design.component.AppBarIconButton
+import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -38,6 +42,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
 import com.patrickzedler.grocy.core.model.sync.DiscardedExecution
 import com.patrickzedler.grocy.core.model.sync.PendingChange
 import com.patrickzedler.grocy.core.model.sync.PendingChangeKind
@@ -251,6 +256,8 @@ private fun SendButton(isSending: Boolean, onClick: () -> Unit, modifier: Modifi
                 modifier = Modifier.size(ButtonDefaults.IconSize),
             )
         }
+        // Material's buttons leave the space between icon and text to their content
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         Text(stringResource(Res.string.pending_send_now))
     }
 }
@@ -286,9 +293,8 @@ private fun PendingItem(
             }
         },
         trailingContent = {
-            AppBarIconButton(
-                painter = painterResource(Res.drawable.ic_rounded_close),
-                contentDescription = stringResource(Res.string.action_discard),
+            CloseButton(
+                description = stringResource(Res.string.action_discard),
                 onClick = onDiscardClick,
             )
         },
@@ -320,9 +326,8 @@ private fun DiscardedItem(
         },
         supportingContent = { Text(discardedText(discarded)) },
         trailingContent = {
-            AppBarIconButton(
-                painter = painterResource(Res.drawable.ic_rounded_close),
-                contentDescription = stringResource(Res.string.pending_dismiss),
+            CloseButton(
+                description = stringResource(Res.string.pending_dismiss),
                 onClick = onDismissClick,
             )
         },
@@ -348,6 +353,29 @@ private fun DismissAllItem(index: Int, count: Int, onClick: () -> Unit) {
         leadingContent = { ItemIcon(Res.drawable.ic_rounded_close) },
         content = { Text(stringResource(Res.string.pending_dismiss_all)) },
     )
+}
+
+/** The close button of an item: narrow and without a container, like an item's other buttons. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CloseButton(description: String, onClick: () -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    HapticTooltipBox(text = description) {
+        IconButton(
+            onClick = {
+                haptic.confirm()
+                onClick()
+            },
+            modifier = smallIconButtonSize(IconButtonDefaults.IconButtonWidthOption.Narrow)
+                .clickCursor(),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_rounded_close),
+                contentDescription = description,
+            )
+        }
+    }
 }
 
 @Composable

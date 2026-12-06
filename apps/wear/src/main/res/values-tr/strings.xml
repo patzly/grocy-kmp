@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Alışveriş listesi</string>
-  <string name="tile_shopping_list_description">Alışveriş listende kalanlar</string>
-  <string name="tile_due_today">Bugün</string>
-  <string name="tile_due_today_description">Gecikmiş ve bugün yapılacak ev işleri ve görevler</string>
-  <string name="tile_chores">Ev işleri</string>
-  <string name="tile_chores_description">Zamanı gelen ev işleri</string>
-  <string name="tile_tasks">Görevler</string>
-  <string name="tile_tasks_description">Zamanı gelen görevler</string>
-  <string name="tile_batteries">Piller</string>
-  <string name="tile_batteries_description">Zamanı gelen piller</string>
-  <string name="tile_due_products">Tarihi yaklaşan ürünler</string>
-  <string name="tile_due_products_description">Süresi dolmuş, gecikmiş ve tarihi yaklaşan ürünler</string>
-  <string name="tile_meal_plan">Yemek planı</string>
-  <string name="tile_meal_plan_description">Bugünün yemek planı</string>
+  <string name="widget_shopping_list">Alışveriş listesi</string>
+  <string name="widget_shopping_list_description">Alışveriş listende kalanlar</string>
+  <string name="widget_chores_and_tasks">Ev işleri ve görevler</string>
+  <string name="widget_chores_and_tasks_description">Gecikmiş ve bugün yapılacak ev işleri ve görevler</string>
+  <string name="widget_chores">Ev işleri</string>
+  <string name="widget_chores_description">Zamanı gelen ev işleri</string>
+  <string name="widget_tasks">Görevler</string>
+  <string name="widget_tasks_description">Zamanı gelen görevler</string>
+  <string name="widget_batteries">Piller</string>
+  <string name="widget_batteries_description">Zamanı gelen piller</string>
+  <string name="widget_stock">Stok</string>
+  <string name="widget_stock_description">Süresi dolmuş, gecikmiş ve tarihi yaklaşan ürünler</string>
+  <string name="widget_meal_plan">Yemek planı</string>
+  <string name="widget_meal_plan_description">Bugünün yemek planı</string>
 </resources>

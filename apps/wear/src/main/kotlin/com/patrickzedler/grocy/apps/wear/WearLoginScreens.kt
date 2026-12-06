@@ -54,7 +54,10 @@ internal fun WaitingForPhoneScreen(
     val haptic = LocalHapticFeedback.current
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(Modifier.transformedHeight(this, spec)) { Text("Grocy") }
             }

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Список покупок</string>
-  <string name="tile_shopping_list_description">Що залишилося у списку покупок</string>
-  <string name="tile_due_today">На сьогодні</string>
-  <string name="tile_due_today_description">Прострочені й сьогоднішні хатні справи та завдання</string>
-  <string name="tile_chores">Хатні справи</string>
-  <string name="tile_chores_description">Хатні справи до виконання</string>
-  <string name="tile_tasks">Завдання</string>
-  <string name="tile_tasks_description">Завдання до виконання</string>
-  <string name="tile_batteries">Батареї</string>
-  <string name="tile_batteries_description">Батареї до заряджання</string>
-  <string name="tile_due_products">Продукти, що скоро зіпсуються</string>
-  <string name="tile_due_products_description">Зіпсовані, прострочені й продукти, що скоро зіпсуються</string>
-  <string name="tile_meal_plan">План харчування</string>
-  <string name="tile_meal_plan_description">План харчування на сьогодні</string>
+  <string name="widget_shopping_list">Список покупок</string>
+  <string name="widget_shopping_list_description">Що залишилося у списку покупок</string>
+  <string name="widget_chores_and_tasks">Хатні справи й завдання</string>
+  <string name="widget_chores_and_tasks_description">Прострочені й сьогоднішні хатні справи та завдання</string>
+  <string name="widget_chores">Хатні справи</string>
+  <string name="widget_chores_description">Хатні справи до виконання</string>
+  <string name="widget_tasks">Завдання</string>
+  <string name="widget_tasks_description">Завдання до виконання</string>
+  <string name="widget_batteries">Батареї</string>
+  <string name="widget_batteries_description">Батареї до заряджання</string>
+  <string name="widget_stock">Наявність</string>
+  <string name="widget_stock_description">Зіпсовані, прострочені й продукти, що скоро зіпсуються</string>
+  <string name="widget_meal_plan">План харчування</string>
+  <string name="widget_meal_plan_description">План харчування на сьогодні</string>
 </resources>

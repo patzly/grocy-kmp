@@ -59,7 +59,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 
 * **Barcode scanning** with a native camera scanner right in every form; with the unlock app also the due dates printed on packages
 * **Works offline**: everything you looked at stays readable without a connection. Check off shopping list items and edit their notes, complete tasks, track and skip chores, charge batteries and mark meal plan entries done in the cellar or the store; it is all sent when you are back online, without overwriting what others changed in the meantime, and a page shows what is still waiting
-* **Wear OS app** for what is quick to do on the wrist: check off and add to the shopping list by voice, track chores and batteries, complete tasks, consume or open products that are due, follow a recipe step by step from the meal plan. With tiles for every area, complications for your watch face and the login taken from your phone, without typing
+* **Wear OS app** for what is quick to do on the wrist: check off and add to the shopping list by voice, track chores and batteries, complete tasks, consume or open products that are due, follow a recipe step by step from the meal plan. With widgets for every area, complications for your watch face and the login taken from your phone, without typing
 * **Everything at a glance** on the start screen: what is due, what is missing, what is planned for today
 * **Notifications** every day about due products, chores, tasks and batteries
 * **Home screen widgets** for the shopping list, tasks and the calendar
@@ -84,7 +84,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Daily notifications about what is due
 * Home screen widgets for the shopping list, tasks and calendar
 * Offline check offs and executions of shopping list items, tasks, chores, batteries and meal plan entries, sent automatically when back online
-* Wear OS app with the shopping list, chores, tasks, due products, meal plan with recipes and batteries, with tiles and watch face complications
+* Wear OS app with the shopping list, chores, tasks, due products, meal plan with recipes and batteries, with widgets and watch face complications
 * Web app that works like the Android app
 * Several accounts and servers, quick switching between them
 * Layouts for phones, foldables, tablets and desktops

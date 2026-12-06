@@ -73,7 +73,7 @@ import com.patrickzedler.grocy.core.wear.WearShoppingItem
 import com.patrickzedler.grocy.core.wear.WearShoppingState
 import com.patrickzedler.grocy.core.wear.WearState
 import com.patrickzedler.grocy.core.wear.WearTaskViewModel
-import com.patrickzedler.grocy.core.wear.WearTileTarget
+import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import com.patrickzedler.grocy.core.wear.WearTasksViewModel
 import com.patrickzedler.grocy.core.wear.WearViewModel
 import kotlinx.coroutines.flow.StateFlow
@@ -81,14 +81,14 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The watch app: the login until there is one, then the start page and its areas; [tileTarget]
- * opens what a tile was tapped on, above the start page.
+ * The watch app: the login until there is one, then the start page and its areas; [widgetTarget]
+ * opens what a widget was tapped on, above the start page.
  */
 @Composable
 fun WearApp(
     graph: WearGraph,
-    tileTarget: StateFlow<WearTileTarget?>,
-    onTileTargetOpened: () -> Unit,
+    widgetTarget: StateFlow<WearWidgetTarget?>,
+    onWidgetTargetOpened: () -> Unit,
 ) {
     val viewModel = viewModel {
         WearViewModel(graph.auth, graph.shoppingList, graph.home, graph.sync, graph.phone)
@@ -120,14 +120,14 @@ fun WearApp(
             }
             val loggedIn = state as? WearState.LoggedIn
             val shopping = loggedIn?.shopping ?: WearShoppingState()
-            val target by tileTarget.collectAsStateWithLifecycle()
+            val target by widgetTarget.collectAsStateWithLifecycle()
             LaunchedEffect(target, isLoggedIn) {
                 val opened = target ?: return@LaunchedEffect
                 if (!isLoggedIn) return@LaunchedEffect
                 // Swiping back from it leads to the start page
                 backStack.retainAll { it == HomeRoute }
                 backStack.addAll(opened.routes())
-                onTileTargetOpened()
+                onWidgetTargetOpened()
             }
             val navigate: (NavKey) -> Unit = { backStack.add(it) }
             val goBack: () -> Unit = { backStack.removeLastOrNull() }
@@ -320,8 +320,8 @@ internal fun WearSection.route(): NavKey = when (this) {
     WearSection.MEAL_PLAN -> MealPlanRoute
 }
 
-/** The pages a tile's [WearTileTarget] opens above the start page: the area, then the item. */
-internal fun WearTileTarget.routes(): List<NavKey> = listOfNotNull(
+/** The pages a widget's [WearWidgetTarget] opens above the start page: the area, then the item. */
+internal fun WearWidgetTarget.routes(): List<NavKey> = listOfNotNull(
     section.route(),
     id?.let { id ->
         when (section) {
@@ -517,7 +517,10 @@ private fun ListChoiceScreen(
     val haptic = LocalHapticFeedback.current
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             items(state.lists, key = { it.id }) { list ->
                 Button(
                     onClick = {

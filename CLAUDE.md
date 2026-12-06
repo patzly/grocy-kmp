@@ -16,7 +16,7 @@ the equipment with its manuals, the calendar, the daily notifications, new produ
 databases, the home screen widgets (task list, calendar month and list), `grocy://` deep links
 and NFC tags, offline check offs and executions with the page of pending changes, the Wear OS
 app (start page, shopping list with adding by voice, chores, tasks, due products, meal plan with
-recipes and cooking steps, batteries, their tiles and complications).
+recipes and cooking steps, batteries, their widgets and complications).
 
 ## Details
 
@@ -57,7 +57,7 @@ tasks need.
 - `docs/features/master-data.md`: master data lists and forms, list-detail scenes, menus, pull to
   refresh, products, barcodes, conversions.
 - `docs/features/product-facts.md`: Open Food Facts and its sister databases, what they fill in.
-- `docs/features/wear.md`: the Wear OS app, its areas, tiles and complications, its login from
+- `docs/features/wear.md`: the Wear OS app, its areas, widgets and complications, its login from
   the phone and offline check offs.
 - `docs/features/settings.md`: settings categories, Grocy settings, server, appearance, language.
 - `docs/features/deep-links.md`: `grocy://` links and NFC tags, their pages and parameters.
@@ -130,7 +130,7 @@ titles sits directly on the `surfaceContainer` background.
   factor, for navigation, design and usability.
 - Use Navigation 3 scene strategies for automatic list-detail layouts.
 - The Wear OS app covers what is quick to do on the wrist: the shopping list (check off, add by
-  voice), chores, tasks, due products, the meal plan with its recipes and batteries, with tiles
+  voice), chores, tasks, due products, the meal plan with its recipes and batteries, with widgets
   and complications. Not on the watch: purchase, inventory, transfer, the scanner, master data
   and forms, manuals, the calendar. It must follow all Material 3 Expressive for Wear OS
   standards just as strictly; check each screen on a small and a large round display, also with
@@ -259,7 +259,7 @@ core/
   scanner/       BarcodeScanner composable, BarcodeDecoder interface, ZXing on Android + Web
   scanner-mlkit/ ML Kit implementation of BarcodeDecoder, closed source, only for android-play
   update-play/   Google Play in-app updates (PlayAppUpdater), closed source, only for android-play
-  wear/          the watch's logic (start page, areas, tiles, complications, ViewModels) and its
+  wear/          the watch's logic (start page, areas, widgets, complications, ViewModels) and its
                  login sync (Wearable Data Layer, closed source), only for android-play and
                  apps:wear
   testing/       test fakes (FakeGrocyServer, FakeCredentialStore, ...), only a commonTest dependency

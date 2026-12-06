@@ -80,7 +80,10 @@ internal fun WearTasksScreen(viewModel: WearTasksViewModel, onTaskClick: (Int) -
     val today = remember { todayEpochDay() }
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(
                     modifier = Modifier
@@ -305,18 +308,19 @@ internal fun WearTaskScreen(viewModel: WearTaskViewModel) {
                     }
                 }
             }
-            current.dueDate?.let { due ->
-                item(key = "due") {
-                    Fact(
-                        label = stringResource(Res.string.task_due),
-                        value = dateTimeText(due, dateOnly = true),
-                        spec = spec,
+            if (current.dueDate != null || current.category != null) {
+                item(key = "facts") {
+                    Facts(
+                        listOfNotNull(
+                            current.dueDate?.let {
+                                stringResource(Res.string.task_due) to
+                                    dateTimeText(it, dateOnly = true)
+                            },
+                            current.category?.let {
+                                stringResource(Res.string.task_category) to it
+                            },
+                        ),
                     )
-                }
-            }
-            current.category?.let { category ->
-                item(key = "category") {
-                    Fact(stringResource(Res.string.task_category), category, spec)
                 }
             }
             current.description?.let { description ->

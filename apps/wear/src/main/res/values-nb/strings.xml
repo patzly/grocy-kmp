@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Handleliste</string>
-  <string name="tile_shopping_list_description">Det som gjenstår på handlelisten din</string>
-  <string name="tile_due_today">Forfaller i dag</string>
-  <string name="tile_due_today_description">Forfalte husarbeid og oppgaver og de som forfaller i dag</string>
-  <string name="tile_chores">Husarbeid</string>
-  <string name="tile_chores_description">Husarbeidet som forfaller</string>
-  <string name="tile_tasks">Oppgaver</string>
-  <string name="tile_tasks_description">Oppgavene som forfaller</string>
-  <string name="tile_batteries">Batterier</string>
-  <string name="tile_batteries_description">Batteriene som forfaller</string>
-  <string name="tile_due_products">Produkter som snart går ut</string>
-  <string name="tile_due_products_description">Utgåtte, forfalte og snart utgående produkter</string>
-  <string name="tile_meal_plan">Måltidsplan</string>
-  <string name="tile_meal_plan_description">Dagens måltidsplan</string>
+  <string name="widget_shopping_list">Handleliste</string>
+  <string name="widget_shopping_list_description">Det som gjenstår på handlelisten din</string>
+  <string name="widget_chores_and_tasks">Husarbeid og oppgaver</string>
+  <string name="widget_chores_and_tasks_description">Forfalte husarbeid og oppgaver og de som forfaller i dag</string>
+  <string name="widget_chores">Husarbeid</string>
+  <string name="widget_chores_description">Husarbeidet som forfaller</string>
+  <string name="widget_tasks">Oppgaver</string>
+  <string name="widget_tasks_description">Oppgavene som forfaller</string>
+  <string name="widget_batteries">Batterier</string>
+  <string name="widget_batteries_description">Batteriene som forfaller</string>
+  <string name="widget_stock">Beholdning</string>
+  <string name="widget_stock_description">Utgåtte, forfalte og snart utgående produkter</string>
+  <string name="widget_meal_plan">Måltidsplan</string>
+  <string name="widget_meal_plan_description">Dagens måltidsplan</string>
 </resources>

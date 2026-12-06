@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wearwidget-provider
+  description="@string/widget_shopping_list_description"
+  icon="@drawable/ic_launcher_monochrome"
+  label="@string/widget_shopping_list"
+  preferredType="SMALL">
+
+  <container
+    type="SMALL"
+    previewImage="@drawable/widget_shopping_list_small_preview" />
+
+  <container
+    type="LARGE"
+    previewImage="@drawable/widget_shopping_list_large_preview" />
+
+</wearwidget-provider>

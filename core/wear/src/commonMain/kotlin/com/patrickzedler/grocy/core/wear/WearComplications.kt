@@ -9,7 +9,7 @@ enum class WearComplication {
     /** The items of the shown shopping list not done yet. */
     SHOPPING_LIST,
 
-    /** Chores and tasks overdue or due today together, like the tile. */
+    /** Chores and tasks overdue or due today together, like the widget. */
     DUE_TODAY,
 
     /** Expired, overdue and due soon products. */
@@ -20,7 +20,7 @@ enum class WearComplication {
     val sections: List<WearSection>
         get() = when (this) {
             SHOPPING_LIST -> listOf(WearSection.SHOPPING_LIST)
-            DUE_TODAY -> WearTile.DUE_TODAY.sections
+            DUE_TODAY -> WearAreaWidget.DUE_TODAY.sections
             DUE_PRODUCTS -> listOf(WearSection.DUE_PRODUCTS)
         }
 }
@@ -49,26 +49,26 @@ sealed interface WearComplicationState {
 data class WearComplicationProgress(val done: Int, val total: Int)
 
 /**
- * The complications: from the same flows as the start page and the tiles, downloaded with the
- * tiles' limit of once a minute.
+ * The complications: from the same flows as the start page and the widgets, downloaded with the
+ * widgets' limit of once a minute.
  */
 class WearComplications(
     private val home: WearHome,
     private val shoppingList: WearShoppingList,
-    private val tiles: WearTiles,
+    private val widgets: WearAreaWidgets,
 ) {
     /** What [complication] shows while someone is logged in. */
     fun state(complication: WearComplication): Flow<WearComplicationState> =
-        combine(home.state, shoppingList.tileSummary) { home, summary ->
+        combine(home.state, shoppingList.widgetSummary) { home, summary ->
             wearComplicationState(complication, home, summary)
         }.distinctUntilChanged()
 
     /** Downloads what [complication] counts; offline what is stored stays. */
     suspend fun refresh(complication: WearComplication) {
         when (complication) {
-            WearComplication.SHOPPING_LIST -> shoppingList.refreshForTile()
-            WearComplication.DUE_TODAY -> tiles.refresh(WearTile.DUE_TODAY)
-            WearComplication.DUE_PRODUCTS -> tiles.refresh(WearTile.DUE_PRODUCTS)
+            WearComplication.SHOPPING_LIST -> shoppingList.refreshForWidget()
+            WearComplication.DUE_TODAY -> widgets.refresh(WearAreaWidget.DUE_TODAY)
+            WearComplication.DUE_PRODUCTS -> widgets.refresh(WearAreaWidget.DUE_PRODUCTS)
         }
     }
 }
@@ -77,7 +77,7 @@ class WearComplications(
 internal fun wearComplicationState(
     complication: WearComplication,
     home: WearHomeState,
-    summary: WearTileSummary?,
+    summary: WearWidgetSummary?,
 ): WearComplicationState {
     val statuses = home.sections.associate { it.section to it.status }
     val section = complication.sections.firstOrNull { it in statuses }

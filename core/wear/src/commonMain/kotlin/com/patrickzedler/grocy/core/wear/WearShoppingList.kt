@@ -83,8 +83,8 @@ data class WearShoppingState(
     val settings: ShoppingModeSettings = ShoppingModeSettings(),
 )
 
-/** What the tile says about the list. */
-data class WearTileSummary(
+/** What the widget says about the list. */
+data class WearWidgetSummary(
     val listName: String,
     val total: Int,
     val left: Int,
@@ -113,7 +113,7 @@ internal data class WearShoppingNames(
 )
 
 /**
- * The shopping list of the watch, for its app and its tile: the phone's shopping mode on the
+ * The shopping list of the watch, for its app and its widget: the phone's shopping mode on the
  * small screen, with its groups and options, kept on the watch. Reads from the database, so it
  * works offline; [refresh] and [syncItems] download what changed.
  */
@@ -166,9 +166,9 @@ class WearShoppingList(
     /** What the app shows. */
     val state: Flow<WearShoppingState> = state(options.status)
 
-    /** What the tile shows: the whole list, the app's status filter is only for looking. */
-    val tileSummary: Flow<WearTileSummary> =
-        state(flowOf(null)).map(::wearTileSummary).distinctUntilChanged()
+    /** What the widget shows: the whole list, the app's status filter is only for looking. */
+    val widgetSummary: Flow<WearWidgetSummary> =
+        state(flowOf(null)).map(::wearWidgetSummary).distinctUntilChanged()
 
     /** The seconds between downloads while the app is shown, null with auto sync off. */
     val syncIntervalSeconds: Flow<Int?> = modeSettings.settings.filterNotNull()
@@ -205,8 +205,8 @@ class WearShoppingList(
         refreshNames()
     }
 
-    /** Keeps the tile current without costing battery: at most one download a minute. */
-    suspend fun refreshForTile(minimumAge: Duration = TILE_REFRESH_INTERVAL) {
+    /** Keeps the widget current without costing battery: at most one download a minute. */
+    suspend fun refreshForWidget(minimumAge: Duration = WIDGET_REFRESH_INTERVAL) {
         val last = lastDownload
         if (last != null && last.elapsedNow() < minimumAge) return
         try {
@@ -214,7 +214,7 @@ class WearShoppingList(
         } catch (e: CancellationException) {
             throw e
         } catch (_: GrocyApiException) {
-            // Offline the tile shows the stored list
+            // Offline the widget shows the stored list
         }
     }
 
@@ -267,7 +267,7 @@ class WearShoppingList(
     }
 
     private companion object {
-        val TILE_REFRESH_INTERVAL = 1.minutes
+        val WIDGET_REFRESH_INTERVAL = 1.minutes
     }
 }
 
@@ -317,18 +317,18 @@ fun wearSyncIntervals(current: Int): List<Int> =
 
 private val SYNC_INTERVALS = listOf(5, 10, 15, 30, 60)
 
-/** The tile's numbers of a list shown with all its items. */
-internal fun wearTileSummary(state: WearShoppingState): WearTileSummary = WearTileSummary(
+/** The widget's numbers of a list shown with all its items. */
+internal fun wearWidgetSummary(state: WearShoppingState): WearWidgetSummary = WearWidgetSummary(
     listName = state.lists.firstOrNull { it.id == state.listId }?.name.orEmpty(),
     total = state.doneCount + state.undoneCount,
     left = state.undoneCount,
     nextItems = state.groups.flatMap { it.items }
         .filter { !it.done && it.title.isNotBlank() }
-        .take(TILE_ITEMS)
+        .take(WIDGET_ITEMS)
         .map { it.title },
 )
 
-private const val TILE_ITEMS = 3
+private const val WIDGET_ITEMS = 3
 
 /** The chosen list while it exists, otherwise Grocy's first one, like the phone. */
 private fun shownList(

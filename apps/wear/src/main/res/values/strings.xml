@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Shopping list</string>
-  <string name="tile_shopping_list_description">What is left on your shopping list</string>
-  <string name="tile_due_today">Due today</string>
-  <string name="tile_due_today_description">Overdue chores and tasks and the ones due today</string>
-  <string name="tile_chores">Chores</string>
-  <string name="tile_chores_description">The chores that are due</string>
-  <string name="tile_tasks">Tasks</string>
-  <string name="tile_tasks_description">The tasks that are due</string>
-  <string name="tile_batteries">Batteries</string>
-  <string name="tile_batteries_description">The batteries that are due</string>
-  <string name="tile_due_products">Due products</string>
-  <string name="tile_due_products_description">Expired, overdue and due soon products</string>
-  <string name="tile_meal_plan">Meal plan</string>
-  <string name="tile_meal_plan_description">Today\'s meal plan</string>
+  <string name="widget_shopping_list">Shopping list</string>
+  <string name="widget_shopping_list_description">What is left on your shopping list</string>
+  <string name="widget_chores_and_tasks">Chores &amp; tasks</string>
+  <string name="widget_chores_and_tasks_description">Overdue chores and tasks and the ones due today</string>
+  <string name="widget_chores">Chores</string>
+  <string name="widget_chores_description">The chores that are due</string>
+  <string name="widget_tasks">Tasks</string>
+  <string name="widget_tasks_description">The tasks that are due</string>
+  <string name="widget_batteries">Batteries</string>
+  <string name="widget_batteries_description">The batteries that are due</string>
+  <string name="widget_stock">Stock</string>
+  <string name="widget_stock_description">Expired, overdue and due soon products</string>
+  <string name="widget_meal_plan">Meal plan</string>
+  <string name="widget_meal_plan_description">Today\'s meal plan</string>
 </resources>

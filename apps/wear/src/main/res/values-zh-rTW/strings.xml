@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">購物清單</string>
-  <string name="tile_shopping_list_description">購物清單上還剩什麼</string>
-  <string name="tile_due_today">今天到期</string>
-  <string name="tile_due_today_description">逾期和今天到期的家務與任務</string>
-  <string name="tile_chores">家務</string>
-  <string name="tile_chores_description">到期的家務</string>
-  <string name="tile_tasks">任務</string>
-  <string name="tile_tasks_description">到期的任務</string>
-  <string name="tile_batteries">電池</string>
-  <string name="tile_batteries_description">到期的電池</string>
-  <string name="tile_due_products">即將到期的產品</string>
-  <string name="tile_due_products_description">已過期、逾期和即將到期的產品</string>
-  <string name="tile_meal_plan">膳食計畫</string>
-  <string name="tile_meal_plan_description">今天的膳食計畫</string>
+  <string name="widget_shopping_list">購物清單</string>
+  <string name="widget_shopping_list_description">購物清單上還剩什麼</string>
+  <string name="widget_chores_and_tasks">家務和任務</string>
+  <string name="widget_chores_and_tasks_description">逾期和今天到期的家務與任務</string>
+  <string name="widget_chores">家務</string>
+  <string name="widget_chores_description">到期的家務</string>
+  <string name="widget_tasks">任務</string>
+  <string name="widget_tasks_description">到期的任務</string>
+  <string name="widget_batteries">電池</string>
+  <string name="widget_batteries_description">到期的電池</string>
+  <string name="widget_stock">庫存</string>
+  <string name="widget_stock_description">已過期、逾期和即將到期的產品</string>
+  <string name="widget_meal_plan">膳食計畫</string>
+  <string name="widget_meal_plan_description">今天的膳食計畫</string>
 </resources>

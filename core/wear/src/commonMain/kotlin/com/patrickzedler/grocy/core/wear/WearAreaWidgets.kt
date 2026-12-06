@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-/** The tiles of the areas besides the shopping list's. */
-enum class WearTile {
+/** The widgets of the areas besides the shopping list's. */
+enum class WearAreaWidget {
     /** Chores and tasks overdue or due today together. */
     DUE_TODAY,
     CHORES,
@@ -24,7 +24,7 @@ enum class WearTile {
     MEAL_PLAN,
     ;
 
-    /** The areas the tile shows, which the server must have. */
+    /** The areas the widget shows, which the server must have. */
     val sections: List<WearSection>
         get() = when (this) {
             DUE_TODAY -> listOf(WearSection.CHORES, WearSection.TASKS)
@@ -36,30 +36,30 @@ enum class WearTile {
         }
 }
 
-/** Where a tap on a tile leads: the page of [section], or its item [id]'s. */
-data class WearTileTarget(val section: WearSection, val id: Int? = null)
+/** Where a tap on a widget leads: the page of [section], or its item [id]'s. */
+data class WearWidgetTarget(val section: WearSection, val id: Int? = null)
 
-/** An item of a tile: its name, [alert] when it is overdue or expired. */
-data class WearTileLine(val title: String, val target: WearTileTarget, val alert: Boolean)
+/** An item of a widget: its name, [alert] when it is overdue or expired. */
+data class WearWidgetLine(val title: String, val target: WearWidgetTarget, val alert: Boolean)
 
-/** What a tile shows. */
-sealed interface WearTileState {
+/** What a widget shows. */
+sealed interface WearWidgetState {
     /** Nobody is logged in. */
-    data object LoggedOut : WearTileState
+    data object LoggedOut : WearWidgetState
 
-    /** The server switched the tile's areas off. */
-    data object Unavailable : WearTileState
+    /** The server switched the widget's areas off. */
+    data object Unavailable : WearWidgetState
 
     /** The counts like the start page has them, the next items and the area its button opens. */
     data class Shown(
         val status: WearSectionStatus,
-        val lines: List<WearTileLine>,
+        val lines: List<WearWidgetLine>,
         val section: WearSection,
-    ) : WearTileState
+    ) : WearWidgetState
 }
 
-/** Everything the tiles are built from besides the start page's counts. */
-internal data class WearTileData(
+/** Everything the widgets are built from besides the start page's counts. */
+internal data class WearAreaData(
     val chores: WearDueData = WearDueData(),
     val batteries: WearDueData = WearDueData(),
     val tasks: List<WearTaskItem> = emptyList(),
@@ -69,10 +69,10 @@ internal data class WearTileData(
 )
 
 /**
- * The tiles of the watch: each answers from the database at once, [refresh] then downloads its
- * areas at most once a minute; a changed [state] asks the system to update the tile.
+ * The widgets of the watch: each answers from the database at once, [refresh] then downloads its
+ * areas at most once a minute; a changed [state] asks the system to update the widget.
  */
-class WearTiles(
+class WearAreaWidgets(
     private val home: WearHome,
     private val chores: WearChores,
     private val tasks: WearTasks,
@@ -89,7 +89,7 @@ class WearTiles(
         tasks.items,
         tasks.dueSoonDays,
     ) { chores, batteries, tasks, tasksDueSoonDays ->
-        WearTileData(
+        WearAreaData(
             chores = chores,
             batteries = batteries,
             tasks = tasks,
@@ -97,7 +97,7 @@ class WearTiles(
         )
     }
 
-    private val data: Flow<WearTileData> = combine(
+    private val data: Flow<WearAreaData> = combine(
         dueData,
         dueProducts.data,
         mealPlan.data,
@@ -113,35 +113,36 @@ class WearTiles(
         )
     }
 
-    /** What [tile] shows while someone is logged in. */
-    fun state(tile: WearTile): Flow<WearTileState> =
-        combine(home.state, data) { home, data -> wearTileState(tile, home, data, today(), now()) }
-            .distinctUntilChanged()
+    /** What [area] shows while someone is logged in. */
+    fun state(area: WearAreaWidget): Flow<WearWidgetState> =
+        combine(home.state, data) { home, data ->
+            wearWidgetState(area, home, data, today(), now())
+        }.distinctUntilChanged()
 
-    private val lastDownloads = mutableMapOf<WearTile, TimeMark>()
+    private val lastDownloads = mutableMapOf<WearAreaWidget, TimeMark>()
 
-    /** Downloads what [tile] shows at most once per [minimumAge]; offline what is stored stays. */
-    suspend fun refresh(tile: WearTile, minimumAge: Duration = REFRESH_INTERVAL) {
-        val last = lastDownloads[tile]
+    /** Downloads what [area] shows at most once per [minimumAge]; offline what is stored stays. */
+    suspend fun refresh(area: WearAreaWidget, minimumAge: Duration = REFRESH_INTERVAL) {
+        val last = lastDownloads[area]
         if (last != null && last.elapsedNow() < minimumAge) return
-        lastDownloads[tile] = timeSource.markNow()
+        lastDownloads[area] = timeSource.markNow()
         try {
-            when (tile) {
-                WearTile.DUE_TODAY -> {
+            when (area) {
+                WearAreaWidget.DUE_TODAY -> {
                     chores.refresh()
                     tasks.refresh()
                 }
-                WearTile.CHORES -> chores.refresh()
-                WearTile.TASKS -> tasks.refresh()
-                WearTile.BATTERIES -> batteries.refresh()
-                WearTile.DUE_PRODUCTS -> dueProducts.refresh()
-                // Not the recipes: the start page's download, the tile names what is stored
-                WearTile.MEAL_PLAN -> mealPlan.refreshPlan()
+                WearAreaWidget.CHORES -> chores.refresh()
+                WearAreaWidget.TASKS -> tasks.refresh()
+                WearAreaWidget.BATTERIES -> batteries.refresh()
+                WearAreaWidget.DUE_PRODUCTS -> dueProducts.refresh()
+                // Not the recipes: the start page's download, the widget names what is stored
+                WearAreaWidget.MEAL_PLAN -> mealPlan.refreshPlan()
             }
         } catch (e: CancellationException) {
             throw e
         } catch (_: GrocyApiException) {
-            // Offline the tile shows what is stored
+            // Offline the widget shows what is stored
         }
     }
 
@@ -151,21 +152,21 @@ class WearTiles(
 }
 
 /**
- * [tile] of the start page [home] and the areas' [data] on [today] at [now]: the start page's
+ * [area] of the start page [home] and the areas' [data] on [today] at [now]: the start page's
  * counts and the next items in the order of the areas' pages.
  */
-internal fun wearTileState(
-    tile: WearTile,
+internal fun wearWidgetState(
+    area: WearAreaWidget,
     home: WearHomeState,
-    data: WearTileData,
+    data: WearAreaData,
     today: Long,
     now: String,
-): WearTileState {
+): WearWidgetState {
     val statuses = home.sections.associate { it.section to it.status }
     // The first area the server has, e.g. the tasks of "due today" without chores
-    val section = tile.sections.firstOrNull { it in statuses } ?: return WearTileState.Unavailable
-    return when (tile) {
-        WearTile.DUE_TODAY -> {
+    val section = area.sections.firstOrNull { it in statuses } ?: return WearWidgetState.Unavailable
+    return when (area) {
+        WearAreaWidget.DUE_TODAY -> {
             // Stored items of an area switched off since stay out like its count
             val chores = choreLines(data, now, WearSection.CHORES)
                 .takeIf { WearSection.CHORES in statuses }.orEmpty()
@@ -174,44 +175,44 @@ internal fun wearTileState(
                 .filter { it.group != WearDueGroup.DUE_SOON }
                 .sortedWith(compareBy({ it.group }, { it.due.orEmpty().take(DATE_LENGTH) }))
                 .map { it.line }
-            WearTileState.Shown(dueTodayStatus(statuses), lines, section)
+            WearWidgetState.Shown(dueTodayStatus(statuses), lines, section)
         }
-        WearTile.CHORES -> WearTileState.Shown(
+        WearAreaWidget.CHORES -> WearWidgetState.Shown(
             status = statuses.getValue(WearSection.CHORES),
             lines = choreLines(data, now, WearSection.CHORES).map { it.line },
             section = section,
         )
-        WearTile.BATTERIES -> WearTileState.Shown(
+        WearAreaWidget.BATTERIES -> WearWidgetState.Shown(
             status = statuses.getValue(WearSection.BATTERIES),
             lines = choreLines(data, now, WearSection.BATTERIES).map { it.line },
             section = section,
         )
-        WearTile.TASKS -> WearTileState.Shown(
+        WearAreaWidget.TASKS -> WearWidgetState.Shown(
             status = statuses.getValue(WearSection.TASKS),
             lines = taskLines(data, today).map { it.line },
             section = section,
         )
-        WearTile.DUE_PRODUCTS -> WearTileState.Shown(
+        WearAreaWidget.DUE_PRODUCTS -> WearWidgetState.Shown(
             status = statuses.getValue(WearSection.DUE_PRODUCTS),
             lines = data.products.flatMap { section ->
                 section.items.map { product ->
-                    WearTileLine(
+                    WearWidgetLine(
                         title = product.name,
-                        target = WearTileTarget(WearSection.DUE_PRODUCTS, product.id),
+                        target = WearWidgetTarget(WearSection.DUE_PRODUCTS, product.id),
                         alert = section.group != WearProductGroup.DUE_SOON,
                     )
                 }
             },
             section = section,
         )
-        WearTile.MEAL_PLAN -> WearTileState.Shown(
+        WearAreaWidget.MEAL_PLAN -> WearWidgetState.Shown(
             status = statuses.getValue(WearSection.MEAL_PLAN),
             lines = data.mealPlan.firstOrNull { it.day == WearMealDay.TODAY }?.sections.orEmpty()
                 .flatMap { section -> section.entries }
                 .filter { !it.done }
                 .map { entry ->
-                    val target = WearTileTarget(WearSection.MEAL_PLAN, entry.id)
-                    WearTileLine(entry.title, target, alert = false)
+                    val target = WearWidgetTarget(WearSection.MEAL_PLAN, entry.id)
+                    WearWidgetLine(entry.title, target, alert = false)
                 },
             section = section,
         )
@@ -234,18 +235,18 @@ internal fun dueTodayStatus(statuses: Map<WearSection, WearSectionStatus>): Wear
 }
 
 /** A line with what sorts it among the lines of other areas. */
-private class DueLine(val line: WearTileLine, val group: WearDueGroup, val due: String?)
+private class DueLine(val line: WearWidgetLine, val group: WearDueGroup, val due: String?)
 
-private fun choreLines(data: WearTileData, now: String, section: WearSection): List<DueLine> {
+private fun choreLines(data: WearAreaData, now: String, section: WearSection): List<DueLine> {
     val due = if (section == WearSection.CHORES) data.chores else data.batteries
     return wearDueList(due, now, showAll = false, onlyMine = false).sections
         .filter { it.group != WearDueGroup.SENDING }
         .flatMap { group ->
             group.items.map { item ->
                 DueLine(
-                    line = WearTileLine(
+                    line = WearWidgetLine(
                         title = item.name,
-                        target = WearTileTarget(section, item.id),
+                        target = WearWidgetTarget(section, item.id),
                         alert = group.group == WearDueGroup.OVERDUE,
                     ),
                     group = group.group,
@@ -255,7 +256,7 @@ private fun choreLines(data: WearTileData, now: String, section: WearSection): L
         }
 }
 
-private fun taskLines(data: WearTileData, today: Long): List<DueLine> =
+private fun taskLines(data: WearAreaData, today: Long): List<DueLine> =
     wearTasksState(data.tasks, emptySet(), today, data.tasksDueSoonDays, showAll = false).sections
         .mapNotNull { section ->
             val group = when (section.group) {
@@ -269,9 +270,9 @@ private fun taskLines(data: WearTileData, today: Long): List<DueLine> =
         .flatMap { (section, group) ->
             section.items.map { task ->
                 DueLine(
-                    line = WearTileLine(
+                    line = WearWidgetLine(
                         title = task.name,
-                        target = WearTileTarget(WearSection.TASKS, task.id),
+                        target = WearWidgetTarget(WearSection.TASKS, task.id),
                         alert = group == WearDueGroup.OVERDUE,
                     ),
                     group = group,

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Lista della spesa</string>
-  <string name="tile_shopping_list_description">Cosa resta sulla tua lista della spesa</string>
-  <string name="tile_due_today">In scadenza oggi</string>
-  <string name="tile_due_today_description">Faccende e attività in ritardo e quelle in scadenza oggi</string>
-  <string name="tile_chores">Faccende</string>
-  <string name="tile_chores_description">Le faccende in scadenza</string>
-  <string name="tile_tasks">Attività</string>
-  <string name="tile_tasks_description">Le attività in scadenza</string>
-  <string name="tile_batteries">Batterie</string>
-  <string name="tile_batteries_description">Le batterie in scadenza</string>
-  <string name="tile_due_products">Prodotti in scadenza</string>
-  <string name="tile_due_products_description">Prodotti scaduti, in ritardo e in scadenza a breve</string>
-  <string name="tile_meal_plan">Piano pasti</string>
-  <string name="tile_meal_plan_description">Il piano pasti di oggi</string>
+  <string name="widget_shopping_list">Lista della spesa</string>
+  <string name="widget_shopping_list_description">Cosa resta sulla tua lista della spesa</string>
+  <string name="widget_chores_and_tasks">Faccende e compiti</string>
+  <string name="widget_chores_and_tasks_description">Faccende e attività in ritardo e quelle in scadenza oggi</string>
+  <string name="widget_chores">Faccende</string>
+  <string name="widget_chores_description">Le faccende in scadenza</string>
+  <string name="widget_tasks">Attività</string>
+  <string name="widget_tasks_description">Le attività in scadenza</string>
+  <string name="widget_batteries">Batterie</string>
+  <string name="widget_batteries_description">Le batterie in scadenza</string>
+  <string name="widget_stock">Dispensa</string>
+  <string name="widget_stock_description">Prodotti scaduti, in ritardo e in scadenza a breve</string>
+  <string name="widget_meal_plan">Piano pasti</string>
+  <string name="widget_meal_plan_description">Il piano pasti di oggi</string>
 </resources>

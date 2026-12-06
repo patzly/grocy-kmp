@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Boodschappenlijst</string>
-  <string name="tile_shopping_list_description">Wat er nog op je boodschappenlijst staat</string>
-  <string name="tile_due_today">Vandaag</string>
-  <string name="tile_due_today_description">Achterstallige klusjes en taken en die van vandaag</string>
-  <string name="tile_chores">Klusjes</string>
-  <string name="tile_chores_description">De klusjes die moeten</string>
-  <string name="tile_tasks">Taken</string>
-  <string name="tile_tasks_description">De taken die moeten</string>
-  <string name="tile_batteries">Batterijen</string>
-  <string name="tile_batteries_description">De batterijen die moeten</string>
-  <string name="tile_due_products">Bijna vervallen producten</string>
-  <string name="tile_due_products_description">Verlopen, vervallen en bijna vervallen producten</string>
-  <string name="tile_meal_plan">Maaltijdplan</string>
-  <string name="tile_meal_plan_description">Het maaltijdplan van vandaag</string>
+  <string name="widget_shopping_list">Boodschappenlijst</string>
+  <string name="widget_shopping_list_description">Wat er nog op je boodschappenlijst staat</string>
+  <string name="widget_chores_and_tasks">Klusjes en taken</string>
+  <string name="widget_chores_and_tasks_description">Achterstallige klusjes en taken en die van vandaag</string>
+  <string name="widget_chores">Klusjes</string>
+  <string name="widget_chores_description">De klusjes die moeten</string>
+  <string name="widget_tasks">Taken</string>
+  <string name="widget_tasks_description">De taken die moeten</string>
+  <string name="widget_batteries">Batterijen</string>
+  <string name="widget_batteries_description">De batterijen die moeten</string>
+  <string name="widget_stock">Voorraad</string>
+  <string name="widget_stock_description">Verlopen, vervallen en bijna vervallen producten</string>
+  <string name="widget_meal_plan">Maaltijdplan</string>
+  <string name="widget_meal_plan_description">Het maaltijdplan van vandaag</string>
 </resources>

@@ -73,7 +73,10 @@ internal fun WearOptionsScreen(
     val settings = state.settings
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(Modifier.transformedHeight(this, spec)) {
                     Text(stringResource(Res.string.shopping_mode_settings))
@@ -198,7 +201,10 @@ private fun <T> ChoiceScreen(
     val haptic = LocalHapticFeedback.current
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(Modifier.transformedHeight(this, spec)) { Text(title) }
             }

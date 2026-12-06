@@ -348,33 +348,33 @@ class WearViewModelTest {
     }
 
     @Test
-    fun theTileDownloadsAtMostOnceAMinute() = runTest(dispatcher) {
+    fun theWidgetDownloadsAtMostOnceAMinute() = runTest(dispatcher) {
         store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
         val list = shoppingList()
-        list.refreshForTile()
+        list.refreshForWidget()
         advanceUntilIdle()
         val requests = itemRequests()
 
         timeSource += 30.seconds
-        list.refreshForTile()
+        list.refreshForWidget()
         advanceUntilIdle()
         assertEquals(requests, itemRequests())
 
         timeSource += 31.seconds
-        list.refreshForTile()
+        list.refreshForWidget()
         advanceUntilIdle()
         assertEquals(requests + 1, itemRequests())
     }
 
     @Test
-    fun theTileGoesOnWithTheStoredListOffline() = runTest(dispatcher) {
+    fun theWidgetGoesOnWithTheStoredListOffline() = runTest(dispatcher) {
         store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
         environment.server.respond(
             "/api/objects/shopping_list",
             status = HttpStatusCode.ServiceUnavailable,
         )
 
-        shoppingList().refreshForTile()
+        shoppingList().refreshForWidget()
         advanceUntilIdle()
     }
 
@@ -398,7 +398,7 @@ class WearViewModelTest {
     }
 
     @Test
-    fun theStatusFilterIsForTheAppNotTheTile() = runTest(dispatcher) {
+    fun theStatusFilterIsForTheAppNotTheWidget() = runTest(dispatcher) {
         store.save(ServerConnection.ApiKey("https://grocy.test", "key"))
         val list = shoppingList()
         list.refresh()
@@ -408,7 +408,7 @@ class WearViewModelTest {
         advanceUntilIdle()
 
         assertTrue(list.state.first().groups.isEmpty())
-        assertEquals(1, list.tileSummary.first().left)
+        assertEquals(1, list.widgetSummary.first().left)
     }
 
     private fun itemRequests() =

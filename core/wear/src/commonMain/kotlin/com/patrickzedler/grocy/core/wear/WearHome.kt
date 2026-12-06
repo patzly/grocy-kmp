@@ -35,11 +35,12 @@ import kotlinx.coroutines.flow.first
 
 /** The areas of the watch app, in the order of its start page. */
 enum class WearSection {
+    /** Due products of the stock, first like the phone's stock overview. */
+    DUE_PRODUCTS,
     SHOPPING_LIST,
+    MEAL_PLAN,
     CHORES,
     TASKS,
-    DUE_PRODUCTS,
-    MEAL_PLAN,
     BATTERIES,
     ;
 
@@ -77,15 +78,7 @@ sealed interface WearSectionStatus {
 }
 
 /** One button of the start page. */
-data class WearHomeSection(val section: WearSection, val status: WearSectionStatus) {
-    /** Something is overdue or expired: the button takes the error colors. */
-    val isAlert: Boolean
-        get() = when (status) {
-            is WearSectionStatus.Due -> status.overdue > 0
-            is WearSectionStatus.DueProducts -> status.expired > 0 || status.overdue > 0
-            else -> false
-        }
-}
+data class WearHomeSection(val section: WearSection, val status: WearSectionStatus)
 
 /** The start page: the areas the server has, in their order, with what they tell. */
 data class WearHomeState(val sections: List<WearHomeSection> = emptyList()) {
@@ -98,7 +91,7 @@ data class WearHomeState(val sections: List<WearHomeSection> = emptyList()) {
 internal data class WearHomeData(
     val config: ServerConfig = ServerConfig(),
     val settings: UserSettings = UserSettings(),
-    val shoppingList: WearTileSummary? = null,
+    val shoppingList: WearWidgetSummary? = null,
     val chores: List<CurrentChore> = emptyList(),
     val tasks: List<Task> = emptyList(),
     val products: List<Product> = emptyList(),
@@ -143,7 +136,7 @@ class WearHome(
     /** What the start page shows; tracked offline counts as done, like the phone. */
     val state: Flow<WearHomeState> = combine(
         server,
-        shoppingList.tileSummary,
+        shoppingList.widgetSummary,
         household,
         stockData,
         downloaded,

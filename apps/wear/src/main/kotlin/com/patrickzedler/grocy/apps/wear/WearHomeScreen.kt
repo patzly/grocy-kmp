@@ -12,6 +12,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
@@ -24,6 +28,7 @@ import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
@@ -50,8 +55,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The start page: what waits to be sent, only while something does, then a button per area of
- * the server with what it counts, in the error colors while something is overdue. The edge
- * button downloads everything again.
+ * the server with what it counts, what is urgent in its status color. The edge button downloads
+ * everything again.
  */
 @Composable
 internal fun WearHomeScreen(
@@ -128,8 +133,8 @@ internal fun WearHomeScreen(
 }
 
 /**
- * How many changes wait for a connection and how many executions were not sent, in the error
- * colors once sending failed or something was discarded, like the phone's entry to its page.
+ * How many changes wait for a connection and how many executions were not sent, the first line
+ * red once sending failed or something was discarded, like the phone's entry to its page.
  */
 @Composable
 private fun PendingCard(
@@ -158,11 +163,13 @@ private fun PendingCard(
         },
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
         transformation = transformation,
-        colors = if (isAlert) {
-            LocalWearStatusColors.current.overdue.buttonColors()
-        } else {
-            ButtonDefaults.filledTonalButtonColors()
-        },
+        colors = ButtonDefaults.filledTonalButtonColors(
+            contentColor = if (isAlert) {
+                LocalWearStatusColors.current.overdue.color
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+        ),
         icon = {
             Icon(
                 painter = painterResource(
@@ -180,7 +187,7 @@ private fun PendingCard(
     )
 }
 
-/** An area: its icon and name, what it counts below. */
+/** An area: its icon and name, what it counts below, the urgent counts in their colors. */
 @Composable
 private fun SectionButton(
     section: WearHomeSection,
@@ -191,6 +198,7 @@ private fun SectionButton(
     val haptic = LocalHapticFeedback.current
     val name = stringResource(section.section.title)
     val parts = statusParts(section.status)
+    val statusColors = LocalWearStatusColors.current
     Button(
         onClick = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
@@ -198,19 +206,15 @@ private fun SectionButton(
         },
         // TalkBack reads the counts as a sentence, not with the dots between them
         modifier = modifier.semantics {
-            contentDescription = (listOf(name) + parts).joinToString(", ")
+            contentDescription = (listOf(name) + parts.map { it.text }).joinToString(", ")
         },
         transformation = transformation,
-        colors = if (section.isAlert) {
-            LocalWearStatusColors.current.overdue.buttonColors()
-        } else {
-            ButtonDefaults.filledTonalButtonColors()
-        },
+        colors = ButtonDefaults.filledTonalButtonColors(),
         icon = {
             Icon(painter = painterResource(section.section.icon), contentDescription = null)
         },
         secondaryLabel = parts.takeIf { it.isNotEmpty() }?.let {
-            { Text(it.joinToString(" · "), maxLines = 2) }
+            { Text(statusLine(it, statusColors), maxLines = 2) }
         },
         label = { Text(name, maxLines = 2) },
     )
@@ -218,8 +222,27 @@ private fun SectionButton(
 
 /** What [status] tells, each count a part of its own; nothing while it is unknown. */
 @Composable
-private fun statusParts(status: WearSectionStatus): List<String> = areaStatusParts(
+private fun statusParts(status: WearSectionStatus): List<StatusPart> = markedAreaStatusParts(
     status = status,
     plural = { text, count -> pluralStringResource(text, count, count) },
     string = { stringResource(it) },
 )
+
+/** [parts] in one line joined by dots, each urgent one in its status's [colors]. */
+internal fun statusLine(parts: List<StatusPart>, colors: WearStatusColors): AnnotatedString =
+    buildAnnotatedString {
+        parts.forEachIndexed { index, part ->
+            if (index > 0) append(" · ")
+            val color = when (part.mark) {
+                StatusMark.OVERDUE -> colors.overdue.color
+                StatusMark.DUE_TODAY -> colors.dueToday.color
+                StatusMark.DUE_SOON -> colors.dueSoon.color
+                null -> null
+            }
+            if (color == null) {
+                append(part.text)
+            } else {
+                withStyle(SpanStyle(color = color)) { append(part.text) }
+            }
+        }
+    }

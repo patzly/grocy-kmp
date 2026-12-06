@@ -109,7 +109,10 @@ internal fun WearMealPlanScreen(viewModel: WearMealPlanViewModel, onEntryClick: 
     val haptic = LocalHapticFeedback.current
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(
                     modifier = Modifier
@@ -332,13 +335,17 @@ internal fun WearMealEntryScreen(viewModel: WearMealEntryViewModel, onCookClick:
                     }
                 }
             }
-            entry.servings?.let { servings ->
-                item(key = "servings") {
-                    Fact(stringResource(Res.string.recipe_servings), servings, spec)
+            if (entry.servings != null || entry.amount != null) {
+                item(key = "facts") {
+                    Facts(
+                        listOfNotNull(
+                            entry.servings?.let {
+                                stringResource(Res.string.recipe_servings) to it
+                            },
+                            entry.amount?.let { stringResource(Res.string.data_amount) to it },
+                        ),
+                    )
                 }
-            }
-            entry.amount?.let { amount ->
-                item(key = "amount") { Fact(stringResource(Res.string.data_amount), amount, spec) }
             }
             entry.status?.let { status ->
                 item(key = "status") {
@@ -506,7 +513,7 @@ internal fun WearCookingScreen(viewModel: WearMealEntryViewModel) {
                 ScreenScaffold(scrollState = listState) { contentPadding ->
                     TransformingLazyColumn(
                         state = listState,
-                        contentPadding = contentPadding,
+                        contentPadding = contentPadding.withCenteredEnd(),
                     ) {
                         item(key = "number") {
                             ListHeader(

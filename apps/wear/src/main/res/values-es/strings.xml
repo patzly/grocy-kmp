@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Lista de la compra</string>
-  <string name="tile_shopping_list_description">Lo que queda en tu lista de la compra</string>
-  <string name="tile_due_today">Vence hoy</string>
-  <string name="tile_due_today_description">Tareas domésticas y tareas atrasadas y las que vencen hoy</string>
-  <string name="tile_chores">Tareas domésticas</string>
-  <string name="tile_chores_description">Las tareas domésticas pendientes</string>
-  <string name="tile_tasks">Tareas</string>
-  <string name="tile_tasks_description">Las tareas pendientes</string>
-  <string name="tile_batteries">Baterías</string>
-  <string name="tile_batteries_description">Las baterías pendientes</string>
-  <string name="tile_due_products">Productos por vencer</string>
-  <string name="tile_due_products_description">Productos caducados, vencidos y por vencer pronto</string>
-  <string name="tile_meal_plan">Plan de comidas</string>
-  <string name="tile_meal_plan_description">El plan de comidas de hoy</string>
+  <string name="widget_shopping_list">Lista de la compra</string>
+  <string name="widget_shopping_list_description">Lo que queda en tu lista de la compra</string>
+  <string name="widget_chores_and_tasks">Quehaceres y tareas</string>
+  <string name="widget_chores_and_tasks_description">Tareas domésticas y tareas atrasadas y las que vencen hoy</string>
+  <string name="widget_chores">Tareas domésticas</string>
+  <string name="widget_chores_description">Las tareas domésticas pendientes</string>
+  <string name="widget_tasks">Tareas</string>
+  <string name="widget_tasks_description">Las tareas pendientes</string>
+  <string name="widget_batteries">Baterías</string>
+  <string name="widget_batteries_description">Las baterías pendientes</string>
+  <string name="widget_stock">Existencias</string>
+  <string name="widget_stock_description">Productos caducados, vencidos y por vencer pronto</string>
+  <string name="widget_meal_plan">Plan de comidas</string>
+  <string name="widget_meal_plan_description">El plan de comidas de hoy</string>
 </resources>

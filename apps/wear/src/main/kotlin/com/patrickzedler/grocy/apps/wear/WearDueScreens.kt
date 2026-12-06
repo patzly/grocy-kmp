@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -26,8 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
-import androidx.wear.compose.foundation.lazy.TransformingLazyColumnItemScope
-import androidx.wear.compose.foundation.lazy.TransformingLazyColumnScope
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
@@ -45,7 +42,6 @@ import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.SwitchButton
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.confirmationDialogCurvedText
-import androidx.wear.compose.material3.lazy.TransformationSpec
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.patrickzedler.grocy.core.model.sync.SyncState
@@ -162,7 +158,10 @@ internal fun WearDueListScreen(
     val today = remember { todayEpochDay() }
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(
                     modifier = Modifier
@@ -386,7 +385,7 @@ internal fun WearDueDetailScreen(kind: WearDueKind, viewModel: WearDueDetailView
                         Text(current.item.name, maxLines = 3, textAlign = TextAlign.Center)
                     }
                 }
-                detailFacts(kind, current, spec)
+                item(key = "facts") { Facts(detailFacts(kind, current)) }
                 if (canUndo) {
                     item(key = "undo") {
                         Button(
@@ -439,69 +438,62 @@ internal fun WearDueDetailScreen(kind: WearDueKind, viewModel: WearDueDetailView
     DueEventConfirmation(kind, event, viewModel::onEventShown)
 }
 
-/** The facts of the overview card, each a label with its value below. */
-private fun TransformingLazyColumnScope.detailFacts(
-    kind: WearDueKind,
-    detail: WearDueDetail,
-    spec: TransformationSpec,
-) {
+/** The facts of the overview card, each a label with its value. */
+@Composable
+private fun detailFacts(kind: WearDueKind, detail: WearDueDetail): List<Pair<String, String>> {
     val item = detail.item
-    if (item.queued != null || item.next != null) {
-        item(key = "next") {
-            Fact(
-                label = stringResource(kind.next),
-                value = item.queued?.let { stringResource(sendingText(kind, it.skipped)) }
-                    ?: dateTimeText(checkNotNull(item.next), item.dateOnly),
-                spec = spec,
-            )
-        }
-    }
-    item(key = "last") {
-        Fact(
-            label = stringResource(kind.last),
-            value = item.lastTracked?.let { dateTimeText(it, item.dateOnly) }
-                ?: stringResource(Res.string.chore_never),
-            spec = spec,
-        )
-    }
-    detail.lastDoneBy?.let { name ->
-        item(key = "done-by") { Fact(stringResource(Res.string.chore_last_done_by), name, spec) }
-    }
-    item.assignedTo?.let { name ->
-        item(key = "assigned") { Fact(stringResource(Res.string.chores_assigned_to), name, spec) }
-    }
-    detail.count?.let { count ->
-        item(key = "count") { Fact(stringResource(kind.count), count.toString(), spec) }
-    }
+    return listOfNotNull(
+        if (item.queued != null || item.next != null) {
+            stringResource(kind.next) to (
+                item.queued?.let { stringResource(sendingText(kind, it.skipped)) }
+                    ?: dateTimeText(checkNotNull(item.next), item.dateOnly)
+                )
+        } else {
+            null
+        },
+        stringResource(kind.last) to (
+            item.lastTracked?.let { dateTimeText(it, item.dateOnly) }
+                ?: stringResource(Res.string.chore_never)
+            ),
+        detail.lastDoneBy?.let { stringResource(Res.string.chore_last_done_by) to it },
+        item.assignedTo?.let { stringResource(Res.string.chores_assigned_to) to it },
+        detail.count?.let { stringResource(kind.count) to it.toString() },
+    )
 }
 
-/** A label with its value, read by TalkBack as one. */
+/**
+ * Labels with their values below, as one item of the list: rows of their own would each be
+ * squeezed towards the screen's edge while scrolling, pressing the lines together.
+ */
 @Composable
-internal fun TransformingLazyColumnItemScope.Fact(
-    label: String,
-    value: String,
-    spec: TransformationSpec,
-) {
+internal fun Facts(facts: List<Pair<String, String>>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .transformedHeight(this, spec)
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-            .semantics(mergeDescendants = true) {},
+            .padding(horizontal = 12.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-        )
+        facts.forEach { (label, value) ->
+            // TalkBack reads a label with its value as one
+            Column(
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
     }
 }
 

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Lista de Compras</string>
-  <string name="tile_shopping_list_description">O que falta na sua lista de compras</string>
-  <string name="tile_due_today">Vence hoje</string>
-  <string name="tile_due_today_description">Afazeres e tarefas atrasados e os que vencem hoje</string>
-  <string name="tile_chores">Afazeres</string>
-  <string name="tile_chores_description">Os afazeres pendentes</string>
-  <string name="tile_tasks">Tarefas</string>
-  <string name="tile_tasks_description">As tarefas pendentes</string>
-  <string name="tile_batteries">Baterias</string>
-  <string name="tile_batteries_description">As baterias pendentes</string>
-  <string name="tile_due_products">Produtos a vencer</string>
-  <string name="tile_due_products_description">Produtos expirados, vencidos e a vencer em breve</string>
-  <string name="tile_meal_plan">Plano de refeições</string>
-  <string name="tile_meal_plan_description">O plano de refeições de hoje</string>
+  <string name="widget_shopping_list">Lista de Compras</string>
+  <string name="widget_shopping_list_description">O que falta na sua lista de compras</string>
+  <string name="widget_chores_and_tasks">Tarefas domésticas e atividades</string>
+  <string name="widget_chores_and_tasks_description">Afazeres e tarefas atrasados e os que vencem hoje</string>
+  <string name="widget_chores">Afazeres</string>
+  <string name="widget_chores_description">Os afazeres pendentes</string>
+  <string name="widget_tasks">Tarefas</string>
+  <string name="widget_tasks_description">As tarefas pendentes</string>
+  <string name="widget_batteries">Baterias</string>
+  <string name="widget_batteries_description">As baterias pendentes</string>
+  <string name="widget_stock">Estoque</string>
+  <string name="widget_stock_description">Produtos expirados, vencidos e a vencer em breve</string>
+  <string name="widget_meal_plan">Plano de refeições</string>
+  <string name="widget_meal_plan_description">O plano de refeições de hoje</string>
 </resources>

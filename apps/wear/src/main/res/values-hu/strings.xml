@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="tile_shopping_list">Bevásárlólista</string>
-  <string name="tile_shopping_list_description">Ami még hátravan a bevásárlólistádon</string>
-  <string name="tile_due_today">Ma esedékes</string>
-  <string name="tile_due_today_description">Lejárt és ma esedékes házimunkák és feladatok</string>
-  <string name="tile_chores">Házimunkák</string>
-  <string name="tile_chores_description">Az esedékes házimunkák</string>
-  <string name="tile_tasks">Feladatok</string>
-  <string name="tile_tasks_description">Az esedékes feladatok</string>
-  <string name="tile_batteries">Elemek</string>
-  <string name="tile_batteries_description">Az esedékes elemek</string>
-  <string name="tile_due_products">Hamarosan lejáró termékek</string>
-  <string name="tile_due_products_description">Lejárt, késésben lévő és hamarosan lejáró termékek</string>
-  <string name="tile_meal_plan">Étrend</string>
-  <string name="tile_meal_plan_description">A mai étrend</string>
+  <string name="widget_shopping_list">Bevásárlólista</string>
+  <string name="widget_shopping_list_description">Ami még hátravan a bevásárlólistádon</string>
+  <string name="widget_chores_and_tasks">Házimunkák és feladatok</string>
+  <string name="widget_chores_and_tasks_description">Lejárt és ma esedékes házimunkák és feladatok</string>
+  <string name="widget_chores">Házimunkák</string>
+  <string name="widget_chores_description">Az esedékes házimunkák</string>
+  <string name="widget_tasks">Feladatok</string>
+  <string name="widget_tasks_description">Az esedékes feladatok</string>
+  <string name="widget_batteries">Elemek</string>
+  <string name="widget_batteries_description">Az esedékes elemek</string>
+  <string name="widget_stock">Készlet</string>
+  <string name="widget_stock_description">Lejárt, késésben lévő és hamarosan lejáró termékek</string>
+  <string name="widget_meal_plan">Étrend</string>
+  <string name="widget_meal_plan_description">A mai étrend</string>
 </resources>

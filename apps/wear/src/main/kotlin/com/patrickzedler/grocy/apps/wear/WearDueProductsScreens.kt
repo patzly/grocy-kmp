@@ -80,6 +80,7 @@ import com.patrickzedler.grocy.core.wear.WearDueProductsViewModel
 import com.patrickzedler.grocy.core.wear.WearProductEvent
 import com.patrickzedler.grocy.core.wear.WearProductGroup
 import com.patrickzedler.grocy.core.wear.WearProductViewModel
+import com.patrickzedler.grocy.core.wear.WearSection
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -99,14 +100,17 @@ internal fun WearDueProductsScreen(
     val today = remember { todayEpochDay() }
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+        TransformingLazyColumn(
+            state = listState,
+            contentPadding = contentPadding.withCenteredEnd(),
+        ) {
             item(key = "title") {
                 ListHeader(
                     modifier = Modifier
                         .transformedHeight(this, spec)
                         .semantics { heading() },
                 ) {
-                    Text(stringResource(Res.string.stock_entry_due_soon))
+                    Text(stringResource(WearSection.DUE_PRODUCTS.title))
                 }
             }
             when {
@@ -261,30 +265,23 @@ internal fun WearProductScreen(viewModel: WearProductViewModel) {
                     Text(current.name, maxLines = 3, textAlign = TextAlign.Center)
                 }
             }
-            item(key = "amount") {
-                Fact(stringResource(Res.string.product_overview_stock_amount), current.amount, spec)
-            }
-            current.opened?.let { opened ->
-                item(key = "opened") {
-                    Fact(stringResource(Res.string.stock_entry_opened), opened, spec)
-                }
-            }
-            current.dueDate?.let { due ->
-                item(key = "due") {
-                    Fact(
-                        label = listOfNotNull(
-                            stringResource(Res.string.stock_overview_next_due_date),
-                            current.group?.let { stringResource(it.title) },
-                        ).joinToString(" · "),
-                        value = dateTimeWithRelative(due, today, dateOnly = true),
-                        spec = spec,
-                    )
-                }
-            }
-            current.location?.let { location ->
-                item(key = "location") {
-                    Fact(stringResource(Res.string.stock_overview_default_location), location, spec)
-                }
+            item(key = "facts") {
+                Facts(
+                    listOfNotNull(
+                        stringResource(Res.string.product_overview_stock_amount) to current.amount,
+                        current.opened?.let { stringResource(Res.string.stock_entry_opened) to it },
+                        current.dueDate?.let { due ->
+                            listOfNotNull(
+                                stringResource(Res.string.stock_overview_next_due_date),
+                                current.group?.let { stringResource(it.title) },
+                            ).joinToString(" · ") to
+                                dateTimeWithRelative(due, today, dateOnly = true)
+                        },
+                        current.location?.let {
+                            stringResource(Res.string.stock_overview_default_location) to it
+                        },
+                    ),
+                )
             }
             if (canUndo) {
                 item(key = "undo") {

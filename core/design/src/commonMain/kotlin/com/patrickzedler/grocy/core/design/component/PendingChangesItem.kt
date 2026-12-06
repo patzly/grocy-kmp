@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -27,8 +28,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The entry to the page of what waits to be sent, shown only while [overview] is not empty:
- * how many changes wait for a connection and how many executions were not sent, in the error
- * colors once sending failed or something was discarded. A segmented item at [index] of [count].
+ * how many changes wait for a connection and how many executions were not sent, the first line
+ * and the icon in the error color once sending failed or something was discarded, why below it.
+ * A segmented item at [index] of [count].
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -80,18 +82,18 @@ fun PendingChangesItem(
         },
         supportingContent = when {
             waiting != null && notSent != null -> {
-                { Text(notSent, color = MaterialTheme.colorScheme.error) }
+                { Text(notSent) }
             }
             overview.hasFailed -> {
-                {
-                    Text(
-                        text = stringResource(Res.string.pending_sending_failed),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
+                { Text(stringResource(Res.string.pending_sending_failed)) }
             }
             else -> null
         },
-        content = { Text(waiting ?: notSent.orEmpty()) },
+        content = {
+            Text(
+                text = waiting ?: notSent.orEmpty(),
+                color = if (isAlert) MaterialTheme.colorScheme.error else Color.Unspecified,
+            )
+        },
     )
 }

@@ -1,7 +1,7 @@
 package com.patrickzedler.grocy.apps.wear
 
 import com.patrickzedler.grocy.core.wear.WearSection
-import com.patrickzedler.grocy.core.wear.WearTileTarget
+import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -23,23 +23,23 @@ class WearRoutesTest {
     }
 
     @Test
-    fun aTileOpensTheItemAboveItsArea() {
+    fun aWidgetOpensTheItemAboveItsArea() {
         assertEquals(
             listOf(ChoresRoute, ChoreRoute(3)),
-            WearTileTarget(WearSection.CHORES, 3).routes(),
+            WearWidgetTarget(WearSection.CHORES, 3).routes(),
         )
         assertEquals(
             listOf(MealPlanRoute, MealEntryRoute(5)),
-            WearTileTarget(WearSection.MEAL_PLAN, 5).routes(),
+            WearWidgetTarget(WearSection.MEAL_PLAN, 5).routes(),
         )
-        assertEquals(listOf(TasksRoute), WearTileTarget(WearSection.TASKS).routes())
+        assertEquals(listOf(TasksRoute), WearWidgetTarget(WearSection.TASKS).routes())
     }
 
     @Test
     fun theTapsExtrasNameTheTargetAgain() {
-        val target = WearTileTarget(WearSection.DUE_PRODUCTS, 7)
+        val target = WearWidgetTarget(WearSection.DUE_PRODUCTS, 7)
 
-        assertEquals(target, wearTileTargetOf(WearSection.DUE_PRODUCTS.name, 7))
-        assertEquals(null, wearTileTargetOf("REMOVED_AREA", 7))
+        assertEquals(target, wearWidgetTargetOf(WearSection.DUE_PRODUCTS.name, 7))
+        assertEquals(null, wearWidgetTargetOf("REMOVED_AREA", 7))
     }
 }

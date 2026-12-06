@@ -348,7 +348,7 @@
   <string name="action_close_scanner">Close scanner</string>
   <string name="data_none">None</string>
   <string name="data_all">All</string>
-  <string name="data_offline">The server could not be reached. The saved data is shown.</string>
+  <string name="data_offline">The server could not be reached. Showing the last saved data.</string>
   <string name="data_load_failed">The data could not be loaded.</string>
   <string name="data_save_offline">Saving needs a connection to the server.</string>
   <string name="data_save_failed">Error while saving, probably this item already exists</string>

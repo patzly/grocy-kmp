@@ -2,8 +2,8 @@
 
 `apps:wear`: a start page with the areas of Grocy, the shopping list to check off and add to by
 voice or keyboard, chores and batteries to track, tasks to complete, due products to consume or
-open, today's and tomorrow's meal plan with its recipes and cooking steps, tiles and
-complications. Screens, tiles, complications and `WearGraph` there; logic in `core:wear`, tested
+open, today's and tomorrow's meal plan with its recipes and cooking steps, widgets and
+complications. Screens, widgets, complications and `WearGraph` there; logic in `core:wear`, tested
 in `allTests`.
 
 Deliberately not on the watch: purchase, inventory, transfer, the scanner, master data and
@@ -17,9 +17,12 @@ round display, also with large text.
   `batteriesSummaryOf`, `stockSummaryOf`), so watch, phone and notifications agree. Tracked
   offline counts as done (`currentNotQueued`). An area tells nothing until it has data or this
   process downloaded it, so an empty table never claims "Nothing due".
-- Order: shopping list, chores, tasks, due products, meal plan, batteries; areas the server turned
-  off (`WearSection.isAvailable`) are left out. With only the shopping list left the app opens it
-  directly, as before. Something overdue or expired puts the button in the error colors.
+- Order of the phone's start screen: Stock (the due products, so the counts say what they are
+  about), shopping list, meal plan, chores, tasks, batteries; areas the server turned off
+  (`WearSection.isAvailable`) are left out. With only the shopping list left the app opens it
+  directly, as before. The buttons stay tonal; only the urgent counts of the line below take
+  their status color (`markedAreaStatusParts`, `statusLine`), the pending card's first line turns
+  red once sending failed or something was discarded, like the phone's entry.
 - Coming to the front downloads only what the counts need, each area on its own so one failing
   keeps the others: the shopping list with its names, configuration and user settings (always,
   it brings the configuration), `/chores`, the tasks, `/stock` alone
@@ -31,8 +34,14 @@ round display, also with large text.
   button sends everything.
 - Navigation 3 with typed `@Serializable` routes (`WearRoutes.kt`) and Wear's
   `rememberSwipeDismissableSceneStrategy`; a logout from the phone leaves only the start page.
-- `WearStatusColors` (in `GrocyWearTheme`): overdue/expired error, due today tertiary, due soon
-  secondary containers, always together with a text.
+- `WearStatusColors` (in `GrocyWearTheme`): the phone's status colors, overdue/expired red, due
+  today blue, due soon yellow, harmonized with the theme's primary in the tones of Material's dark
+  roles (`statusColorOf` with MaterialKolor, like `core:design`); containers for rows, `color`
+  for text on surfaces. Always together with a text.
+- Lists without an edge button end with room for the last item to reach the middle of the round
+  screen (`withCenteredEnd`), where it is whole and large instead of cut off by the curve.
+- Details of a page (chores, batteries, tasks, products, meal plan entries) are one item of
+  labels with their values (`Facts`), so scrolling does not squeeze each row on its own.
 
 ## Chores and batteries
 
@@ -71,14 +80,14 @@ round display, also with large text.
 - Detail: due date, category, the description as plain text (`htmlToPlainText`, now in
   `core:model` with the date texts); the edge button completes or undoes it.
 
-## Due products
+## Stock (due products)
 
 - `WearDueProducts` builds the list from Grocy's `/stock` (amounts with each product's next due
   date, `StockRepository.refreshAmounts`), the same the start page counts, with `dueProductsOf` of
   `core:model`: expired, overdue, due soon by `stockDueSoonDays`, only shown products with stock
   of their own, like Grocy's stock overview filters. A row: name, amount in the stock unit, due
   date relative, the default location with location tracking (`refreshLocations`, once per
-  process); expired and overdue in the error colors, due soon in secondary.
+  process); expired and overdue red, due soon yellow.
 - Opening the list downloads the amounts; the products only when one is unknown. Offline the
   stored list stays.
 - `WearProductScreen`: amount, opened amount, next due date and default location, then Grocy's
@@ -140,7 +149,7 @@ round display, also with large text.
 
 ## List
 
-- `WearShoppingList` (app and tile) builds what `WearViewModel` shows: Grocy's first list or the
+- `WearShoppingList` (app and widget) builds what `WearViewModel` shows: Grocy's first list or the
   chosen one (kept across processes in `WearGraph`), like the phone's shopping mode with group
   titles (`ListSubHeader`), done items in a last group and amounts in the item's unit. Several
   lists make the title a button to choose (`ListChoiceScreen`).
@@ -178,46 +187,57 @@ round display, also with large text.
   Material's `Typography(fontFamily)` skips the styles that name the system's Roboto Flex, which
   is all of them.
 
-## Tiles
+## Widgets
 
-`ShoppingListTileService` (`Material3TileService`, Wear OS Tiles): list name, a ring of what is
-done, how many items are left and the next three, a tap on the card or the edge button opens the
-app. Answers from the database; `refreshForTile` then downloads at most once a minute and
-`WearGraph` requests an update whenever `tileSummary` changes, so check offs show up at once.
-Freshness 15 min for changes made elsewhere. The system's dynamic theme or `WearPalette`; tiles
-cannot load fonts, so the text asks the system font for full roundness (Wear OS 6 and newer). The
-preview in the tile picker is `drawable-nodpi/tile_shopping_list_preview.png`, update it when the
-layout changes.
+Wear Widgets (Glance Wear with Remote Compose, `androidx.glance.wear`, alphas like the design
+stack). One service per widget (`GlanceWearWidgetService`, `@AssociateWithGlanceWearWidget`,
+`ShoppingListWidgetService`, `DueTodayWidgetService`, ...) also answers the older full screen
+binding, so watches without widget cards (Wear OS 4 to 6, Wear OS 7 without partial height like the
+Pixel Watch) show the widget full screen; Wear OS 3 shows nothing (renderer 1.6.1 needed). The
+manifest therefore keeps the system's `BIND_TILE_PROVIDER` names. Each widget has its own class:
+the system finds a widget's service by its class name.
 
-Six more tiles (`AreaTileService`, one subclass per tile for the manifest): Due today (chores and
-tasks overdue or due today together), Chores, Tasks, Batteries, Due products, Meal plan (what is
-left today). `WearTiles` builds them in `core:wear` from the start page's counts and the areas'
-own lists (`wearTileState`): the counts as headline, then the next items in the order of the
-areas' pages, two on small screens and three from 225 dp, overdue and expired ones in the error
-colors. A tap on an item opens its page with the area below it (intent extras
-`EXTRA_SECTION`/`EXTRA_ID`, `MainActivity` is `singleTask` and passes them to `WearApp`,
-`WearTileTarget.routes`), the edge button opens the area. Logged out they ask for the phone, an
-area the server switched off says so. Each answers from the database, then `WearTiles.refresh`
-downloads only its areas at most once a minute (the meal plan tile not the recipes); `WearGraph`
-requests an update whenever a tile's state changes. The start page and the tiles share their
-counting texts (`areaStatusParts`). Previews `drawable-nodpi/tile_*_preview.png` are rendered
-from HTML with headless Chromium; update them when the layout changes. The edge button of Due
-today opens the chores, or the tasks when the server has no chores; items of an area switched
-off since stay out.
+`widgetLayoutOf` turns the container into a `WidgetLayout`: `SMALL` (a short card, icon, name and
+counts, no items), `LARGE` (name with icon, counts, the items that fit, one at 104 dp and two at 136
+dp) and `FULL_SCREEN` (the full screen container, the system shows the name above it, so only counts
+and up to three items). The background is `surfaceContainerLow` of `dynamicRemoteColorScheme` with
+`GrocyColorScheme` as fallback; text asks the system font for full roundness (`RoundedText`),
+widgets cannot load fonts. A tap of the card opens the area, of an item its page with the area below
+it (`openIntent`: a `PendingIntent` per target, told apart by `Intent.setIdentifier`, extras
+`EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and passes them to `WearApp`,
+`WearWidgetTarget.routes`). Widgets cannot draw an edge button.
+
+`ShoppingListWidget`: the cart in a ring of what is done, how many items are left, the list name
+and, outside the small card, the next items. `AreaWidget` (Chores & tasks, overdue or due today
+together, `WearAreaWidget.DUE_TODAY`; Chores, Tasks, Batteries, Stock, Meal plan): `WearAreaWidgets`
+builds them in `core:wear` from the start page's counts and the areas' own lists
+(`wearWidgetState`), the items in the order of the areas' pages, overdue and expired ones in the
+error colors. Logged out they ask for the phone, an area the server switched off says so. Each
+answers from the database, then `refreshForWidget` / `WearAreaWidgets.refresh` downloads at most
+once a minute (the meal plan not the recipes); `WearGraph` pushes an update (`triggerUpdateAll`,
+failures only logged) whenever a widget's state changes. The start page and the widgets share their
+counting texts (`areaStatusParts`). The card of Chores & tasks opens the chores, or the tasks when
+the server has no chores; items of an area switched off since stay out.
+
+Providers in `res/xml/widget_*.xml` (both sizes, the preferred one per widget). The pickers'
+previews `drawable-nodpi/widget_*_{small,large}_preview.png` follow Google's rectangular preview
+sizes (192 × 60 and 168 × 112 dp content) and are rendered from HTML with headless Chromium; the
+large one is also the preview of the full screen picker. Update them when the layout changes.
 
 ## Complications
 
 Three numbers for watch faces (`AreaComplicationService` on
 `SuspendingComplicationDataSourceService`, one subclass each): Shopping list (items left; also
-`RANGED_VALUE` with the ring of what is done), Due today (chores and tasks overdue or due today,
-like its tile) and Due products (expired, overdue and due soon). Each is `SHORT_TEXT` with the
-area's icon as `MONOCHROMATIC_IMAGE`, a tap opens the area. `WearComplications` in `core:wear`
-counts them from the start page's states (`wearComplicationState`); a dash while nothing was
-downloaded, logged out or switched off. The screen reader hears the name and the start page's
-sentences (`complicationTexts`). Like the tiles they answer from the database and download with the
-tiles' limit of once a minute; `WearGraph` asks for an update whenever a number changes
+`RANGED_VALUE` with the ring of what is done), Chores & tasks (overdue or due today, like its
+widget) and Stock (expired, overdue and due soon products). Each is `SHORT_TEXT` with the area's
+icon as `MONOCHROMATIC_IMAGE`, a tap opens the area. The `ic_widget_*` icons are white: the picker
+and many watch faces draw them untinted, widgets tint them themselves. `WearComplications` in
+`core:wear` counts them from the start page's states (`wearComplicationState`); a dash while nothing
+was downloaded, logged out or switched off. The screen reader hears the name and the start page's
+sentences (`complicationTexts`). Like the widgets they answer from the database and download with
+the widgets' limit of once a minute; `WearGraph` asks for an update whenever a number changes
 (`ComplicationDataSourceUpdateRequester`), watch faces themselves only every 30 minutes, for changes
-made elsewhere. The names in the watch face's list are the tiles'.
+made elsewhere. The names in the watch face's list are the widgets'.
 
 ## Open
 

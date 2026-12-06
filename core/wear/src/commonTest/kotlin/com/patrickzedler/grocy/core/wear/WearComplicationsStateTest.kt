@@ -15,7 +15,7 @@ class WearComplicationsStateTest {
             WearHomeSection(WearSection.DUE_PRODUCTS, WearSectionStatus.DueProducts(1, 2, 3)),
         ),
     )
-    private val summary = WearTileSummary("Groceries", total = 5, left = 3, nextItems = listOf())
+    private val summary = WearWidgetSummary("Groceries", total = 5, left = 3, nextItems = listOf())
 
     private fun shown(complication: WearComplication, home: WearHomeState = this.home) =
         assertIs<WearComplicationState.Shown>(wearComplicationState(complication, home, summary))
