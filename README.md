@@ -57,8 +57,8 @@ Put it behind your reverse proxy with `https`, like Grocy itself: browsers allow
 
 Grocy's web frontend works in any browser and covers everything. Grocy KMP shows the same pages, forms and lists, made for your phone, tablet and watch:
 
-* **Barcode scanning** with a native camera scanner right in every form; with the unlock app also the due dates printed on packages
-* **Works offline**: everything you looked at stays readable without a connection. Check off shopping list items and edit their notes, complete tasks, track and skip chores, charge batteries and mark meal plan entries done in the cellar or the store; it is all sent when you are back online, without overwriting what others changed in the meantime, and a page shows what is still waiting
+* **Barcode scanning** with a native camera scanner right in every form, or with the built-in scanner of devices like Zebra and Honeywell; with the unlock app also the due dates printed on packages
+* **Works offline**: everything you looked at stays readable without a connection. Put items on the shopping list, check them off and edit their notes, complete tasks, track and skip chores, charge batteries and mark meal plan entries done in the cellar or the store; it is all sent when you are back online, without overwriting what others changed in the meantime, and a page shows what is still waiting
 * **Wear OS app** for what is quick to do on the wrist: check off and add to the shopping list by voice, track chores and batteries, complete tasks, consume or open products that are due, follow a recipe step by step from the meal plan. With widgets for every area, complications for your watch face and the login taken from your phone, without typing
 * **Everything at a glance** on the start screen: what is due, what is missing, what is planned for today
 * **Notifications** every day about due products, chores, tasks and batteries
@@ -79,14 +79,17 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Recipes with their cards and the meal plan, imported from Chefkoch, Allrecipes and most other recipe sites (Android)
 * Chores, tasks, batteries, equipment and calendar
 * Editing of all master data, including userfields and userentities
-* Fast barcode scanning, also of Grocycodes
+* Fast barcode scanning, also of Grocycodes and with the built-in scanners of Zebra, Honeywell and other devices
+* Amount fields that calculate, e.g. `6*250`
 * Open Food Facts and its sister databases fill in new products
 * Daily notifications about what is due
 * Home screen widgets for the shopping list, tasks and calendar
-* Offline check offs and executions of shopping list items, tasks, chores, batteries and meal plan entries, sent automatically when back online
+* Launcher shortcuts to the shopping list, purchase, consume, a new task and tracking a chore (Android)
+* Offline check offs and executions of shopping list items, tasks, chores, batteries and meal plan entries and offline additions to the shopping list, sent automatically when back online
 * Wear OS app with the shopping list, chores, tasks, due products, meal plan with recipes and batteries, with widgets and watch face complications
 * Web app that works like the Android app
 * Several accounts and servers, quick switching between them
+* Backup of the settings as a file, also between Android and the web app
 * Layouts for phones, foldables, tablets and desktops
 * Dark mode and dynamic color support
 * Accessible with screen readers, keyboard and mouse
@@ -98,7 +101,7 @@ The [unlock app](https://play.google.com/store/apps/details?id=xyz.zedler.patric
 
 ## Compatibility
 
-Grocy KMP requires at least Android 7.0 Nougat on phones and tablets and Wear OS 3 on watches. The GitHub version works properly on devices without any Google service installed.
+Grocy KMP requires Grocy 4.0.0 or newer on the server, and at least Android 7.0 Nougat on phones and tablets and Wear OS 3 on watches. The GitHub version works properly on devices without any Google service installed.
 
 It is also possible to use the Grocy add-on of a [Home Assistant](https://www.home-assistant.io/getting-started/) server; the login supports its ingress directly.
 
@@ -107,7 +110,9 @@ This app supports `https` encryption
 - if your server uses a self-signed certificate. In this case the certificate must be stored in the Android user certificate store.
 - if your server requires a client certificate, which you can add in the server settings of the app.
 
-Connections can also go through an HTTP proxy or Tor.
+Connections can also go through an HTTP or SOCKS5 proxy or Tor.
+
+A server behind an authentication proxy works too: the login takes extra headers, e.g. for Cloudflare Access or basic auth, and on Android a login in the browser for proxies like Authelia or Authentik, which the app asks to renew when it expires. The Wear OS app takes both from the phone.
 
 ## Contribution
 

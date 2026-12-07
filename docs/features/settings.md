@@ -5,19 +5,19 @@ The settings categories and pages, appearance and language. Moved from CLAUDE.md
 Settings plan: the overview lists the categories General (language, theme, contrast), Server
 (server URL and logout; a group "Grocy" with the version and Grocy's settings, loaded from the
 server, its "Settings" menu; the server configuration, a dialog, and reloading it; on Android a
-group "Certificates"), Network (loading timeout, Tor with Orbot, HTTP proxy), Behavior
+group "Certificates"), Network (loading timeout, Tor with Orbot, HTTP or SOCKS5 proxy), Behavior
 (navigation, date and keyboard settings, Open Food Facts / Open Beauty Facts), Scanner (engine,
 front camera, 2D formats, barcode formats, external scanners), Notifications (per feature)
 and Shopping list (`shopping_cart`) as one group (`SettingsCategory`), then "Backup and restore" and "Reset all" as a second group.
-Built so far: the overview, General (language, theme, contrast), Server, Network (Android only,
-see below; the loading timeout of the plan is not built), Behavior
+Built so far: the overview, General (language, theme, contrast), Server, Network (the loading timeout
+everywhere, the proxy on Android only, see below), Behavior
 (`BehaviorSettingsRoute`: `BehaviorSettings`, kept on the device in `SettingsStore`, DataStore
 keys `behavior_*`, `grocy.behavior*` on the web, read at app start by
 `BehaviorSettingsRepository`; first the product databases, each off by default, see
 `docs/features/product-facts.md`; then "Enter dates with keyboard", off by default, with the order
 of typed dates below it while on, and "Use amount for barcode generation", on by default as
-before the setting existed; navigation settings of the plan are not built), Scanner (the engine
-only, `ScannerSettingsRoute`: a single choice of `ScannerRepository.availableEngines`, saved at
+before the setting existed; navigation settings of the plan are not built), Scanner
+(`ScannerSettingsRoute`; the 2D and barcode format choices of the plan are not built: a single choice of `ScannerRepository.availableEngines`, saved at
 once. The Play app offers ZXing and ML Kit; locked, ML Kit stays visible and disabled with an item
 below it that explains the unlock app and opens it on Google Play, shown only where Google Play
 is installed like the key item in About. Returning to the page checks the installed apps again,
@@ -25,7 +25,11 @@ so a bought key enables ML Kit at once without selecting it. FOSS and web offer 
 mention nothing of the unlock app. Where the app can read text (`ScannerRepository.canReadText`,
 the Play app with ML Kit, once unlocked), a group "Due dates" follows with the switch "Scan
 due dates", on by default (`scan_due_dates`, `grocy.scanDueDates`), which hides the date
-scanners of due date fields when off, see `docs/architecture/scanner.md`), Notifications
+scanners of due date fields when off, see `docs/architecture/scanner.md`. Then a group "Camera"
+with "Front camera" and "Sound on scan", both off by default, and on Android a group "Hardware
+scanner" with "Built-in scanner", off by default, whose broadcast action and extra show below its
+switch while on and are saved once typing pauses; all in `ScannerOptions`, stored as JSON
+(`scanner_options`, `grocy.scannerOptions`), see `docs/architecture/scanner.md`), Notifications
 (`docs/features/notifications.md`), Shopping mode
 (`ShoppingModeSettingsRoute`, also opened by the shopping mode's menu beside its list with
 `inSettings = false`, which is then titled "Shopping mode settings": auto sync with its
@@ -46,8 +50,33 @@ opened by "Presets for new products": in wide windows the products open the cate
 settings and the stock settings at once (`Navigator.navigateAll`), so they look like reached
 through the settings, and back (`StockSettingsRoute.backLeavesSettings`, a
 `detailPaneMetadata(backLeavesScene)` that `NestedDetailSceneStrategy` lets leave the whole
-scene, and the page's back button) returns to the products in one step). The other category pages, backup and reset follow;
-`settingsEntries` wires their clicks to nothing until then.
+scene, and the page's back button) returns to the products in one step) and Backup and restore
+(below) and "Reset all" (below).
+- Backup and restore (`BackupSettingsRoute`, a detail page beside the categories, its item
+  marked there like a category): "Save settings" writes `grocy-settings-<date>.json` where the
+  user chooses (`rememberFileSaver`, "Save as" on Android, a download in browsers), "Restore
+  settings" reads one (`rememberFilePicker`) and asks before it replaces anything; a snackbar
+  tells the outcome. `SettingsBackup` (core:data) writes every setting of `SettingsStore` the user
+  chose (appearance, scanner engine and options, due date scanning, the forms that open with the
+  scanner, behavior, network, start screen, the options of every list and table, the calendar's
+  view) as one JSON section each under `format` `grocy-kmp-settings` and `version` 1, the same
+  file on every platform (the models are `@Serializable` for it). Not in it: logins (credential
+  store), certificates (whom the app trusts; a file must never add that), notifications (they
+  need the permission on the device) and the language (the system's per-app setting). Restoring
+  applies each section it can read through the store's setters, so the app shows it at once,
+  and keeps the others: a file of an older version restores what it has, sections a newer one
+  changed are skipped, a newer `version` is refused with a hint to update. Values the app's own
+  input would never allow (sync interval, proxy host and port, timeout, hue) fall back to their
+  defaults; files over 1 MB are no backup. Restored network settings that need a restart offer
+  "Restart app" below (`NetworkSettingsRepository.restartRequired`). A test decodes a fixed file
+  of version 1 (`SettingsBackupTest`).
+- Reset all asks first (`QuestionDialog`), then returns this device's settings to what a new
+  installation has: every section of the backup (`SettingsBackup.reset`, each with its default)
+  and the notifications, turned off through their repositories so shown ones go away
+  (`NotificationRepository.reset`, `ShoppingListNotificationRepository.reset`). Logins,
+  certificates, the language and Grocy's settings on the server stay, like in a backup; the
+  question says so. A snackbar tells it is done and offers "Restart" when the network settings
+  apply only after one (`ResetSettingsViewModel`).
 - Wide windows show the categories as list-detail scene like the master data: the detail pane
   says to choose a category (`settings_select_hint`) until a page is open; the pages are
   `DetailRoute`s opened with `openDetail`, the categories then single choice items marking the
@@ -116,11 +145,13 @@ scene, and the page's back button) returns to the products in one step). The oth
 - Android's app info links here: `MainActivity`'s `APPLICATION_PREFERENCES` filter adds an item for
   the settings, the `NOTIFICATION_PREFERENCES` category one on its notification page for the
   notification settings (`systemSettingsRouteOf`); where they appear is up to the system.
-- Network (`NetworkSettingsRoute`, `NetworkSettingsScreen`; only where `isProxySupported`, the
-  category is hidden on the web, whose `fetch()` always uses the browser's proxy): under "Proxy"
-  "Use Tor" ("Requires Orbot") and "Enable HTTP proxy", whose host and port spring open below it
-  while on (the host takes the focus when it is empty) and are disabled while Tor is on, which
-  takes every request. `NetworkSettings` in `SettingsStore` (DataStore keys `network_*`; the web
+- Network (`NetworkSettingsRoute`, `NetworkSettingsScreen`): first a group "Connection" with the
+  loading timeout in seconds on every platform, saved once typing pauses and only when valid
+  (`docs/architecture/network.md`). Only where `isProxySupported` (not on the web, whose
+  `fetch()` always uses the browser's proxy), under "Proxy" "Use Tor" ("Requires Orbot") and
+  "Enable proxy", whose type (HTTP or SOCKS5, a connected button group), host and port spring
+  open below it while on (the host takes the focus when it is empty) and are disabled while Tor
+  is on, which takes every request. `NetworkSettings` in `SettingsStore` (DataStore keys `network_*`; the web
   store keeps the defaults), read at app start by `NetworkSettingsRepository`. Switches are saved
   at once, host (`isValidProxyHost`: a name, IPv4 or IPv6 address, never a scheme, path, port or
   credentials) and port (1 to 65535) once typing pauses and only when valid. The app keeps the
@@ -183,6 +214,13 @@ scene, and the page's back button) returns to the products in one step). The oth
   text language once, so the web keeps it in `localStorage` (`grocy.language`), `index.html`
   overrides `navigator.language(s)` with it before the app starts, and a change reloads the
   page (the `languagechange` event alone does not update Compose's texts).
+- Dates on Android follow the app language with the device's region (`regionalDateLocale`,
+  `core:model` androidMain): a language without region takes the system locale's region
+  (English on a German phone writes "24 Oct 2026", not the US "Oct 24, 2026"), a language with
+  its own region (pt-BR) keeps it, and the first day of the week of Android 14's regional
+  preferences (the `-u-fw-` extension) wins over the region's. Widgets redraw when it changes.
+  Relative times and durations only need the language. No date format of its own (#824). The
+  web formats dates in the app language only.
 - Android only lists the app in the system's per-app language settings when the app manifests
   (`android-foss`, `android-play`) declare `android:localeConfig`: the manifest merger rejects
   the attribute from libraries such as `apps:shared`. `LocalesConfigTest` checks both manifests.

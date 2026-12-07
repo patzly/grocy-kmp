@@ -275,6 +275,41 @@ class MasterDataRepositoryTest {
     }
 
     @Test
+    fun replacedPictureStaysOnTheServerWhileACopyStillShowsIt() = runTest {
+        server.respond("/api/objects/products/2", body = productJson(id = 2, name = "Bread"))
+        server.respond(
+            "/api/objects/products",
+            body = """[${productJson(id = 2, name = "Bread")},""" +
+                """{"id":3,"name":"Bread copy","qu_id_stock":1,""" +
+                """"picture_file_name":"x1bread.jpg"}]""",
+            method = HttpMethod.Get,
+        )
+        val product = Product(id = 2, name = "Bread", pictureFileName = "x1bread.jpg")
+
+        repository.saveProduct(product, picture = PictureChange.Replace(byteArrayOf(1), "b.jpg"))
+
+        assertTrue(server.requestsTo(breadPicture, HttpMethod.Delete).isEmpty())
+        val query = server.requestsTo("/api/objects/products", HttpMethod.Get).last().url
+        assertEquals("picture_file_name=x1bread.jpg", query.parameters["query[]"])
+    }
+
+    @Test
+    fun deletedPictureOfTheLastProductShowingItIsRemoved() = runTest {
+        server.respond("/api/objects/products/2", body = productJson(id = 2, name = "Bread"))
+        server.respond(
+            "/api/objects/products",
+            body = """[{"id":2,"name":"Bread","qu_id_stock":1,""" +
+                """"picture_file_name":"x1bread.jpg"}]""",
+            method = HttpMethod.Get,
+        )
+        val product = Product(id = 2, name = "Bread", pictureFileName = "x1bread.jpg")
+
+        repository.saveProduct(product, picture = PictureChange.Delete)
+
+        assertEquals(1, server.requestsTo(breadPicture, HttpMethod.Delete).size)
+    }
+
+    @Test
     fun deletedPictureIsClearedOnTheProduct() = runTest {
         server.respond("/api/objects/products/2", body = productJson(id = 2, name = "Bread"))
         val product = Product(id = 2, name = "Bread", pictureFileName = "x1bread.jpg")

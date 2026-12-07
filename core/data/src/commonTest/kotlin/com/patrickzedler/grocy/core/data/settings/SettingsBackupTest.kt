@@ -1,0 +1,200 @@
+package com.patrickzedler.grocy.core.data.settings
+
+import com.patrickzedler.grocy.core.model.AppColor
+import com.patrickzedler.grocy.core.model.AppTheme
+import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.BehaviorSettings
+import com.patrickzedler.grocy.core.model.ProductFactsSource
+import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.calendar.CalendarView
+import com.patrickzedler.grocy.core.model.chores.ChoresOverviewOptions
+import com.patrickzedler.grocy.core.model.network.NetworkSettings
+import com.patrickzedler.grocy.core.model.network.ProxyType
+import com.patrickzedler.grocy.core.model.notifications.NotificationKind
+import com.patrickzedler.grocy.core.model.notifications.NotificationSettings
+import com.patrickzedler.grocy.core.model.scanner.ScannerForm
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
+import com.patrickzedler.grocy.core.model.start.StartLayout
+import com.patrickzedler.grocy.core.model.stock.StockOverviewField
+import com.patrickzedler.grocy.core.model.stock.StockOverviewGrouping
+import com.patrickzedler.grocy.core.model.stock.StockOverviewOptions
+import com.patrickzedler.grocy.core.testing.FakeSettingsStore
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlinx.coroutines.test.runTest
+
+class SettingsBackupTest {
+
+    private val changed = FakeSettingsStore(
+        scannerEngine = ScannerEngine.ML_KIT,
+        scanDueDates = false,
+        scannerOptions = ScannerOptions(frontCamera = true, hardwareScanner = true),
+        appearance = AppearanceSettings(theme = AppTheme.DARK, color = AppColor.DYNAMIC, hue = 20f),
+        stockOverviewOptions = StockOverviewOptions(
+            fields = setOf(StockOverviewField.VALUE),
+            grouping = StockOverviewGrouping.PRODUCT_GROUP,
+        ),
+        shoppingModeSettings = ShoppingModeSettings(syncIntervalSeconds = 30),
+        behaviorSettings = BehaviorSettings(productFactsSources = setOf(ProductFactsSource.FOOD)),
+        scannerForms = setOf(ScannerForm.PURCHASE),
+        choresOverviewOptions = ChoresOverviewOptions(ascending = false, sortUserfield = "room"),
+        calendarView = CalendarView.MONTH,
+        networkSettings = NetworkSettings(
+            httpProxyEnabled = true,
+            httpProxyHost = "proxy.lan",
+            httpProxyPort = 1080,
+            proxyType = ProxyType.SOCKS,
+            loadingTimeoutSeconds = 90,
+        ),
+    ).apply { startLayout.value = "layout" }
+
+    @Test
+    fun restoringABackupOnAnotherDeviceBringsBackEverySetting() = runTest {
+        val text = SettingsBackup(changed).export()
+        val other = FakeSettingsStore()
+        val backup = SettingsBackup(other)
+
+        val content = assertIs<BackupContent.Settings>(backup.read(text))
+        val restored = backup.restore(content)
+
+        assertEquals(content.sections, restored)
+        assertEquals(changed.scannerEngine.value, other.scannerEngine.value)
+        assertEquals(changed.scanDueDates.value, other.scanDueDates.value)
+        assertEquals(changed.scannerOptions.value, other.scannerOptions.value)
+        assertEquals(changed.appearance.value, other.appearance.value)
+        assertEquals(changed.stockOverviewOptions.value, other.stockOverviewOptions.value)
+        assertEquals(changed.shoppingModeSettings.value, other.shoppingModeSettings.value)
+        assertEquals(changed.behaviorSettings.value, other.behaviorSettings.value)
+        assertEquals(changed.scannerForms.value, other.scannerForms.value)
+        assertEquals(changed.choresOverviewOptions.value, other.choresOverviewOptions.value)
+        assertEquals(changed.calendarView.value, other.calendarView.value)
+        assertEquals(changed.networkSettings.value, other.networkSettings.value)
+        assertEquals("layout", other.startLayout.value)
+    }
+
+    @Test
+    fun resetBringsBackWhatANewInstallationHas() = runTest {
+        // A new installation stores no layout, which reads as the default one
+        val fresh = FakeSettingsStore().apply { startLayout.value = StartLayout.Default.stored() }
+
+        SettingsBackup(changed).reset()
+
+        assertEquals(SettingsBackup(fresh).export(), SettingsBackup(changed).export())
+    }
+
+    @Test
+    fun notificationsStayOutOfABackup() = runTest {
+        val defaults = NotificationSettings()
+        val stock = defaults[NotificationKind.STOCK].copy(enabled = true)
+        val store = FakeSettingsStore(
+            notificationSettings = defaults.with(NotificationKind.STOCK, stock),
+        )
+
+        val text = SettingsBackup(store).export()
+
+        assertFalse("notification" in text.lowercase())
+        assertFalse("certificate" in text.lowercase())
+    }
+
+    @Test
+    fun fileOfTheFirstFormatStaysReadable() = runTest {
+        // Files users keep, so this format must stay readable
+        val text = """
+            {
+              "format": "grocy-kmp-settings",
+              "version": 1,
+              "settings": {
+                "appearance": {"theme": "DARK", "hue": 200.0},
+                "scannerEngine": "ML_KIT",
+                "stockOverview": {"fields": ["VALUE", "AMOUNT"], "ascending": false},
+                "shoppingMode": {"autoSync": false, "syncIntervalSeconds": 60},
+                "calendarView": "WEEK"
+              }
+            }
+        """.trimIndent()
+        val store = FakeSettingsStore()
+        val backup = SettingsBackup(store)
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
+
+        assertEquals(AppearanceSettings(theme = AppTheme.DARK, hue = 200f), store.appearance.value)
+        assertEquals(ScannerEngine.ML_KIT, store.scannerEngine.value)
+        assertEquals(
+            StockOverviewOptions(
+                fields = setOf(StockOverviewField.VALUE, StockOverviewField.AMOUNT),
+                ascending = false,
+            ),
+            store.stockOverviewOptions.value,
+        )
+        assertEquals(
+            ShoppingModeSettings(autoSync = false, syncIntervalSeconds = 60),
+            store.shoppingModeSettings.value,
+        )
+        assertEquals(CalendarView.WEEK, store.calendarView.value)
+    }
+
+    @Test
+    fun sectionsANewerVersionChangedAreSkippedAndTheOthersRestored() = runTest {
+        val text = backupOf(
+            """"stockOverview": {"fields": ["A_FIELD_OF_THE_FUTURE"]},""" +
+                """"appearance": {"theme": "NEON", "contrast": "HIGH"},""" +
+                """"futureSection": {"x": 1}""",
+        )
+        val store = FakeSettingsStore()
+        val backup = SettingsBackup(store)
+        val content = assertIs<BackupContent.Settings>(backup.read(text))
+
+        val restored = backup.restore(content)
+
+        assertEquals(1, restored)
+        assertEquals(StockOverviewOptions(), store.stockOverviewOptions.value)
+        assertEquals(AppTheme.SYSTEM, store.appearance.value.theme)
+        assertEquals("HIGH", store.appearance.value.contrast.name)
+    }
+
+    @Test
+    fun valuesTheAppWouldNotAcceptFallBackToTheDefaults() = runTest {
+        val text = backupOf(
+            """"shoppingMode": {"syncIntervalSeconds": 0},""" +
+                """"appearance": {"hue": 999.0},""" +
+                """"network": {"httpProxyHost": "a b", "httpProxyPort": 0,""" +
+                """ "loadingTimeoutSeconds": 1}""",
+        )
+        val store = FakeSettingsStore()
+        val backup = SettingsBackup(store)
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
+
+        assertEquals(ShoppingModeSettings(), store.shoppingModeSettings.value)
+        assertEquals(AppearanceSettings(), store.appearance.value)
+        assertEquals(NetworkSettings(), store.networkSettings.value)
+    }
+
+    @Test
+    fun otherFilesAreNoBackup() {
+        val backup = SettingsBackup(FakeSettingsStore())
+
+        assertEquals(BackupContent.Invalid, backup.read("not json"))
+        assertEquals(BackupContent.Invalid, backup.read("[1, 2]"))
+        assertEquals(BackupContent.Invalid, backup.read("""{"format": "other", "version": 1}"""))
+        assertEquals(BackupContent.Invalid, backup.read(backupOf(""""unknown": 1""")))
+        assertEquals(BackupContent.Invalid, backup.read(" ".repeat(1_000_001)))
+    }
+
+    @Test
+    fun fileOfANewerFormatIsNamedAsSuch() {
+        val backup = SettingsBackup(FakeSettingsStore())
+
+        val content = backup.read(
+            """{"format": "grocy-kmp-settings", "version": 2, "settings": {}}""",
+        )
+
+        assertEquals(BackupContent.FromNewerVersion, content)
+    }
+
+    private fun backupOf(settings: String) =
+        """{"format": "grocy-kmp-settings", "version": 1, "settings": {$settings}}"""
+}

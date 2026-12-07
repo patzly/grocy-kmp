@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.channels.Channel
@@ -23,18 +24,23 @@ enum class ObjectAction { COPY, MERGE, DELETE }
 
 /**
  * The actions Grocy offers on objects of [entity]: every object can be deleted, products
- * copied, products and chores merged. Grocy's forms of shopping lists and their items have
- * none, the shopping list page acts on them, neither has its recipe form, its recipe pages do.
+ * copied (from the [grocyVersion] whose API copies them), products and chores merged. Grocy's
+ * forms of shopping lists and their items have none, the shopping list page acts on them,
+ * neither has its recipe form, its recipe pages do.
  */
-fun objectActionsOf(entity: String): List<ObjectAction> = when (entity) {
-    MasterDataRepository.PRODUCTS -> ObjectAction.entries
-    MasterDataRepository.CHORES -> listOf(ObjectAction.MERGE, ObjectAction.DELETE)
-    MasterDataRepository.SHOPPING_LIST,
-    ShoppingListRepository.SHOPPING_LISTS,
-    RecipesRepository.RECIPES,
-    -> emptyList()
-    else -> listOf(ObjectAction.DELETE)
-}
+fun objectActionsOf(entity: String, grocyVersion: String? = null): List<ObjectAction> =
+    when (entity) {
+        MasterDataRepository.PRODUCTS -> ObjectAction.entries.filter {
+            it != ObjectAction.COPY ||
+                GrocyVersions.isAtLeast(grocyVersion, GrocyVersions.PRODUCT_COPY)
+        }
+        MasterDataRepository.CHORES -> listOf(ObjectAction.MERGE, ObjectAction.DELETE)
+        MasterDataRepository.SHOPPING_LIST,
+        ShoppingListRepository.SHOPPING_LISTS,
+        RecipesRepository.RECIPES,
+        -> emptyList()
+        else -> listOf(ObjectAction.DELETE)
+    }
 
 /** An object of the merge pickers. */
 internal data class MergeCandidate(val id: Int, val name: String)
@@ -80,13 +86,23 @@ class ObjectActionsViewModel(
     private val repository: MasterDataRepository,
 ) : ViewModel() {
 
-    val actions: List<ObjectAction> = objectActionsOf(entity)
+    /** The actions, with the server's version once it is known. */
+    var actions: List<ObjectAction> by mutableStateOf(objectActionsOf(entity))
+        private set
 
     internal var dialog by mutableStateOf<ObjectActionDialog?>(null)
         private set
 
     var isRunning by mutableStateOf(false)
         private set
+
+    init {
+        if (entity == MasterDataRepository.PRODUCTS) {
+            viewModelScope.launch {
+                repository.systemInfo.collect { actions = objectActionsOf(entity, it?.grocyVersion) }
+            }
+        }
+    }
 
     private val eventChannel = Channel<ObjectActionEvent>(Channel.BUFFERED)
     val events: Flow<ObjectActionEvent> = eventChannel.receiveAsFlow()

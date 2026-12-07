@@ -10,7 +10,7 @@ import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.product_overview_add_to_shopping_list
 import com.patrickzedler.grocy.core.resources.product_userfields
@@ -31,7 +31,7 @@ internal fun AddToShoppingListHost(
     val language = LocalLocale.current.toLanguageTag()
     LaunchedEffect(viewModel) {
         viewModel.added.collectLatest { added ->
-            val amount = parseDecimal(added.amount) ?: 0.0
+            val amount = parseNumberInput(added.amount) ?: 0.0
             snackbarHostState.showNewestSnackbar(
                 getString(
                     Res.string.shopping_list_added,

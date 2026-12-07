@@ -11,6 +11,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlinx.coroutines.Dispatchers
@@ -84,12 +85,14 @@ class ShoppingModeSettingsViewModelTest {
 
         viewModel.setAutoSync(false)
         viewModel.setKeepScreenOn(false)
+        viewModel.setShowWhenLocked(true)
         viewModel.setDoneItemsLast(false)
         advanceUntilIdle()
 
         val settings = settingsStore.shoppingModeSettings.value
         assertFalse(settings.autoSync)
         assertFalse(settings.keepScreenOn)
+        assertTrue(settings.showWhenLocked)
         assertFalse(settings.doneItemsLast)
         assertEquals(20, settings.syncIntervalSeconds)
     }

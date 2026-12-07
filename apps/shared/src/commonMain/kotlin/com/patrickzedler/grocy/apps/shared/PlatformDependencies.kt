@@ -85,6 +85,13 @@ interface PlatformDependencies {
      */
     fun startWidgetUpdates(dependencies: WidgetDependencies, scope: CoroutineScope) = Unit
 
+    /**
+     * Keeps the launcher icon's shortcuts to the latest of [shortcuts] while the app runs in
+     * [scope]; only Android has them.
+     */
+    fun startLauncherShortcuts(shortcuts: Flow<List<LauncherShortcut>>, scope: CoroutineScope) =
+        Unit
+
     /** Starts the app anew: a new process on Android, a reload of the page on the web. */
     fun restartApp()
 

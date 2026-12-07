@@ -4,9 +4,9 @@ import com.patrickzedler.grocy.core.forms.minimumAmount
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.stock.ProductStockDetails
-import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.epochDayOf
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.numberInputPlaces
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import kotlin.math.abs
 
 /** The fields of Grocy's stock pages that can be wrong. */
@@ -120,8 +120,8 @@ internal fun validateBooking(input: BookingInput): Map<BookingField, BookingErro
     input.purchasedDate?.let { if (!isDate(it)) put(BookingField.PURCHASED_DATE, dateError(it)) }
     input.dueDate?.let { if (!isDate(it)) put(BookingField.DUE_DATE, dateError(it)) }
     if (input.price.isNotBlank()) {
-        val price = parseDecimal(input.price)
-        if (price == null || price < 0 || decimalPlaces(input.price) > input.priceDecimals) {
+        val price = parseNumberInput(input.price)
+        if (price == null || price < 0 || numberInputPlaces(input.price) > input.priceDecimals) {
             put(BookingField.PRICE, BookingError.InvalidPrice(input.priceDecimals))
         }
     }
@@ -139,12 +139,12 @@ internal fun validateBooking(input: BookingInput): Map<BookingField, BookingErro
 private fun amountError(input: BookingInput): BookingError? {
     val limits = input.limits ?: return null
     if (input.noStockAtLocation) return BookingError.NoStockAtLocation
-    val amount = parseDecimal(input.amount)
+    val amount = parseNumberInput(input.amount)
     val invalid = amount == null ||
         amount < limits.min - EPSILON ||
         limits.max?.let { amount > it + EPSILON } == true ||
         limits.notEqual?.let { abs(amount - it) < EPSILON } == true ||
-        decimalPlaces(input.amount) > input.decimals
+        numberInputPlaces(input.amount) > input.decimals
     return if (invalid) {
         BookingError.InvalidAmount(limits.min, limits.max, limits.notEqual, input.decimals)
     } else {

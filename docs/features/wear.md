@@ -133,7 +133,11 @@ round display, also with large text.
   has to start the phone's process, which publishes at every start.
 - `WearConnectionSync`: another server clears the watch's data, the same one keeps it. Logging out
   on the phone logs out the watch only if its login came from there (`PhoneLoginMarker`). Unreadable
-  data and addresses `ServerUrl.normalize` would change are ignored.
+  data, addresses `ServerUrl.normalize` would change and headers or proxy cookies that could not be
+  sent (`RequestHeaders.areValid`) are ignored. A browser login renewed on the phone arrives the
+  same way and only replaces the cookies (`AuthRepository.renewProxyLogin`), so the watch keeps
+  its data and the check offs waiting to be sent; the watch itself has no browser to log in to a
+  proxy.
 - Fallback for the FOSS app and phones without Play Services: "Enter server" opens the system's
   text input for address and API key (`RemoteInput`), which on a watch offers the keyboard of the
   paired phone. Verified with `AuthRepository.verify` before it is stored. Home Assistant only
@@ -169,10 +173,11 @@ round display, also with large text.
   `RadioButton`s with their stock, last "Add as note" with the whole text; one exact match or no
   match at all chooses itself, so the edge button "Add" is all it takes. The amount (only for
   products) is in the product's purchase unit on its own page, a `Stepper` that the crown and
-  bezel also turn (`rotarySteps`). Online only: a product through Grocy's "Add to shopping list"
+  bezel also turn (`rotarySteps`). A product goes through Grocy's "Add to shopping list"
   (amount converted to the stock unit, which adds to an item of it on the list), a note as a new
-  item of the shown list. Success confirms and returns to the list; offline or failed shows a
-  failure confirmation and stays. Names come from the list's master data download, nothing more.
+  item of the shown list. Offline both are queued like on the phone and the row shows the `sync`
+  icon until sent. Success confirms and returns to the list; a rejected request shows a failure
+  confirmation and stays. Names come from the list's master data download, nothing more.
 - Offline first with the phone's `ShoppingListRepository`: a check off is stored and queued,
   replayed per item; a row shows the `sync` or `sync_problem` icon until the server has it.
 - Coming to the front downloads the list, auto sync (on by default, every 10 s) the items while

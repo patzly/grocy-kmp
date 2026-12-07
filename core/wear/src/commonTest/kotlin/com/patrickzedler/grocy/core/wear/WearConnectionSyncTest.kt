@@ -62,6 +62,30 @@ class WearConnectionSyncTest {
     }
 
     @Test
+    fun aBrowserLoginRenewedOnThePhoneKeepsTheDataOfTheWatch() = runTest {
+        val login = phoneLogin.copy(proxyCookies = "authelia_session=old")
+        sync.onPhoneConnection(ServerConnectionCodec.encode(login))
+        val renewed = login.copy(proxyCookies = "authelia_session=new")
+
+        sync.onPhoneConnection(ServerConnectionCodec.encode(renewed))
+
+        assertEquals(renewed, store.connection.first())
+        assertEquals(1, cleared)
+    }
+
+    @Test
+    fun anotherApiKeyOnThePhoneReplacesTheDataOfTheWatch() = runTest {
+        val login = phoneLogin.copy(proxyCookies = "authelia_session=old")
+        sync.onPhoneConnection(ServerConnectionCodec.encode(login))
+        val other = login.copy(apiKey = "other", proxyCookies = "authelia_session=new")
+
+        sync.onPhoneConnection(ServerConnectionCodec.encode(other))
+
+        assertEquals(other, store.connection.first())
+        assertEquals(2, cleared)
+    }
+
+    @Test
     fun loggingOutOnThePhoneLogsOutAWatchThatGotItsLoginFromThere() = runTest {
         sync.onPhoneConnection(ServerConnectionCodec.encode(phoneLogin))
 
@@ -93,6 +117,24 @@ class WearConnectionSyncTest {
     @Test
     fun anAddressThatIsNoServerUrlIsRefused() = runTest {
         val bad = ServerConnection.ApiKey("file:///etc/passwd", "secret")
+
+        sync.onPhoneConnection(ServerConnectionCodec.encode(bad))
+
+        assertNull(store.connection.first())
+    }
+
+    @Test
+    fun theHeadersForAProxyComeAlongWithThePhonesLogin() = runTest {
+        val login = phoneLogin.copy(headers = mapOf("CF-Access-Client-Id" to "id"))
+
+        sync.onPhoneConnection(ServerConnectionCodec.encode(login))
+
+        assertEquals(login, store.connection.first())
+    }
+
+    @Test
+    fun headersThatCouldNotBeSentAreRefused() = runTest {
+        val bad = phoneLogin.copy(headers = mapOf("X-A" to "a\r\nHost: other.example"))
 
         sync.onPhoneConnection(ServerConnectionCodec.encode(bad))
 

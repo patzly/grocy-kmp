@@ -112,6 +112,13 @@ class AndroidPlatformDependencies(
         WidgetUpdates.start(appContext, dependencies, scope)
     }
 
+    override fun startLauncherShortcuts(
+        shortcuts: Flow<List<LauncherShortcut>>,
+        scope: CoroutineScope,
+    ) {
+        AndroidLauncherShortcuts.start(appContext, shortcuts, scope)
+    }
+
     override fun restartApp() {
         val launchIntent = appContext.packageManager
             .getLaunchIntentForPackage(appContext.packageName)

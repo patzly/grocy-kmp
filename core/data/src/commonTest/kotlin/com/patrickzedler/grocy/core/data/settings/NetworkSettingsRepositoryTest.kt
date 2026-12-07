@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.settings
 
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
 import com.patrickzedler.grocy.core.model.network.NetworkSettings
+import com.patrickzedler.grocy.core.model.network.ProxyType
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -29,6 +30,26 @@ class NetworkSettingsRepositoryTest {
 
         assertEquals(proxySettings, repository.settings.value)
         assertEquals(NetworkProxy.Http("proxy.lan", 8080), repository.proxy())
+    }
+
+    @Test
+    fun changedLoadingTimeoutAppliesWithoutRestart() = runTest {
+        val repository = repository(FakeSettingsStore())
+        assertEquals(30_000L, repository.loadingTimeoutMillis)
+
+        repository.update { it.copy(loadingTimeoutSeconds = 120) }
+
+        assertEquals(120_000L, repository.loadingTimeoutMillis)
+        assertFalse(repository.restartRequired(repository.settings.value!!))
+    }
+
+    @Test
+    fun socksProxyNeedsARestartLikeTheHttpProxy() = runTest {
+        val repository = repository(FakeSettingsStore(networkSettings = proxySettings))
+
+        val socks = proxySettings.copy(proxyType = ProxyType.SOCKS)
+
+        assertTrue(repository.restartRequired(socks))
     }
 
     @Test

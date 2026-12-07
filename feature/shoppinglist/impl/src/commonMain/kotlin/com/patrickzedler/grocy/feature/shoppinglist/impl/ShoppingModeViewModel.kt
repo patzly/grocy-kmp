@@ -1,5 +1,8 @@
 package com.patrickzedler.grocy.feature.shoppinglist.impl
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
@@ -67,6 +70,10 @@ internal class ShoppingModeViewModel(
         doneGroup = settings.filterNotNull().map { it.doneItemsLast }.distinctUntilChanged(),
     ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
+    /** The groups the user collapsed while shopping, until the shopping mode is closed. */
+    var collapsedGroups by mutableStateOf(emptySet<ShoppingListGroupTitle>())
+        private set
+
     init {
         listId?.let(shoppingLists::selectList)
         refresh()
@@ -109,6 +116,15 @@ internal class ShoppingModeViewModel(
     /** Checks the item off or on again, offline too. */
     fun toggleDone(row: ShoppingListRow) {
         viewModelScope.launch { shoppingLists.setDone(row.id, !row.done) }
+    }
+
+    /** Collapses the group of [title] or expands it again. */
+    fun toggleGroup(title: ShoppingListGroupTitle) {
+        collapsedGroups = if (title in collapsedGroups) {
+            collapsedGroups - title
+        } else {
+            collapsedGroups + title
+        }
     }
 
     fun selectList(listId: Int) {

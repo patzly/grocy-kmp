@@ -3,7 +3,7 @@ package com.patrickzedler.grocy.feature.settings.impl.stock
 import com.patrickzedler.grocy.core.model.server.UserSettingValue
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.feature.settings.impl.SettingError
 import com.patrickzedler.grocy.feature.settings.impl.numberSettingError
 
@@ -103,7 +103,7 @@ internal fun StockNumberSetting.errorOf(text: String, settings: UserSettings): S
 
 /** What Grocy stores for a valid typed number of [setting]: integers without fraction. */
 internal fun StockNumberSetting.valueOf(text: String, settings: UserSettings): UserSettingValue {
-    val value = requireNotNull(parseDecimal(text))
+    val value = requireNotNull(parseNumberInput(text))
     return if (decimals(settings) == 0) {
         UserSettingValue.Whole(value.toLong())
     } else {

@@ -23,14 +23,24 @@ sealed interface ServerConnection {
         }
     }
 
+    /**
+     * Grocy reached with an API key. [headers] go with every request to the server, for a proxy
+     * in front of it that asks for a login of its own (Basic auth, Cloudflare Access, ...).
+     * [proxyCookies] are those of a login on the proxy's page in the browser (Authelia,
+     * Authentik, ...), sent as `Cookie` header, null without one.
+     */
     @Serializable
     @SerialName("api_key")
     data class ApiKey(
         override val serverUrl: String,
         val apiKey: String,
+        val headers: Map<String, String> = emptyMap(),
+        val proxyCookies: String? = null,
     ) : ServerConnection {
-        // Keeps the key out of logs and crash reports
-        override fun toString(): String = "ApiKey(serverUrl=$serverUrl, apiKey=***)"
+        // Keeps the key, the header values and the cookies out of logs and crash reports
+        override fun toString(): String =
+            "ApiKey(serverUrl=$serverUrl, apiKey=***, headers=${headers.keys}" +
+                (if (proxyCookies != null) ", proxyCookies=***)" else ")")
     }
 
     /**

@@ -1,13 +1,21 @@
 package com.patrickzedler.grocy.feature.settings.impl.scanner
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -17,13 +25,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.ScreenPane
+import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -31,10 +43,12 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.app_vending_key
 import com.patrickzedler.grocy.core.resources.ic_rounded_key
 import com.patrickzedler.grocy.core.resources.msg_unlock_description
+import com.patrickzedler.grocy.core.resources.scanner_camera
 import com.patrickzedler.grocy.core.resources.scanner_engine
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit_description
@@ -42,8 +56,17 @@ import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit_locked
 import com.patrickzedler.grocy.core.resources.scanner_engine_zxing
 import com.patrickzedler.grocy.core.resources.scanner_engine_zxing_description
 import com.patrickzedler.grocy.core.resources.scanner_due_dates
+import com.patrickzedler.grocy.core.resources.scanner_front_camera
+import com.patrickzedler.grocy.core.resources.scanner_front_camera_description
+import com.patrickzedler.grocy.core.resources.scanner_hardware
+import com.patrickzedler.grocy.core.resources.scanner_hardware_action
+import com.patrickzedler.grocy.core.resources.scanner_hardware_builtin
+import com.patrickzedler.grocy.core.resources.scanner_hardware_builtin_description
+import com.patrickzedler.grocy.core.resources.scanner_hardware_extra
 import com.patrickzedler.grocy.core.resources.scanner_scan_due_dates
 import com.patrickzedler.grocy.core.resources.scanner_scan_due_dates_description
+import com.patrickzedler.grocy.core.resources.scanner_sound
+import com.patrickzedler.grocy.core.resources.scanner_sound_description
 import com.patrickzedler.grocy.core.resources.scanner_unlock_ml_kit
 import com.patrickzedler.grocy.core.resources.settings_scanner
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
@@ -56,7 +79,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The scanner's engine as a single choice, saved at once. A locked ML Kit stays visible and
  * disabled, with the way to unlock it below. Where the app can read text, a switch for scanning
- * due dates follows.
+ * due dates follows, then the camera, the sound and the hardware scanner.
  */
 @Composable
 internal fun ScannerSettingsScreen(
@@ -70,6 +93,7 @@ internal fun ScannerSettingsScreen(
     val activeEngine by viewModel.activeEngine.collectAsStateWithLifecycle()
     val unlockState by viewModel.unlockState.collectAsStateWithLifecycle()
     val scanDueDates by viewModel.scanDueDates.collectAsStateWithLifecycle()
+    val options by viewModel.options.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val appVendingKey = stringResource(Res.string.app_vending_key)
 
@@ -87,7 +111,8 @@ internal fun ScannerSettingsScreen(
         modifier = modifier,
         pane = pane,
     ) {
-        // Empty for the moment until the stored engine is read
+        // Empty for the moment until the stored engine and options are read
+        val currentOptions = options ?: return@SettingsScaffold
         activeEngine?.let { active ->
             scannerSettings(
                 engines = viewModel.engines,
@@ -99,7 +124,119 @@ internal fun ScannerSettingsScreen(
                 scanDueDates = scanDueDates.takeIf { viewModel.showsDueDates(unlockState) },
                 onScanDueDatesChange = viewModel::setScanDueDates,
             )
+            scannerOptions(
+                options = currentOptions,
+                actions = ScannerOptionActions(
+                    onFrontCameraChange = viewModel::setFrontCamera,
+                    onScanSoundChange = viewModel::setScanSound,
+                    onHardwareScannerChange = viewModel::setHardwareScanner,
+                ),
+                hardwareFields = HardwareScannerFields(
+                    action = viewModel.hardwareScannerAction,
+                    extra = viewModel.hardwareScannerExtra,
+                ).takeIf { viewModel.showsHardwareScanner },
+            )
         }
+    }
+}
+
+/** What the switches of camera, sound and hardware scanner change. */
+private class ScannerOptionActions(
+    val onFrontCameraChange: (Boolean) -> Unit,
+    val onScanSoundChange: (Boolean) -> Unit,
+    val onHardwareScannerChange: (Boolean) -> Unit,
+)
+
+/** The broadcast a hardware scanner of another make sends. */
+private class HardwareScannerFields(val action: TextFieldState, val extra: TextFieldState)
+
+/**
+ * The camera's switches, then the hardware scanner where the platform has one ([hardwareFields]
+ * not null), whose broadcast fields show below its switch while it is on.
+ */
+private fun LazyListScope.scannerOptions(
+    options: ScannerOptions,
+    actions: ScannerOptionActions,
+    hardwareFields: HardwareScannerFields?,
+) {
+    segmentedGroup(key = "camera", title = Res.string.scanner_camera) {
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.scanner_front_camera),
+            supporting = stringResource(Res.string.scanner_front_camera_description),
+            checked = options.frontCamera,
+            onCheckedChange = actions.onFrontCameraChange,
+            index = 0,
+            count = 2,
+        )
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.scanner_sound),
+            supporting = stringResource(Res.string.scanner_sound_description),
+            checked = options.scanSound,
+            onCheckedChange = actions.onScanSoundChange,
+            index = 1,
+            count = 2,
+        )
+    }
+    if (hardwareFields == null) return
+    segmentedGroup(key = "hardware", title = Res.string.scanner_hardware) {
+        val count = if (options.hardwareScanner) 3 else 1
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.scanner_hardware_builtin),
+            supporting = stringResource(Res.string.scanner_hardware_builtin_description),
+            checked = options.hardwareScanner,
+            onCheckedChange = actions.onHardwareScannerChange,
+            index = 0,
+            count = count,
+        )
+        val motionScheme = MaterialTheme.motionScheme
+        AnimatedVisibility(
+            visible = options.hardwareScanner,
+            enter = expandVertically(
+                animationSpec = motionScheme.defaultSpatialSpec(),
+                expandFrom = Alignment.Top,
+            ) + fadeIn(motionScheme.defaultEffectsSpec()),
+            exit = shrinkVertically(
+                animationSpec = motionScheme.defaultSpatialSpec(),
+                shrinkTowards = Alignment.Top,
+            ) + fadeOut(motionScheme.defaultEffectsSpec()),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                BroadcastField(
+                    state = hardwareFields.action,
+                    label = stringResource(Res.string.scanner_hardware_action),
+                    index = 1,
+                    imeAction = ImeAction.Next,
+                )
+                // The last field of the page: done closes the keyboard
+                BroadcastField(
+                    state = hardwareFields.extra,
+                    label = stringResource(Res.string.scanner_hardware_extra),
+                    index = 2,
+                    imeAction = ImeAction.Done,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BroadcastField(
+    state: TextFieldState,
+    label: String,
+    index: Int,
+    imeAction: ImeAction,
+) {
+    SegmentedContainer(index = index, count = 3) {
+        RoundedTextField(
+            state = state,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(label) },
+            keyboardOptions = KeyboardOptions(
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Uri,
+                imeAction = imeAction,
+            ),
+        )
     }
 }
 
@@ -278,6 +415,14 @@ private fun ScannerSettingsPreview(isMlKitUnlocked: Boolean) {
                 onUnlockClick = {},
                 scanDueDates = true,
                 onScanDueDatesChange = {},
+            )
+            scannerOptions(
+                options = ScannerOptions(hardwareScanner = true),
+                actions = ScannerOptionActions({}, {}, {}),
+                hardwareFields = HardwareScannerFields(
+                    action = TextFieldState(ScannerOptions.DEFAULT_HARDWARE_SCANNER_ACTION),
+                    extra = TextFieldState(ScannerOptions.DEFAULT_HARDWARE_SCANNER_EXTRA),
+                ),
             )
         }
     }

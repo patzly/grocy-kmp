@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.model.notifications.NotificationSettings
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListNotificationSettings
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewOptions
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.data.unlock.UnlockChecker
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
@@ -56,6 +57,7 @@ class FakeSettingsStore(
     checkUnlockKey: Boolean = true,
     scannerEngine: ScannerEngine = ScannerEngine.ZXING,
     scanDueDates: Boolean = true,
+    scannerOptions: ScannerOptions = ScannerOptions(),
     appearance: AppearanceSettings = AppearanceSettings(),
     stockOverviewOptions: StockOverviewOptions = StockOverviewOptions(),
     shoppingListOptions: ShoppingListOptions = ShoppingListOptions(),
@@ -91,6 +93,12 @@ class FakeSettingsStore(
 
     override suspend fun setScanDueDates(scanDueDates: Boolean) {
         this.scanDueDates.value = scanDueDates
+    }
+
+    override val scannerOptions = MutableStateFlow(scannerOptions)
+
+    override suspend fun setScannerOptions(options: ScannerOptions) {
+        scannerOptions.value = options
     }
 
     override val appearance = MutableStateFlow(appearance)

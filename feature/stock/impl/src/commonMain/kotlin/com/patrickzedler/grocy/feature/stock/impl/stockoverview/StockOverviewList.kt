@@ -13,8 +13,8 @@ import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
-import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.stock.DueStatus
+import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import com.patrickzedler.grocy.core.model.stock.StockEntry
 import com.patrickzedler.grocy.core.model.stock.StockLocationAmount
@@ -417,7 +417,9 @@ internal fun StockOverviewItem.hasStatus(status: StockStatus): Boolean = when (s
 private fun search(rows: List<Row>, query: String, barcodes: List<ProductBarcode>): List<Row> {
     if (query.isBlank()) return rows
     val code = query.trim()
-    val barcodeMatches = barcodes.filter { it.barcode == code }.map { it.productId }.toSet()
+    // A scanned code: Grocy finds the barcodes, a grocycode the scanner gives finds its product
+    val barcodeMatches = barcodes.filter { it.barcode == code }.map { it.productId }.toSet() +
+        listOfNotNull(ProductGrocycode.parse(code)?.productId)
     val textMatches = FuzzySearch.filter(rows, query) { row ->
         listOfNotNull(
             row.item.name,
@@ -557,9 +559,3 @@ private fun groupKeyOf(
 // Grocy's next due date of products without stock
 private const val UNKNOWN_DUE_DATE = "2888-12-31"
 
-/**
- * The bookings of the scan button's menu, in Grocy's order: every one, transfer only with
- * locations like Grocy's menu.
- */
-internal fun scanBookingKinds(config: ServerConfig): List<BookingKind> =
-    BookingKind.entries.filter { it != BookingKind.TRANSFER || config.stockLocationTracking }

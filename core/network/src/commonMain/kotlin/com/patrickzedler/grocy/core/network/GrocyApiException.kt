@@ -31,6 +31,17 @@ sealed class GrocyApiException(
         val serverMessage: String? = null,
     ) : GrocyApiException("Unexpected HTTP status $statusCode")
 
+    /**
+     * The server redirects to another address, which the API key must not follow;
+     * [serverUrl] is the address to use instead, null where the browser does not tell it.
+     */
+    class Redirected(val serverUrl: String?) :
+        GrocyApiException("The server redirects to another address")
+
+    /** The server runs Grocy [version], older than the app supports. */
+    class UnsupportedVersion(val version: String) :
+        GrocyApiException("Grocy $version is not supported")
+
     /** Home Assistant rejected the access token. */
     class HomeAssistantTokenRejected : GrocyApiException("Access token was rejected")
 

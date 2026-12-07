@@ -4,9 +4,11 @@ Grocy KMP is a client for [Grocy](https://grocy.info), the self-hosted groceries
 management server. It is a full rewrite of the old Grocy Android app in Kotlin Multiplatform with
 Compose Multiplatform. Targets: Android (phone, Wear OS) and Web (Kotlin/Wasm). No iOS or desktop.
 
-Current state: login (demo, QR code, manual, Home Assistant ingress on Android), the barcode
+Current state: login (demo, QR code, manual, Home Assistant ingress, headers and a browser login for
+an auth proxy on Android), the barcode
 scanner, scanning printed due dates (Play app), update checks, the start screen, About, the settings (General, Server, Grocy settings,
-Network with Tor, HTTP proxy and the local network permission on Android, Behavior, Scanner),
+Network with the loading timeout, Tor, HTTP and SOCKS5 proxy and the local network permission on
+Android, Behavior, Scanner, backup, reset),
 Grocy's stock overview with its reports (location content sheet, spendings) and scan menu,
 master data with all their forms, the stock bookings,
 the shopping list and its shopping mode, the recipes with their cards and forms and the import from
@@ -14,7 +16,7 @@ recipe sites (Android), the meal plan, the
 chores with their tracking and journal, the tasks, the batteries with their tracking and journal,
 the equipment with its manuals, the calendar, the daily notifications, new products filled in from open product
 databases, the home screen widgets (task list, calendar month and list), `grocy://` deep links
-and NFC tags, offline check offs and executions with the page of pending changes, the Wear OS
+and NFC tags, offline check offs, executions and shopping list additions with the page of pending changes, the Wear OS
 app (start page, shopping list with adding by voice, chores, tasks, due products, meal plan with
 recipes and cooking steps, batteries, their widgets and complications).
 
@@ -161,10 +163,12 @@ and permanent denial correctly on Android and on the web.
 - Follow Google's offline-first architecture: the local database is the source of truth for the
   UI, the network syncs into it.
 - Transactions that change server state through calculations (consume, purchase, open, transfer,
-  inventory, consume a recipe, add to the shopping list, ...) are online-only. When offline, show
-  an offline error. Never calculate the new server state locally.
+  inventory, consume a recipe, ...) are online-only. When offline, show an offline error. Never
+  calculate the new server state locally.
 - Exception: marks and executions the server needs no calculation of ours for must work offline:
-  checking off shopping list items and editing their notes, completing and undoing tasks,
+  checking off shopping list items and editing their notes, putting items on a shopping list
+  (shown as the user entered them until the replay, where Grocy adds the amount to an item of
+  the product like then), completing and undoing tasks,
   marking meal plan entries done, tracking, skipping and undoing chores, tracking and undoing
   batteries. Persist the local state and queue the actions, then run them against the server as
   soon as the device is online again. A queued chore execution or battery charge is sent with

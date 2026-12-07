@@ -59,7 +59,8 @@ internal data class AddedToShoppingList(
 
 /**
  * Grocy's "Add to shopping list" of a product as dialog ([dialog]): the amount in one of its
- * units, added to an item of the product on that list. Online only.
+ * units, added to an item of the product on that list. Offline too: queued and added once the
+ * server can be reached ([ShoppingListRepository.addProduct]).
  */
 class AddToShoppingListViewModel(
     private val masterData: MasterDataRepository,

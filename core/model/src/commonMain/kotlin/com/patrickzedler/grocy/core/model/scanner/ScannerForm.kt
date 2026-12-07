@@ -1,6 +1,9 @@
 package com.patrickzedler.grocy.core.model.scanner
 
+import kotlinx.serialization.Serializable
+
 /** A form that opens with its scanner when the user used the scanner there last. */
+@Serializable
 enum class ScannerForm {
     PURCHASE,
     CONSUME,

@@ -23,6 +23,13 @@
     <package android:name="org.torproject.android" />
   </queries>
 
+  <!-- Whether a camera app can take a picture of a product or recipe (CameraCapture) -->
+  <queries>
+    <intent>
+      <action android:name="android.media.action.IMAGE_CAPTURE" />
+    </intent>
+  </queries>
+
   <application
     android:allowBackup="true"
     android:dataExtractionRules="@xml/data_extraction_rules"
@@ -31,6 +38,17 @@
     android:supportsRtl="true"
     android:theme="@style/Theme.Grocy"
     tools:targetApi="31">
+
+    <!-- Lends the camera app the file it writes a picture for a product or recipe to -->
+    <provider
+      android:name="androidx.core.content.FileProvider"
+      android:authorities="${applicationId}.pictures"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/picture_paths" />
+    </provider>
 
     <activity
       android:name="com.patrickzedler.grocy.apps.shared.MainActivity"

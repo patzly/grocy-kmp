@@ -13,3 +13,5 @@ actual val isProxySupported: Boolean = false
 actual val areCertificatesSupported: Boolean = false
 
 internal actual fun Throwable.untrustedCertificate(): ServerCertificate? = null
+
+actual val areRequestHeadersSupported: Boolean = false

@@ -37,6 +37,8 @@ import com.patrickzedler.grocy.core.model.text.typedDatePattern
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.behavior_barcode_amount
 import com.patrickzedler.grocy.core.resources.behavior_barcode_amount_hint
+import com.patrickzedler.grocy.core.resources.behavior_brand_in_name
+import com.patrickzedler.grocy.core.resources.behavior_brand_in_name_hint
 import com.patrickzedler.grocy.core.resources.behavior_date_keyboard
 import com.patrickzedler.grocy.core.resources.behavior_date_keyboard_hint
 import com.patrickzedler.grocy.core.resources.behavior_date_order
@@ -86,6 +88,7 @@ internal fun BehaviorSettingsScreen(
                 onDateKeyboardChange = viewModel::setDateKeyboard,
                 onDateOrderChange = viewModel::setDateInputOrder,
                 onBarcodeUsesAmountChange = viewModel::setBarcodeUsesAmount,
+                onBrandInNameChange = viewModel::setBrandInProductName,
             )
         }
     }
@@ -97,10 +100,11 @@ private fun LazyListScope.behaviorSettings(
     onDateKeyboardChange: (Boolean) -> Unit,
     onDateOrderChange: (DateInputOrder) -> Unit,
     onBarcodeUsesAmountChange: (Boolean) -> Unit,
+    onBrandInNameChange: (Boolean) -> Unit,
 ) {
     segmentedGroup(key = "databases", title = Res.string.behavior_product_databases) {
         val sources = ProductFactsSource.entries
-        val count = sources.size + 1
+        val count = sources.size + 2
         SegmentedContainer(index = 0, count = count) {
             Text(
                 text = stringResource(Res.string.behavior_product_databases_hint),
@@ -118,6 +122,16 @@ private fun LazyListScope.behaviorSettings(
                 count = count,
             )
         }
+        // Only what a database filled in gets the brand, so it waits for one
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.behavior_brand_in_name),
+            supporting = stringResource(Res.string.behavior_brand_in_name_hint),
+            checked = settings.brandInProductName,
+            onCheckedChange = onBrandInNameChange,
+            index = count - 1,
+            count = count,
+            enabled = settings.productFactsSources.isNotEmpty(),
+        )
     }
     segmentedGroup(key = "input", title = Res.string.behavior_input) {
         SegmentedSwitchItem(
@@ -220,6 +234,7 @@ private fun BehaviorSettingsPreview() {
                 onDateKeyboardChange = {},
                 onDateOrderChange = {},
                 onBarcodeUsesAmountChange = {},
+                onBrandInNameChange = {},
             )
         }
     }

@@ -10,5 +10,9 @@ kotlin {
             api(projects.core.model)
             api(projects.core.navigation)
         }
+        // JVM only: on Wasm these tests would link the Compose runtime of the navigation
+        getByName("androidHostTest").dependencies {
+            implementation(libs.kotlinx.serialization.json)
+        }
     }
 }

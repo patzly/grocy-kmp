@@ -2,12 +2,21 @@
 
 package com.patrickzedler.grocy.feature.shoppinglist.impl
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButtonDefaults.IconButtonWidthOption
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -19,17 +28,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -39,7 +53,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
-import com.patrickzedler.grocy.core.design.component.GroupTitle
+import com.patrickzedler.grocy.core.design.component.ItemAnimation
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -50,6 +64,7 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
 import com.patrickzedler.grocy.core.forms.ChipSize
 import com.patrickzedler.grocy.core.forms.LocalChipSize
 import com.patrickzedler.grocy.core.forms.emptyListItem
@@ -59,7 +74,10 @@ import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
+import com.patrickzedler.grocy.core.resources.action_collapse
+import com.patrickzedler.grocy.core.resources.action_expand
 import com.patrickzedler.grocy.core.resources.ic_rounded_close
+import com.patrickzedler.grocy.core.resources.ic_rounded_expand_more
 import com.patrickzedler.grocy.core.resources.shopping_list_empty
 import com.patrickzedler.grocy.core.resources.shopping_list_empty_filtered
 import com.patrickzedler.grocy.core.resources.shopping_mode
@@ -67,7 +85,9 @@ import com.patrickzedler.grocy.core.resources.shopping_mode_auto_sync
 import com.patrickzedler.grocy.core.resources.shopping_mode_settings
 import com.patrickzedler.grocy.core.resources.stock_overview_total_value
 import com.patrickzedler.grocy.core.ui.KeepScreenOn
+import com.patrickzedler.grocy.core.ui.ShowWhenLocked
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,7 +97,8 @@ import org.jetbrains.compose.resources.stringResource
  * list's total value below it. With auto sync the list is downloaded every few seconds while
  * the screen is visible, so everyone shopping together sees what the others checked off. List,
  * status filter and table options are the shopping list's chips; no search, no toolbar. The
- * screen stays on while shown if the user wants it.
+ * screen stays on while shown if the user wants it. Each group can be collapsed with the arrow
+ * at the end of its title.
  */
 @Composable
 internal fun ShoppingModeScreen(
@@ -98,6 +119,7 @@ internal fun ShoppingModeScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     KeepScreenOn(enabled = settings?.keepScreenOn == true)
+    ShowWhenLocked(enabled = settings?.showWhenLocked == true)
     // Only while visible: a list in the background needs no downloads
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(viewModel, lifecycleOwner) {
@@ -109,6 +131,15 @@ internal fun ShoppingModeScreen(
         snackbarHostState = snackbarHostState,
         onErrorShown = viewModel::onErrorShown,
     )
+
+    // The group whose arrow was tapped last, while its items move in or out
+    var toggle by remember { mutableStateOf<GroupToggle?>(null) }
+    LaunchedEffect(toggle) {
+        if (toggle != null) {
+            delay((GROUP_FADE_MILLIS + GROUP_MOVE_MILLIS).toLong())
+            toggle = null
+        }
+    }
 
     val current = state
     SegmentedListScreen(
@@ -162,11 +193,17 @@ internal fun ShoppingModeScreen(
         shoppingModeRows(
             state = current,
             refresh = refresh,
+            collapsedGroups = viewModel.collapsedGroups,
+            toggle = toggle,
             onToggleDone = viewModel::toggleDone,
+            onToggleGroup = { title ->
+                toggle = GroupToggle(title, collapsing = title !in viewModel.collapsedGroups)
+                viewModel.toggleGroup(title)
+            },
             onRetryClick = viewModel::refresh,
         )
         current.totalValue?.takeIf { !current.isEmpty }?.let { value ->
-            insetItem(key = "total", animate = true) {
+            insetItem(key = "total", animate = true, animation = itemAnimation(toggle, false)) {
                 Text(
                     text = stringResource(
                         Res.string.stock_overview_total_value,
@@ -183,7 +220,10 @@ internal fun ShoppingModeScreen(
 private fun LazyListScope.shoppingModeRows(
     state: ShoppingListUiState,
     refresh: RefreshState,
+    collapsedGroups: Set<ShoppingListGroupTitle>,
+    toggle: GroupToggle?,
     onToggleDone: (ShoppingListRow) -> Unit,
+    onToggleGroup: (ShoppingListGroupTitle) -> Unit,
     onRetryClick: () -> Unit,
 ) {
     if (state.isEmpty) {
@@ -204,28 +244,33 @@ private fun LazyListScope.shoppingModeRows(
         priceDecimals = state.priceDecimals,
         hasStock = state.config.stock,
     )
+    val othersAnimation = itemAnimation(toggle, false)
     state.groups.forEachIndexed { groupIndex, group ->
-        group.title?.let { title ->
+        val title = group.title
+        val collapsed = title != null && title in collapsedGroups
+        if (title != null) {
             // Titles and rows move with a spring when items change groups, e.g. into "Done"
-            insetItem(key = "group-$title", contentType = "groupTitle", animate = true) {
-                GroupTitle(
+            insetItem(
+                key = "group-$title",
+                contentType = "groupTitle",
+                animate = true,
+                animation = othersAnimation,
+            ) {
+                ShoppingModeGroupTitle(
                     text = groupTitleText(title),
-                    style = MaterialTheme.typography.titleLargeEmphasized,
-                    modifier = Modifier.padding(
-                        top = if (groupIndex > 0) {
-                            GroupTitleTopPadding
-                        } else {
-                            FirstGroupTitleTopPadding
-                        },
-                    ),
+                    expanded = !collapsed,
+                    onToggle = { onToggleGroup(title) },
+                    isFirst = groupIndex == 0,
                 )
             }
         }
+        if (collapsed) return@forEachIndexed
         insetItems(
             items = group.rows.withIndex().toList(),
             key = { it.value.id },
             contentType = { "item" },
             animate = true,
+            animation = itemAnimation(toggle, toggle != null && toggle.title == title),
         ) { (index, row) ->
             ShoppingModeRowItem(
                 row = row,
@@ -234,6 +279,91 @@ private fun LazyListScope.shoppingModeRows(
                 index = index,
                 count = group.rows.size,
                 onToggleDone = { onToggleDone(row) },
+            )
+        }
+    }
+}
+
+/** The arrow of the group [title] was tapped to collapse it ([collapsing]) or expand it. */
+private data class GroupToggle(val title: ShoppingListGroupTitle, val collapsing: Boolean)
+
+/**
+ * How an item moves while a group collapses or expands, null outside of that for the default
+ * springs. Like the answers of the help dialog nothing is cut off on the way: a group that
+ * expands makes room first, then its items fade in; one that collapses fades its items out
+ * first, then the items below it move up.
+ */
+private fun itemAnimation(toggle: GroupToggle?, ofToggledGroup: Boolean): ItemAnimation? {
+    if (toggle == null) return null
+    val move = tween<IntOffset>(
+        durationMillis = GROUP_MOVE_MILLIS,
+        delayMillis = if (toggle.collapsing) GROUP_FADE_MILLIS else 0,
+        easing = FastOutSlowInEasing,
+    )
+    val fadeIn = if (ofToggledGroup) {
+        tween<Float>(GROUP_FADE_MILLIS, delayMillis = GROUP_MOVE_MILLIS)
+    } else {
+        DefaultFade
+    }
+    val fadeOut = if (ofToggledGroup) tween<Float>(GROUP_FADE_MILLIS) else DefaultFade
+    return ItemAnimation(fadeIn = fadeIn, placement = move, fadeOut = fadeOut)
+}
+
+// The fade of animateItem's defaults
+private val DefaultFade = spring<Float>(stiffness = Spring.StiffnessMediumLow)
+
+private const val GROUP_MOVE_MILLIS = 300
+private const val GROUP_FADE_MILLIS = 150
+
+/**
+ * The title of a group of the shopping mode with an arrow at its end that collapses the group
+ * or expands it again; the arrow turns with it. The same space above and below it.
+ */
+@Composable
+private fun ShoppingModeGroupTitle(
+    text: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    isFirst: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = LocalHapticFeedback.current
+    val rotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(
+                // Below the chips the filter gap is room enough
+                top = if (isFirst) 0.dp else GroupTitleVerticalPadding,
+                bottom = GroupTitleVerticalPadding,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleLargeEmphasized,
+            color = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+        )
+        IconButton(
+            onClick = {
+                haptic.confirm()
+                onToggle()
+            },
+            modifier = smallIconButtonSize(IconButtonWidthOption.Narrow).clickCursor(),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_rounded_expand_more),
+                contentDescription = stringResource(
+                    if (expanded) Res.string.action_collapse else Res.string.action_expand,
+                ),
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
             )
         }
     }
@@ -307,8 +437,8 @@ private fun ShoppingModeRowItem(
 private val GroupTitleTopPadding =
     SegmentedListDefaults.GroupSpacing - ListItemDefaults.SegmentedGap
 
-// The large first title needs more room below the chips than the filter gap alone gives
-private val FirstGroupTitleTopPadding = 8.dp
+// The arrow's touch target already puts space around the title's text
+private val GroupTitleVerticalPadding = 4.dp
 
 // As large as the icons of the larger text
 private val SyncIconSize = 24.dp

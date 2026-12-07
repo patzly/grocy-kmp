@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshots.Snapshot
 import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
 import com.patrickzedler.grocy.core.model.network.NetworkSettings
+import com.patrickzedler.grocy.core.model.network.ProxyType
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -146,5 +147,51 @@ class NetworkSettingsViewModelTest {
 
         assertEquals(3128, settingsStore.networkSettings.value.httpProxyPort)
         assertEquals(NetworkSettingsViewModel.PortError, viewModel.portError)
+    }
+
+    @Test
+    fun socksKeepsTheTypedPortButReplacesTheUsualHttpPort() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        type(viewModel.port, "8080")
+
+        viewModel.setProxyType(ProxyType.SOCKS)
+        advanceUntilIdle()
+        Snapshot.sendApplyNotifications()
+        advanceUntilIdle()
+
+        assertEquals(ProxyType.SOCKS, settingsStore.networkSettings.value.proxyType)
+        assertEquals("1080", viewModel.port.text.toString())
+        assertEquals(1080, settingsStore.networkSettings.value.httpProxyPort)
+    }
+
+    @Test
+    fun ownPortStaysWhenTheProxyTypeChanges() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.setProxyType(ProxyType.SOCKS)
+        advanceUntilIdle()
+
+        assertEquals("3128", viewModel.port.text.toString())
+    }
+
+    @Test
+    fun typedLoadingTimeoutIsSavedOnceTypingPauses() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        assertEquals("30", viewModel.loadingTimeout.text.toString())
+
+        type(viewModel.loadingTimeout, "120")
+
+        assertEquals(120, settingsStore.networkSettings.value.loadingTimeoutSeconds)
+        assertNull(viewModel.loadingTimeoutError)
+    }
+
+    @Test
+    fun loadingTimeoutOutsideItsRangeIsNeverSaved() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        type(viewModel.loadingTimeout, "1")
+
+        assertEquals(30, settingsStore.networkSettings.value.loadingTimeoutSeconds)
+        assertEquals(NetworkSettingsViewModel.LoadingTimeoutError, viewModel.loadingTimeoutError)
     }
 }

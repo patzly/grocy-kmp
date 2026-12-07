@@ -23,3 +23,14 @@ before the login is ignored.
   a widget's link (`openedRoute`).
 - Tags are written with any NFC app as URI record. The web app has its own URLs (route paths)
   and no `grocy://` scheme.
+
+## Launcher shortcuts (Android)
+
+A long press on the app icon offers `LauncherShortcut`s, most used first: shopping list,
+purchase, consume, create task, chore tracking. Each is one of the links above, so it opens like
+one and books nothing by itself. They are dynamic shortcuts (`AndroidLauncherShortcuts`,
+`ShortcutManagerCompat`), set from the login and the server's feature flags
+(`launcherShortcutsOf`): none while logged out, none of a feature the server turned off; the
+launcher shows as many as it has room for. A shortcut pinned to the home screen is greyed out
+while it would open nothing. Labels are the app's strings, icons adaptive (Material Symbols
+Rounded in the app's green, a circle on Android 7.1).

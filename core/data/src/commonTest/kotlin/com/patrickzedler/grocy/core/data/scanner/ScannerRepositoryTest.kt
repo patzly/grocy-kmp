@@ -4,15 +4,18 @@ import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.UnlockState
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.FakeUnlockChecker
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 
 class ScannerRepositoryTest {
@@ -198,5 +201,19 @@ class ScannerRepositoryTest {
         repository.setScanDueDates(false)
 
         assertFalse(repository.offersDueDateUnlock.value)
+    }
+
+    @Test
+    fun simultaneousChangesOfTheOptionsAreAllKept() = runTest {
+        val repository = repository()
+
+        launch { repository.updateOptions { it.copy(frontCamera = true) } }
+        launch { repository.updateOptions { it.copy(scanSound = true) } }
+        advanceUntilIdle()
+
+        assertEquals(
+            ScannerOptions(frontCamera = true, scanSound = true),
+            settingsStore.scannerOptions.value,
+        )
     }
 }

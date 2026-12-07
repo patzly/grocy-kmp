@@ -8,10 +8,11 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.nameFor
+import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.normalizedForSearch
-import com.patrickzedler.grocy.core.model.masterdata.nameFor
 
 /** The filters of Grocy's product list; the defaults show every active product. */
 @Immutable
@@ -138,7 +139,9 @@ private fun search(
 ): List<ProductListItem> {
     if (query.isBlank()) return items
     val code = query.trim()
-    val barcodeMatches = barcodes.filter { it.barcode == code }.map { it.productId }.toSet()
+    // A scanned code: Grocy finds the barcodes, a grocycode the scanner gives finds its product
+    val barcodeMatches = barcodes.filter { it.barcode == code }.map { it.productId }.toSet() +
+        listOfNotNull(ProductGrocycode.parse(code)?.productId)
     val textMatches = FuzzySearch.filter(items, query) { item ->
         listOfNotNull(item.name, item.productGroupName, item.locationName, item.storeName)
     }

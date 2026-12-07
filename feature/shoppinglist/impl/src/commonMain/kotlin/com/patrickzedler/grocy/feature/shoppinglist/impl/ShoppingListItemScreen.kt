@@ -37,6 +37,7 @@ import com.patrickzedler.grocy.core.resources.shopping_list_add_item
 import com.patrickzedler.grocy.core.resources.shopping_list_item_edit
 import com.patrickzedler.grocy.core.resources.shopping_list_product_or_note_required
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
@@ -128,6 +129,7 @@ private fun ProductItem(
         focusRequester,
         scanner::onFocusHandled,
     )
+    ExternalScanEffect(onScanned = form::onScanned)
     DropdownItem(
         label = stringResource(Res.string.data_product),
         options = form.products.map { DropdownOption(it.id, it.name) },

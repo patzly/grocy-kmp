@@ -20,6 +20,8 @@
   <string name="split_action">Canvia la divisió a %1$d per cent</string>
   <string name="fab_menu_expanded">Desplegat</string>
   <string name="fab_menu_collapsed">Plegat</string>
+  <string name="action_expand">Desplega</string>
+  <string name="action_collapse">Plega</string>
 
   <!-- Common actions -->
   <string name="action_back">Enrere</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy es connecta directament al teu servidor Grocy; Home Assistant, a través del seu complement Grocy.</string>
   <string name="login_manual_group_grocy">Servidor Grocy</string>
   <string name="login_manual_group_addon">Complement Grocy</string>
+  <string name="login_manual_group_headers">Autenticació del proxy</string>
+  <string name="login_manual_add_header">Afegeix una capçalera</string>
+  <string name="login_manual_add_header_description">Per a un proxy davant de Grocy que demana el seu propi inici de sessió, p. ex. Cloudflare Access. Per a Basic auth, escriu usuari:contrasenya@ davant de l’adreça.</string>
+  <string name="login_manual_header_name">Nom de la capçalera</string>
+  <string name="login_manual_header_value">Valor</string>
+  <string name="login_manual_header_remove">Elimina la capçalera</string>
+  <string name="login_browser">Inicia la sessió amb el navegador</string>
+  <string name="login_browser_description">Per a una pàgina d’inici de sessió del servidor intermediari, p. ex. Authelia o Authentik</string>
+  <string name="login_browser_done">Sessió iniciada amb el navegador</string>
+  <string name="login_browser_done_description">Les seves galetes s’envien amb cada sol·licitud. Toca per tornar a iniciar la sessió</string>
+  <string name="login_browser_remove">Elimina l’inici de sessió del navegador</string>
+  <string name="login_browser_proxy_unsupported">La WebView d’aquest dispositiu no pot fer servir el servidor intermediari de la configuració de xarxa, per això no es pot obrir la pàgina d’inici de sessió.</string>
+  <string name="proxy_login_expired">El servidor intermediari davant de Grocy demana un nou inici de sessió, p. ex. perquè l’últim ha caducat. Torna a iniciar la sessió amb el navegador perquè l’aplicació arribi a Grocy.</string>
+  <string name="login_manual_header_invalid_name">Escriu un nom sense espais ni caràcters especials</string>
+  <string name="login_manual_header_reserved">L’aplicació ja defineix aquesta capçalera</string>
+  <string name="login_manual_header_duplicate">Aquesta capçalera ja hi és</string>
+  <string name="login_manual_header_invalid_value">Escriu un valor sense salts de línia ni caràcters no ASCII</string>
   <string name="login_manual_ha_unsupported">Els navegadors no poden iniciar sessió a través de l’ingress de Home Assistant. A Home Assistant, assigna un port al complement Grocy a «Xarxa» i després inicia sessió amb aquesta adreça com a servidor Grocy.</string>
   <string name="login_manual_use_grocy">Iniciar sessió amb una adreça de Grocy</string>
   <string name="login_manual_connect">Connectar</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant ha rebutjat el Long-lived access token.</string>
   <string name="login_error_addon_not_found">No s’ha trobat el complement Grocy a Home Assistant. Comprova el slug del complement.</string>
   <string name="login_error_not_home_assistant">Aquesta adreça no pertany a cap servidor Home Assistant.</string>
+  <string name="login_error_redirected_to">El servidor redirigeix a %1$s. Introduïu aquesta adreça.</string>
+  <string name="login_error_redirected">El servidor redirigeix a una altra adreça. Introduïu l'adreça amb què Grocy s'obre al navegador.</string>
+  <string name="login_error_unsupported_version">Aquest servidor executa Grocy %1$s. L'aplicació necessita Grocy %2$s o posterior; actualitzeu Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Imatge de la càmera per escanejar codis</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Formularis com Compra o Consum tenen un escàner de codis de barres. Si Grocy encara no coneix un codi, el pots assignar a un producte o crear-ne un de nou, i bases de dades obertes com Open Food Facts en poden omplir el nom, la imatge i més.</string>
   <string name="help_household">Pot fer servir Grocy tota la meva llar?</string>
   <string name="help_household_answer">Sí, tothom es connecta al mateix servidor de Grocy, idealment cadascú amb el seu propi usuari de Grocy i clau de l’API. Així l’estoc, les llistes de la compra i les feines de casa són els mateixos per a tothom.</string>
+  <string name="help_sessions">Com canvio entre comptes o servidors?</string>
+  <string name="help_sessions_answer">Cada inici de sessió queda desat en aquest dispositiu. Per afegir-ne un altre, tria «Tanca la sessió» i inicia la sessió amb l’altre compte o servidor; el primer es conserva. A la pantalla d’inici, toca el logotip de dalt per veure totes les sessions i canviar amb un toc. En una pantalla tàctil, lliscar cap avall sobre el logotip porta directament a la següent. En iniciar la sessió, també les trobes a «Sessions desades».</string>
   <string name="help_problems">On puc informar d’un problema?</string>
   <string name="help_problems_answer">A Quant a, pots obrir una incidència nova a GitHub per informar d’errors o demanar funcions, o contactar amb el desenvolupador per correu electrònic.</string>
 
@@ -236,10 +260,13 @@
   <string name="settings_user_synced_hint">El Grocy desa aquesta configuració per al teu usuari, de manera que també s'aplica a la interfície web de Grocy i als teus altres dispositius</string>
   <string name="settings_network">Xarxa</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Connexió</string>
+  <string name="settings_network_loading_timeout">Temps d’espera de càrrega en segons</string>
+  <string name="settings_network_loading_timeout_hint">Quant de temps espera l’aplicació el servidor abans de mostrar un error</string>
   <string name="settings_network_tor">Utilitza Tor</string>
   <string name="settings_network_tor_hint">Requereix Orbot</string>
-  <string name="settings_network_http_proxy">Activa el proxy HTTP</string>
-  <string name="settings_network_http_proxy_hint">Configura el proxy HTTP per a totes les peticions de xarxa</string>
+  <string name="settings_network_custom_proxy">Activa el servidor intermediari</string>
+  <string name="settings_network_custom_proxy_hint">Envia totes les sol·licituds de xarxa a través d’un servidor intermediari HTTP o SOCKS5</string>
   <string name="settings_network_proxy_host">Amfitrió del proxy</string>
   <string name="settings_network_proxy_port">Port del proxy</string>
   <string name="settings_network_proxy_host_invalid">Introdueix un nom d’amfitrió o una adreça IP sense protocol ni port</string>
@@ -258,8 +285,24 @@
   <string name="settings_notifications">Notificacions</string>
   <string name="settings_backup">Còpia de seguretat i restauració</string>
   <string name="settings_backup_description">Desa la configuració en un fitxer o restaura-la</string>
+  <string name="settings_backup_save">Desa la configuració</string>
+  <string name="settings_backup_save_description">Desa la configuració d’aquest dispositiu en un fitxer. No inclou inicis de sessió, certificats ni notificacions.</string>
+  <string name="settings_backup_restore">Restaura la configuració</string>
+  <string name="settings_backup_restore_description">Substitueix la configuració per la d’un fitxer desat</string>
+  <string name="settings_backup_restore_title">Vols restaurar la configuració?</string>
+  <string name="settings_backup_restore_message">La configuració d’aquest dispositiu se substitueix per la del fitxer. Els inicis de sessió es mantenen.</string>
+  <string name="action_restore">Restaura</string>
+  <string name="action_reset">Restableix</string>
+  <string name="settings_backup_saved">S’ha desat la configuració</string>
+  <string name="settings_backup_save_failed">No s’ha pogut desar el fitxer</string>
+  <string name="settings_backup_restored">S’ha restaurat la configuració</string>
+  <string name="settings_backup_invalid">Aquest fitxer no és una còpia de seguretat de la configuració</string>
+  <string name="settings_backup_from_newer_version">Aquesta còpia de seguretat és d’una versió més nova de l’aplicació. Actualitza l’aplicació per restaurar-la.</string>
   <string name="settings_reset">Restablir-ho tot</string>
   <string name="settings_reset_description">Torna cada opció al seu valor per defecte</string>
+  <string name="settings_reset_title">Voleu restablir tota la configuració?</string>
+  <string name="settings_reset_message">L’aparença, l’escàner, el comportament, la xarxa, les notificacions i la configuració de les pàgines tornen als valors per defecte en aquest dispositiu. Els inicis de sessió, els certificats de confiança, l’idioma i la configuració de Grocy al servidor es mantenen.</string>
+  <string name="settings_reset_done">S’ha restablert la configuració</string>
   <string name="settings_server_demo">Servidor de demostració públic</string>
   <string name="settings_server_demo_warning">Tot el que hi introdueixis és visible per a tothom i ho continuarà sent fins que la demostració restableixi els canvis un cop al dia.</string>
   <string name="settings_server_demo_choose">Tria un altre servidor de demostració</string>
@@ -327,6 +370,7 @@
   <string name="data_save_failed_details">Missatge del servidor: %1$s</string>
   <string name="data_saved">Desat</string>
   <string name="data_number_invalid">Això no pot ser més baix que %1$s i ha de ser un nombre vàlid amb un màxim de %2$s decimals</string>
+  <string name="calculation_invalid">Càlcul no vàlid</string>
   <string name="data_date_invalid">Introdueix una data com a YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Introdueix una data i hora com a YYYY-MM-DD HH:MM:SS</string>
 
@@ -422,6 +466,7 @@
   <string name="spendings_chart_description">Gràfic circular de les despeses, %1$s en total</string>
   <string name="location_sheet_only_in_stock">Mostra només els productes en estoc</string>
   <string name="stock_overview_scan">Escanejar</string>
+  <string name="scan_open_with">Obre amb aquest codi de barres</string>
   <string name="stock_overview_not_fresh">No fresc</string>
   <string name="stock_overview_below_min_stock">Per sota de la quantitat mínima d'existències</string>
   <string name="stock_overview_in_stock">En estoc</string>
@@ -547,6 +592,16 @@
   <string name="scanner_due_dates">Dates de consum preferent</string>
   <string name="scanner_scan_due_dates">Escanejar dates de consum preferent</string>
   <string name="scanner_scan_due_dates_description">Llegeix amb ML Kit la data impresa als envasos</string>
+  <string name="scanner_camera">Càmera</string>
+  <string name="scanner_front_camera">Càmera frontal</string>
+  <string name="scanner_front_camera_description">Escaneja amb la càmera del costat de la pantalla, p. ex. d'una tauleta a la paret</string>
+  <string name="scanner_sound">So en escanejar</string>
+  <string name="scanner_sound_description">Emet un bip quan es reconeix un codi</string>
+  <string name="scanner_hardware">Escàner de maquinari</string>
+  <string name="scanner_hardware_builtin">Escàner integrat</string>
+  <string name="scanner_hardware_builtin_description">Rep els codis de l’escàner del dispositiu. Zebra i Honeywell es configuren automàticament; els altres dispositius han d’enviar un broadcast amb l’acció i l’extra de sota</string>
+  <string name="scanner_hardware_action">Acció del broadcast</string>
+  <string name="scanner_hardware_extra">Extra amb el codi</string>
   <string name="action_scan_due_date">Escanejar data de consum preferent</string>
   <string name="due_date_scan_hint">Apunta la càmera a la data impresa</string>
   <string name="due_date_scan_choose">Quina data és?</string>
@@ -609,10 +664,12 @@
   <string name="product_picture">Imatge</string>
   <string name="product_picture_none">Imatge no disponible</string>
   <string name="product_picture_choose">Triar imatge</string>
+  <string name="product_picture_take">Fes una foto</string>
   <string name="product_picture_delete">Eliminar imatge</string>
   <string name="product_picture_will_delete">La imathe actual serà eliminada al guardar</string>
   <string name="product_picture_will_upload">La nova imatge es pujarà en desar</string>
   <string name="product_picture_load_failed">No s’ha pogut carregar la imatge</string>
+  <string name="product_picture_camera_denied">S’ha denegat l’accés a la càmera. Permet-lo a la configuració de l’aplicació.</string>
   <string name="product_save_hint">Desa per afegir codis de barres i conversions d’unitats</string>
   <string name="log_empty">No s’ha registrat cap error</string>
   <string name="log_report_crash">Si l’aplicació s’ha bloquejat o alguna cosa ha anat malament, copia el registre i envia’l amb els teus comentaris perquè es pugui corregir l’error.</string>
@@ -1013,6 +1070,7 @@
   <string name="booking_moved_to">S'ha mogut a %1$s</string>
   <string name="booking_transferred">Transferit %1$s de %2$s de%3$s a %4$s</string>
   <string name="booking_inventoried">Les existències de %1$s son ara %2$s</string>
+  <string name="booking_stock_amount">Existències: %1$s</string>
   <string name="booking_undone">Transacció desfetacorectament</string>
   <string name="booking_due_earlier">Això caduca abans que les entrades que ja hi ha a l'estoc</string>
   <string name="booking_frozen">Congelat</string>
@@ -1038,6 +1096,8 @@
   <string name="shopping_mode_sync_interval">Interval de sincronització en segons</string>
   <string name="shopping_mode_keep_screen_on">Mantén la pantalla encesa</string>
   <string name="shopping_mode_keep_screen_on_hint">En el mode compra</string>
+  <string name="shopping_mode_show_when_locked">Mostra a la pantalla de bloqueig</string>
+  <string name="shopping_mode_show_when_locked_hint">S’obre sense desbloquejar; la resta de l’aplicació queda bloquejada</string>
   <string name="shopping_mode_done_last">Mostra els elements marcats al final</string>
   <string name="shopping_list_add_missing">Afegeix productes que estan per sota de les existències mínimes</string>
   <string name="shopping_list_add_overdue_expired">Afegeix productes caducats</string>
@@ -1521,6 +1581,8 @@
   <string name="behavior_date_order_automatic">Com l'idioma (%1$s)</string>
   <string name="behavior_barcode_amount">Usa la quantitat per generar el codi de barres</string>
   <string name="behavior_barcode_amount_hint">En crear un producte durant una compra, la quantitat introduïda s'usa per generar el codi de barres</string>
+  <string name="behavior_brand_in_name">Marca al nom del producte</string>
+  <string name="behavior_brand_in_name_hint">Posa la marca davant del nom d’un producte omplert des d’una base de dades, p. ex. «Barilla Spaghetti»</string>
   <string name="product_facts_look_up">Cerca el codi de barres</string>
   <string name="product_facts_look_up_action">Cerca</string>
   <string name="product_facts_look_up_hint">Omple el formulari des de les bases de dades de productes</string>
@@ -1701,4 +1763,5 @@
   <string name="notifications_shopping_hint">Grocy no pot avisar l’aplicació per si sol, així que l’aplicació comprova els canvis regularment. Una notificació pot trigar uns minuts.</string>
   <string name="notifications_shopping_added">Afegit: %1$s</string>
   <string name="notifications_shopping_checked_off">Marcat: %1$s</string>
+  <string name="settings_server_grocy_newer">Més nova que les versions de Grocy que coneix aquesta aplicació. Si alguna cosa no funciona, informeu-ne.</string>
 </resources>

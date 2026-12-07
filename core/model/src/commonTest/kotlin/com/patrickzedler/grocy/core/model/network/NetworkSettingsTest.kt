@@ -34,6 +34,41 @@ class NetworkSettingsTest {
     }
 
     @Test
+    fun storedProxyTypeAndLoadingTimeoutAreKept() {
+        val settings = NetworkSettings.of(
+            useTor = null,
+            httpProxyEnabled = true,
+            httpProxyHost = "proxy.lan",
+            httpProxyPort = 1080,
+            proxyType = "SOCKS",
+            loadingTimeoutSeconds = 120,
+        )
+
+        assertEquals(ProxyType.SOCKS, settings.proxyType)
+        assertEquals(120, settings.loadingTimeoutSeconds)
+    }
+
+    @Test
+    fun unknownProxyTypeAndInvalidTimeoutFallBackToDefaults() {
+        val settings = NetworkSettings.of(null, null, null, null, "QUIC", 1)
+
+        assertEquals(ProxyType.HTTP, settings.proxyType)
+        assertEquals(NetworkSettings.DEFAULT_LOADING_TIMEOUT_SECONDS, settings.loadingTimeoutSeconds)
+    }
+
+    @Test
+    fun socksProxyCarriesItsHostAndPort() {
+        val settings = NetworkSettings(
+            httpProxyEnabled = true,
+            httpProxyHost = "proxy.lan",
+            httpProxyPort = 1080,
+            proxyType = ProxyType.SOCKS,
+        )
+
+        assertEquals(NetworkProxy.Socks("proxy.lan", 1080), networkProxyOf(settings))
+    }
+
+    @Test
     fun withoutProxyRequestsGoAsTheSystemSays() {
         assertEquals(NetworkProxy.System, networkProxyOf(NetworkSettings()))
     }

@@ -58,6 +58,7 @@ import com.patrickzedler.grocy.core.resources.recipe_consume_hint
 import com.patrickzedler.grocy.core.resources.recipe_nesting_recipe
 import com.patrickzedler.grocy.core.resources.recipe_nesting_recipe_required
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import com.patrickzedler.grocy.feature.recipes.impl.recipe.ConsumeDialog
 import org.jetbrains.compose.resources.stringResource
 
@@ -203,6 +204,7 @@ private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = lis
             productFocus,
             scanner::onFocusHandled,
         )
+        ExternalScanEffect(onScanned = state::onScanned)
         DropdownItem(
             label = stringResource(Res.string.data_product),
             focusRequester = productFocus,

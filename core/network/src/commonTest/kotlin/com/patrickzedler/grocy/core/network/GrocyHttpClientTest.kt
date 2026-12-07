@@ -25,7 +25,31 @@ class GrocyHttpClientTest {
         assertEquals(15_000L to 30_000L, timeouts)
     }
 
-    private suspend fun connectAndRequestTimeouts(proxy: NetworkProxy): Pair<Long?, Long?> {
+    @Test
+    fun longerLoadingTimeoutLetsSlowServersAnswer() = runTest {
+        val timeouts = connectAndRequestTimeouts(NetworkProxy.System, loadingTimeoutMillis = 90_000)
+
+        assertEquals(15_000L to 90_000L, timeouts)
+    }
+
+    @Test
+    fun shortLoadingTimeoutShortensTheConnectTimeoutToo() = runTest {
+        val timeouts = connectAndRequestTimeouts(NetworkProxy.System, loadingTimeoutMillis = 5_000)
+
+        assertEquals(5_000L to 5_000L, timeouts)
+    }
+
+    @Test
+    fun torKeepsItsLongerTimeoutsBelowALongerLoadingTimeout() = runTest {
+        val timeouts = connectAndRequestTimeouts(NetworkProxy.Tor, loadingTimeoutMillis = 300_000)
+
+        assertEquals(TOR_CONNECT_TIMEOUT_MILLIS to 300_000L, timeouts)
+    }
+
+    private suspend fun connectAndRequestTimeouts(
+        proxy: NetworkProxy,
+        loadingTimeoutMillis: Long = DEFAULT_REQUEST_TIMEOUT_MILLIS,
+    ): Pair<Long?, Long?> {
         var timeouts: Pair<Long?, Long?>? = null
         val engine = MockEngine { request ->
             val capability = request.getCapabilityOrNull(HttpTimeoutCapability)
@@ -33,7 +57,11 @@ class GrocyHttpClientTest {
             respondOk()
         }
 
-        createGrocyHttpClient(engine) { proxy }.get("https://grocy.invalid/")
+        createGrocyHttpClient(
+            engine = engine,
+            proxy = { proxy },
+            loadingTimeoutMillis = { loadingTimeoutMillis },
+        ).get("https://grocy.invalid/")
 
         return checkNotNull(timeouts)
     }

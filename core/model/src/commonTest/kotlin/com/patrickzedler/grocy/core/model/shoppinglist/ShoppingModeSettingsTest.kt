@@ -18,8 +18,10 @@ class ShoppingModeSettingsTest {
                 syncIntervalSeconds = 60,
                 keepScreenOn = false,
                 doneItemsLast = false,
+                unknownProductAsNote = true,
+                showWhenLocked = true,
             ),
-            ShoppingModeSettings.of(false, 60, false, false),
+            ShoppingModeSettings.of(false, 60, false, false, true, true),
         )
     }
 

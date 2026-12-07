@@ -197,8 +197,10 @@ internal fun noteWithUnknownProduct(note: String, unknownProduct: String): Strin
 
 /**
  * Grocy's item form: edits item [id] or creates one on list [presetListId] (Grocy's `list`),
- * with product [presetProductId] preselected if given. Saving is online only; like Grocy's
- * dialog the form closes once saved, also for a created item.
+ * with product [presetProductId] preselected if given. A new item is saved offline too (queued,
+ * see [ShoppingListRepository.saveItem]), like an item added offline that is edited again;
+ * changing other items is online only. Like Grocy's dialog the form closes once saved, also for
+ * a created item.
  */
 internal class ShoppingListItemViewModel(
     id: Int?,

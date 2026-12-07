@@ -20,6 +20,8 @@
   <string name="split_action">將分割變更為 %1$d%</string>
   <string name="fab_menu_expanded">已展開</string>
   <string name="fab_menu_collapsed">已收合</string>
+  <string name="action_expand">展開</string>
+  <string name="action_collapse">收合</string>
 
   <!-- Common actions -->
   <string name="action_back">返回</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">「Grocy」會直接連線到您的 Grocy 伺服器，「Home Assistant」則透過其 Grocy 附加元件連線。</string>
   <string name="login_manual_group_grocy">Grocy 伺服器</string>
   <string name="login_manual_group_addon">Grocy 附加元件</string>
+  <string name="login_manual_group_headers">Proxy 驗證</string>
+  <string name="login_manual_add_header">新增標頭</string>
+  <string name="login_manual_add_header_description">用於 Grocy 前方要求另行登入的 Proxy，例如 Cloudflare Access。使用 Basic 驗證時，請在位址前寫上 使用者:密碼@。</string>
+  <string name="login_manual_header_name">標頭名稱</string>
+  <string name="login_manual_header_value">值</string>
+  <string name="login_manual_header_remove">移除標頭</string>
+  <string name="login_browser">透過瀏覽器登入</string>
+  <string name="login_browser_description">用於代理的登入頁面，例如 Authelia 或 Authentik</string>
+  <string name="login_browser_done">已透過瀏覽器登入</string>
+  <string name="login_browser_done_description">其 Cookie 會隨每個請求傳送。輕觸即可重新登入</string>
+  <string name="login_browser_remove">移除瀏覽器登入</string>
+  <string name="login_browser_proxy_unsupported">此裝置的 WebView 無法使用網路設定中的代理，因此無法開啟登入頁面。</string>
+  <string name="proxy_login_expired">Grocy 前面的代理要求重新登入，例如因為上次登入已過期。請透過瀏覽器重新登入，讓應用程式能連線到 Grocy。</string>
+  <string name="login_manual_header_invalid_name">請輸入不含空格或特殊字元的名稱</string>
+  <string name="login_manual_header_reserved">此標頭由 App 自行設定</string>
+  <string name="login_manual_header_duplicate">此標頭已存在</string>
+  <string name="login_manual_header_invalid_value">請輸入不含換行或非 ASCII 字元的值</string>
   <string name="login_manual_ha_unsupported">瀏覽器無法透過 Home Assistant ingress 登入。請在 Home Assistant 的「網路」中為 Grocy 附加元件指派連接埠，然後以該網址作為 Grocy 伺服器登入。</string>
   <string name="login_manual_use_grocy">使用 Grocy 網址登入</string>
   <string name="login_manual_connect">連線</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant 拒絕了 Long-lived access token。</string>
   <string name="login_error_addon_not_found">在 Home Assistant 中找不到 Grocy 附加元件。請檢查附加元件 Slug。</string>
   <string name="login_error_not_home_assistant">此網址不屬於 Home Assistant 伺服器。</string>
+  <string name="login_error_redirected_to">伺服器重新導向至 %1$s。請改為輸入此位址。</string>
+  <string name="login_error_redirected">伺服器重新導向至另一個位址。請輸入在瀏覽器中開啟 Grocy 的位址。</string>
+  <string name="login_error_unsupported_version">此伺服器執行的是 Grocy %1$s。本應用程式需要 Grocy %2$s 或更新版本，請更新 Grocy。</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">用於掃描條碼的相機畫面</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">購買、消耗等表單都有條碼掃描器。如果 Grocy 還不認得某個條碼，你可以將它指派給某個產品或建立新產品，Open Food Facts 等開放產品資料庫可以填入名稱、圖片等資訊。</string>
   <string name="help_household">家人可以一起使用 Grocy 嗎？</string>
   <string name="help_household_answer">可以，所有人都連線到同一台 Grocy 伺服器，最好每人使用自己的 Grocy 使用者與 API 金鑰。這樣庫存、購物清單與家務對所有人都是一樣的。</string>
+  <string name="help_sessions">如何在帳戶或伺服器之間切換？</string>
+  <string name="help_sessions_answer">每次登入都會儲存在此裝置上。要新增另一個，請選擇「登出」，然後以另一個帳戶或伺服器登入；第一次的登入會保留。在開始畫面上輕觸頂端的標誌，即可查看所有工作階段並一鍵切換。在觸控螢幕上，在標誌上向下滑動可直接切換到下一個。登入時也可以在「已儲存的工作階段」中找到它們。</string>
   <string name="help_problems">在哪裡回報問題？</string>
   <string name="help_problems_answer">在「關於」中，你可以在 GitHub 上建立新 Issue 來回報錯誤或提出功能需求，也可以透過電子郵件聯絡開發者。</string>
 
@@ -218,10 +242,13 @@
   <string name="settings_user_synced_hint">Grocy 會為你的使用者儲存這些設定，因此也適用於 Grocy 的網頁介面和你的其他裝置</string>
   <string name="settings_network">網路</string>
   <string name="settings_network_proxy">代理伺服器</string>
+  <string name="settings_network_connection">連線</string>
+  <string name="settings_network_loading_timeout">載入逾時(秒)</string>
+  <string name="settings_network_loading_timeout_hint">應用程式在顯示錯誤前等待伺服器的時間</string>
   <string name="settings_network_tor">使用 Tor</string>
   <string name="settings_network_tor_hint">需要 Orbot</string>
-  <string name="settings_network_http_proxy">啟用 HTTP 代理伺服器</string>
-  <string name="settings_network_http_proxy_hint">為所有網路要求設定 HTTP 代理伺服器</string>
+  <string name="settings_network_custom_proxy">啟用 Proxy</string>
+  <string name="settings_network_custom_proxy_hint">透過 HTTP 或 SOCKS5 Proxy 傳送所有網路請求</string>
   <string name="settings_network_proxy_host">代理伺服器主機</string>
   <string name="settings_network_proxy_port">代理伺服器連接埠</string>
   <string name="settings_network_proxy_host_invalid">請輸入不含通訊協定和連接埠的主機名稱或 IP 位址</string>
@@ -240,8 +267,24 @@
   <string name="settings_notifications">通知</string>
   <string name="settings_backup">備份與還原</string>
   <string name="settings_backup_description">將設定儲存到檔案或從檔案還原</string>
+  <string name="settings_backup_save">儲存設定</string>
+  <string name="settings_backup_save_description">將此裝置的設定儲存到檔案。不包含登入、憑證和通知。</string>
+  <string name="settings_backup_restore">還原設定</string>
+  <string name="settings_backup_restore_description">以已儲存檔案中的設定取代目前設定</string>
+  <string name="settings_backup_restore_title">要還原設定嗎？</string>
+  <string name="settings_backup_restore_message">此裝置的設定將由檔案中的設定取代。登入保持不變。</string>
+  <string name="action_restore">還原</string>
+  <string name="action_reset">重設</string>
+  <string name="settings_backup_saved">設定已儲存</string>
+  <string name="settings_backup_save_failed">無法儲存檔案</string>
+  <string name="settings_backup_restored">設定已還原</string>
+  <string name="settings_backup_invalid">此檔案不是設定的備份</string>
+  <string name="settings_backup_from_newer_version">此備份來自較新版本的 App。請更新 App 後再還原。</string>
   <string name="settings_reset">全部重設</string>
   <string name="settings_reset_description">將所有設定還原為預設值</string>
+  <string name="settings_reset_title">要重設所有設定嗎？</string>
+  <string name="settings_reset_message">此裝置上的外觀、掃描器、行為、網路、通知和頁面設定將恢復為預設值。登入、受信任的憑證、語言以及伺服器上的 Grocy 設定保持不變。</string>
+  <string name="settings_reset_done">設定已重設</string>
   <string name="settings_server_demo">公開示範伺服器</string>
   <string name="settings_server_demo_warning">你在這裡輸入的所有內容對所有人可見，並會一直保留，直到示範每天重設一次變更。</string>
   <string name="settings_server_demo_choose">選擇其他示範伺服器</string>
@@ -309,6 +352,7 @@
   <string name="data_save_failed_details">伺服器訊息：%1$s</string>
   <string name="data_saved">已儲存</string>
   <string name="data_number_invalid">此須為 %2$s 位小數的有效數字且不能小於 %1$s</string>
+  <string name="calculation_invalid">計算無效</string>
   <string name="data_date_invalid">請以 YYYY-MM-DD 格式輸入日期</string>
   <string name="data_datetime_invalid">請以 YYYY-MM-DD HH:MM:SS 格式輸入日期和時間</string>
 
@@ -382,6 +426,7 @@
   <string name="spendings_chart_description">支出圓餅圖，合計 %1$s</string>
   <string name="location_sheet_only_in_stock">僅顯示有庫存的產品</string>
   <string name="stock_overview_scan">掃描</string>
+  <string name="scan_open_with">用此條碼開啟</string>
   <string name="stock_overview_not_fresh">不新鮮</string>
   <string name="stock_overview_below_min_stock">小於最低庫存數量</string>
   <string name="stock_overview_in_stock">有庫存</string>
@@ -507,6 +552,16 @@
   <string name="scanner_due_dates">到期日</string>
   <string name="scanner_scan_due_dates">掃描到期日</string>
   <string name="scanner_scan_due_dates_description">使用 ML Kit 讀取包裝上印製的到期日</string>
+  <string name="scanner_camera">相機</string>
+  <string name="scanner_front_camera">前置相機</string>
+  <string name="scanner_front_camera_description">使用螢幕那一側的相機掃描,例如掛在牆上的平板電腦</string>
+  <string name="scanner_sound">掃描提示音</string>
+  <string name="scanner_sound_description">辨識到條碼時發出提示音</string>
+  <string name="scanner_hardware">硬體掃描器</string>
+  <string name="scanner_hardware_builtin">內建掃描器</string>
+  <string name="scanner_hardware_builtin_description">接收裝置掃描器的條碼。Zebra 與 Honeywell 會自動設定,其他裝置需要使用下方的動作與附加欄位傳送廣播</string>
+  <string name="scanner_hardware_action">廣播動作</string>
+  <string name="scanner_hardware_extra">包含條碼的附加欄位</string>
   <string name="action_scan_due_date">掃描到期日</string>
   <string name="due_date_scan_hint">將相機對準印製的日期</string>
   <string name="due_date_scan_choose">指的是哪個日期？</string>
@@ -569,10 +624,12 @@
   <string name="product_picture">圖片</string>
   <string name="product_picture_none">沒有可用圖片</string>
   <string name="product_picture_choose">選擇圖片</string>
+  <string name="product_picture_take">拍照</string>
   <string name="product_picture_delete">刪除圖片</string>
   <string name="product_picture_will_delete">現有圖片將會在存檔時被刪除</string>
   <string name="product_picture_will_upload">新圖片將在儲存時上傳</string>
   <string name="product_picture_load_failed">無法載入圖片</string>
+  <string name="product_picture_camera_denied">相機存取遭拒。請在應用程式設定中允許。</string>
   <string name="product_save_hint">儲存後即可新增條碼和數量單位轉換</string>
   <string name="log_empty">未記錄任何錯誤</string>
   <string name="log_report_crash">如果應用程式當機或發生問題，請複製記錄檔並隨意見回饋一起傳送，以便修正錯誤。</string>
@@ -956,6 +1013,7 @@
   <string name="booking_moved_to">已移至 %1$s</string>
   <string name="booking_transferred">從 %3$s 到 %4$s 轉移 %2$s 中的 %1$s</string>
   <string name="booking_inventoried">%1$s 的庫存數量為 %2$s</string>
+  <string name="booking_stock_amount">庫存數量：%1$s</string>
   <string name="booking_undone">取消處理成功</string>
   <string name="booking_due_earlier">這比已在庫存中的物品更早到期</string>
   <string name="booking_frozen">已冷凍</string>
@@ -981,6 +1039,8 @@
   <string name="shopping_mode_sync_interval">同步間隔（秒）</string>
   <string name="shopping_mode_keep_screen_on">保持螢幕開啟</string>
   <string name="shopping_mode_keep_screen_on_hint">在購物模式中</string>
+  <string name="shopping_mode_show_when_locked">在鎖定畫面上顯示</string>
+  <string name="shopping_mode_show_when_locked_hint">無須解鎖即可開啟，應用程式的其餘部分保持鎖定</string>
   <string name="shopping_mode_done_last">在底部顯示已勾選的項目</string>
   <string name="shopping_list_add_missing">加入小於最低庫存數量的物品</string>
   <string name="shopping_list_add_overdue_expired">加入逾期/過期物品</string>
@@ -1410,6 +1470,8 @@
   <string name="behavior_date_order_automatic">跟隨語言 (%1$s)</string>
   <string name="behavior_barcode_amount">產生條碼時使用數量</string>
   <string name="behavior_barcode_amount_hint">在購買過程中建立商品時，輸入的數量會用於產生條碼</string>
+  <string name="behavior_brand_in_name">在產品名稱中加入品牌</string>
+  <string name="behavior_brand_in_name_hint">在從資料庫填寫的產品名稱前加上品牌，例如「Barilla Spaghetti」</string>
   <string name="product_facts_look_up">查詢條碼</string>
   <string name="product_facts_look_up_action">查詢</string>
   <string name="product_facts_look_up_hint">從商品資料庫填寫表單</string>
@@ -1576,4 +1638,5 @@
   <string name="notifications_shopping_hint">Grocy 無法主動通知應用程式，因此應用程式會定期檢查變更。通知可能需要幾分鐘。</string>
   <string name="notifications_shopping_added">已新增：%1$s</string>
   <string name="notifications_shopping_checked_off">已勾選：%1$s</string>
+  <string name="settings_server_grocy_newer">比本應用程式已知的 Grocy 版本更新。如果有功能無法使用，請回報。</string>
 </resources>

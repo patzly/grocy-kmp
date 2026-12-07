@@ -30,6 +30,13 @@ expect val isRecipeImportSupported: Boolean
 expect val isProxySupported: Boolean
 
 /**
+ * Whether the app can send headers of its own to the server, for a proxy in front of it. Browsers
+ * cannot usefully: a custom header makes them send a preflight without it, which such a proxy
+ * turns away, and they answer a proxy's login themselves.
+ */
+expect val areRequestHeadersSupported: Boolean
+
+/**
  * Whether the app can present client certificates and trust certificates itself. Browsers cannot:
  * they ask for client certificates and decide about server certificates on their own.
  */

@@ -12,7 +12,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.saveMessage
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.conversion_create
@@ -38,7 +38,7 @@ internal fun ConversionDialog(
     val options = state.units.map { DropdownOption(it.id, it.name) }
     val from = state.units.firstOrNull { it.id == state.fromQuId }
     val to = state.units.firstOrNull { it.id == state.toQuId }
-    val factor = parseDecimal(state.factor.text.toString())?.takeIf { it > 0 }
+    val factor = parseNumberInput(state.factor.text.toString())?.takeIf { it > 0 }
 
     FormDialog(
         title = stringResource(

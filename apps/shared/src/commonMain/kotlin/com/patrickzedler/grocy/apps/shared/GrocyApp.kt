@@ -33,10 +33,14 @@ import com.patrickzedler.grocy.core.forms.LocalDateInput
 import com.patrickzedler.grocy.core.forms.LocalDueDateUnlockOffer
 import com.patrickzedler.grocy.core.forms.LocalEverythingDownloaded
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
+import com.patrickzedler.grocy.core.scanner.HardwareScannerEffect
 import com.patrickzedler.grocy.core.scanner.LocalBarcodeDecoderFactory
+import com.patrickzedler.grocy.core.scanner.LocalExternalScanner
+import com.patrickzedler.grocy.core.scanner.LocalScannerBehavior
 import com.patrickzedler.grocy.core.scanner.LocalTextRecognizerFactory
 import com.patrickzedler.grocy.core.ui.AppMenuLinks
 import com.patrickzedler.grocy.core.ui.LocalAppMenuLinks
+import com.patrickzedler.grocy.core.ui.LocalBrowserLoginNetwork
 import com.patrickzedler.grocy.core.ui.LocalUnlockState
 import com.patrickzedler.grocy.core.ui.dialog.UpdateAvailableDialog
 import com.patrickzedler.grocy.feature.about.api.aboutRouteSerializers
@@ -71,7 +75,9 @@ import com.patrickzedler.grocy.feature.start.api.StartRoute
 import com.patrickzedler.grocy.feature.start.api.startRouteSerializers
 import com.patrickzedler.grocy.feature.start.impl.startEntry
 import com.patrickzedler.grocy.feature.stock.api.StockOverviewRoute
+import com.patrickzedler.grocy.feature.stock.api.bookingRoute
 import com.patrickzedler.grocy.feature.stock.api.stockRouteSerializers
+import com.patrickzedler.grocy.feature.stock.impl.scan.UnclaimedScanHost
 import com.patrickzedler.grocy.feature.stock.impl.stockEntries
 import kotlinx.coroutines.launch
 import kotlinx.serialization.modules.plus
@@ -106,6 +112,7 @@ fun GrocyApp(
             .collectAsStateWithLifecycle(initialValue = BarcodeDecoderFactory.Zxing)
         val scansDueDates by graph.scansDueDates.collectAsStateWithLifecycle()
         val offersDueDateUnlock by graph.offersDueDateUnlock.collectAsStateWithLifecycle()
+        val scannerOptions by graph.scannerOptions.collectAsStateWithLifecycle()
 
         val pointerKind = rememberPointerKindState()
         val unlockState by graph.unlockRepository.unlockState.collectAsStateWithLifecycle()
@@ -116,6 +123,10 @@ fun GrocyApp(
 
         CompositionLocalProvider(
             LocalBarcodeDecoderFactory provides barcodeDecoderFactory,
+            LocalScannerBehavior provides scannerBehaviorOf(scannerOptions),
+            LocalExternalScanner provides graph.externalScanner
+                .takeIf { scannerOptions?.hardwareScanner == true },
+            LocalBrowserLoginNetwork provides graph::browserLoginNetwork,
             LocalTextRecognizerFactory provides graph.textRecognizer.takeIf { scansDueDates },
             LocalDueDateUnlockOffer provides offersDueDateUnlock,
             LocalEverythingDownloaded provides isEverythingDownloaded,
@@ -135,6 +146,10 @@ fun GrocyApp(
             ) {
                 // Null only for the moment until the stored login has been read
                 authState?.let {
+                    HardwareScannerEffect(
+                        config = hardwareScannerConfigOf(scannerOptions),
+                        scanner = graph.externalScanner,
+                    )
                     GrocyNavigation(graph, it)
                     LaunchedEffect(resourcesReady) {
                         if (resourcesReady) onContentReady()
@@ -205,6 +220,16 @@ private fun GrocyNavigation(
             batteriesEntries(graph.batteriesDependencies, navigator)
             equipmentEntries(graph.equipmentDependencies, navigator)
             calendarEntries(graph.calendarDependencies, navigator)
+        }
+        if (authState is AuthState.LoggedIn) {
+            ProxyLoginPrompt(graph.proxyLoginRenewal, authState.connection)
+        }
+        if (isLoggedIn) {
+            // A hardware scanner's code no scanner field took, e.g. scanned on the start screen
+            val serverConfig by graph.serverRepository.serverConfig.collectAsStateWithLifecycle()
+            UnclaimedScanHost(serverConfig) { kind, code ->
+                navigator.navigate(bookingRoute(kind, barcode = code))
+            }
         }
     }
 }

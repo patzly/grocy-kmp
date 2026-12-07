@@ -189,4 +189,8 @@
   <color name="widget_preview_on_event_2">#ffffff</color>
   <color name="widget_preview_event_3">#55624c</color>
   <color name="widget_preview_on_event_3">#ffffff</color>
+
+  <!-- Launcher shortcuts: the app's green (seed hue 154) as container and symbol -->
+  <color name="shortcut_background">#C8F0DA</color>
+  <color name="shortcut_foreground">#00513A</color>
 </resources>

@@ -45,6 +45,40 @@ CLAUDE.md.
   `zxing_reader.wasm` is copied from node_modules into the web app (`copyZxingWasm` in
   `apps/web`) and loaded from there instead of zxing-wasm's default CDN.
 
+- Front camera and sound (`ScannerOptions`, `ScannerSettingsRoute`): `GrocyApp` provides them as
+  `LocalScannerBehavior`. `cameraFacings` tries the chosen camera first, then the other one
+  (CameraX selectors on Android, any camera last; `facingMode` as `ideal` in browsers). The front
+  camera shows like a mirror (CameraX's viewfinder by itself, `scaleX(-1)` on the web video, by the
+  `facingMode` the browser reports for the camera it started, `isMirrored`), its frames are
+  decoded unmirrored. The sound is a short beep with every accepted code: Android's
+  `ToneGenerator` on the notification stream, so silent phones stay quiet, Web Audio in
+  browsers; both are created on the first beep and released with the scanner.
+- Hardware scanners (Android, "Built-in scanner", off by default): rugged devices send codes as
+  keystrokes, which every scanner field takes already, or as broadcast. While the app is started
+  and the setting is on, `HardwareScannerEffect` in `GrocyApp` registers an exported receiver for
+  the typed action and the app's own (`ScannerOptions.DEFAULT_HARDWARE_SCANNER_ACTION`), creates
+  a DataWedge profile "Grocy" for the app that sends that action instead of keystrokes (Zebra,
+  `SET_CONFIG` with `CREATE_IF_NOT_EXIST`, so the user's later changes stay) and claims
+  Honeywell's scanner with it, released on stop. The code is read from the typed extra, else
+  DataWedge's `com.symbol.datawedge.data_string`, else Honeywell's `data` (`codeOfBroadcast`);
+  control characters (line end, GS1 separators) are removed and overlong data ignored
+  (`scannedCode`). `ExternalScanner` hands it to the newest `ExternalScanEffect`: every scanner
+  field registers one with the handler of its `BarcodeScanner`, so a dialog's field gets it
+  before the screen below, and the camera may stay closed. A code with the camera closed leaves
+  it closed and does not change what the form remembers (`ScannerFieldState.onScanned`).
+- A code no scanner field takes (start screen, lists, any page without one) goes to the
+  unclaimed receiver (`UnclaimedScanEffect`) of `UnclaimedScanHost` (`feature:stock:impl`), shown
+  by `GrocyApp` while logged in and the stock feature is on. Its dialog "Open with this barcode"
+  offers the bookings of the stock overview's scan menu in Grocy's order (`scanBookingKinds`,
+  transfer only with locations); the chosen page opens with the code in `BookingRoute.barcode`
+  and handles it like a scan on it (`BookingPreset.barcode`), unknown codes included. The code is
+  `@Transient`: it is neither saved with the back stack nor put into the browser's address, so
+  restoring or reloading the page never books it again (scan mode books right away).
+- Any app can send the broadcast, which is acceptable for codes that only fill a field like
+  typing or open a page the user still confirms; the receiver exists only while the app is in
+  the foreground and the user turned it on. Browsers see
+  hardware scanners as keyboard only (`supportsHardwareScanners = false`).
+
 ## Due dates
 
 `TextScanner` reads text instead of codes, for the due date printed on packages, often in dot

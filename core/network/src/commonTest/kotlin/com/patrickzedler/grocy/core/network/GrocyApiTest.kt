@@ -17,6 +17,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 
@@ -25,6 +26,8 @@ class GrocyApiTest {
     private val requests = mutableListOf<HttpRequestData>()
 
     private var ingressSessionsCreated = 0
+
+    private val proxyLogins = ProxyLoginRequests()
 
     private fun api(
         apiKeyAsQueryParameter: Boolean = false,
@@ -41,6 +44,7 @@ class GrocyApiTest {
                 IngressSession("/api/hassio_ingress/token", "session-$ingressSessionsCreated")
             },
             apiKeyAsQueryParameter = apiKeyAsQueryParameter,
+            proxyLogins = proxyLogins,
         )
     }
 
@@ -52,6 +56,22 @@ class GrocyApiTest {
         status = status,
         headers = headersOf(HttpHeaders.ContentType, "application/json"),
     )
+
+    @Test
+    fun aProductAddedToTheShoppingListStaysAddedWhenItsItemCannotBeAskedFor() = runTest {
+        val api = api { request ->
+            if (request.method.value == "POST") {
+                respond("", HttpStatusCode.NoContent)
+            } else {
+                throw IOException("Connection lost")
+            }
+        }
+
+        val itemId = api.addProductToShoppingList(DEMO, 1, 1, 2.0, quId = null, note = null)
+
+        assertNull(itemId)
+        assertEquals(2, requests.size)
+    }
 
     @Test
     fun systemInfoMapsGrocyVersion() = runTest {
@@ -78,6 +98,65 @@ class GrocyApiTest {
         api.systemInfo(ServerConnection.ApiKey("https://grocy.example.com", "secret-key"))
 
         assertEquals("secret-key", requests.single().headers[GrocyApi.API_KEY_HEADER])
+    }
+
+    @Test
+    fun headersOfTheConnectionGoWithEveryRequest() = runTest {
+        val api = api { json(SYSTEM_INFO_JSON) }
+        val connection = ServerConnection.ApiKey(
+            serverUrl = "https://grocy.example.com",
+            apiKey = "secret-key",
+            headers = mapOf("CF-Access-Client-Id" to "id", "Authorization" to "Basic dTpw"),
+        )
+
+        api.systemInfo(connection)
+
+        val headers = requests.single().headers
+        assertEquals("id", headers["CF-Access-Client-Id"])
+        assertEquals("Basic dTpw", headers[HttpHeaders.Authorization])
+        assertEquals("secret-key", headers[GrocyApi.API_KEY_HEADER])
+    }
+
+    @Test
+    fun cookiesOfABrowserLoginGoWithEveryRequest() = runTest {
+        val api = api { json(SYSTEM_INFO_JSON) }
+
+        api.systemInfo(BROWSER_LOGIN)
+
+        assertEquals("authelia_session=abc", requests.single().headers[HttpHeaders.Cookie])
+    }
+
+    @Test
+    fun aRejectedBrowserLoginAsksForANewOne() = runTest {
+        val api = api { json("""{"error_message":"Unauthorized"}""", HttpStatusCode.Unauthorized) }
+
+        assertFailsWith<GrocyApiException.Unauthorized> { api.currentUser(BROWSER_LOGIN) }
+
+        assertEquals(BROWSER_LOGIN, proxyLogins.requested.first())
+    }
+
+    @Test
+    fun theProxysLoginPageAtTheServersAddressAsksForANewBrowserLogin() = runTest {
+        val api = api {
+            respond(
+                content = "<html>Sign in</html>",
+                headers = headersOf(HttpHeaders.ContentType, "text/html"),
+            )
+        }
+
+        assertFailsWith<GrocyApiException.NotGrocyServer> { api.currentUser(BROWSER_LOGIN) }
+
+        assertEquals(BROWSER_LOGIN, proxyLogins.requested.first())
+    }
+
+    @Test
+    fun aRejectedKeyWithoutBrowserLoginAsksForNoProxyLogin() = runTest {
+        val api = api { json("""{"error_message":"Unauthorized"}""", HttpStatusCode.Unauthorized) }
+        val connection = ServerConnection.ApiKey("https://grocy.example.com", "key")
+
+        assertFailsWith<GrocyApiException.Unauthorized> { api.currentUser(connection) }
+
+        assertNull(proxyLogins.requested.first())
     }
 
     @Test
@@ -218,6 +297,11 @@ class GrocyApiTest {
 
     private companion object {
         val DEMO = ServerConnection.Demo()
+        val BROWSER_LOGIN = ServerConnection.ApiKey(
+            serverUrl = "https://grocy.example.com",
+            apiKey = "key",
+            proxyCookies = "authelia_session=abc",
+        )
         val HOME_ASSISTANT = ServerConnection.HomeAssistant(
             serverUrl = "https://ha.example.com",
             accessToken = "ha-token",

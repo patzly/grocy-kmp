@@ -28,7 +28,10 @@ on in the settings (Behavior), because barcodes then leave the device.
 
 Only what is still empty, nothing the user or their presets entered (`fillInto`):
 
-- Name, in the app's language where the database has it.
+- Name, in the app's language where the database has it; with "Brand in product name"
+  (Behavior, off by default, `BehaviorSettings.brandInProductName`) the first brand comes before
+  it and leaves the description (`ProductFacts.withBrandInName`, applied by
+  `ProductFactsRepository`), unless the name has it already.
 - Picture: uploaded on save like one the user chose (`PictureChange.Replace`). Only from the
   database's own host (`isPictureOf`), a failed download only leaves the picture out.
 - Energy (`energyPerStockUnit`), which Grocy keeps per stock unit: by the unit's name for grams,

@@ -50,8 +50,9 @@ internal actual fun <T> CameraPreview(
     val currentOnStateChange by rememberUpdatedState(onStateChange)
     var surfaceRequest by remember { mutableStateOf<SurfaceRequest?>(null) }
     var camera by remember { mutableStateOf<Camera?>(null) }
+    val frontCamera = LocalScannerBehavior.current.frontCamera
 
-    LaunchedEffect(lifecycleOwner, analyzer) {
+    LaunchedEffect(lifecycleOwner, analyzer, frontCamera) {
         val provider = try {
             ProcessCameraProvider.awaitInstance(context)
         } catch (e: CancellationException) {
@@ -60,11 +61,10 @@ internal actual fun <T> CameraPreview(
             currentOnStateChange(CameraState.Failed(CameraFailure.Error))
             return@LaunchedEffect
         }
-        // Chromebooks and tablets may only have a front or an external camera
-        val selector = listOf(
-            CameraSelector.DEFAULT_BACK_CAMERA,
-            CameraSelector.DEFAULT_FRONT_CAMERA,
-        ).firstOrNull { provider.hasCamera(it) }
+        // An external camera, e.g. of a Chromebook, when there is neither a back nor a front one
+        val selector = cameraFacings(frontCamera)
+            .map { it.selector }
+            .firstOrNull { provider.hasCamera(it) }
             ?: provider.availableCameraInfos.firstOrNull()?.cameraSelector
         if (selector == null) {
             currentOnStateChange(CameraState.Failed(CameraFailure.NoCamera))
@@ -130,6 +130,7 @@ internal actual fun <T> CameraPreview(
         camera?.cameraControl?.enableTorch(torchEnabled)
     }
 
+    // The viewfinder mirrors the front camera itself, as the surface request tells it
     surfaceRequest?.let {
         CameraXViewfinder(
             surfaceRequest = it,
@@ -139,3 +140,9 @@ internal actual fun <T> CameraPreview(
         )
     }
 }
+
+private val CameraFacing.selector: CameraSelector
+    get() = when (this) {
+        CameraFacing.BACK -> CameraSelector.DEFAULT_BACK_CAMERA
+        CameraFacing.FRONT -> CameraSelector.DEFAULT_FRONT_CAMERA
+    }

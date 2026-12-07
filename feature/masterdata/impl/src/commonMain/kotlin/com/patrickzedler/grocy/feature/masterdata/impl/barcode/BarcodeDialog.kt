@@ -38,6 +38,7 @@ import com.patrickzedler.grocy.core.resources.data_store
 import com.patrickzedler.grocy.core.resources.data_this_equals
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import org.jetbrains.compose.resources.stringResource
 
 /** Grocy's barcode form of a product as dialog; the barcode can be scanned. */
@@ -66,6 +67,10 @@ internal fun BarcodeDialog(
         onSave = onSave,
         onDismissRequest = onDismissRequest,
     ) {
+        ExternalScanEffect { code ->
+            state.barcode.setTextAndPlaceCursorAtEnd(code)
+            scanner.onScanned()
+        }
         SegmentedGroup {
             GroupItems(
                 { index, count ->

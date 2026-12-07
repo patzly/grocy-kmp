@@ -207,6 +207,7 @@ import com.patrickzedler.grocy.core.resources.product_treat_opened_as_out_of_sto
 import com.patrickzedler.grocy.core.resources.product_treat_opened_as_out_of_stock_hint
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import com.patrickzedler.grocy.core.scanner.writer.Grocycode
 import com.patrickzedler.grocy.feature.masterdata.impl.barcode.BarcodeDialog
 import com.patrickzedler.grocy.feature.masterdata.impl.barcode.BarcodeItem
@@ -870,6 +871,21 @@ private fun GeneralItems(
     val candidates = viewModel.parentCandidates(options)
     val notFound = stringResource(Res.string.product_parent_not_found)
     val notAllowed = stringResource(Res.string.product_parent_not_allowed)
+    val onParentScanned: (String) -> Unit = { code ->
+        val product = viewModel.productForCode(options, code)
+        when {
+            product == null ->
+                scope.launch { snackbarHostState.showNewestSnackbar(notFound) }
+            candidates.none { it.id == product.id } ->
+                scope.launch { snackbarHostState.showNewestSnackbar(notAllowed) }
+            else -> {
+                form.parentProductId = product.id
+                showScanner = false
+            }
+        }
+    }
+    // Only while the parent's scanner is open, the product's own barcodes have their dialog
+    ExternalScanEffect(enabled = showScanner && !hasSubProducts, onScanned = onParentScanned)
 
     GroupItems(
         { index, count ->
@@ -909,23 +925,7 @@ private fun GeneralItems(
                 below = if (showScanner && !hasSubProducts) {
                     {
                         BarcodeScanner(
-                            onBarcodeScanned = { barcode ->
-                                val product = viewModel.productForCode(options, barcode.value)
-                                when {
-                                    product == null ->
-                                        scope.launch {
-                                            snackbarHostState.showNewestSnackbar(notFound)
-                                        }
-                                    candidates.none { it.id == product.id } ->
-                                        scope.launch {
-                                            snackbarHostState.showNewestSnackbar(notAllowed)
-                                        }
-                                    else -> {
-                                        form.parentProductId = product.id
-                                        showScanner = false
-                                    }
-                                }
-                            },
+                            onBarcodeScanned = { onParentScanned(it.value) },
                             shape = MaterialTheme.shapes.small,
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         )

@@ -33,6 +33,10 @@ internal class ProxyRouting(
         is NetworkProxy.Http -> listOf(
             Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved(current.host, current.port)),
         )
+        // Unresolved like Tor, so the proxy resolves the server's name
+        is NetworkProxy.Socks -> listOf(
+            Proxy(Proxy.Type.SOCKS, InetSocketAddress.createUnresolved(current.host, current.port)),
+        )
         // Never reached past the interceptor; a closed port of the device if it were
         NetworkProxy.Blocked -> listOf(Proxy(Proxy.Type.HTTP, BlockedAddress))
     }
@@ -47,8 +51,8 @@ internal class ProxyRouting(
     }
 }
 
-/** An HTTP proxy is on without a valid host, so nothing may leave the device. */
-internal class ProxyBlockedException : IOException("HTTP proxy enabled without a valid host")
+/** The user's proxy is on without a valid host, so nothing may leave the device. */
+internal class ProxyBlockedException : IOException("Proxy enabled without a valid host")
 
 private val Loopback = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
 private val TorAddress = InetSocketAddress(Loopback, NetworkProxy.Tor.PORT)

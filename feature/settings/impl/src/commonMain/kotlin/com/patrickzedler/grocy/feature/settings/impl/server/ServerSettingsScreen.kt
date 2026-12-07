@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.feature.settings.impl.server
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
@@ -49,6 +50,8 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.design.withTabularNumbers
+import com.patrickzedler.grocy.core.model.GrocyCompatibility
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.network.areCertificatesSupported
@@ -75,6 +78,7 @@ import com.patrickzedler.grocy.core.resources.settings_server_config_grocycode
 import com.patrickzedler.grocy.core.resources.settings_server_config_values
 import com.patrickzedler.grocy.core.resources.settings_server_demo_switch_failed
 import com.patrickzedler.grocy.core.resources.settings_server_grocy
+import com.patrickzedler.grocy.core.resources.settings_server_grocy_newer
 import com.patrickzedler.grocy.core.resources.settings_server_logout
 import com.patrickzedler.grocy.core.resources.settings_server_logout_description
 import com.patrickzedler.grocy.core.resources.settings_server_reload
@@ -300,6 +304,9 @@ private fun LazyListScope.serverSettings(
             index = 0,
             count = 2,
             isNumber = server.grocyVersion != null,
+            note = server.grocyVersion
+                ?.takeIf { GrocyVersions.compatibility(it) == GrocyCompatibility.NEWER }
+                ?.let { stringResource(Res.string.settings_server_grocy_newer) },
             // A second tap would only repeat the running check
             onClick = { if (!isCheckingVersion) onVersionClick() },
             isLoading = isCheckingVersion,
@@ -395,6 +402,7 @@ private fun ValueItem(
     onClick: (() -> Unit)? = null,
     isLoading: Boolean = false,
     isNumber: Boolean = false,
+    note: String? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     val shapes = ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -405,16 +413,19 @@ private fun ValueItem(
     }
     // The version arrives later on a first visit, a switched demo changes the address
     val supporting: @Composable () -> Unit = {
-        Text(
-            text = value,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            // Every digit equally wide, so a "1" is no narrower than a "5"
-            style = if (isNumber) {
-                LocalTextStyle.current.withTabularNumbers()
-            } else {
-                LocalTextStyle.current
-            },
-        )
+        Column {
+            Text(
+                text = value,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                // Every digit equally wide, so a "1" is no narrower than a "5"
+                style = if (isNumber) {
+                    LocalTextStyle.current.withTabularNumbers()
+                } else {
+                    LocalTextStyle.current
+                },
+            )
+            note?.let { Text(it) }
+        }
     }
 
     if (onClick == null) {

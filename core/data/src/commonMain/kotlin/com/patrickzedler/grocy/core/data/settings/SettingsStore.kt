@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.model.notifications.NotificationSettings
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListNotificationSettings
 import com.patrickzedler.grocy.core.model.recipes.RecipesOptions
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
 import com.patrickzedler.grocy.core.model.stock.StockOverviewOptions
@@ -37,6 +38,11 @@ interface SettingsStore {
     val scanDueDates: Flow<Boolean>
 
     suspend fun setScanDueDates(scanDueDates: Boolean)
+
+    /** Camera, sound and hardware scanner, the defaults until changed. */
+    val scannerOptions: Flow<ScannerOptions>
+
+    suspend fun setScannerOptions(options: ScannerOptions)
 
     val appearance: Flow<AppearanceSettings>
 

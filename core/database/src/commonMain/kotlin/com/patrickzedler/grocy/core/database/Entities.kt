@@ -216,6 +216,30 @@ data class PendingShoppingListNotesEntity(
     @ColumnInfo(name = "previous_description") val previousDescription: String? = null,
 )
 
+/**
+ * An item the user put on a shopping list while the server could not be reached, kept until the
+ * server took it. Meanwhile an item with the same negative [itemId] stands for it in
+ * `shopping_list_items`, so the list shows it, offline too.
+ */
+@Entity(tableName = "pending_shopping_list_additions")
+data class PendingShoppingListAdditionEntity(
+    @PrimaryKey @ColumnInfo(name = "item_id") val itemId: Int,
+    /**
+     * Added like Grocy's "Add to shopping list", which adds the amount to an item of the product
+     * on the list, instead of created as an item of its own.
+     */
+    @ColumnInfo(name = "adds_product") val addsProduct: Boolean,
+    @ColumnInfo(name = "shopping_list_id", index = true) val listId: Int,
+    @ColumnInfo(name = "product_id") val productId: Int?,
+    val note: String?,
+    /** In the product's stock unit. */
+    val amount: Double,
+    @ColumnInfo(name = "qu_id") val quId: Int?,
+    val done: Boolean,
+    /** Userfield values by name as JSON object. */
+    val userfields: String,
+)
+
 @Entity(tableName = "stock")
 data class StockEntity(
     @PrimaryKey @ColumnInfo(name = "product_id") val productId: Int,

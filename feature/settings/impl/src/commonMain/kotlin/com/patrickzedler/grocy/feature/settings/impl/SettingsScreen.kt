@@ -7,8 +7,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -21,8 +25,11 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
-import com.patrickzedler.grocy.core.network.isProxySupported
+import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_cancel
+import com.patrickzedler.grocy.core.resources.action_reset
+import com.patrickzedler.grocy.core.resources.action_restart
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_design_services
 import com.patrickzedler.grocy.core.resources.ic_rounded_host
@@ -40,12 +47,18 @@ import com.patrickzedler.grocy.core.resources.settings_network
 import com.patrickzedler.grocy.core.resources.settings_notifications
 import com.patrickzedler.grocy.core.resources.settings_reset
 import com.patrickzedler.grocy.core.resources.settings_reset_description
+import com.patrickzedler.grocy.core.resources.settings_reset_done
+import com.patrickzedler.grocy.core.resources.settings_reset_message
+import com.patrickzedler.grocy.core.resources.settings_reset_title
 import com.patrickzedler.grocy.core.resources.settings_scanner
 import com.patrickzedler.grocy.core.resources.settings_server
 import com.patrickzedler.grocy.core.resources.shopping_list_list
 import com.patrickzedler.grocy.core.resources.title_settings
 import org.jetbrains.compose.resources.DrawableResource
+import com.patrickzedler.grocy.feature.settings.impl.reset.ResetResult
+import com.patrickzedler.grocy.feature.settings.impl.reset.ResetSettingsViewModel
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -67,7 +80,6 @@ internal enum class SettingsCategory(
     NETWORK(
         title = Res.string.settings_network,
         icon = Res.drawable.ic_rounded_network_manage,
-        isAvailable = isProxySupported,
     ),
     BEHAVIOR(
         title = Res.string.settings_behavior,
@@ -100,9 +112,40 @@ internal fun SettingsScreen(
     onBackClick: () -> Unit,
     onCategoryClick: (SettingsCategory) -> Unit,
     onBackupClick: () -> Unit,
-    onResetClick: () -> Unit,
+    resetViewModel: ResetSettingsViewModel,
+    onRestart: () -> Unit,
     modifier: Modifier = Modifier,
+    isBackupShown: Boolean = false,
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    if (resetViewModel.isAsking) {
+        QuestionDialog(
+            title = stringResource(Res.string.settings_reset_title),
+            message = stringResource(Res.string.settings_reset_message),
+            confirmText = stringResource(Res.string.action_reset),
+            dismissText = stringResource(Res.string.action_cancel),
+            onConfirm = resetViewModel::confirm,
+            onDismiss = resetViewModel::dismiss,
+            isConfirming = resetViewModel.isResetting,
+        )
+    }
+
+    val result = resetViewModel.result
+    LaunchedEffect(result) {
+        if (result != null) {
+            val isRestartOffered = result == ResetResult.RESET_RESTART_REQUIRED
+            // Cleared afterwards, a new key would cancel the snackbar while it shows
+            val shown = snackbarHostState.showNewestSnackbar(
+                message = getString(Res.string.settings_reset_done),
+                actionLabel = if (isRestartOffered) getString(Res.string.action_restart) else null,
+                withDismissAction = isRestartOffered,
+            )
+            resetViewModel.onResultShown()
+            if (shown == SnackbarResult.ActionPerformed) onRestart()
+        }
+    }
+
     SettingsScaffold(
         title = stringResource(Res.string.title_settings),
         menuViewModel = menuViewModel,
@@ -110,13 +153,15 @@ internal fun SettingsScreen(
         onBackClick = onBackClick,
         modifier = modifier,
         pane = ScreenPane.List.takeIf { isBesideDetail },
+        snackbarHostState = snackbarHostState,
     ) {
         settingsOverview(
             isBesideDetail = isBesideDetail,
             shownCategory = shownCategory,
+            isBackupShown = isBackupShown,
             onCategoryClick = onCategoryClick,
             onBackupClick = onBackupClick,
-            onResetClick = onResetClick,
+            onResetClick = resetViewModel::onResetClick,
         )
     }
 }
@@ -124,6 +169,7 @@ internal fun SettingsScreen(
 private fun LazyListScope.settingsOverview(
     isBesideDetail: Boolean,
     shownCategory: SettingsCategory?,
+    isBackupShown: Boolean,
     onCategoryClick: (SettingsCategory) -> Unit,
     onBackupClick: () -> Unit,
     onResetClick: () -> Unit,
@@ -155,6 +201,7 @@ private fun LazyListScope.settingsOverview(
             count = 2,
             colors = colors,
             onClick = onBackupClick,
+            selected = if (isBesideDetail) isBackupShown else null,
         )
         SettingsItem(
             title = stringResource(Res.string.settings_reset),
@@ -238,6 +285,7 @@ private fun SettingsScreenPreview() {
             settingsOverview(
                 isBesideDetail = false,
                 shownCategory = null,
+                isBackupShown = false,
                 onCategoryClick = {},
                 onBackupClick = {},
                 onResetClick = {},

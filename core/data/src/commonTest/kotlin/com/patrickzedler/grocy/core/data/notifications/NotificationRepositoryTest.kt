@@ -386,6 +386,16 @@ class NotificationRepositoryTest {
     }
 
     @Test
+    fun resetTurnsEveryNotificationOffAndTakesThemAway() = runTest {
+        val environment = Environment(this)
+
+        environment.repository.reset()
+
+        assertEquals(NotificationSettings(), environment.store.readNotificationSettings())
+        assertEquals(listOf(NotificationKind.STOCK), environment.notifier.cancelled)
+    }
+
+    @Test
     fun turningOnAfterTheTimeDoesNotNotifyAtOnce() = runTest {
         val environment = Environment(this, settings = NotificationSettings())
         environment.time = at(12)

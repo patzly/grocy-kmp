@@ -75,7 +75,7 @@ import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
@@ -121,6 +121,7 @@ import com.patrickzedler.grocy.core.resources.booking_scan_mode_hint
 import com.patrickzedler.grocy.core.resources.booking_scan_mode_incomplete
 import com.patrickzedler.grocy.core.resources.booking_shopping_list_hint
 import com.patrickzedler.grocy.core.resources.booking_should_not_be_frozen
+import com.patrickzedler.grocy.core.resources.booking_stock_amount
 import com.patrickzedler.grocy.core.resources.booking_tare_info
 import com.patrickzedler.grocy.core.resources.booking_thawed
 import com.patrickzedler.grocy.core.resources.booking_to_location
@@ -167,6 +168,7 @@ import com.patrickzedler.grocy.core.resources.stock_entry_opened
 import com.patrickzedler.grocy.core.resources.stock_entry_spoiled
 import com.patrickzedler.grocy.core.resources.stock_overview_default_location
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -382,6 +384,7 @@ private fun productItem(
         focusRequester,
         scanner::onFocusHandled,
     )
+    ExternalScanEffect(onScanned = viewModel::onScanned)
     DropdownItem(
         label = stringResource(Res.string.data_product),
         options = viewModel.offeredProducts(options).map { DropdownOption(it.id, it.name) },
@@ -457,7 +460,7 @@ private fun amountItem(viewModel: BookingViewModel, options: BookingOptions): Gr
         val language = LocalLocale.current.toLanguageTag()
         val decimals = options.settings.stockDecimalPlacesAmounts
         val separator = platformDecimalSeparator()
-        val typed = parseDecimal(form.amount.text.toString())
+        val typed = parseNumberInput(form.amount.text.toString())
         val stockUnit = form.stockUnit
         val focusRequester = remember { FocusRequester() }
         FocusRequestEffect(
@@ -746,8 +749,8 @@ private fun priceItem(viewModel: BookingViewModel, options: BookingOptions): Gro
     return { index, count ->
         val form = viewModel.form
         val decimals = options.settings.stockDecimalPlacesPricesInput
-        val price = parseDecimal(form.price.text.toString())
-        val amount = parseDecimal(form.amount.text.toString())
+        val price = parseNumberInput(form.price.text.toString())
+        val amount = parseNumberInput(form.amount.text.toString())
         val stockUnit = form.stockUnit
         val language = LocalLocale.current.toLanguageTag()
         val otherUnit = form.unit?.unit?.id != stockUnit?.id
@@ -1025,6 +1028,9 @@ private fun BookingEvents(
                                     event.productName,
                                     amount(event.amount, event.unit),
                                 )
+                            },
+                            event.stockAmount?.let {
+                                getString(Res.string.booking_stock_amount, amount(it, event.unit))
                             },
                             event.note?.let { noteText(it) },
                         ).joinToString("\n"),

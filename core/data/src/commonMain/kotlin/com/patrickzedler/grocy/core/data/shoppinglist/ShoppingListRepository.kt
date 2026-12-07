@@ -6,10 +6,15 @@ import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
+import com.patrickzedler.grocy.core.data.sync.sendingWhileReachable
 import com.patrickzedler.grocy.core.database.GrocyDatabase
+import com.patrickzedler.grocy.core.database.PendingShoppingListAdditionEntity
 import com.patrickzedler.grocy.core.database.PendingShoppingListDoneEntity
 import com.patrickzedler.grocy.core.database.PendingShoppingListNotesEntity
 import com.patrickzedler.grocy.core.database.ServerValueEntity
+import com.patrickzedler.grocy.core.database.pendingAdditionOf
+import com.patrickzedler.grocy.core.database.toItem
+import com.patrickzedler.grocy.core.database.toItemEntity
 import com.patrickzedler.grocy.core.database.toEntity
 import com.patrickzedler.grocy.core.database.toModel
 import com.patrickzedler.grocy.core.model.ServerConnection
@@ -39,12 +44,14 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Grocy's shopping lists and their items, offline first. Checking items off and editing a list's
- * notes work offline: the user's choice is stored at once and queued, and sent once the server
- * can be reached (the next change, refresh, app start, the device going online or a retry while
- * sending failed). Only the item's `done` or the list's notes are sent and only while the item
- * or list still exists, so what others changed in the meantime stays. Every other change is
- * online only.
+ * Grocy's shopping lists and their items, offline first. Checking items off, editing a list's
+ * notes and putting items on a list work offline: the user's choice is stored at once and queued,
+ * and sent once the server can be reached (the next change, refresh, app start, the device going
+ * online or a retry while sending failed). Only the item's `done` or the list's notes are sent and
+ * only while the item or list still exists, so what others changed in the meantime stays; an
+ * added item is added then, so Grocy adds the amount to an item of the product others put on the
+ * list meanwhile. Items added offline have negative ids until then. Every other change is online
+ * only.
  *
  * @param scope where queued check offs are sent, the app's scope, so leaving a screen never
  *   stops them.
@@ -83,9 +90,12 @@ class ShoppingListRepository(
     // Lists whose queued notes could not be sent the last time they were tried
     private val failedLists = PendingFailures<Int>()
 
-    /** The items whose check off the server has not taken yet, by id. */
-    val syncStates: Flow<Map<Int, SyncState>> =
-        failedItems.states(dao.observePendingDone().map { list -> list.map { it.itemId } })
+    /** The items whose check off or addition the server has not taken yet, by id. */
+    val syncStates: Flow<Map<Int, SyncState>> = failedItems.states(
+        combine(dao.observePendingDone(), dao.observePendingAdditions()) { done, additions ->
+            done.map { it.itemId } + additions.map { it.itemId }
+        },
+    )
 
     /** The lists whose notes the server has not taken yet, by id. */
     val notesSyncStates: Flow<Map<Int, SyncState>> =
@@ -183,6 +193,15 @@ class ShoppingListRepository(
      * background, queued until the server can be reached.
      */
     suspend fun setDone(itemId: Int, done: Boolean) {
+        if (isAddedOffline(itemId)) {
+            // Added with its done state once the server takes the item
+            database.withWriteTransaction {
+                val pending = dao.pendingAdditionOf(itemId) ?: return@withWriteTransaction
+                dao.upsertPendingAddition(pending.copy(done = done))
+                dao.setItemDone(itemId, done)
+            }
+            return
+        }
         database.withWriteTransaction {
             // What the server has is what the item was before the first change queued
             val previous = dao.pendingDoneOf(itemId)?.previousDone
@@ -211,21 +230,25 @@ class ShoppingListRepository(
     }
 
     /**
-     * Forgets the check offs of list [listId] that were not sent yet; its items are as before
-     * the user's first change again, what the server has.
+     * Forgets the check offs and added items of list [listId] that were not sent yet; its items
+     * are as before the user's first change again, what the server has.
      */
     suspend fun discardPendingDone(listId: Int) {
         val discarded = mutex.withLock {
             database.withWriteTransaction {
                 val items = dao.observeItems().first().filter { it.listId == listId }
                     .associateBy { it.id }
-                dao.pendingDone().filter { it.itemId in items }.onEach { pending ->
+                val done = dao.pendingDone().filter { it.itemId in items }.onEach { pending ->
                     dao.setItemDone(pending.itemId, pending.previousDone ?: !pending.done)
                     dao.deletePendingDoneOf(pending.itemId)
                 }
+                val added = dao.pendingAdditions().filter { it.listId == listId }.onEach {
+                    forgetAddition(it.itemId)
+                }
+                done.map { it.itemId } + added.map { it.itemId }
             }
         }
-        discarded.forEach { failedItems.clear(it.itemId) }
+        discarded.forEach { failedItems.clear(it) }
     }
 
     /** Forgets the notes of list [listId] that were not sent yet, they are as before again. */
@@ -253,11 +276,106 @@ class ShoppingListRepository(
         sender.sendNow()
     }
 
-    /** Sends the queued check offs, then the queued notes. */
+    /** Sends the queued added items, then the check offs, then the notes. */
     private suspend fun sendPending(connection: ServerConnection): SentChanges {
+        val additions = sendPendingAdditions(connection)
         val doneItems = sendPendingDone(connection)
         val notes = sendPendingNotes(connection)
-        return SentChanges(doneItems = doneItems, notes = notes)
+        return SentChanges(doneItems = additions || doneItems, notes = notes)
+    }
+
+    /**
+     * Replays the items the user added offline against the server's current state, in their
+     * order: Grocy adds them like then, so the amount of one added like "Add to shopping list"
+     * goes onto an item of the product others put on the list meanwhile. One Grocy refuses (its
+     * list or product is gone) is dropped. Returns whether anything was sent.
+     */
+    private suspend fun sendPendingAdditions(connection: ServerConnection): Boolean =
+        failedItems.replay(
+            pending = dao.pendingAdditions(),
+            key = { it.itemId },
+            send = { sendAddition(connection, it.itemId) },
+            remove = { database.withWriteTransaction { forgetAddition(it.itemId) } },
+        )
+
+    /**
+     * Adds the item queued as [itemId] as the user last changed it. Once the server has it, the
+     * item stands under its real id until the next download brings what the server made of it;
+     * a check off goes into the queue of check offs, sent right after.
+     */
+    private suspend fun sendAddition(connection: ServerConnection, itemId: Int) {
+        val addition = dao.pendingAdditionOf(itemId) ?: return
+        val item = addition.toItem()
+        val productId = item.productId
+        val serverId = if (addition.addsProduct && productId != null) {
+            api.addProductToShoppingList(
+                connection = connection,
+                productId = productId,
+                listId = item.listId,
+                productAmount = item.amount,
+                quId = item.quId,
+                note = item.note,
+            )
+        } else {
+            api.saveShoppingListItem(
+                connection,
+                item.copy(id = MasterDataRepository.NEW_OBJECT_ID, done = false),
+            )
+        }
+        database.withWriteTransaction {
+            forgetAddition(itemId)
+            if (serverId != null) {
+                if (dao.observeItem(serverId).first() == null) {
+                    dao.upsertItem(item.copy(id = serverId).toEntity())
+                }
+                if (item.done) {
+                    dao.setItemDone(serverId, true)
+                    dao.upsertPendingDone(PendingShoppingListDoneEntity(serverId, true, false))
+                }
+            }
+        }
+        if (serverId != null && item.userfields.isNotEmpty()) {
+            // The item is on the list already, its userfields come along when the server can
+            ignoringServerErrors {
+                api.setUserfields(
+                    connection,
+                    MasterDataRepository.SHOPPING_LIST,
+                    serverId,
+                    item.userfields,
+                )
+            }
+        }
+    }
+
+    /** Removes the item added offline as [itemId] and what stands for it, in a transaction. */
+    private suspend fun forgetAddition(itemId: Int) {
+        dao.deletePendingAddition(itemId)
+        dao.deleteItem(itemId)
+    }
+
+    /**
+     * Queues [item] as added offline, with [addsProduct] like "Add to shopping list", and shows it
+     * on its list under a new negative id at once; returns that id.
+     */
+    private suspend fun queueAddition(
+        item: ShoppingListItem,
+        addsProduct: Boolean,
+        userfields: Map<String, String?>,
+    ): Int {
+        val itemId = database.withWriteTransaction {
+            val itemId = minOf(dao.lowestItemId() ?: 0, 0) - 1
+            val pending = pendingAdditionOf(
+                itemId = itemId,
+                item = item.copy(userfields = item.userfields + userfields),
+                addsProduct = addsProduct,
+            )
+            dao.upsertPendingAddition(pending)
+            dao.upsertItem(pending.toItemEntity())
+            itemId
+        }
+        failedItems.clear(itemId)
+        sendPendingInBackground()
+        return itemId
     }
 
     /**
@@ -332,25 +450,37 @@ class ShoppingListRepository(
         onRemoteChanges?.invoke(changes)
     }
 
-    /** Replaces the stored items by [items] with the check offs still to send on top. */
+    /**
+     * Replaces the stored items by [items] with the check offs still to send on top and the items
+     * still to add after them.
+     */
     private suspend fun storeItems(items: List<ShoppingListItem>) {
         val pending = dao.pendingDone().associate { it.itemId to it.done }
         dao.deleteItems()
         dao.insertItems(
-            items.map { item -> item.copy(done = pending[item.id] ?: item.done).toEntity() },
+            items.map { item -> item.copy(done = pending[item.id] ?: item.done).toEntity() } +
+                dao.pendingAdditions().map { it.toItemEntity() },
         )
     }
 
     /**
      * Creates the item (id [MasterDataRepository.NEW_OBJECT_ID]) or saves it like Grocy's item
-     * form, then its changed [userfields]; stores what the server saved and returns its id.
-     * Online only, like every following change.
+     * form, then its changed [userfields]; stores what the server saved and returns its id. A new
+     * item is queued while the server cannot be reached and gets a negative id until it is sent,
+     * one of those is changed in the queue; changing other items is online only, like every
+     * following change.
      *
-     * @throws GrocyApiException if the server cannot be reached or rejects it.
+     * @throws GrocyApiException if the server rejects it, or cannot be reached for a change.
      */
     suspend fun saveItem(item: ShoppingListItem, userfields: Map<String, String?>): Int {
+        if (isAddedOffline(item.id)) return changeAddition(item, userfields)
         val connection = requireConnection()
-        val id = api.saveShoppingListItem(connection, item)
+        val id = if (item.id == MasterDataRepository.NEW_OBJECT_ID) {
+            sendingWhileReachable { api.saveShoppingListItem(connection, item) }
+                ?: return queueAddition(item, addsProduct = false, userfields = userfields)
+        } else {
+            api.saveShoppingListItem(connection, item)
+        }
         if (userfields.isNotEmpty()) {
             api.setUserfields(connection, MasterDataRepository.SHOPPING_LIST, id, userfields)
         }
@@ -364,9 +494,14 @@ class ShoppingListRepository(
 
     /**
      * Removes the item, like Grocy's delete button and like its purchase does with an item
-     * added to the stock from the list.
+     * added to the stock from the list. One added offline is just not added.
      */
     suspend fun deleteItem(itemId: Int) {
+        if (isAddedOffline(itemId)) {
+            database.withWriteTransaction { forgetAddition(itemId) }
+            failedItems.clear(itemId)
+            return
+        }
         api.deleteObject(requireConnection(), MasterDataRepository.SHOPPING_LIST, itemId)
         database.withWriteTransaction {
             dao.deleteItem(itemId)
@@ -378,7 +513,9 @@ class ShoppingListRepository(
     /**
      * Puts [amount] (in the stock unit) of the product on list [listId], shown in unit [quId],
      * like Grocy's "Add to shopping list": an item of the product on that list gets the amount
-     * added. Then saves the item's changed [userfields], which Grocy itself forgets.
+     * added. Then saves the item's changed [userfields], which Grocy itself forgets. While the
+     * server cannot be reached it is queued as an item of its own and added once it can, so
+     * Grocy adds the amount then.
      */
     suspend fun addProduct(
         productId: Int,
@@ -389,16 +526,41 @@ class ShoppingListRepository(
         userfields: Map<String, String?>,
     ) {
         val connection = requireConnection()
-        val itemId = api.addProductToShoppingList(connection, productId, listId, amount, quId, note)
+        val added = sendingWhileReachable {
+            Added(api.addProductToShoppingList(connection, productId, listId, amount, quId, note))
+        }
+        if (added == null) {
+            val item = ShoppingListItem(
+                id = MasterDataRepository.NEW_OBJECT_ID,
+                listId = listId,
+                productId = productId,
+                note = note,
+                amount = amount,
+                quId = quId,
+                done = false,
+            )
+            queueAddition(item, addsProduct = true, userfields = userfields)
+            return
+        }
+        val itemId = added.itemId
         if (itemId != null && userfields.isNotEmpty()) {
             api.setUserfields(connection, MasterDataRepository.SHOPPING_LIST, itemId, userfields)
         }
         afterChange()
     }
 
-    /** Grocy's "Clear list", or "Clear done items" with [doneOnly]. */
+    /**
+     * Grocy's "Clear list", or "Clear done items" with [doneOnly]; items added offline go too,
+     * they are on the list for the user.
+     */
     suspend fun clear(listId: Int, doneOnly: Boolean) {
         api.clearShoppingList(requireConnection(), listId, doneOnly)
+        val cleared = database.withWriteTransaction {
+            dao.pendingAdditions()
+                .filter { it.listId == listId && (!doneOnly || it.done) }
+                .onEach { forgetAddition(it.itemId) }
+        }
+        cleared.forEach { failedItems.clear(it.itemId) }
         afterChange()
     }
 
@@ -441,6 +603,8 @@ class ShoppingListRepository(
             dao.deleteList(listId)
             dao.deleteItemsOfList(listId)
             dao.deletePendingNotesOf(listId)
+            dao.pendingAdditions().filter { it.listId == listId }
+                .forEach { dao.deletePendingAddition(it.itemId) }
         }
         failedLists.clear(listId)
     }
@@ -461,6 +625,34 @@ class ShoppingListRepository(
     private suspend fun requireConnection(): ServerConnection =
         connection() ?: throw GrocyApiException.Unauthorized()
 
+    /**
+     * Changes the item added offline as [item]'s id to what the user entered in the item form,
+     * still queued; returns its id.
+     */
+    private suspend fun changeAddition(
+        item: ShoppingListItem,
+        userfields: Map<String, String?>,
+    ): Int {
+        database.withWriteTransaction {
+            val pending = dao.pendingAdditionOf(item.id) ?: return@withWriteTransaction
+            val stored = pending.toItem()
+            val changed = pendingAdditionOf(
+                itemId = item.id,
+                item = item.copy(userfields = stored.userfields + userfields),
+                // Grocy adds the amount to the product's item only while it stays the product's
+                addsProduct = pending.addsProduct && item.productId == stored.productId,
+            )
+            dao.upsertPendingAddition(changed)
+            dao.upsertItem(changed.toItemEntity())
+        }
+        failedItems.clear(item.id)
+        sendPendingInBackground()
+        return item.id
+    }
+
+    /** Whether [itemId] is an item added offline the server does not have yet. */
+    private fun isAddedOffline(itemId: Int) = itemId < 0
+
     companion object {
         private const val ITEMS_DOWNLOADED = "shopping_list_items_downloaded"
         /** Grocy's entity of the lists, e.g. of their userfields. */
@@ -469,4 +661,7 @@ class ShoppingListRepository(
 
     /** What a replay sent, so only that is downloaded again. */
     private data class SentChanges(val doneItems: Boolean, val notes: Boolean)
+
+    /** The item Grocy's "Add to shopping list" put the product on, if it says. */
+    private class Added(val itemId: Int?)
 }

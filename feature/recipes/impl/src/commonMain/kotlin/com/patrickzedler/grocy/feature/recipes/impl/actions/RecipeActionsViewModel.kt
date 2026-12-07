@@ -20,7 +20,7 @@ import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
 import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.isoDateOf
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -173,7 +173,7 @@ internal class RecipeActionsViewModel(
         val day = state.day.text.toString().trim()
         val servingsText = state.servings.text.toString()
         state.errors = validateMealPlan(day, servingsText, state.decimals)
-        val servings = parseDecimal(servingsText)
+        val servings = parseNumberInput(servingsText)
         if (state.errors.isNotEmpty() || state.isSectionUnmatched || servings == null) return
         state.isSaving = true
         state.error = null

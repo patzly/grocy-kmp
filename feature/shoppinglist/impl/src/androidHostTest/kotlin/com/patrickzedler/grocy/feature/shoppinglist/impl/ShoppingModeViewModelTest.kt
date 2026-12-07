@@ -15,6 +15,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
@@ -178,5 +179,25 @@ class ShoppingModeViewModelTest {
         val viewModel = viewModel(listId = 2)
 
         assertEquals("Hardware store", viewModel.state.value?.list?.name)
+    }
+
+    @Test
+    fun aCollapsedGroupIsRememberedUntilItIsExpandedAgain() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        val done = ShoppingListGroupTitle.Done
+        val other = ShoppingListGroupTitle.Text("Dairy")
+
+        viewModel.toggleGroup(done)
+        viewModel.toggleGroup(other)
+        viewModel.toggleGroup(other)
+
+        assertEquals(setOf<ShoppingListGroupTitle>(done), viewModel.collapsedGroups)
+    }
+
+    @Test
+    fun groupsStartExpanded() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        assertTrue(viewModel.collapsedGroups.isEmpty())
     }
 }

@@ -245,6 +245,17 @@ class ShoppingListNotificationRepositoryTest {
         assertEquals(false, notifier.isShowing)
     }
 
+    @Test
+    fun resetTurnsEveryChangeOffAndTakesTheNotificationAway() = runTest(dispatcher) {
+        turnOn(ShoppingListNotificationType.ADDED, ShoppingListNotificationType.CHECKED_OFF)
+        notifier.isShowing = true
+
+        repository.reset()
+
+        assertEquals(ShoppingListNotificationSettings(), store.shoppingListNotifications.value)
+        assertEquals(false, notifier.isShowing)
+    }
+
     private companion object {
         const val ITEMS = "/api/objects/shopping_list"
     }

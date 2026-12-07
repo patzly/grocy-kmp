@@ -28,7 +28,7 @@ import com.patrickzedler.grocy.core.model.recipes.RecipeFulfillment
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
@@ -229,7 +229,7 @@ internal class RecipeViewModel(
             .distinctUntilChanged()
             .debounce(SERVINGS_DELAY_MILLIS)
             .collect { text ->
-                val value = parseDecimal(text) ?: return@collect
+                val value = parseNumberInput(text) ?: return@collect
                 if (numberError(text, minimumAmount(decimals), decimals, required = true) != null) {
                     return@collect
                 }

@@ -18,3 +18,5 @@ internal actual fun Throwable.untrustedCertificate(): ServerCertificate? =
         .filterIsInstance<UntrustedCertificateException>()
         .firstOrNull()
         ?.certificate
+
+actual val areRequestHeadersSupported: Boolean = true

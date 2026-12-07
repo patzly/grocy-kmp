@@ -45,6 +45,21 @@ class ProxyRoutingTest {
     }
 
     @Test
+    fun socksProxyGetsTheServersNameToResolveItself() {
+        val socks = server { socket, requests ->
+            requests += socket.socks5ConnectTarget()
+            socket.requestLine()
+            socket.respondOk()
+        }
+        val routing = ProxyRouting({ NetworkProxy.Socks("127.0.0.1", socks.port) })
+
+        val body = client(routing).get("http://grocy.invalid/api/system/info")
+
+        assertEquals("ok", body)
+        assertEquals(listOf("grocy.invalid:80"), socks.requests)
+    }
+
+    @Test
     fun torGetsTheServersNameSoNoNameIsResolvedOnTheDevice() {
         val socks = server { socket, requests ->
             requests += socket.socks5ConnectTarget()

@@ -3,7 +3,9 @@ package com.patrickzedler.grocy.core.data.credentials
 import com.patrickzedler.grocy.core.model.ServerConnection
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ServerConnectionCodecTest {
 
@@ -14,6 +16,58 @@ class ServerConnectionCodecTest {
         val encoded = ServerConnectionCodec.encode(connection)
 
         assertEquals(connection, ServerConnectionCodec.decode(encoded))
+    }
+
+    @Test
+    fun headersOfAnApiKeyConnectionAreStored() {
+        // Stored on devices, so this format must stay readable
+        val literal = """{"type":"api_key","serverUrl":"https://grocy.example.com",""" +
+            """"apiKey":"secret","headers":{"CF-Access-Client-Id":"id","X-B":"b"}}"""
+
+        val decoded = ServerConnectionCodec.decode(literal)
+
+        assertEquals(
+            ServerConnection.ApiKey(
+                serverUrl = "https://grocy.example.com",
+                apiKey = "secret",
+                headers = mapOf("CF-Access-Client-Id" to "id", "X-B" to "b"),
+            ),
+            decoded,
+        )
+        assertEquals(decoded, ServerConnectionCodec.decode(ServerConnectionCodec.encode(decoded!!)))
+    }
+
+    @Test
+    fun cookiesOfABrowserLoginAreStored() {
+        // Stored on devices, so this format must stay readable
+        val literal = """{"type":"api_key","serverUrl":"https://grocy.example.com",""" +
+            """"apiKey":"secret","proxyCookies":"authelia_session=abc"}"""
+
+        val decoded = ServerConnectionCodec.decode(literal)
+
+        assertEquals(
+            ServerConnection.ApiKey(
+                serverUrl = "https://grocy.example.com",
+                apiKey = "secret",
+                proxyCookies = "authelia_session=abc",
+            ),
+            decoded,
+        )
+        assertEquals(decoded, ServerConnectionCodec.decode(ServerConnectionCodec.encode(decoded!!)))
+    }
+
+    @Test
+    fun headerValuesStayOutOfTheTextOfAConnection() {
+        val connection = ServerConnection.ApiKey(
+            serverUrl = "https://grocy.example.com",
+            apiKey = "secret",
+            headers = mapOf("CF-Access-Client-Secret" to "very-secret"),
+        )
+
+        val text = connection.toString()
+
+        assertFalse("very-secret" in text)
+        assertTrue("CF-Access-Client-Secret" in text)
     }
 
     @Test

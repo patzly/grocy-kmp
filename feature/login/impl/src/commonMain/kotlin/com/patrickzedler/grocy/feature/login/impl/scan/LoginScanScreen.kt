@@ -44,8 +44,10 @@ import com.patrickzedler.grocy.core.resources.login_scan_explanation
 import com.patrickzedler.grocy.core.resources.login_scan_manual
 import com.patrickzedler.grocy.core.resources.login_scan_manual_description
 import com.patrickzedler.grocy.core.resources.login_title
+import com.patrickzedler.grocy.core.scanner.Barcode
 import com.patrickzedler.grocy.core.scanner.BarcodeFormat
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import com.patrickzedler.grocy.feature.login.impl.LoginError
 import com.patrickzedler.grocy.feature.login.impl.LoginErrorItem
 import org.jetbrains.compose.resources.painterResource
@@ -59,6 +61,7 @@ internal fun LoginScanScreen(
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    ExternalScanEffect { viewModel.onBarcodeScanned(Barcode(it, BarcodeFormat.QR_CODE)) }
     LoginScanContent(
         uiState = uiState,
         onBackClick = onBackClick,

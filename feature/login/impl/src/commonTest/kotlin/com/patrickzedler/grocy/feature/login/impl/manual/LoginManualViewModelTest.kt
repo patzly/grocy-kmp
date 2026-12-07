@@ -4,6 +4,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.network.GrocyApiException
+import com.patrickzedler.grocy.core.network.RequestHeaderError
 import com.patrickzedler.grocy.core.network.ServerUrl
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
@@ -36,10 +37,20 @@ class LoginManualViewModelTest {
         viewModel = viewModel()
     }
 
-    private fun viewModel(isHomeAssistantSupported: Boolean = true) = LoginManualViewModel(
+    private fun viewModel(
+        isHomeAssistantSupported: Boolean = true,
+        areHeadersSupported: Boolean = true,
+    ) = LoginManualViewModel(
         authRepository = AuthRepository(credentialStore, server.api),
         isHomeAssistantSupported = isHomeAssistantSupported,
+        areHeadersSupported = areHeadersSupported,
     )
+
+    private fun addHeader(name: String, value: String) {
+        viewModel.addHeader()
+        viewModel.headers.last().name.setTextAndPlaceCursorAtEnd(name)
+        viewModel.headers.last().value.setTextAndPlaceCursorAtEnd(value)
+    }
 
     private fun enterHomeAssistantLogin(viewModel: LoginManualViewModel = this.viewModel) {
         viewModel.selectServerType(ServerType.HOME_ASSISTANT)
@@ -177,6 +188,157 @@ class LoginManualViewModelTest {
             credentialStore.connection.value,
         )
         assertEquals("secret", server.requests.last().headers["GROCY-API-KEY"])
+    }
+
+    @Test
+    fun headersForAProxyAreStoredAndSentWithTheLogin() = runTest {
+        enterGrocyLogin()
+        addHeader(" CF-Access-Client-Id ", " id.access ")
+        addHeader("CF-Access-Client-Secret", "very-secret")
+
+        viewModel.connect()
+        advanceUntilIdle()
+
+        val headers = mapOf(
+            "CF-Access-Client-Id" to "id.access",
+            "CF-Access-Client-Secret" to "very-secret",
+        )
+        assertEquals(
+            ServerConnection.ApiKey("https://grocy.example.com", "secret", headers),
+            credentialStore.connection.value,
+        )
+        assertEquals("very-secret", server.requests.last().headers["CF-Access-Client-Secret"])
+    }
+
+    @Test
+    fun loginInTheAddressBecomesABasicAuthHeaderAndLeavesTheAddress() = runTest {
+        enterGrocyLogin(url = "anna:p%40ss@grocy.example.com")
+
+        viewModel.connect()
+        advanceUntilIdle()
+
+        assertEquals(
+            ServerConnection.ApiKey(
+                serverUrl = "https://grocy.example.com",
+                apiKey = "secret",
+                headers = mapOf("Authorization" to "Basic YW5uYTpwQHNz"),
+            ),
+            credentialStore.connection.value,
+        )
+        assertEquals("https://grocy.example.com", viewModel.grocyAddress)
+    }
+
+    @Test
+    fun loginInTheAddressStaysWhereHeadersCannotBeSent() {
+        viewModel = viewModel(areHeadersSupported = false)
+
+        enterGrocyLogin(url = "anna:pass@grocy.example.com")
+
+        assertEquals("https://anna:pass@grocy.example.com", viewModel.grocyAddress)
+    }
+
+    @Test
+    fun invalidHeaderNamesItsReasonAndBlocksTheLogin() {
+        enterGrocyLogin()
+
+        addHeader("Client Id", "x")
+
+        assertEquals(listOf(RequestHeaderError.InvalidName), viewModel.headerErrors)
+        assertFalse(viewModel.canConnect)
+    }
+
+    @Test
+    fun authorizationHeaderNextToALoginInTheAddressIsADuplicate() {
+        enterGrocyLogin(url = "anna:pass@grocy.example.com")
+
+        addHeader("authorization", "Bearer x")
+
+        assertEquals(listOf(RequestHeaderError.Duplicate), viewModel.headerErrors)
+    }
+
+    @Test
+    fun cookiesThatGetPastTheProxyFinishTheBrowserLoginAndGoWithTheLogin() = runTest {
+        enterGrocyLogin()
+        viewModel.openBrowserLogin()
+        assertEquals("https://grocy.example.com", viewModel.browserLoginAddress)
+
+        viewModel.onBrowserPage("authelia_session=abc")
+        advanceUntilIdle()
+        viewModel.connect()
+        advanceUntilIdle()
+
+        assertNull(viewModel.browserLoginAddress)
+        assertTrue(viewModel.hasBrowserLogin)
+        assertEquals(
+            ServerConnection.ApiKey(
+                serverUrl = "https://grocy.example.com",
+                apiKey = "secret",
+                proxyCookies = "authelia_session=abc",
+            ),
+            credentialStore.connection.value,
+        )
+        assertEquals("authelia_session=abc", server.requests.last().headers["Cookie"])
+    }
+
+    @Test
+    fun cookiesTheProxyStillRejectsKeepTheBrowserOpen() = runTest {
+        server.respond(FakeGrocyServer.SYSTEM_INFO_PATH, status = HttpStatusCode.Unauthorized)
+        enterGrocyLogin()
+        viewModel.openBrowserLogin()
+
+        viewModel.onBrowserPage("authelia_session=not-yet")
+        advanceUntilIdle()
+
+        assertEquals("https://grocy.example.com", viewModel.browserLoginAddress)
+        assertFalse(viewModel.hasBrowserLogin)
+    }
+
+    @Test
+    fun theBrowserLoginOfAnotherAddressIsNotSent() = runTest {
+        enterGrocyLogin()
+        viewModel.openBrowserLogin()
+        viewModel.onBrowserPage("authelia_session=abc")
+        advanceUntilIdle()
+
+        viewModel.grocyUrl.setTextAndPlaceCursorAtEnd("other.example.com")
+        viewModel.connect()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.hasBrowserLogin)
+        assertEquals(
+            ServerConnection.ApiKey("https://other.example.com", "secret"),
+            credentialStore.connection.value,
+        )
+    }
+
+    @Test
+    fun aCookieHeaderNextToABrowserLoginIsADuplicate() = runTest {
+        enterGrocyLogin()
+        viewModel.openBrowserLogin()
+        viewModel.onBrowserPage("authelia_session=abc")
+        advanceUntilIdle()
+
+        addHeader("Cookie", "other=1")
+
+        assertEquals(listOf(RequestHeaderError.Duplicate), viewModel.headerErrors)
+    }
+
+    @Test
+    fun emptyHeaderIsIgnoredAndRemovingOneAllowsTheLoginAgain() = runTest {
+        enterGrocyLogin()
+        viewModel.addHeader()
+        addHeader("Host", "other.example")
+        assertFalse(viewModel.canConnect)
+
+        viewModel.removeHeader(viewModel.headers.last())
+        viewModel.connect()
+        advanceUntilIdle()
+
+        assertEquals(listOf<RequestHeaderError?>(null), viewModel.headerErrors)
+        assertEquals(
+            ServerConnection.ApiKey("https://grocy.example.com", "secret"),
+            credentialStore.connection.value,
+        )
     }
 
     @Test

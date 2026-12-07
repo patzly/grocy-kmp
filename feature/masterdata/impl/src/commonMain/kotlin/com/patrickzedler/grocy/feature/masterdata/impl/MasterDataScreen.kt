@@ -77,12 +77,19 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * The groups of the overview, like the start screen's default sections: the stock, the household
+ * (chores, batteries, tasks), and Grocy's own fields and entities.
+ */
+internal enum class MasterDataGroup { STOCK, HOUSEHOLD, USERFIELDS }
+
 /** The entries of Grocy's "Manage master data" menu, in its order. */
 internal enum class MasterDataCategory(
     val title: StringResource,
     val icon: DrawableResource,
     /** "N objects" below the title. */
     val count: PluralStringResource,
+    val group: MasterDataGroup,
     /** Grocy hides the entry when the server turned the feature off. */
     val isAvailable: (ServerConfig) -> Boolean = { true },
 ) {
@@ -90,61 +97,78 @@ internal enum class MasterDataCategory(
         Res.string.masterdata_products,
         Res.drawable.ic_rounded_category,
         Res.plurals.masterdata_products_count,
+        MasterDataGroup.STOCK,
     ),
     LOCATIONS(
         Res.string.masterdata_locations,
         Res.drawable.ic_rounded_location_on,
         Res.plurals.masterdata_locations_count,
+        MasterDataGroup.STOCK,
         { it.stock && it.stockLocationTracking },
     ),
     STORES(
         Res.string.masterdata_stores,
         Res.drawable.ic_rounded_storefront,
         Res.plurals.masterdata_stores_count,
+        MasterDataGroup.STOCK,
         { it.stock && it.stockPriceTracking },
     ),
     QUANTITY_UNITS(
         Res.string.masterdata_quantity_units,
         Res.drawable.ic_rounded_straighten,
         Res.plurals.masterdata_quantity_units_count,
+        MasterDataGroup.STOCK,
     ),
     PRODUCT_GROUPS(
         Res.string.masterdata_product_groups,
         Res.drawable.ic_rounded_stacks,
         Res.plurals.masterdata_product_groups_count,
+        MasterDataGroup.STOCK,
     ),
     CHORES(
         Res.string.masterdata_chores,
         Res.drawable.ic_rounded_cleaning_services,
         Res.plurals.masterdata_chores_count,
+        MasterDataGroup.HOUSEHOLD,
         { it.chores },
     ),
     BATTERIES(
         Res.string.masterdata_batteries,
         Res.drawable.ic_rounded_battery_charging_full,
         Res.plurals.masterdata_batteries_count,
+        MasterDataGroup.HOUSEHOLD,
         { it.batteries },
     ),
     TASK_CATEGORIES(
         Res.string.masterdata_task_categories,
         Res.drawable.ic_rounded_checklist,
         Res.plurals.masterdata_task_categories_count,
+        MasterDataGroup.HOUSEHOLD,
         { it.tasks },
     ),
     USERFIELDS(
         Res.string.masterdata_userfields,
         Res.drawable.ic_rounded_edit_attributes,
         Res.plurals.masterdata_userfields_count,
+        MasterDataGroup.USERFIELDS,
     ),
     USERENTITIES(
         Res.string.masterdata_userentities,
         Res.drawable.ic_rounded_dataset,
         Res.plurals.masterdata_userentities_count,
+        MasterDataGroup.USERFIELDS,
     ),
 }
 
 private fun availableCategories(config: ServerConfig) =
     MasterDataCategory.entries.filter { it.isAvailable(config) }
+
+/** [categories] as the overview's groups, in their order, without empty ones. */
+internal fun groupedCategories(
+    categories: List<MasterDataCategory>,
+): List<List<MasterDataCategory>> =
+    MasterDataGroup.entries.map { group -> categories.filter { it.group == group } }
+        .filter { it.isNotEmpty() }
 
 internal data class MasterDataUiState(
     val categories: List<MasterDataCategory>,
@@ -249,17 +273,19 @@ internal fun MasterDataScreen(
         onRefresh = viewModel::refresh,
     ) {
         val shown = state ?: return@SegmentedListScreen
-        segmentedGroup(key = "categories") {
-            shown.categories.forEachIndexed { index, category ->
-                CategoryItem(
-                    category = category,
-                    supporting = shown.counts[category]?.let {
-                        pluralStringResource(category.count, it, it)
-                    },
-                    index = index,
-                    count = shown.categories.size,
-                    onClick = { onCategoryClick(category) },
-                )
+        groupedCategories(shown.categories).forEach { categories ->
+            segmentedGroup(key = categories.first().group.name) {
+                categories.forEachIndexed { index, category ->
+                    CategoryItem(
+                        category = category,
+                        supporting = shown.counts[category]?.let {
+                            pluralStringResource(category.count, it, it)
+                        },
+                        index = index,
+                        count = categories.size,
+                        onClick = { onCategoryClick(category) },
+                    )
+                }
             }
         }
     }

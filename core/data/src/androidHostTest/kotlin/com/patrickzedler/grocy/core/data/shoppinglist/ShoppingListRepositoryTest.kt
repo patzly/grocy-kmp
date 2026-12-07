@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.data.shoppinglist
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
+import com.patrickzedler.grocy.core.model.notifications.ShoppingListChanges
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListCount
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
@@ -546,5 +547,227 @@ class ShoppingListRepositoryTest {
 
         assertEquals(before, repository.lists.first().first().description)
         assertEquals(emptyMap(), repository.notesSyncStates.first())
+    }
+
+    private fun addProductRequests() =
+        server.requestsTo("/api/stock/shoppinglist/add-product", HttpMethod.Post)
+            .map { (it.body as TextContent).text }
+
+    private fun createRequests() =
+        server.requestsTo("/api/objects/shopping_list", HttpMethod.Post)
+            .map { (it.body as TextContent).text }
+
+    private fun respondToCreatedItems() {
+        server.respond(
+            "/api/objects/shopping_list",
+            body = """{"created_object_id":${MasterDataJson.CREATED_ID}}""",
+            method = HttpMethod.Post,
+        )
+    }
+
+    private val note = ShoppingListItem(0, 1, null, "Nails", 1.0, null, false)
+
+    @Test
+    fun productAddedOfflineIsOnTheListAtOnceAndQueued() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+
+        repository.addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+
+        val added = repository.items.first().single { it.id < 0 }
+        assertEquals(1, added.productId)
+        assertEquals(6.0, added.amount)
+        assertEquals(mapOf(added.id to SyncState.FAILED), repository.syncStates.first())
+    }
+
+    @Test
+    fun productAddedOfflineIsAddedOnceOnlineSoGrocyAddsTheAmount() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+        repository.addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.refresh()
+
+        assertEquals(1, addProductRequests().size)
+        assertTrue(""""product_amount":6.0""" in addProductRequests().single())
+        assertTrue(repository.items.first().none { it.id < 0 })
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun itemCreatedOfflineGetsANegativeIdAndIsCreatedOnceOnline() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        respondToCreatedItems()
+        server.unreachable = true
+
+        val id = repository.saveItem(note, userfields = emptyMap())
+        server.unreachable = false
+        server.requests.clear()
+        repository.refresh()
+
+        assertTrue(id < 0)
+        assertEquals(1, createRequests().size)
+        assertTrue(""""note":"Nails"""" in createRequests().single())
+    }
+
+    @Test
+    fun itemsAddedOfflineAreAddedInTheirOrder() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        respondToCreatedItems()
+        server.unreachable = true
+        repository.saveItem(note, userfields = emptyMap())
+        repository.saveItem(note.copy(note = "Screws"), userfields = emptyMap())
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.refresh()
+
+        assertEquals(2, createRequests().size)
+        assertTrue("Nails" in createRequests()[0])
+        assertTrue("Screws" in createRequests()[1])
+    }
+
+    @Test
+    fun itemAddedOfflineIsChangedInTheQueue() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        respondToCreatedItems()
+        server.unreachable = true
+        val id = repository.saveItem(note, userfields = emptyMap())
+
+        repository.saveItem(note.copy(id = id, note = "Screws"), userfields = emptyMap())
+        assertEquals("Screws", repository.items.first().single { it.id == id }.note)
+        server.unreachable = false
+        server.requests.clear()
+        repository.refresh()
+
+        assertEquals(1, createRequests().size)
+        assertTrue("Screws" in createRequests().single())
+    }
+
+    @Test
+    fun checkOffOfAnItemAddedOfflineIsSentOnceItIsAdded() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        respondToCreatedItems()
+        server.unreachable = true
+        val id = repository.saveItem(note, userfields = emptyMap())
+
+        repository.setDone(id, done = true)
+        assertTrue(repository.items.first().single { it.id == id }.done)
+        server.unreachable = false
+        server.requests.clear()
+        repository.refresh()
+
+        assertEquals(1, createRequests().size)
+        assertEquals(listOf("""{"done":1}"""), doneRequests(MasterDataJson.CREATED_ID))
+    }
+
+    @Test
+    fun deletingAnItemAddedOfflineWorksOfflineAndNothingIsSent() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+        val id = repository.saveItem(note, userfields = emptyMap())
+
+        repository.deleteItem(id)
+        server.unreachable = false
+        server.requests.clear()
+        repository.refresh()
+
+        assertTrue(repository.items.first().none { it.id == id })
+        assertTrue(createRequests().isEmpty())
+    }
+
+    @Test
+    fun anAdditionGrocyRefusesIsDropped() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+        repository.addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+        server.unreachable = false
+        server.respond(
+            "/api/stock/shoppinglist/add-product",
+            status = HttpStatusCode.BadRequest,
+            body = """{"error_message":"Product does not exist"}""",
+            method = HttpMethod.Post,
+        )
+
+        repository.refresh()
+
+        assertTrue(repository.items.first().none { it.id < 0 })
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun aServerErrorKeepsTheAdditionQueued() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+        repository.addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+        server.unreachable = false
+        server.respond(
+            "/api/stock/shoppinglist/add-product",
+            status = HttpStatusCode.InternalServerError,
+            method = HttpMethod.Post,
+        )
+
+        assertFailsWith<GrocyApiException> { repository.refresh() }
+
+        assertEquals(1, repository.items.first().count { it.id < 0 })
+    }
+
+    @Test
+    fun discardingAListsChangesForgetsTheItemsAddedOffline() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        server.unreachable = true
+        repository.saveItem(note, userfields = emptyMap())
+
+        repository.discardPendingDone(listId = 1)
+
+        assertTrue(repository.items.first().none { it.id < 0 })
+        assertEquals(emptyMap(), repository.syncStates.first())
+    }
+
+    @Test
+    fun itemsAddedOfflineGetIdsOfTheirOwn() = runTest(dispatcher) {
+        val repository = repository()
+        server.unreachable = true
+
+        val first = repository.saveItem(note, userfields = emptyMap())
+        val second = repository.saveItem(note, userfields = emptyMap())
+
+        assertEquals(-1, first)
+        assertEquals(-2, second)
+    }
+
+    @Test
+    fun anItemAddedByThisDeviceIsNoChangeOfOthersOnceSent() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        var announced: ShoppingListChanges? = null
+        repository.onRemoteChanges = { announced = it }
+        respondToCreatedItems()
+        server.unreachable = true
+        repository.saveItem(note, userfields = emptyMap())
+        // The download after sending has the created item
+        server.respond(
+            "/api/objects/shopping_list",
+            body = MasterDataJson.SHOPPING_LIST_ITEMS.removeSuffix("]") +
+                """,{"id":${MasterDataJson.CREATED_ID},"shopping_list_id":1,""" +
+                """"note":"Nails","amount":"1","done":0}]""",
+        )
+        server.unreachable = false
+
+        repository.refresh()
+
+        assertEquals(null, announced?.added?.takeIf { it.isNotEmpty() })
     }
 }

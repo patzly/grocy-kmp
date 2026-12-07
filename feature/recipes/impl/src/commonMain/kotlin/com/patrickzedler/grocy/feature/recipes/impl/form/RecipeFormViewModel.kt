@@ -2,12 +2,6 @@ package com.patrickzedler.grocy.feature.recipes.impl.form
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import com.patrickzedler.grocy.core.forms.ObjectFormLoad
-import com.patrickzedler.grocy.core.model.recipes.ImportTexts
-import com.patrickzedler.grocy.core.model.recipes.importedPreparation
-import com.patrickzedler.grocy.core.network.RecipeImportApi
-import com.patrickzedler.grocy.core.network.RecipeImportException
-import io.ktor.http.Url
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +15,9 @@ import com.patrickzedler.grocy.core.data.settings.ScannerFormsRepository
 import com.patrickzedler.grocy.core.forms.AmountUnit
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.FieldError
-import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
+import com.patrickzedler.grocy.core.forms.ObjectField
+import com.patrickzedler.grocy.core.forms.ObjectFormLoad
 import com.patrickzedler.grocy.core.forms.ObjectFormViewModel
 import com.patrickzedler.grocy.core.forms.ScannerFieldState
 import com.patrickzedler.grocy.core.forms.UnknownProductFlow
@@ -35,15 +30,20 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
+import com.patrickzedler.grocy.core.model.recipes.ImportTexts
 import com.patrickzedler.grocy.core.model.recipes.Recipe
-import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.model.recipes.RecipeIngredient
 import com.patrickzedler.grocy.core.model.recipes.RecipeNesting
+import com.patrickzedler.grocy.core.model.recipes.importedPreparation
+import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
-import com.patrickzedler.grocy.core.productcard.productIdForCode
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
+import com.patrickzedler.grocy.core.network.RecipeImportApi
+import com.patrickzedler.grocy.core.network.RecipeImportException
+import com.patrickzedler.grocy.core.productcard.productIdForCode
+import io.ktor.http.Url
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -718,7 +718,7 @@ internal class RecipeFormViewModel(
                     val unit = ingredient.quId?.let { unitsById[it] }
                     val amount = ingredient.variableAmount ?: listOfNotNull(
                         shown.amount,
-                        unit?.nameFor(parseDecimal(shown.amount) ?: 1.0, language),
+                        unit?.nameFor(parseNumberInput(shown.amount) ?: 1.0, language),
                     ).joinToString(" ")
                     IngredientItem(
                         id = ingredient.id,

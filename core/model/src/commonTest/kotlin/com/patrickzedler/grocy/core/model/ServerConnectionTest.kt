@@ -15,6 +15,18 @@ class ServerConnectionTest {
     }
 
     @Test
+    fun cookiesOfABrowserLoginAreMaskedInToString() {
+        val text = ServerConnection.ApiKey(
+            serverUrl = "https://grocy.example.com",
+            apiKey = "key",
+            proxyCookies = "authelia_session=secret-session",
+        ).toString()
+
+        assertFalse("secret-session" in text)
+        assertContains(text, "proxyCookies=***")
+    }
+
+    @Test
     fun homeAssistantSecretsAreMaskedInToString() {
         val text = ServerConnection.HomeAssistant(
             serverUrl = "https://ha.example.com",

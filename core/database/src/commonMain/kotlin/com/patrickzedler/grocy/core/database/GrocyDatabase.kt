@@ -39,6 +39,7 @@ import androidx.room3.RoomDatabaseConstructor
         ShoppingListItemEntity::class,
         PendingShoppingListDoneEntity::class,
         PendingShoppingListNotesEntity::class,
+        PendingShoppingListAdditionEntity::class,
         RecipeEntity::class,
         RecipeFulfillmentEntity::class,
         RecipeIngredientEntity::class,
@@ -64,7 +65,7 @@ import androidx.room3.RoomDatabaseConstructor
         PendingExecutionUndoEntity::class,
         DiscardedExecutionEntity::class,
     ],
-    version = 15,
+    version = 16,
     autoMigrations = [
         // 2 adds product_thumbnails
         AutoMigration(from = 1, to = 2),
@@ -100,6 +101,8 @@ import androidx.room3.RoomDatabaseConstructor
         // sent yet, the executions discarded because someone else tracked them meanwhile and
         // what queued check offs and notes were before, so discarding them brings that back
         AutoMigration(from = 14, to = 15),
+        // 16 adds the items put on shopping lists offline and not sent yet
+        AutoMigration(from = 15, to = 16),
     ],
 )
 @ConstructedBy(GrocyDatabaseConstructor::class)

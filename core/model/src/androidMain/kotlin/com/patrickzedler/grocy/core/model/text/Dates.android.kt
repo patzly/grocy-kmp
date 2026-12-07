@@ -14,7 +14,8 @@ import java.util.Date
 import java.util.TimeZone
 import kotlin.math.abs
 
-// Locale.getDefault() is the app language (AndroidAppLanguageStore sets it), ICU follows it
+// Locale.getDefault() is the app language (AndroidAppLanguageStore sets it); dates follow it with
+// the device's region (regionalDateLocale), relative times and durations only need the language
 
 actual fun todayEpochDay(): Long {
     val now = System.currentTimeMillis()
@@ -27,10 +28,10 @@ actual fun localNowMillis(): Long {
 }
 
 actual fun formatDate(epochDay: Long): String =
-    DateFormat.getDateInstance(DateFormat.MEDIUM)
+    DateFormat.getDateInstance(DateFormat.MEDIUM, regionalDateLocale())
         // The day itself, not its midnight in another time zone
         .apply { timeZone = TimeZone.getTimeZone("UTC") }
-        .format(Date(epochDay * MILLIS_PER_DAY))
+        .format(utcDate(epochDay))
 
 actual fun formatWeekday(epochDay: Long): String = skeletonFormat("EEEE").format(utcDate(epochDay))
 
@@ -45,7 +46,7 @@ actual fun formatMonthYearShort(epochDay: Long): String =
 
 actual fun formatDayRange(start: Long, end: Long): String {
     val interval = DateInterval(localNoonMillis(start), localNoonMillis(end))
-    return DateIntervalFormat.getInstance("MMMd", ULocale.getDefault())
+    return DateIntervalFormat.getInstance("MMMd", dateLocale())
         .format(interval, StringBuffer(), FieldPosition(0))
         .toString()
 }
@@ -56,25 +57,30 @@ actual fun formatDayAndMonth(epochDay: Long): String =
 actual fun formatDateRange(start: Long, end: Long): String {
     // The format follows the device's time zone, noon keeps every day itself
     val interval = DateInterval(localNoonMillis(start), localNoonMillis(end))
-    return DateIntervalFormat.getInstance("yMMMd", ULocale.getDefault())
+    return DateIntervalFormat.getInstance("yMMMd", dateLocale())
         .format(interval, StringBuffer(), FieldPosition(0))
         .toString()
 }
 
 actual fun formatMonthRange(start: Long, end: Long): String {
     val interval = DateInterval(localNoonMillis(start), localNoonMillis(end))
-    return DateIntervalFormat.getInstance("yMMM", ULocale.getDefault())
+    return DateIntervalFormat.getInstance("yMMM", dateLocale())
         .format(interval, StringBuffer(), FieldPosition(0))
         .toString()
 }
 
-actual fun localeFirstDayOfWeek(): Int =
-    Calendar.getInstance(ULocale.getDefault()).firstDayOfWeek - Calendar.SUNDAY
+actual fun localeFirstDayOfWeek(): Int {
+    val locale = regionalDateLocale()
+    return preferredFirstDayOfWeek(locale)
+        ?: (Calendar.getInstance(ULocale.forLocale(locale)).firstDayOfWeek - Calendar.SUNDAY)
+}
 
 // The day itself, not its midnight in another time zone
 private fun skeletonFormat(skeleton: String): android.icu.text.DateFormat =
-    android.icu.text.DateFormat.getInstanceForSkeleton(skeleton, ULocale.getDefault())
+    android.icu.text.DateFormat.getInstanceForSkeleton(skeleton, dateLocale())
         .apply { timeZone = android.icu.util.TimeZone.getTimeZone("UTC") }
+
+private fun dateLocale(): ULocale = ULocale.forLocale(regionalDateLocale())
 
 private fun utcDate(epochDay: Long) = Date(epochDay * MILLIS_PER_DAY)
 

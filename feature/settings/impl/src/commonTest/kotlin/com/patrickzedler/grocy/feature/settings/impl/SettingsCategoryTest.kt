@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.feature.settings.impl
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.shopping_list_list
 import com.patrickzedler.grocy.core.resources.shopping_mode_settings
+import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.GeneralSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsPage
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsPageRoute
@@ -54,6 +55,11 @@ class SettingsCategoryTest {
             SettingsCategory.SHOPPING_LIST,
             settingsCategoryOf(ShoppingModeSettingsRoute()),
         )
+    }
+
+    @Test
+    fun backupPageMarksNoCategory() {
+        assertNull(settingsCategoryOf(BackupSettingsRoute))
     }
 
     @Test

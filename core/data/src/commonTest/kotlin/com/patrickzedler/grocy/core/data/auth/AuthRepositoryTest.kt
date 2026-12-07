@@ -9,7 +9,9 @@ import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 
@@ -56,6 +58,31 @@ class AuthRepositoryTest {
     }
 
     @Test
+    fun aRequestThatGetsAnswerPassesTheProxy() = runTest {
+        assertTrue(repository.passesProxy(connection))
+    }
+
+    @Test
+    fun aRequestSentToTheProxysLoginPageDoesNotPass() = runTest {
+        server.respond(FakeGrocyServer.SYSTEM_INFO_PATH, status = HttpStatusCode.Unauthorized)
+
+        assertFalse(repository.passesProxy(connection))
+    }
+
+    @Test
+    fun renewedBrowserLoginKeepsTheDataAndTheSession() = runTest {
+        repository.saveLogin(connection.copy(proxyCookies = "session=old"))
+        val clearsBefore = localDataClears
+
+        repository.renewProxyLogin("session=new")
+
+        val renewed = connection.copy(proxyCookies = "session=new")
+        assertEquals(renewed, credentialStore.connection.value)
+        assertEquals(listOf(renewed), repository.sessions.first().map { it.connection })
+        assertEquals(clearsBefore, localDataClears)
+    }
+
+    @Test
     fun verifyDoesNotLogIn() = runTest {
         repository.verify(connection)
 
@@ -68,6 +95,19 @@ class AuthRepositoryTest {
 
         assertFailsWith<GrocyApiException.NotGrocyServer> { repository.verify(connection) }
         assertEquals(listOf(FakeGrocyServer.SYSTEM_INFO_PATH), server.requestedPaths)
+    }
+
+    @Test
+    fun verifyStopsAtAGrocyVersionOlderThanSupported() = runTest {
+        server.respond(
+            FakeGrocyServer.SYSTEM_INFO_PATH,
+            body = """{"grocy_version":{"Version":"3.3.2","ReleaseDate":"2022-11-12"}}""",
+        )
+
+        val error = assertFailsWith<GrocyApiException.UnsupportedVersion> {
+            repository.verify(connection)
+        }
+        assertEquals("3.3.2", error.version)
     }
 
     @Test

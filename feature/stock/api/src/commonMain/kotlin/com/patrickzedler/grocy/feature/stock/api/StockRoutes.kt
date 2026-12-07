@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Route
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
@@ -62,6 +63,7 @@ data class PurchaseRoute(
     val shoppingListCount: Int? = null,
     val shoppingListQueue: List<Int> = emptyList(),
     override val opensScanner: Boolean = false,
+    @Transient override val barcode: String? = null,
 ) : BookingRoute
 
 /** Grocy's "Consume"; [locationId] and [stockId] preselect a location and a stock entry. */
@@ -72,6 +74,7 @@ data class ConsumeRoute(
     val locationId: Int? = null,
     val stockId: String? = null,
     override val opensScanner: Boolean = false,
+    @Transient override val barcode: String? = null,
 ) : BookingRoute
 
 /** Grocy's "Transfer"; [locationId] and [stockId] preselect the source and a stock entry. */
@@ -82,6 +85,7 @@ data class TransferRoute(
     val locationId: Int? = null,
     val stockId: String? = null,
     override val opensScanner: Boolean = false,
+    @Transient override val barcode: String? = null,
 ) : BookingRoute
 
 /** Grocy's "Inventory", the product [productId] preselected if given. */
@@ -90,6 +94,7 @@ data class TransferRoute(
 data class InventoryRoute(
     val productId: Int? = null,
     override val opensScanner: Boolean = false,
+    @Transient override val barcode: String? = null,
 ) : BookingRoute
 
 /** Grocy's "Location Content Sheet": every location with the products in stock there. */
@@ -109,22 +114,49 @@ data object StockSpendingsRoute : StockPageRoute
  */
 sealed interface BookingRoute : StockPageRoute {
     val opensScanner: Boolean
+
+    /**
+     * A code scanned before the page opened (a hardware scanner's on the start screen), handled
+     * as if scanned on it. Not saved with the route nor put into the browser's address, so
+     * restoring or reloading the page never books it a second time.
+     */
+    val barcode: String?
 }
 
 /**
  * The route of Grocy's stock page of [kind], the product [productId] preselected if given;
- * [opensScanner] as for every [BookingRoute].
+ * [opensScanner] and [barcode] as for every [BookingRoute].
  */
 fun bookingRoute(
     kind: BookingKind,
     productId: Int? = null,
     opensScanner: Boolean = false,
+    barcode: String? = null,
 ): BookingRoute = when (kind) {
-    BookingKind.PURCHASE -> PurchaseRoute(productId, opensScanner = opensScanner)
-    BookingKind.CONSUME -> ConsumeRoute(productId, opensScanner = opensScanner)
-    BookingKind.TRANSFER -> TransferRoute(productId, opensScanner = opensScanner)
-    BookingKind.INVENTORY -> InventoryRoute(productId, opensScanner = opensScanner)
+    BookingKind.PURCHASE -> PurchaseRoute(
+        productId,
+        opensScanner = opensScanner,
+        barcode = barcode,
+    )
+    BookingKind.CONSUME -> ConsumeRoute(productId, opensScanner = opensScanner, barcode = barcode)
+    BookingKind.TRANSFER -> TransferRoute(
+        productId,
+        opensScanner = opensScanner,
+        barcode = barcode,
+    )
+    BookingKind.INVENTORY -> InventoryRoute(
+        productId,
+        opensScanner = opensScanner,
+        barcode = barcode,
+    )
 }
+
+/**
+ * The bookings a scanned product can go to, in the order of Grocy's scan menu: every one,
+ * transfer only with location tracking like Grocy's menu.
+ */
+fun scanBookingKinds(stockLocationTracking: Boolean): List<BookingKind> =
+    BookingKind.entries.filter { it != BookingKind.TRANSFER || stockLocationTracking }
 
 val stockRouteSerializers = SerializersModule {
     polymorphic(NavKey::class) {

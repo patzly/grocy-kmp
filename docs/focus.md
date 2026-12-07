@@ -75,10 +75,17 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
   text and goes on. Without typed text it changes nothing. A tapped suggestion goes on as well
   while the field has the focus; a choice from the arrow leaves the keyboard closed, the arrow
   exists to choose without it.
+- Rows a user adds (the login's headers for a proxy) focus their first field when added; the API
+  key goes on to them with `Next`, the last row's value submits with `Done`.
+- The browser of a login on a proxy (`BrowserLoginDialog`) leaves the focus to the login page;
+  back goes back in its history first, then closes it.
 - A product picker's value is followed by the amount. `onKeyboardNext` keeps the focus in the
   field while it has no product, because the disabled amount cannot take it.
 - A barcode reader types like a keyboard and ends with Enter: pickers that accept codes use
   `onSubmitText`, so a code works like a scanned one, in scan mode too.
+- A built-in scanner sending broadcasts (Android, `docs/architecture/scanner.md`) reaches the
+  field through `ExternalScanEffect`, which every scanner field adds with the handler of its
+  camera scanner, so its code is handled exactly like a camera scan, with the camera closed.
 - Product pickers with Grocy's "Create or assign product" ask for text no suggestion contains, also
   when the focus leaves the field (`submitsTextOnLeave`, `docs/features/master-data.md`). After
   "Cancel" the field takes the focus back with its text selected, so typing replaces it.
@@ -95,7 +102,16 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 ## Hardware keyboard, browser
 
 - Enter submits like in Grocy's forms, except where the field uses it itself: a picker takes its
-  suggestion first, Enter again submits. In multi-line fields Ctrl or Cmd with Enter submits. All
+  suggestion first, Enter again submits. A number field with a stepper (amounts) calculates what
+  was typed first (`TextItem(calculates)`, `calculate` of `core:model`): "2 × 1,5 + 3" with plus,
+  minus, times ("*", "×", "·"), divided by ("/", "÷", ":") and brackets, spaces ignored, either
+  decimal separator, becomes its result (up to 4 decimals) and the next Enter goes on; a wrong
+  calculation shows "Invalid calculation" until the text changes. The soft keyboard's action
+  does the same before going on or submitting, and so does leaving the field (without the
+  reject vibration). Saving reads a calculation still in a field as its result
+  (`parseNumberInput`, `numberInputPlaces` for the decimal places; forms and validations of
+  number input use them instead of `parseDecimal`), so "2*3" next to the save button books 6
+  instead of failing as invalid number. Nothing is calculated while typing. In multi-line fields Ctrl or Cmd with Enter submits. All
   of this comes with `RoundedTextField` inside a form.
 - A `HelpButton` shows its tooltip while it has the keyboard's focus, Escape closes it; touch
   input passes it like every button.

@@ -20,6 +20,8 @@
   <string name="split_action">Змінити поділ на %1$d відсотків</string>
   <string name="fab_menu_expanded">Розгорнуто</string>
   <string name="fab_menu_collapsed">Згорнуто</string>
+  <string name="action_expand">Розгорнути</string>
+  <string name="action_collapse">Згорнути</string>
 
   <!-- Common actions -->
   <string name="action_back">Назад</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy підключається безпосередньо до вашого сервера Grocy, Home Assistant через своє доповнення Grocy.</string>
   <string name="login_manual_group_grocy">Сервер Grocy</string>
   <string name="login_manual_group_addon">Доповнення Grocy</string>
+  <string name="login_manual_group_headers">Автентифікація на проксі</string>
+  <string name="login_manual_add_header">Додати заголовок</string>
+  <string name="login_manual_add_header_description">Для проксі перед Grocy, що вимагає власного входу, напр. Cloudflare Access. Для Basic auth напишіть користувач:пароль@ перед адресою.</string>
+  <string name="login_manual_header_name">Назва заголовка</string>
+  <string name="login_manual_header_value">Значення</string>
+  <string name="login_manual_header_remove">Вилучити заголовок</string>
+  <string name="login_browser">Увійти через браузер</string>
+  <string name="login_browser_description">Для сторінки входу проксі, наприклад Authelia або Authentik</string>
+  <string name="login_browser_done">Вхід через браузер виконано</string>
+  <string name="login_browser_done_description">Його файли cookie надсилаються з кожним запитом. Торкніться, щоб увійти знову</string>
+  <string name="login_browser_remove">Видалити вхід через браузер</string>
+  <string name="login_browser_proxy_unsupported">WebView цього пристрою не може використовувати проксі з налаштувань мережі, тому сторінку входу не можна відкрити.</string>
+  <string name="proxy_login_expired">Проксі перед Grocy вимагає нового входу, наприклад тому що попередній закінчився. Увійдіть знову через браузер, щоб застосунок дістався до Grocy.</string>
+  <string name="login_manual_header_invalid_name">Введіть назву без пробілів і спеціальних символів</string>
+  <string name="login_manual_header_reserved">Цей заголовок застосунок задає сам</string>
+  <string name="login_manual_header_duplicate">Такий заголовок уже є</string>
+  <string name="login_manual_header_invalid_value">Введіть значення без розривів рядків і символів поза ASCII</string>
   <string name="login_manual_ha_unsupported">Браузери не можуть входити через ingress Home Assistant. Призначте доповненню Grocy порт у Home Assistant у розділі «Мережа», а потім увійдіть за цією адресою як на сервер Grocy.</string>
   <string name="login_manual_use_grocy">Увійти за адресою Grocy</string>
   <string name="login_manual_connect">Підключити</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant відхилив Long-lived access token.</string>
   <string name="login_error_addon_not_found">Доповнення Grocy не знайдено в Home Assistant. Перевірте slug доповнення.</string>
   <string name="login_error_not_home_assistant">Ця адреса не належить серверу Home Assistant.</string>
+  <string name="login_error_redirected_to">Сервер перенаправляє на %1$s. Введіть натомість цю адресу.</string>
+  <string name="login_error_redirected">Сервер перенаправляє на іншу адресу. Введіть адресу, за якою Grocy відкривається в браузері.</string>
+  <string name="login_error_unsupported_version">На цьому сервері працює Grocy %1$s. Застосунку потрібен Grocy %2$s або новіший, оновіть Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Зображення з камери для сканування кодів</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">У формах на кшталт «Придбати» чи «Вжити» є сканер штрихкодів. Якщо Grocy ще не знає штрихкод, його можна прив’язати до продукту або створити новий, а відкриті бази продуктів, як-от Open Food Facts, можуть заповнити назву, зображення та інше.</string>
   <string name="help_household">Чи може вся родина користуватися Grocy разом?</string>
   <string name="help_household_answer">Так, усі підключаються до одного сервера Grocy, найкраще кожен зі своїм користувачем Grocy та API ключем. Тоді запаси, списки покупок і хатні справи в усіх однакові.</string>
+  <string name="help_sessions">Як перемикатися між обліковими записами або серверами?</string>
+  <string name="help_sessions_answer">Кожен вхід зберігається на цьому пристрої. Щоб додати ще один, виберіть «Вийти» і увійдіть з іншим обліковим записом або на інший сервер; перший вхід збережеться. На початковому екрані торкніться логотипа вгорі, щоб побачити всі сеанси й перемкнутися одним дотиком. На сенсорному екрані проведення вниз по логотипу одразу перемикає на наступний. Під час входу вони також є в розділі «Збережені сеанси».</string>
   <string name="help_problems">Де повідомити про проблему?</string>
   <string name="help_problems_answer">У розділі «Про застосунок» можна створити issue на GitHub, щоб повідомити про помилку чи запропонувати функцію, або написати розробнику електронною поштою.</string>
 
@@ -245,10 +269,13 @@
   <string name="settings_user_synced_hint">Grocy зберігає ці налаштування для вашого користувача, тому вони діють і у вебінтерфейсі Grocy, і на ваших інших пристроях</string>
   <string name="settings_network">Мережа</string>
   <string name="settings_network_proxy">Проксі</string>
+  <string name="settings_network_connection">Підключення</string>
+  <string name="settings_network_loading_timeout">Тайм-аут завантаження в секундах</string>
+  <string name="settings_network_loading_timeout_hint">Скільки застосунок чекає на сервер, перш ніж показати помилку</string>
   <string name="settings_network_tor">Використовувати Tor</string>
   <string name="settings_network_tor_hint">Потрібен Orbot</string>
-  <string name="settings_network_http_proxy">Увімкнути HTTP-проксі</string>
-  <string name="settings_network_http_proxy_hint">Налаштувати HTTP-проксі для всіх мережевих запитів</string>
+  <string name="settings_network_custom_proxy">Увімкнути проксі</string>
+  <string name="settings_network_custom_proxy_hint">Надсилає всі мережеві запити через проксі HTTP або SOCKS5</string>
   <string name="settings_network_proxy_host">Хост проксі</string>
   <string name="settings_network_proxy_port">Порт проксі</string>
   <string name="settings_network_proxy_host_invalid">Введіть ім’я хоста або IP-адресу без протоколу та порту</string>
@@ -267,8 +294,24 @@
   <string name="settings_notifications">Сповіщення</string>
   <string name="settings_backup">Резервне копіювання та відновлення</string>
   <string name="settings_backup_description">Збережіть налаштування у файл або відновіть їх</string>
+  <string name="settings_backup_save">Зберегти налаштування</string>
+  <string name="settings_backup_save_description">Зберігає налаштування цього пристрою у файл. Входи, сертифікати й сповіщення не включено.</string>
+  <string name="settings_backup_restore">Відновити налаштування</string>
+  <string name="settings_backup_restore_description">Замінює налаштування налаштуваннями зі збереженого файлу</string>
+  <string name="settings_backup_restore_title">Відновити налаштування?</string>
+  <string name="settings_backup_restore_message">Налаштування цього пристрою буде замінено налаштуваннями з файлу. Входи залишаться без змін.</string>
+  <string name="action_restore">Відновити</string>
+  <string name="action_reset">Скинути</string>
+  <string name="settings_backup_saved">Налаштування збережено</string>
+  <string name="settings_backup_save_failed">Не вдалося зберегти файл</string>
+  <string name="settings_backup_restored">Налаштування відновлено</string>
+  <string name="settings_backup_invalid">Цей файл не є резервною копією налаштувань</string>
+  <string name="settings_backup_from_newer_version">Ця резервна копія походить із новішої версії застосунку. Оновіть застосунок, щоб відновити її.</string>
   <string name="settings_reset">Скинути все</string>
   <string name="settings_reset_description">Повертає всі налаштування до значень за замовчуванням</string>
+  <string name="settings_reset_title">Скинути всі налаштування?</string>
+  <string name="settings_reset_message">Вигляд, сканер, поведінка, мережа, сповіщення та налаштування сторінок повернуться до типових на цьому пристрої. Входи, довірені сертифікати, мова та налаштування Grocy на сервері залишаться без змін.</string>
+  <string name="settings_reset_done">Налаштування скинуто</string>
   <string name="settings_server_demo">Публічний демосервер</string>
   <string name="settings_server_demo_warning">Усе, що ви тут вводите, видно всім і залишиться видимим, доки демо раз на день не скине свої зміни.</string>
   <string name="settings_server_demo_choose">Вибрати інший демосервер</string>
@@ -336,6 +379,7 @@
   <string name="data_save_failed_details">Повідомлення сервера: %1$s</string>
   <string name="data_saved">Збережено</string>
   <string name="data_number_invalid">Значення не може бути меншим за %1$s і має бути дійсним числом з не більше ніж %2$s знаками після коми</string>
+  <string name="calculation_invalid">Неправильне обчислення</string>
   <string name="data_date_invalid">Введіть дату у форматі YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Введіть дату й час у форматі YYYY-MM-DD HH:MM:SS</string>
 
@@ -442,6 +486,7 @@
   <string name="spendings_chart_description">Кругова діаграма витрат, усього %1$s</string>
   <string name="location_sheet_only_in_stock">Показувати лише продукти в наявності</string>
   <string name="stock_overview_scan">Сканувати</string>
+  <string name="scan_open_with">Відкрити з цим штрихкодом</string>
   <string name="stock_overview_not_fresh">Не свіжі</string>
   <string name="stock_overview_below_min_stock">Менше мінімальної кількості</string>
   <string name="stock_overview_in_stock">В наявності</string>
@@ -567,6 +612,16 @@
   <string name="scanner_due_dates">Терміни придатності</string>
   <string name="scanner_scan_due_dates">Сканувати терміни придатності</string>
   <string name="scanner_scan_due_dates_description">Зчитує за допомогою ML Kit дату, надруковану на упаковці</string>
+  <string name="scanner_camera">Камера</string>
+  <string name="scanner_front_camera">Фронтальна камера</string>
+  <string name="scanner_front_camera_description">Сканує камерою з боку екрана, наприклад планшета на стіні</string>
+  <string name="scanner_sound">Звук під час сканування</string>
+  <string name="scanner_sound_description">Подає сигнал, коли код розпізнано</string>
+  <string name="scanner_hardware">Апаратний сканер</string>
+  <string name="scanner_hardware_builtin">Вбудований сканер</string>
+  <string name="scanner_hardware_builtin_description">Приймає коди сканера пристрою. Zebra і Honeywell налаштовуються автоматично, інші пристрої мають надсилати broadcast із дією та extra нижче</string>
+  <string name="scanner_hardware_action">Дія broadcast</string>
+  <string name="scanner_hardware_extra">Extra з кодом</string>
   <string name="action_scan_due_date">Сканувати термін придатності</string>
   <string name="due_date_scan_hint">Наведіть камеру на надруковану дату</string>
   <string name="due_date_scan_choose">Яку дату мається на увазі?</string>
@@ -629,10 +684,12 @@
   <string name="product_picture">Зображення</string>
   <string name="product_picture_none">Зображення недоступне</string>
   <string name="product_picture_choose">Вибрати зображення</string>
+  <string name="product_picture_take">Зробити фото</string>
   <string name="product_picture_delete">Видалити зображення</string>
   <string name="product_picture_will_delete">Поточне зображення буде видалено при збереженні</string>
   <string name="product_picture_will_upload">Нове зображення буде завантажено під час збереження</string>
   <string name="product_picture_load_failed">Не вдалося завантажити зображення</string>
+  <string name="product_picture_camera_denied">Доступ до камери заборонено. Дозвольте його в налаштуваннях застосунку.</string>
   <string name="product_save_hint">Збережіть, щоб додати штрихкоди та конверсії одиниць виміру</string>
   <string name="log_empty">Помилок не зареєстровано</string>
   <string name="log_report_crash">Якщо застосунок аварійно завершив роботу або щось пішло не так, скопіюйте журнал і надішліть його разом із відгуком, щоб помилку можна було виправити.</string>
@@ -1040,6 +1097,7 @@
   <string name="booking_moved_to">Переміщено у %1$s</string>
   <string name="booking_transferred">Переміщено %1$s %2$s з %3$s до %4$s</string>
   <string name="booking_inventoried">Тепер у наявності %2$s%1$s</string>
+  <string name="booking_stock_amount">Кількість в запасах: %1$s</string>
   <string name="booking_undone">Танзакцію успішно скасовано</string>
   <string name="booking_due_earlier">Термін придатності раніший, ніж у вже наявних запасів</string>
   <string name="booking_frozen">Заморожене</string>
@@ -1065,6 +1123,8 @@
   <string name="shopping_mode_sync_interval">Інтервал синхронізації в секундах</string>
   <string name="shopping_mode_keep_screen_on">Не вимикати екран</string>
   <string name="shopping_mode_keep_screen_on_hint">У режимі покупок</string>
+  <string name="shopping_mode_show_when_locked">Показувати на екрані блокування</string>
+  <string name="shopping_mode_show_when_locked_hint">Відкривається без розблокування, решта застосунку залишається заблокованою</string>
   <string name="shopping_mode_done_last">Показувати позначені елементи внизу</string>
   <string name="shopping_list_add_missing">Додати продукти, кількість яких в наявності недостатня</string>
   <string name="shopping_list_add_overdue_expired">Додати зіпсовані/прострочені продукти</string>
@@ -1575,6 +1635,8 @@
   <string name="behavior_date_order_automatic">Як у мові (%1$s)</string>
   <string name="behavior_barcode_amount">Використовувати кількість під час створення штрихкоду</string>
   <string name="behavior_barcode_amount_hint">Під час створення товару в межах покупки введена кількість використовується для створення штрихкоду</string>
+  <string name="behavior_brand_in_name">Бренд у назві продукту</string>
+  <string name="behavior_brand_in_name_hint">Додає бренд перед назвою продукту, заповненого з бази даних, наприклад «Barilla Spaghetti»</string>
   <string name="product_facts_look_up">Знайти штрихкод</string>
   <string name="product_facts_look_up_action">Знайти</string>
   <string name="product_facts_look_up_hint">Заповнює форму з баз даних товарів</string>
@@ -1762,4 +1824,5 @@
   <string name="notifications_shopping_hint">Grocy не може сам сповістити застосунок, тому застосунок регулярно перевіряє зміни. Сповіщення може надійти за кілька хвилин.</string>
   <string name="notifications_shopping_added">Додано: %1$s</string>
   <string name="notifications_shopping_checked_off">Відмічено: %1$s</string>
+  <string name="settings_server_grocy_newer">Новіша за версії Grocy, відомі цьому застосунку. Якщо щось не працює, повідомте про це.</string>
 </resources>

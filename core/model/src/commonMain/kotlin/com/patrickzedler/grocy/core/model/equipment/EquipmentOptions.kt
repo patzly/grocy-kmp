@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.model.equipment
 
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import kotlinx.serialization.Serializable
 
 /** The columns of Grocy's equipment table besides the name. */
 enum class EquipmentField {
@@ -18,6 +19,7 @@ enum class EquipmentGrouping { NONE }
  * How the user set up the equipment list, kept across app starts like Grocy keeps its table
  * options. The defaults are Grocy's: every column shown, not grouped, by name.
  */
+@Serializable
 data class EquipmentOptions(
     val fields: Set<EquipmentField> = EquipmentField.entries.toSet(),
     val ascending: Boolean = true,

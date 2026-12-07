@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.chores
 
+import kotlinx.serialization.Serializable
+
 /** The columns of Grocy's chores journal besides the chore, in its order. */
 enum class ChoresJournalField {
     TRACKED_TIME,
@@ -30,6 +32,7 @@ enum class ChoresJournalGrouping { NONE, CHORE, DONE_BY }
  * options. The defaults are Grocy's: every column but "Time of tracking", not grouped, newest
  * tracked time first.
  */
+@Serializable
 data class ChoresJournalOptions(
     val fields: Set<ChoresJournalField> =
         ChoresJournalField.entries.toSet() - ChoresJournalField.TIME_OF_TRACKING,

@@ -19,6 +19,8 @@ kotlin {
         androidMain.dependencies {
             // The photo picker of rememberImagePicker
             implementation(libs.androidx.activity.compose)
+            // The proxy of the browser login's WebView, the same as the app's requests take
+            implementation(libs.androidx.webkit)
         }
     }
 }

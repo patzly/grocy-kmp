@@ -1,6 +1,9 @@
 package com.patrickzedler.grocy.core.model
 
+import kotlinx.serialization.Serializable
+
 /** How the app looks, chosen in the general settings. */
+@Serializable
 data class AppearanceSettings(
     val theme: AppTheme = AppTheme.SYSTEM,
     val color: AppColor = AppColor.STATIC,

@@ -95,6 +95,16 @@ class ScannerFieldStateTest {
     }
 
     @Test
+    fun hardwareScanWithTheCameraClosedLeavesItClosedAndRemembered() {
+        val state = state()
+
+        state.onScanned(staysOpen = true)
+
+        assertFalse(state.isOpen)
+        assertTrue(remembered.isEmpty())
+    }
+
+    @Test
     fun tappingIntoTheFieldWhileScanningSwitchesToTyping() {
         val state = state(rememberedOpen = true)
 

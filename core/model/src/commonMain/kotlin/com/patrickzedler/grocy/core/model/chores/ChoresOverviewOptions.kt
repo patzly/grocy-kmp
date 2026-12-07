@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.model.chores
 
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import kotlinx.serialization.Serializable
 
 /** The columns of Grocy's chores overview besides the chore, in its order. */
 enum class ChoresOverviewField {
@@ -22,6 +23,7 @@ enum class ChoresOverviewGrouping { NONE, ASSIGNED_TO }
  * How the user set up the chores overview, kept across app starts like Grocy keeps its table
  * options. The defaults are Grocy's: every column shown, not grouped, by next estimated tracking.
  */
+@Serializable
 data class ChoresOverviewOptions(
     val fields: Set<ChoresOverviewField> = ChoresOverviewField.entries.toSet(),
     val grouping: ChoresOverviewGrouping = ChoresOverviewGrouping.NONE,

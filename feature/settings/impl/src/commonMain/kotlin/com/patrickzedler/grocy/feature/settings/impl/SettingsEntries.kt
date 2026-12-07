@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.patrickzedler.grocy.core.data.settings.SettingsBackup
 import com.patrickzedler.grocy.core.design.component.DetailPlaceholder
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.navigation.DetailRoute
@@ -15,6 +16,7 @@ import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_settings
 import com.patrickzedler.grocy.core.resources.settings_select_hint
+import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.BehaviorSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.CertificateSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.GeneralSettingsRoute
@@ -30,6 +32,8 @@ import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.ShoppingModeSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.StockSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.UserSettingsRoute
+import com.patrickzedler.grocy.feature.settings.impl.backup.BackupSettingsScreen
+import com.patrickzedler.grocy.feature.settings.impl.backup.BackupSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.behavior.BehaviorSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesScreen
@@ -49,6 +53,7 @@ import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationS
 import com.patrickzedler.grocy.feature.settings.impl.notifications.NotificationSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.pending.PendingScreen
 import com.patrickzedler.grocy.feature.settings.impl.pending.PendingViewModel
+import com.patrickzedler.grocy.feature.settings.impl.reset.ResetSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsScreen
 import com.patrickzedler.grocy.feature.settings.impl.scanner.ScannerSettingsViewModel
 import com.patrickzedler.grocy.feature.settings.impl.server.ServerSettingsScreen
@@ -84,10 +89,21 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             menuActions = menuActions,
             isBesideDetail = showsDetailBesideList(),
             shownCategory = settingsCategoryOf(navigator.currentRoute),
+            isBackupShown = navigator.currentRoute == BackupSettingsRoute,
             onBackClick = { navigator.goBack(from = route) },
             onCategoryClick = { category -> navigator.openDetail(category.route) },
-            onBackupClick = {},
-            onResetClick = {},
+            onBackupClick = { navigator.openDetail(BackupSettingsRoute) },
+            resetViewModel = viewModel {
+                ResetSettingsViewModel(
+                    reset = {
+                        SettingsBackup(dependencies.settingsStore).reset()
+                        dependencies.notificationRepository.reset()
+                        dependencies.shoppingListNotifications.reset()
+                    },
+                    restartRequired = { isNetworkRestartRequired(dependencies) },
+                )
+            },
+            onRestart = dependencies::restartApp,
         )
     }
 
@@ -286,6 +302,22 @@ fun EntryProviderScope<NavKey>.settingsEntries(
         )
     }
 
+    entry<BackupSettingsRoute>(metadata = detailPaneMetadata(SettingsRoute)) {
+        BackupSettingsScreen(
+            viewModel = viewModel {
+                BackupSettingsViewModel(
+                    backup = SettingsBackup(dependencies.settingsStore),
+                    restartRequired = { isNetworkRestartRequired(dependencies) },
+                )
+            },
+            menuViewModel = settingsMenuViewModel(dependencies),
+            menuActions = menuActions,
+            onBackClick = navigator::goBack,
+            onRestart = dependencies::restartApp,
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+        )
+    }
+
     entry<PendingRoute> {
         PendingScreen(
             viewModel = viewModel { PendingViewModel(dependencies.pendingRepository) },
@@ -343,3 +375,8 @@ private fun certificatesViewModel(dependencies: SettingsDependencies): Certifica
 
 private fun SettingsDependencies.demoServerSwitcher() =
     DemoServerSwitcher(authRepository, serverRepository)
+
+/** Whether the stored network settings differ from those this process started with. */
+private fun isNetworkRestartRequired(dependencies: SettingsDependencies): Boolean =
+    dependencies.networkSettings.settings.value
+        ?.let(dependencies.networkSettings::restartRequired) == true

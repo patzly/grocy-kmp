@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.productfacts
 
 import com.patrickzedler.grocy.core.model.ProductFactsSource
 import com.patrickzedler.grocy.core.model.productfacts.ProductFacts
+import com.patrickzedler.grocy.core.model.productfacts.withBrandInName
 import com.patrickzedler.grocy.core.network.ProductFactsApi
 import com.patrickzedler.grocy.core.network.ProductFactsException
 
@@ -18,9 +19,11 @@ sealed interface ProductFactsResult {
 /**
  * Asks the open product databases the user turned on about a barcode, one after the other until
  * one knows it. [enabledSources] are empty by default: nothing leaves the device before that.
+ * [brandInName] puts the brand before the name of what was found.
  */
 class ProductFactsRepository(
     private val api: ProductFactsApi,
+    private val brandInName: () -> Boolean = { false },
     private val enabledSources: () -> Set<ProductFactsSource>,
 ) {
 
@@ -35,7 +38,11 @@ class ProductFactsRepository(
         for (source in ProductFactsSource.entries.filter { it in enabledSources() }) {
             try {
                 val facts = api.product(source, code, language)
-                if (facts != null) return ProductFactsResult.Found(facts)
+                if (facts != null) {
+                    return ProductFactsResult.Found(
+                        if (brandInName()) facts.withBrandInName() else facts,
+                    )
+                }
             } catch (_: ProductFactsException) {
                 failed = true
             }

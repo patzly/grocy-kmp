@@ -11,7 +11,6 @@ import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConvers
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.server.ServerConfig
-import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
@@ -207,6 +206,12 @@ class StockOverviewListTest {
     fun searchFindsTextsAndCompleteBarcodes() {
         assertEquals(setOf("Milk", "Cheese"), build(query = "dairy").names().toSet())
         assertEquals(listOf("Eggs"), build(query = "4001").names())
+    }
+
+    @Test
+    fun searchFindsTheProductOfAScannedGrocycode() {
+        assertEquals(listOf("Eggs"), build(query = "grcy:p:3").names())
+        assertEquals(listOf("Eggs"), build(query = " grcy:p:3:x6721c9a2b ").names())
     }
 
     @Test
@@ -489,19 +494,38 @@ class StockOverviewListTest {
     }
 
     @Test
-    fun theScanMenuOffersEveryBookingInGrocysOrder() {
-        val kinds = scanBookingKinds(ServerConfig(stockLocationTracking = true))
-
-        assertEquals(BookingKind.entries, kinds)
-    }
-
-    @Test
-    fun theScanMenuHasNoTransferWithoutLocations() {
-        val kinds = scanBookingKinds(ServerConfig(stockLocationTracking = false))
-
-        assertEquals(
-            listOf(BookingKind.PURCHASE, BookingKind.CONSUME, BookingKind.INVENTORY),
-            kinds,
+    fun productReferringToDeletedMasterDataStillShowsInEveryGroupingAndSort() {
+        // Grocy lets the location, group, unit, store and parent of a product be deleted
+        val orphan = Product(
+            id = 9,
+            name = "Orphan",
+            productGroupId = 77,
+            locationId = 77,
+            storeId = 77,
+            parentProductId = 77,
+            quIdStock = 77,
+            quIdConsume = 77,
+            quIdPrice = 77,
+            quIdPurchase = 77,
         )
+        val data = data.copy(
+            products = data.products + orphan,
+            stock = data.stock + StockAmount(9, 1.0, 1.0, value = 1.0),
+            stockLocations = data.stockLocations + StockLocationAmount(9, 77, 1.0),
+        )
+        val shown = StockOverviewField.entries
+
+        StockOverviewGrouping.entries.forEach { grouping ->
+            shown.forEach { field ->
+                val list = build(
+                    filter = StockOverviewFilter(),
+                    sort = StockOverviewSort(field),
+                    grouping = grouping,
+                    data = data,
+                )
+
+                assertTrue("Orphan" in list.names(), "$grouping, $field")
+            }
+        }
     }
 }

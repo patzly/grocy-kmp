@@ -25,6 +25,7 @@ import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.recipes.RecipesOptions
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
@@ -70,6 +71,14 @@ class AndroidSettingsStore(
 
     override suspend fun setScanDueDates(scanDueDates: Boolean) {
         dataStore.edit { it[SCAN_DUE_DATES] = scanDueDates }
+    }
+
+    override val scannerOptions: Flow<ScannerOptions> = preferences
+        .map { scannerOptionsOf(it[SCANNER_OPTIONS]) }
+        .distinctUntilChanged()
+
+    override suspend fun setScannerOptions(options: ScannerOptions) {
+        dataStore.edit { it[SCANNER_OPTIONS] = options.stored() }
     }
 
     override val appearance: Flow<AppearanceSettings> = preferences
@@ -124,6 +133,7 @@ class AndroidSettingsStore(
                 dateKeyboard = it[BEHAVIOR_DATE_KEYBOARD],
                 dateInputOrder = it[BEHAVIOR_DATE_ORDER],
                 barcodeUsesAmount = it[BEHAVIOR_BARCODE_AMOUNT],
+                brandInProductName = it[BEHAVIOR_BRAND_IN_NAME],
             )
         }
         .distinctUntilChanged()
@@ -135,6 +145,7 @@ class AndroidSettingsStore(
             it[BEHAVIOR_DATE_KEYBOARD] = settings.dateKeyboard
             it[BEHAVIOR_DATE_ORDER] = settings.dateInputOrder.name
             it[BEHAVIOR_BARCODE_AMOUNT] = settings.barcodeUsesAmount
+            it[BEHAVIOR_BRAND_IN_NAME] = settings.brandInProductName
         }
     }
 
@@ -146,6 +157,7 @@ class AndroidSettingsStore(
                 keepScreenOn = it[SHOPPING_MODE_KEEP_SCREEN_ON],
                 doneItemsLast = it[SHOPPING_MODE_DONE_LAST],
                 unknownProductAsNote = it[SHOPPING_LIST_UNKNOWN_AS_NOTE],
+                showWhenLocked = it[SHOPPING_MODE_SHOW_WHEN_LOCKED],
             )
         }
         .distinctUntilChanged()
@@ -157,6 +169,7 @@ class AndroidSettingsStore(
             it[SHOPPING_MODE_KEEP_SCREEN_ON] = settings.keepScreenOn
             it[SHOPPING_MODE_DONE_LAST] = settings.doneItemsLast
             it[SHOPPING_LIST_UNKNOWN_AS_NOTE] = settings.unknownProductAsNote
+            it[SHOPPING_MODE_SHOW_WHEN_LOCKED] = settings.showWhenLocked
         }
     }
 
@@ -272,6 +285,8 @@ class AndroidSettingsStore(
                 httpProxyEnabled = it[NETWORK_HTTP_PROXY],
                 httpProxyHost = it[NETWORK_HTTP_PROXY_HOST],
                 httpProxyPort = it[NETWORK_HTTP_PROXY_PORT],
+                proxyType = it[NETWORK_PROXY_TYPE],
+                loadingTimeoutSeconds = it[NETWORK_LOADING_TIMEOUT],
             )
         }
         .distinctUntilChanged()
@@ -297,6 +312,8 @@ class AndroidSettingsStore(
             it[NETWORK_HTTP_PROXY] = settings.httpProxyEnabled
             it[NETWORK_HTTP_PROXY_HOST] = settings.httpProxyHost
             it[NETWORK_HTTP_PROXY_PORT] = settings.httpProxyPort
+            it[NETWORK_PROXY_TYPE] = settings.proxyType.name
+            it[NETWORK_LOADING_TIMEOUT] = settings.loadingTimeoutSeconds
         }
     }
 
@@ -327,6 +344,7 @@ class AndroidSettingsStore(
         val CHECK_UNLOCK_KEY = booleanPreferencesKey("check_unlock_key")
         val SCANNER_ENGINE = stringPreferencesKey("scanner_engine")
         val SCAN_DUE_DATES = booleanPreferencesKey("scan_due_dates")
+        val SCANNER_OPTIONS = stringPreferencesKey("scanner_options")
         val THEME = stringPreferencesKey("theme")
         val COLOR = stringPreferencesKey("color")
         val HUE = floatPreferencesKey("hue")
@@ -342,9 +360,12 @@ class AndroidSettingsStore(
         val BEHAVIOR_DATE_KEYBOARD = booleanPreferencesKey("behavior_date_keyboard")
         val BEHAVIOR_DATE_ORDER = stringPreferencesKey("behavior_date_order")
         val BEHAVIOR_BARCODE_AMOUNT = booleanPreferencesKey("behavior_barcode_amount")
+        val BEHAVIOR_BRAND_IN_NAME = booleanPreferencesKey("behavior_brand_in_name")
         val SHOPPING_MODE_AUTO_SYNC = booleanPreferencesKey("shopping_mode_auto_sync")
         val SHOPPING_MODE_SYNC_INTERVAL = intPreferencesKey("shopping_mode_sync_interval")
         val SHOPPING_MODE_KEEP_SCREEN_ON = booleanPreferencesKey("shopping_mode_keep_screen_on")
+        val SHOPPING_MODE_SHOW_WHEN_LOCKED =
+            booleanPreferencesKey("shopping_mode_show_when_locked")
         val SHOPPING_MODE_DONE_LAST = booleanPreferencesKey("shopping_mode_done_last")
         val SHOPPING_LIST_UNKNOWN_AS_NOTE = booleanPreferencesKey("shopping_list_unknown_as_note")
         val RECIPES_FIELDS = stringPreferencesKey("recipes_fields")
@@ -365,6 +386,8 @@ class AndroidSettingsStore(
         val NETWORK_HTTP_PROXY = booleanPreferencesKey("network_http_proxy")
         val NETWORK_HTTP_PROXY_HOST = stringPreferencesKey("network_http_proxy_host")
         val NETWORK_HTTP_PROXY_PORT = intPreferencesKey("network_http_proxy_port")
+        val NETWORK_PROXY_TYPE = stringPreferencesKey("network_proxy_type")
+        val NETWORK_LOADING_TIMEOUT = intPreferencesKey("network_loading_timeout")
         val NOTIFICATION_SETTINGS = stringPreferencesKey("notification_settings")
         val NOTIFICATION_DELIVERIES = stringPreferencesKey("notification_deliveries")
         val START_LAYOUT = stringPreferencesKey("start_layout")

@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.stock
 
+import kotlinx.serialization.Serializable
+
 /** The columns of Grocy's stock overview table, in its order. */
 enum class StockOverviewField {
     NAME,
@@ -37,6 +39,7 @@ enum class StockOverviewGrouping {
  * options: the shown fields besides the name (always the item's title), grouping and sort.
  * The defaults are Grocy's: amount and next due date shown, sorted by the next due date.
  */
+@Serializable
 data class StockOverviewOptions(
     val fields: Set<StockOverviewField> = DEFAULT_FIELDS,
     val grouping: StockOverviewGrouping = StockOverviewGrouping.NONE,

@@ -13,6 +13,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 
@@ -20,6 +21,7 @@ class ProductFactsRepositoryTest {
 
     private val asked = mutableListOf<String>()
     private val answers = mutableMapOf<String, HttpStatusCode>()
+    private var brandInName = false
 
     private fun repository(vararg sources: ProductFactsSource): ProductFactsRepository {
         val api = ProductFactsApi(
@@ -28,7 +30,7 @@ class ProductFactsRepositoryTest {
                     asked += request.url.host
                     val status = answers[request.url.host] ?: HttpStatusCode.NotFound
                     respond(
-                        """{"product":{"product_name":"${request.url.host}"}}""",
+                        """{"product":{"product_name":"Spaghetti","brands":"Barilla"}}""",
                         status,
                         headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
                     )
@@ -36,7 +38,7 @@ class ProductFactsRepositoryTest {
             ),
             userAgent = "test",
         )
-        return ProductFactsRepository(api) { sources.toSet() }
+        return ProductFactsRepository(api, brandInName = { brandInName }) { sources.toSet() }
     }
 
     @Test
@@ -94,5 +96,28 @@ class ProductFactsRepositoryTest {
         assertFalse(isLookupBarcode("1234567"))
         assertFalse(isLookupBarcode("123456789012345"))
         assertFalse(isLookupBarcode("3017a20422003"))
+    }
+
+    @Test
+    fun theBrandGoesBeforeTheNameWhenTheUserWantsIt() = runTest {
+        answers["world.openfoodfacts.org"] = HttpStatusCode.OK
+        brandInName = true
+
+        val result = repository(ProductFactsSource.FOOD).lookUp("3017620422003", "en")
+
+        val facts = assertIs<ProductFactsResult.Found>(result).facts
+        assertEquals("Barilla Spaghetti", facts.name)
+        assertNull(facts.brands)
+    }
+
+    @Test
+    fun theBrandStaysInTheDescriptionByDefault() = runTest {
+        answers["world.openfoodfacts.org"] = HttpStatusCode.OK
+
+        val result = repository(ProductFactsSource.FOOD).lookUp("3017620422003", "en")
+
+        val facts = assertIs<ProductFactsResult.Found>(result).facts
+        assertEquals("Spaghetti", facts.name)
+        assertEquals("Barilla", facts.brands)
     }
 }

@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.batteries
 
+import kotlinx.serialization.Serializable
+
 /** The columns of Grocy's batteries journal besides the battery, in its order. */
 enum class BatteriesJournalField {
     TRACKED_TIME,
@@ -18,6 +20,7 @@ enum class BatteriesJournalGrouping { NONE, BATTERY }
  * How the user set up the batteries journal, kept across app starts like Grocy keeps its table
  * options. The defaults are Grocy's: every column shown, not grouped, newest tracked time first.
  */
+@Serializable
 data class BatteriesJournalOptions(
     val fields: Set<BatteriesJournalField> = BatteriesJournalField.entries.toSet(),
     val grouping: BatteriesJournalGrouping = BatteriesJournalGrouping.NONE,

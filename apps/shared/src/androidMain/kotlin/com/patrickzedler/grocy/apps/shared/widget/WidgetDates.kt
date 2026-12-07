@@ -3,10 +3,11 @@ package com.patrickzedler.grocy.apps.shared.widget
 import android.icu.text.DateFormat
 import android.icu.util.TimeZone
 import android.icu.util.ULocale
+import com.patrickzedler.grocy.core.model.text.regionalDateLocale
 import com.patrickzedler.grocy.core.model.text.yearOfDay
 import java.util.Date
 
-// Dates as Google's widgets write them, in the app's language (Locale.getDefault)
+// Dates as Google's widgets write them, in the app's language and the device's region
 
 /** "Sat, Nov 7". */
 internal fun formatWeekdayDate(epochDay: Long): String = format("MMMEd", epochDay)
@@ -23,7 +24,7 @@ internal fun formatMonthTitle(epochDay: Long, today: Long): String =
 
 // The day itself, not its midnight in another time zone
 private fun format(skeleton: String, epochDay: Long): String =
-    DateFormat.getInstanceForSkeleton(skeleton, ULocale.getDefault())
+    DateFormat.getInstanceForSkeleton(skeleton, ULocale.forLocale(regionalDateLocale()))
         .apply { timeZone = TimeZone.getTimeZone("UTC") }
         .format(Date(epochDay * MILLIS_PER_DAY))
 

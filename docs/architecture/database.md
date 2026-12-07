@@ -23,7 +23,9 @@ Schema history and the web database driver. Moved from CLAUDE.md.
   userentities; version 15 the queues of what was done offline to tasks, the meal plan, chores
   and batteries (`pending_task_done`, `pending_meal_plan_done`, `pending_chore_executions`,
   `pending_charge_cycles`, `pending_execution_undos`) and the executions discarded because
-  someone else tracked them meanwhile (`discarded_executions`; `PendingDao`), an AutoMigration.
+  someone else tracked them meanwhile (`discarded_executions`; `PendingDao`), an AutoMigration;
+  version 16 the items put on shopping lists offline (`pending_shopping_list_additions`), an
+  AutoMigration.
 - Offline changes (CLAUDE.md, "Data and offline behaviour"): every queue is sent by the
   repository that owns it with `PendingSender` (`core:data` `sync`): when asked (the change
   itself, `AppGraph` at app start, a refresh), whenever the device gets a network and, while an

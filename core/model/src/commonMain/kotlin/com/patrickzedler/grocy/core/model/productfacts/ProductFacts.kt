@@ -35,6 +35,22 @@ data class ProductFacts(
 )
 
 /**
+ * The facts with the first of the [ProductFacts.brands] before the name, as shoppers often know
+ * a product ("Barilla Spaghetti"); that brand leaves the description then. Unchanged without a
+ * name or brand, or when the name has the brand already.
+ */
+fun ProductFacts.withBrandInName(): ProductFacts {
+    val brandList = brands.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    val brand = brandList.firstOrNull() ?: return this
+    val productName = name?.trim()?.takeIf { it.isNotEmpty() } ?: return this
+    if (productName.contains(brand, ignoreCase = true)) return this
+    return copy(
+        name = "$brand $productName",
+        brands = brandList.drop(1).joinToString(", ").ifEmpty { null },
+    )
+}
+
+/**
  * The energy per [stockUnit], which Grocy keeps per stock unit: a unit of weight or volume by its
  * name, anything else counts as one package. Null where the package's size would be needed but
  * is not known.

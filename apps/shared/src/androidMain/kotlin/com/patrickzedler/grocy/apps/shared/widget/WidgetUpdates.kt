@@ -30,6 +30,7 @@ import com.patrickzedler.grocy.apps.shared.AppGraphOwner
 import com.patrickzedler.grocy.apps.shared.WidgetDependencies
 import com.patrickzedler.grocy.apps.shared.utcMillisOfLocal
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.text.regionalDateLocale
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import java.util.Locale
@@ -171,10 +172,13 @@ internal object WidgetUpdates {
         widgets.forEach { it.updateAll(context) }
     }
 
-    /** A new language restarts the app, the widgets keep their texts until they are drawn. */
+    /**
+     * A new language or region restarts the app, the widgets keep their texts until they are
+     * drawn; the region changes how they write dates.
+     */
     private suspend fun redrawAfterLanguageChange(context: Context) {
         val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-        val language = Locale.getDefault().toLanguageTag()
+        val language = regionalDateLocale().toLanguageTag()
         if (preferences.getString(LANGUAGE, null) == language) return
         preferences.edit().putString(LANGUAGE, language).apply()
         if (WidgetState.hasWidgets.value) updateAll(context)

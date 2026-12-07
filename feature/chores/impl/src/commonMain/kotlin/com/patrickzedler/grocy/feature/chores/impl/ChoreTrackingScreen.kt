@@ -55,6 +55,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_info
 import com.patrickzedler.grocy.core.resources.ic_rounded_vertical_align_top
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -173,6 +174,7 @@ internal fun ChoreTrackingScreen(
                     timeFocus,
                     scanner::onFocusHandled,
                 )
+                ExternalScanEffect { viewModel.onScanned(it) }
                 val hasUserfields = viewModel.userfields.isNotEmpty()
                 GroupItems(
                     { index, count ->

@@ -20,6 +20,8 @@
   <string name="split_action">Αλλαγή διαχωρισμού σε %1$d τοις εκατό</string>
   <string name="fab_menu_expanded">Αναπτυγμένο</string>
   <string name="fab_menu_collapsed">Συμπτυγμένο</string>
+  <string name="action_expand">Ανάπτυξη</string>
+  <string name="action_collapse">Σύμπτυξη</string>
 
   <!-- Common actions -->
   <string name="action_back">Πίσω</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Το Grocy συνδέεται απευθείας στον διακομιστή Grocy σας, το Home Assistant μέσω του πρόσθετου Grocy.</string>
   <string name="login_manual_group_grocy">Διακομιστής Grocy</string>
   <string name="login_manual_group_addon">Πρόσθετο Grocy</string>
+  <string name="login_manual_group_headers">Ταυτοποίηση proxy</string>
+  <string name="login_manual_add_header">Προσθήκη κεφαλίδας</string>
+  <string name="login_manual_add_header_description">Για proxy μπροστά από το Grocy που ζητά δική του σύνδεση, π.χ. Cloudflare Access. Για Basic auth, γράψε χρήστης:κωδικός@ πριν από τη διεύθυνση.</string>
+  <string name="login_manual_header_name">Όνομα κεφαλίδας</string>
+  <string name="login_manual_header_value">Τιμή</string>
+  <string name="login_manual_header_remove">Αφαίρεση κεφαλίδας</string>
+  <string name="login_browser">Σύνδεση με πρόγραμμα περιήγησης</string>
+  <string name="login_browser_description">Για σελίδα σύνδεσης του διακομιστή μεσολάβησης, π.χ. Authelia ή Authentik</string>
+  <string name="login_browser_done">Συνδέθηκε με πρόγραμμα περιήγησης</string>
+  <string name="login_browser_done_description">Τα cookies του αποστέλλονται με κάθε αίτημα. Πατήστε για νέα σύνδεση</string>
+  <string name="login_browser_remove">Κατάργηση σύνδεσης προγράμματος περιήγησης</string>
+  <string name="login_browser_proxy_unsupported">Το WebView αυτής της συσκευής δεν μπορεί να χρησιμοποιήσει τον διακομιστή μεσολάβησης των ρυθμίσεων δικτύου, οπότε η σελίδα σύνδεσης δεν μπορεί να ανοίξει.</string>
+  <string name="proxy_login_expired">Ο διακομιστής μεσολάβησης μπροστά από το Grocy ζητά νέα σύνδεση, π.χ. επειδή η προηγούμενη έληξε. Συνδεθείτε ξανά με το πρόγραμμα περιήγησης ώστε η εφαρμογή να φτάνει στο Grocy.</string>
+  <string name="login_manual_header_invalid_name">Γράψε ένα όνομα χωρίς κενά ή ειδικούς χαρακτήρες</string>
+  <string name="login_manual_header_reserved">Η εφαρμογή ορίζει μόνη της αυτή την κεφαλίδα</string>
+  <string name="login_manual_header_duplicate">Αυτή η κεφαλίδα υπάρχει ήδη</string>
+  <string name="login_manual_header_invalid_value">Γράψε μια τιμή χωρίς αλλαγές γραμμής ή χαρακτήρες εκτός ASCII</string>
   <string name="login_manual_ha_unsupported">Τα προγράμματα περιήγησης δεν μπορούν να συνδεθούν μέσω του Home Assistant Ingress. Στο Home Assistant, αντιστοιχίστε μια θύρα στο πρόσθετο Grocy στην ενότητα «Δίκτυο» και, στη συνέχεια, συνδεθείτε με αυτήν τη διεύθυνση ως διακομιστή Grocy.</string>
   <string name="login_manual_use_grocy">Σύνδεση με διεύθυνση Grocy</string>
   <string name="login_manual_connect">Σύνδεση</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Το Home Assistant απέρριψε το long-lived access token.</string>
   <string name="login_error_addon_not_found">Το πρόσθετο Grocy δεν βρέθηκε στο Home Assistant. Ελέγξτε το slug του πρόσθετου.</string>
   <string name="login_error_not_home_assistant">Αυτή η διεύθυνση δεν ανήκει σε διακομιστή Home Assistant.</string>
+  <string name="login_error_redirected_to">Ο διακομιστής ανακατευθύνει στο %1$s. Εισαγάγετε αυτή τη διεύθυνση.</string>
+  <string name="login_error_redirected">Ο διακομιστής ανακατευθύνει σε άλλη διεύθυνση. Εισαγάγετε τη διεύθυνση στην οποία ανοίγει το Grocy στο πρόγραμμα περιήγησης.</string>
+  <string name="login_error_unsupported_version">Αυτός ο διακομιστής εκτελεί Grocy %1$s. Η εφαρμογή χρειάζεται Grocy %2$s ή νεότερο, ενημερώστε το Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Εικόνα κάμερας για σάρωση κωδικών</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Φόρμες όπως Αγορά ή Κατανάλωση έχουν σαρωτή γραμμωτού κώδικα. Αν το Grocy δεν γνωρίζει ακόμη έναν κώδικα, μπορείτε να τον αντιστοιχίσετε σε προϊόν ή να δημιουργήσετε νέο, και ανοιχτές βάσεις δεδομένων προϊόντων όπως το Open Food Facts μπορούν να συμπληρώσουν όνομα, εικόνα και άλλα.</string>
   <string name="help_household">Μπορεί όλο το νοικοκυριό να χρησιμοποιεί το Grocy;</string>
   <string name="help_household_answer">Ναι, όλοι συνδέονται στον ίδιο διακομιστή Grocy, ιδανικά ο καθένας με δικό του χρήστη Grocy και κλειδί API. Έτσι το απόθεμα, οι λίστες με τα ψώνια και οι μικροδουλειές είναι ίδια για όλους.</string>
+  <string name="help_sessions">Πώς αλλάζω μεταξύ λογαριασμών ή διακομιστών;</string>
+  <string name="help_sessions_answer">Κάθε σύνδεση παραμένει αποθηκευμένη σε αυτή τη συσκευή. Για να προσθέσετε άλλη, επιλέξτε «Αποσύνδεση» και συνδεθείτε με τον άλλο λογαριασμό ή διακομιστή· η πρώτη σύνδεση διατηρείται. Στην αρχική οθόνη, πατήστε το λογότυπο επάνω για να δείτε όλες τις συνεδρίες και να αλλάξετε με ένα πάτημα. Σε οθόνη αφής, ένα σύρσιμο προς τα κάτω στο λογότυπο οδηγεί κατευθείαν στην επόμενη. Κατά τη σύνδεση, τις βρίσκετε επίσης στις «Αποθηκευμένες συνεδρίες».</string>
   <string name="help_problems">Πού μπορώ να αναφέρω ένα πρόβλημα;</string>
   <string name="help_problems_answer">Στα Σχετικά, μπορείτε να ανοίξετε νέο ζήτημα στο GitHub για να αναφέρετε σφάλματα ή να ζητήσετε λειτουργίες, ή να επικοινωνήσετε με τον προγραμματιστή μέσω email.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">Το Grocy αποθηκεύει αυτές τις ρυθμίσεις για τον χρήστη σας, οπότε ισχύουν και στη διεπαφή ιστού του Grocy και στις άλλες συσκευές σας</string>
   <string name="settings_network">Δίκτυο</string>
   <string name="settings_network_proxy">Διακομιστής μεσολάβησης</string>
+  <string name="settings_network_connection">Σύνδεση</string>
+  <string name="settings_network_loading_timeout">Χρονικό όριο φόρτωσης σε δευτερόλεπτα</string>
+  <string name="settings_network_loading_timeout_hint">Πόσο περιμένει η εφαρμογή τον διακομιστή πριν εμφανίσει σφάλμα</string>
   <string name="settings_network_tor">Χρήση Tor</string>
   <string name="settings_network_tor_hint">Απαιτεί το Orbot</string>
-  <string name="settings_network_http_proxy">Ενεργοποίηση διακομιστή μεσολάβησης HTTP</string>
-  <string name="settings_network_http_proxy_hint">Ρύθμιση διακομιστή μεσολάβησης HTTP για όλα τα αιτήματα δικτύου</string>
+  <string name="settings_network_custom_proxy">Ενεργοποίηση διακομιστή μεσολάβησης</string>
+  <string name="settings_network_custom_proxy_hint">Στέλνει όλα τα αιτήματα δικτύου μέσω διακομιστή μεσολάβησης HTTP ή SOCKS5</string>
   <string name="settings_network_proxy_host">Κεντρικός υπολογιστής διακομιστή μεσολάβησης</string>
   <string name="settings_network_proxy_port">Θύρα διακομιστή μεσολάβησης</string>
   <string name="settings_network_proxy_host_invalid">Εισαγάγετε όνομα κεντρικού υπολογιστή ή διεύθυνση IP χωρίς πρωτόκολλο και θύρα</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Ειδοποιήσεις</string>
   <string name="settings_backup">Αντίγραφα ασφαλείας και επαναφορά</string>
   <string name="settings_backup_description">Αποθηκεύστε τις ρυθμίσεις σας σε ένα αρχείο ή επαναφέρετέ τες</string>
+  <string name="settings_backup_save">Αποθήκευση ρυθμίσεων</string>
+  <string name="settings_backup_save_description">Αποθηκεύει τις ρυθμίσεις αυτής της συσκευής σε αρχείο. Οι συνδέσεις, τα πιστοποιητικά και οι ειδοποιήσεις δεν περιλαμβάνονται.</string>
+  <string name="settings_backup_restore">Επαναφορά ρυθμίσεων</string>
+  <string name="settings_backup_restore_description">Αντικαθιστά τις ρυθμίσεις με εκείνες ενός αποθηκευμένου αρχείου</string>
+  <string name="settings_backup_restore_title">Επαναφορά ρυθμίσεων;</string>
+  <string name="settings_backup_restore_message">Οι ρυθμίσεις αυτής της συσκευής αντικαθίστανται από εκείνες του αρχείου. Οι συνδέσεις παραμένουν ως έχουν.</string>
+  <string name="action_restore">Επαναφορά</string>
+  <string name="action_reset">Επαναφορά</string>
+  <string name="settings_backup_saved">Οι ρυθμίσεις αποθηκεύτηκαν</string>
+  <string name="settings_backup_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου</string>
+  <string name="settings_backup_restored">Οι ρυθμίσεις επαναφέρθηκαν</string>
+  <string name="settings_backup_invalid">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας των ρυθμίσεων</string>
+  <string name="settings_backup_from_newer_version">Αυτό το αντίγραφο ασφαλείας προέρχεται από νεότερη έκδοση της εφαρμογής. Ενημέρωσε την εφαρμογή για να το επαναφέρεις.</string>
   <string name="settings_reset">Επαναφορά όλων</string>
   <string name="settings_reset_description">Επαναφέρει κάθε ρύθμιση στην προεπιλογή της</string>
+  <string name="settings_reset_title">Επαναφορά όλων των ρυθμίσεων;</string>
+  <string name="settings_reset_message">Η εμφάνιση, ο σαρωτής, η συμπεριφορά, το δίκτυο, οι ειδοποιήσεις και η διαμόρφωση των σελίδων επιστρέφουν στις προεπιλογές σε αυτή τη συσκευή. Οι συνδέσεις, τα αξιόπιστα πιστοποιητικά, η γλώσσα και οι ρυθμίσεις του Grocy στον διακομιστή παραμένουν ως έχουν.</string>
+  <string name="settings_reset_done">Οι ρυθμίσεις επανήλθαν στις προεπιλογές</string>
   <string name="settings_server_demo">Δημόσιος διακομιστής επίδειξης</string>
   <string name="settings_server_demo_warning">Ό,τι εισάγετε εδώ είναι ορατό σε όλους και παραμένει έτσι μέχρι η επίδειξη να επαναφέρει τις αλλαγές της μία φορά την ημέρα.</string>
   <string name="settings_server_demo_choose">Επιλογή άλλου διακομιστή επίδειξης</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">Μήνυμα διακομιστή: %1$s</string>
   <string name="data_saved">Αποθηκεύτηκε</string>
   <string name="data_number_invalid">Η τιμή δεν μπορεί να είναι μικρότερη από %1$s και πρέπει να είναι έγκυρος αριθμός με έως %2$s δεκαδικά ψηφία</string>
+  <string name="calculation_invalid">Μη έγκυρος υπολογισμός</string>
   <string name="data_date_invalid">Εισαγάγετε ημερομηνία ως YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Εισαγάγετε ημερομηνία και ώρα ως YYYY-MM-DD HH:MM:SS</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">Γράφημα πίτας των δαπανών, σύνολο %1$s</string>
   <string name="location_sheet_only_in_stock">Εμφάνιση μόνο προϊόντων σε απόθεμα</string>
   <string name="stock_overview_scan">Σάρωση</string>
+  <string name="scan_open_with">Άνοιγμα με αυτό το barcode</string>
   <string name="stock_overview_not_fresh">Όχι φρέσκα</string>
   <string name="stock_overview_below_min_stock">Κάτω από την ελάχ. ποσότητα αποθέματος</string>
   <string name="stock_overview_in_stock">Σε απόθεμα</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Ημερομηνίες λήξης</string>
   <string name="scanner_scan_due_dates">Σάρωση ημερομηνιών λήξης</string>
   <string name="scanner_scan_due_dates_description">Διαβάζει με το ML Kit την ημερομηνία που είναι τυπωμένη στις συσκευασίες</string>
+  <string name="scanner_camera">Κάμερα</string>
+  <string name="scanner_front_camera">Μπροστινή κάμερα</string>
+  <string name="scanner_front_camera_description">Σαρώνει με την κάμερα της πλευράς της οθόνης, π.χ. ενός tablet στον τοίχο</string>
+  <string name="scanner_sound">Ήχος κατά τη σάρωση</string>
+  <string name="scanner_sound_description">Ηχεί όταν αναγνωρίζεται ένας κωδικός</string>
+  <string name="scanner_hardware">Σαρωτής υλικού</string>
+  <string name="scanner_hardware_builtin">Ενσωματωμένος σαρωτής</string>
+  <string name="scanner_hardware_builtin_description">Λαμβάνει τους κωδικούς του σαρωτή της συσκευής. Τα Zebra και Honeywell ρυθμίζονται αυτόματα, άλλες συσκευές πρέπει να στέλνουν broadcast με την ενέργεια και το extra παρακάτω</string>
+  <string name="scanner_hardware_action">Ενέργεια broadcast</string>
+  <string name="scanner_hardware_extra">Extra με τον κωδικό</string>
   <string name="action_scan_due_date">Σάρωση ημερομηνίας λήξης</string>
   <string name="due_date_scan_hint">Στρέψτε την κάμερα στην τυπωμένη ημερομηνία</string>
   <string name="due_date_scan_choose">Ποια ημερομηνία εννοείται;</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Εικόνα</string>
   <string name="product_picture_none">Δεν υπάρχει διαθέσιμη εικόνα</string>
   <string name="product_picture_choose">Επιλογή εικόνας</string>
+  <string name="product_picture_take">Λήψη φωτογραφίας</string>
   <string name="product_picture_delete">Διαγραφή εικόνας</string>
   <string name="product_picture_will_delete">Η τρέχουσα εικόνα θα διαγραφεί κατά την αποθήκευση</string>
   <string name="product_picture_will_upload">Η νέα εικόνα θα ανέβει κατά την αποθήκευση</string>
   <string name="product_picture_load_failed">Δεν ήταν δυνατή η φόρτωση της εικόνας</string>
+  <string name="product_picture_camera_denied">Η πρόσβαση στην κάμερα απορρίφθηκε. Επιτρέψτε την στις ρυθμίσεις της εφαρμογής.</string>
   <string name="product_save_hint">Αποθηκεύστε για να προσθέσετε barcodes και μετατροπές μονάδων ποσότητας</string>
   <string name="log_empty">Δεν έχουν καταγραφεί σφάλματα</string>
   <string name="log_report_crash">Αν η εφαρμογή κατέρρευσε ή κάτι πήγε στραβά, αντιγράψτε το αρχείο καταγραφής και στείλτε το μαζί με τα σχόλιά σας, ώστε να διορθωθεί το σφάλμα.</string>
@@ -985,6 +1042,7 @@
   <string name="booking_moved_to">Μετακινήθηκε σε %1$s</string>
   <string name="booking_transferred">Μεταφέρθηκε %1$s από %2$s's από %3$s σε %4$s</string>
   <string name="booking_inventoried">Το χρηματικό ποσό των %1$s είναι τώρα %2$s</string>
+  <string name="booking_stock_amount">Ποσό αποθέματος: %1$s</string>
   <string name="booking_undone">Η συναλλαγή αναιρέθηκε με επιτυχία</string>
   <string name="booking_due_earlier">Αυτό λήγει νωρίτερα από όσα υπάρχουν ήδη στο απόθεμα</string>
   <string name="booking_frozen">Παγωμένος</string>
@@ -1010,6 +1068,8 @@
   <string name="shopping_mode_sync_interval">Διάστημα συγχρονισμού σε δευτερόλεπτα</string>
   <string name="shopping_mode_keep_screen_on">Η οθόνη να μένει ανοιχτή</string>
   <string name="shopping_mode_keep_screen_on_hint">Στη λειτουργία αγορών</string>
+  <string name="shopping_mode_show_when_locked">Εμφάνιση στην οθόνη κλειδώματος</string>
+  <string name="shopping_mode_show_when_locked_hint">Ανοίγει χωρίς ξεκλείδωμα, η υπόλοιπη εφαρμογή μένει κλειδωμένη</string>
   <string name="shopping_mode_done_last">Εμφάνιση των τσεκαρισμένων ειδών στο τέλος</string>
   <string name="shopping_list_add_missing">Το προϊόν% s λήγειΠροσθέστε προϊόντα που είναι κάτω από τα καθορισμένα ελάχιστα. ποσό αποθέματος</string>
   <string name="shopping_list_add_overdue_expired">Προσθήκη ληξιπρόθεσμων/ληγμένων προϊόντων</string>
@@ -1466,6 +1526,8 @@
   <string name="behavior_date_order_automatic">Όπως η γλώσσα (%1$s)</string>
   <string name="behavior_barcode_amount">Χρήση ποσότητας για τη δημιουργία barcode</string>
   <string name="behavior_barcode_amount_hint">Κατά τη δημιουργία προϊόντος σε μια αγορά, η ποσότητα που δόθηκε χρησιμοποιείται για τη δημιουργία barcode</string>
+  <string name="behavior_brand_in_name">Μάρκα στο όνομα προϊόντος</string>
+  <string name="behavior_brand_in_name_hint">Βάζει τη μάρκα πριν από το όνομα ενός προϊόντος που συμπληρώνεται από βάση δεδομένων, π.χ. «Barilla Spaghetti»</string>
   <string name="product_facts_look_up">Αναζήτηση barcode</string>
   <string name="product_facts_look_up_action">Αναζήτηση</string>
   <string name="product_facts_look_up_hint">Συμπληρώνει τη φόρμα από τις βάσεις δεδομένων προϊόντων</string>
@@ -1639,4 +1701,5 @@
   <string name="notifications_shopping_hint">Το Grocy δεν μπορεί να ειδοποιήσει μόνο του την εφαρμογή, οπότε η εφαρμογή ελέγχει τακτικά για αλλαγές. Μια ειδοποίηση μπορεί να καθυστερήσει λίγα λεπτά.</string>
   <string name="notifications_shopping_added">Προστέθηκαν: %1$s</string>
   <string name="notifications_shopping_checked_off">Τσεκαρίστηκαν: %1$s</string>
+  <string name="settings_server_grocy_newer">Νεότερη από τις εκδόσεις Grocy που γνωρίζει αυτή η εφαρμογή. Αν κάτι δεν λειτουργεί, αναφέρετέ το.</string>
 </resources>

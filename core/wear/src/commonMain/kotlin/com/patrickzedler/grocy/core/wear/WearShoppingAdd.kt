@@ -58,8 +58,11 @@ data class WearAddState(
     val isSaving: Boolean = false,
 )
 
-/** How adding ended, for the watch's confirmation. */
-enum class WearAddEvent { ADDED, OFFLINE, FAILED }
+/**
+ * How adding ended, for the watch's confirmation. Offline the item is queued like on the phone,
+ * so that counts as added too.
+ */
+enum class WearAddEvent { ADDED, FAILED }
 
 /** The master data that names and converts what is added. */
 internal data class WearAddCatalog(
@@ -78,8 +81,9 @@ internal data class WearAddInput(
 )
 
 /**
- * Adds products and notes to the watch's shopping list. Online only like Grocy's "Add to shopping
- * list": the server adds the amount to an item of the product on the list.
+ * Adds products and notes to the watch's shopping list like Grocy's "Add to shopping list": the
+ * server adds the amount to an item of the product on the list. Offline too, queued until the
+ * server can be reached ([ShoppingListRepository.addProduct]).
  */
 class WearShoppingAdd(
     private val shopping: ShoppingListRepository,
@@ -100,9 +104,9 @@ class WearShoppingAdd(
     )
 
     /**
-     * Puts [amount] of the product in its purchase unit on the shown list.
+     * Puts [amount] of the product in its purchase unit on the shown list, offline too.
      *
-     * @throws GrocyApiException e.g. when offline; nothing is added then.
+     * @throws GrocyApiException e.g. when the server refuses it; nothing is added then.
      */
     suspend fun addProduct(productId: Int, amount: Int) {
         val catalog = catalog.first()
@@ -123,9 +127,9 @@ class WearShoppingAdd(
     }
 
     /**
-     * Puts [note] as an item without product on the shown list.
+     * Puts [note] as an item without product on the shown list, offline too.
      *
-     * @throws GrocyApiException e.g. when offline; nothing is added then.
+     * @throws GrocyApiException e.g. when the server refuses it; nothing is added then.
      */
     suspend fun addNote(note: String) {
         val item = ShoppingListItem(
@@ -208,8 +212,6 @@ class WearAddViewModel(private val source: WearShoppingAdd) : ViewModel() {
                 WearAddEvent.ADDED
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: GrocyApiException.Unreachable) {
-                WearAddEvent.OFFLINE
             } catch (_: GrocyApiException) {
                 WearAddEvent.FAILED
             } finally {

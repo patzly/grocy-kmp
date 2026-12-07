@@ -6,6 +6,9 @@ import com.patrickzedler.grocy.core.model.AppPaletteStyle
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
 /** Stored engine name, falling back to the default for missing or unknown values. */
 internal fun scannerEngineOf(storedName: String?): ScannerEngine =
@@ -31,3 +34,18 @@ internal fun appearanceOf(
         contrast = AppContrast.entries.firstOrNull { it.name == contrast } ?: default.contrast,
     )
 }
+
+private val OptionsJson = Json { ignoreUnknownKeys = true }
+
+/** Stored scanner options; missing or unreadable ones (e.g. of a newer version) are the defaults. */
+internal fun scannerOptionsOf(stored: String?): ScannerOptions = stored?.let {
+    try {
+        OptionsJson.decodeFromString<ScannerOptions>(it)
+    } catch (_: SerializationException) {
+        null
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+} ?: ScannerOptions()
+
+internal fun ScannerOptions.stored(): String = OptionsJson.encodeToString(this)

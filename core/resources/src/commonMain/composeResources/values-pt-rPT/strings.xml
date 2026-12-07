@@ -20,6 +20,8 @@
   <string name="split_action">Alterar divisão para %1$d por cento</string>
   <string name="fab_menu_expanded">Expandido</string>
   <string name="fab_menu_collapsed">Recolhido</string>
+  <string name="action_expand">Expandir</string>
+  <string name="action_collapse">Recolher</string>
 
   <!-- Common actions -->
   <string name="action_back">Voltar</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">O Grocy liga-se diretamente ao seu servidor Grocy; o Home Assistant, através do respetivo add-on Grocy.</string>
   <string name="login_manual_group_grocy">Servidor Grocy</string>
   <string name="login_manual_group_addon">Add-on Grocy</string>
+  <string name="login_manual_group_headers">Autenticação do proxy</string>
+  <string name="login_manual_add_header">Adicionar cabeçalho</string>
+  <string name="login_manual_add_header_description">Para um proxy à frente do Grocy que pede um início de sessão próprio, p. ex. Cloudflare Access. Para Basic auth, escreva utilizador:palavra-passe@ antes do endereço.</string>
+  <string name="login_manual_header_name">Nome do cabeçalho</string>
+  <string name="login_manual_header_value">Valor</string>
+  <string name="login_manual_header_remove">Remover cabeçalho</string>
+  <string name="login_browser">Iniciar sessão com o navegador</string>
+  <string name="login_browser_description">Para uma página de início de sessão do proxy, p. ex. Authelia ou Authentik</string>
+  <string name="login_browser_done">Sessão iniciada com o navegador</string>
+  <string name="login_browser_done_description">Os cookies são enviados com cada pedido. Toque para iniciar sessão novamente</string>
+  <string name="login_browser_remove">Remover sessão do navegador</string>
+  <string name="login_browser_proxy_unsupported">A WebView deste dispositivo não pode usar o proxy das definições de rede, por isso a página de início de sessão não pode ser aberta.</string>
+  <string name="proxy_login_expired">O proxy à frente do Grocy pede um novo início de sessão, p. ex. porque o último expirou. Inicie sessão novamente com o navegador para que a aplicação chegue ao Grocy.</string>
+  <string name="login_manual_header_invalid_name">Introduza um nome sem espaços nem caracteres especiais</string>
+  <string name="login_manual_header_reserved">A aplicação define este cabeçalho sozinha</string>
+  <string name="login_manual_header_duplicate">Este cabeçalho já existe</string>
+  <string name="login_manual_header_invalid_value">Introduza um valor sem quebras de linha nem caracteres fora do ASCII</string>
   <string name="login_manual_ha_unsupported">Os navegadores não conseguem fazer login através do ingress do Home Assistant. No Home Assistant, atribua uma porta ao add-on Grocy em «Rede» e, depois, faça login com esse endereço como servidor Grocy.</string>
   <string name="login_manual_use_grocy">Fazer login com um endereço do Grocy</string>
   <string name="login_manual_connect">Ligar</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">O Home Assistant rejeitou o Long-lived access token.</string>
   <string name="login_error_addon_not_found">O add-on Grocy não foi encontrado no Home Assistant. Verifique o slug do add-on.</string>
   <string name="login_error_not_home_assistant">Este endereço não pertence a um servidor Home Assistant.</string>
+  <string name="login_error_redirected_to">O servidor redireciona para %1$s. Introduza antes este endereço.</string>
+  <string name="login_error_redirected">O servidor redireciona para outro endereço. Introduza o endereço em que o Grocy abre no navegador.</string>
+  <string name="login_error_unsupported_version">Este servidor executa o Grocy %1$s. A aplicação precisa do Grocy %2$s ou mais recente, atualize o Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Imagem da câmara para ler códigos</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Formulários como Comprar ou Consumir têm um leitor de códigos de barras. Se o Grocy ainda não conhecer um código, pode atribuí-lo a um produto ou criar um novo, e bases de dados abertas de produtos como o Open Food Facts podem preencher o nome, a imagem e mais.</string>
   <string name="help_household">A minha casa pode usar o Grocy em conjunto?</string>
   <string name="help_household_answer">Sim, todos se ligam ao mesmo servidor Grocy, idealmente cada um com o seu próprio utilizador do Grocy e chave da API. Assim, o stock, as listas de compras e as tarefas são os mesmos para todos.</string>
+  <string name="help_sessions">Como alterno entre contas ou servidores?</string>
+  <string name="help_sessions_answer">Cada início de sessão fica guardado neste dispositivo. Para adicionar outro, escolha «Terminar sessão» e inicie sessão com a outra conta ou servidor; o primeiro mantém-se. No ecrã inicial, toque no logótipo no topo para ver todas as sessões e alternar com um toque. Num ecrã tátil, deslizar para baixo sobre o logótipo passa diretamente para a seguinte. Ao iniciar sessão, também as encontra em «Sessões guardadas».</string>
   <string name="help_problems">Onde posso comunicar um problema?</string>
   <string name="help_problems_answer">Em Acerca de, pode abrir uma nova issue no GitHub para comunicar erros ou pedir funções, ou contactar o programador por e-mail.</string>
 
@@ -236,10 +260,13 @@
   <string name="settings_user_synced_hint">O Grocy guarda estas configurações para o seu utilizador, por isso também se aplicam na interface web do Grocy e nos seus outros dispositivos</string>
   <string name="settings_network">Rede</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Ligação</string>
+  <string name="settings_network_loading_timeout">Tempo limite de carregamento em segundos</string>
+  <string name="settings_network_loading_timeout_hint">Quanto tempo a aplicação espera pelo servidor antes de mostrar um erro</string>
   <string name="settings_network_tor">Utilizar Tor</string>
   <string name="settings_network_tor_hint">Requer o Orbot</string>
-  <string name="settings_network_http_proxy">Ativar proxy HTTP</string>
-  <string name="settings_network_http_proxy_hint">Configurar um proxy HTTP para todos os pedidos de rede</string>
+  <string name="settings_network_custom_proxy">Ativar proxy</string>
+  <string name="settings_network_custom_proxy_hint">Envia todos os pedidos de rede através de um proxy HTTP ou SOCKS5</string>
   <string name="settings_network_proxy_host">Anfitrião do proxy</string>
   <string name="settings_network_proxy_port">Porta do proxy</string>
   <string name="settings_network_proxy_host_invalid">Introduza um nome de anfitrião ou endereço IP sem protocolo nem porta</string>
@@ -258,8 +285,24 @@
   <string name="settings_notifications">Notificações</string>
   <string name="settings_backup">Cópia de segurança e restauro</string>
   <string name="settings_backup_description">Guarde as suas definições num ficheiro ou restaure-as</string>
+  <string name="settings_backup_save">Guardar definições</string>
+  <string name="settings_backup_save_description">Guarda as definições deste dispositivo num ficheiro. Inícios de sessão, certificados e notificações não são incluídos.</string>
+  <string name="settings_backup_restore">Restaurar definições</string>
+  <string name="settings_backup_restore_description">Substitui as definições pelas de um ficheiro guardado</string>
+  <string name="settings_backup_restore_title">Restaurar definições?</string>
+  <string name="settings_backup_restore_message">As definições deste dispositivo são substituídas pelas do ficheiro. Os inícios de sessão mantêm-se.</string>
+  <string name="action_restore">Restaurar</string>
+  <string name="action_reset">Repor</string>
+  <string name="settings_backup_saved">Definições guardadas</string>
+  <string name="settings_backup_save_failed">Não foi possível guardar o ficheiro</string>
+  <string name="settings_backup_restored">Definições restauradas</string>
+  <string name="settings_backup_invalid">Este ficheiro não é uma cópia de segurança das definições</string>
+  <string name="settings_backup_from_newer_version">Esta cópia de segurança vem de uma versão mais recente da aplicação. Atualize a aplicação para a restaurar.</string>
   <string name="settings_reset">Repor tudo</string>
   <string name="settings_reset_description">Repõe cada definição no valor padrão</string>
+  <string name="settings_reset_title">Repor todas as definições?</string>
+  <string name="settings_reset_message">O aspeto, o leitor, o comportamento, a rede, as notificações e a configuração das páginas voltam aos valores predefinidos neste dispositivo. Os inícios de sessão, os certificados fidedignos, o idioma e as definições do Grocy no servidor mantêm-se.</string>
+  <string name="settings_reset_done">Definições repostas</string>
   <string name="settings_server_demo">Servidor de demonstração público</string>
   <string name="settings_server_demo_warning">Tudo o que introduzir aqui fica visível para todos e continua assim até a demonstração repor as suas alterações uma vez por dia.</string>
   <string name="settings_server_demo_choose">Escolher outro servidor de demonstração</string>
@@ -327,6 +370,7 @@
   <string name="data_save_failed_details">Mensagem do servidor: %1$s</string>
   <string name="data_saved">Guardado</string>
   <string name="data_number_invalid">Não pode ser inferior a %1$s e tem de ser um número válido com no máximo %2$s casas decimais</string>
+  <string name="calculation_invalid">Cálculo inválido</string>
   <string name="data_date_invalid">Introduza uma data como YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Introduza data e hora como YYYY-MM-DD HH:MM:SS</string>
 
@@ -422,6 +466,7 @@
   <string name="spendings_chart_description">Gráfico circular dos gastos, %1$s no total</string>
   <string name="location_sheet_only_in_stock">Mostrar só produtos em stock</string>
   <string name="stock_overview_scan">Digitalizar</string>
+  <string name="scan_open_with">Abrir com este código de barras</string>
   <string name="stock_overview_not_fresh">Não fresco</string>
   <string name="stock_overview_below_min_stock">Por debaixo da quantidade min. de stock</string>
   <string name="stock_overview_in_stock">Em stock</string>
@@ -547,6 +592,16 @@
   <string name="scanner_due_dates">Datas de validade</string>
   <string name="scanner_scan_due_dates">Ler datas de validade</string>
   <string name="scanner_scan_due_dates_description">Lê com o ML Kit a data impressa nas embalagens</string>
+  <string name="scanner_camera">Câmara</string>
+  <string name="scanner_front_camera">Câmara frontal</string>
+  <string name="scanner_front_camera_description">Digitaliza com a câmara do lado do ecrã, p. ex. de um tablet na parede</string>
+  <string name="scanner_sound">Som ao digitalizar</string>
+  <string name="scanner_sound_description">Emite um bipe quando um código é reconhecido</string>
+  <string name="scanner_hardware">Leitor de hardware</string>
+  <string name="scanner_hardware_builtin">Leitor integrado</string>
+  <string name="scanner_hardware_builtin_description">Recebe os códigos do leitor do dispositivo. Zebra e Honeywell são configurados automaticamente; outros dispositivos têm de enviar um broadcast com a ação e o extra abaixo</string>
+  <string name="scanner_hardware_action">Ação do broadcast</string>
+  <string name="scanner_hardware_extra">Extra com o código</string>
   <string name="action_scan_due_date">Ler data de validade</string>
   <string name="due_date_scan_hint">Aponte a câmara para a data impressa</string>
   <string name="due_date_scan_choose">Qual é a data?</string>
@@ -609,10 +664,12 @@
   <string name="product_picture">Imagem</string>
   <string name="product_picture_none">Sem imagem disponível</string>
   <string name="product_picture_choose">Escolher imagem</string>
+  <string name="product_picture_take">Tirar fotografia</string>
   <string name="product_picture_delete">Eliminar imagem</string>
   <string name="product_picture_will_delete">A imagem atual será eliminada ao guardar</string>
   <string name="product_picture_will_upload">A nova imagem será carregada ao guardar</string>
   <string name="product_picture_load_failed">Não foi possível carregar a imagem</string>
+  <string name="product_picture_camera_denied">O acesso à câmara foi recusado. Permita-o nas definições da aplicação.</string>
   <string name="product_save_hint">Guarde para adicionar códigos de barras e conversões de UM</string>
   <string name="log_empty">Nenhum erro registado</string>
   <string name="log_report_crash">Se a aplicação falhou ou algo correu mal, copie o registo e envie-o com o seu feedback, para que o erro possa ser corrigido.</string>
@@ -1013,6 +1070,7 @@
   <string name="booking_moved_to">Movido para %1$s</string>
   <string name="booking_transferred">Transferido %1$s de %2$s do %3$s para %4$s</string>
   <string name="booking_inventoried">Quantidade de stock de %1$s é agora %2$s</string>
+  <string name="booking_stock_amount">Quantidade em stock: %1$s</string>
   <string name="booking_undone">Transação anulada com sucesso</string>
   <string name="booking_due_earlier">Isto vence mais cedo do que os itens já em stock</string>
   <string name="booking_frozen">Congelado</string>
@@ -1038,6 +1096,8 @@
   <string name="shopping_mode_sync_interval">Intervalo de sincronização em segundos</string>
   <string name="shopping_mode_keep_screen_on">Manter o ecrã ligado</string>
   <string name="shopping_mode_keep_screen_on_hint">No modo de compras</string>
+  <string name="shopping_mode_show_when_locked">Mostrar no ecrã de bloqueio</string>
+  <string name="shopping_mode_show_when_locked_hint">Abre sem desbloquear; o resto da aplicação continua bloqueado</string>
   <string name="shopping_mode_done_last">Mostrar itens marcados no fim</string>
   <string name="shopping_list_add_missing">Adicionar produtos que estão abaixo da quantidade min. de stock definida</string>
   <string name="shopping_list_add_overdue_expired">Adicionar produtos em atraso/expirados</string>
@@ -1521,6 +1581,8 @@
   <string name="behavior_date_order_automatic">Como o idioma (%1$s)</string>
   <string name="behavior_barcode_amount">Usar quantidade ao gerar código de barras</string>
   <string name="behavior_barcode_amount_hint">Ao criar um produto durante uma compra, a quantidade introduzida é usada para gerar o código de barras</string>
+  <string name="behavior_brand_in_name">Marca no nome do produto</string>
+  <string name="behavior_brand_in_name_hint">Coloca a marca antes do nome de um produto preenchido a partir de uma base de dados, por exemplo «Barilla Spaghetti»</string>
   <string name="product_facts_look_up">Procurar código de barras</string>
   <string name="product_facts_look_up_action">Procurar</string>
   <string name="product_facts_look_up_hint">Preenche o formulário a partir das bases de dados de produtos</string>
@@ -1701,4 +1763,5 @@
   <string name="notifications_shopping_hint">O Grocy não consegue avisar a aplicação sozinho, por isso a aplicação procura alterações regularmente. Uma notificação pode demorar alguns minutos.</string>
   <string name="notifications_shopping_added">Adicionado: %1$s</string>
   <string name="notifications_shopping_checked_off">Assinalado: %1$s</string>
+  <string name="settings_server_grocy_newer">Mais recente do que as versões do Grocy que esta aplicação conhece. Se algo não funcionar, comunique-o.</string>
 </resources>

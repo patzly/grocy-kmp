@@ -15,7 +15,13 @@ Credential and settings stores, and the FOSS vs Play variant. Moved from CLAUDE.
   values of a newer version fall back to the defaults) and the shopping list's
   (`shopping_list_fields`/`shopping_list_grouping`, on the web `grocy.shoppingListFields`/
   `grocy.shoppingListGrouping`), the notification settings and what was delivered
-  (`NotificationSettings`, `NotificationDeliveries`).
+  (`NotificationSettings`, `NotificationDeliveries`). The settings models are also
+  `@Serializable`: a settings backup (`SettingsBackup`, `docs/features/settings.md`) stores them
+  by their property names, so renaming a property loses that value of older backups.
+- `ServerConnection.ApiKey.headers` (headers for an auth proxy) and `proxyCookies` (the cookies
+  of a login on the proxy's page in the browser) are stored with the connection, encrypted like
+  the API key; `toString` names the headers without their values and masks the cookies. The
+  browser of that login keeps no cookies or web storage after it closes.
 - Sessions (`CredentialStore.sessions`, `SavedSession`, most recently used first; Android key
   `saved_sessions`, encrypted like the connection; web `grocy.savedSessions`): a logout keeps the
   login so it can be opened again without typing, only the bin of the sessions dialog

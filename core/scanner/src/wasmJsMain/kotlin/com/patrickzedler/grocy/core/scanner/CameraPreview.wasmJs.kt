@@ -48,6 +48,7 @@ internal actual fun <T> CameraPreview(
     val currentOnStateChange by rememberUpdatedState(onStateChange)
     val video = remember { createVideoElement() }
     val canvas = remember { createCanvasElement() }
+    val facing = cameraFacings(LocalScannerBehavior.current.frontCamera).first()
 
     // The video lies above the Compose canvas, so it is rounded with CSS instead of a clip
     HtmlElementView(
@@ -58,13 +59,16 @@ internal actual fun <T> CameraPreview(
         },
     )
 
-    LaunchedEffect(analyzer) {
-        val result = startCamera(video).await<CameraStartResult>()
+    LaunchedEffect(analyzer, facing) {
+        val result = startCamera(video, facing.facingMode).await<CameraStartResult>()
         val stream = result.stream
         if (stream == null) {
             currentOnStateChange(CameraState.Failed(cameraFailureOf(result.error)))
             return@LaunchedEffect
         }
+        // The front camera shows like a mirror, its frames stay as they are for decoding. The
+        // browser may have taken the other camera, so the one it started decides.
+        setMirrored(video, isMirrored(cameraFacingMode(stream), facing))
         try {
             // Browsers offer no torch API except on some Android devices
             currentOnStateChange(CameraState.Running(hasTorch = false))
@@ -109,12 +113,37 @@ private fun createVideoElement(): HTMLVideoElement = js(
 
 private fun createCanvasElement(): HTMLCanvasElement = js("document.createElement('canvas')")
 
+private val CameraFacing.facingMode: String
+    get() = when (this) {
+        CameraFacing.BACK -> "environment"
+        CameraFacing.FRONT -> "user"
+    }
+
+/** The `facingMode` the browser reports for [stream]'s camera, empty where it reports none. */
+private fun cameraFacingMode(stream: JsAny): String = js(
+    """(() => {
+        const track = stream.getVideoTracks()[0];
+        const settings = track && track.getSettings ? track.getSettings() : {};
+        return settings.facingMode || '';
+    })()""",
+)
+
+private fun setMirrored(video: HTMLVideoElement, mirrored: Boolean) {
+    js("video.style.transform = mirrored ? 'scaleX(-1)' : ''")
+}
+
 private fun setBorderRadius(video: HTMLVideoElement, radius: String) {
     js("video.style.borderRadius = radius")
 }
 
-/** Resolves to { stream } or { error } with the name of the DOMException. */
-private fun startCamera(video: HTMLVideoElement): Promise<CameraStartResult> = js(
+/**
+ * Resolves to { stream } or { error } with the name of the DOMException. [facingMode] is only
+ * preferred, so a device without that camera takes its other one.
+ */
+private fun startCamera(
+    video: HTMLVideoElement,
+    facingMode: String,
+): Promise<CameraStartResult> = js(
     """(() => {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             return Promise.resolve({ stream: null, error: 'NotSupportedError' });
@@ -122,7 +151,7 @@ private fun startCamera(video: HTMLVideoElement): Promise<CameraStartResult> = j
         return navigator.mediaDevices.getUserMedia({
             audio: false,
             video: {
-                facingMode: { ideal: 'environment' },
+                facingMode: { ideal: facingMode },
                 width: { ideal: 1280 },
                 height: { ideal: 720 }
             }

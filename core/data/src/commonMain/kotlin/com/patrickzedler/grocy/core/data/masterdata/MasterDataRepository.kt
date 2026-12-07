@@ -430,9 +430,14 @@ class MasterDataRepository(
         if (picture is PictureChange.Replace && newPicture != null) {
             api.uploadProductPicture(connection, newPicture, picture.bytes)
         }
-        // Old pictures are removed only once the product no longer refers to them
+        // Old pictures are removed only once the product no longer refers to them; a copy keeps
+        // its original's file name, so it may still show it
         if (picture != PictureChange.Keep && oldPicture != null) {
-            runCatchingApi { api.deleteProductPicture(connection, oldPicture) }
+            runCatchingApi {
+                val stillUsed = api.productsWithPicture(connection, oldPicture)
+                    .any { it.id != id && it.pictureFileName == oldPicture }
+                if (!stillUsed) api.deleteProductPicture(connection, oldPicture)
+            }
         }
         dao.upsertProduct(api.product(connection, id).toEntity())
         return id
@@ -648,7 +653,19 @@ class MasterDataRepository(
     suspend fun copyProduct(id: Int): Int {
         val connection = requireConnection()
         val copyId = api.copyProduct(connection, id)
-        dao.upsertProduct(api.product(connection, copyId).toEntity())
+        // Grocy copies the product's own conversions with it
+        val (product, conversions, resolved) = coroutineScope {
+            val product = async { api.product(connection, copyId) }
+            val conversions = async { api.quantityUnitConversions(connection) }
+            val resolved = async { api.resolvedQuantityUnitConversions(connection) }
+            Triple(product.await(), conversions.await(), resolved.await())
+        }
+        database.withWriteTransaction {
+            dao.upsertProduct(product.toEntity())
+            dao.deleteQuantityUnitConversions()
+            dao.insertQuantityUnitConversions(conversions.map { it.toEntity() })
+            storeResolvedConversions(resolved)
+        }
         return copyId
     }
 

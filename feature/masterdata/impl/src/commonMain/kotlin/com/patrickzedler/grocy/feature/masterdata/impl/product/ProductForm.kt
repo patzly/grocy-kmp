@@ -8,10 +8,10 @@ import com.patrickzedler.grocy.core.model.masterdata.PurchasePriceType
 import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.server.ProductPresets
 import com.patrickzedler.grocy.core.model.server.ServerConfig
-import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.htmlToPlainText
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.numberInputPlaces
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 
 /** The product form's inputs as typed, before validation. */
@@ -109,8 +109,8 @@ internal fun ProductFormValues.validate(
 
     fun number(field: ProductField, text: String, min: Double, places: Int, required: Boolean) {
         if (text.isBlank() && !required) return
-        val value = parseDecimal(text)
-        if (value == null || value < min || decimalPlaces(text) > places) {
+        val value = parseNumberInput(text)
+        if (value == null || value < min || numberInputPlaces(text) > places) {
             put(field, FieldError.InvalidNumber(formatDecimal(min, places), places))
         }
     }
@@ -156,8 +156,8 @@ internal fun ProductFormValues.toProduct(
     features: ProductFormFeatures,
 ): Product {
     val base = original ?: Product(id = id, name = "")
-    fun int(text: String, fallback: Int) = parseDecimal(text)?.toInt() ?: fallback
-    fun decimal(text: String, fallback: Double) = parseDecimal(text) ?: fallback
+    fun int(text: String, fallback: Int) = parseNumberInput(text)?.toInt() ?: fallback
+    fun decimal(text: String, fallback: Double) = parseNumberInput(text) ?: fallback
     return base.copy(
         id = id,
         name = name.trim(),
@@ -207,7 +207,7 @@ internal fun ProductFormValues.toProduct(
         } else {
             base.notCheckStockFulfillmentForRecipes
         },
-        calories = parseDecimal(calories),
+        calories = parseNumberInput(calories),
         quickConsumeAmount = decimal(quickConsumeAmount, 1.0),
         quickOpenAmount = decimal(quickOpenAmount, 1.0),
         defaultStockLabelType =

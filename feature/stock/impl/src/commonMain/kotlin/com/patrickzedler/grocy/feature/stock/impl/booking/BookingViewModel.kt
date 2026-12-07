@@ -13,8 +13,8 @@ import com.patrickzedler.grocy.core.data.stock.StockRepository
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.ExternalLookupResult
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
-import com.patrickzedler.grocy.core.forms.UnknownProductFlow
 import com.patrickzedler.grocy.core.forms.ScannerFieldState
+import com.patrickzedler.grocy.core.forms.UnknownProductFlow
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
 import com.patrickzedler.grocy.core.forms.productAmountUnits
@@ -43,7 +43,7 @@ import com.patrickzedler.grocy.core.model.stock.TransferBooking
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.isoDateOf
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import kotlin.math.abs
@@ -74,6 +74,8 @@ internal data class BookingPreset(
     val shoppingListCount: Int? = null,
     /** Opened to scan (the stock overview's scan button), this time only. */
     val opensScanner: Boolean = false,
+    /** Scanned before the page opened, handled like a scan on it. */
+    val barcode: String? = null,
 )
 
 /**
@@ -106,6 +108,8 @@ internal sealed interface BookingEvent {
         val fromLocation: String? = null,
         val toLocation: String? = null,
         val note: BookingNote? = null,
+        /** The product's stock amount after the booking as the server tells it, null if unknown. */
+        val stockAmount: Double? = null,
     ) : BookingEvent
 
     data class Opened(
@@ -222,6 +226,7 @@ internal class BookingViewModel(
                     if (!submitWhenReady) scanner.requestFocus(FormFocusTarget.NEXT_FIELD)
                 }
             }
+            preset.barcode?.let(::onScanned)
         }
     }
 
@@ -431,7 +436,7 @@ internal class BookingViewModel(
         } else {
             available.unopened
         }
-        val amount = parseDecimal(form.amount.text.toString())?.let { stockAmountOf(it) }
+        val amount = parseNumberInput(form.amount.text.toString())?.let { stockAmountOf(it) }
         return unopened > 0 && (amount == null || amount <= unopened + EPSILON)
     }
 
@@ -458,7 +463,7 @@ internal class BookingViewModel(
     fun inventoryChange(): InventoryChange? {
         val product = form.product ?: return null
         val details = form.details ?: return null
-        val amount = parseDecimal(form.amount.text.toString())?.let { stockAmountOf(it) }
+        val amount = parseNumberInput(form.amount.text.toString())?.let { stockAmountOf(it) }
             ?: return null
         val tare = if (product.enableTareWeightHandling) product.tareWeight else 0.0
         return inventoryChange(amount, details.stockAmount, tare)
@@ -515,8 +520,10 @@ internal class BookingViewModel(
             }
         }
         if (barcode != null) applyBarcode(barcode)
-        // Grocy's shopping list flow: the item's amount in its unit
-        if (preset.productId == product.id && preset.amount != null) {
+        // Grocy's shopping list flow: the item's amount in its unit, also for another product
+        // chosen instead, e.g. a sub product of the item's parent product
+        val isPresetProduct = preset.productId == product.id || preset.shoppingListItemId != null
+        if (isPresetProduct && preset.amount != null) {
             preset.quId?.let { id -> units.firstOrNull { it.unit.id == id } }?.let {
                 form.quId = it.unit.id
             }
@@ -525,8 +532,7 @@ internal class BookingViewModel(
         // Scan mode books one unit, a barcode's amount stays
         if (scanMode && barcode?.amount == null) setAmount(1.0)
         submitWhenReady = scanMode || (
-            preset.shoppingListItemId != null && preset.productId == product.id &&
-                settings.shoppingListToStockAutoSubmit
+            preset.shoppingListItemId != null && settings.shoppingListToStockAutoSubmit
             )
         loadContext(product.id, preset.locationId, stockId ?: preset.stockId)
     }
@@ -690,7 +696,7 @@ internal class BookingViewModel(
             return false
         }
         val product = form.product ?: return false
-        val displayAmount = parseDecimal(form.amount.text.toString()) ?: return false
+        val displayAmount = parseNumberInput(form.amount.text.toString()) ?: return false
         val amount = stockAmountOf(displayAmount)
         form.isBooking = true
         viewModelScope.launch {
@@ -733,6 +739,17 @@ internal class BookingViewModel(
         open: Boolean,
     ) {
         saveBarcodes(product.id)
+        // Asked from the server, which may have booked others meanwhile; only a hint, so a
+        // failed request leaves it out instead of failing the booking. A transfer keeps the
+        // amount and an inventory names it already.
+        val changesAmount = kind == BookingKind.PURCHASE || kind == BookingKind.CONSUME
+        val stockAmount = if (open || !changesAmount) {
+            null
+        } else {
+            var details: ProductStockDetails? = null
+            changeErrorOf { details = stock.productStockDetails(product.id) }
+            details?.stockAmount
+        }
         val tare = if (product.enableTareWeightHandling) product.tareWeight else 0.0
         val details = context.details
         val locationName = { id: Int? -> options.locations.firstOrNull { it.id == id }?.name }
@@ -765,6 +782,7 @@ internal class BookingViewModel(
                 fromLocation = locationName(form.locationId),
                 toLocation = locationName(form.toLocationId),
                 note = bookingNote(options, product, details),
+                stockAmount = stockAmount,
             )
         }
         eventChannel.send(event)
@@ -817,7 +835,7 @@ internal class BookingViewModel(
                 masterData.saveProductBarcode(
                     (existing ?: ProductBarcode(0, productId, code)).copy(
                         quId = form.quId.takeIf { withAmount },
-                        amount = parseDecimal(form.amount.text.toString())
+                        amount = parseNumberInput(form.amount.text.toString())
                             .takeIf { withAmount },
                         storeId = form.storeId.takeIf { withDefaults || isInventory() },
                         note = form.note.text.toString()
@@ -829,7 +847,7 @@ internal class BookingViewModel(
             unknownProduct.onBarcodeSaved()
         }
         val used = form.usedBarcode
-        val price = parseDecimal(form.price.text.toString())
+        val price = parseNumberInput(form.price.text.toString())
         if (kind == BookingKind.PURCHASE && used != null && price != null) {
             // Grocy keeps the price as typed, for the barcode's amount and unit
             changeErrorOf {
@@ -935,7 +953,7 @@ internal class BookingViewModel(
         return PurchaseBooking(
             amount = amount,
             price = if (config.stockPriceTracking) {
-                parseDecimal(form.price.text.toString())?.let {
+                parseNumberInput(form.price.text.toString())?.let {
                     pricePerStockUnit(
                         price = it,
                         factor = form.unit?.factor ?: 1.0,
@@ -989,7 +1007,7 @@ internal class BookingViewModel(
             purchasedDate = form.purchasedDate.text.toString()
                 .takeIf { options.settings.showPurchasedDateOnPurchase },
             price = if (config.stockPriceTracking) {
-                parseDecimal(form.price.text.toString())?.let { it * (form.unit?.factor ?: 1.0) }
+                parseNumberInput(form.price.text.toString())?.let { it * (form.unit?.factor ?: 1.0) }
             } else {
                 null
             },

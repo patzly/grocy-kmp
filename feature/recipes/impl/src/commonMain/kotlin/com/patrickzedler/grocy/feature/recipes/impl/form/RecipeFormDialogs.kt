@@ -50,6 +50,7 @@ import com.patrickzedler.grocy.core.resources.recipe_nesting_recipe
 import com.patrickzedler.grocy.core.resources.recipe_nesting_recipe_required
 import com.patrickzedler.grocy.core.resources.shopping_list_settings_round_up
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -103,6 +104,7 @@ internal fun IngredientDialog(
             amountFocus,
             scanner::onFocusHandled,
         )
+        ExternalScanEffect(onScanned = state::onScanned)
         SegmentedGroup {
             GroupItems(
                 { index, count ->

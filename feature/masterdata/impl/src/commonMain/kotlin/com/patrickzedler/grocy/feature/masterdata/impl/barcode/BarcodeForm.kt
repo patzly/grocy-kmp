@@ -5,7 +5,7 @@ import com.patrickzedler.grocy.core.forms.minimumAmount
 import com.patrickzedler.grocy.core.forms.numberError
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 
 /** The inputs of Grocy's barcode form. */
 internal data class BarcodeFormValues(
@@ -36,7 +36,7 @@ internal fun BarcodeFormValues.toBarcode(
     productId = productId,
     barcode = barcode.trim(),
     quId = quId,
-    amount = parseDecimal(amount),
+    amount = parseNumberInput(amount),
     // Without price tracking the field is hidden and the stored store stays
     storeId = if (showsStore) storeId else original?.storeId,
     lastPrice = original?.lastPrice,

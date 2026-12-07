@@ -28,6 +28,8 @@ internal class BehaviorSettingsViewModel(
 
     fun setBarcodeUsesAmount(enabled: Boolean) = update { it.copy(barcodeUsesAmount = enabled) }
 
+    fun setBrandInProductName(enabled: Boolean) = update { it.copy(brandInProductName = enabled) }
+
     private fun update(transform: (BehaviorSettings) -> BehaviorSettings) {
         viewModelScope.launch { repository.update(transform) }
     }

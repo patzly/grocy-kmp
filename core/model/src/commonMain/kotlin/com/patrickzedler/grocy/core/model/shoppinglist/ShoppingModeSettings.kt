@@ -1,17 +1,22 @@
 package com.patrickzedler.grocy.core.model.shoppinglist
 
+import kotlinx.serialization.Serializable
+
 /**
  * How the shopping mode behaves, kept on the device: whether it downloads the list by itself
  * every [syncIntervalSeconds] so several people can shop together, whether it keeps the screen
- * on and whether done items move to the end of their group; and whether what is typed as the
- * product of a new item and names none becomes its note ([unknownProductAsNote]).
+ * on, whether it shows above the lock screen ([showWhenLocked], Android only) and whether done
+ * items move to the end of their group; and whether what is typed as the product of a new item
+ * and names none becomes its note ([unknownProductAsNote]).
  */
+@Serializable
 data class ShoppingModeSettings(
     val autoSync: Boolean = true,
     val syncIntervalSeconds: Int = DEFAULT_SYNC_INTERVAL_SECONDS,
     val keepScreenOn: Boolean = true,
     val doneItemsLast: Boolean = true,
     val unknownProductAsNote: Boolean = false,
+    val showWhenLocked: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_SYNC_INTERVAL_SECONDS = 10
@@ -26,6 +31,7 @@ data class ShoppingModeSettings(
             keepScreenOn: Boolean?,
             doneItemsLast: Boolean?,
             unknownProductAsNote: Boolean? = null,
+            showWhenLocked: Boolean? = null,
         ): ShoppingModeSettings {
             val default = ShoppingModeSettings()
             return ShoppingModeSettings(
@@ -36,6 +42,7 @@ data class ShoppingModeSettings(
                 keepScreenOn = keepScreenOn ?: default.keepScreenOn,
                 doneItemsLast = doneItemsLast ?: default.doneItemsLast,
                 unknownProductAsNote = unknownProductAsNote ?: default.unknownProductAsNote,
+                showWhenLocked = showWhenLocked ?: default.showWhenLocked,
             )
         }
     }

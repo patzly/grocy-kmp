@@ -409,6 +409,38 @@ fun ShoppingListItemEntity.toModel() = ShoppingListItem(
     userfields = decodeUserfieldValues(userfields),
 )
 
+/** The item that stands for an item added offline until the server took it. */
+fun PendingShoppingListAdditionEntity.toItemEntity() = ShoppingListItemEntity(
+    id = itemId,
+    listId = listId,
+    productId = productId,
+    note = note,
+    amount = amount,
+    quId = quId,
+    done = done,
+    userfields = userfields,
+)
+
+/** [item] added offline with the negative id [itemId], see [PendingShoppingListAdditionEntity]. */
+fun pendingAdditionOf(
+    itemId: Int,
+    item: ShoppingListItem,
+    addsProduct: Boolean,
+) = PendingShoppingListAdditionEntity(
+    itemId = itemId,
+    addsProduct = addsProduct,
+    listId = item.listId,
+    productId = item.productId,
+    note = item.note,
+    amount = item.amount,
+    quId = item.quId,
+    done = item.done,
+    userfields = encodeUserfieldValues(item.userfields),
+)
+
+/** The item [this] adds, with its negative id. */
+fun PendingShoppingListAdditionEntity.toItem() = toItemEntity().toModel()
+
 fun StockAmount.toEntity() = StockEntity(
     productId = productId,
     amount = amount,

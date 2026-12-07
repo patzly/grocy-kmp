@@ -13,10 +13,11 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 /**
- * Tor and the HTTP proxy, read once at app start in [scope], so the network page shows the stored
- * values in its first frame and no request leaves before they are known. Requests use the
- * settings the app started with: an HTTP client keeps connections open, and one opened before a
- * change would else carry requests past the new proxy.
+ * Tor, the user's proxy and the loading timeout, read once at app start in [scope], so the
+ * network page shows the stored values in its first frame and no request leaves before they are
+ * known. Requests take the proxy the app started with: an HTTP client keeps connections open, and
+ * one opened before a change would else carry requests past the new proxy. The loading timeout
+ * applies at once.
  */
 class NetworkSettingsRepository(
     private val settingsStore: SettingsStore,
@@ -42,6 +43,11 @@ class NetworkSettingsRepository(
         return networkProxyOf(checkNotNull(startSettings))
     }
 
+    /** The user's loading timeout as it is now, the default until the settings are read. */
+    val loadingTimeoutMillis: Long
+        get() = (settings.value?.loadingTimeoutSeconds
+            ?: NetworkSettings.DEFAULT_LOADING_TIMEOUT_SECONDS) * MILLIS_PER_SECOND
+
     /** Whether [settings] send requests elsewhere than this process does until a restart. */
     fun restartRequired(settings: NetworkSettings): Boolean =
         proxyInProcess.let { it != null && it != networkProxyOf(settings) }
@@ -52,3 +58,5 @@ class NetworkSettingsRepository(
         settingsStore.setNetworkSettings(transform(current))
     }
 }
+
+private const val MILLIS_PER_SECOND = 1000L

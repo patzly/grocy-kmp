@@ -117,6 +117,21 @@ class BookingViewModelTest {
     }
 
     @Test
+    fun anAmountTypedAsCalculationIsBookedAsItsResult() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.PURCHASE)
+        viewModel.selectProduct(1)
+        advanceUntilIdle()
+        viewModel.form.amount.setTextAndPlaceCursorAtEnd("1+1")
+        viewModel.form.dueDate.setTextAndPlaceCursorAtEnd("2026-11-30")
+
+        assertTrue(viewModel.book())
+        advanceUntilIdle()
+
+        // 2 packs of 6
+        assertEquals(12.0, body("add").single()["amount"]!!.jsonPrimitive.double, 1e-6)
+    }
+
+    @Test
     fun purchaseBooksTheAmountAndPriceInTheStockUnit() = runTest(dispatcher) {
         val viewModel = viewModel(BookingKind.PURCHASE)
         viewModel.selectProduct(1)
@@ -140,6 +155,50 @@ class BookingViewModelTest {
         assertEquals("2026-11-30", body["best_before_date"]!!.jsonPrimitive.content)
         // The form is ready for the next product
         assertNull(viewModel.form.product)
+    }
+
+    @Test
+    fun theMessageTellsTheStockAmountTheServerHasAfterTheBooking() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.PURCHASE)
+        viewModel.selectProduct(1)
+        advanceUntilIdle()
+        viewModel.form.amount.setTextAndPlaceCursorAtEnd("2")
+        viewModel.form.dueDate.setTextAndPlaceCursorAtEnd("2026-11-30")
+        // Someone else purchased too: the 3 pieces before plus 12 would be 15
+        server.respond(
+            "/api/stock/products/1",
+            body = MasterDataJson.MILK_DETAILS
+                .replace(""""stock_amount":"3"""", """"stock_amount":"20""""),
+        )
+
+        viewModel.events.test {
+            viewModel.book()
+            advanceUntilIdle()
+
+            val event = awaitItem()
+            assertIs<BookingEvent.Booked>(event)
+            assertEquals(20.0, event.stockAmount)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun aStockAmountTheServerDoesNotTellLeavesTheMessageWithoutIt() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.CONSUME)
+        viewModel.selectProduct(1)
+        advanceUntilIdle()
+        viewModel.form.amount.setTextAndPlaceCursorAtEnd("1")
+        server.respond("/api/stock/products/1", status = HttpStatusCode.InternalServerError)
+
+        viewModel.events.test {
+            viewModel.book()
+            advanceUntilIdle()
+
+            val event = awaitItem()
+            assertIs<BookingEvent.Booked>(event)
+            assertNull(event.stockAmount)
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     @Test
@@ -330,6 +389,22 @@ class BookingViewModelTest {
     }
 
     @Test
+    fun aCodeScannedBeforeThePageOpenedChoosesItsProduct() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.CONSUME, BookingPreset(barcode = "grcy:p:1"))
+
+        assertEquals(1, viewModel.form.product?.id)
+        assertEquals(FormFocusTarget.NEXT_FIELD, viewModel.scanner.focusTarget)
+    }
+
+    @Test
+    fun anUnknownCodeScannedBeforeThePageOpenedAsksWhatItIs() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.PURCHASE, BookingPreset(barcode = "123456"))
+
+        assertNull(viewModel.form.product)
+        assertEquals("123456", viewModel.unknownProduct.input)
+    }
+
+    @Test
     fun anUnknownScanClosesTheScannerForTheQuestion() = runTest(dispatcher) {
         val viewModel = viewModel(
             BookingKind.PURCHASE,
@@ -493,6 +568,21 @@ class BookingViewModelTest {
             assertEquals(BookingEvent.Done, awaitItem())
         }
         assertEquals(listOf(5), removedItems)
+    }
+
+    @Test
+    fun theShoppingListItemsAmountStaysForASubProductChosenInstead() = runTest(dispatcher) {
+        val viewModel = viewModel(
+            BookingKind.PURCHASE,
+            BookingPreset(productId = 4, amount = 12.0, quId = 2, shoppingListItemId = 5),
+        )
+
+        viewModel.selectProduct(1)
+        advanceUntilIdle()
+
+        // Like Grocy's flow, the item's 12 pieces as 2 packs of the chosen product
+        assertEquals(1, viewModel.form.product?.id)
+        assertEquals("2", viewModel.form.amount.text.toString())
     }
 
     @Test

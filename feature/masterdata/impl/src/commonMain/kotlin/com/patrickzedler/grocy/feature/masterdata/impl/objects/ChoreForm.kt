@@ -22,12 +22,12 @@ import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.Weekday
 import com.patrickzedler.grocy.core.model.server.ServerConfig
-import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
 import com.patrickzedler.grocy.core.model.text.normalizedDateTime
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.numberInputPlaces
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -95,9 +95,9 @@ internal fun ChoreValues.validate(
         put(ObjectField.ASSIGNED_USERS, FieldError.Required)
     }
     if (features.stock && consumeProduct && productAmount.isNotBlank()) {
-        val amount = parseDecimal(productAmount)
+        val amount = parseNumberInput(productAmount)
         val minimum = minimumAmount(decimals)
-        if (amount == null || amount < minimum || decimalPlaces(productAmount) > decimals) {
+        if (amount == null || amount < minimum || numberInputPlaces(productAmount) > decimals) {
             put(
                 ObjectField.PRODUCT_AMOUNT,
                 FieldError.InvalidNumber(formatDecimal(minimum, decimals), decimals),
@@ -139,7 +139,7 @@ internal fun ChoreValues.toChore(id: Int, original: Chore?, features: ChoreFormF
         consumeProductOnExecution = consume ?: false,
         productId = if (ownProduct) productId else original?.productId,
         productAmount = if (ownProduct) {
-            parseDecimal(productAmount)
+            parseNumberInput(productAmount)
         } else {
             original?.productAmount
         },

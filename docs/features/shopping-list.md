@@ -31,7 +31,8 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   in a dialog), clear list (asks) and clear done items, the stock actions (add products below
   min. stock amount, overdue/expired ones, "Add all list items to stock") and Print (only
   Grocy's thermal printer, `ServerConfig.thermalPrinter`). Left out on purpose: the month
-  calendar, browser printing, collapsing groups, sorting by other columns than the name, and
+  calendar, browser printing, collapsing groups (only the shopping mode collapses them), sorting
+  by other columns than the name, and
   "create or assign product" for unknown barcodes (a scan only picks known products).
 - "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`
   as detail beside the list (`openDetail`, the list it was opened from; the list marks the
@@ -59,6 +60,22 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   `error` at once, both read as text. Sending goes through the shared `PendingSender`
   (`docs/architecture/database.md`); the page of pending changes counts a list's queued check
   offs together and can discard them, which brings back what the items were.
+- Putting items on a list works offline too (product requirement): "Add to shopping list"
+  (`addProduct`, also the watch's), a new item of the item form (`saveItem`) and the watch's
+  spoken notes try the server first (`sendingWhileReachable`); offline or on a 5xx they are
+  queued (`pending_shopping_list_additions`, `adds_product` for Grocy's add-product) and an item
+  with a new negative id (below the lowest stored one) stands for each on its list at once, with
+  its sync state like a check off. The replay sends them in their order before the check offs:
+  add-product again, so Grocy adds the amount to an item of the product others put on the list
+  meanwhile (never calculated here), or a POST of the item; the item then stands under its real
+  id until the download, so the notification of others' changes never counts it, a check off of
+  it goes into the check off queue, its userfields follow when the server can. A 4xx drops it,
+  a 5xx or offline keeps it. Until sent it can be checked off, edited (the queued entry changes;
+  a changed product makes it a plain item) and deleted (just not added) offline, discarding the
+  list's changes on the page of pending changes forgets it, "Clear list" and deleting the list
+  take it along. Downloads keep the queued items after the server's. Grocy's add-product answers
+  without the item, so `GrocyApi.addProductToShoppingList` asks for it afterwards; that question
+  failing only leaves the id out, the product was added and must not be queued or sent again.
 - The list's notes work offline too (`ShoppingListRepository.saveNotes`): stored at once with a
   queued entry (`pending_shopping_list_notes`, the list id as key), replayed like the check offs
   (PUT of only `description`, dropped on a 4xx, kept on a 5xx or offline, removed only while
@@ -75,11 +92,22 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   no menu), sent at once where possible; with the setting done items move into a group "Done"
   after all others, which exists only while an item is done (`buildShoppingList(doneGroup)`).
   Rows, group titles and the total are animated items (`insetItems(animate = true)`, Compose's
-  `animateItem`: they move to their new place with its default spring). Pull to refresh; with
+  `animateItem`: they move to their new place with its default spring). Each group title has
+  the same space above and below and a narrow icon button with an arrow at its end
+  (`ic_rounded_expand_more`, turned up while expanded; "Collapse"/"Expand") that collapses the
+  group: its rows leave the list (`ShoppingModeViewModel.collapsedGroups`, kept until the
+  shopping mode closes). Like the help dialog's answers nothing is cut off: expanding makes room
+  first and fades the rows in afterwards, collapsing fades them out first and moves the items
+  below up afterwards (`ItemAnimation` of `insetItem(s)`, only while a toggle runs). Pull to
+  refresh; with
   auto sync
   `syncWhileShown` downloads only the items (`ShoppingListRepository.refreshItemsOnly`, queued
   changes first) every interval while the screen is started, quietly offline, so several people
   can shop together. The screen stays on with the setting (`KeepScreenOn`).
+  "Show on lock screen" (Android 8.1+, off by default, `ShoppingModeSettings.showWhenLocked`)
+  sets `setShowWhenLocked` only while the shopping mode is shown (`ShowWhenLocked`, `core:ui`):
+  the power button brings the list without unlocking, leaving it brings the lock screen back, so
+  no other page is reachable locked.
 - "Add to shopping list" and the item form share their fields (`ShoppingListItemInputs`,
   `ShoppingListItemFields`); `ShoppingListRepository.addProduct` keeps Grocy's merge of
   add-product.

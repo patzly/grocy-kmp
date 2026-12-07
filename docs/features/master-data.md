@@ -11,8 +11,10 @@ printing, which the products, the stock pages and the shopping list open, lives 
 
 Master data (`feature:masterdata`), built after Grocy's web frontend:
 - `MasterDataScreen` (beside the start screen without back button and app menu, the start
-  screen's bar has it) lists the categories of Grocy's "Manage master data" menu in its order and
-  hides the ones whose feature flag is off (`MasterDataCategory.isAvailable`), from the eager
+  screen's bar has it) lists the categories of Grocy's "Manage master data" menu in its order,
+  in three groups like the start screen's default sections (`MasterDataGroup`: products to
+  product groups, chores to task categories, userfields and userentities; a group without
+  available categories is left out), and hides the ones whose feature flag is off (`MasterDataCategory.isAvailable`), from the eager
   `ServerRepository.serverConfig` (`MasterDataDependencies.serverConfig`), so they show in the
   first frame: on the web a refresh's write transaction keeps the single database connection
   busy for seconds while animations run, and reads wait behind it; every category shows its
@@ -207,7 +209,15 @@ scene, not the window (`PaneBackgroundScene` provides it).
   form like "Save & return", a created one turns the form into its edit form. Userfields are
   edited by type (`UserfieldInput`, only changed ones are sent; files and images read only),
   the picture through `PictureDialog` (`core:forms`, shared with the recipe form;
-  `rememberImagePicker` of `core:ui`; its item
+  `rememberImagePicker` of `core:ui`, which turns the picture upright after its EXIF
+  orientation, scales it to at most 2048 pixels and encodes it again as JPEG, PNG when
+  transparent, so a phone photo is no 5 to 15 MB upload and its location never reaches the
+  server; GIFs and what the platform cannot decode stay as they are; "Take photo" above it,
+  `rememberCameraCapture`, prepares a camera picture the same way: on Android the camera app
+  writes it to the cache through the `FileProvider` of `apps/shared` (deleted once read), after
+  asking for the camera permission the scanner's manifest declares, denied for good the item
+  says so and opens the app's settings; browsers on touch devices use a file input with
+  `capture`, desktop browsers and devices without a camera app show no item; its item
   shows the picture the product will have before its arrow, the stored list picture or the
   picked one, `ProductViewModel.thumbnail`, and "No picture available" without one), the parent
   product can also be scanned (barcode or grocycode `grcy:p:<id>`): the scanner opens inside the

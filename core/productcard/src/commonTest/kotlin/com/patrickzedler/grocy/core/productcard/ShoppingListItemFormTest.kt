@@ -34,16 +34,18 @@ class ShoppingListItemFormTest {
     ) = ShoppingListItemValues(listId, productId, amount, quId, note)
 
     @Test
-    fun listAndAmountAreRequired() {
-        val errors = values(listId = null, amount = "").validate(decimals = 2)
+    fun listIsRequired() {
+        val errors = values(listId = null).validate(decimals = 2)
 
-        assertEquals(
-            mapOf(
-                ObjectField.SHOPPING_LIST to FieldError.Required,
-                ObjectField.AMOUNT to FieldError.Required,
-            ),
-            errors,
-        )
+        assertEquals(mapOf(ObjectField.SHOPPING_LIST to FieldError.Required), errors)
+    }
+
+    @Test
+    fun emptyAmountIsAllowedLikeInGrocyAndSavedAsZero() {
+        val values = values(amount = "")
+
+        assertTrue(values.validate(decimals = 2).isEmpty())
+        assertEquals(0.0, values.toItem(id = 1, done = false, unit = null).amount)
     }
 
     @Test

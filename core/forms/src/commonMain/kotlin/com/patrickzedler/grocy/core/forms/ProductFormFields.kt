@@ -11,12 +11,15 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -25,6 +28,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -52,7 +56,13 @@ import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.model.text.CALCULATION_DECIMALS
+import com.patrickzedler.grocy.core.model.text.Calculation
+import com.patrickzedler.grocy.core.model.text.calculate
+import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.calculation_invalid
 import com.patrickzedler.grocy.core.resources.data_date_invalid
 import com.patrickzedler.grocy.core.resources.data_not_before_now
 import com.patrickzedler.grocy.core.resources.data_datetime_invalid
@@ -99,6 +109,10 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  *   shows its value, tapping it calls this, and the keyboard's way through the form passes it.
  * @param trailingButton a button after [trailingAction] that keeps its own click when
  *   [onFieldClick] makes the rest of the field a button, e.g. a date field's scanner.
+ * @param calculates lets the user type a calculation such as "2 × 1,5 + 3", which Enter or the
+ *   keyboard's action replaces by its result before going on with the next press, and so does
+ *   leaving the field; a wrong one shows an error. Saving reads a calculation as its result too
+ *   (`parseNumberInput`). On for number fields with a [stepper].
  * @param help explains the field like Grocy's question mark: the tooltip of a [HelpButton], the
  *   first of the field's actions. [hint] stays for what the user should see without asking, e.g.
  *   what an entered value means.
@@ -129,10 +143,40 @@ fun TextItem(
     onFieldClick: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     trailingButton: (@Composable () -> Unit)? = null,
+    calculates: Boolean = stepper != null,
 ) {
     val form = LocalFormFocus.current
     val isDone = isLastField && !multiLine
     val haptic = LocalHapticFeedback.current
+    // The text whose calculation is wrong, the error goes once the user changes it
+    var invalidCalculation by remember(state) { mutableStateOf<String?>(null) }
+    val shownError = if (invalidCalculation == state.text.toString()) {
+        stringResource(Res.string.calculation_invalid)
+    } else {
+        error
+    }
+    val separator = platformDecimalSeparator()
+    var wasFocused by remember { mutableStateOf(false) }
+    // True when the text was a calculation and Enter or the keyboard's action is used up by it;
+    // leaving the field calculates too, without the haptic of a key the user just pressed
+    val calculateText: (pressed: Boolean) -> Boolean = calculate@{ pressed ->
+        if (!calculates) return@calculate false
+        val text = state.text.toString()
+        when (val calculation = calculate(text)) {
+            Calculation.None -> false
+            is Calculation.Result -> {
+                state.setTextAndPlaceCursorAtEnd(
+                    formatDecimal(calculation.value, CALCULATION_DECIMALS, separator),
+                )
+                true
+            }
+            Calculation.Invalid -> {
+                invalidCalculation = text
+                if (pressed) haptic.performHapticFeedback(HapticFeedbackType.Reject)
+                true
+            }
+        }
+    }
     // Where the buttons at the end start, so the field's button leaves their clicks to them
     val buttonArea = remember { TrailingButtonArea() }
     val end = fieldEndOf(
@@ -195,7 +239,11 @@ fun TextItem(
                             Modifier
                         },
                     )
-                    .onFocusChanged { onFocusChange(it.isFocused) },
+                    .onFocusChanged {
+                        if (wasFocused && !it.isFocused) calculateText(false)
+                        wasFocused = it.isFocused
+                        onFocusChange(it.isFocused)
+                    },
                 enabled = enabled,
                 readOnly = onFieldClick != null,
                 inputTransformation = inputTransformation,
@@ -204,7 +252,7 @@ fun TextItem(
                 trailingIcon = trailing,
                 suffix = suffix?.let { { Text(it) } },
                 // The stepper shows it below its buttons too, so they stay centered on the field
-                supportingText = error?.takeIf { stepper == null }?.let { text ->
+                supportingText = shownError?.takeIf { stepper == null }?.let { text ->
                     {
                         Text(
                             text = text,
@@ -212,7 +260,7 @@ fun TextItem(
                         )
                     }
                 },
-                isError = error != null,
+                isError = shownError != null,
                 keyboardOptions = KeyboardOptions(
                     capitalization = if (keyboardType == KeyboardType.Text && autoCorrect) {
                         KeyboardCapitalization.Sentences
@@ -228,11 +276,18 @@ fun TextItem(
                     },
                 ),
                 // Outside of a form Done only closes the keyboard, its default
-                onKeyboardAction = if (isDone && form != null) {
-                    { form.submit() }
-                } else {
-                    null
+                onKeyboardAction = when {
+                    calculates -> KeyboardActionHandler { performDefaultAction ->
+                        when {
+                            calculateText(true) -> Unit
+                            isDone && form != null -> form.submit()
+                            else -> performDefaultAction()
+                        }
+                    }
+                    isDone && form != null -> KeyboardActionHandler { form.submit() }
+                    else -> null
                 },
+                onEnterKey = if (calculates) ({ calculateText(true) }) else null,
                 autoFocus = autoFocus,
                 // Multi-line fields start as high as the others and grow with their paragraphs
                 lineLimits = if (multiLine) {
@@ -243,7 +298,11 @@ fun TextItem(
             )
         }
         if (onFieldClick != null) {
-            val description = listOfNotNull(label, state.text.toString().ifEmpty { null }, error)
+            val description = listOfNotNull(
+                label,
+                state.text.toString().ifEmpty { null },
+                shownError,
+            )
                 .joinToString(", ")
             Box(Modifier.fillMaxWidth().onGloballyPositioned(buttonArea::onFieldPlaced)) {
                 field(Modifier.fillMaxWidth())
@@ -273,7 +332,7 @@ fun TextItem(
                 stepper = stepper,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = enabled,
-                error = error,
+                error = shownError,
                 field = field,
             )
         }
@@ -469,3 +528,4 @@ fun <T> ChoiceItem(
         )
     }
 }
+

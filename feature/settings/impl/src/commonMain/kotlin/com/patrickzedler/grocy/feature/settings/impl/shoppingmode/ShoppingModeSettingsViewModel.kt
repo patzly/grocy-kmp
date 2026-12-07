@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.feature.settings.impl.SettingError
 import com.patrickzedler.grocy.feature.settings.impl.numberSettingError
 import kotlinx.coroutines.FlowPreview
@@ -56,7 +56,7 @@ internal class ShoppingModeSettingsViewModel(
             places = 0,
         )
         syncIntervalError = error
-        val seconds = parseDecimal(text)?.toInt()
+        val seconds = parseNumberInput(text)?.toInt()
         if (error == null && seconds != null) {
             repository.update { it.copy(syncIntervalSeconds = seconds) }
         }
@@ -65,6 +65,9 @@ internal class ShoppingModeSettingsViewModel(
     fun setAutoSync(autoSync: Boolean) = update { it.copy(autoSync = autoSync) }
 
     fun setKeepScreenOn(keepScreenOn: Boolean) = update { it.copy(keepScreenOn = keepScreenOn) }
+
+    fun setShowWhenLocked(showWhenLocked: Boolean) =
+        update { it.copy(showWhenLocked = showWhenLocked) }
 
     fun setDoneItemsLast(doneItemsLast: Boolean) = update { it.copy(doneItemsLast = doneItemsLast) }
 

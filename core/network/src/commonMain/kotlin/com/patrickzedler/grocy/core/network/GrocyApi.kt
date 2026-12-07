@@ -117,15 +117,19 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsBytes
 import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.request
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.URLBuilder
+import io.ktor.http.Url
 import io.ktor.http.appendPathSegments
 import io.ktor.http.content.ByteArrayContent
 import io.ktor.http.content.OutgoingContent
 import io.ktor.http.content.TextContent
 import io.ktor.http.isSuccess
+import io.ktor.http.takeFrom
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.io.encoding.Base64
 import kotlinx.coroutines.async
@@ -148,6 +152,8 @@ class GrocyApi(
     private val httpClient: HttpClient,
     ingressSessionSource: IngressSessionSource = WebSocketIngressSessionSource(httpClient),
     private val apiKeyAsQueryParameter: Boolean = sendApiKeyAsQueryParameter,
+    /** Told when the proxy of a browser login asks for a new one, where the app offers it. */
+    private val proxyLogins: ProxyLoginRequests? = null,
 ) {
 
     private val ingress = HomeAssistantIngress(ingressSessionSource)
@@ -177,6 +183,15 @@ class GrocyApi(
     /** All products, disabled ones included, with their userfield values. */
     suspend fun products(connection: ServerConnection): List<Product> =
         get<List<ProductDto>>(connection, "objects", PRODUCTS).map { it.toModel() }
+
+    /** The products showing the picture [fileName]; a copied product keeps its original's. */
+    suspend fun productsWithPicture(connection: ServerConnection, fileName: String): List<Product> =
+        get<List<ProductDto>>(
+            connection,
+            "objects",
+            PRODUCTS,
+            query = listOf("query[]" to "picture_file_name=$fileName"),
+        ).map { it.toModel() }
 
     suspend fun product(connection: ServerConnection, id: Int): Product =
         get<ProductDto>(connection, "objects", PRODUCTS, id.toString()).toModel()
@@ -589,7 +604,11 @@ class GrocyApi(
     /**
      * Puts [productAmount] (in the stock unit) of the product on shopping list [listId], shown
      * in unit [quId], like Grocy's "Add to shopping list": an item of the product on that list
-     * gets the amount added. Returns the id of the product's item, null if it is not found.
+     * gets the amount added. Returns the id of the product's item, null if it is not found or
+     * could not be asked for.
+     *
+     * @throws GrocyApiException only if the product was not added: once Grocy took it, a failed
+     *   question for the item must not make a caller add it a second time.
      */
     suspend fun addProductToShoppingList(
         connection: ServerConnection,
@@ -614,15 +633,19 @@ class GrocyApi(
             ),
         )
         // Grocy answers without the item, its userfields need its id
-        return get<List<ShoppingListItemDto>>(
-            connection,
-            "objects",
-            "shopping_list",
-            query = listOf(
-                "query[]" to "product_id=$productId",
-                "query[]" to "shopping_list_id=$listId",
-            ),
-        ).firstOrNull()?.id
+        return try {
+            get<List<ShoppingListItemDto>>(
+                connection,
+                "objects",
+                "shopping_list",
+                query = listOf(
+                    "query[]" to "product_id=$productId",
+                    "query[]" to "shopping_list_id=$listId",
+                ),
+            ).firstOrNull()?.id
+        } catch (_: GrocyApiException) {
+            null
+        }
     }
 
     /** Every item of every shopping list, with their userfields. */
@@ -1495,7 +1518,16 @@ class GrocyApi(
         connection: ServerConnection,
         vararg path: String,
         query: List<Pair<String, String>> = emptyList(),
-    ): T = decode(execute(connection, HttpMethod.Get, path.toList(), query))
+    ): T {
+        val response = execute(connection, HttpMethod.Get, path.toList(), query)
+        return try {
+            decode(response)
+        } catch (e: GrocyApiException.NotGrocyServer) {
+            // A proxy may show its login page at the server's own address instead of redirecting
+            proxyLogins?.report(connection, e)
+            throw e
+        }
+    }
 
     private suspend inline fun <reified T> decode(response: HttpResponse): T =
         try {
@@ -1513,6 +1545,19 @@ class GrocyApi(
         path: List<String>,
         query: List<Pair<String, String>> = emptyList(),
         body: OutgoingContent? = null,
+    ): HttpResponse = try {
+        checkedResponse(connection, method, path, query, body)
+    } catch (e: GrocyApiException) {
+        proxyLogins?.report(connection, e)
+        throw e
+    }
+
+    private suspend fun checkedResponse(
+        connection: ServerConnection,
+        method: HttpMethod,
+        path: List<String>,
+        query: List<Pair<String, String>>,
+        body: OutgoingContent?,
     ): HttpResponse {
         var response = send(connection, method, path, query, body)
         if (response.status == HttpStatusCode.Unauthorized &&
@@ -1524,6 +1569,10 @@ class GrocyApi(
         }
         when {
             response.status == HttpStatusCode.Unauthorized -> throw GrocyApiException.Unauthorized()
+            // Redirects Ktor does not follow (writes, HTTPS to HTTP) and, with status 0, those
+            // the browser stopped
+            response.status.value == 0 || response.status.value in REDIRECTS ->
+                throw GrocyApiException.Redirected(redirectTarget(response))
             !response.status.isSuccess() -> throw GrocyApiException.HttpError(
                 statusCode = response.status.value,
                 serverMessage = errorMessageOf(response),
@@ -1534,6 +1583,12 @@ class GrocyApi(
         }
         return response
     }
+
+    /** The server address a redirect points to, null where the browser hides it. */
+    private fun redirectTarget(response: HttpResponse): String? =
+        response.headers[HttpHeaders.Location]?.let { location ->
+            serverUrlOf(URLBuilder(response.request.url).takeFrom(location).buildString())
+        }
 
     /** Grocy explains rejected requests in `error_message`, e.g. a name that exists already. */
     private suspend fun errorMessageOf(response: HttpResponse): String? =
@@ -1559,6 +1614,7 @@ class GrocyApi(
         return request {
             httpClient.request(baseUrl) {
                 this.method = method
+                attributes.put(SecretsOrigin, originOf(Url(baseUrl)))
                 url {
                     appendPathSegments("api", *path.toTypedArray())
                     query.forEach { (name, value) -> parameters.append(name, value) }
@@ -1568,6 +1624,10 @@ class GrocyApi(
                 }
                 if (apiKey != null && !apiKeyAsQueryParameter) {
                     header(API_KEY_HEADER, apiKey)
+                }
+                (connection as? ServerConnection.ApiKey)?.let { apiKeyConnection ->
+                    apiKeyConnection.headers.forEach { (name, value) -> header(name, value) }
+                    apiKeyConnection.proxyCookies?.let { header(HttpHeaders.Cookie, it) }
                 }
                 if (ingressSession != null) {
                     header(HttpHeaders.Cookie, "$INGRESS_COOKIE=${ingressSession.sessionId}")
@@ -1583,6 +1643,8 @@ class GrocyApi(
         try {
             block()
         } catch (e: CancellationException) {
+            throw e
+        } catch (e: GrocyApiException) {
             throw e
         } catch (e: Throwable) {
             // Throwable, not Exception: on Wasm a failed fetch arrives as a Kotlin Error
@@ -1627,6 +1689,8 @@ class GrocyApi(
         private const val SHOPPING_LISTS = "shopping_lists"
 
         private const val INGRESS_COOKIE = "ingress_session"
+
+        private val REDIRECTS = 300..399
     }
 }
 

@@ -133,7 +133,9 @@ internal val GrocyApiException.isRejectedForGood: Boolean
 internal suspend fun <T : Any> sendingWhileReachable(block: suspend () -> T): T? = try {
     block()
 } catch (e: GrocyApiException) {
+    // A redirect stays until the user enters the new address, the actions wait for it
     val isTemporary = e is GrocyApiException.Unreachable ||
+        e is GrocyApiException.Redirected ||
         (e is GrocyApiException.HttpError && e.statusCode >= HTTP_SERVER_ERROR)
     if (!isTemporary) throw e
     null

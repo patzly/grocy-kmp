@@ -17,6 +17,8 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.ktor.client.js)
+            // The fetch types of the Js engine's request hook
+            implementation(libs.kotlinx.browser)
         }
         commonTest.dependencies {
             implementation(libs.ktor.client.mock)

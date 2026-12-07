@@ -141,7 +141,7 @@ class WearAddViewModelTest {
     }
 
     @Test
-    fun offlineNothingIsAddedAndTheWatchSaysSo() = runTest(dispatcher) {
+    fun offlineTheItemIsQueuedLikeOnThePhone() = runTest(dispatcher) {
         val viewModel = viewModel()
         viewModel.start("milk")
         advanceUntilIdle()
@@ -150,7 +150,9 @@ class WearAddViewModelTest {
         viewModel.add()
         advanceUntilIdle()
 
-        assertEquals(WearAddEvent.OFFLINE, viewModel.event.value)
+        assertEquals(WearAddEvent.ADDED, viewModel.event.value)
         assertEquals(false, viewModel.state.value.isSaving)
+        val queued = environment.database.shoppingListDao().pendingAdditions().single()
+        assertEquals(1, queued.productId)
     }
 }

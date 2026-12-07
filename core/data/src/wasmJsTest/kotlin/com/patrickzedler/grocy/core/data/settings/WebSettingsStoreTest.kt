@@ -19,6 +19,7 @@ import com.patrickzedler.grocy.core.model.chores.ChoresJournalOptions
 import com.patrickzedler.grocy.core.model.chores.ChoresOverviewGrouping
 import com.patrickzedler.grocy.core.model.chores.ChoresOverviewOptions
 import com.patrickzedler.grocy.core.model.equipment.EquipmentOptions
+import com.patrickzedler.grocy.core.model.network.NetworkSettings
 import com.patrickzedler.grocy.core.model.notifications.NotificationDeliveries
 import com.patrickzedler.grocy.core.model.notifications.NotificationDelivery
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
@@ -27,6 +28,7 @@ import com.patrickzedler.grocy.core.model.recipes.RecipeField
 import com.patrickzedler.grocy.core.model.recipes.RecipeGrouping
 import com.patrickzedler.grocy.core.model.recipes.RecipesOptions
 import com.patrickzedler.grocy.core.model.recipes.RecipesView
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
@@ -91,6 +93,49 @@ class WebSettingsStoreTest {
 
         assertEquals(false, store.scanDueDates.first())
         assertEquals(false, WebSettingsStore(storage).scanDueDates.first())
+    }
+
+    @Test
+    fun scannerOptionsAreStoredAndRestored() = runTest {
+        val storage = InMemoryStorage()
+        val options = ScannerOptions(frontCamera = true, hardwareScanner = true)
+
+        WebSettingsStore(storage).setScannerOptions(options)
+
+        assertEquals(options, WebSettingsStore(storage).scannerOptions.first())
+    }
+
+    @Test
+    fun storedScannerOptionsStayReadable() = runTest {
+        val storage = InMemoryStorage(
+            WebSettingsStore.SCANNER_OPTIONS to """{"frontCamera":true,"scanSound":true,"future":1}""",
+        )
+
+        assertEquals(
+            ScannerOptions(frontCamera = true, scanSound = true),
+            WebSettingsStore(storage).scannerOptions.first(),
+        )
+    }
+
+    @Test
+    fun unreadableScannerOptionsAreTheDefaults() = runTest {
+        val storage = InMemoryStorage(WebSettingsStore.SCANNER_OPTIONS to "{broken")
+
+        assertEquals(ScannerOptions(), WebSettingsStore(storage).scannerOptions.first())
+    }
+
+    @Test
+    fun onlyTheLoadingTimeoutOfTheNetworkSettingsIsKept() = runTest {
+        val storage = InMemoryStorage()
+
+        WebSettingsStore(storage).setNetworkSettings(
+            NetworkSettings(useTor = true, loadingTimeoutSeconds = 90),
+        )
+
+        assertEquals(
+            NetworkSettings(loadingTimeoutSeconds = 90),
+            WebSettingsStore(storage).networkSettings.first(),
+        )
     }
 
     @Test
@@ -181,6 +226,7 @@ class WebSettingsStoreTest {
             dateKeyboard = true,
             dateInputOrder = DateInputOrder.MONTH_FIRST,
             barcodeUsesAmount = false,
+            brandInProductName = true,
         )
 
         WebSettingsStore(storage).setBehaviorSettings(settings)

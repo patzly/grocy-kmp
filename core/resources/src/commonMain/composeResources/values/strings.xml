@@ -31,6 +31,8 @@
   <string name="split_action">Change split to %1$d percent</string>
   <string name="fab_menu_expanded">Expanded</string>
   <string name="fab_menu_collapsed">Collapsed</string>
+  <string name="action_expand">Expand</string>
+  <string name="action_collapse">Collapse</string>
 
   <!-- Common actions -->
   <string name="action_back">Back</string>
@@ -112,6 +114,23 @@
   <string name="login_manual_server_type_description">Grocy connects to your Grocy server directly, Home Assistant through its Grocy add-on.</string>
   <string name="login_manual_group_grocy">Grocy server</string>
   <string name="login_manual_group_addon">Grocy add-on</string>
+  <string name="login_manual_group_headers">Proxy authentication</string>
+  <string name="login_manual_add_header">Add header</string>
+  <string name="login_manual_add_header_description">For a proxy in front of Grocy that asks for its own login, e.g. Cloudflare Access. For Basic auth, write user:password@ in front of the address.</string>
+  <string name="login_manual_header_name">Header name</string>
+  <string name="login_manual_header_value">Value</string>
+  <string name="login_manual_header_remove">Remove header</string>
+  <string name="login_browser">Sign in with browser</string>
+  <string name="login_browser_description">For a login page of the proxy, e.g. Authelia or Authentik</string>
+  <string name="login_browser_done">Signed in with browser</string>
+  <string name="login_browser_done_description">Its cookies go with every request. Tap to sign in again</string>
+  <string name="login_browser_remove">Remove browser login</string>
+  <string name="login_browser_proxy_unsupported">This device’s WebView cannot use the proxy of the network settings, so the login page cannot be opened.</string>
+  <string name="proxy_login_expired">The proxy in front of Grocy asks for a new login, e.g. because the last one expired. Sign in with the browser again so the app reaches Grocy.</string>
+  <string name="login_manual_header_invalid_name">Enter a name without spaces or special characters</string>
+  <string name="login_manual_header_reserved">The app sets this header itself</string>
+  <string name="login_manual_header_duplicate">This header is there already</string>
+  <string name="login_manual_header_invalid_value">Enter a value without line breaks or non-ASCII characters</string>
   <string name="login_manual_ha_unsupported">Browsers cannot log in through Home Assistant ingress. In Home Assistant, assign a port to the Grocy add-on under Network, then log in with that address as Grocy server.</string>
   <string name="login_manual_use_grocy">Log in with a Grocy address</string>
   <string name="login_manual_connect">Connect</string>
@@ -126,6 +145,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant rejected the access token.</string>
   <string name="login_error_addon_not_found">The Grocy add-on was not found in Home Assistant. Check the add-on slug.</string>
   <string name="login_error_not_home_assistant">This address does not belong to a Home Assistant server.</string>
+  <string name="login_error_redirected_to">The server redirects to %1$s. Enter this address instead.</string>
+  <string name="login_error_redirected">The server redirects to another address. Enter the address at which Grocy opens in the browser.</string>
+  <string name="login_error_unsupported_version">This server runs Grocy %1$s. The app needs Grocy %2$s or newer, please update Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Camera image for scanning codes</string>
@@ -189,6 +211,8 @@
   <string name="help_scanning_answer">Forms like Purchase or Consume have a barcode scanner. If Grocy does not know a barcode yet, you can assign it to a product or create a new one, and open product databases like Open Food Facts can fill in its name, picture and more.</string>
   <string name="help_household">Can my household use Grocy together?</string>
   <string name="help_household_answer">Yes, everyone connects to the same Grocy server, ideally each with their own Grocy user and API key. Stock, shopping lists and chores are then the same for everyone.</string>
+  <string name="help_sessions">How do I switch between accounts or servers?</string>
+  <string name="help_sessions_answer">Every login stays saved on this device. To add another one, choose “Logout” and log in with the other account or server; the first login is kept. On the start screen, tap the logo at the top to see all your sessions and switch with one tap. On a touchscreen, swiping down on the logo goes straight to the next one. When logging in, “Saved sessions” brings them back as well.</string>
   <string name="help_problems">Where can I report a problem?</string>
   <string name="help_problems_answer">Under About, you can open a new issue on GitHub to report bugs or request features, or contact the developer by email.</string>
 
@@ -259,10 +283,15 @@
   <string name="settings_user_synced_hint">Grocy keeps these settings for your user, so they also apply in Grocy’s web frontend and on your other devices</string>
   <string name="settings_network">Network</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Connection</string>
+  <string name="settings_network_loading_timeout">Loading timeout in seconds</string>
+  <string name="settings_network_loading_timeout_hint">How long the app waits for the server before it shows an error</string>
   <string name="settings_network_tor">Use Tor</string>
   <string name="settings_network_tor_hint">Requires Orbot</string>
-  <string name="settings_network_http_proxy">Enable HTTP proxy</string>
-  <string name="settings_network_http_proxy_hint">Configure HTTP proxy for all network requests</string>
+  <string name="settings_network_custom_proxy">Enable proxy</string>
+  <string name="settings_network_proxy_type_http" translatable="false">HTTP</string>
+  <string name="settings_network_proxy_type_socks" translatable="false">SOCKS5</string>
+  <string name="settings_network_custom_proxy_hint">Sends all network requests through an HTTP or SOCKS5 proxy</string>
   <string name="settings_network_proxy_host">Proxy host</string>
   <string name="settings_network_proxy_port">Proxy port</string>
   <string name="settings_network_proxy_host_invalid">Enter a host name or IP address without protocol or port</string>
@@ -281,8 +310,24 @@
   <string name="settings_notifications">Notifications</string>
   <string name="settings_backup">Backup and restore</string>
   <string name="settings_backup_description">Save your settings to a file or restore them</string>
+  <string name="settings_backup_save">Save settings</string>
+  <string name="settings_backup_save_description">Saves the settings of this device to a file. Logins, certificates and notifications are not included.</string>
+  <string name="settings_backup_restore">Restore settings</string>
+  <string name="settings_backup_restore_description">Replaces the settings with those of a saved file</string>
+  <string name="settings_backup_restore_title">Restore settings?</string>
+  <string name="settings_backup_restore_message">The settings of this device are replaced by those of the file. Logins stay as they are.</string>
+  <string name="action_restore">Restore</string>
+  <string name="action_reset">Reset</string>
+  <string name="settings_backup_saved">Settings saved</string>
+  <string name="settings_backup_save_failed">The file could not be saved</string>
+  <string name="settings_backup_restored">Settings restored</string>
+  <string name="settings_backup_invalid">This file is no backup of the settings</string>
+  <string name="settings_backup_from_newer_version">This backup comes from a newer version of the app. Update the app to restore it.</string>
   <string name="settings_reset">Reset all</string>
   <string name="settings_reset_description">Return every setting to its default</string>
+  <string name="settings_reset_title">Reset all settings?</string>
+  <string name="settings_reset_message">Appearance, scanner, behavior, network, notifications and how the pages are set up return to their defaults on this device. Logins, trusted certificates, the language and Grocy’s settings on the server stay as they are.</string>
+  <string name="settings_reset_done">Settings reset</string>
   <string name="settings_server_demo">Public demo server</string>
   <string name="settings_server_demo_warning">Everything you enter here is visible to everyone and stays so until the demo resets its changes once a day.</string>
   <string name="settings_server_demo_choose">Choose another demo server</string>
@@ -355,6 +400,7 @@
   <string name="data_save_failed_details">Server message: %1$s</string>
   <string name="data_saved">Saved</string>
   <string name="data_number_invalid">This cannot be lower than %1$s and needs to be a valid number with max. %2$s decimal places</string>
+  <string name="calculation_invalid">Invalid calculation</string>
   <string name="data_date_invalid">Enter a date as YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Enter a date and time as YYYY-MM-DD HH:MM:SS</string>
 
@@ -439,6 +485,7 @@
   <string name="spendings_chart_description">Pie chart of the spendings, %1$s in total</string>
   <string name="location_sheet_only_in_stock">Show only in stock products</string>
   <string name="stock_overview_scan">Scan</string>
+  <string name="scan_open_with">Open with this barcode</string>
   <string name="stock_overview_not_fresh">Not fresh</string>
   <string name="stock_overview_below_min_stock">Below min. stock amount</string>
   <string name="stock_overview_in_stock">In stock</string>
@@ -564,6 +611,16 @@
   <string name="scanner_due_dates">Due dates</string>
   <string name="scanner_scan_due_dates">Scan due dates</string>
   <string name="scanner_scan_due_dates_description">Reads the due date printed on packages with ML Kit</string>
+  <string name="scanner_camera">Camera</string>
+  <string name="scanner_front_camera">Front camera</string>
+  <string name="scanner_front_camera_description">Scans with the camera on the screen side, e.g. of a tablet on the wall</string>
+  <string name="scanner_sound">Sound on scan</string>
+  <string name="scanner_sound_description">Beeps when a code is recognized</string>
+  <string name="scanner_hardware">Hardware scanner</string>
+  <string name="scanner_hardware_builtin">Built-in scanner</string>
+  <string name="scanner_hardware_builtin_description">Takes the codes of the device’s scanner. Zebra and Honeywell are set up automatically, other devices have to send a broadcast with the action and extra below</string>
+  <string name="scanner_hardware_action">Broadcast action</string>
+  <string name="scanner_hardware_extra">Extra with the code</string>
   <string name="action_scan_due_date">Scan due date</string>
   <string name="due_date_scan_hint">Hold the camera on the printed date</string>
   <string name="due_date_scan_choose">Which date is meant?</string>
@@ -626,10 +683,12 @@
   <string name="product_picture">Picture</string>
   <string name="product_picture_none">No picture available</string>
   <string name="product_picture_choose">Choose picture</string>
+  <string name="product_picture_take">Take photo</string>
   <string name="product_picture_delete">Delete picture</string>
   <string name="product_picture_will_delete">The current picture will be deleted on save</string>
   <string name="product_picture_will_upload">The new picture will be uploaded on save</string>
   <string name="product_picture_load_failed">The picture could not be loaded</string>
+  <string name="product_picture_camera_denied">Camera access was denied. Allow it in the app’s settings.</string>
   <string name="product_save_hint">Save to add barcodes and quantity unit conversions</string>
   <string name="log_empty">No errors logged</string>
   <string name="log_report_crash">If the app crashed or something went wrong, copy the log and send it with your feedback, so the error can be fixed.</string>
@@ -1004,6 +1063,7 @@
   <string name="booking_moved_to">Moved to %1$s</string>
   <string name="booking_transferred">Transferred %1$s of %2$s from %3$s to %4$s</string>
   <string name="booking_inventoried">Stock amount of %1$s is now %2$s</string>
+  <string name="booking_stock_amount">Stock amount: %1$s</string>
   <string name="booking_undone">Transaction successfully undone</string>
   <string name="booking_due_earlier">This is due earlier than already in stock items</string>
   <string name="booking_frozen">Frozen</string>
@@ -1029,6 +1089,8 @@
   <string name="shopping_mode_sync_interval">Sync interval in seconds</string>
   <string name="shopping_mode_keep_screen_on">Keep screen on</string>
   <string name="shopping_mode_keep_screen_on_hint">While in shopping mode</string>
+  <string name="shopping_mode_show_when_locked">Show on lock screen</string>
+  <string name="shopping_mode_show_when_locked_hint">Opens without unlocking, the rest of the app stays locked</string>
   <string name="shopping_mode_done_last">Show checked items at the bottom</string>
   <string name="shopping_list_add_missing">Add products that are below defined min. stock amount</string>
   <string name="shopping_list_add_overdue_expired">Add overdue/expired products</string>
@@ -1491,6 +1553,8 @@
   <string name="behavior_date_order_automatic">Like the language (%1$s)</string>
   <string name="behavior_barcode_amount">Use amount for barcode generation</string>
   <string name="behavior_barcode_amount_hint">When creating a product as part of a purchase, the entered amount is used for barcode generation</string>
+  <string name="behavior_brand_in_name">Brand in product name</string>
+  <string name="behavior_brand_in_name_hint">Puts the brand before the name of a product filled in from a database, e.g. “Barilla Spaghetti”</string>
   <string name="product_facts_look_up">Look up barcode</string>
   <string name="product_facts_look_up_action">Look up</string>
   <string name="product_facts_look_up_hint">Fills in the form from the product databases</string>
@@ -1666,4 +1730,5 @@
   <string name="notifications_shopping_hint">Grocy cannot notify the app by itself, so the app looks for changes regularly. A notification can take a few minutes.</string>
   <string name="notifications_shopping_added">Added: %1$s</string>
   <string name="notifications_shopping_checked_off">Checked off: %1$s</string>
+  <string name="settings_server_grocy_newer">Newer than the Grocy versions this app knows. If something does not work, please report it.</string>
 </resources>

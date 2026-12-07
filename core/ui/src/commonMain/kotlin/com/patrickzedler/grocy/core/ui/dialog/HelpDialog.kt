@@ -60,6 +60,8 @@ import com.patrickzedler.grocy.core.resources.help_problems
 import com.patrickzedler.grocy.core.resources.help_problems_answer
 import com.patrickzedler.grocy.core.resources.help_scanning
 import com.patrickzedler.grocy.core.resources.help_scanning_answer
+import com.patrickzedler.grocy.core.resources.help_sessions
+import com.patrickzedler.grocy.core.resources.help_sessions_answer
 import com.patrickzedler.grocy.core.resources.title_help
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -81,6 +83,7 @@ internal val HelpItems = listOf(
     HelpItem(Res.string.help_features, Res.string.help_features_answer),
     HelpItem(Res.string.help_scanning, Res.string.help_scanning_answer),
     HelpItem(Res.string.help_household, Res.string.help_household_answer),
+    HelpItem(Res.string.help_sessions, Res.string.help_sessions_answer),
     HelpItem(Res.string.help_problems, Res.string.help_problems_answer),
 )
 

@@ -7,8 +7,8 @@ import androidx.room3.Query
 import kotlinx.coroutines.flow.Flow
 
 /**
- * The items of Grocy's shopping lists as last downloaded, plus the user's check offs and notes
- * the server has not taken yet, which keep the list working offline.
+ * The items of Grocy's shopping lists as last downloaded, plus the user's check offs, notes and
+ * added items the server has not taken yet, which keep the list working offline.
  */
 @Dao
 interface ShoppingListDao {
@@ -93,4 +93,24 @@ interface ShoppingListDao {
 
     @Query("SELECT * FROM pending_shopping_list_notes WHERE list_id = :listId")
     suspend fun pendingNotesOf(listId: Int): PendingShoppingListNotesEntity?
+
+    /** The lowest item id, below 0 once items wait to be added. */
+    @Query("SELECT MIN(id) FROM shopping_list_items")
+    suspend fun lowestItemId(): Int?
+
+    /** The items added offline in the order they were added. */
+    @Query("SELECT * FROM pending_shopping_list_additions ORDER BY item_id DESC")
+    suspend fun pendingAdditions(): List<PendingShoppingListAdditionEntity>
+
+    @Query("SELECT * FROM pending_shopping_list_additions ORDER BY item_id DESC")
+    fun observePendingAdditions(): Flow<List<PendingShoppingListAdditionEntity>>
+
+    @Query("SELECT * FROM pending_shopping_list_additions WHERE item_id = :itemId")
+    suspend fun pendingAdditionOf(itemId: Int): PendingShoppingListAdditionEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPendingAddition(pending: PendingShoppingListAdditionEntity)
+
+    @Query("DELETE FROM pending_shopping_list_additions WHERE item_id = :itemId")
+    suspend fun deletePendingAddition(itemId: Int)
 }

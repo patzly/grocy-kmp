@@ -20,6 +20,8 @@
   <string name="split_action">Felosztás módosítása %1$d százalékra</string>
   <string name="fab_menu_expanded">Kibontva</string>
   <string name="fab_menu_collapsed">Összecsukva</string>
+  <string name="action_expand">Kibontás</string>
+  <string name="action_collapse">Összecsukás</string>
 
   <!-- Common actions -->
   <string name="action_back">Vissza</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">A Grocy közvetlenül a Grocy szerveredhez csatlakozik, a Home Assistant pedig a Grocy kiegészítőjén keresztül.</string>
   <string name="login_manual_group_grocy">Grocy szerver</string>
   <string name="login_manual_group_addon">Grocy kiegészítő</string>
+  <string name="login_manual_group_headers">Proxy-hitelesítés</string>
+  <string name="login_manual_add_header">Fejléc hozzáadása</string>
+  <string name="login_manual_add_header_description">Grocy előtti proxyhoz, amely saját bejelentkezést kér, pl. Cloudflare Access. Basic authhoz írd a cím elé: felhasználó:jelszó@.</string>
+  <string name="login_manual_header_name">Fejléc neve</string>
+  <string name="login_manual_header_value">Érték</string>
+  <string name="login_manual_header_remove">Fejléc eltávolítása</string>
+  <string name="login_browser">Bejelentkezés böngészővel</string>
+  <string name="login_browser_description">A proxy bejelentkezési oldalához, pl. Authelia vagy Authentik</string>
+  <string name="login_browser_done">Bejelentkezve böngészővel</string>
+  <string name="login_browser_done_description">A sütijei minden kéréssel mennek. Koppints az újbóli bejelentkezéshez</string>
+  <string name="login_browser_remove">Böngészős bejelentkezés eltávolítása</string>
+  <string name="login_browser_proxy_unsupported">Az eszköz WebView-ja nem tudja használni a hálózati beállítások proxyját, ezért a bejelentkezési oldal nem nyitható meg.</string>
+  <string name="proxy_login_expired">A Grocy előtti proxy új bejelentkezést kér, pl. mert az előző lejárt. Jelentkezz be újra a böngészővel, hogy az alkalmazás elérje a Grocyt.</string>
+  <string name="login_manual_header_invalid_name">Adj meg egy nevet szóközök és különleges karakterek nélkül</string>
+  <string name="login_manual_header_reserved">Ezt a fejlécet az alkalmazás maga állítja be</string>
+  <string name="login_manual_header_duplicate">Ez a fejléc már szerepel</string>
+  <string name="login_manual_header_invalid_value">Adj meg egy értéket sortörés és nem ASCII karakterek nélkül</string>
   <string name="login_manual_ha_unsupported">A böngészők nem tudnak bejelentkezni a Home Assistant Ingressen keresztül. A Home Assistantban a „Hálózat” alatt rendelj portot a Grocy kiegészítőhöz, majd jelentkezz be ezzel a címmel Grocy szerverként.</string>
   <string name="login_manual_use_grocy">Bejelentkezés Grocy címmel</string>
   <string name="login_manual_connect">Csatlakozás</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">A Home Assistant elutasította a long-lived access tokent.</string>
   <string name="login_error_addon_not_found">A Grocy kiegészítő nem található a Home Assistantban. Ellenőrizd a kiegészítő slugját.</string>
   <string name="login_error_not_home_assistant">Ez a cím nem Home Assistant szerverhez tartozik.</string>
+  <string name="login_error_redirected_to">A szerver ide irányít át: %1$s. Add meg inkább ezt a címet.</string>
+  <string name="login_error_redirected">A szerver másik címre irányít át. Add meg azt a címet, amelyen a Grocy a böngészőben megnyílik.</string>
+  <string name="login_error_unsupported_version">Ezen a szerveren Grocy %1$s fut. Az alkalmazáshoz Grocy %2$s vagy újabb kell, frissítsd a Grocyt.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Kamerakép a kódok beolvasásához</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Az olyan űrlapokon, mint a Vásárlás vagy a Felhasználás, van vonalkódolvasó. Ha a Grocy még nem ismer egy vonalkódot, hozzárendelheted egy termékhez vagy újat hozhatsz létre, és a nyílt termékadatbázisok, például az Open Food Facts, kitölthetik a nevét, képét és még sok mást.</string>
   <string name="help_household">Használhatja a háztartásom közösen a Grocyt?</string>
   <string name="help_household_answer">Igen, mindenki ugyanahhoz a Grocy szerverhez csatlakozik, ideális esetben mindenki saját Grocy felhasználóval és API kulccsal. Így a készlet, a bevásárlólisták és a házimunkák mindenkinél ugyanazok.</string>
+  <string name="help_sessions">Hogyan válthatok fiókok vagy szerverek között?</string>
+  <string name="help_sessions_answer">Minden bejelentkezés mentve marad ezen az eszközön. Újabb hozzáadásához válaszd a „Kijelentkezés” lehetőséget, és jelentkezz be a másik fiókkal vagy szerverrel; az első bejelentkezés megmarad. A kezdőképernyőn koppints a fenti logóra, hogy lásd az összes munkamenetet, és egy koppintással válts. Érintőképernyőn a logón lefelé húzva egyenesen a következőre váltasz. Bejelentkezéskor a „Mentett munkamenetek” alatt is megtalálod őket.</string>
   <string name="help_problems">Hol jelenthetek be egy problémát?</string>
   <string name="help_problems_answer">A Névjegy alatt új hibajegyet nyithatsz a GitHubon hibák bejelentéséhez vagy funkciók kéréséhez, vagy e-mailben felveheted a kapcsolatot a fejlesztővel.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">A Grocy ezeket a beállításokat a felhasználódhoz tárolja, így a Grocy webes felületén és a többi eszközödön is érvényesek</string>
   <string name="settings_network">Hálózat</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Kapcsolat</string>
+  <string name="settings_network_loading_timeout">Betöltési időkorlát másodpercben</string>
+  <string name="settings_network_loading_timeout_hint">Mennyit vár az alkalmazás a szerverre, mielőtt hibát jelez</string>
   <string name="settings_network_tor">Tor használata</string>
   <string name="settings_network_tor_hint">Orbot szükséges</string>
-  <string name="settings_network_http_proxy">HTTP-proxy engedélyezése</string>
-  <string name="settings_network_http_proxy_hint">HTTP-proxy beállítása minden hálózati kéréshez</string>
+  <string name="settings_network_custom_proxy">Proxy engedélyezése</string>
+  <string name="settings_network_custom_proxy_hint">Minden hálózati kérést HTTP vagy SOCKS5 proxyn keresztül küld</string>
   <string name="settings_network_proxy_host">Proxy gazdagép</string>
   <string name="settings_network_proxy_port">Proxy port</string>
   <string name="settings_network_proxy_host_invalid">Adj meg egy gazdagépnevet vagy IP-címet protokoll és port nélkül</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Értesítések</string>
   <string name="settings_backup">Biztonsági mentés és visszaállítás</string>
   <string name="settings_backup_description">Mentsd fájlba a beállításaidat, vagy állítsd vissza őket</string>
+  <string name="settings_backup_save">Beállítások mentése</string>
+  <string name="settings_backup_save_description">Az eszköz beállításait fájlba menti. A bejelentkezések, tanúsítványok és értesítések nem kerülnek bele.</string>
+  <string name="settings_backup_restore">Beállítások visszaállítása</string>
+  <string name="settings_backup_restore_description">A beállításokat egy mentett fájl beállításaira cseréli</string>
+  <string name="settings_backup_restore_title">Visszaállítod a beállításokat?</string>
+  <string name="settings_backup_restore_message">Az eszköz beállításait a fájl beállításai váltják fel. A bejelentkezések változatlanok maradnak.</string>
+  <string name="action_restore">Visszaállítás</string>
+  <string name="action_reset">Visszaállítás</string>
+  <string name="settings_backup_saved">Beállítások mentve</string>
+  <string name="settings_backup_save_failed">A fájlt nem sikerült menteni</string>
+  <string name="settings_backup_restored">Beállítások visszaállítva</string>
+  <string name="settings_backup_invalid">Ez a fájl nem a beállítások biztonsági mentése</string>
+  <string name="settings_backup_from_newer_version">Ez a biztonsági mentés az alkalmazás egy újabb verziójából származik. A visszaállításhoz frissítsd az alkalmazást.</string>
   <string name="settings_reset">Minden visszaállítása</string>
   <string name="settings_reset_description">Minden beállítást visszaállít az alapértelmezettre</string>
+  <string name="settings_reset_title">Minden beállítás visszaállítása?</string>
+  <string name="settings_reset_message">A megjelenés, a szkenner, a viselkedés, a hálózat, az értesítések és az oldalak beállításai visszaállnak az alapértelmezettre ezen az eszközön. A bejelentkezések, a megbízható tanúsítványok, a nyelv és a Grocy beállításai a szerveren változatlanok maradnak.</string>
+  <string name="settings_reset_done">Beállítások alaphelyzetbe állítva</string>
   <string name="settings_server_demo">Nyilvános bemutató szerver</string>
   <string name="settings_server_demo_warning">Minden, amit itt megadsz, mindenki számára látható, és az is marad, amíg a bemutató naponta egyszer vissza nem állítja a változásokat.</string>
   <string name="settings_server_demo_choose">Másik bemutató szerver választása</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">A szerver üzenete: %1$s</string>
   <string name="data_saved">Mentve</string>
   <string name="data_number_invalid">Nem lehet kevesebb, mint %1$s és érvényes számnak kell lennie max. %2$s tizedesjegyel</string>
+  <string name="calculation_invalid">Érvénytelen számítás</string>
   <string name="data_date_invalid">Adj meg egy dátumot YYYY-MM-DD formában</string>
   <string name="data_datetime_invalid">Adj meg dátumot és időt YYYY-MM-DD HH:MM:SS formában</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">A kiadások kördiagramja, összesen %1$s</string>
   <string name="location_sheet_only_in_stock">Csak készleten lévő termékek mutatása</string>
   <string name="stock_overview_scan">Beolvasás</string>
+  <string name="scan_open_with">Megnyitás ezzel a vonalkóddal</string>
   <string name="stock_overview_not_fresh">Nem friss</string>
   <string name="stock_overview_below_min_stock">Min. készlet mennyiség alatt</string>
   <string name="stock_overview_in_stock">Készleten</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Lejárati idők</string>
   <string name="scanner_scan_due_dates">Lejárati idők beolvasása</string>
   <string name="scanner_scan_due_dates_description">ML Kittel olvassa be a csomagolásra nyomtatott lejárati időt</string>
+  <string name="scanner_camera">Kamera</string>
+  <string name="scanner_front_camera">Előlapi kamera</string>
+  <string name="scanner_front_camera_description">A kijelző oldali kamerával szkennel, pl. egy falra szerelt táblagépen</string>
+  <string name="scanner_sound">Hang szkenneléskor</string>
+  <string name="scanner_sound_description">Sípol, ha felismer egy kódot</string>
+  <string name="scanner_hardware">Hardveres szkenner</string>
+  <string name="scanner_hardware_builtin">Beépített szkenner</string>
+  <string name="scanner_hardware_builtin_description">Átveszi az eszköz szkennerének kódjait. A Zebra és a Honeywell automatikusan beállítódik, más eszközöknek az alábbi actionnel és extrával kell broadcastot küldeniük</string>
+  <string name="scanner_hardware_action">Broadcast action</string>
+  <string name="scanner_hardware_extra">Kódot tartalmazó extra</string>
   <string name="action_scan_due_date">Lejárati idő beolvasása</string>
   <string name="due_date_scan_hint">Tartsd a kamerát a nyomtatott dátumra</string>
   <string name="due_date_scan_choose">Melyik dátum a helyes?</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Kép</string>
   <string name="product_picture_none">Nincs kép megadva</string>
   <string name="product_picture_choose">Kép kiválasztása</string>
+  <string name="product_picture_take">Fénykép készítése</string>
   <string name="product_picture_delete">Kép törlése</string>
   <string name="product_picture_will_delete">Az aktuális kép törlődik mentéskor</string>
   <string name="product_picture_will_upload">Az új kép mentéskor feltöltődik</string>
   <string name="product_picture_load_failed">A képet nem sikerült betölteni</string>
+  <string name="product_picture_camera_denied">A kamerahozzáférés el lett utasítva. Engedélyezd az alkalmazás beállításaiban.</string>
   <string name="product_save_hint">Mentsd el a vonalkódok és mennyiségi egység átváltások hozzáadásához</string>
   <string name="log_empty">Nincs naplózott hiba</string>
   <string name="log_report_crash">Ha az alkalmazás összeomlott, vagy valami hiba történt, másold ki a naplót, és küldd el a visszajelzéseddel, hogy a hibát ki lehessen javítani.</string>
@@ -985,6 +1042,7 @@
   <string name="booking_moved_to">Áthelyezve ide: %1$s</string>
   <string name="booking_transferred">Áthelyeztem %1$s %2$s innen: %3$s ide: %4$s</string>
   <string name="booking_inventoried">A(z) %1$s készlet jelenleg %2$s</string>
+  <string name="booking_stock_amount">Készlet mennyiség: %1$s</string>
   <string name="booking_undone">A művelet sikeresen visszavonva</string>
   <string name="booking_due_earlier">Ez korábban esedékes, mint a már készleten lévő tételek</string>
   <string name="booking_frozen">Fagyasztott</string>
@@ -1010,6 +1068,8 @@
   <string name="shopping_mode_sync_interval">Szinkronizálási időköz másodpercben</string>
   <string name="shopping_mode_keep_screen_on">Képernyő bekapcsolva tartása</string>
   <string name="shopping_mode_keep_screen_on_hint">Bevásárló módban</string>
+  <string name="shopping_mode_show_when_locked">Megjelenítés a lezárási képernyőn</string>
+  <string name="shopping_mode_show_when_locked_hint">Feloldás nélkül nyílik meg, az alkalmazás többi része zárolva marad</string>
   <string name="shopping_mode_done_last">Kipipált tételek megjelenítése alul</string>
   <string name="shopping_list_add_missing">A megadott min. készlet alatti termékek hozzáadása</string>
   <string name="shopping_list_add_overdue_expired">Lejárt/megromlott termékek hozzáadása</string>
@@ -1466,6 +1526,8 @@
   <string name="behavior_date_order_automatic">A nyelv szerint (%1$s)</string>
   <string name="behavior_barcode_amount">Mennyiség használata vonalkód létrehozásához</string>
   <string name="behavior_barcode_amount_hint">Ha a termék vásárlás közben jön létre, a megadott mennyiség a vonalkód létrehozásához is felhasználásra kerül</string>
+  <string name="behavior_brand_in_name">Márka a termék nevében</string>
+  <string name="behavior_brand_in_name_hint">Az adatbázisból kitöltött termék neve elé teszi a márkát, pl. „Barilla Spaghetti”</string>
   <string name="product_facts_look_up">Vonalkód keresése</string>
   <string name="product_facts_look_up_action">Keresés</string>
   <string name="product_facts_look_up_hint">Kitölti az űrlapot a termékadatbázisokból</string>
@@ -1639,4 +1701,5 @@
   <string name="notifications_shopping_hint">A Grocy magától nem tudja értesíteni az alkalmazást, ezért az alkalmazás rendszeresen keresi a változásokat. Egy értesítés néhány percig is tarthat.</string>
   <string name="notifications_shopping_added">Hozzáadva: %1$s</string>
   <string name="notifications_shopping_checked_off">Kipipálva: %1$s</string>
+  <string name="settings_server_grocy_newer">Újabb, mint az alkalmazás által ismert Grocy-verziók. Ha valami nem működik, kérlek, jelentsd.</string>
 </resources>

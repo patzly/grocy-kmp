@@ -121,6 +121,8 @@ fun BarcodeScanner(
     val currentOnBarcodeScanned by rememberUpdatedState(onBarcodeScanned)
     val currentFormats by rememberUpdatedState(formats)
     val filter = remember { ScanResultFilter() }
+    val behavior = LocalScannerBehavior.current
+    val sound = rememberScanSound()
 
     CameraScannerBox(
         modifier = modifier,
@@ -142,6 +144,7 @@ fun BarcodeScanner(
             onResult = { barcodes ->
                 filter.accept(barcodes)?.let {
                     haptic.confirm()
+                    if (behavior.scanSound) sound.play()
                     currentOnBarcodeScanned(it)
                 }
             },

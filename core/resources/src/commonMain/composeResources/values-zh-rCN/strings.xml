@@ -20,6 +20,8 @@
   <string name="split_action">将拆分更改为 %1$d%</string>
   <string name="fab_menu_expanded">已展开</string>
   <string name="fab_menu_collapsed">已收起</string>
+  <string name="action_expand">展开</string>
+  <string name="action_collapse">收起</string>
 
   <!-- Common actions -->
   <string name="action_back">返回</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">“Grocy”直接连接到您的 Grocy 服务器，“Home Assistant”则通过其 Grocy 加载项连接。</string>
   <string name="login_manual_group_grocy">Grocy 服务器</string>
   <string name="login_manual_group_addon">Grocy 加载项</string>
+  <string name="login_manual_group_headers">代理身份验证</string>
+  <string name="login_manual_add_header">添加请求头</string>
+  <string name="login_manual_add_header_description">用于 Grocy 前面要求单独登录的代理，例如 Cloudflare Access。使用 Basic 认证时，请在地址前写上 用户名:密码@。</string>
+  <string name="login_manual_header_name">请求头名称</string>
+  <string name="login_manual_header_value">值</string>
+  <string name="login_manual_header_remove">移除请求头</string>
+  <string name="login_browser">通过浏览器登录</string>
+  <string name="login_browser_description">用于代理的登录页面，例如 Authelia 或 Authentik</string>
+  <string name="login_browser_done">已通过浏览器登录</string>
+  <string name="login_browser_done_description">其 Cookie 会随每个请求发送。点按可重新登录</string>
+  <string name="login_browser_remove">移除浏览器登录</string>
+  <string name="login_browser_proxy_unsupported">此设备的 WebView 无法使用网络设置中的代理，因此无法打开登录页面。</string>
+  <string name="proxy_login_expired">Grocy 前面的代理要求重新登录，例如因为上次登录已过期。请通过浏览器重新登录，以便应用能访问 Grocy。</string>
+  <string name="login_manual_header_invalid_name">请输入不含空格或特殊字符的名称</string>
+  <string name="login_manual_header_reserved">此请求头由应用自行设置</string>
+  <string name="login_manual_header_duplicate">此请求头已存在</string>
+  <string name="login_manual_header_invalid_value">请输入不含换行或非 ASCII 字符的值</string>
   <string name="login_manual_ha_unsupported">浏览器无法通过 Home Assistant ingress 登录。请在 Home Assistant 的“网络”下为 Grocy 加载项分配端口，然后使用该地址作为 Grocy 服务器登录。</string>
   <string name="login_manual_use_grocy">使用 Grocy 地址登录</string>
   <string name="login_manual_connect">连接</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant 拒绝了 Long-lived access token。</string>
   <string name="login_error_addon_not_found">在 Home Assistant 中未找到 Grocy 加载项。请检查加载项 Slug。</string>
   <string name="login_error_not_home_assistant">此地址不属于 Home Assistant 服务器。</string>
+  <string name="login_error_redirected_to">服务器重定向到 %1$s。请改为输入此地址。</string>
+  <string name="login_error_redirected">服务器重定向到另一个地址。请输入在浏览器中打开 Grocy 的地址。</string>
+  <string name="login_error_unsupported_version">此服务器运行的是 Grocy %1$s。本应用需要 Grocy %2$s 或更高版本，请更新 Grocy。</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">用于扫码的相机画面</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">采购、消耗等表单都带有条码扫描器。如果 Grocy 还不认识某个条码，你可以将其分配给某个产品或新建产品，Open Food Facts 等开放产品数据库可以填写名称、图片等信息。</string>
   <string name="help_household">家里人可以一起使用 Grocy 吗？</string>
   <string name="help_household_answer">可以，所有人连接到同一台 Grocy 服务器，最好每人使用自己的 Grocy 用户和 API 密钥。这样库存、购物清单和家务对所有人都是一样的。</string>
+  <string name="help_sessions">如何在账户或服务器之间切换？</string>
+  <string name="help_sessions_answer">每次登录都会保存在此设备上。要添加另一个，请选择“退出登录”，然后用另一个账户或服务器登录；第一次的登录会保留。在开始屏幕上点按顶部的徽标，即可查看所有会话并一键切换。在触摸屏上，在徽标上向下滑动可直接切换到下一个。登录时也可以在“已保存的会话”中找到它们。</string>
   <string name="help_problems">在哪里报告问题？</string>
   <string name="help_problems_answer">在“关于”中，你可以在 GitHub 上新建 Issue 来报告错误或请求功能，也可以通过电子邮件联系开发者。</string>
 
@@ -218,10 +242,13 @@
   <string name="settings_user_synced_hint">Grocy 为你的用户保存这些设置，因此它们也适用于 Grocy 的网页界面和你的其他设备</string>
   <string name="settings_network">网络</string>
   <string name="settings_network_proxy">代理</string>
+  <string name="settings_network_connection">连接</string>
+  <string name="settings_network_loading_timeout">加载超时(秒)</string>
+  <string name="settings_network_loading_timeout_hint">应用在显示错误前等待服务器的时间</string>
   <string name="settings_network_tor">使用 Tor</string>
   <string name="settings_network_tor_hint">需要 Orbot</string>
-  <string name="settings_network_http_proxy">启用 HTTP 代理</string>
-  <string name="settings_network_http_proxy_hint">为所有网络请求配置 HTTP 代理</string>
+  <string name="settings_network_custom_proxy">启用代理</string>
+  <string name="settings_network_custom_proxy_hint">通过 HTTP 或 SOCKS5 代理发送所有网络请求</string>
   <string name="settings_network_proxy_host">代理主机</string>
   <string name="settings_network_proxy_port">代理端口</string>
   <string name="settings_network_proxy_host_invalid">请输入不含协议和端口的主机名或 IP 地址</string>
@@ -240,8 +267,24 @@
   <string name="settings_notifications">通知</string>
   <string name="settings_backup">备份和恢复</string>
   <string name="settings_backup_description">将设置保存到文件或从文件恢复</string>
+  <string name="settings_backup_save">保存设置</string>
+  <string name="settings_backup_save_description">将此设备的设置保存到文件。不包括登录、证书和通知。</string>
+  <string name="settings_backup_restore">恢复设置</string>
+  <string name="settings_backup_restore_description">用已保存文件中的设置替换当前设置</string>
+  <string name="settings_backup_restore_title">要恢复设置吗？</string>
+  <string name="settings_backup_restore_message">此设备的设置将被文件中的设置替换。登录保持不变。</string>
+  <string name="action_restore">恢复</string>
+  <string name="action_reset">重置</string>
+  <string name="settings_backup_saved">设置已保存</string>
+  <string name="settings_backup_save_failed">无法保存文件</string>
+  <string name="settings_backup_restored">设置已恢复</string>
+  <string name="settings_backup_invalid">此文件不是设置的备份</string>
+  <string name="settings_backup_from_newer_version">此备份来自较新版本的应用。请更新应用后再恢复。</string>
   <string name="settings_reset">全部重置</string>
   <string name="settings_reset_description">将所有设置恢复为默认值</string>
+  <string name="settings_reset_title">要重置所有设置吗？</string>
+  <string name="settings_reset_message">此设备上的外观、扫描器、行为、网络、通知和页面设置将恢复为默认值。登录、受信任的证书、语言以及服务器上的 Grocy 设置保持不变。</string>
+  <string name="settings_reset_done">设置已重置</string>
   <string name="settings_server_demo">公共演示服务器</string>
   <string name="settings_server_demo_warning">你在这里输入的所有内容对所有人可见，并会一直保留，直到演示每天重置一次更改。</string>
   <string name="settings_server_demo_choose">选择其他演示服务器</string>
@@ -309,6 +352,7 @@
   <string name="data_save_failed_details">服务器消息：%1$s</string>
   <string name="data_saved">已保存</string>
   <string name="data_number_invalid">此数值不能小于%1$s，并且最多%2$s位小数位</string>
+  <string name="calculation_invalid">计算无效</string>
   <string name="data_date_invalid">请按 YYYY-MM-DD 格式输入日期</string>
   <string name="data_datetime_invalid">请按 YYYY-MM-DD HH:MM:SS 格式输入日期和时间</string>
 
@@ -382,6 +426,7 @@
   <string name="spendings_chart_description">支出饼图，合计 %1$s</string>
   <string name="location_sheet_only_in_stock">仅显示有库存的产品</string>
   <string name="stock_overview_scan">扫描</string>
+  <string name="scan_open_with">用此条码打开</string>
   <string name="stock_overview_not_fresh">不新鲜</string>
   <string name="stock_overview_below_min_stock">低于安全库存</string>
   <string name="stock_overview_in_stock">有库存</string>
@@ -507,6 +552,16 @@
   <string name="scanner_due_dates">到期日期</string>
   <string name="scanner_scan_due_dates">扫描到期日期</string>
   <string name="scanner_scan_due_dates_description">使用 ML Kit 读取包装上印刷的到期日期</string>
+  <string name="scanner_camera">相机</string>
+  <string name="scanner_front_camera">前置相机</string>
+  <string name="scanner_front_camera_description">使用屏幕一侧的相机扫描,例如挂在墙上的平板电脑</string>
+  <string name="scanner_sound">扫描提示音</string>
+  <string name="scanner_sound_description">识别到条码时发出提示音</string>
+  <string name="scanner_hardware">硬件扫描器</string>
+  <string name="scanner_hardware_builtin">内置扫描器</string>
+  <string name="scanner_hardware_builtin_description">接收设备扫描器的条码。Zebra 和 Honeywell 会自动设置,其他设备需要使用下方的操作和附加字段发送广播</string>
+  <string name="scanner_hardware_action">广播操作</string>
+  <string name="scanner_hardware_extra">包含条码的附加字段</string>
   <string name="action_scan_due_date">扫描到期日期</string>
   <string name="due_date_scan_hint">将相机对准印刷的日期</string>
   <string name="due_date_scan_choose">指的是哪个日期？</string>
@@ -569,10 +624,12 @@
   <string name="product_picture">图片</string>
   <string name="product_picture_none">没有可用图片</string>
   <string name="product_picture_choose">选择图片</string>
+  <string name="product_picture_take">拍照</string>
   <string name="product_picture_delete">删除图片</string>
   <string name="product_picture_will_delete">当前图片将在保存时被删除</string>
   <string name="product_picture_will_upload">新图片将在保存时上传</string>
   <string name="product_picture_load_failed">无法加载图片</string>
+  <string name="product_picture_camera_denied">相机访问被拒绝。请在应用设置中允许。</string>
   <string name="product_save_hint">保存后即可添加条码和数量单位转换</string>
   <string name="log_empty">未记录任何错误</string>
   <string name="log_report_crash">如果应用崩溃或出现问题，请复制日志并随反馈一起发送，以便修复错误。</string>
@@ -956,6 +1013,7 @@
   <string name="booking_moved_to">移动到%1$s</string>
   <string name="booking_transferred">将%1$s%2$s从%3$s转移到%4$s</string>
   <string name="booking_inventoried">当前 %1$s 在库存中的数量是 %2$s</string>
+  <string name="booking_stock_amount">库存数量：%1$s</string>
   <string name="booking_undone">交易成功撤消</string>
   <string name="booking_due_earlier">这是由于早于已有库存的物品</string>
   <string name="booking_frozen">冷冻</string>
@@ -981,6 +1039,8 @@
   <string name="shopping_mode_sync_interval">同步间隔（秒）</string>
   <string name="shopping_mode_keep_screen_on">保持屏幕常亮</string>
   <string name="shopping_mode_keep_screen_on_hint">在购物模式中</string>
+  <string name="shopping_mode_show_when_locked">在锁定屏幕上显示</string>
+  <string name="shopping_mode_show_when_locked_hint">无需解锁即可打开，应用的其余部分保持锁定</string>
   <string name="shopping_mode_done_last">在底部显示已勾选的产品</string>
   <string name="shopping_list_add_missing">添加低于安全库存的产品</string>
   <string name="shopping_list_add_overdue_expired">添加逾期/过期的产品</string>
@@ -1410,6 +1470,8 @@
   <string name="behavior_date_order_automatic">跟随语言 (%1$s)</string>
   <string name="behavior_barcode_amount">生成条形码时使用数量</string>
   <string name="behavior_barcode_amount_hint">在购买过程中创建商品时，输入的数量将用于生成条形码</string>
+  <string name="behavior_brand_in_name">在产品名称中加入品牌</string>
+  <string name="behavior_brand_in_name_hint">在从数据库填写的产品名称前加上品牌，例如“Barilla Spaghetti”</string>
   <string name="product_facts_look_up">查询条形码</string>
   <string name="product_facts_look_up_action">查询</string>
   <string name="product_facts_look_up_hint">从商品数据库填写表单</string>
@@ -1576,4 +1638,5 @@
   <string name="notifications_shopping_hint">Grocy 无法主动通知应用，因此应用会定期检查更改。通知可能需要几分钟。</string>
   <string name="notifications_shopping_added">已添加：%1$s</string>
   <string name="notifications_shopping_checked_off">已勾选：%1$s</string>
+  <string name="settings_server_grocy_newer">比本应用已知的 Grocy 版本更新。如果有功能无法使用，请报告。</string>
 </resources>

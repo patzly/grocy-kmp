@@ -69,11 +69,14 @@ class ScannerFieldState(
         focusTarget = FormFocusTarget.CODE_FIELD.takeIf { !isOpen }
     }
 
-    /** A code was scanned and used; a page that keeps scanning leaves the scanner open. */
+    /**
+     * A code was scanned and used; a page that keeps scanning leaves the scanner open. A code of
+     * a hardware scanner, with the camera closed, leaves the camera closed and remembered so.
+     */
     fun onScanned(staysOpen: Boolean = false) {
         // Opened to scan, a scan is no choice of the user's
-        if (!opensScanner) remember(true)
-        isOpen = staysOpen
+        if (isOpen && !opensScanner) remember(true)
+        isOpen = isOpen && staysOpen
     }
 
     /** A scan that needs the user's answer first closes the scanner, without a next field. */

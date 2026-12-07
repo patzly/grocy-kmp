@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.recipes
 
+import kotlinx.serialization.Serializable
+
 /**
  * The columns of Grocy's recipes table, in its order, then the picture of its gallery, which
  * the list shows at an item's end too.
@@ -29,6 +31,7 @@ enum class RecipesView { LIST, GALLERY }
  * defaults are Grocy's: due score and requirements fulfilled shown, sorted by name; the picture
  * is shown too, like Grocy's gallery does.
  */
+@Serializable
 data class RecipesOptions(
     val fields: Set<RecipeField> = DEFAULT_FIELDS,
     val grouping: RecipeGrouping = RecipeGrouping.NONE,

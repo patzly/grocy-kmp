@@ -4,11 +4,15 @@ import com.patrickzedler.grocy.core.data.settings.SettingsStore
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.UnlockState
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Decides which barcode engine scans and whether due dates are scanned, read once at app start
@@ -18,6 +22,7 @@ import kotlinx.coroutines.flow.stateIn
  * the default; unlocking never switches the engine, the user has to select ML Kit.
  * [canReadText] tells whether the platform ships a text recognition engine for due dates, which
  * like ML Kit's barcodes needs the unlock key, whichever barcode engine is selected.
+ * [supportsHardwareScanners] tells whether built-in scanners of rugged devices can send codes.
  */
 class ScannerRepository(
     private val settingsStore: SettingsStore,
@@ -25,6 +30,7 @@ class ScannerRepository(
     val availableEngines: Set<ScannerEngine>,
     scope: CoroutineScope,
     val canReadText: Boolean = false,
+    val supportsHardwareScanners: Boolean = false,
 ) {
 
     /**
@@ -75,5 +81,18 @@ class ScannerRepository(
 
     suspend fun setScanDueDates(scanDueDates: Boolean) {
         settingsStore.setScanDueDates(scanDueDates)
+    }
+
+    /** Camera, sound and hardware scanner, null for the moment until they are read. */
+    val options: StateFlow<ScannerOptions?> = settingsStore.scannerOptions
+        .stateIn(scope, SharingStarted.Eagerly, null)
+
+    // Two fields saved at once must not write the options each read before the other's change
+    private val optionsMutex = Mutex()
+
+    suspend fun updateOptions(change: (ScannerOptions) -> ScannerOptions) {
+        optionsMutex.withLock {
+            settingsStore.setScannerOptions(change(settingsStore.scannerOptions.first()))
+        }
     }
 }

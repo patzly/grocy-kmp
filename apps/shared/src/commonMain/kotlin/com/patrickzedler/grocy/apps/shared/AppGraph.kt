@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.apps.shared
 
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
+import com.patrickzedler.grocy.core.data.auth.ProxyLoginRenewal
 import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
 import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
 import com.patrickzedler.grocy.core.data.chores.ChoresRepository
@@ -51,19 +52,24 @@ import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.network.GitHubReleases
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.LocalNetworkGate
 import com.patrickzedler.grocy.core.network.ProductFactsApi
+import com.patrickzedler.grocy.core.network.ProxyLoginRequests
 import com.patrickzedler.grocy.core.network.RecipeImportApi
 import com.patrickzedler.grocy.core.network.TlsOptions
 import com.patrickzedler.grocy.core.network.areCertificatesSupported
 import com.patrickzedler.grocy.core.network.createGrocyHttpClient
 import com.patrickzedler.grocy.core.network.isRecipeImportSupported
 import com.patrickzedler.grocy.core.scanner.BarcodeDecoderFactory
+import com.patrickzedler.grocy.core.scanner.ExternalScanner
 import com.patrickzedler.grocy.core.scanner.TextRecognizerFactory
+import com.patrickzedler.grocy.core.scanner.supportsHardwareScanners
+import com.patrickzedler.grocy.core.ui.BrowserLoginNetwork
 import com.patrickzedler.grocy.feature.about.impl.AboutDependencies
 import com.patrickzedler.grocy.feature.batteries.impl.BatteriesDependencies
 import com.patrickzedler.grocy.feature.calendar.impl.CalendarDependencies
@@ -86,6 +92,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -134,9 +142,12 @@ class AppGraph(
     )
 
     private val httpClient by lazy {
-        val client = createGrocyHttpClient(localNetworkGate, tlsOptions) {
-            networkSettingsRepository.proxy()
-        }
+        val client = createGrocyHttpClient(
+            localNetwork = localNetworkGate,
+            tls = tlsOptions,
+            proxy = { networkSettingsRepository.proxy() },
+            loadingTimeoutMillis = { networkSettingsRepository.loadingTimeoutMillis },
+        )
         appScope.launch {
             certificateRepository.settings.filterNotNull().drop(1).collect {
                 tlsOptions.notifyChanged()
@@ -145,7 +156,22 @@ class AppGraph(
         client
     }
 
-    private val grocyApi by lazy { GrocyApi(httpClient) }
+    // Told by every request when the proxy of a browser login asks for a new one
+    private val proxyLoginRequests = ProxyLoginRequests()
+
+    private val grocyApi by lazy { GrocyApi(httpClient, proxyLogins = proxyLoginRequests) }
+
+    /** A new browser login when the proxy's last one expired, asked for over every screen. */
+    internal val proxyLoginRenewal by lazy {
+        ProxyLoginRenewal(authRepository, proxyLoginRequests)
+    }
+
+    /** How the browser of a login on a proxy reaches the server like the app's requests. */
+    internal fun browserLoginNetwork(): BrowserLoginNetwork = BrowserLoginNetwork(
+        proxy = networkSettingsRepository.proxyInProcess,
+        trusted = certificateRepository.settings.value?.trusted.orEmpty(),
+        clientAlias = certificateRepository.settings.value?.clientAlias,
+    )
 
     /** The server logged in to, for the Play app, which hands it to a paired watch. */
     val connection: Flow<ServerConnection?>
@@ -288,6 +314,7 @@ class AppGraph(
             availableEngines = platform.barcodeDecoders.keys,
             scope = appScope,
             canReadText = platform.textRecognizer != null,
+            supportsHardwareScanners = supportsHardwareScanners,
         )
     }
 
@@ -327,6 +354,9 @@ class AppGraph(
                 httpClient = httpClient,
                 userAgent = externalUserAgent,
             ),
+            brandInName = {
+                behaviorSettingsRepository.settings.value?.brandInProductName == true
+            },
             enabledSources = {
                 behaviorSettingsRepository.settings.value?.productFactsSources.orEmpty()
             },
@@ -461,6 +491,11 @@ class AppGraph(
 
     /** Whether due date fields offer their scanner, read at app start. */
     internal val scansDueDates: StateFlow<Boolean> by lazy { scannerRepository.scansDueDates }
+
+    internal val scannerOptions: StateFlow<ScannerOptions?> by lazy { scannerRepository.options }
+
+    /** Codes of a hardware scanner, provided to every scanner field by GrocyApp. */
+    internal val externalScanner: ExternalScanner by lazy { ExternalScanner() }
 
     /** Whether due date fields offer the unlock app instead, read at app start. */
     internal val offersDueDateUnlock: StateFlow<Boolean> by lazy {
@@ -728,6 +763,11 @@ class AppGraph(
         notificationRepository.start()
         shoppingListNotifications.start()
         platform.startWidgetUpdates(widgetDependencies, appScope)
+        val shortcuts = combine(
+            platform.credentialStore.connection,
+            masterDataRepository.serverConfig,
+        ) { connection, config -> launcherShortcutsOf(isLoggedIn = connection != null, config) }
+        platform.startLauncherShortcuts(shortcuts.distinctUntilChanged(), appScope)
         // Orbot starts Tor by itself if the user allows it there, else requests fail until then
         appScope.launch {
             if (networkSettingsRepository.proxy() == NetworkProxy.Tor) platform.requestTorStart()

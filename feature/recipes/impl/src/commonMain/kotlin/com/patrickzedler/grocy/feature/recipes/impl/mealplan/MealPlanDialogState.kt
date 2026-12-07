@@ -26,7 +26,7 @@ import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
 import com.patrickzedler.grocy.core.model.recipes.Recipe
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.productcard.productIdForCode
 
 /** The inputs of Grocy's meal plan dialogs that can be invalid. */
@@ -220,11 +220,11 @@ internal class MealPlanEntryDialogState(
         return when (type) {
             MealPlanEntryType.RECIPE -> base.copy(
                 recipeId = recipeId,
-                recipeServings = parseDecimal(servings.text.toString()) ?: return null,
+                recipeServings = parseNumberInput(servings.text.toString()) ?: return null,
             )
             MealPlanEntryType.PRODUCT -> {
                 val unit = units.firstOrNull { it.unit.id == quId } ?: return null
-                val typed = parseDecimal(amount.text.toString()) ?: return null
+                val typed = parseNumberInput(amount.text.toString()) ?: return null
                 base.copy(
                     productId = productId,
                     productAmount = typed / unit.factor,

@@ -22,6 +22,7 @@ import com.patrickzedler.grocy.core.resources.product_facts_barcode_invalid
 import com.patrickzedler.grocy.core.resources.product_facts_look_up
 import com.patrickzedler.grocy.core.resources.product_facts_look_up_action
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -51,6 +52,12 @@ internal fun ProductFactsDialog(
         },
         onDismissRequest = onDismissRequest,
     ) {
+        ExternalScanEffect { code ->
+            barcode.setTextAndPlaceCursorAtEnd(code)
+            isScannerOpen = false
+            showsError = !isLookupBarcode(code)
+            if (!showsError) onLookUp(code)
+        }
         SegmentedGroup {
             GroupItems(
                 { index, count ->

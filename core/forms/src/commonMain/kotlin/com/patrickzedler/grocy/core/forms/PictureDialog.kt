@@ -45,13 +45,20 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
 import com.patrickzedler.grocy.core.resources.ic_rounded_add_photo_alternate
 import com.patrickzedler.grocy.core.resources.ic_rounded_delete
+import com.patrickzedler.grocy.core.resources.ic_rounded_photo_camera
 import com.patrickzedler.grocy.core.resources.product_picture
 import com.patrickzedler.grocy.core.resources.product_picture_choose
+import com.patrickzedler.grocy.core.resources.product_picture_camera_denied
 import com.patrickzedler.grocy.core.resources.product_picture_delete
 import com.patrickzedler.grocy.core.resources.product_picture_load_failed
 import com.patrickzedler.grocy.core.resources.product_picture_none
 import com.patrickzedler.grocy.core.resources.product_picture_will_delete
+import com.patrickzedler.grocy.core.resources.product_picture_take
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
+import com.patrickzedler.grocy.core.resources.scanner_permission_allow
+import com.patrickzedler.grocy.core.ui.CameraCapture
+import com.patrickzedler.grocy.core.ui.PickedImage
+import com.patrickzedler.grocy.core.ui.rememberCameraCapture
 import com.patrickzedler.grocy.core.ui.rememberImagePicker
 import kotlin.coroutines.cancellation.CancellationException
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -74,9 +81,11 @@ fun PictureDialog(
     onDismissRequest: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    val pickImage = rememberImagePicker { image ->
+    val onPicked = { image: PickedImage ->
         onChange(PictureChange.Replace(image.bytes, image.fileName))
     }
+    val pickImage = rememberImagePicker(onPicked)
+    val camera = rememberCameraCapture(onPicked)
     var saved by remember { mutableStateOf<PictureLoad>(PictureLoad.Loading) }
     LaunchedEffect(savedFileName) {
         saved = try {
@@ -124,7 +133,11 @@ fun PictureDialog(
                     PictureChange.Keep -> Unit
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                    val count = if (hasPicture) 2 else 1
+                    val cameraItems = if (camera != null) 1 else 0
+                    val count = 1 + cameraItems + if (hasPicture) 1 else 0
+                    if (camera != null) {
+                        CameraItem(camera = camera, index = 0, count = count)
+                    }
                     ActionItem(
                         text = stringResource(Res.string.product_picture_choose),
                         icon = {
@@ -133,7 +146,7 @@ fun PictureDialog(
                                 contentDescription = null,
                             )
                         },
-                        index = 0,
+                        index = cameraItems,
                         count = count,
                         onClick = {
                             haptic.confirm()
@@ -144,7 +157,7 @@ fun PictureDialog(
                         ActionItem(
                             text = stringResource(Res.string.product_picture_delete),
                             icon = { Icon(painterResource(Res.drawable.ic_rounded_delete), null) },
-                            index = 1,
+                            index = count - 1,
                             count = count,
                             onClick = {
                                 haptic.confirm()
@@ -162,6 +175,36 @@ fun PictureDialog(
             }
         }
     }
+}
+
+/**
+ * Takes a picture with the camera; after the camera was denied for good it says so and opens the
+ * app's settings instead, where only the user can allow it again.
+ */
+@Composable
+private fun CameraItem(camera: CameraCapture, index: Int, count: Int) {
+    val haptic = LocalHapticFeedback.current
+    ActionItem(
+        text = stringResource(
+            if (camera.isDenied) {
+                Res.string.scanner_permission_allow
+            } else {
+                Res.string.product_picture_take
+            },
+        ),
+        supporting = if (camera.isDenied) {
+            stringResource(Res.string.product_picture_camera_denied)
+        } else {
+            null
+        },
+        icon = { Icon(painterResource(Res.drawable.ic_rounded_photo_camera), null) },
+        index = index,
+        count = count,
+        onClick = {
+            haptic.confirm()
+            if (camera.isDenied) camera.openSettings() else camera.capture()
+        },
+    )
 }
 
 private sealed interface PictureLoad {
@@ -232,6 +275,7 @@ private fun ActionItem(
     index: Int,
     count: Int,
     onClick: () -> Unit,
+    supporting: String? = null,
 ) {
     SegmentedListItem(
         onClick = onClick,
@@ -239,6 +283,14 @@ private fun ActionItem(
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         leadingContent = { LeadingTrailingContentWrapper { icon() } },
+        supportingContent = supporting?.let {
+            {
+                Text(
+                    text = it,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+        },
     ) {
         Text(text)
     }

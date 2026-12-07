@@ -20,6 +20,8 @@
   <string name="split_action">Bölmeyi yüzde %1$d olarak değiştir</string>
   <string name="fab_menu_expanded">Genişletildi</string>
   <string name="fab_menu_collapsed">Daraltıldı</string>
+  <string name="action_expand">Genişlet</string>
+  <string name="action_collapse">Daralt</string>
 
   <!-- Common actions -->
   <string name="action_back">Geri</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy doğrudan Grocy sunucunuza, Home Assistant ise Grocy eklentisi üzerinden bağlanır.</string>
   <string name="login_manual_group_grocy">Grocy sunucusu</string>
   <string name="login_manual_group_addon">Grocy eklentisi</string>
+  <string name="login_manual_group_headers">Proxy kimlik doğrulaması</string>
+  <string name="login_manual_add_header">Başlık ekle</string>
+  <string name="login_manual_add_header_description">Cloudflare Access gibi kendi oturum açmasını isteyen, Grocy önündeki bir proxy için. Basic auth için adresin önüne kullanıcı:parola@ yazın.</string>
+  <string name="login_manual_header_name">Başlık adı</string>
+  <string name="login_manual_header_value">Değer</string>
+  <string name="login_manual_header_remove">Başlığı kaldır</string>
+  <string name="login_browser">Tarayıcıyla oturum aç</string>
+  <string name="login_browser_description">Proxy’nin giriş sayfası için, ör. Authelia veya Authentik</string>
+  <string name="login_browser_done">Tarayıcıyla oturum açıldı</string>
+  <string name="login_browser_done_description">Çerezleri her istekle gönderilir. Yeniden oturum açmak için dokunun</string>
+  <string name="login_browser_remove">Tarayıcı oturumunu kaldır</string>
+  <string name="login_browser_proxy_unsupported">Bu cihazın WebView’ı ağ ayarlarındaki proxy’yi kullanamıyor, bu yüzden giriş sayfası açılamıyor.</string>
+  <string name="proxy_login_expired">Grocy’nin önündeki proxy yeni bir oturum açma istiyor, ör. sonuncusunun süresi dolduğu için. Uygulamanın Grocy’ye ulaşması için tarayıcıyla yeniden oturum açın.</string>
+  <string name="login_manual_header_invalid_name">Boşluk veya özel karakter içermeyen bir ad girin</string>
+  <string name="login_manual_header_reserved">Bu başlığı uygulama kendisi ayarlar</string>
+  <string name="login_manual_header_duplicate">Bu başlık zaten var</string>
+  <string name="login_manual_header_invalid_value">Satır sonu veya ASCII dışı karakter içermeyen bir değer girin</string>
   <string name="login_manual_ha_unsupported">Tarayıcılar Home Assistant Ingress üzerinden giriş yapamaz. Home Assistant’ta “Ağ” bölümünden Grocy eklentisine bir bağlantı noktası atayın, ardından bu adresle Grocy sunucusu olarak giriş yapın.</string>
   <string name="login_manual_use_grocy">Grocy adresiyle giriş yap</string>
   <string name="login_manual_connect">Bağlan</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant, long-lived access token’ı reddetti.</string>
   <string name="login_error_addon_not_found">Grocy eklentisi Home Assistant’ta bulunamadı. Eklenti slug’ını kontrol edin.</string>
   <string name="login_error_not_home_assistant">Bu adres bir Home Assistant sunucusuna ait değil.</string>
+  <string name="login_error_redirected_to">Sunucu %1$s adresine yönlendiriyor. Bunun yerine bu adresi girin.</string>
+  <string name="login_error_redirected">Sunucu başka bir adrese yönlendiriyor. Grocy'nin tarayıcıda açıldığı adresi girin.</string>
+  <string name="login_error_unsupported_version">Bu sunucuda Grocy %1$s çalışıyor. Uygulama Grocy %2$s veya daha yenisini gerektiriyor, lütfen Grocy'yi güncelleyin.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Kod okutmak için kamera görüntüsü</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Satın al veya Tüket gibi formlarda bir barkod tarayıcı bulunur. Grocy bir barkodu henüz tanımıyorsa onu bir ürüne atayabilir veya yeni bir ürün oluşturabilirsiniz; Open Food Facts gibi açık ürün veritabanları adını, resmini ve daha fazlasını doldurabilir.</string>
   <string name="help_household">Evdeki herkes Grocy’yi birlikte kullanabilir mi?</string>
   <string name="help_household_answer">Evet, herkes aynı Grocy sunucusuna bağlanır, ideal olarak her biri kendi Grocy kullanıcısı ve API anahtarıyla. Böylece stok, alışveriş listeleri ve ev işleri herkes için aynıdır.</string>
+  <string name="help_sessions">Hesaplar veya sunucular arasında nasıl geçiş yaparım?</string>
+  <string name="help_sessions_answer">Her oturum açma bu cihazda kayıtlı kalır. Bir tane daha eklemek için “Oturumu kapat” seçeneğini seçin ve diğer hesap veya sunucuyla oturum açın; ilk oturum korunur. Başlangıç ekranında üstteki logoya dokunarak tüm oturumları görebilir ve tek dokunuşla geçiş yapabilirsiniz. Dokunmatik ekranda logoyu aşağı kaydırmak doğrudan sonrakine geçer. Oturum açarken bunları “Kayıtlı oturumlar” altında da bulursunuz.</string>
   <string name="help_problems">Bir sorunu nereye bildirebilirim?</string>
   <string name="help_problems_answer">Hakkında bölümünden hataları bildirmek veya özellik istemek için GitHub’da yeni bir sorun kaydı açabilir ya da geliştiriciyle e-posta ile iletişime geçebilirsiniz.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">Grocy bu ayarları kullanıcın için saklar, bu yüzden Grocy'nin web arayüzünde ve diğer cihazlarında da geçerlidir</string>
   <string name="settings_network">Ağ</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Bağlantı</string>
+  <string name="settings_network_loading_timeout">Saniye cinsinden yükleme zaman aşımı</string>
+  <string name="settings_network_loading_timeout_hint">Uygulamanın hata göstermeden önce sunucuyu ne kadar beklediği</string>
   <string name="settings_network_tor">Tor kullan</string>
   <string name="settings_network_tor_hint">Orbot gerektirir</string>
-  <string name="settings_network_http_proxy">HTTP proxy’yi etkinleştir</string>
-  <string name="settings_network_http_proxy_hint">Tüm ağ istekleri için HTTP proxy yapılandır</string>
+  <string name="settings_network_custom_proxy">Proxy’yi etkinleştir</string>
+  <string name="settings_network_custom_proxy_hint">Tüm ağ isteklerini bir HTTP veya SOCKS5 proxy’si üzerinden gönderir</string>
   <string name="settings_network_proxy_host">Proxy sunucusu</string>
   <string name="settings_network_proxy_port">Proxy bağlantı noktası</string>
   <string name="settings_network_proxy_host_invalid">Protokol ve bağlantı noktası olmadan bir sunucu adı veya IP adresi girin</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Bildirimler</string>
   <string name="settings_backup">Yedekleme ve geri yükleme</string>
   <string name="settings_backup_description">Ayarlarınızı bir dosyaya kaydedin veya geri yükleyin</string>
+  <string name="settings_backup_save">Ayarları kaydet</string>
+  <string name="settings_backup_save_description">Bu cihazın ayarlarını bir dosyaya kaydeder. Oturum açma bilgileri, sertifikalar ve bildirimler dahil değildir.</string>
+  <string name="settings_backup_restore">Ayarları geri yükle</string>
+  <string name="settings_backup_restore_description">Ayarları kaydedilmiş bir dosyadakilerle değiştirir</string>
+  <string name="settings_backup_restore_title">Ayarlar geri yüklensin mi?</string>
+  <string name="settings_backup_restore_message">Bu cihazın ayarları dosyadakilerle değiştirilir. Oturum açma bilgileri olduğu gibi kalır.</string>
+  <string name="action_restore">Geri yükle</string>
+  <string name="action_reset">Sıfırla</string>
+  <string name="settings_backup_saved">Ayarlar kaydedildi</string>
+  <string name="settings_backup_save_failed">Dosya kaydedilemedi</string>
+  <string name="settings_backup_restored">Ayarlar geri yüklendi</string>
+  <string name="settings_backup_invalid">Bu dosya ayarların bir yedeği değil</string>
+  <string name="settings_backup_from_newer_version">Bu yedek uygulamanın daha yeni bir sürümünden geliyor. Geri yüklemek için uygulamayı güncelleyin.</string>
   <string name="settings_reset">Tümünü sıfırla</string>
   <string name="settings_reset_description">Tüm ayarları varsayılan değerlerine döndürür</string>
+  <string name="settings_reset_title">Tüm ayarlar sıfırlansın mı?</string>
+  <string name="settings_reset_message">Bu cihazdaki görünüm, tarayıcı, davranış, ağ, bildirimler ve sayfaların düzeni varsayılana döner. Oturum açma bilgileri, güvenilen sertifikalar, dil ve sunucudaki Grocy ayarları olduğu gibi kalır.</string>
+  <string name="settings_reset_done">Ayarlar sıfırlandı</string>
   <string name="settings_server_demo">Herkese açık demo sunucusu</string>
   <string name="settings_server_demo_warning">Buraya girdiğiniz her şey herkes tarafından görülebilir ve demo değişikliklerini günde bir kez sıfırlayana kadar öyle kalır.</string>
   <string name="settings_server_demo_choose">Başka bir demo sunucusu seç</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">Sunucu mesajı: %1$s</string>
   <string name="data_saved">Kaydedildi</string>
   <string name="data_number_invalid">Bu, %1$s’ten küçük olamaz ve maksimum %2$s ondalık basamağa sahip geçerli bir sayı olması gerekir</string>
+  <string name="calculation_invalid">Geçersiz hesaplama</string>
   <string name="data_date_invalid">Tarihi YYYY-MM-DD biçiminde girin</string>
   <string name="data_datetime_invalid">Tarih ve saati YYYY-MM-DD HH:MM:SS biçiminde girin</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">Harcamaların pasta grafiği, toplam %1$s</string>
   <string name="location_sheet_only_in_stock">Yalnızca stoktaki ürünleri göster</string>
   <string name="stock_overview_scan">Tara</string>
+  <string name="scan_open_with">Bu barkodla aç</string>
   <string name="stock_overview_not_fresh">Taze değil</string>
   <string name="stock_overview_below_min_stock">Min. stok miktarının altında</string>
   <string name="stock_overview_in_stock">Stokta</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Bitiş tarihleri</string>
   <string name="scanner_scan_due_dates">Bitiş tarihlerini tara</string>
   <string name="scanner_scan_due_dates_description">Ambalajlara basılı tarihi ML Kit ile okur</string>
+  <string name="scanner_camera">Kamera</string>
+  <string name="scanner_front_camera">Ön kamera</string>
+  <string name="scanner_front_camera_description">Ekran tarafındaki kamerayla tarar, ör. duvardaki bir tablette</string>
+  <string name="scanner_sound">Taramada ses</string>
+  <string name="scanner_sound_description">Bir kod tanındığında bip sesi çıkarır</string>
+  <string name="scanner_hardware">Donanım tarayıcı</string>
+  <string name="scanner_hardware_builtin">Yerleşik tarayıcı</string>
+  <string name="scanner_hardware_builtin_description">Cihazın tarayıcısındaki kodları alır. Zebra ve Honeywell otomatik olarak ayarlanır, diğer cihazların aşağıdaki eylem ve ekstra ile bir broadcast göndermesi gerekir</string>
+  <string name="scanner_hardware_action">Broadcast eylemi</string>
+  <string name="scanner_hardware_extra">Kodu içeren ekstra</string>
   <string name="action_scan_due_date">Bitiş tarihini tara</string>
   <string name="due_date_scan_hint">Kamerayı basılı tarihe tutun</string>
   <string name="due_date_scan_choose">Hangi tarih kastediliyor?</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Resim</string>
   <string name="product_picture_none">Görsel mevcut değil</string>
   <string name="product_picture_choose">Resim seç</string>
+  <string name="product_picture_take">Fotoğraf çek</string>
   <string name="product_picture_delete">Resmi sil</string>
   <string name="product_picture_will_delete">Kayıt ettiğinizde mevcut resim silinecek</string>
   <string name="product_picture_will_upload">Yeni resim kaydederken yüklenecek</string>
   <string name="product_picture_load_failed">Resim yüklenemedi</string>
+  <string name="product_picture_camera_denied">Kamera erişimi reddedildi. Uygulamanın ayarlarından izin verin.</string>
   <string name="product_save_hint">Barkod ve birim dönüşümü eklemek için kaydedin</string>
   <string name="log_empty">Kaydedilmiş hata yok</string>
   <string name="log_report_crash">Uygulama çöktüyse veya bir şeyler ters gittiyse, hatanın düzeltilebilmesi için günlüğü kopyalayın ve geri bildiriminizle birlikte gönderin.</string>
@@ -984,6 +1041,7 @@
   <string name="booking_moved_to">%1$s'e taşındı</string>
   <string name="booking_transferred">%1$s %2$s %3$s'ten %4$s'e taşındı</string>
   <string name="booking_inventoried">%1$s'in stok miktarı şimdi %2$s</string>
+  <string name="booking_stock_amount">Stok miktarı: %1$s</string>
   <string name="booking_undone">Alışveriş başarıyla geri alındı</string>
   <string name="booking_due_earlier">Bunun son tarihi stokta zaten bulunan ürünlerden daha erken</string>
   <string name="booking_frozen">Donmuş</string>
@@ -1009,6 +1067,8 @@
   <string name="shopping_mode_sync_interval">Saniye cinsinden eşitleme aralığı</string>
   <string name="shopping_mode_keep_screen_on">Ekranı açık tut</string>
   <string name="shopping_mode_keep_screen_on_hint">Alışveriş modundayken</string>
+  <string name="shopping_mode_show_when_locked">Kilit ekranında göster</string>
+  <string name="shopping_mode_show_when_locked_hint">Kilit açmadan açılır, uygulamanın geri kalanı kilitli kalır</string>
   <string name="shopping_mode_done_last">İşaretlenen ürünleri en altta göster</string>
   <string name="shopping_list_add_missing">Tanımlanan min. stok miktarının altındaki ürünleri ekle</string>
   <string name="shopping_list_add_overdue_expired">Son vadesi dolmuş veya son kullanma tarihi geçmiş ürünleri ekleyin</string>
@@ -1465,6 +1525,8 @@
   <string name="behavior_date_order_automatic">Dildeki gibi (%1$s)</string>
   <string name="behavior_barcode_amount">Barkod oluştururken miktarı kullan</string>
   <string name="behavior_barcode_amount_hint">Satın alma sırasında ürün oluşturulurken girilen miktar barkod oluşturmak için kullanılır</string>
+  <string name="behavior_brand_in_name">Ürün adında marka</string>
+  <string name="behavior_brand_in_name_hint">Veritabanından doldurulan bir ürünün adının önüne markayı ekler, örn. “Barilla Spaghetti”</string>
   <string name="product_facts_look_up">Barkodu ara</string>
   <string name="product_facts_look_up_action">Ara</string>
   <string name="product_facts_look_up_hint">Formu ürün veritabanlarından doldurur</string>
@@ -1638,4 +1700,5 @@
   <string name="notifications_shopping_hint">Grocy uygulamayı kendisi bilgilendiremez, bu yüzden uygulama düzenli olarak değişiklikleri kontrol eder. Bildirim birkaç dakika sürebilir.</string>
   <string name="notifications_shopping_added">Eklendi: %1$s</string>
   <string name="notifications_shopping_checked_off">İşaretlendi: %1$s</string>
+  <string name="settings_server_grocy_newer">Bu uygulamanın bildiği Grocy sürümlerinden daha yeni. Bir şey çalışmazsa lütfen bildirin.</string>
 </resources>

@@ -20,6 +20,8 @@
   <string name="split_action">Verdeling wijzigen naar %1$d procent</string>
   <string name="fab_menu_expanded">Uitgevouwen</string>
   <string name="fab_menu_collapsed">Samengevouwen</string>
+  <string name="action_expand">Uitvouwen</string>
+  <string name="action_collapse">Samenvouwen</string>
 
   <!-- Common actions -->
   <string name="action_back">Terug</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy maakt rechtstreeks verbinding met je Grocy-server, Home Assistant via de Grocy-add-on.</string>
   <string name="login_manual_group_grocy">Grocy-server</string>
   <string name="login_manual_group_addon">Grocy-add-on</string>
+  <string name="login_manual_group_headers">Proxy-authenticatie</string>
+  <string name="login_manual_add_header">Header toevoegen</string>
+  <string name="login_manual_add_header_description">Voor een proxy vóór Grocy die om een eigen login vraagt, bijv. Cloudflare Access. Voor Basic auth zet je gebruiker:wachtwoord@ voor het adres.</string>
+  <string name="login_manual_header_name">Naam van de header</string>
+  <string name="login_manual_header_value">Waarde</string>
+  <string name="login_manual_header_remove">Header verwijderen</string>
+  <string name="login_browser">Inloggen met browser</string>
+  <string name="login_browser_description">Voor een inlogpagina van de proxy, bijv. Authelia of Authentik</string>
+  <string name="login_browser_done">Ingelogd met browser</string>
+  <string name="login_browser_done_description">De cookies gaan mee met elk verzoek. Tik om opnieuw in te loggen</string>
+  <string name="login_browser_remove">Browserlogin verwijderen</string>
+  <string name="login_browser_proxy_unsupported">De WebView van dit apparaat kan de proxy uit de netwerkinstellingen niet gebruiken, daarom kan de inlogpagina niet worden geopend.</string>
+  <string name="proxy_login_expired">De proxy vóór Grocy vraagt om een nieuwe login, bijv. omdat de vorige is verlopen. Log opnieuw in met de browser zodat de app Grocy bereikt.</string>
+  <string name="login_manual_header_invalid_name">Voer een naam in zonder spaties of speciale tekens</string>
+  <string name="login_manual_header_reserved">De app stelt deze header zelf in</string>
+  <string name="login_manual_header_duplicate">Deze header bestaat al</string>
+  <string name="login_manual_header_invalid_value">Voer een waarde in zonder regeleinden of niet-ASCII-tekens</string>
   <string name="login_manual_ha_unsupported">Browsers kunnen niet inloggen via Home Assistant-ingress. Wijs in Home Assistant onder “Netwerk” een poort toe aan de Grocy-add-on en log daarna in met dat adres als Grocy-server.</string>
   <string name="login_manual_use_grocy">Inloggen met een Grocy-adres</string>
   <string name="login_manual_connect">Verbinden</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant heeft het long-lived access token geweigerd.</string>
   <string name="login_error_addon_not_found">De Grocy-add-on is niet gevonden in Home Assistant. Controleer de add-on-slug.</string>
   <string name="login_error_not_home_assistant">Dit adres hoort niet bij een Home Assistant-server.</string>
+  <string name="login_error_redirected_to">De server stuurt door naar %1$s. Voer in plaats daarvan dit adres in.</string>
+  <string name="login_error_redirected">De server stuurt door naar een ander adres. Voer het adres in waarop Grocy in de browser opent.</string>
+  <string name="login_error_unsupported_version">Deze server draait Grocy %1$s. De app heeft Grocy %2$s of nieuwer nodig, werk Grocy bij.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Camerabeeld voor het scannen van codes</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Formulieren zoals Aankoop of Verbruiken hebben een barcodescanner. Kent Grocy een barcode nog niet, dan kun je hem aan een product koppelen of een nieuw product aanmaken, en open productdatabases zoals Open Food Facts kunnen naam, afbeelding en meer invullen.</string>
   <string name="help_household">Kan mijn huishouden Grocy samen gebruiken?</string>
   <string name="help_household_answer">Ja, iedereen maakt verbinding met dezelfde Grocy-server, het liefst ieder met een eigen Grocy-gebruiker en API-sleutel. Voorraad, boodschappenlijsten en klusjes zijn dan voor iedereen hetzelfde.</string>
+  <string name="help_sessions">Hoe wissel ik tussen accounts of servers?</string>
+  <string name="help_sessions_answer">Elke aanmelding blijft op dit apparaat bewaard. Om er nog een toe te voegen, kies je “Afmelden” en meld je je aan met het andere account of de andere server; de eerste aanmelding blijft behouden. Tik op het startscherm bovenaan op het logo om alle sessies te zien en met één tik te wisselen. Op een touchscreen ga je met een veeg omlaag over het logo direct naar de volgende. Bij het inloggen vind je ze ook onder “Opgeslagen sessies”.</string>
   <string name="help_problems">Waar kan ik een probleem melden?</string>
   <string name="help_problems_answer">Onder Over kun je een nieuwe issue openen op GitHub om bugs te melden of functies aan te vragen, of de ontwikkelaar per e-mail benaderen.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">Grocy slaat deze instellingen op voor je gebruiker, dus ze gelden ook in de webinterface van Grocy en op je andere apparaten</string>
   <string name="settings_network">Netwerk</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Verbinding</string>
+  <string name="settings_network_loading_timeout">Time-out bij laden in seconden</string>
+  <string name="settings_network_loading_timeout_hint">Hoe lang de app op de server wacht voordat er een fout wordt getoond</string>
   <string name="settings_network_tor">Tor gebruiken</string>
   <string name="settings_network_tor_hint">Vereist Orbot</string>
-  <string name="settings_network_http_proxy">HTTP-proxy inschakelen</string>
-  <string name="settings_network_http_proxy_hint">HTTP-proxy instellen voor alle netwerkverzoeken</string>
+  <string name="settings_network_custom_proxy">Proxy inschakelen</string>
+  <string name="settings_network_custom_proxy_hint">Stuurt alle netwerkverzoeken via een HTTP- of SOCKS5-proxy</string>
   <string name="settings_network_proxy_host">Proxyhost</string>
   <string name="settings_network_proxy_port">Proxypoort</string>
   <string name="settings_network_proxy_host_invalid">Voer een hostnaam of IP-adres in zonder protocol en poort</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Meldingen</string>
   <string name="settings_backup">Back-up en herstel</string>
   <string name="settings_backup_description">Sla je instellingen op in een bestand of zet ze terug</string>
+  <string name="settings_backup_save">Instellingen opslaan</string>
+  <string name="settings_backup_save_description">Slaat de instellingen van dit apparaat op in een bestand. Aanmeldingen, certificaten en meldingen zijn niet inbegrepen.</string>
+  <string name="settings_backup_restore">Instellingen herstellen</string>
+  <string name="settings_backup_restore_description">Vervangt de instellingen door die van een opgeslagen bestand</string>
+  <string name="settings_backup_restore_title">Instellingen herstellen?</string>
+  <string name="settings_backup_restore_message">De instellingen van dit apparaat worden vervangen door die van het bestand. Aanmeldingen blijven zoals ze zijn.</string>
+  <string name="action_restore">Herstellen</string>
+  <string name="action_reset">Resetten</string>
+  <string name="settings_backup_saved">Instellingen opgeslagen</string>
+  <string name="settings_backup_save_failed">Het bestand kon niet worden opgeslagen</string>
+  <string name="settings_backup_restored">Instellingen hersteld</string>
+  <string name="settings_backup_invalid">Dit bestand is geen back-up van de instellingen</string>
+  <string name="settings_backup_from_newer_version">Deze back-up komt van een nieuwere versie van de app. Werk de app bij om hem te herstellen.</string>
   <string name="settings_reset">Alles resetten</string>
   <string name="settings_reset_description">Zet elke instelling terug naar de standaardwaarde</string>
+  <string name="settings_reset_title">Alle instellingen resetten?</string>
+  <string name="settings_reset_message">Weergave, scanner, gedrag, netwerk, meldingen en de inrichting van de pagina’s gaan op dit apparaat terug naar de standaard. Aanmeldingen, vertrouwde certificaten, de taal en de instellingen van Grocy op de server blijven zoals ze zijn.</string>
+  <string name="settings_reset_done">Instellingen gereset</string>
   <string name="settings_server_demo">Openbare demoserver</string>
   <string name="settings_server_demo_warning">Alles wat je hier invoert is voor iedereen zichtbaar en blijft dat totdat de demo zijn wijzigingen één keer per dag terugzet.</string>
   <string name="settings_server_demo_choose">Een andere demoserver kiezen</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">Melding van de server: %1$s</string>
   <string name="data_saved">Opgeslagen</string>
   <string name="data_number_invalid">Dit mag niet minder zijn dan %1$s en moet een getal zijn met max. %2$s decimalen</string>
+  <string name="calculation_invalid">Ongeldige berekening</string>
   <string name="data_date_invalid">Voer een datum in als YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Voer een datum en tijd in als YYYY-MM-DD HH:MM:SS</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">Cirkeldiagram van de uitgaven, in totaal %1$s</string>
   <string name="location_sheet_only_in_stock">Toon alleen producten op voorraad</string>
   <string name="stock_overview_scan">Scannen</string>
+  <string name="scan_open_with">Openen met deze streepjescode</string>
   <string name="stock_overview_not_fresh">Niet vers</string>
   <string name="stock_overview_below_min_stock">Onder min. voorraadhoeveelheid</string>
   <string name="stock_overview_in_stock">Op voorraad</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Vervaldata</string>
   <string name="scanner_scan_due_dates">Vervaldata scannen</string>
   <string name="scanner_scan_due_dates_description">Leest met ML Kit de datum die op verpakkingen is gedrukt</string>
+  <string name="scanner_camera">Camera</string>
+  <string name="scanner_front_camera">Camera aan de voorkant</string>
+  <string name="scanner_front_camera_description">Scant met de camera aan de schermkant, bijv. van een tablet aan de muur</string>
+  <string name="scanner_sound">Geluid bij scannen</string>
+  <string name="scanner_sound_description">Piept wanneer een code wordt herkend</string>
+  <string name="scanner_hardware">Hardwarescanner</string>
+  <string name="scanner_hardware_builtin">Ingebouwde scanner</string>
+  <string name="scanner_hardware_builtin_description">Neemt de codes van de scanner van het apparaat over. Zebra en Honeywell worden automatisch ingesteld, andere apparaten moeten een broadcast sturen met de actie en de extra hieronder</string>
+  <string name="scanner_hardware_action">Broadcast-actie</string>
+  <string name="scanner_hardware_extra">Extra met de code</string>
   <string name="action_scan_due_date">Vervaldatum scannen</string>
   <string name="due_date_scan_hint">Richt de camera op de gedrukte datum</string>
   <string name="due_date_scan_choose">Welke datum wordt bedoeld?</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Afbeelding</string>
   <string name="product_picture_none">Geen afbeelding beschikbaar</string>
   <string name="product_picture_choose">Afbeelding kiezen</string>
+  <string name="product_picture_take">Foto maken</string>
   <string name="product_picture_delete">Afbeelding verwijderen</string>
   <string name="product_picture_will_delete">De huidige afbeelding zal worden verwijderd wanneer je het recept opslaat.</string>
   <string name="product_picture_will_upload">De nieuwe afbeelding wordt geüpload bij het opslaan</string>
   <string name="product_picture_load_failed">De afbeelding kon niet worden geladen</string>
+  <string name="product_picture_camera_denied">Toegang tot de camera is geweigerd. Sta deze toe in de instellingen van de app.</string>
   <string name="product_save_hint">Sla op om streepjescodes en hoeveelheidseenheidsconversies toe te voegen</string>
   <string name="log_empty">Geen fouten gelogd</string>
   <string name="log_report_crash">Is de app gecrasht of ging er iets mis, kopieer dan het log en stuur het mee met je feedback, zodat de fout kan worden opgelost.</string>
@@ -985,6 +1042,7 @@
   <string name="booking_moved_to">Verplaatst naar %1$s</string>
   <string name="booking_transferred">%1$s van %2$s overgedragen van %3$s naar %4$s</string>
   <string name="booking_inventoried">Van %1$s is er nu %2$s in voorraad</string>
+  <string name="booking_stock_amount">Voorraadhoeveelheid: %1$s</string>
   <string name="booking_undone">Transactie succesvol ongedaan gemaakt</string>
   <string name="booking_due_earlier">Dit verloopt eerder dan de al in voorraad producten</string>
   <string name="booking_frozen">Ingevroren</string>
@@ -1010,6 +1068,8 @@
   <string name="shopping_mode_sync_interval">Synchronisatie-interval in seconden</string>
   <string name="shopping_mode_keep_screen_on">Scherm aan laten</string>
   <string name="shopping_mode_keep_screen_on_hint">In de winkelmodus</string>
+  <string name="shopping_mode_show_when_locked">Tonen op vergrendelscherm</string>
+  <string name="shopping_mode_show_when_locked_hint">Opent zonder ontgrendelen, de rest van de app blijft vergrendeld</string>
   <string name="shopping_mode_done_last">Afgevinkte items onderaan tonen</string>
   <string name="shopping_list_add_missing">Voeg producten toe die onder min. voorraadhoeveelheid zijn</string>
   <string name="shopping_list_add_overdue_expired">Voeg producten toe die over datum zijn of verlopen</string>
@@ -1466,6 +1526,8 @@
   <string name="behavior_date_order_automatic">Zoals de taal (%1$s)</string>
   <string name="behavior_barcode_amount">Hoeveelheid gebruiken voor barcode</string>
   <string name="behavior_barcode_amount_hint">Wanneer een product tijdens een aankoop wordt aangemaakt, wordt de ingevoerde hoeveelheid gebruikt voor het maken van de barcode</string>
+  <string name="behavior_brand_in_name">Merk in productnaam</string>
+  <string name="behavior_brand_in_name_hint">Zet het merk voor de naam van een product dat uit een database wordt ingevuld, bijv. “Barilla Spaghetti”</string>
   <string name="product_facts_look_up">Barcode opzoeken</string>
   <string name="product_facts_look_up_action">Opzoeken</string>
   <string name="product_facts_look_up_hint">Vult het formulier in vanuit de productdatabases</string>
@@ -1639,4 +1701,5 @@
   <string name="notifications_shopping_hint">Grocy kan de app niet zelf waarschuwen, dus de app zoekt regelmatig naar wijzigingen. Een melding kan een paar minuten duren.</string>
   <string name="notifications_shopping_added">Toegevoegd: %1$s</string>
   <string name="notifications_shopping_checked_off">Afgevinkt: %1$s</string>
+  <string name="settings_server_grocy_newer">Nieuwer dan de Grocy-versies die deze app kent. Als iets niet werkt, meld het dan.</string>
 </resources>

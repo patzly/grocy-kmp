@@ -83,6 +83,9 @@ class NotificationRepository(
         }
     }
 
+    /** Turns every notification off with its default time, taking those shown away. */
+    suspend fun reset() = update { NotificationSettings() }
+
     /**
      * Notifies about what is due now and sets the alarm for what comes next. Called by the alarm,
      * at boot and whenever anything it depends on changes.

@@ -66,7 +66,7 @@ data object UserSettingsRoute : DetailRoute
 @SerialName("settings/shopping-mode")
 data class ShoppingModeSettingsRoute(val inSettings: Boolean = true) : DetailRoute
 
-/** Tor and the HTTP proxy of the app's requests, kept on the device; Android only. */
+/** The loading timeout, Tor and the proxy of the app's requests, kept on the device. */
 @Serializable
 @SerialName("settings/network")
 data object NetworkSettingsRoute : DetailRoute
@@ -90,6 +90,11 @@ data object ScannerSettingsRoute : DetailRoute
 @Serializable
 @SerialName("settings/notifications")
 data object NotificationSettingsRoute : DetailRoute
+
+/** Saving the settings of the device to a file and restoring them from one. */
+@Serializable
+@SerialName("settings/backup")
+data object BackupSettingsRoute : DetailRoute
 
 /** Recent errors of the app: logcat on Android, the errors the web app recorded. */
 @Serializable
@@ -119,6 +124,7 @@ val settingsRouteSerializers = SerializersModule {
         subclass(BehaviorSettingsRoute::class, BehaviorSettingsRoute.serializer())
         subclass(ScannerSettingsRoute::class, ScannerSettingsRoute.serializer())
         subclass(NotificationSettingsRoute::class, NotificationSettingsRoute.serializer())
+        subclass(BackupSettingsRoute::class, BackupSettingsRoute.serializer())
         subclass(LogRoute::class, LogRoute.serializer())
         subclass(PendingRoute::class, PendingRoute.serializer())
     }

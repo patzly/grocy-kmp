@@ -186,9 +186,12 @@ fun SearchableDropdownField(
     }
 
     val query = if (isTyped) textState.text.toString() else ""
-    val matches = remember(options, query) {
-        FuzzySearch.filter(options, query) { listOf(it.label) + it.searchTexts }
-            .take(MAX_SHOWN_OPTIONS)
+    // Prepared once per list, each key press only searches it
+    val searchIndex = remember(options) {
+        FuzzySearch.Index(options) { listOf(it.label) + it.searchTexts }
+    }
+    val matches = remember(searchIndex, query) {
+        searchIndex.filter(query).take(MAX_SHOWN_OPTIONS)
     }
     val showNone = noneLabel != null && query.isBlank()
 

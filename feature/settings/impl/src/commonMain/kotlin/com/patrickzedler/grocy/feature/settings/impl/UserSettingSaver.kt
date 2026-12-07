@@ -6,9 +6,9 @@ import androidx.compose.runtime.LaunchedEffect
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.model.server.UserSettingValue
-import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.numberInputPlaces
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_save_failed
@@ -108,9 +108,9 @@ internal fun numberSettingError(
     max: Double?,
     places: Int,
 ): SettingError? {
-    val value = parseDecimal(text)
+    val value = parseNumberInput(text)
     val invalid = value == null || value < min || max?.let { value > it } == true ||
-        decimalPlaces(text) > places
+        numberInputPlaces(text) > places
     return if (invalid) {
         SettingError.InvalidNumber(
             min = formatDecimal(min, places),

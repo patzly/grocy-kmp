@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.feature.login.impl.manual
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -21,6 +22,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
@@ -31,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
@@ -47,14 +50,24 @@ import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
+import com.patrickzedler.grocy.core.network.RequestHeaderError
 import com.patrickzedler.grocy.core.network.ServerUrl
 import com.patrickzedler.grocy.core.network.areCertificatesSupported
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.certificates_login_description
-import com.patrickzedler.grocy.core.resources.ic_rounded_key
-import com.patrickzedler.grocy.core.resources.settings_certificates
+import com.patrickzedler.grocy.core.resources.ic_rounded_add
+import com.patrickzedler.grocy.core.resources.ic_rounded_check
+import com.patrickzedler.grocy.core.resources.ic_rounded_delete
 import com.patrickzedler.grocy.core.resources.ic_rounded_dns
 import com.patrickzedler.grocy.core.resources.ic_rounded_key
+import com.patrickzedler.grocy.core.resources.ic_rounded_language
+import com.patrickzedler.grocy.core.resources.login_browser
+import com.patrickzedler.grocy.core.resources.login_browser_description
+import com.patrickzedler.grocy.core.resources.login_browser_done
+import com.patrickzedler.grocy.core.resources.login_browser_done_description
+import com.patrickzedler.grocy.core.resources.login_browser_remove
+import com.patrickzedler.grocy.core.resources.login_manual_add_header
+import com.patrickzedler.grocy.core.resources.login_manual_add_header_description
 import com.patrickzedler.grocy.core.resources.login_manual_addon_slug
 import com.patrickzedler.grocy.core.resources.login_manual_addon_slug_hint
 import com.patrickzedler.grocy.core.resources.login_manual_api_key
@@ -63,12 +76,20 @@ import com.patrickzedler.grocy.core.resources.login_manual_create_key
 import com.patrickzedler.grocy.core.resources.login_manual_create_key_description
 import com.patrickzedler.grocy.core.resources.login_manual_group_addon
 import com.patrickzedler.grocy.core.resources.login_manual_group_grocy
+import com.patrickzedler.grocy.core.resources.login_manual_group_headers
 import com.patrickzedler.grocy.core.resources.login_manual_ha_create_token
 import com.patrickzedler.grocy.core.resources.login_manual_ha_create_token_description
 import com.patrickzedler.grocy.core.resources.login_manual_ha_token
 import com.patrickzedler.grocy.core.resources.login_manual_ha_unsupported
 import com.patrickzedler.grocy.core.resources.login_manual_ha_url
 import com.patrickzedler.grocy.core.resources.login_manual_ha_url_hint
+import com.patrickzedler.grocy.core.resources.login_manual_header_duplicate
+import com.patrickzedler.grocy.core.resources.login_manual_header_invalid_name
+import com.patrickzedler.grocy.core.resources.login_manual_header_invalid_value
+import com.patrickzedler.grocy.core.resources.login_manual_header_name
+import com.patrickzedler.grocy.core.resources.login_manual_header_remove
+import com.patrickzedler.grocy.core.resources.login_manual_header_reserved
+import com.patrickzedler.grocy.core.resources.login_manual_header_value
 import com.patrickzedler.grocy.core.resources.login_manual_server_type
 import com.patrickzedler.grocy.core.resources.login_manual_server_type_description
 import com.patrickzedler.grocy.core.resources.login_manual_server_url
@@ -77,6 +98,8 @@ import com.patrickzedler.grocy.core.resources.login_manual_type_home_assistant
 import com.patrickzedler.grocy.core.resources.login_manual_url_invalid
 import com.patrickzedler.grocy.core.resources.login_manual_use_grocy
 import com.patrickzedler.grocy.core.resources.login_title
+import com.patrickzedler.grocy.core.resources.settings_certificates
+import com.patrickzedler.grocy.core.ui.BrowserLoginDialog
 import com.patrickzedler.grocy.feature.login.impl.LoginErrorItem
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -126,7 +149,7 @@ internal fun LoginManualScreen(
                     viewModel = viewModel,
                     enabled = isEditable,
                     onCreateKeyClick = {
-                        viewModel.normalizedGrocyUrl?.let { uriHandler.tryOpenUri("$it/manageapikeys") }
+                        viewModel.grocyAddress?.let { uriHandler.tryOpenUri("$it/manageapikeys") }
                     },
                 )
 
@@ -143,6 +166,10 @@ internal fun LoginManualScreen(
                 else -> homeAssistantUnsupportedGroup(
                     onUseGrocyClick = { viewModel.selectServerType(ServerType.GROCY) },
                 )
+            }
+
+            if (!isHomeAssistant && viewModel.areHeadersSupported) {
+                headersGroup(viewModel = viewModel, enabled = isEditable)
             }
 
             // A server that demands a client certificate answers nothing without it
@@ -222,7 +249,8 @@ private fun LazyListScope.grocyGroup(
                 state = viewModel.apiKey,
                 label = stringResource(Res.string.login_manual_api_key),
                 enabled = enabled,
-                imeAction = ImeAction.Done,
+                // The headers below come next when there are any
+                imeAction = if (viewModel.headers.isEmpty()) ImeAction.Done else ImeAction.Next,
                 onDone = viewModel::connect,
             )
         }
@@ -235,6 +263,150 @@ private fun LazyListScope.grocyGroup(
             count = 3,
             onClick = onCreateKeyClick,
         )
+    }
+}
+
+/**
+ * Headers for a proxy in front of Grocy that asks for a login of its own, one item each with name
+ * and secret value, and an item that adds one.
+ */
+private fun LazyListScope.headersGroup(viewModel: LoginManualViewModel, enabled: Boolean) {
+    segmentedGroup(key = "headers", title = Res.string.login_manual_group_headers) {
+        val headers = viewModel.headers
+        val browserItems = if (viewModel.isBrowserLoginSupported) 1 else 0
+        val count = browserItems + headers.size + 1
+        if (viewModel.isBrowserLoginSupported) {
+            BrowserLoginItem(viewModel = viewModel, enabled = enabled, count = count)
+        }
+        headers.forEachIndexed { index, header ->
+            key(header) {
+                HeaderItem(
+                    header = header,
+                    error = viewModel.headerErrors.getOrNull(index),
+                    isLast = index == headers.lastIndex,
+                    enabled = enabled,
+                    index = browserItems + index,
+                    count = count,
+                    onRemove = { viewModel.removeHeader(header) },
+                    onDone = viewModel::connect,
+                )
+            }
+        }
+        LinkItem(
+            title = stringResource(Res.string.login_manual_add_header),
+            description = stringResource(Res.string.login_manual_add_header_description),
+            icon = Res.drawable.ic_rounded_add,
+            enabled = enabled,
+            index = count - 1,
+            count = count,
+            onClick = viewModel::addHeader,
+        )
+    }
+}
+
+/**
+ * The login on the proxy's page in the browser, which opens it; once done it says so and can
+ * be removed again.
+ */
+@Composable
+private fun BrowserLoginItem(viewModel: LoginManualViewModel, enabled: Boolean, count: Int) {
+    val isDone = viewModel.hasBrowserLogin
+    LinkItem(
+        title = stringResource(
+            if (isDone) Res.string.login_browser_done else Res.string.login_browser,
+        ),
+        description = stringResource(
+            if (isDone) {
+                Res.string.login_browser_done_description
+            } else {
+                Res.string.login_browser_description
+            },
+        ),
+        icon = if (isDone) Res.drawable.ic_rounded_check else Res.drawable.ic_rounded_language,
+        enabled = enabled && viewModel.grocyAddress != null,
+        index = 0,
+        count = count,
+        onClick = viewModel::openBrowserLogin,
+        trailing = if (isDone) {
+            {
+                AppBarIconButton(
+                    painter = painterResource(Res.drawable.ic_rounded_delete),
+                    contentDescription = stringResource(Res.string.login_browser_remove),
+                    onClick = viewModel::removeBrowserLogin,
+                )
+            }
+        } else {
+            null
+        },
+    )
+    viewModel.browserLoginAddress?.let { address ->
+        BrowserLoginDialog(
+            serverUrl = address,
+            onServerPage = viewModel::onBrowserPage,
+            onDismissRequest = viewModel::closeBrowserLogin,
+        )
+    }
+}
+
+/** Name and value of a header; an added one takes the focus for its name. */
+@Composable
+private fun HeaderItem(
+    header: HeaderInput,
+    error: RequestHeaderError?,
+    isLast: Boolean,
+    enabled: Boolean,
+    index: Int,
+    count: Int,
+    onRemove: () -> Unit,
+    onDone: () -> Unit,
+) {
+    val nameError = when (error) {
+        RequestHeaderError.InvalidName -> Res.string.login_manual_header_invalid_name
+        RequestHeaderError.Reserved -> Res.string.login_manual_header_reserved
+        RequestHeaderError.Duplicate -> Res.string.login_manual_header_duplicate
+        RequestHeaderError.InvalidValue, null -> null
+    }
+    val valueError = Res.string.login_manual_header_invalid_value
+        .takeIf { error == RequestHeaderError.InvalidValue }
+    SegmentedContainer(index = index, count = count) {
+        Row(verticalAlignment = Alignment.Top) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.weight(1f),
+            ) {
+                RoundedTextField(
+                    state = header.name,
+                    label = { Text(stringResource(Res.string.login_manual_header_name)) },
+                    supportingText = nameError?.let { { Text(stringResource(it)) } },
+                    isError = nameError != null,
+                    enabled = enabled,
+                    autoFocus = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Ascii,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Next,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                SecretField(
+                    state = header.value,
+                    label = stringResource(Res.string.login_manual_header_value),
+                    enabled = enabled,
+                    isError = valueError != null,
+                    supportingText = valueError?.let { stringResource(it) },
+                    imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
+                    onDone = onDone,
+                    // A proxy's secret, not the password of an account
+                    isPassword = false,
+                )
+            }
+            AppBarIconButton(
+                painter = painterResource(Res.drawable.ic_rounded_delete),
+                contentDescription = stringResource(Res.string.login_manual_header_remove),
+                onClick = onRemove,
+                modifier = Modifier.padding(start = 4.dp),
+            )
+        }
     }
 }
 
@@ -381,10 +553,15 @@ private fun SecretField(
     modifier: Modifier = Modifier,
     imeAction: ImeAction = ImeAction.Next,
     onDone: () -> Unit = {},
+    isError: Boolean = false,
+    supportingText: String? = null,
+    isPassword: Boolean = true,
 ) {
     RoundedSecureTextField(
         state = state,
         label = { Text(label) },
+        supportingText = supportingText?.let { { Text(it) } },
+        isError = isError,
         enabled = enabled,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password,
@@ -395,7 +572,9 @@ private fun SecretField(
             if (imeAction == ImeAction.Done) onDone() else performDefaultAction()
         },
         // Password managers offer the key they keep for this app
-        modifier = modifier.fillMaxWidth().semantics { contentType = ContentType.Password },
+        modifier = modifier.fillMaxWidth().then(
+            if (isPassword) Modifier.semantics { contentType = ContentType.Password } else Modifier,
+        ),
     )
 }
 
@@ -409,6 +588,7 @@ private fun LinkItem(
     index: Int,
     count: Int,
     onClick: () -> Unit,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -428,6 +608,7 @@ private fun LinkItem(
             }
         },
         supportingContent = description?.let { { Text(it) } },
+        trailingContent = trailing,
         content = { Text(title) },
     )
 }

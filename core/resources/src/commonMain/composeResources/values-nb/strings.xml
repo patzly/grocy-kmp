@@ -20,6 +20,8 @@
   <string name="split_action">Endre delingen til %1$d prosent</string>
   <string name="fab_menu_expanded">Utvidet</string>
   <string name="fab_menu_collapsed">Skjult</string>
+  <string name="action_expand">Utvid</string>
+  <string name="action_collapse">Skjul</string>
 
   <!-- Common actions -->
   <string name="action_back">Tilbake</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy kobler seg direkte til Grocy-serveren din, Home Assistant via Grocy-tillegget sitt.</string>
   <string name="login_manual_group_grocy">Grocy-server</string>
   <string name="login_manual_group_addon">Grocy-tillegg</string>
+  <string name="login_manual_group_headers">Proxy-autentisering</string>
+  <string name="login_manual_add_header">Legg til header</string>
+  <string name="login_manual_add_header_description">For en proxy foran Grocy som krever egen innlogging, f.eks. Cloudflare Access. For Basic auth skriver du bruker:passord@ foran adressen.</string>
+  <string name="login_manual_header_name">Navn på header</string>
+  <string name="login_manual_header_value">Verdi</string>
+  <string name="login_manual_header_remove">Fjern header</string>
+  <string name="login_browser">Logg inn med nettleser</string>
+  <string name="login_browser_description">For en påloggingsside for proxyen, f.eks. Authelia eller Authentik</string>
+  <string name="login_browser_done">Logget inn med nettleser</string>
+  <string name="login_browser_done_description">Informasjonskapslene sendes med hver forespørsel. Trykk for å logge inn på nytt</string>
+  <string name="login_browser_remove">Fjern nettleserpålogging</string>
+  <string name="login_browser_proxy_unsupported">WebView på denne enheten kan ikke bruke proxyen fra nettverksinnstillingene, så påloggingssiden kan ikke åpnes.</string>
+  <string name="proxy_login_expired">Proxyen foran Grocy ber om en ny pålogging, f.eks. fordi den forrige utløp. Logg inn med nettleseren igjen så appen når Grocy.</string>
+  <string name="login_manual_header_invalid_name">Skriv inn et navn uten mellomrom eller spesialtegn</string>
+  <string name="login_manual_header_reserved">Appen setter denne headeren selv</string>
+  <string name="login_manual_header_duplicate">Denne headeren finnes allerede</string>
+  <string name="login_manual_header_invalid_value">Skriv inn en verdi uten linjeskift eller tegn utenfor ASCII</string>
   <string name="login_manual_ha_unsupported">Nettlesere kan ikke logge inn via Home Assistant Ingress. Tildel Grocy-tillegget en port under «Nettverk» i Home Assistant, og logg deretter inn med den adressen som Grocy-server.</string>
   <string name="login_manual_use_grocy">Logg inn med en Grocy-adresse</string>
   <string name="login_manual_connect">Koble til</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant avviste din long-lived access token.</string>
   <string name="login_error_addon_not_found">Grocy-tillegget ble ikke funnet i Home Assistant. Sjekk tilleggets slug.</string>
   <string name="login_error_not_home_assistant">Denne adressen tilhører ingen Home Assistant-server.</string>
+  <string name="login_error_redirected_to">Serveren videresender til %1$s. Skriv inn denne adressen i stedet.</string>
+  <string name="login_error_redirected">Serveren videresender til en annen adresse. Skriv inn adressen Grocy åpnes på i nettleseren.</string>
+  <string name="login_error_unsupported_version">Denne serveren kjører Grocy %1$s. Appen trenger Grocy %2$s eller nyere, oppdater Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Kamerabilde for skanning av koder</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Skjemaer som Innkjøp eller Forbruk har en strekkodeskanner. Kjenner ikke Grocy en strekkode ennå, kan du knytte den til et produkt eller opprette et nytt, og åpne produktdatabaser som Open Food Facts kan fylle inn navn, bilde og mer.</string>
   <string name="help_household">Kan husholdningen min bruke Grocy sammen?</string>
   <string name="help_household_answer">Ja, alle kobler til den samme Grocy-serveren, helst hver med sin egen Grocy-bruker og API-nøkkel. Da er beholdning, handlelister og husarbeid det samme for alle.</string>
+  <string name="help_sessions">Hvordan bytter jeg mellom kontoer eller servere?</string>
+  <string name="help_sessions_answer">Hver innlogging blir lagret på denne enheten. For å legge til en til, velg «Logg ut» og logg inn med den andre kontoen eller serveren; den første innloggingen beholdes. På startskjermen trykker du på logoen øverst for å se alle øktene og bytte med ett trykk. På en berøringsskjerm går en sveip nedover på logoen rett til den neste. Når du logger inn, finner du dem også under «Lagrede økter».</string>
   <string name="help_problems">Hvor kan jeg melde fra om et problem?</string>
   <string name="help_problems_answer">Under Om kan du opprette en ny sak på GitHub for å melde feil eller ønske funksjoner, eller kontakte utvikleren på e-post.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">Grocy lagrer disse innstillingene for brukeren din, så de gjelder også i Grocys nettgrensesnitt og på de andre enhetene dine</string>
   <string name="settings_network">Nettverk</string>
   <string name="settings_network_proxy">Mellomtjener</string>
+  <string name="settings_network_connection">Tilkobling</string>
+  <string name="settings_network_loading_timeout">Tidsavbrudd for lasting i sekunder</string>
+  <string name="settings_network_loading_timeout_hint">Hvor lenge appen venter på serveren før den viser en feil</string>
   <string name="settings_network_tor">Bruk Tor</string>
   <string name="settings_network_tor_hint">Krever Orbot</string>
-  <string name="settings_network_http_proxy">Aktiver HTTP-mellomtjener</string>
-  <string name="settings_network_http_proxy_hint">Konfigurer HTTP-mellomtjener for alle nettverksforespørsler</string>
+  <string name="settings_network_custom_proxy">Aktiver proxy</string>
+  <string name="settings_network_custom_proxy_hint">Sender alle nettverksforespørsler gjennom en HTTP- eller SOCKS5-proxy</string>
   <string name="settings_network_proxy_host">Vert for mellomtjener</string>
   <string name="settings_network_proxy_port">Port for mellomtjener</string>
   <string name="settings_network_proxy_host_invalid">Skriv inn et vertsnavn eller en IP-adresse uten protokoll og port</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Varsler</string>
   <string name="settings_backup">Sikkerhetskopiering og gjenoppretting</string>
   <string name="settings_backup_description">Lagre innstillingene dine i en fil eller gjenopprett dem</string>
+  <string name="settings_backup_save">Lagre innstillinger</string>
+  <string name="settings_backup_save_description">Lagrer innstillingene på denne enheten i en fil. Innlogginger, sertifikater og varsler er ikke med.</string>
+  <string name="settings_backup_restore">Gjenopprett innstillinger</string>
+  <string name="settings_backup_restore_description">Erstatter innstillingene med dem i en lagret fil</string>
+  <string name="settings_backup_restore_title">Gjenopprette innstillinger?</string>
+  <string name="settings_backup_restore_message">Innstillingene på denne enheten erstattes med dem i filen. Innlogginger forblir som de er.</string>
+  <string name="action_restore">Gjenopprett</string>
+  <string name="action_reset">Tilbakestill</string>
+  <string name="settings_backup_saved">Innstillinger lagret</string>
+  <string name="settings_backup_save_failed">Filen kunne ikke lagres</string>
+  <string name="settings_backup_restored">Innstillinger gjenopprettet</string>
+  <string name="settings_backup_invalid">Denne filen er ikke en sikkerhetskopi av innstillingene</string>
+  <string name="settings_backup_from_newer_version">Denne sikkerhetskopien kommer fra en nyere versjon av appen. Oppdater appen for å gjenopprette den.</string>
   <string name="settings_reset">Tilbakestill alt</string>
   <string name="settings_reset_description">Setter alle innstillinger tilbake til standard</string>
+  <string name="settings_reset_title">Tilbakestille alle innstillinger?</string>
+  <string name="settings_reset_message">Utseende, skanner, oppførsel, nettverk, varsler og oppsettet av sidene går tilbake til standard på denne enheten. Innlogginger, klarerte sertifikater, språket og Grocys innstillinger på serveren forblir som de er.</string>
+  <string name="settings_reset_done">Innstillinger tilbakestilt</string>
   <string name="settings_server_demo">Offentlig demoserver</string>
   <string name="settings_server_demo_warning">Alt du skriver inn her er synlig for alle og forblir det til demoen tilbakestiller endringene sine én gang om dagen.</string>
   <string name="settings_server_demo_choose">Velg en annen demoserver</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">Melding fra serveren: %1$s</string>
   <string name="data_saved">Lagret</string>
   <string name="data_number_invalid">Dette kan ikke være lavere enn %1$s og må være et gyldig tall med maks %2$s desimaler</string>
+  <string name="calculation_invalid">Ugyldig utregning</string>
   <string name="data_date_invalid">Skriv inn en dato som YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Skriv inn dato og klokkeslett som YYYY-MM-DD HH:MM:SS</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">Sektordiagram over utgiftene, totalt %1$s</string>
   <string name="location_sheet_only_in_stock">Vis bare produkter på lager</string>
   <string name="stock_overview_scan">Skann</string>
+  <string name="scan_open_with">Åpne med denne strekkoden</string>
   <string name="stock_overview_not_fresh">Ikke ferskt</string>
   <string name="stock_overview_below_min_stock">Under min. beholdningsmengde</string>
   <string name="stock_overview_in_stock">På lager</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Forfallsdatoer</string>
   <string name="scanner_scan_due_dates">Skann forfallsdatoer</string>
   <string name="scanner_scan_due_dates_description">Leser datoen som er trykt på emballasjen med ML Kit</string>
+  <string name="scanner_camera">Kamera</string>
+  <string name="scanner_front_camera">Frontkamera</string>
+  <string name="scanner_front_camera_description">Skanner med kameraet på skjermsiden, f.eks. på et nettbrett på veggen</string>
+  <string name="scanner_sound">Lyd ved skanning</string>
+  <string name="scanner_sound_description">Piper når en kode gjenkjennes</string>
+  <string name="scanner_hardware">Maskinvareskanner</string>
+  <string name="scanner_hardware_builtin">Innebygd skanner</string>
+  <string name="scanner_hardware_builtin_description">Tar imot kodene fra enhetens skanner. Zebra og Honeywell settes opp automatisk, andre enheter må sende en broadcast med handlingen og ekstraen nedenfor</string>
+  <string name="scanner_hardware_action">Broadcast-handling</string>
+  <string name="scanner_hardware_extra">Ekstra med koden</string>
   <string name="action_scan_due_date">Skann forfallsdato</string>
   <string name="due_date_scan_hint">Hold kameraet mot den trykte datoen</string>
   <string name="due_date_scan_choose">Hvilken dato menes?</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Bilde</string>
   <string name="product_picture_none">Ingen bilde tilgjengelig</string>
   <string name="product_picture_choose">Velg bilde</string>
+  <string name="product_picture_take">Ta bilde</string>
   <string name="product_picture_delete">Slett bilde</string>
   <string name="product_picture_will_delete">Nåværende produktbilde vil bli slettet når du lagrer</string>
   <string name="product_picture_will_upload">Det nye bildet lastes opp når du lagrer</string>
   <string name="product_picture_load_failed">Bildet kunne ikke lastes inn</string>
+  <string name="product_picture_camera_denied">Kameratilgang ble avslått. Tillat det i appens innstillinger.</string>
   <string name="product_save_hint">Lagre for å legge til strekkoder og forpakningskonverteringer</string>
   <string name="log_empty">Ingen feil logget</string>
   <string name="log_report_crash">Hvis appen krasjet eller noe gikk galt, kan du kopiere loggen og sende den med tilbakemeldingen din, slik at feilen kan rettes.</string>
@@ -985,6 +1042,7 @@
   <string name="booking_moved_to">Flyttet til %1$s</string>
   <string name="booking_transferred">Flyttet %1$s %2$s fra %3$s til %4$s</string>
   <string name="booking_inventoried">Beholdning av %1$s er nå %2$s</string>
+  <string name="booking_stock_amount">Beholdningsantall: %1$s</string>
   <string name="booking_undone">Transaksjonen er reversert</string>
   <string name="booking_due_earlier">Dette produktet går ut før allerede lagerførte varer</string>
   <string name="booking_frozen">Fryst</string>
@@ -1010,6 +1068,8 @@
   <string name="shopping_mode_sync_interval">Synkroniseringsintervall i sekunder</string>
   <string name="shopping_mode_keep_screen_on">Hold skjermen på</string>
   <string name="shopping_mode_keep_screen_on_hint">I handlemodus</string>
+  <string name="shopping_mode_show_when_locked">Vis på låseskjermen</string>
+  <string name="shopping_mode_show_when_locked_hint">Åpnes uten å låse opp, resten av appen forblir låst</string>
   <string name="shopping_mode_done_last">Vis avkryssede produkter nederst</string>
   <string name="shopping_list_add_missing">Legg til produkt som er under minimumsbeholdningen</string>
   <string name="shopping_list_add_overdue_expired">Legg til forfalte produkter</string>
@@ -1466,6 +1526,8 @@
   <string name="behavior_date_order_automatic">Som språket (%1$s)</string>
   <string name="behavior_barcode_amount">Bruk mengde ved oppretting av strekkode</string>
   <string name="behavior_barcode_amount_hint">Når et produkt opprettes under et kjøp, brukes den angitte mengden ved oppretting av strekkoden</string>
+  <string name="behavior_brand_in_name">Merke i produktnavnet</string>
+  <string name="behavior_brand_in_name_hint">Setter merket foran navnet på et produkt som fylles ut fra en database, f.eks. «Barilla Spaghetti»</string>
   <string name="product_facts_look_up">Slå opp strekkode</string>
   <string name="product_facts_look_up_action">Slå opp</string>
   <string name="product_facts_look_up_hint">Fyller ut skjemaet fra produktdatabasene</string>
@@ -1639,4 +1701,5 @@
   <string name="notifications_shopping_hint">Grocy kan ikke varsle appen selv, så appen ser etter endringer jevnlig. Et varsel kan ta noen minutter.</string>
   <string name="notifications_shopping_added">Lagt til: %1$s</string>
   <string name="notifications_shopping_checked_off">Krysset av: %1$s</string>
+  <string name="settings_server_grocy_newer">Nyere enn Grocy-versjonene denne appen kjenner. Hvis noe ikke fungerer, meld fra om det.</string>
 </resources>

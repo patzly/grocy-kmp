@@ -81,6 +81,7 @@ import com.patrickzedler.grocy.core.resources.stock_overview_total_value
 import com.patrickzedler.grocy.core.resources.stock_report_location_content_sheet
 import com.patrickzedler.grocy.core.resources.stock_report_spendings
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import com.patrickzedler.grocy.feature.stock.api.scanBookingKinds
 import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
@@ -158,7 +159,9 @@ internal fun StockOverviewScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_barcode_scanner),
                 fabDescription = stringResource(Res.string.stock_overview_scan),
-                menuItems = scanBookingKinds(state?.config ?: ServerConfig()).map { kind ->
+                menuItems = scanBookingKinds(
+                    (state?.config ?: ServerConfig()).stockLocationTracking,
+                ).map { kind ->
                     FabMenuItem(
                         text = stringResource(kind.title),
                         painter = painterResource(kind.icon),

@@ -16,6 +16,51 @@ API key placement and Home Assistant ingress. Moved from CLAUDE.md.
   `HomeAssistantIngress` reuses a session for 10 minutes after its last use (the supervisor ends
   it after 15) and `GrocyApi` retries a 401 once with a fresh session. Slug and ingress path are
   validated, so a server answer can never redirect the API key to another host.
+- Redirects (`RedirectGuard`): Ktor follows them with every header but `Authorization`, so a
+  hop to another origin (scheme, host, port; also HTTP to HTTPS) of a request carrying secrets
+  (`SecretsOrigin`, set by `GrocyApi`) throws `GrocyApiException.Redirected` with the server
+  address to use instead (`serverUrlOf`), before anything is sent there. Redirects within the
+  server are followed. 3xx answers Ktor does not follow (writes, HTTPS to HTTP) end the same.
+  Browsers follow redirects in `fetch` themselves, so a request with the key in its query is
+  sent with `redirect: "manual"` and stops with status 0, a `Redirected` without address. The
+  login names the address, queued offline actions wait as for an unreachable server.
+- Auth proxies (Authelia, Authentik, Cloudflare Access, Basic auth in front of Grocy, Android
+  and the watch only, `areRequestHeadersSupported`): `ServerConnection.ApiKey.headers` go with
+  every request `GrocyApi` sends, stored encrypted with the key, values kept out of `toString`,
+  synced to the watch with the login. The manual login adds them one per item (name, secret
+  value, "Add header"); `RequestHeaders.errorOf` refuses names that are no HTTP token, headers
+  the app or Ktor set (`GROCY-API-KEY`, `Host`, `Content-Length`, ...), a name twice and values
+  with line breaks or non-ASCII characters (OkHttp would throw). A login written into the address
+  (`https://user:password@host`) is split off by `RequestHeaders.splitLogin` into an
+  `Authorization: Basic` header, since neither OkHttp nor Ktor send it, and the address that is
+  shown and opened in links never holds the password. They never reach another origin: a
+  redirect there stops before it is sent (below); Ktor drops `Authorization` on redirects within
+  the server too. Browsers get none: a custom header causes a preflight without it, which the
+  proxy turns away, and they answer a proxy's login themselves.
+- Login pages of auth proxies (Authelia, Authentik, Cloudflare Access with a login page; Android
+  and the watch only, `isBrowserLoginSupported`): "Sign in with browser" in the manual login's
+  proxy group opens `BrowserLoginDialog` (`core:ui`), a full-screen WebView on the Grocy address.
+  The user logs in on the proxy's page; each page of the Grocy origin (`isSameOrigin`) hands the
+  cookies `CookieManager` has for it to `LoginManualViewModel.onBrowserPage`, which checks them
+  with `AuthRepository.passesProxy` (Grocy's system info, which needs no API key) and closes the
+  browser once they get past the proxy. They are stored as `ServerConnection.ApiKey.proxyCookies`,
+  sent as `Cookie` header after the other headers (a typed `Cookie` header is a duplicate),
+  encrypted with the key and synced to the watch; they belong to the address they were made for.
+  The WebView reaches the server like the app's requests: the proxy of the process (Tor, HTTP,
+  SOCKS5 through `androidx.webkit` `ProxyController`, SOCKS5 so the proxy resolves names; a
+  device whose WebView cannot override the proxy gets an explanation instead of the page), the
+  certificates the user trusts for the host (`onReceivedSslError`, Android 10+, every other
+  error cancels) and the client certificate of the key store. JavaScript is on for login pages;
+  no bridge, files, content access, mixed content or other windows. It starts and ends without
+  cookies and web storage, so nothing of the login stays outside the encrypted connection.
+- An expired browser login: `GrocyApi` reports a redirect away from the server, a 401 or a page
+  instead of Grocy's JSON (`NotGrocyServer` of a GET: proxies like oauth2-proxy or Authentik's
+  outpost show their login page at the server's address) of a connection with `proxyCookies` to
+  `ProxyLoginRequests`; a 403 does not count, Grocy answers missing permissions with it; `ProxyLoginPrompt` in `GrocyApp` asks
+  over every screen to sign in again ("Not now" declines for that login until the next start)
+  and `ProxyLoginRenewal.tryCookies` renews the current login with the new cookies
+  (`AuthRepository.renewProxyLogin`, data and session kept). The watch has no browser; it gets the
+  renewed cookies with the login from the phone.
 - Browsers cannot use ingress at all (no CORS on ingress, session only as cookie, `Cookie` is a
   forbidden header); the web login explains the add-on's network port as alternative.
 
@@ -75,6 +120,15 @@ The watch only follows the trusted certificates, see `docs/features/wear.md`.
   The watch asks Android directly (`WearLocalNetworkPrompt`). Browsers ask themselves; the web
   app has no gate.
 
+## Loading timeout
+
+- The user's "Loading timeout in seconds" (`NetworkSettings.loadingTimeoutSeconds`, 5 to 600,
+  30 by default as the fixed value before; `network_loading_timeout`, `grocy.loadingTimeout`,
+  the only network setting of the web app) is read per request
+  (`NetworkSettingsRepository.loadingTimeoutMillis`, the `RequestTimeouts` plugin), so a change
+  applies at once without a restart. It is the request timeout; the connect timeout is 15 s or
+  the loading timeout if shorter. Tor keeps at least its longer timeouts.
+
 ## Proxy and Tor (Android)
 
 - `NetworkSettingsRepository.proxy()` gives the `NetworkProxy` of the process: the settings it
@@ -88,14 +142,18 @@ The watch only follows the trusted certificates, see `docs/features/wear.md`.
   request timeouts are longer under Tor (`TOR_*_TIMEOUT_MILLIS`). The app asks Orbot to start
   (`requestTorStart`, Orbot's `START` broadcast, `<queries>` for its package) at every start;
   Orbot does if the user allows background starts there.
-- HTTP proxy: `Proxy.Type.HTTP` with the unresolved host; HTTPS goes through CONNECT, so the
-  proxy sees only the server's name, plain HTTP servers it sees completely.
+- The user's proxy (`NetworkSettings.proxyType`, HTTP by default, stored as
+  `network_proxy_type`): HTTP is `Proxy.Type.HTTP` with the unresolved host; HTTPS goes through
+  CONNECT, so the proxy sees only the server's name, plain HTTP servers it sees completely.
+  SOCKS5 (`NetworkProxy.Socks`) is `Proxy.Type.SOCKS` with the unresolved host like Tor, so the
+  proxy resolves the server's name. Switching the type replaces the other type's usual port
+  (8080, 1080) if it is still typed.
 - Fail closed: OkHttp only tries the proxies the selector returns, never a direct connection,
-  so Tor without a running Orbot fails as unreachable. An HTTP proxy that is on without a valid
+  so Tor without a running Orbot fails as unreachable. A proxy that is on without a valid
   host blocks every request (`NetworkProxy.Blocked`, `ProxyBlockedException`) before anything
   connects. Without either, the system's proxy applies as before.
-- `ProxyRoutingTest` runs real sockets on the loopback device: a fake HTTP proxy, a fake SOCKS5
-  server that checks it gets the name, a closed Tor port and a blocked proxy that must not reach
+- `ProxyRoutingTest` runs real sockets on the loopback device: a fake HTTP proxy, fake SOCKS5
+  servers (Tor and the user's) that check they get the name, a closed Tor port and a blocked proxy that must not reach
   a direct server.
 - `GrocyApi` methods take the `ServerConnection` per call. `ServerConnection.serverUrl` is the
   base URL without `/api` and without trailing slash; build it with `ServerUrl.normalize`, which
@@ -107,3 +165,13 @@ The watch only follows the trusted certificates, see `docs/features/wear.md`.
 - DTOs are `internal` in `core.network.dto` with a `toModel()` mapping into `core:model`.
 - Android allows cleartext HTTP and user CAs on purpose (self-hosted servers), see
   `network_security_config.xml`.
+
+## Grocy versions
+
+`GrocyVersions` (core:model) names what the app needs: Grocy 4.0.0 at least (numbers as numbers,
+consume and price units, `quantity_unit_conversions_resolved`), so the login stops older servers
+with `GrocyApiException.UnsupportedVersion` and names the version to update to. Features Grocy
+added later are offered from their version on (`isAtLeast`), e.g. "Copy" of products only from
+4.7.1, whose API copies them; a version not downloaded yet counts as new enough. A major version
+after `NEWEST_KNOWN_MAJOR` logs in, the server settings note that it is newer than the app
+knows. Fields of newer versions are read optionally, like the ingredients' round up.

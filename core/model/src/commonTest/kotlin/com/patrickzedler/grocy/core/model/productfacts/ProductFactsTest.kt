@@ -43,4 +43,27 @@ class ProductFactsTest {
     fun noEnergyStaysUnknown() {
         assertNull(spread.copy(energyKcalPer100 = null).energyPerStockUnit(unit("g")))
     }
+
+    @Test
+    fun theFirstBrandGoesBeforeTheNameAndLeavesTheDescription() {
+        val facts = spread.copy(name = "Spaghetti", brands = "Barilla, Barilla Group")
+
+        val named = facts.withBrandInName()
+
+        assertEquals("Barilla Spaghetti", named.name)
+        assertEquals("Barilla Group", named.brands)
+    }
+
+    @Test
+    fun aNameWithItsBrandAlreadyStaysAsItIs() {
+        val facts = spread.copy(name = "Nutella", brands = "nutella")
+
+        assertEquals(facts, facts.withBrandInName())
+    }
+
+    @Test
+    fun withoutNameOrBrandNothingChanges() {
+        assertEquals(spread, spread.copy(brands = "Ferrero").withBrandInName().copy(brands = null))
+        assertEquals(spread.copy(name = "Milk"), spread.copy(name = "Milk").withBrandInName())
+    }
 }

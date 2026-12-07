@@ -76,6 +76,12 @@ class ShoppingListNotificationRepository(
         if (!new.isEnabled) notifier.cancelShoppingListChanges()
     }
 
+    /** Turns every change off, taking the notification shown away. */
+    suspend fun reset() {
+        settingsStore.setShoppingListNotifications(ShoppingListNotificationSettings())
+        notifier.cancelShoppingListChanges()
+    }
+
     /**
      * Downloads the lists if the server changed since the last look.
      *

@@ -52,6 +52,28 @@ class StockSummaryTest {
     }
 
     @Test
+    fun parentWithoutOwnStockIsNotDueBesideItsSubProduct() {
+        // Grocy's row of the parent has the sub product's date, but no stock of its own
+        val products = listOf(
+            Product(1, "Eggs", noOwnStock = true),
+            Product(2, "Organic eggs", parentProductId = 1),
+        )
+        val stock = listOf(
+            StockAmount(1, 0.0, 10.0, bestBeforeDate = "2026-10-20"),
+            StockAmount(2, 10.0, 10.0, bestBeforeDate = "2026-10-20"),
+        )
+
+        val summary = stockSummaryOf(products, stock, emptyList(), ServerConfig(), 5, today)
+
+        assertEquals(1, summary.overdueCount)
+        assertEquals(
+            listOf("Organic eggs"),
+            dueProductsOf(products.associateBy { it.id }, stock, ServerConfig(), 5, today)
+                .map { it.first.name },
+        )
+    }
+
+    @Test
     fun featuresTheServerTurnedOffCountNothing() {
         val summary = summary(
             ServerConfig(

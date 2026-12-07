@@ -85,6 +85,7 @@ class ProductListTest {
     @Test
     fun completeBarcodeFindsItsProduct() {
         assertEquals(listOf("Butter"), names(query = "4006381333931"))
+        assertEquals(listOf("Butter"), names(query = "grcy:p:4"))
     }
 
     @Test

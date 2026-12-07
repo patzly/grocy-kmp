@@ -7,4 +7,10 @@
   <uses-feature
     android:name="android.hardware.camera.any"
     android:required="false" />
+
+  <!-- The built-in scanners of Zebra and Honeywell devices, which the app sets up to send codes -->
+  <queries>
+    <package android:name="com.symbol.datawedge" />
+    <package android:name="com.intermec.datacollectionservice" />
+  </queries>
 </manifest>

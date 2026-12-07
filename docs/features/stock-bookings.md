@@ -40,7 +40,9 @@ of them, from the start screen's buttons and the product overview's menu):
 - Bookings (`StockRepository.purchase/consume/open/transfer/inventory`, Grocy's endpoints,
   amounts and prices sent in the stock unit) show Grocy's message with "Undo" (undoes the
   transaction) and its warnings (due earlier than the stock, frozen, thawed, should not be
-  frozen, moved on opening); userfields of `stock` are saved under the transaction like
+  frozen, moved on opening); after a purchase or consume a line below tells the product's stock
+  amount, asked from the server once booked (`BookingEvent.Booked.stockAmount`, never added up
+  here, someone else may have booked too; left out when that request fails); userfields of `stock` are saved under the transaction like
   Grocy's pages (the server moves them to the new entries), the used barcode gets the typed
   price as last price. The form resets like Grocy's page (each keeps what Grocy keeps).
 - Focus and scanner (`BookingViewModel.scanner`, rules in `docs/focus.md`): each page opens with

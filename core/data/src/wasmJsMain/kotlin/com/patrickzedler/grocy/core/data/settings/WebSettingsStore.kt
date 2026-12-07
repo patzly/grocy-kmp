@@ -18,6 +18,7 @@ import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.recipes.RecipesOptions
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
+import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
@@ -64,6 +65,15 @@ class WebSettingsStore internal constructor(
     override suspend fun setScanDueDates(scanDueDates: Boolean) {
         storage.set(SCAN_DUE_DATES, scanDueDates.toString())
         scanDueDatesState.value = scanDueDates
+    }
+
+    private val scannerOptionsState = MutableStateFlow(scannerOptionsOf(storage.get(SCANNER_OPTIONS)))
+
+    override val scannerOptions: Flow<ScannerOptions> = scannerOptionsState.asStateFlow()
+
+    override suspend fun setScannerOptions(options: ScannerOptions) {
+        storage.set(SCANNER_OPTIONS, options.stored())
+        scannerOptionsState.value = options
     }
 
     private val appearanceState = MutableStateFlow(
@@ -129,6 +139,7 @@ class WebSettingsStore internal constructor(
             dateKeyboard = storage.get(BEHAVIOR_DATE_KEYBOARD)?.toBooleanStrictOrNull(),
             dateInputOrder = storage.get(BEHAVIOR_DATE_ORDER),
             barcodeUsesAmount = storage.get(BEHAVIOR_BARCODE_AMOUNT)?.toBooleanStrictOrNull(),
+            brandInProductName = storage.get(BEHAVIOR_BRAND_IN_NAME)?.toBooleanStrictOrNull(),
         ),
     )
 
@@ -142,6 +153,7 @@ class WebSettingsStore internal constructor(
         storage.set(BEHAVIOR_DATE_KEYBOARD, settings.dateKeyboard.toString())
         storage.set(BEHAVIOR_DATE_ORDER, settings.dateInputOrder.name)
         storage.set(BEHAVIOR_BARCODE_AMOUNT, settings.barcodeUsesAmount.toString())
+        storage.set(BEHAVIOR_BRAND_IN_NAME, settings.brandInProductName.toString())
         behaviorSettingsState.value = settings
     }
 
@@ -303,10 +315,24 @@ class WebSettingsStore internal constructor(
         calendarViewState.value = view
     }
 
-    // Browsers route requests through their own proxy settings, the app has none
-    override val networkSettings: Flow<NetworkSettings> = flowOf(NetworkSettings())
+    // Browsers route requests through their own proxy settings, only the timeout is the app's
+    private val networkSettingsState = MutableStateFlow(
+        NetworkSettings.of(
+            useTor = null,
+            httpProxyEnabled = null,
+            httpProxyHost = null,
+            httpProxyPort = null,
+            loadingTimeoutSeconds = storage.get(LOADING_TIMEOUT)?.toIntOrNull(),
+        ),
+    )
 
-    override suspend fun setNetworkSettings(settings: NetworkSettings) = Unit
+    override val networkSettings: Flow<NetworkSettings> = networkSettingsState.asStateFlow()
+
+    override suspend fun setNetworkSettings(settings: NetworkSettings) {
+        val kept = NetworkSettings(loadingTimeoutSeconds = settings.loadingTimeoutSeconds)
+        storage.set(LOADING_TIMEOUT, kept.loadingTimeoutSeconds.toString())
+        networkSettingsState.value = kept
+    }
 
     override val certificateSettings: Flow<CertificateSettings> = flowOf(CertificateSettings())
 
@@ -337,6 +363,8 @@ class WebSettingsStore internal constructor(
         const val CHECK_UNLOCK_KEY = "grocy.checkUnlockKey"
         const val SCANNER_ENGINE = "grocy.scannerEngine"
         const val SCAN_DUE_DATES = "grocy.scanDueDates"
+        const val SCANNER_OPTIONS = "grocy.scannerOptions"
+        const val LOADING_TIMEOUT = "grocy.loadingTimeout"
         const val THEME = "grocy.theme"
         const val COLOR = "grocy.color"
         const val HUE = "grocy.hue"
@@ -352,6 +380,7 @@ class WebSettingsStore internal constructor(
         const val BEHAVIOR_DATE_KEYBOARD = "grocy.behaviorDateKeyboard"
         const val BEHAVIOR_DATE_ORDER = "grocy.behaviorDateOrder"
         const val BEHAVIOR_BARCODE_AMOUNT = "grocy.behaviorBarcodeAmount"
+        const val BEHAVIOR_BRAND_IN_NAME = "grocy.behaviorBrandInName"
         const val SHOPPING_MODE_AUTO_SYNC = "grocy.shoppingModeAutoSync"
         const val SHOPPING_MODE_SYNC_INTERVAL = "grocy.shoppingModeSyncInterval"
         const val SHOPPING_MODE_KEEP_SCREEN_ON = "grocy.shoppingModeKeepScreenOn"

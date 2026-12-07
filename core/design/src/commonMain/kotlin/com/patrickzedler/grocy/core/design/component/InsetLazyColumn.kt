@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.design.component
 
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.horizontalScroll
@@ -24,6 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -32,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
@@ -121,20 +124,44 @@ internal class ScreenContentPadding(
 }
 
 /**
+ * The specs of [LazyItemScope.animateItem] for an animated item, null for no such animation.
+ * Without them items fade in and out and move with Compose's default spring.
+ */
+@Immutable
+class ItemAnimation(
+    val fadeIn: FiniteAnimationSpec<Float>?,
+    val placement: FiniteAnimationSpec<IntOffset>?,
+    val fadeOut: FiniteAnimationSpec<Float>?,
+)
+
+private fun LazyItemScope.itemAnimation(animate: Boolean, animation: ItemAnimation?): Modifier =
+    when {
+        !animate -> Modifier
+        animation == null -> Modifier.animateItem()
+        else -> Modifier.animateItem(
+            fadeInSpec = animation.fadeIn,
+            placementSpec = animation.placement,
+            fadeOutSpec = animation.fadeOut,
+        )
+    }
+
+/**
  * An item in an [InsetLazyColumn] that is automatically constrained to 640.dp. With [animate]
- * (needs [key]) it fades in and out and moves with Compose's default spring.
+ * (needs [key]) it fades in and out and moves with Compose's default spring, or as [animation]
+ * says.
  */
 fun LazyListScope.insetItem(
     key: Any? = null,
     contentType: Any? = null,
     maxWidth: Dp = 640.dp,
     animate: Boolean = false,
+    animation: ItemAnimation? = null,
     content: @Composable LazyItemScope.() -> Unit,
 ) {
     item(key = key, contentType = contentType) {
         Box(
             modifier = Modifier
-                .then(if (animate) Modifier.animateItem() else Modifier)
+                .then(itemAnimation(animate, animation))
                 .widthIn(max = maxWidth)
                 .fillMaxWidth(),
             contentAlignment = Alignment.CenterStart,
@@ -258,6 +285,7 @@ fun <T> LazyListScope.insetItems(
     contentType: (item: T) -> Any? = { null },
     maxWidth: Dp = 640.dp,
     animate: Boolean = false,
+    animation: ItemAnimation? = null,
     itemContent: @Composable LazyItemScope.(item: T) -> Unit,
 ) {
     items(
@@ -267,7 +295,7 @@ fun <T> LazyListScope.insetItems(
         itemContent = { item ->
             Box(
                 modifier = Modifier
-                    .then(if (animate) Modifier.animateItem() else Modifier)
+                    .then(itemAnimation(animate, animation))
                     .widthIn(max = maxWidth)
                     .fillMaxWidth(),
                 contentAlignment = Alignment.CenterStart,

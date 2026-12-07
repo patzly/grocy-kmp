@@ -20,6 +20,8 @@
   <string name="split_action">分割を %1$d パーセントに変更</string>
   <string name="fab_menu_expanded">展開</string>
   <string name="fab_menu_collapsed">折りたたみ</string>
+  <string name="action_expand">展開</string>
+  <string name="action_collapse">折りたたむ</string>
 
   <!-- Common actions -->
   <string name="action_back">戻る</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">「Grocy」はGrocyサーバーに直接接続し、「Home Assistant」はそのGrocyアドオン経由で接続します。</string>
   <string name="login_manual_group_grocy">Grocyサーバー</string>
   <string name="login_manual_group_addon">Grocyアドオン</string>
+  <string name="login_manual_group_headers">プロキシ認証</string>
+  <string name="login_manual_add_header">ヘッダーを追加</string>
+  <string name="login_manual_add_header_description">Cloudflare Access など、独自のログインを求める Grocy の前段のプロキシ用です。Basic 認証の場合は、アドレスの前に user:password@ を書きます。</string>
+  <string name="login_manual_header_name">ヘッダー名</string>
+  <string name="login_manual_header_value">値</string>
+  <string name="login_manual_header_remove">ヘッダーを削除</string>
+  <string name="login_browser">ブラウザーでログイン</string>
+  <string name="login_browser_description">Authelia や Authentik などのプロキシのログインページ用</string>
+  <string name="login_browser_done">ブラウザーでログイン済み</string>
+  <string name="login_browser_done_description">その Cookie はすべてのリクエストで送信されます。タップすると再ログインします</string>
+  <string name="login_browser_remove">ブラウザーのログインを削除</string>
+  <string name="login_browser_proxy_unsupported">このデバイスの WebView はネットワーク設定のプロキシを使用できないため、ログインページを開けません。</string>
+  <string name="proxy_login_expired">Grocy の前にあるプロキシが新しいログインを求めています（前回のログインの期限切れなど）。アプリが Grocy に接続できるよう、ブラウザーで再度ログインしてください。</string>
+  <string name="login_manual_header_invalid_name">空白や特殊文字を含まない名前を入力してください</string>
+  <string name="login_manual_header_reserved">このヘッダーはアプリが自動で設定します</string>
+  <string name="login_manual_header_duplicate">このヘッダーはすでにあります</string>
+  <string name="login_manual_header_invalid_value">改行や ASCII 以外の文字を含まない値を入力してください</string>
   <string name="login_manual_ha_unsupported">ブラウザーからはHome Assistantのingress経由でログインできません。Home Assistantの「ネットワーク」でGrocyアドオンにポートを割り当て、そのアドレスをGrocyサーバーとして使ってログインしてください。</string>
   <string name="login_manual_use_grocy">Grocyのアドレスでログイン</string>
   <string name="login_manual_connect">接続</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home AssistantがLong-lived access tokenを拒否しました。</string>
   <string name="login_error_addon_not_found">Home AssistantでGrocyアドオンが見つかりませんでした。アドオンのスラッグを確認してください。</string>
   <string name="login_error_not_home_assistant">このアドレスはHome Assistantサーバーのものではありません。</string>
+  <string name="login_error_redirected_to">サーバーは %1$s にリダイレクトしています。代わりにこのアドレスを入力してください。</string>
+  <string name="login_error_redirected">サーバーは別のアドレスにリダイレクトしています。ブラウザーで Grocy が開くアドレスを入力してください。</string>
+  <string name="login_error_unsupported_version">このサーバーでは Grocy %1$s が動作しています。アプリには Grocy %2$s 以降が必要です。Grocy を更新してください。</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">コードをスキャンするためのカメラ映像</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">購入や消費などのフォームにバーコードスキャナーがあります。Grocyがまだ知らないバーコードは、製品に割り当てるか新しい製品を作成できます。Open Food Factsなどのオープンな製品データベースが名前や画像などを入力してくれます。</string>
   <string name="help_household">家族みんなでGrocyを使えますか？</string>
   <string name="help_household_answer">はい、全員が同じGrocyサーバーに接続します。できればそれぞれ自分のGrocyユーザーとAPIキーを使ってください。そうすれば在庫、買い物リスト、家事は全員で共通になります。</string>
+  <string name="help_sessions">アカウントやサーバーを切り替えるには？</string>
+  <string name="help_sessions_answer">ログインはこのデバイスにすべて保存されます。別のログインを追加するには「ログアウト」を選び、別のアカウントやサーバーでログインしてください。最初のログインはそのまま残ります。スタート画面で上部のロゴをタップすると、すべてのセッションが表示され、タップ一つで切り替えられます。タッチスクリーンでは、ロゴを下にスワイプすると次のセッションにすぐ切り替わります。ログイン時にも「保存済みセッション」から選べます。</string>
   <string name="help_problems">問題はどこで報告できますか？</string>
   <string name="help_problems_answer">「アプリについて」から、GitHubで新しいIssueを作成してバグの報告や機能の要望ができます。メールで開発者に連絡することもできます。</string>
 
@@ -218,10 +242,13 @@
   <string name="settings_user_synced_hint">Grocyはこれらの設定をユーザーごとに保存するため、GrocyのWebフロントエンドや他のデバイスでも適用されます</string>
   <string name="settings_network">ネットワーク</string>
   <string name="settings_network_proxy">プロキシ</string>
+  <string name="settings_network_connection">接続</string>
+  <string name="settings_network_loading_timeout">読み込みのタイムアウト(秒)</string>
+  <string name="settings_network_loading_timeout_hint">エラーを表示するまでアプリがサーバーを待つ時間</string>
   <string name="settings_network_tor">Tor を使用</string>
   <string name="settings_network_tor_hint">Orbot が必要です</string>
-  <string name="settings_network_http_proxy">HTTP プロキシを有効にする</string>
-  <string name="settings_network_http_proxy_hint">すべてのネットワークリクエストに HTTP プロキシを設定します</string>
+  <string name="settings_network_custom_proxy">プロキシを有効にする</string>
+  <string name="settings_network_custom_proxy_hint">すべてのネットワーク要求を HTTP または SOCKS5 プロキシ経由で送信します</string>
   <string name="settings_network_proxy_host">プロキシホスト</string>
   <string name="settings_network_proxy_port">プロキシポート</string>
   <string name="settings_network_proxy_host_invalid">プロトコルとポートを除いたホスト名または IP アドレスを入力してください</string>
@@ -240,8 +267,24 @@
   <string name="settings_notifications">通知</string>
   <string name="settings_backup">バックアップと復元</string>
   <string name="settings_backup_description">設定をファイルに保存、またはファイルから復元</string>
+  <string name="settings_backup_save">設定を保存</string>
+  <string name="settings_backup_save_description">このデバイスの設定をファイルに保存します。ログイン、証明書、通知は含まれません。</string>
+  <string name="settings_backup_restore">設定を復元</string>
+  <string name="settings_backup_restore_description">設定を保存済みファイルの設定に置き換えます</string>
+  <string name="settings_backup_restore_title">設定を復元しますか？</string>
+  <string name="settings_backup_restore_message">このデバイスの設定はファイルの設定に置き換えられます。ログインはそのままです。</string>
+  <string name="action_restore">復元</string>
+  <string name="action_reset">リセット</string>
+  <string name="settings_backup_saved">設定を保存しました</string>
+  <string name="settings_backup_save_failed">ファイルを保存できませんでした</string>
+  <string name="settings_backup_restored">設定を復元しました</string>
+  <string name="settings_backup_invalid">このファイルは設定のバックアップではありません</string>
+  <string name="settings_backup_from_newer_version">このバックアップは新しいバージョンのアプリで作成されました。復元するにはアプリを更新してください。</string>
   <string name="settings_reset">すべてリセット</string>
   <string name="settings_reset_description">すべての設定を既定に戻す</string>
+  <string name="settings_reset_title">すべての設定をリセットしますか？</string>
+  <string name="settings_reset_message">このデバイスの外観、スキャナー、動作、ネットワーク、通知、ページの設定が既定に戻ります。ログイン、信頼済みの証明書、言語、サーバー上の Grocy の設定はそのままです。</string>
+  <string name="settings_reset_done">設定をリセットしました</string>
   <string name="settings_server_demo">公開デモサーバー</string>
   <string name="settings_server_demo_warning">ここで入力した内容はすべて誰でも見ることができ、デモが1日に1回変更をリセットするまでそのまま残ります。</string>
   <string name="settings_server_demo_choose">別のデモサーバーを選択</string>
@@ -309,6 +352,7 @@
   <string name="data_save_failed_details">サーバーのメッセージ: %1$s</string>
   <string name="data_saved">保存しました</string>
   <string name="data_number_invalid">%1$s未満の値は入力できません。小数点以下%2$s桁までの値が有効です</string>
+  <string name="calculation_invalid">計算式が正しくありません</string>
   <string name="data_date_invalid">日付を YYYY-MM-DD の形式で入力してください</string>
   <string name="data_datetime_invalid">日時を YYYY-MM-DD HH:MM:SS の形式で入力してください</string>
 
@@ -382,6 +426,7 @@
   <string name="spendings_chart_description">支出の円グラフ、合計 %1$s</string>
   <string name="location_sheet_only_in_stock">ストックあり物品のみ</string>
   <string name="stock_overview_scan">スキャン</string>
+  <string name="scan_open_with">このバーコードで開く</string>
   <string name="stock_overview_not_fresh">鮮度切れ</string>
   <string name="stock_overview_below_min_stock">最低ストック数量未満</string>
   <string name="stock_overview_in_stock">ストックあり</string>
@@ -507,6 +552,16 @@
   <string name="scanner_due_dates">期限</string>
   <string name="scanner_scan_due_dates">期限をスキャン</string>
   <string name="scanner_scan_due_dates_description">パッケージに印字された期限を ML Kit で読み取ります</string>
+  <string name="scanner_camera">カメラ</string>
+  <string name="scanner_front_camera">フロントカメラ</string>
+  <string name="scanner_front_camera_description">画面側のカメラでスキャンします(壁に設置したタブレットなど)</string>
+  <string name="scanner_sound">スキャン時の音</string>
+  <string name="scanner_sound_description">コードを認識するとビープ音を鳴らします</string>
+  <string name="scanner_hardware">ハードウェアスキャナー</string>
+  <string name="scanner_hardware_builtin">内蔵スキャナー</string>
+  <string name="scanner_hardware_builtin_description">端末のスキャナーのコードを受け取ります。Zebra と Honeywell は自動で設定されます。その他の端末は下のアクションとエクストラでブロードキャストを送信する必要があります</string>
+  <string name="scanner_hardware_action">ブロードキャストのアクション</string>
+  <string name="scanner_hardware_extra">コードを含むエクストラ</string>
   <string name="action_scan_due_date">期限をスキャン</string>
   <string name="due_date_scan_hint">印字された日付にカメラを向けてください</string>
   <string name="due_date_scan_choose">どちらの日付ですか？</string>
@@ -569,10 +624,12 @@
   <string name="product_picture">画像</string>
   <string name="product_picture_none">利用できる画像はありません</string>
   <string name="product_picture_choose">画像を選択</string>
+  <string name="product_picture_take">写真を撮る</string>
   <string name="product_picture_delete">画像を削除</string>
   <string name="product_picture_will_delete">現在の画像は保存時に削除されます</string>
   <string name="product_picture_will_upload">新しい画像は保存時にアップロードされます</string>
   <string name="product_picture_load_failed">画像を読み込めませんでした</string>
+  <string name="product_picture_camera_denied">カメラへのアクセスが拒否されました。アプリの設定で許可してください。</string>
   <string name="product_save_hint">バーコードと単位変換を追加するには保存してください</string>
   <string name="log_empty">エラーは記録されていません</string>
   <string name="log_report_crash">アプリがクラッシュしたり問題が発生したりした場合は、ログをコピーしてフィードバックと一緒に送信してください。エラーの修正に役立ちます。</string>
@@ -957,6 +1014,7 @@
   <string name="booking_moved_to">%1$sへ移動</string>
   <string name="booking_transferred">%2$s の %1$s を %3$s から %4$s に移動しました</string>
   <string name="booking_inventoried">現在ストックに %1$s が %2$s あります</string>
+  <string name="booking_stock_amount">ストック数量：%1$s</string>
   <string name="booking_undone">処理を元に戻しました</string>
   <string name="booking_due_earlier">ストックにある物品よりも期限が早いです</string>
   <string name="booking_frozen">冷凍</string>
@@ -982,6 +1040,8 @@
   <string name="shopping_mode_sync_interval">同期間隔（秒）</string>
   <string name="shopping_mode_keep_screen_on">画面をオンのままにする</string>
   <string name="shopping_mode_keep_screen_on_hint">買い物モード中</string>
+  <string name="shopping_mode_show_when_locked">ロック画面に表示</string>
+  <string name="shopping_mode_show_when_locked_hint">ロックを解除せずに開きます。アプリのほかの部分はロックされたままです</string>
   <string name="shopping_mode_done_last">チェック済みの項目を下に表示</string>
   <string name="shopping_list_add_missing">最低数量未満の物品をリストに追加</string>
   <string name="shopping_list_add_overdue_expired">期限切れ物品をリストに追加</string>
@@ -1411,6 +1471,8 @@
   <string name="behavior_date_order_automatic">言語に合わせる (%1$s)</string>
   <string name="behavior_barcode_amount">バーコード作成に数量を使用</string>
   <string name="behavior_barcode_amount_hint">購入の途中で商品を作成するときに、入力した数量をバーコード作成に使用します</string>
+  <string name="behavior_brand_in_name">製品名にブランドを含める</string>
+  <string name="behavior_brand_in_name_hint">データベースから入力された製品の名前の前にブランドを付けます（例：「Barilla Spaghetti」）</string>
   <string name="product_facts_look_up">バーコードを検索</string>
   <string name="product_facts_look_up_action">検索</string>
   <string name="product_facts_look_up_hint">商品データベースからフォームに入力します</string>
@@ -1577,4 +1639,5 @@
   <string name="notifications_shopping_hint">Grocy からアプリには通知できないため、アプリが定期的に変更を確認します。通知まで数分かかることがあります。</string>
   <string name="notifications_shopping_added">追加: %1$s</string>
   <string name="notifications_shopping_checked_off">チェック済み: %1$s</string>
+  <string name="settings_server_grocy_newer">このアプリが認識している Grocy のバージョンより新しいです。動作しない点があれば報告してください。</string>
 </resources>

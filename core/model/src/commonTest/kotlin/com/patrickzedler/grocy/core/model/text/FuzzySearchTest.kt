@@ -80,4 +80,32 @@ class FuzzySearchTest {
         assertEquals(1, editDistance("milk", "mlik"))
         assertEquals(2, editDistance("kitten", "sitting").coerceAtMost(2))
     }
+
+    @Test
+    fun preparedIndexFindsWhatFilterFindsInTheSameOrder() {
+        val items = listOf("Whole milk", "Milk chocolate", "Cheese", "Mlik powder")
+        val index = FuzzySearch.Index(items) { listOf(it) }
+
+        listOf("milk", "mlik", "chese", "", "xyz").forEach { query ->
+            assertEquals(FuzzySearch.filter(items, query) { listOf(it) }, index.filter(query))
+        }
+        assertEquals(items, index.filter(" "))
+    }
+
+    @Test
+    fun umlautsSortWithTheirBaseLetterLikeGrocysTables() {
+        val names = listOf("Zucker", "Äpfel", "Birnen", "Apfelsaft")
+
+        val sorted = names.sortedBy { it.normalizedForSearch() }
+
+        assertEquals(listOf("Äpfel", "Apfelsaft", "Birnen", "Zucker"), sorted)
+    }
+
+    @Test
+    fun prefixDistanceIsTheBestStartOfAboutTheWordsLength() {
+        assertEquals(1, prefixEditDistance("spagetti", "spaghetti"))
+        assertEquals(0, prefixEditDistance("tomat", "tomatoes"))
+        assertEquals(1, prefixEditDistance("chese", "cheese"))
+        assertEquals(Int.MAX_VALUE, prefixEditDistance("milk", ""))
+    }
 }

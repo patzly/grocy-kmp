@@ -5,7 +5,7 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -25,7 +25,7 @@ fun validateUserfield(field: Userfield, value: String?): UserfieldError? {
         UserfieldType.NUMBER_INTEGRAL ->
             UserfieldError.INVALID_NUMBER.takeUnless { INTEGER.matches(value) }
         UserfieldType.NUMBER_DECIMAL, UserfieldType.NUMBER_CURRENCY ->
-            UserfieldError.INVALID_NUMBER.takeIf { parseDecimal(value) == null }
+            UserfieldError.INVALID_NUMBER.takeIf { parseNumberInput(value) == null }
         UserfieldType.DATE -> UserfieldError.INVALID_DATE.takeUnless { DATE.matches(value) }
         UserfieldType.DATETIME ->
             UserfieldError.INVALID_DATETIME.takeUnless { DATETIME.matches(value) }
@@ -39,7 +39,7 @@ val UserfieldType.isEditable: Boolean
 
 /** Numbers are stored with "." whatever the user typed. */
 fun normalizeUserfieldNumber(type: UserfieldType, text: String): String {
-    val value = parseDecimal(text) ?: return text.trim()
+    val value = parseNumberInput(text) ?: return text.trim()
     return when (type) {
         UserfieldType.NUMBER_INTEGRAL -> value.toLong().toString()
         else -> formatDecimal(value, maxDecimals = MAX_DECIMALS)

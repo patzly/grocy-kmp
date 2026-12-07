@@ -220,6 +220,21 @@ class TasksRepositoryTest {
     }
 
     @Test
+    fun aRedirectingServerKeepsTheCompletionQueuedForTheNewAddress() = runTest(dispatcher) {
+        repository.refresh()
+        server.respond(
+            "/api/tasks/1/complete",
+            status = HttpStatusCode.TemporaryRedirect,
+            method = HttpMethod.Post,
+        )
+
+        repository.complete(1, "2026-11-02 12:00:00")
+
+        assertTrue(repository.tasks.first().first { it.id == 1 }.done)
+        assertEquals(mapOf(1 to SyncState.FAILED), repository.syncStates.first())
+    }
+
+    @Test
     fun aRejectedCompletionIsDroppedAndTheServersTaskShows() = runTest(dispatcher) {
         repository.refresh()
         server.respond(

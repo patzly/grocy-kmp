@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.model
 
 import com.patrickzedler.grocy.core.model.text.DateFieldOrder
+import kotlinx.serialization.Serializable
 
 /** The order of typed dates, [AUTOMATIC] follows how the app's language writes dates. */
 enum class DateInputOrder(val fixed: DateFieldOrder?) {
@@ -23,11 +24,14 @@ enum class ProductFactsSource(val title: String, val domain: String) {
  * until chosen, a barcode only leaves for them with the user's consent), typed dates instead
  * of the date picker and whether a barcode created by a purchase keeps its amount.
  */
+@Serializable
 data class BehaviorSettings(
     val productFactsSources: Set<ProductFactsSource> = emptySet(),
     val dateKeyboard: Boolean = false,
     val dateInputOrder: DateInputOrder = DateInputOrder.AUTOMATIC,
     val barcodeUsesAmount: Boolean = true,
+    /** Whether a product filled in from a database gets its brand before its name. */
+    val brandInProductName: Boolean = false,
 ) {
     companion object {
         /** Settings from their stored parts; missing or unknown values fall back to defaults. */
@@ -36,6 +40,7 @@ data class BehaviorSettings(
             dateKeyboard: Boolean?,
             dateInputOrder: String?,
             barcodeUsesAmount: Boolean?,
+            brandInProductName: Boolean? = null,
         ): BehaviorSettings {
             val default = BehaviorSettings()
             return BehaviorSettings(
@@ -46,6 +51,7 @@ data class BehaviorSettings(
                 dateInputOrder = DateInputOrder.entries.find { it.name == dateInputOrder }
                     ?: default.dateInputOrder,
                 barcodeUsesAmount = barcodeUsesAmount ?: default.barcodeUsesAmount,
+                brandInProductName = brandInProductName ?: default.brandInProductName,
             )
         }
 

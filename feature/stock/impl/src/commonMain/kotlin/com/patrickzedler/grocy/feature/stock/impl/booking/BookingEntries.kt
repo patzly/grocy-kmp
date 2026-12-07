@@ -52,6 +52,7 @@ internal fun EntryProviderScope<NavKey>.bookingEntries(
                 shoppingListPosition = route.shoppingListPosition,
                 shoppingListCount = route.shoppingListCount,
                 opensScanner = route.opensScanner,
+                barcode = route.barcode,
             ),
             route = route,
             dependencies = dependencies,
@@ -68,6 +69,7 @@ internal fun EntryProviderScope<NavKey>.bookingEntries(
                 locationId = route.locationId,
                 stockId = route.stockId,
                 opensScanner = route.opensScanner,
+                barcode = route.barcode,
             ),
             route = route,
             dependencies = dependencies,
@@ -82,6 +84,7 @@ internal fun EntryProviderScope<NavKey>.bookingEntries(
                 locationId = route.locationId,
                 stockId = route.stockId,
                 opensScanner = route.opensScanner,
+                barcode = route.barcode,
             ),
             route = route,
             dependencies = dependencies,
@@ -91,7 +94,11 @@ internal fun EntryProviderScope<NavKey>.bookingEntries(
     entry<InventoryRoute> { route ->
         BookingEntry(
             kind = BookingKind.INVENTORY,
-            preset = BookingPreset(route.productId, opensScanner = route.opensScanner),
+            preset = BookingPreset(
+                productId = route.productId,
+                opensScanner = route.opensScanner,
+                barcode = route.barcode,
+            ),
             route = route,
             dependencies = dependencies,
             navigator = navigator,

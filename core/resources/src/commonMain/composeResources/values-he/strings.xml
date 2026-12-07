@@ -20,6 +20,8 @@
   <string name="split_action">שינוי החלוקה ל־%1$d אחוז</string>
   <string name="fab_menu_expanded">מורחב</string>
   <string name="fab_menu_collapsed">מכווץ</string>
+  <string name="action_expand">הרחבה</string>
+  <string name="action_collapse">כיווץ</string>
 
   <!-- Common actions -->
   <string name="action_back">חזרה</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">האפשרות Grocy מתחברת ישירות לשרת Grocy שלך, והאפשרות Home Assistant מתחברת דרך תוסף Grocy שלו.</string>
   <string name="login_manual_group_grocy">שרת Grocy</string>
   <string name="login_manual_group_addon">תוסף Grocy</string>
+  <string name="login_manual_group_headers">אימות מול פרוקסי</string>
+  <string name="login_manual_add_header">הוספת כותרת</string>
+  <string name="login_manual_add_header_description">עבור פרוקסי לפני Grocy שדורש התחברות משלו, למשל Cloudflare Access. עבור Basic auth, יש לכתוב user:password@ לפני הכתובת.</string>
+  <string name="login_manual_header_name">שם הכותרת</string>
+  <string name="login_manual_header_value">ערך</string>
+  <string name="login_manual_header_remove">הסרת הכותרת</string>
+  <string name="login_browser">התחברות עם דפדפן</string>
+  <string name="login_browser_description">לדף התחברות של הפרוקסי, למשל Authelia או Authentik</string>
+  <string name="login_browser_done">מחובר עם דפדפן</string>
+  <string name="login_browser_done_description">העוגיות שלו נשלחות עם כל בקשה. יש להקיש כדי להתחבר שוב</string>
+  <string name="login_browser_remove">הסרת התחברות הדפדפן</string>
+  <string name="login_browser_proxy_unsupported">ה-WebView של המכשיר הזה לא יכול להשתמש בפרוקסי מהגדרות הרשת, ולכן לא ניתן לפתוח את דף ההתחברות.</string>
+  <string name="proxy_login_expired">הפרוקסי שלפני Grocy מבקש התחברות חדשה, למשל כי הקודמת פגה. יש להתחבר שוב עם הדפדפן כדי שהאפליקציה תגיע ל-Grocy.</string>
+  <string name="login_manual_header_invalid_name">יש להזין שם ללא רווחים או תווים מיוחדים</string>
+  <string name="login_manual_header_reserved">האפליקציה מגדירה כותרת זו בעצמה</string>
+  <string name="login_manual_header_duplicate">כותרת זו כבר קיימת</string>
+  <string name="login_manual_header_invalid_value">יש להזין ערך ללא מעברי שורה או תווים שאינם ASCII</string>
   <string name="login_manual_ha_unsupported">דפדפנים לא יכולים להיכנס דרך ה־ingress של Home Assistant. ב־Home Assistant יש להקצות לתוסף Grocy פורט תחת „רשת”, ואז להיכנס עם הכתובת הזו כשרת Grocy.</string>
   <string name="login_manual_use_grocy">כניסה עם כתובת Grocy</string>
   <string name="login_manual_connect">התחברות</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">ה־Long-lived access token נדחה על ידי Home Assistant.</string>
   <string name="login_error_addon_not_found">תוסף Grocy לא נמצא ב־Home Assistant. יש לבדוק את מזהה התוסף (slug).</string>
   <string name="login_error_not_home_assistant">הכתובת הזו אינה שייכת לשרת Home Assistant.</string>
+  <string name="login_error_redirected_to">השרת מפנה אל %1$s. יש להזין כתובת זו במקום.</string>
+  <string name="login_error_redirected">השרת מפנה לכתובת אחרת. יש להזין את הכתובת שבה Grocy נפתח בדפדפן.</string>
+  <string name="login_error_unsupported_version">בשרת זה פועל Grocy %1$s. האפליקציה דורשת Grocy %2$s ומעלה, יש לעדכן את Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">תמונת המצלמה לסריקת קודים</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">בטפסים כמו רכישה או צריכה יש סורק ברקודים. אם Grocy עדיין לא מכיר ברקוד, אפשר לשייך אותו למוצר או ליצור מוצר חדש, ומאגרי מוצרים פתוחים כמו Open Food Facts יכולים למלא את השם, התמונה ועוד.</string>
   <string name="help_household">האם כל משק הבית יכול להשתמש ב־Grocy יחד?</string>
   <string name="help_household_answer">כן, כולם מתחברים לאותו שרת Grocy, רצוי כל אחד עם משתמש Grocy ומפתח API משלו. כך המלאי, רשימות הקניות והמטלות זהים לכולם.</string>
+  <string name="help_sessions">איך עוברים בין חשבונות או שרתים?</string>
+  <string name="help_sessions_answer">כל התחברות נשמרת במכשיר זה. כדי להוסיף עוד אחת, יש לבחור „התנתקות” ולהתחבר עם החשבון או השרת האחר; ההתחברות הראשונה נשמרת. במסך הבית, הקשה על הלוגו למעלה מציגה את כל ההפעלות ומאפשרת לעבור בהקשה אחת. במסך מגע, החלקה כלפי מטה על הלוגו עוברת ישירות להפעלה הבאה. בעת ההתחברות הן מופיעות גם תחת „הפעלות שמורות”.</string>
   <string name="help_problems">איפה אפשר לדווח על בעיה?</string>
   <string name="help_problems_answer">תחת אודות אפשר לפתוח דיווח חדש ב־GitHub כדי לדווח על באגים או לבקש תכונות, או ליצור קשר עם המפתח בדוא״ל.</string>
 
@@ -236,10 +260,13 @@
   <string name="settings_user_synced_hint">Grocy שומר את ההגדרות האלה עבור המשתמש שלך, ולכן הן חלות גם בממשק האינטרנט של Grocy ובמכשירים האחרים שלך</string>
   <string name="settings_network">רשת</string>
   <string name="settings_network_proxy">פרוקסי</string>
+  <string name="settings_network_connection">חיבור</string>
+  <string name="settings_network_loading_timeout">זמן קצוב לטעינה בשניות</string>
+  <string name="settings_network_loading_timeout_hint">כמה זמן האפליקציה ממתינה לשרת לפני שהיא מציגה שגיאה</string>
   <string name="settings_network_tor">שימוש ב־Tor</string>
   <string name="settings_network_tor_hint">נדרש Orbot</string>
-  <string name="settings_network_http_proxy">הפעלת פרוקסי HTTP</string>
-  <string name="settings_network_http_proxy_hint">הגדרת פרוקסי HTTP לכל בקשות הרשת</string>
+  <string name="settings_network_custom_proxy">הפעלת שרת proxy</string>
+  <string name="settings_network_custom_proxy_hint">שולח את כל בקשות הרשת דרך שרת proxy מסוג HTTP או SOCKS5</string>
   <string name="settings_network_proxy_host">מארח הפרוקסי</string>
   <string name="settings_network_proxy_port">פורט הפרוקסי</string>
   <string name="settings_network_proxy_host_invalid">יש להזין שם מארח או כתובת IP ללא פרוטוקול ופורט</string>
@@ -258,8 +285,24 @@
   <string name="settings_notifications">התראות</string>
   <string name="settings_backup">גיבוי ושחזור</string>
   <string name="settings_backup_description">שמירת ההגדרות בקובץ או שחזור שלהן</string>
+  <string name="settings_backup_save">שמירת ההגדרות</string>
+  <string name="settings_backup_save_description">שומר את ההגדרות של מכשיר זה בקובץ. התחברויות, אישורים והתראות אינם כלולים.</string>
+  <string name="settings_backup_restore">שחזור ההגדרות</string>
+  <string name="settings_backup_restore_description">מחליף את ההגדרות באלה של קובץ שמור</string>
+  <string name="settings_backup_restore_title">לשחזר את ההגדרות?</string>
+  <string name="settings_backup_restore_message">ההגדרות של מכשיר זה יוחלפו באלה של הקובץ. ההתחברויות יישארו כפי שהן.</string>
+  <string name="action_restore">שחזור</string>
+  <string name="action_reset">איפוס</string>
+  <string name="settings_backup_saved">ההגדרות נשמרו</string>
+  <string name="settings_backup_save_failed">לא ניתן היה לשמור את הקובץ</string>
+  <string name="settings_backup_restored">ההגדרות שוחזרו</string>
+  <string name="settings_backup_invalid">קובץ זה אינו גיבוי של ההגדרות</string>
+  <string name="settings_backup_from_newer_version">גיבוי זה הגיע מגרסה חדשה יותר של האפליקציה. יש לעדכן את האפליקציה כדי לשחזר אותו.</string>
   <string name="settings_reset">איפוס הכול</string>
   <string name="settings_reset_description">החזרת כל ההגדרות לבררת המחדל</string>
+  <string name="settings_reset_title">לאפס את כל ההגדרות?</string>
+  <string name="settings_reset_message">המראה, הסורק, ההתנהגות, הרשת, ההתראות והגדרת הדפים יחזרו לברירת המחדל במכשיר זה. ההתחברויות, האישורים המהימנים, השפה וההגדרות של Grocy בשרת יישארו כפי שהן.</string>
+  <string name="settings_reset_done">ההגדרות אופסו</string>
   <string name="settings_server_demo">שרת הדגמה ציבורי</string>
   <string name="settings_server_demo_warning">כל מה שתזינו כאן גלוי לכולם ונשאר כך עד שההדגמה מאפסת את השינויים שלה פעם ביום.</string>
   <string name="settings_server_demo_choose">בחירת שרת הדגמה אחר</string>
@@ -327,6 +370,7 @@
   <string name="data_save_failed_details">הודעת השרת: %1$s</string>
   <string name="data_saved">נשמר</string>
   <string name="data_number_invalid">לא יכול להיות קטן מ־%1$s ועליו להיות מספר תקין עם %2$s מקומות עשרוניים לכל היותר</string>
+  <string name="calculation_invalid">חישוב לא תקין</string>
   <string name="data_date_invalid">יש להזין תאריך בתבנית YYYY-MM-DD</string>
   <string name="data_datetime_invalid">יש להזין תאריך ושעה בתבנית YYYY-MM-DD HH:MM:SS</string>
 
@@ -422,6 +466,7 @@
   <string name="spendings_chart_description">תרשים עוגה של ההוצאות, סך הכול %1$s</string>
   <string name="location_sheet_only_in_stock">הצגת מוצרי במלאי בלבד</string>
   <string name="stock_overview_scan">סריקה</string>
+  <string name="scan_open_with">פתיחה עם הברקוד הזה</string>
   <string name="stock_overview_not_fresh">לא טרי</string>
   <string name="stock_overview_below_min_stock">מתחת לכמות המלאי המזערית</string>
   <string name="stock_overview_in_stock">במלאי</string>
@@ -547,6 +592,16 @@
   <string name="scanner_due_dates">תאריכי סיום תוקף</string>
   <string name="scanner_scan_due_dates">סריקת תאריכי סיום תוקף</string>
   <string name="scanner_scan_due_dates_description">קורא בעזרת ML Kit את התאריך המודפס על האריזות</string>
+  <string name="scanner_camera">מצלמה</string>
+  <string name="scanner_front_camera">מצלמה קדמית</string>
+  <string name="scanner_front_camera_description">סורק עם המצלמה שבצד המסך, למשל של טאבלט על הקיר</string>
+  <string name="scanner_sound">צליל בסריקה</string>
+  <string name="scanner_sound_description">מצפצף כשקוד מזוהה</string>
+  <string name="scanner_hardware">סורק חומרה</string>
+  <string name="scanner_hardware_builtin">סורק מובנה</string>
+  <string name="scanner_hardware_builtin_description">מקבל את הקודים מהסורק של המכשיר. Zebra ו־Honeywell מוגדרים אוטומטית, מכשירים אחרים צריכים לשלוח broadcast עם הפעולה וה־extra שלמטה</string>
+  <string name="scanner_hardware_action">פעולת broadcast</string>
+  <string name="scanner_hardware_extra">extra עם הקוד</string>
   <string name="action_scan_due_date">סריקת תאריך סיום התוקף</string>
   <string name="due_date_scan_hint">יש לכוון את המצלמה אל התאריך המודפס</string>
   <string name="due_date_scan_choose">לאיזה תאריך הכוונה?</string>
@@ -609,10 +664,12 @@
   <string name="product_picture">צילום</string>
   <string name="product_picture_none">אין תמונה זמינה</string>
   <string name="product_picture_choose">בחירת תמונה</string>
+  <string name="product_picture_take">צילום תמונה</string>
   <string name="product_picture_delete">מחיקת תמונה</string>
   <string name="product_picture_will_delete">התמונה הנוכחית תימחק עם השמירה</string>
   <string name="product_picture_will_upload">התמונה החדשה תועלה עם השמירה</string>
   <string name="product_picture_load_failed">לא ניתן היה לטעון את התמונה</string>
+  <string name="product_picture_camera_denied">הגישה למצלמה נדחתה. יש לאשר אותה בהגדרות האפליקציה.</string>
   <string name="product_save_hint">יש לשמור כדי להוסיף ברקודים והמרות יחידות כמות</string>
   <string name="log_empty">לא נרשמו שגיאות</string>
   <string name="log_report_crash">אם האפליקציה קרסה או שמשהו השתבש, אפשר להעתיק את היומן ולשלוח אותו עם המשוב כדי שניתן יהיה לתקן את השגיאה.</string>
@@ -1013,6 +1070,7 @@
   <string name="booking_moved_to">הועבר אל %1$s</string>
   <string name="booking_transferred">%1$s מתוך %2$s הועברו מהמיקום %3$s אל %4$s</string>
   <string name="booking_inventoried">כמות המלאי %1$s היא כעת %2$s</string>
+  <string name="booking_stock_amount">כמות במלאי: %1$s</string>
   <string name="booking_undone">ההעברה בוטלה בהצלחה</string>
   <string name="booking_due_earlier">יסתיים לפני הפריטים שכבר במלאי</string>
   <string name="booking_frozen">הוקפא</string>
@@ -1038,6 +1096,8 @@
   <string name="shopping_mode_sync_interval">מרווח סנכרון בשניות</string>
   <string name="shopping_mode_keep_screen_on">להשאיר את המסך דלוק</string>
   <string name="shopping_mode_keep_screen_on_hint">במצב קניות</string>
+  <string name="shopping_mode_show_when_locked">הצגה במסך הנעילה</string>
+  <string name="shopping_mode_show_when_locked_hint">נפתח בלי לבטל נעילה, שאר האפליקציה נשארת נעולה</string>
   <string name="shopping_mode_done_last">הצגת פריטים מסומנים בתחתית</string>
   <string name="shopping_list_add_missing">להוסיף מוצרים שחסרים מתחת לכמות המלאי המזערית</string>
   <string name="shopping_list_add_overdue_expired">מוצרים שחרגו מהתוקף/פג תוקפם</string>
@@ -1521,6 +1581,8 @@
   <string name="behavior_date_order_automatic">כמו השפה (%1$s)</string>
   <string name="behavior_barcode_amount">שימוש בכמות ליצירת ברקוד</string>
   <string name="behavior_barcode_amount_hint">ביצירת מוצר במהלך רכישה, הכמות שהוזנה משמשת ליצירת הברקוד</string>
+  <string name="behavior_brand_in_name">מותג בשם המוצר</string>
+  <string name="behavior_brand_in_name_hint">מוסיף את המותג לפני שם מוצר שמולא ממסד נתונים, למשל „Barilla Spaghetti”</string>
   <string name="product_facts_look_up">חיפוש ברקוד</string>
   <string name="product_facts_look_up_action">חיפוש</string>
   <string name="product_facts_look_up_hint">ממלא את הטופס ממאגרי המוצרים</string>
@@ -1701,4 +1763,5 @@
   <string name="notifications_shopping_hint">Grocy לא יכול להודיע לאפליקציה בעצמו, ולכן האפליקציה בודקת שינויים באופן קבוע. התראה עשויה להתעכב כמה דקות.</string>
   <string name="notifications_shopping_added">נוספו: %1$s</string>
   <string name="notifications_shopping_checked_off">סומנו: %1$s</string>
+  <string name="settings_server_grocy_newer">חדשה יותר מגרסאות Grocy שהאפליקציה מכירה. אם משהו לא עובד, נא לדווח על כך.</string>
 </resources>

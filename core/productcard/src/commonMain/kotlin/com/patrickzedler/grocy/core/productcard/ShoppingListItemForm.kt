@@ -12,7 +12,7 @@ import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConvers
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 
 /** The inputs of Grocy's shopping list item form. */
 data class ShoppingListItemValues(
@@ -24,13 +24,13 @@ data class ShoppingListItemValues(
 )
 
 /**
- * Grocy's rules: a list, an amount of at least zero with the allowed decimal places, and a
- * product or a note (one message on both).
+ * Grocy's rules: a list, an amount of at least zero with the allowed decimal places, which may
+ * also be left empty (zero), and a product or a note (one message on both).
  */
 fun ShoppingListItemValues.validate(decimals: Int): Map<ObjectField, FieldError> =
     buildMap {
         if (listId == null) put(ObjectField.SHOPPING_LIST, FieldError.Required)
-        numberError(amount, 0.0, decimals, required = true)
+        numberError(amount, 0.0, decimals, required = false)
             ?.let { put(ObjectField.AMOUNT, it) }
         if (productId == null && note.isBlank()) {
             put(ObjectField.PRODUCT, FieldError.Required)
@@ -43,7 +43,7 @@ fun ShoppingListItemValues.validate(decimals: Int): Map<ObjectField, FieldError>
  * divided by its factor; the amount itself without unit (items without product).
  */
 internal fun ShoppingListItemValues.stockAmount(unit: AmountUnit?): Double {
-    val typed = parseDecimal(amount) ?: 0.0
+    val typed = parseNumberInput(amount) ?: 0.0
     return if (unit == null) typed else typed / unit.factor
 }
 

@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.model.tasks
 
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import kotlinx.serialization.Serializable
 
 /** The columns of Grocy's tasks page besides the task, in its order. */
 enum class TasksOverviewField {
@@ -22,6 +23,7 @@ enum class TasksOverviewGrouping { NONE, DUE, CATEGORY, ASSIGNED_TO }
  * How the user set up the tasks page, kept across app starts like Grocy keeps its table options.
  * The defaults are Grocy's: every column shown, not grouped, by due date.
  */
+@Serializable
 data class TasksOverviewOptions(
     val fields: Set<TasksOverviewField> = TasksOverviewField.entries.toSet(),
     val grouping: TasksOverviewGrouping = TasksOverviewGrouping.NONE,

@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.shoppinglist
 
+import kotlinx.serialization.Serializable
+
 /** The columns of Grocy's shopping list table besides product and note, in its order. */
 enum class ShoppingListField {
     AMOUNT,
@@ -30,6 +32,7 @@ enum class ShoppingListGrouping {
  * options: the shown fields besides product and note, and the grouping. The defaults are
  * Grocy's: the amount and the userfield columns shown, grouped by product group.
  */
+@Serializable
 data class ShoppingListOptions(
     val fields: Set<ShoppingListField> = DEFAULT_FIELDS,
     val grouping: ShoppingListGrouping = ShoppingListGrouping.PRODUCT_GROUP,

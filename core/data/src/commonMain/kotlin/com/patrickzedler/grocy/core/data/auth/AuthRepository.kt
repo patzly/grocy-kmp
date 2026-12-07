@@ -2,6 +2,8 @@ package com.patrickzedler.grocy.core.data.auth
 
 import com.patrickzedler.grocy.core.data.credentials.CredentialStore
 import com.patrickzedler.grocy.core.data.settings.CertificateTrustGate
+import com.patrickzedler.grocy.core.model.GrocyCompatibility
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.User
@@ -56,7 +58,10 @@ class AuthRepository(
 
     private suspend fun systemAndUser(connection: ServerConnection): User {
         // Fails early with a clear error if the address is no Grocy server at all
-        grocyApi.systemInfo(connection)
+        val version = grocyApi.systemInfo(connection).grocyVersion
+        if (GrocyVersions.compatibility(version) == GrocyCompatibility.TOO_OLD) {
+            throw GrocyApiException.UnsupportedVersion(version)
+        }
         // Requires authentication, so this is where a wrong API key shows up
         return grocyApi.currentUser(connection)
     }
@@ -85,6 +90,35 @@ class AuthRepository(
         val user = verify(session.connection)
         // Cancelled after the check, the login still completes: never cleared data without it
         withContext(NonCancellable) { saveLogin(session.connection, user) }
+    }
+
+    /**
+     * Whether requests of [connection] get past the proxy in front of Grocy, e.g. with the
+     * cookies of a login in the browser. Grocy's system info needs no API key, so this works
+     * before the key is entered.
+     */
+    suspend fun passesProxy(connection: ServerConnection): Boolean = try {
+        grocyApi.systemInfo(connection)
+        true
+    } catch (_: GrocyApiException) {
+        false
+    }
+
+    /**
+     * Replaces the cookies of the browser login of the current login, which is otherwise the
+     * same, so its data stays. Its kept session gets them too.
+     */
+    suspend fun renewProxyLogin(proxyCookies: String) {
+        val current = credentialStore.connection.first() as? ServerConnection.ApiKey ?: return
+        val renewed = current.copy(proxyCookies = proxyCookies)
+        if (keepsSessions) {
+            credentialStore.saveSessions(
+                sessions.first().map { session ->
+                    if (session.connection == current) session.copy(connection = renewed) else session
+                },
+            )
+        }
+        credentialStore.save(renewed)
     }
 
     /** Back to the login; the session stays kept for later, see [removeSession]. */

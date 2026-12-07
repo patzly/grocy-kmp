@@ -161,6 +161,30 @@ class MasterDataObjectsRepositoryTest {
     }
 
     @Test
+    fun copiedProductBringsTheConversionsGrocyCopiedWithIt() = runTest {
+        repository.refresh()
+        server.respond(
+            "/api/stock/products/1/copy",
+            body = """{"created_object_id":${MasterDataJson.CREATED_ID}}""",
+            method = HttpMethod.Post,
+        )
+        server.respond(
+            "/api/objects/products/${MasterDataJson.CREATED_ID}",
+            body = MasterDataJson.CREATED_PRODUCT,
+        )
+        server.respond(
+            "/api/objects/quantity_unit_conversions",
+            body = """[{"id":7,"from_qu_id":2,"to_qu_id":1,"factor":"12",""" +
+                """"product_id":${MasterDataJson.CREATED_ID}}]""",
+        )
+
+        repository.copyProduct(1)
+
+        val copied = repository.quantityUnitConversions.first().single()
+        assertEquals(MasterDataJson.CREATED_ID, copied.productId)
+    }
+
+    @Test
     fun mergeDownloadsEverythingAgain() = runTest {
         repository.refresh()
         server.respond("/api/chores/1/merge/2", HttpStatusCode.NoContent, "", HttpMethod.Post)

@@ -13,6 +13,18 @@ class FormInputsTest {
     private val box = QuantityUnit(3, "Box", "Boxes")
 
     @Test
+    fun aCalculationIsCheckedByItsResult() {
+        assertNull(numberError("2*1,5", 0.0, 1, required = true))
+        assertEquals(FieldError.InvalidNumber("0", 0), numberError("2-3", 0.0, 0, true))
+        assertEquals(FieldError.InvalidNumber("0", 0), numberError("2*", 0.0, 0, true))
+    }
+
+    @Test
+    fun anAmountTypedAsCalculationShowsWhatItEquals() {
+        assertEquals(2.0, destinationAmount("2*3", AmountUnit(pack, 3.0)))
+    }
+
+    @Test
     fun numberNeedsItsMinimumAndDecimalPlaces() {
         assertNull(numberError("1,5", 0.0, 2, required = true))
         assertEquals(FieldError.InvalidNumber("0.1", 1), numberError("0.05", 0.1, 1, true))
@@ -53,6 +65,17 @@ class FormInputsTest {
         val units = productAmountUnits(1, destinationQuId = 2, emptyList(), listOf(piece, pack))
 
         assertEquals(listOf(AmountUnit(pack, 1.0)), units)
+    }
+
+    @Test
+    fun deletedUnitsAreLeftOutInsteadOfFailing() {
+        val resolved = listOf(ResolvedQuantityUnitConversion(1, fromQuId = 1, toQuId = 9, 2.0))
+
+        assertEquals(emptyList(), productAmountUnits(1, destinationQuId = 9, resolved, listOf(piece)))
+        assertEquals(
+            listOf(AmountUnit(piece, 1.0)),
+            productAmountUnits(1, destinationQuId = 1, resolved, listOf(piece)),
+        )
     }
 
     @Test

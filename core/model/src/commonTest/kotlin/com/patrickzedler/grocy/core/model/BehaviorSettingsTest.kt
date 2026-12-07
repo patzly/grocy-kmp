@@ -26,7 +26,7 @@ class BehaviorSettingsTest {
             setOf(ProductFactsSource.FOOD, ProductFactsSource.BEAUTY),
         )
 
-        val settings = BehaviorSettings.of(stored, true, "YEAR_FIRST", false)
+        val settings = BehaviorSettings.of(stored, true, "YEAR_FIRST", false, true)
 
         assertEquals(
             setOf(ProductFactsSource.FOOD, ProductFactsSource.BEAUTY),
@@ -35,6 +35,7 @@ class BehaviorSettingsTest {
         assertEquals(true, settings.dateKeyboard)
         assertEquals(DateInputOrder.YEAR_FIRST, settings.dateInputOrder)
         assertEquals(false, settings.barcodeUsesAmount)
+        assertEquals(true, settings.brandInProductName)
     }
 
     @Test

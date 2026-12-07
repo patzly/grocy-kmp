@@ -48,7 +48,6 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_add
 import com.patrickzedler.grocy.core.resources.ic_rounded_remove
 import com.patrickzedler.grocy.core.resources.wear_add_as_note
 import com.patrickzedler.grocy.core.resources.wear_add_failed
-import com.patrickzedler.grocy.core.resources.wear_offline
 import com.patrickzedler.grocy.core.resources.wear_added
 import com.patrickzedler.grocy.core.resources.wear_in_stock
 import com.patrickzedler.grocy.core.wear.WEAR_ADD_AMOUNTS
@@ -250,11 +249,10 @@ private fun AddEventConfirmation(
     SideEffect { if (event != null) lastEvent.value = event }
     val text = when (event ?: lastEvent.value) {
         WearAddEvent.ADDED -> stringResource(Res.string.wear_added)
-        WearAddEvent.OFFLINE -> stringResource(Res.string.wear_offline)
         WearAddEvent.FAILED -> stringResource(Res.string.wear_add_failed)
         null -> ""
     }
-    val failed = event == WearAddEvent.OFFLINE || event == WearAddEvent.FAILED
+    val failed = event == WearAddEvent.FAILED
     LaunchedEffect(failed) {
         if (failed) haptic.performHapticFeedback(HapticFeedbackType.Reject)
     }

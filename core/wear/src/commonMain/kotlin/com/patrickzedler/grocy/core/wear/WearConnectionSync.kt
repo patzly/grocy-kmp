@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.data.credentials.ServerConnectionCodec
 import com.patrickzedler.grocy.core.data.credentials.TrustedCertificatesCodec
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
+import com.patrickzedler.grocy.core.network.RequestHeaders
 import com.patrickzedler.grocy.core.network.ServerUrl
 import kotlinx.coroutines.flow.first
 
@@ -82,7 +83,18 @@ class WearConnectionSync(
         val connection = ServerConnectionCodec.decode(encoded)?.takeIf(::isUsable) ?: return
         // First, the login's first requests already need them
         setTrusted(trustedFor(connection, TrustedCertificatesCodec.decode(certificates)))
-        if (credentialStore.connection.first() != connection) auth.saveLogin(connection)
+        val current = credentialStore.connection.first()
+        val renewedCookies = (connection as? ServerConnection.ApiKey)?.proxyCookies
+        when {
+            current == connection -> Unit
+            // A browser login renewed on the phone, the same login: its data and the check offs
+            // waiting to be sent stay
+            renewedCookies != null && current is ServerConnection.ApiKey &&
+                current.copy(proxyCookies = renewedCookies) == connection ->
+                auth.renewProxyLogin(renewedCookies)
+
+            else -> auth.saveLogin(connection)
+        }
         marker.setFromPhone(true)
     }
 
@@ -93,5 +105,9 @@ class WearConnectionSync(
     }
 
     private fun isUsable(connection: ServerConnection): Boolean =
-        ServerUrl.normalize(connection.serverUrl) == connection.serverUrl
+        ServerUrl.normalize(connection.serverUrl) == connection.serverUrl &&
+            (
+                connection !is ServerConnection.ApiKey ||
+                    RequestHeaders.areValid(connection.headers, connection.proxyCookies)
+                )
 }

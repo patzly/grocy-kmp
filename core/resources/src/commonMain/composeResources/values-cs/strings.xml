@@ -20,6 +20,8 @@
   <string name="split_action">Změnit rozdělení na %1$d procent</string>
   <string name="fab_menu_expanded">Rozbaleno</string>
   <string name="fab_menu_collapsed">Sbaleno</string>
+  <string name="action_expand">Rozbalit</string>
+  <string name="action_collapse">Sbalit</string>
 
   <!-- Common actions -->
   <string name="action_back">Zpět</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy se připojí přímo k vašemu serveru Grocy, Home Assistant přes svůj doplněk Grocy.</string>
   <string name="login_manual_group_grocy">Server Grocy</string>
   <string name="login_manual_group_addon">Doplněk Grocy</string>
+  <string name="login_manual_group_headers">Ověření u proxy</string>
+  <string name="login_manual_add_header">Přidat hlavičku</string>
+  <string name="login_manual_add_header_description">Pro proxy před Grocy, která vyžaduje vlastní přihlášení, např. Cloudflare Access. Pro Basic auth napiš před adresu uživatel:heslo@.</string>
+  <string name="login_manual_header_name">Název hlavičky</string>
+  <string name="login_manual_header_value">Hodnota</string>
+  <string name="login_manual_header_remove">Odebrat hlavičku</string>
+  <string name="login_browser">Přihlásit se v prohlížeči</string>
+  <string name="login_browser_description">Pro přihlašovací stránku proxy, např. Authelia nebo Authentik</string>
+  <string name="login_browser_done">Přihlášeno v prohlížeči</string>
+  <string name="login_browser_done_description">Jeho soubory cookie se posílají s každým požadavkem. Klepnutím se přihlásíte znovu</string>
+  <string name="login_browser_remove">Odebrat přihlášení v prohlížeči</string>
+  <string name="login_browser_proxy_unsupported">WebView tohoto zařízení nemůže použít proxy ze síťových nastavení, proto nelze přihlašovací stránku otevřít.</string>
+  <string name="proxy_login_expired">Proxy před Grocy vyžaduje nové přihlášení, např. protože poslední vypršelo. Přihlaste se znovu v prohlížeči, aby aplikace dosáhla na Grocy.</string>
+  <string name="login_manual_header_invalid_name">Zadej název bez mezer a zvláštních znaků</string>
+  <string name="login_manual_header_reserved">Tuto hlavičku nastavuje aplikace sama</string>
+  <string name="login_manual_header_duplicate">Tato hlavička už existuje</string>
+  <string name="login_manual_header_invalid_value">Zadej hodnotu bez zalomení řádků a znaků mimo ASCII</string>
   <string name="login_manual_ha_unsupported">Prohlížeče se nemohou přihlásit přes ingress Home Assistant. V Home Assistant přiřaďte doplňku Grocy port v části „Síť“ a pak se přihlaste s touto adresou jako server Grocy.</string>
   <string name="login_manual_use_grocy">Přihlásit se pomocí adresy Grocy</string>
   <string name="login_manual_connect">Připojit</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant odmítl Long-lived access token.</string>
   <string name="login_error_addon_not_found">Doplněk Grocy nebyl v Home Assistant nalezen. Zkontrolujte slug doplňku.</string>
   <string name="login_error_not_home_assistant">Tato adresa nepatří serveru Home Assistant.</string>
+  <string name="login_error_redirected_to">Server přesměrovává na %1$s. Zadejte místo toho tuto adresu.</string>
+  <string name="login_error_redirected">Server přesměrovává na jinou adresu. Zadejte adresu, na které se Grocy otevře v prohlížeči.</string>
+  <string name="login_error_unsupported_version">Tento server používá Grocy %1$s. Aplikace potřebuje Grocy %2$s nebo novější, aktualizujte prosím Grocy.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Obraz z kamery pro skenování kódů</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Formuláře jako Nakoupit nebo Spotřebovat mají skener čárových kódů. Pokud Grocy kód ještě nezná, můžete ho přiřadit k produktu nebo vytvořit nový, a otevřené databáze produktů jako Open Food Facts mohou vyplnit název, obrázek a další.</string>
   <string name="help_household">Může Grocy používat celá domácnost?</string>
   <string name="help_household_answer">Ano, všichni se připojují ke stejnému serveru Grocy, ideálně každý s vlastním uživatelem Grocy a API klíčem. Zásoby, nákupní seznamy a povinnosti jsou pak pro všechny stejné.</string>
+  <string name="help_sessions">Jak přepínat mezi účty nebo servery?</string>
+  <string name="help_sessions_answer">Každé přihlášení zůstane uložené v tomto zařízení. Pro další zvolte „Odhlásit“ a přihlaste se jiným účtem nebo k jinému serveru, první přihlášení zůstane zachováno. Na úvodní obrazovce klepněte nahoře na logo, uvidíte všechny relace a přepnete jedním klepnutím. Na dotykové obrazovce přejede tah dolů po logu rovnou na další. Při přihlášení je najdete také pod „Uložené relace“.</string>
   <string name="help_problems">Kde mohu nahlásit problém?</string>
   <string name="help_problems_answer">V části O aplikaci můžete založit nové issue na GitHubu a nahlásit chyby nebo navrhnout funkce, nebo vývojáře kontaktovat e-mailem.</string>
 
@@ -245,10 +269,13 @@
   <string name="settings_user_synced_hint">Grocy ukládá tato nastavení pro vašeho uživatele, takže platí i ve webovém rozhraní Grocy a na vašich dalších zařízeních</string>
   <string name="settings_network">Síť</string>
   <string name="settings_network_proxy">Proxy</string>
+  <string name="settings_network_connection">Připojení</string>
+  <string name="settings_network_loading_timeout">Časový limit načítání v sekundách</string>
+  <string name="settings_network_loading_timeout_hint">Jak dlouho aplikace čeká na server, než zobrazí chybu</string>
   <string name="settings_network_tor">Použít Tor</string>
   <string name="settings_network_tor_hint">Vyžaduje Orbot</string>
-  <string name="settings_network_http_proxy">Povolit HTTP proxy</string>
-  <string name="settings_network_http_proxy_hint">Nastavit HTTP proxy pro všechny síťové požadavky</string>
+  <string name="settings_network_custom_proxy">Povolit proxy</string>
+  <string name="settings_network_custom_proxy_hint">Posílá všechny síťové požadavky přes proxy HTTP nebo SOCKS5</string>
   <string name="settings_network_proxy_host">Hostitel proxy</string>
   <string name="settings_network_proxy_port">Port proxy</string>
   <string name="settings_network_proxy_host_invalid">Zadejte název hostitele nebo IP adresu bez protokolu a portu</string>
@@ -267,8 +294,24 @@
   <string name="settings_notifications">Oznámení</string>
   <string name="settings_backup">Zálohování a obnovení</string>
   <string name="settings_backup_description">Uložte nastavení do souboru nebo je obnovte</string>
+  <string name="settings_backup_save">Uložit nastavení</string>
+  <string name="settings_backup_save_description">Uloží nastavení tohoto zařízení do souboru. Přihlášení, certifikáty a oznámení nejsou zahrnuty.</string>
+  <string name="settings_backup_restore">Obnovit nastavení</string>
+  <string name="settings_backup_restore_description">Nahradí nastavení nastavením z uloženého souboru</string>
+  <string name="settings_backup_restore_title">Obnovit nastavení?</string>
+  <string name="settings_backup_restore_message">Nastavení tohoto zařízení se nahradí nastavením ze souboru. Přihlášení zůstanou zachována.</string>
+  <string name="action_restore">Obnovit</string>
+  <string name="action_reset">Resetovat</string>
+  <string name="settings_backup_saved">Nastavení uloženo</string>
+  <string name="settings_backup_save_failed">Soubor se nepodařilo uložit</string>
+  <string name="settings_backup_restored">Nastavení obnoveno</string>
+  <string name="settings_backup_invalid">Tento soubor není zálohou nastavení</string>
+  <string name="settings_backup_from_newer_version">Tato záloha pochází z novější verze aplikace. Pro obnovení aplikaci aktualizuj.</string>
   <string name="settings_reset">Resetovat vše</string>
   <string name="settings_reset_description">Vrátí všechna nastavení na výchozí hodnoty</string>
+  <string name="settings_reset_title">Resetovat všechna nastavení?</string>
+  <string name="settings_reset_message">Vzhled, skener, chování, síť, oznámení a nastavení stránek se na tomto zařízení vrátí na výchozí hodnoty. Přihlášení, důvěryhodné certifikáty, jazyk a nastavení Grocy na serveru zůstanou zachována.</string>
+  <string name="settings_reset_done">Nastavení resetováno</string>
   <string name="settings_server_demo">Veřejný demo server</string>
   <string name="settings_server_demo_warning">Vše, co sem zadáte, je viditelné pro všechny a zůstane tak, dokud demo jednou denně neobnoví své změny.</string>
   <string name="settings_server_demo_choose">Vybrat jiný demo server</string>
@@ -336,6 +379,7 @@
   <string name="data_save_failed_details">Zpráva serveru: %1$s</string>
   <string name="data_saved">Uloženo</string>
   <string name="data_number_invalid">Hodnota nesmí být menší než %1$s a smí mít max. %2$s desetinná místa</string>
+  <string name="calculation_invalid">Neplatný výpočet</string>
   <string name="data_date_invalid">Zadejte datum ve formátu YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Zadejte datum a čas ve formátu YYYY-MM-DD HH:MM:SS</string>
 
@@ -442,6 +486,7 @@
   <string name="spendings_chart_description">Koláčový graf výdajů, celkem %1$s</string>
   <string name="location_sheet_only_in_stock">Zobrazit produkty se zásobou</string>
   <string name="stock_overview_scan">Skenovat</string>
+  <string name="scan_open_with">Otevřít s tímto čárovým kódem</string>
   <string name="stock_overview_not_fresh">Není čerstvé</string>
   <string name="stock_overview_below_min_stock">Pod min. množstvím zásoby</string>
   <string name="stock_overview_in_stock">Na skladě</string>
@@ -567,6 +612,16 @@
   <string name="scanner_due_dates">Data min. trvanlivosti</string>
   <string name="scanner_scan_due_dates">Skenovat data min. trvanlivosti</string>
   <string name="scanner_scan_due_dates_description">Čte datum vytištěné na obalech pomocí ML Kit</string>
+  <string name="scanner_camera">Fotoaparát</string>
+  <string name="scanner_front_camera">Přední fotoaparát</string>
+  <string name="scanner_front_camera_description">Skenuje fotoaparátem na straně displeje, např. tabletu na zdi</string>
+  <string name="scanner_sound">Zvuk při skenování</string>
+  <string name="scanner_sound_description">Pípne, když rozpozná kód</string>
+  <string name="scanner_hardware">Hardwarová čtečka</string>
+  <string name="scanner_hardware_builtin">Vestavěná čtečka</string>
+  <string name="scanner_hardware_builtin_description">Přebírá kódy ze čtečky zařízení. Zebra a Honeywell se nastaví automaticky, ostatní zařízení musí odeslat broadcast s akcí a extra níže</string>
+  <string name="scanner_hardware_action">Akce broadcastu</string>
+  <string name="scanner_hardware_extra">Extra s kódem</string>
   <string name="action_scan_due_date">Naskenovat datum min. trvanlivosti</string>
   <string name="due_date_scan_hint">Namiř fotoaparát na vytištěné datum</string>
   <string name="due_date_scan_choose">Které datum je myšleno?</string>
@@ -629,10 +684,12 @@
   <string name="product_picture">Obrázek</string>
   <string name="product_picture_none">Obrázek není k dispozici</string>
   <string name="product_picture_choose">Vybrat obrázek</string>
+  <string name="product_picture_take">Pořídit fotku</string>
   <string name="product_picture_delete">Smazat obrázek</string>
   <string name="product_picture_will_delete">Obrázek se smaže až po kliknutí na jedno z tlačítek Uložit</string>
   <string name="product_picture_will_upload">Nový obrázek se nahraje při uložení</string>
   <string name="product_picture_load_failed">Obrázek se nepodařilo načíst</string>
+  <string name="product_picture_camera_denied">Přístup ke kameře byl zamítnut. Povolte ho v nastavení aplikace.</string>
   <string name="product_save_hint">Uložte produkt, abyste mohli přidat čárové kódy a převody měrných jednotek</string>
   <string name="log_empty">Nebyly zaznamenány žádné chyby</string>
   <string name="log_report_crash">Pokud aplikace spadla nebo se něco pokazilo, zkopírujte log a pošlete ho se zpětnou vazbou, aby bylo možné chybu opravit.</string>
@@ -1044,6 +1101,7 @@
   <string name="booking_moved_to">Produkt přesunut do: %1$s</string>
   <string name="booking_transferred">Přesunuto %1$s z %2$s z umístění %3$s do %4$s</string>
   <string name="booking_inventoried">Zásoba %1$s je nyní %2$s</string>
+  <string name="booking_stock_amount">Množství v zásobě: %1$s</string>
   <string name="booking_undone">Transakce úspěšně vrácena zpět</string>
   <string name="booking_due_earlier">Datum min. trvanlivosti je dříve, než u produktů v zásobě</string>
   <string name="booking_frozen">Zmraženo</string>
@@ -1069,6 +1127,8 @@
   <string name="shopping_mode_sync_interval">Interval synchronizace v sekundách</string>
   <string name="shopping_mode_keep_screen_on">Nechat obrazovku zapnutou</string>
   <string name="shopping_mode_keep_screen_on_hint">V nákupním režimu</string>
+  <string name="shopping_mode_show_when_locked">Zobrazit na zamykací obrazovce</string>
+  <string name="shopping_mode_show_when_locked_hint">Otevře se bez odemknutí, zbytek aplikace zůstane zamčený</string>
   <string name="shopping_mode_done_last">Zobrazit odškrtnuté položky dole</string>
   <string name="shopping_list_add_missing">Přidat produkty se stavem pod minimální zásobou</string>
   <string name="shopping_list_add_overdue_expired">Přidat produkty po min. trvanlivosti/použitelnosti</string>
@@ -1580,6 +1640,8 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="behavior_date_order_automatic">Podle jazyka (%1$s)</string>
   <string name="behavior_barcode_amount">Použít množství při vytváření čárového kódu</string>
   <string name="behavior_barcode_amount_hint">Při vytváření produktu během nákupu se zadané množství použije pro vytvoření čárového kódu</string>
+  <string name="behavior_brand_in_name">Značka v názvu produktu</string>
+  <string name="behavior_brand_in_name_hint">Doplní značku před název produktu vyplněného z databáze, např. „Barilla Spaghetti“</string>
   <string name="product_facts_look_up">Vyhledat čárový kód</string>
   <string name="product_facts_look_up_action">Vyhledat</string>
   <string name="product_facts_look_up_hint">Vyplní formulář z databází produktů</string>
@@ -1767,4 +1829,5 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="notifications_shopping_hint">Grocy nemůže aplikaci upozornit samo, proto aplikace pravidelně hledá změny. Oznámení může trvat několik minut.</string>
   <string name="notifications_shopping_added">Přidáno: %1$s</string>
   <string name="notifications_shopping_checked_off">Odškrtnuto: %1$s</string>
+  <string name="settings_server_grocy_newer">Novější než verze Grocy, které tato aplikace zná. Pokud něco nefunguje, nahlaste to prosím.</string>
 </resources>

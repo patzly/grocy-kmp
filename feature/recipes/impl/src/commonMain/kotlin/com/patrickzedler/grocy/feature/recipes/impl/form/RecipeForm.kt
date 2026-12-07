@@ -18,7 +18,7 @@ import com.patrickzedler.grocy.core.model.recipes.RecipeIngredient
 import com.patrickzedler.grocy.core.model.recipes.RecipeNesting
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.htmlToPlainText
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 import kotlin.math.pow
 import kotlin.math.roundToLong
@@ -55,7 +55,7 @@ internal fun RecipeFormValues.toRecipe(id: Int, original: Recipe?): Recipe {
         name = name.trim(),
         description = if (keepsDescription) original.description else plainTextToHtml(preparation),
         pictureFileName = original?.pictureFileName,
-        baseServings = parseDecimal(baseServings) ?: 1.0,
+        baseServings = parseNumberInput(baseServings) ?: 1.0,
         desiredServings = original?.desiredServings ?: 1.0,
         notCheckShoppingList = notCheckShoppingList,
         productId = productId,
@@ -154,7 +154,7 @@ internal fun IngredientFormValues.toIngredient(
     supportsRoundUp: Boolean,
     decimals: Int,
 ): RecipeIngredient {
-    val typed = parseDecimal(amount) ?: 0.0
+    val typed = parseNumberInput(amount) ?: 0.0
     val factor = if (onlyCheckSingleUnitInStock) {
         1.0
     } else {
@@ -171,7 +171,7 @@ internal fun IngredientFormValues.toIngredient(
         ingredientGroup = group.trim().ifEmpty { null },
         notCheckStockFulfillment = notCheckStockFulfillment,
         variableAmount = variableAmount.trim().ifEmpty { null },
-        priceFactor = parseDecimal(priceFactor) ?: 1.0,
+        priceFactor = parseNumberInput(priceFactor) ?: 1.0,
         roundUp = roundUp.takeIf { supportsRoundUp || original?.roundUp != null || it },
     )
 }
@@ -221,5 +221,5 @@ internal fun NestingFormValues.toNesting(id: Int, ownRecipeId: Int) = RecipeNest
     id = id,
     recipeId = ownRecipeId,
     includesRecipeId = recipeId ?: 0,
-    servings = parseDecimal(servings) ?: 1.0,
+    servings = parseNumberInput(servings) ?: 1.0,
 )

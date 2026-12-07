@@ -3,9 +3,9 @@ package com.patrickzedler.grocy.core.forms
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
-import com.patrickzedler.grocy.core.model.text.decimalPlaces
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.numberInputPlaces
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import kotlin.math.pow
 
 /**
@@ -19,8 +19,8 @@ fun numberError(
     required: Boolean,
 ): FieldError? {
     if (text.isBlank()) return if (required) FieldError.Required else null
-    val value = parseDecimal(text)
-    return if (value == null || value < min || decimalPlaces(text) > places) {
+    val value = parseNumberInput(text)
+    return if (value == null || value < min || numberInputPlaces(text) > places) {
         FieldError.InvalidNumber(formatDecimal(min, places), places)
     } else {
         null
@@ -81,7 +81,7 @@ fun userfieldInputs(
  */
 fun destinationAmount(amountText: String, unit: AmountUnit?): Double? {
     if (unit == null || unit.factor == 1.0) return null
-    val amount = parseDecimal(amountText) ?: return null
+    val amount = parseNumberInput(amountText) ?: return null
     return amount / unit.factor
 }
 

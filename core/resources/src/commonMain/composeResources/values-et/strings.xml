@@ -20,6 +20,8 @@
   <string name="split_action">Muuda jaotus %1$d protsendiks</string>
   <string name="fab_menu_expanded">Laiendatud</string>
   <string name="fab_menu_collapsed">Ahendatud</string>
+  <string name="action_expand">Laienda</string>
+  <string name="action_collapse">Ahenda</string>
 
   <!-- Common actions -->
   <string name="action_back">Tagasi</string>
@@ -91,6 +93,23 @@
   <string name="login_manual_server_type_description">Grocy ühendub otse sinu Grocy serveriga, Home Assistant oma Grocy lisandmooduli kaudu.</string>
   <string name="login_manual_group_grocy">Grocy server</string>
   <string name="login_manual_group_addon">Grocy lisandmoodul</string>
+  <string name="login_manual_group_headers">Puhverserveri autentimine</string>
+  <string name="login_manual_add_header">Lisa päis</string>
+  <string name="login_manual_add_header_description">Grocy ees oleva puhverserveri jaoks, mis küsib oma sisselogimist, nt Cloudflare Access. Basic authi jaoks kirjuta aadressi ette kasutaja:parool@.</string>
+  <string name="login_manual_header_name">Päise nimi</string>
+  <string name="login_manual_header_value">Väärtus</string>
+  <string name="login_manual_header_remove">Eemalda päis</string>
+  <string name="login_browser">Logi sisse brauseriga</string>
+  <string name="login_browser_description">Puhverserveri sisselogimislehe jaoks, nt Authelia või Authentik</string>
+  <string name="login_browser_done">Brauseriga sisse logitud</string>
+  <string name="login_browser_done_description">Selle küpsised saadetakse iga päringuga. Puuduta, et uuesti sisse logida</string>
+  <string name="login_browser_remove">Eemalda brauseri sisselogimine</string>
+  <string name="login_browser_proxy_unsupported">Selle seadme WebView ei saa võrguseadete puhverserverit kasutada, seega ei saa sisselogimislehte avada.</string>
+  <string name="proxy_login_expired">Grocy ees olev puhverserver nõuab uut sisselogimist, nt kuna eelmine aegus. Logi brauseriga uuesti sisse, et rakendus jõuaks Grocyni.</string>
+  <string name="login_manual_header_invalid_name">Sisesta nimi ilma tühikute ja erimärkideta</string>
+  <string name="login_manual_header_reserved">Rakendus määrab selle päise ise</string>
+  <string name="login_manual_header_duplicate">See päis on juba olemas</string>
+  <string name="login_manual_header_invalid_value">Sisesta väärtus ilma reavahetuste ja mitte-ASCII-märkideta</string>
   <string name="login_manual_ha_unsupported">Brauserid ei saa Home Assistanti Ingressi kaudu sisse logida. Määra Home Assistantis jaotises „Võrk“ Grocy lisandmoodulile port ja logi siis selle aadressiga Grocy serverina sisse.</string>
   <string name="login_manual_use_grocy">Logi sisse Grocy aadressiga</string>
   <string name="login_manual_connect">Ühenda</string>
@@ -105,6 +124,9 @@
   <string name="login_error_ha_token_rejected">Home Assistant lükkas long-lived access tokeni tagasi.</string>
   <string name="login_error_addon_not_found">Grocy lisandmoodulit ei leitud Home Assistantist. Kontrolli lisandmooduli slugi.</string>
   <string name="login_error_not_home_assistant">See aadress ei kuulu Home Assistanti serverile.</string>
+  <string name="login_error_redirected_to">Server suunab aadressile %1$s. Sisesta selle asemel see aadress.</string>
+  <string name="login_error_redirected">Server suunab teisele aadressile. Sisesta aadress, millel Grocy brauseris avaneb.</string>
+  <string name="login_error_unsupported_version">Selles serveris töötab Grocy %1$s. Rakendus vajab Grocy versiooni %2$s või uuemat, palun uuenda Grocyt.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Kaamerapilt koodide skännimiseks</string>
@@ -163,6 +185,8 @@
   <string name="help_scanning_answer">Vormidel nagu Osta või Tarbi on ribakoodiskänner. Kui Grocy ribakoodi veel ei tunne, saad selle tootele määrata või uue toote luua, ja avatud tooteandmebaasid nagu Open Food Facts saavad täita nime, pildi ja muu.</string>
   <string name="help_household">Kas mu leibkond saab Grocyt koos kasutada?</string>
   <string name="help_household_answer">Jah, kõik ühenduvad samasse Grocy serverisse, ideaalis igaüks oma Grocy kasutaja ja API võtmega. Siis on laoseis, ostunimekirjad ja majapidamistööd kõigile samad.</string>
+  <string name="help_sessions">Kuidas vahetada kontode või serverite vahel?</string>
+  <string name="help_sessions_answer">Iga sisselogimine jääb selles seadmes salvestatuks. Uue lisamiseks vali „Logi välja“ ja logi sisse teise konto või serveriga, esimene sisselogimine säilib. Avakuval puuduta üleval logo, et näha kõiki seansse ja vahetada ühe puudutusega. Puuteekraanil viib logol alla pühkimine otse järgmisele. Sisselogimisel leiad need ka alt „Salvestatud seansid“.</string>
   <string name="help_problems">Kus saan probleemist teatada?</string>
   <string name="help_problems_answer">Jaotises Teave saad GitHubis avada uue probleemi, et teatada vigadest või soovida funktsioone, või võtta arendajaga e-posti teel ühendust.</string>
 
@@ -227,10 +251,13 @@
   <string name="settings_user_synced_hint">Grocy salvestab need seaded sinu kasutajale, seega kehtivad need ka Grocy veebiliideses ja sinu teistes seadmetes</string>
   <string name="settings_network">Võrk</string>
   <string name="settings_network_proxy">Puhverserver</string>
+  <string name="settings_network_connection">Ühendus</string>
+  <string name="settings_network_loading_timeout">Laadimise ajalõpp sekundites</string>
+  <string name="settings_network_loading_timeout_hint">Kui kaua rakendus serverit ootab, enne kui näitab viga</string>
   <string name="settings_network_tor">Kasuta Tori</string>
   <string name="settings_network_tor_hint">Vajab Orboti</string>
-  <string name="settings_network_http_proxy">Luba HTTP-puhverserver</string>
-  <string name="settings_network_http_proxy_hint">Seadista HTTP-puhverserver kõigile võrgupäringutele</string>
+  <string name="settings_network_custom_proxy">Luba puhverserver</string>
+  <string name="settings_network_custom_proxy_hint">Saadab kõik võrgupäringud läbi HTTP- või SOCKS5-puhverserveri</string>
   <string name="settings_network_proxy_host">Puhverserveri host</string>
   <string name="settings_network_proxy_port">Puhverserveri port</string>
   <string name="settings_network_proxy_host_invalid">Sisesta hostinimi või IP-aadress ilma protokolli ja pordita</string>
@@ -249,8 +276,24 @@
   <string name="settings_notifications">Teavitused</string>
   <string name="settings_backup">Varundamine ja taastamine</string>
   <string name="settings_backup_description">Salvesta oma seaded faili või taasta need</string>
+  <string name="settings_backup_save">Salvesta seaded</string>
+  <string name="settings_backup_save_description">Salvestab selle seadme seaded faili. Sisselogimised, sertifikaadid ja teavitused ei ole kaasas.</string>
+  <string name="settings_backup_restore">Taasta seaded</string>
+  <string name="settings_backup_restore_description">Asendab seaded salvestatud faili omadega</string>
+  <string name="settings_backup_restore_title">Kas taastada seaded?</string>
+  <string name="settings_backup_restore_message">Selle seadme seaded asendatakse faili omadega. Sisselogimised jäävad samaks.</string>
+  <string name="action_restore">Taasta</string>
+  <string name="action_reset">Nulli</string>
+  <string name="settings_backup_saved">Seaded salvestatud</string>
+  <string name="settings_backup_save_failed">Faili ei saanud salvestada</string>
+  <string name="settings_backup_restored">Seaded taastatud</string>
+  <string name="settings_backup_invalid">See fail ei ole seadete varukoopia</string>
+  <string name="settings_backup_from_newer_version">See varukoopia pärineb rakenduse uuemast versioonist. Selle taastamiseks värskenda rakendust.</string>
   <string name="settings_reset">Nulli kõik</string>
   <string name="settings_reset_description">Taastab kõigi seadete vaikeväärtused</string>
+  <string name="settings_reset_title">Kas nullida kõik seaded?</string>
+  <string name="settings_reset_message">Välimus, skanner, käitumine, võrk, teavitused ja lehtede seadistus taastatakse selles seadmes vaikeväärtustele. Sisselogimised, usaldusväärsed sertifikaadid, keel ja Grocy seaded serveris jäävad samaks.</string>
+  <string name="settings_reset_done">Seaded nullitud</string>
   <string name="settings_server_demo">Avalik demoserver</string>
   <string name="settings_server_demo_warning">Kõik, mida siia sisestad, on kõigile nähtav ja jääb nii, kuni demo lähtestab oma muudatused kord päevas.</string>
   <string name="settings_server_demo_choose">Vali teine demoserver</string>
@@ -318,6 +361,7 @@
   <string name="data_save_failed_details">Serveri teade: %1$s</string>
   <string name="data_saved">Salvestatud</string>
   <string name="data_number_invalid">See ei saa olla väiksem kui %1$s ja peab olema number maksimaalselt %2$s komakohaga</string>
+  <string name="calculation_invalid">Vigane arvutus</string>
   <string name="data_date_invalid">Sisesta kuupäev kujul YYYY-MM-DD</string>
   <string name="data_datetime_invalid">Sisesta kuupäev ja kellaaeg kujul YYYY-MM-DD HH:MM:SS</string>
 
@@ -402,6 +446,7 @@
   <string name="spendings_chart_description">Kulutuste sektordiagramm, kokku %1$s</string>
   <string name="location_sheet_only_in_stock">Näita ainult laos olevaid tooteid</string>
   <string name="stock_overview_scan">Skanni</string>
+  <string name="scan_open_with">Ava selle triipkoodiga</string>
   <string name="stock_overview_not_fresh">Pole värske</string>
   <string name="stock_overview_below_min_stock">Alla min. varude koguse</string>
   <string name="stock_overview_in_stock">Laos</string>
@@ -527,6 +572,16 @@
   <string name="scanner_due_dates">Tähtajad</string>
   <string name="scanner_scan_due_dates">Skanni tähtaegu</string>
   <string name="scanner_scan_due_dates_description">Loeb ML Kitiga pakenditele trükitud tähtaja</string>
+  <string name="scanner_camera">Kaamera</string>
+  <string name="scanner_front_camera">Esikaamera</string>
+  <string name="scanner_front_camera_description">Skannib ekraanipoolse kaameraga, nt seinal oleva tahvelarvuti puhul</string>
+  <string name="scanner_sound">Heli skannimisel</string>
+  <string name="scanner_sound_description">Piiksub, kui kood tuvastatakse</string>
+  <string name="scanner_hardware">Riistvaraskanner</string>
+  <string name="scanner_hardware_builtin">Sisseehitatud skanner</string>
+  <string name="scanner_hardware_builtin_description">Võtab vastu seadme skanneri koodid. Zebra ja Honeywell seadistatakse automaatselt, teised seadmed peavad saatma allpool oleva toimingu ja lisaga broadcasti</string>
+  <string name="scanner_hardware_action">Broadcasti toiming</string>
+  <string name="scanner_hardware_extra">Koodiga lisa</string>
   <string name="action_scan_due_date">Skanni tähtaeg</string>
   <string name="due_date_scan_hint">Hoia kaamerat trükitud kuupäeva kohal</string>
   <string name="due_date_scan_choose">Millist kuupäeva mõeldakse?</string>
@@ -589,10 +644,12 @@
   <string name="product_picture">Pilt</string>
   <string name="product_picture_none">Pilti pole saadaval</string>
   <string name="product_picture_choose">Vali pilt</string>
+  <string name="product_picture_take">Tee foto</string>
   <string name="product_picture_delete">Kustuta pilt</string>
   <string name="product_picture_will_delete">Praegune pilt kustutatakse salvestamisel</string>
   <string name="product_picture_will_upload">Uus pilt laaditakse üles salvestamisel</string>
   <string name="product_picture_load_failed">Pilti ei õnnestunud laadida</string>
+  <string name="product_picture_camera_denied">Juurdepääs kaamerale keelati. Luba see rakenduse seadetes.</string>
   <string name="product_save_hint">Salvesta, et lisada triipkoode ja koguseühiku teisendusi</string>
   <string name="log_empty">Vigu pole logitud</string>
   <string name="log_report_crash">Kui rakendus jooksis kokku või midagi läks valesti, kopeeri logi ja saada see koos tagasisidega, et viga saaks parandada.</string>
@@ -985,6 +1042,7 @@
   <string name="booking_moved_to">Liigutatud kohta %1$s</string>
   <string name="booking_transferred">Viidud üle %1$s %2$s-st, %3$s-st %4$s-sse</string>
   <string name="booking_inventoried">%1$s kogus varudes on nüüd %2$s</string>
+  <string name="booking_stock_amount">Kogus varudes: %1$s</string>
   <string name="booking_undone">Tehing edukalt tühistatud</string>
   <string name="booking_due_earlier">See aegub varem kui juba laos olevad kaubad</string>
   <string name="booking_frozen">Sügavkülmutatud</string>
@@ -1010,6 +1068,8 @@
   <string name="shopping_mode_sync_interval">Sünkroonimise intervall sekundites</string>
   <string name="shopping_mode_keep_screen_on">Hoia ekraan sees</string>
   <string name="shopping_mode_keep_screen_on_hint">Poerežiimis</string>
+  <string name="shopping_mode_show_when_locked">Näita lukustuskuval</string>
+  <string name="shopping_mode_show_when_locked_hint">Avaneb lukust avamata, ülejäänud rakendus jääb lukku</string>
   <string name="shopping_mode_done_last">Näita ära märgitud tooteid allosas</string>
   <string name="shopping_list_add_missing">Lisa tooted, mis on alla määratud minimaalse varude koguse</string>
   <string name="shopping_list_add_overdue_expired">Lisa aegunud/riknenud tooted</string>
@@ -1466,6 +1526,8 @@
   <string name="behavior_date_order_automatic">Nagu keel (%1$s)</string>
   <string name="behavior_barcode_amount">Kasuta vöötkoodi loomisel kogust</string>
   <string name="behavior_barcode_amount_hint">Kui toode luuakse ostu käigus, kasutatakse vöötkoodi loomisel sisestatud kogust</string>
+  <string name="behavior_brand_in_name">Kaubamärk toote nimes</string>
+  <string name="behavior_brand_in_name_hint">Lisab andmebaasist täidetud toote nime ette kaubamärgi, nt „Barilla Spaghetti“</string>
   <string name="product_facts_look_up">Otsi vöötkoodi</string>
   <string name="product_facts_look_up_action">Otsi</string>
   <string name="product_facts_look_up_hint">Täidab vormi tooteandmebaasidest</string>
@@ -1639,4 +1701,5 @@
   <string name="notifications_shopping_hint">Grocy ei saa rakendust ise teavitada, seega otsib rakendus muudatusi regulaarselt. Teavitus võib võtta paar minutit.</string>
   <string name="notifications_shopping_added">Lisatud: %1$s</string>
   <string name="notifications_shopping_checked_off">Märgitud: %1$s</string>
+  <string name="settings_server_grocy_newer">Uuem kui Grocy versioonid, mida see rakendus tunneb. Kui miski ei tööta, anna sellest teada.</string>
 </resources>

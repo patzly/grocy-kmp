@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.login_error_addon_not_found
@@ -17,28 +18,43 @@ import com.patrickzedler.grocy.core.resources.login_error_ha_token_rejected
 import com.patrickzedler.grocy.core.resources.login_error_not_grocy
 import com.patrickzedler.grocy.core.resources.login_error_not_home_assistant
 import com.patrickzedler.grocy.core.resources.login_error_not_login_code
+import com.patrickzedler.grocy.core.resources.login_error_redirected
+import com.patrickzedler.grocy.core.resources.login_error_redirected_to
 import com.patrickzedler.grocy.core.resources.login_error_unauthorized
 import com.patrickzedler.grocy.core.resources.login_error_unknown
 import com.patrickzedler.grocy.core.resources.login_error_unreachable
+import com.patrickzedler.grocy.core.resources.login_error_unsupported_version
 import org.jetbrains.compose.resources.stringResource
 
-internal enum class LoginError {
-    Unreachable,
-    Unauthorized,
-    NotGrocyServer,
-    HomeAssistantTokenRejected,
-    AddonNotFound,
-    NotHomeAssistant,
+internal sealed interface LoginError {
+    data object Unreachable : LoginError
+
+    data object Unauthorized : LoginError
+
+    data object NotGrocyServer : LoginError
+
+    data object HomeAssistantTokenRejected : LoginError
+
+    data object AddonNotFound : LoginError
+
+    data object NotHomeAssistant : LoginError
 
     /** A scanned code that is no Grocy login code. */
-    NotLoginCode,
+    data object NotLoginCode : LoginError
 
     /** The QR code of a calendar link from the API key page, not of an API key. */
-    CalendarCode,
+    data object CalendarCode : LoginError
 
     /** The user did not trust the server's certificate. */
-    UntrustedCertificate,
-    Unknown,
+    data object UntrustedCertificate : LoginError
+
+    /** The server redirects to [serverUrl], the address to enter; null when it is unknown. */
+    data class Redirected(val serverUrl: String?) : LoginError
+
+    /** The server runs Grocy [version], older than [GrocyVersions.MINIMUM]. */
+    data class UnsupportedVersion(val version: String) : LoginError
+
+    data object Unknown : LoginError
 }
 
 internal fun Throwable.toLoginError(): LoginError =
@@ -52,12 +68,19 @@ internal fun Throwable.toLoginError(): LoginError =
         is GrocyApiException.AddonNotFound -> LoginError.AddonNotFound
         is GrocyApiException.NotHomeAssistant -> LoginError.NotHomeAssistant
         is GrocyApiException.UntrustedCertificate -> LoginError.UntrustedCertificate
+        is GrocyApiException.Redirected -> LoginError.Redirected(serverUrl)
+        is GrocyApiException.UnsupportedVersion -> LoginError.UnsupportedVersion(version)
         else -> LoginError.Unknown
     }
 
 @Composable
-internal fun LoginError.message(): String =
-    stringResource(
+internal fun LoginError.message(): String = when (this) {
+    is LoginError.Redirected if serverUrl != null ->
+        stringResource(Res.string.login_error_redirected_to, serverUrl)
+    is LoginError.Redirected -> stringResource(Res.string.login_error_redirected)
+    is LoginError.UnsupportedVersion ->
+        stringResource(Res.string.login_error_unsupported_version, version, GrocyVersions.MINIMUM)
+    else -> stringResource(
         when (this) {
             LoginError.Unreachable -> Res.string.login_error_unreachable
             LoginError.UntrustedCertificate -> Res.string.login_error_certificate
@@ -68,9 +91,10 @@ internal fun LoginError.message(): String =
             LoginError.NotHomeAssistant -> Res.string.login_error_not_home_assistant
             LoginError.NotLoginCode -> Res.string.login_error_not_login_code
             LoginError.CalendarCode -> Res.string.login_error_calendar_code
-            LoginError.Unknown -> Res.string.login_error_unknown
+            else -> Res.string.login_error_unknown
         },
     )
+}
 
 /** The error as segmented item, the last one of the group it belongs to. */
 @Composable

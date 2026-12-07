@@ -7,7 +7,7 @@ import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 
 /** The inputs of Grocy's conversion form. */
 internal data class ConversionFormValues(
@@ -44,7 +44,7 @@ internal fun ConversionFormValues.toConversion(id: Int, productId: Int?) = Quant
     id = id,
     fromQuId = requireNotNull(fromQuId),
     toQuId = requireNotNull(toQuId),
-    factor = requireNotNull(parseDecimal(factor)),
+    factor = requireNotNull(parseNumberInput(factor)),
     productId = productId,
 )
 

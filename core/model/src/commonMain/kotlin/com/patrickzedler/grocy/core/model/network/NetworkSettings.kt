@@ -1,19 +1,36 @@
 package com.patrickzedler.grocy.core.model.network
 
+import kotlinx.serialization.Serializable
+
+/** The protocol of the user's own proxy. */
+enum class ProxyType(val defaultPort: Int) {
+    HTTP(defaultPort = 8080),
+
+    /** SOCKS5, which resolves host names at the proxy. */
+    SOCKS(defaultPort = 1080),
+}
+
 /**
- * How the app's requests leave the device, kept on the device (Android only, browsers decide
- * this themselves): through Tor ([useTor], Orbot's SOCKS port), else through the HTTP proxy
- * [httpProxyHost]:[httpProxyPort] while [httpProxyEnabled], else as the system says. A process
- * keeps the settings it started with, so its connections never mix proxies.
+ * How the app's requests leave the device, kept on the device. The way out is Android only,
+ * browsers decide it themselves: through Tor ([useTor], Orbot's SOCKS port), else through the
+ * user's proxy [httpProxyHost]:[httpProxyPort] of [proxyType] while [httpProxyEnabled], else as
+ * the system says. A process keeps the way it started with, so its connections never mix
+ * proxies. [loadingTimeoutSeconds] applies everywhere and at once.
  */
+@Serializable
 data class NetworkSettings(
     val useTor: Boolean = false,
     val httpProxyEnabled: Boolean = false,
     val httpProxyHost: String = "",
     val httpProxyPort: Int = DEFAULT_HTTP_PROXY_PORT,
+    val proxyType: ProxyType = ProxyType.HTTP,
+    val loadingTimeoutSeconds: Int = DEFAULT_LOADING_TIMEOUT_SECONDS,
 ) {
     companion object {
         const val DEFAULT_HTTP_PROXY_PORT = 8080
+
+        /** How long a request may take before it fails, the app's fixed value before. */
+        const val DEFAULT_LOADING_TIMEOUT_SECONDS = 30
 
         /** Settings from their stored parts; missing or invalid values fall back to defaults. */
         fun of(
@@ -21,6 +38,8 @@ data class NetworkSettings(
             httpProxyEnabled: Boolean?,
             httpProxyHost: String?,
             httpProxyPort: Int?,
+            proxyType: String? = null,
+            loadingTimeoutSeconds: Int? = null,
         ): NetworkSettings {
             val default = NetworkSettings()
             return NetworkSettings(
@@ -29,10 +48,22 @@ data class NetworkSettings(
                 httpProxyHost = httpProxyHost?.takeIf(::isValidProxyHost) ?: default.httpProxyHost,
                 httpProxyPort = httpProxyPort?.takeIf(::isValidProxyPort)
                     ?: default.httpProxyPort,
+                proxyType = ProxyType.entries.firstOrNull { it.name == proxyType }
+                    ?: default.proxyType,
+                loadingTimeoutSeconds = loadingTimeoutSeconds?.takeIf(::isValidLoadingTimeout)
+                    ?: default.loadingTimeoutSeconds,
             )
         }
     }
 }
+
+/** Slow servers (a Raspberry Pi, Tor) need more, less than this fails on every hiccup. */
+const val MIN_LOADING_TIMEOUT_SECONDS = 5
+
+const val MAX_LOADING_TIMEOUT_SECONDS = 600
+
+fun isValidLoadingTimeout(seconds: Int): Boolean =
+    seconds in MIN_LOADING_TIMEOUT_SECONDS..MAX_LOADING_TIMEOUT_SECONDS
 
 /** Where a request goes. */
 sealed interface NetworkProxy {
@@ -48,19 +79,25 @@ sealed interface NetworkProxy {
 
     data class Http(val host: String, val port: Int) : NetworkProxy
 
-    /** An HTTP proxy is on without a valid host: nothing may go out without it. */
+    /** The user's SOCKS5 proxy, which also resolves the host names. */
+    data class Socks(val host: String, val port: Int) : NetworkProxy
+
+    /** The user's proxy is on without a valid host: nothing may go out without it. */
     data object Blocked : NetworkProxy
 }
 
 /**
- * Where requests go with [settings]: Tor before the HTTP proxy, an HTTP proxy without a valid host
+ * Where requests go with [settings]: Tor before the user's proxy, a proxy without a valid host
  * blocks them.
  */
 fun networkProxyOf(settings: NetworkSettings): NetworkProxy = when {
     settings.useTor -> NetworkProxy.Tor
     !settings.httpProxyEnabled -> NetworkProxy.System
     isValidProxyHost(settings.httpProxyHost) && isValidProxyPort(settings.httpProxyPort) ->
-        NetworkProxy.Http(settings.httpProxyHost, settings.httpProxyPort)
+        when (settings.proxyType) {
+            ProxyType.HTTP -> NetworkProxy.Http(settings.httpProxyHost, settings.httpProxyPort)
+            ProxyType.SOCKS -> NetworkProxy.Socks(settings.httpProxyHost, settings.httpProxyPort)
+        }
     else -> NetworkProxy.Blocked
 }
 

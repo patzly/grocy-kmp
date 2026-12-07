@@ -7,7 +7,7 @@ import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.stock.StockEntry
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatDecimal
-import com.patrickzedler.grocy.core.model.text.parseDecimal
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 
 /** The inputs of Grocy's "Edit stock entry" form. */
 internal data class StockEntryValues(
@@ -59,14 +59,14 @@ private fun dateError(text: String): FieldError? = when {
  */
 internal fun StockEntryValues.toEntry(original: StockEntry, config: ServerConfig) =
     original.copy(
-        amount = parseDecimal(amount) ?: original.amount,
+        amount = parseNumberInput(amount) ?: original.amount,
         purchasedDate = purchasedDate.trim(),
         bestBeforeDate = when {
             !config.stockBestBeforeDateTracking -> original.bestBeforeDate
             neverOverdue -> StockEntry.NEVER_OVERDUE
             else -> dueDate.trim()
         },
-        price = if (config.stockPriceTracking) parseDecimal(price) else original.price,
+        price = if (config.stockPriceTracking) parseNumberInput(price) else original.price,
         storeId = if (config.stockPriceTracking) storeId else original.storeId,
         locationId = if (config.stockLocationTracking) locationId else original.locationId,
         note = note.trim().ifEmpty { null },

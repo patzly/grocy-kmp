@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where the camera app writes a picture taken for a product or recipe (CameraCapture) -->
+<paths>
+  <cache-path name="pictures" path="pictures/" />
+</paths>

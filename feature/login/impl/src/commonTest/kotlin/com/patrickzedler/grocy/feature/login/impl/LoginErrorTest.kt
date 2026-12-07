@@ -35,6 +35,22 @@ class LoginErrorTest {
     }
 
     @Test
+    fun redirectNamesTheAddressToEnter() {
+        assertEquals(
+            LoginError.Redirected("https://grocy.example.com"),
+            GrocyApiException.Redirected("https://grocy.example.com").toLoginError(),
+        )
+    }
+
+    @Test
+    fun tooOldGrocyNamesItsVersion() {
+        assertEquals(
+            LoginError.UnsupportedVersion("3.3.2"),
+            GrocyApiException.UnsupportedVersion("3.3.2").toLoginError(),
+        )
+    }
+
+    @Test
     fun otherFailuresAreUnknown() {
         assertEquals(LoginError.Unknown, GrocyApiException.HttpError(500).toLoginError())
         assertEquals(LoginError.Unknown, IllegalStateException().toLoginError())

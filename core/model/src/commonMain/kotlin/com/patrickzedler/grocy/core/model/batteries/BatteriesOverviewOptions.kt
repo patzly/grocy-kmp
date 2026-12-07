@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.model.batteries
 
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import kotlinx.serialization.Serializable
 
 /** The columns of Grocy's batteries overview besides the battery, in its order. */
 enum class BatteriesOverviewField {
@@ -22,6 +23,7 @@ enum class BatteriesOverviewGrouping { NONE, USED_IN }
  * How the user set up the batteries overview, kept across app starts like Grocy keeps its table
  * options. The defaults are Grocy's: every column shown, not grouped, by next charge cycle.
  */
+@Serializable
 data class BatteriesOverviewOptions(
     val fields: Set<BatteriesOverviewField> = BatteriesOverviewField.entries.toSet(),
     val grouping: BatteriesOverviewGrouping = BatteriesOverviewGrouping.NONE,
