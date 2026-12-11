@@ -130,6 +130,8 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   use `SwipeActionBox` (Gmail's look, the action runs on letting go beyond the threshold, the
   item springs back); every swipe action must also be in the item's menu and its accessibility
   actions.
+- Warnings that must not be overlooked: `WarningItem(title, text, onClick)`, a group of its own,
+  icon and title in `error` on the item's surface (`DemoServerWarning` is one).
 - Changes made offline: `SyncIndicator(sync)` after a row's title (sending muted after 500 ms,
   failed in `error` at once, read as text) and `PendingChangesItem`, the entry to the page of
   pending changes, shown only while something waits or was not sent.

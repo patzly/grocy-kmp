@@ -30,14 +30,16 @@ import com.patrickzedler.grocy.core.scanner.BarcodeDecoderFactory
 import com.patrickzedler.grocy.core.scanner.TextRecognizerFactory
 import com.patrickzedler.grocy.core.ui.hasLocalNetworkPermission
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.withContext
 
 /**
- * [additionalBarcodeDecoders] and [additionalTextRecognizers] are engines an app module adds, e.g. ML Kit in
- * the Play app, which apps:shared must not depend on. [appUpdater] likewise replaces the GitHub updater it
- * gets, e.g. with Google Play's in-app updates.
+ * [additionalBarcodeDecoders] and [textRecognizer] are engines an app module adds, e.g. ML Kit in
+ * the Play app, which apps:shared must not depend on. [appUpdater] likewise replaces the GitHub
+ * updater it gets, e.g. with Google Play's in-app updates.
  */
 class AndroidPlatformDependencies(
     context: Context,
@@ -60,6 +62,11 @@ class AndroidPlatformDependencies(
     override val logReader: LogReader = LogcatReader()
 
     override val clientKeys: ClientKeySource = KeyChainClientKeys(appContext)
+
+    // The key chain answers over binder, and null without the permission to use the key
+    override val isClientKeyAvailable: (suspend (alias: String) -> Boolean)? = { alias ->
+        withContext(Dispatchers.IO) { clientKeys.privateKey(alias) != null }
+    }
 
     override val unlockChecker: UnlockChecker? =
         if (isPlayVariant) PackageManagerUnlockChecker(appContext) else null

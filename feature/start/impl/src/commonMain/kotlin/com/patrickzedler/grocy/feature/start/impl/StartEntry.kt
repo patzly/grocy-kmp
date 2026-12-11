@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.feature.start.impl
 
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
@@ -61,6 +62,13 @@ fun EntryProviderScope<NavKey>.startEntry(
         },
     ) {
         val server by dependencies.server.collectAsStateWithLifecycle()
+        val certificateCheck = dependencies.clientCertificateCheck
+        val isClientCertificateMissing by certificateCheck.missing.collectAsStateWithLifecycle()
+        // Also back from choosing the certificate anew, the same alias stores no change
+        LifecycleResumeEffect(certificateCheck) {
+            certificateCheck.recheck()
+            onPauseOrDispose {}
+        }
         val isBesideDetail = showsDetailBesideList()
         StartScreen(
             viewModel = viewModel {
@@ -85,6 +93,7 @@ fun EntryProviderScope<NavKey>.startEntry(
             // What is open beside the start screen belongs to the former session
             onSessionSwitched = { navigator.replaceAll(StartRoute) },
             isDemoServer = server?.isDemo == true,
+            isClientCertificateMissing = isClientCertificateMissing,
             isBesideDetail = isBesideDetail,
             // Also while a page opened from it lies on top, e.g. the stock overview's pages
             shownSection = navigator.routeAfter(StartRoute)?.let(::startSectionOf),
@@ -118,7 +127,8 @@ fun EntryProviderScope<NavKey>.startEntry(
             },
             // Grocy's sidebar entry of a userentity, a scene of its own like the other lists
             onUserentityClick = { name -> navigator.navigate(UserobjectsRoute(name)) },
-            onDemoWarningClick = {
+            // The client certificate is chosen there as well
+            onWarningClick = {
                 navigator.navigateAll(listOf(SettingsRoute, ServerSettingsRoute))
             },
             onAboutClick = { navigator.navigate(AboutRoute) },

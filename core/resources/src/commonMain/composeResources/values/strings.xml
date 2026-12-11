@@ -1695,6 +1695,8 @@
   <string name="certificates_client">Client certificate</string>
   <string name="certificates_client_none">Only needed if your server asks for one</string>
   <string name="certificates_client_remove">Stop using this certificate</string>
+  <string name="certificates_client_missing">Client certificate not available</string>
+  <string name="certificates_client_missing_description">Choose it again, for example after moving to a new device</string>
   <string name="certificates_trusted">Trusted server certificates</string>
   <string name="certificates_trusted_empty">Self-signed certificates you trust when connecting appear here</string>
   <string name="certificates_fingerprint" translatable="false">SHA-256: %1$s</string>

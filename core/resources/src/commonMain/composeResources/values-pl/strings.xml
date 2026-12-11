@@ -1791,6 +1791,8 @@
   <string name="certificates_client">Certyfikat klienta</string>
   <string name="certificates_client_none">Potrzebny tylko wtedy, gdy wymaga go serwer</string>
   <string name="certificates_client_remove">Przestań używać tego certyfikatu</string>
+  <string name="certificates_client_missing">Certyfikat klienta niedostępny</string>
+  <string name="certificates_client_missing_description">Wybierz go ponownie, na przykład po przejściu na nowe urządzenie</string>
   <string name="certificates_trusted">Zaufane certyfikaty serwerów</string>
   <string name="certificates_trusted_empty">Tutaj pojawią się certyfikaty z podpisem własnym, którym zaufasz podczas łączenia</string>
   <string name="certificates_valid_until">Ważny do %1$s</string>

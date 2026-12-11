@@ -1604,6 +1604,8 @@
   <string name="certificates_client">用戶端憑證</string>
   <string name="certificates_client_none">僅在伺服器要求時才需要</string>
   <string name="certificates_client_remove">停止使用此憑證</string>
+  <string name="certificates_client_missing">用戶端憑證無法使用</string>
+  <string name="certificates_client_missing_description">請重新選擇，例如在換用新裝置之後</string>
   <string name="certificates_trusted">受信任的伺服器憑證</string>
   <string name="certificates_trusted_empty">連線時信任的自簽憑證會顯示在這裡</string>
   <string name="certificates_valid_until">有效期限至 %1$s</string>

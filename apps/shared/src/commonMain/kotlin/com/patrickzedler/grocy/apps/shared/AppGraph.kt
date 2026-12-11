@@ -5,6 +5,7 @@ import com.patrickzedler.grocy.core.data.auth.ProxyLoginRenewal
 import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
 import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
 import com.patrickzedler.grocy.core.data.chores.ChoresRepository
+import com.patrickzedler.grocy.core.data.credentials.CredentialStore
 import com.patrickzedler.grocy.core.data.equipment.EquipmentRepository
 import com.patrickzedler.grocy.core.data.language.AppLanguageStore
 import com.patrickzedler.grocy.core.data.log.LogReader
@@ -28,6 +29,7 @@ import com.patrickzedler.grocy.core.data.settings.CertificateRepository
 import com.patrickzedler.grocy.core.data.settings.CertificateTrustGate
 import com.patrickzedler.grocy.core.data.settings.ChoresJournalOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ChoresOverviewOptionsRepository
+import com.patrickzedler.grocy.core.data.settings.ClientCertificateCheck
 import com.patrickzedler.grocy.core.data.settings.EquipmentOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.RecipesOptionsRepository
@@ -124,6 +126,10 @@ class AppGraph(
     /** The client certificate and the trusted servers, only where the app may decide them. */
     private val certificateRepository = CertificateRepository(platform.settingsStore, appScope)
 
+    /** Whether the chosen client certificate is missing here, e.g. after moving to a new phone. */
+    private val clientCertificateCheck =
+        ClientCertificateCheck(certificateRepository, platform.isClientKeyAvailable, appScope)
+
     /** How the user arranged the start screen, read at app start for its first frame. */
     private val startLayoutRepository = StartLayoutRepository(platform.settingsStore, appScope)
 
@@ -176,6 +182,10 @@ class AppGraph(
     /** The server logged in to, for the Play app, which hands it to a paired watch. */
     val connection: Flow<ServerConnection?>
         get() = platform.credentialStore.connection
+
+    /** Where the login is kept, for the Play app, which carries it to a new device. */
+    val credentialStore: CredentialStore
+        get() = platform.credentialStore
 
     internal val authRepository by lazy {
         AuthRepository(
@@ -599,6 +609,8 @@ class AppGraph(
             get() = serverRepository.server
         override val calendarOptions: CalendarOptionsRepository
             get() = calendarOptionsRepository
+        override val clientCertificateCheck: ClientCertificateCheck
+            get() = this@AppGraph.clientCertificateCheck
     }
 
     internal val masterDataDependencies: MasterDataDependencies = object : MasterDataDependencies {

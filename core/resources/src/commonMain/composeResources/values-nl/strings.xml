@@ -1667,6 +1667,8 @@
   <string name="certificates_client">Clientcertificaat</string>
   <string name="certificates_client_none">Alleen nodig als je server erom vraagt</string>
   <string name="certificates_client_remove">Dit certificaat niet meer gebruiken</string>
+  <string name="certificates_client_missing">Clientcertificaat niet beschikbaar</string>
+  <string name="certificates_client_missing_description">Kies het opnieuw, bijvoorbeeld na het overstappen naar een nieuw apparaat</string>
   <string name="certificates_trusted">Vertrouwde servercertificaten</string>
   <string name="certificates_trusted_empty">Zelfondertekende certificaten die je bij het verbinden vertrouwt, verschijnen hier</string>
   <string name="certificates_valid_until">Geldig tot %1$s</string>

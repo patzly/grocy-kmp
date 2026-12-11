@@ -1667,6 +1667,8 @@
   <string name="certificates_client">Kliendisertifikaat</string>
   <string name="certificates_client_none">Vajalik ainult siis, kui server seda nõuab</string>
   <string name="certificates_client_remove">Lõpeta selle sertifikaadi kasutamine</string>
+  <string name="certificates_client_missing">Kliendisertifikaat pole saadaval</string>
+  <string name="certificates_client_missing_description">Vali see uuesti, näiteks pärast uuele seadmele kolimist</string>
   <string name="certificates_trusted">Usaldatud serverisertifikaadid</string>
   <string name="certificates_trusted_empty">Siin kuvatakse iseallkirjastatud sertifikaadid, mida ühendumisel usaldad</string>
   <string name="certificates_valid_until">Kehtib kuni %1$s</string>

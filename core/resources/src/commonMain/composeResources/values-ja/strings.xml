@@ -1605,6 +1605,8 @@
   <string name="certificates_client">クライアント証明書</string>
   <string name="certificates_client_none">サーバーが要求する場合のみ必要です</string>
   <string name="certificates_client_remove">この証明書の使用をやめる</string>
+  <string name="certificates_client_missing">クライアント証明書を利用できません</string>
+  <string name="certificates_client_missing_description">新しいデバイスへの移行後などは、もう一度選択してください</string>
   <string name="certificates_trusted">信頼済みサーバー証明書</string>
   <string name="certificates_trusted_empty">接続時に信頼した自己署名証明書がここに表示されます</string>
   <string name="certificates_valid_until">有効期限: %1$s</string>

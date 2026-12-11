@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
+  <!-- Keystore encrypted, useless elsewhere; files/login_backup.bin carries the login instead -->
   <exclude domain="file" path="datastore/credentials.preferences_pb" />
   <!-- A copy of the server's data, downloaded again after a restore -->
   <exclude domain="database" path="grocy.db" />

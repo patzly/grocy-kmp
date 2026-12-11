@@ -40,6 +40,7 @@ import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingBulletList
+import com.patrickzedler.grocy.core.design.component.WarningItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
@@ -59,6 +60,8 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.app_name
 import com.patrickzedler.grocy.core.resources.calendar_events_today
 import com.patrickzedler.grocy.core.resources.calendar_nothing_today
+import com.patrickzedler.grocy.core.resources.certificates_client_missing
+import com.patrickzedler.grocy.core.resources.certificates_client_missing_description
 import com.patrickzedler.grocy.core.resources.equipment_count
 import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
 import com.patrickzedler.grocy.core.resources.masterdata_batteries_count
@@ -119,10 +122,11 @@ internal fun availableSections(config: ServerConfig?): List<StartSection> =
 
 /**
  * The first screen after login; grows with the app's sections (stock overview, shopping list,
- * recipes, chores and master data so far), the settings are the first item of its app menu. On Grocy's
- * public demo ([isDemoServer]) its warning comes first and opens the server settings. Beside the
- * sections' pages ([isBesideDetail]) it is the start [ScreenPane.List] of the layout and its
- * sections a single choice marking the [shownSection]; the settings, the shopping list and the
+ * recipes, chores and master data so far), the settings are the first item of its app menu. On
+ * Grocy's public demo ([isDemoServer]) its warning comes first and opens the server settings, as
+ * does the one of a client certificate missing on this device ([isClientCertificateMissing]).
+ * Beside the sections' pages ([isBesideDetail]) it is the start [ScreenPane.List] of the layout and
+ * its sections a single choice marking the [shownSection]; the settings, the shopping list and the
  * recipes (list-detail scenes of their own) open as screens of their own.
  */
 @Composable
@@ -131,11 +135,12 @@ internal fun StartScreen(
     sessionsViewModel: SessionsViewModel,
     onSessionSwitched: () -> Unit,
     isDemoServer: Boolean,
+    isClientCertificateMissing: Boolean,
     isBesideDetail: Boolean,
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
     onSettingsClick: () -> Unit,
-    onDemoWarningClick: () -> Unit,
+    onWarningClick: () -> Unit,
     onStockActionClick: (StockAction) -> Unit,
     onShoppingListAddClick: (listId: Int?) -> Unit,
     onShoppingModeClick: () -> Unit,
@@ -208,6 +213,7 @@ internal fun StartScreen(
         groups = layout?.groups(config).orEmpty(),
         stockActions = StockAction.entries.filter { config?.let(it.isAvailable) != false },
         isDemoServer = isDemoServer,
+        isClientCertificateMissing = isClientCertificateMissing,
         pending = pending,
         onPendingClick = onPendingClick,
         state = state,
@@ -217,7 +223,7 @@ internal fun StartScreen(
         isBesideDetail = isBesideDetail,
         shownSection = shownSection,
         onSectionClick = onSectionClick,
-        onDemoWarningClick = onDemoWarningClick,
+        onWarningClick = onWarningClick,
         onStockActionClick = onStockActionClick,
         onShoppingListAddClick = { onShoppingListAddClick(viewModel.quickAddListId()) },
         onShoppingModeClick = onShoppingModeClick,
@@ -248,6 +254,7 @@ private fun StartContent(
     groups: List<List<StartSection>>,
     stockActions: List<StockAction>,
     isDemoServer: Boolean,
+    isClientCertificateMissing: Boolean,
     pending: PendingOverview,
     onPendingClick: () -> Unit,
     state: StartUiState?,
@@ -257,7 +264,7 @@ private fun StartContent(
     isBesideDetail: Boolean,
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
-    onDemoWarningClick: () -> Unit,
+    onWarningClick: () -> Unit,
     onStockActionClick: (StockAction) -> Unit,
     onShoppingListAddClick: () -> Unit,
     onShoppingModeClick: () -> Unit,
@@ -283,7 +290,17 @@ private fun StartContent(
         // Above everything, the server settings it opens tell more and switch the demo
         if (isDemoServer) {
             segmentedGroup(key = "demo") {
-                DemoServerWarning(onClick = onDemoWarningClick)
+                DemoServerWarning(onClick = onWarningClick)
+            }
+        }
+        // The server refuses the requests without it, so this comes first too
+        if (isClientCertificateMissing) {
+            segmentedGroup(key = "client_certificate") {
+                WarningItem(
+                    title = stringResource(Res.string.certificates_client_missing),
+                    text = stringResource(Res.string.certificates_client_missing_description),
+                    onClick = onWarningClick,
+                )
             }
         }
         // Only while something waits to be sent or was not sent, like a mail app's outbox
@@ -856,6 +873,7 @@ private fun StartScreenPreview() {
             groups = StartLayout.Default.groups(null),
             stockActions = StockAction.entries,
             isDemoServer = true,
+            isClientCertificateMissing = true,
             pending = PendingOverview(),
             onPendingClick = {},
             state = null,
@@ -865,7 +883,7 @@ private fun StartScreenPreview() {
             isBesideDetail = false,
             shownSection = null,
             onSectionClick = {},
-            onDemoWarningClick = {},
+            onWarningClick = {},
             onStockActionClick = {},
             onShoppingListAddClick = {},
             onShoppingModeClick = {},

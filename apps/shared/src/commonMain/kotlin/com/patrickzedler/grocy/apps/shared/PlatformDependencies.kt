@@ -50,6 +50,10 @@ interface PlatformDependencies {
     /** The keys of client certificates, null where the browser handles those itself. */
     val clientKeys: ClientKeySource?
 
+    /** Whether this app may use the client certificate of an alias; null where browsers decide. */
+    val isClientKeyAvailable: (suspend (alias: String) -> Boolean)?
+        get() = null
+
     /** Reads printed due dates, null where the platform has no engine (only ML Kit for now). */
     val textRecognizer: TextRecognizerFactory?
 

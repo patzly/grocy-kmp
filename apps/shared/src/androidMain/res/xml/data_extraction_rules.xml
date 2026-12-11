@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     The login is encrypted with a key that never leaves the Android Keystore,
-    so a restored copy could not be decrypted anyway. The database is a copy of the
-    server's data, downloaded again after a restore. Whether Android asked for the local
-    network belongs to the device.
+    so a restored copy could not be decrypted anyway. The Play app backs it up a second time
+    in files/login_backup.bin, which goes along: it is encrypted with a secret only Google Play
+    services carry to the new device, end-to-end encrypted, for this app alone (LoginBackup).
+    The database is a copy of the server's data, downloaded again after a restore. Whether
+    Android asked for the local network belongs to the device.
 -->
 <data-extraction-rules>
   <cloud-backup>

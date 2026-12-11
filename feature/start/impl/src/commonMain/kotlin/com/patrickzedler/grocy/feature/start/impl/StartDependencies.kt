@@ -10,6 +10,7 @@ import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.server.ServerState
 import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
+import com.patrickzedler.grocy.core.data.settings.ClientCertificateCheck
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
@@ -46,4 +47,7 @@ interface StartDependencies {
 
     /** The calendar's view chosen last, which decides where the calendar opens. */
     val calendarOptions: CalendarOptionsRepository
+
+    /** Whether the chosen client certificate is missing here, for its warning. */
+    val clientCertificateCheck: ClientCertificateCheck
 }

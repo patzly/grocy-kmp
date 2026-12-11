@@ -1790,6 +1790,8 @@
   <string name="certificates_client">Клієнтський сертифікат</string>
   <string name="certificates_client_none">Потрібен, лише якщо його вимагає сервер</string>
   <string name="certificates_client_remove">Більше не використовувати цей сертифікат</string>
+  <string name="certificates_client_missing">Клієнтський сертифікат недоступний</string>
+  <string name="certificates_client_missing_description">Виберіть його знову, наприклад після переходу на новий пристрій</string>
   <string name="certificates_trusted">Довірені сертифікати серверів</string>
   <string name="certificates_trusted_empty">Тут з’являться самопідписані сертифікати, яким ви довірилися під час підключення</string>
   <string name="certificates_valid_until">Дійсний до %1$s</string>

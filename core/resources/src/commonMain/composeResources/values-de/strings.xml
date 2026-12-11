@@ -1667,6 +1667,8 @@
   <string name="certificates_client">Client-Zertifikat</string>
   <string name="certificates_client_none">Nur nötig, wenn dein Server eines verlangt</string>
   <string name="certificates_client_remove">Dieses Zertifikat nicht mehr verwenden</string>
+  <string name="certificates_client_missing">Client-Zertifikat nicht verfügbar</string>
+  <string name="certificates_client_missing_description">Wähle es erneut aus, zum Beispiel nach dem Umzug auf ein neues Gerät</string>
   <string name="certificates_trusted">Vertrauenswürdige Server-Zertifikate</string>
   <string name="certificates_trusted_empty">Selbstsignierte Zertifikate, denen du beim Verbinden vertraust, erscheinen hier</string>
   <string name="certificates_valid_until">Gültig bis %1$s</string>

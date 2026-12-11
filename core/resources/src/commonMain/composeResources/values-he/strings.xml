@@ -1729,6 +1729,8 @@
   <string name="certificates_client">אישור לקוח</string>
   <string name="certificates_client_none">נדרש רק אם השרת מבקש אישור כזה</string>
   <string name="certificates_client_remove">הפסקת השימוש באישור זה</string>
+  <string name="certificates_client_missing">אישור הלקוח אינו זמין</string>
+  <string name="certificates_client_missing_description">יש לבחור אותו שוב, למשל לאחר מעבר למכשיר חדש</string>
   <string name="certificates_trusted">אישורי שרת מהימנים</string>
   <string name="certificates_trusted_empty">אישורים בחתימה עצמית שסומכים עליהם בעת ההתחברות יופיעו כאן</string>
   <string name="certificates_valid_until">בתוקף עד %1$s</string>

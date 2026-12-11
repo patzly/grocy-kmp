@@ -1729,6 +1729,8 @@
   <string name="certificates_client">Certificado de cliente</string>
   <string name="certificates_client_none">Só é necessário se o servidor o solicitar</string>
   <string name="certificates_client_remove">Deixar de usar este certificado</string>
+  <string name="certificates_client_missing">Certificado de cliente indisponível</string>
+  <string name="certificates_client_missing_description">Escolha-o novamente, por exemplo, depois de mudar para um novo dispositivo</string>
   <string name="certificates_trusted">Certificados de servidor fidedignos</string>
   <string name="certificates_trusted_empty">Os certificados autoassinados em que confiar ao ligar aparecem aqui</string>
   <string name="certificates_valid_until">Válido até %1$s</string>

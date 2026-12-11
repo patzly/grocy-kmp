@@ -1729,6 +1729,8 @@
   <string name="certificates_client">Certificat de client</string>
   <string name="certificates_client_none">Només cal si el servidor en demana un</string>
   <string name="certificates_client_remove">Deixa d’utilitzar aquest certificat</string>
+  <string name="certificates_client_missing">Certificat de client no disponible</string>
+  <string name="certificates_client_missing_description">Torneu-lo a triar, per exemple després de passar a un dispositiu nou</string>
   <string name="certificates_trusted">Certificats de servidor de confiança</string>
   <string name="certificates_trusted_empty">Aquí apareixen els certificats autosignats en què confieu en connectar-vos</string>
   <string name="certificates_valid_until">Vàlid fins al %1$s</string>

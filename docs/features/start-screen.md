@@ -6,7 +6,10 @@ Current state: login (demo server, QR code of Grocy's API key page, manual Grocy
 Home Assistant ingress on Android), the reusable barcode scanner (`core:scanner`), update checks
 on every platform, the start screen (on Grocy's public demo first its warning as a group of its
 own, `DemoServerWarning` of `core:design` like the server settings show it, a tap opens them
-through the settings categories; then sections grouped by `StartGroup`: the stock overview (only
+through the settings categories; just as a group of its own the warning that the chosen client
+certificate is missing on this device, e.g. after moving to a new phone (`ClientCertificateCheck`
+of `core:data`, checked again whenever the screen resumes, the same alias chosen anew stores no
+change; `WarningItem`), a tap opens the server settings where it is chosen; then sections grouped by `StartGroup`: the stock overview (only
 with the stock feature, `StartSection.isAvailable`) and the shopping list (also with the
 shopping list feature) as one group, then the recipes (with the recipes feature, a group of
 their own like Grocy's menu; how many and how many the stock covers, see `recipes.md`) and in

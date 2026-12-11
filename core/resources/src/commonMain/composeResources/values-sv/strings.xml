@@ -1666,6 +1666,8 @@
   <string name="certificates_client">Klientcertifikat</string>
   <string name="certificates_client_none">Behövs bara om din server kräver ett</string>
   <string name="certificates_client_remove">Sluta använda det här certifikatet</string>
+  <string name="certificates_client_missing">Klientcertifikatet är inte tillgängligt</string>
+  <string name="certificates_client_missing_description">Välj det igen, till exempel efter att du har bytt till en ny enhet</string>
   <string name="certificates_trusted">Betrodda servercertifikat</string>
   <string name="certificates_trusted_empty">Självsignerade certifikat som du litar på vid anslutning visas här</string>
   <string name="certificates_valid_until">Giltigt till %1$s</string>

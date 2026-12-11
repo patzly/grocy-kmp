@@ -1795,6 +1795,8 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="certificates_client">Klientský certifikát</string>
   <string name="certificates_client_none">Potřebný jen tehdy, když ho server vyžaduje</string>
   <string name="certificates_client_remove">Přestat používat tento certifikát</string>
+  <string name="certificates_client_missing">Klientský certifikát není k dispozici</string>
+  <string name="certificates_client_missing_description">Vyberte ho znovu, například po přechodu na nové zařízení</string>
   <string name="certificates_trusted">Důvěryhodné certifikáty serverů</string>
   <string name="certificates_trusted_empty">Zde se zobrazí certifikáty podepsané svým držitelem, kterým při připojení důvěřujete</string>
   <string name="certificates_valid_until">Platný do %1$s</string>

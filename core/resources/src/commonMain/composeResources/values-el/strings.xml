@@ -1667,6 +1667,8 @@
   <string name="certificates_client">Πιστοποιητικό πελάτη</string>
   <string name="certificates_client_none">Χρειάζεται μόνο αν το ζητά ο διακομιστής σας</string>
   <string name="certificates_client_remove">Διακοπή χρήσης αυτού του πιστοποιητικού</string>
+  <string name="certificates_client_missing">Το πιστοποιητικό πελάτη δεν είναι διαθέσιμο</string>
+  <string name="certificates_client_missing_description">Επιλέξτε το ξανά, για παράδειγμα μετά τη μετάβαση σε νέα συσκευή</string>
   <string name="certificates_trusted">Αξιόπιστα πιστοποιητικά διακομιστών</string>
   <string name="certificates_trusted_empty">Εδώ εμφανίζονται τα αυτο-υπογεγραμμένα πιστοποιητικά που εμπιστεύεστε κατά τη σύνδεση</string>
   <string name="certificates_valid_until">Ισχύει έως %1$s</string>

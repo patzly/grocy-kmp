@@ -5,6 +5,11 @@ import com.patrickzedler.grocy.apps.shared.AndroidPlatformDependencies
 import com.patrickzedler.grocy.apps.shared.AppGraph
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
 import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.restore.credentials.AesGcmLoginBackupCrypto
+import com.patrickzedler.grocy.core.restore.credentials.CredentialManagerRestoreKey
+import com.patrickzedler.grocy.core.restore.credentials.FileLoginBackupStorage
+import com.patrickzedler.grocy.core.restore.credentials.LoginBackup
+import com.patrickzedler.grocy.core.restore.credentials.LoginBackupOwner
 import com.patrickzedler.grocy.core.scanner.mlkit.MlKitBarcodeDecoderFactory
 import com.patrickzedler.grocy.core.scanner.mlkit.MlKitTextRecognizerFactory
 import com.patrickzedler.grocy.core.update.play.PlayAppUpdater
@@ -14,7 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
-class PlayApplication : Application(), AppGraphOwner {
+class PlayApplication : Application(), AppGraphOwner, LoginBackupOwner {
 
     // The Play update screen starts from the activity in front
     private val activityTracker = ResumedActivityTracker()
@@ -41,6 +46,16 @@ class PlayApplication : Application(), AppGraphOwner {
         )
     }
 
+    // The backup agent restores with it too, so it exists once per process
+    override val loginBackup: LoginBackup by lazy {
+        LoginBackup(
+            credentialStore = graph.credentialStore,
+            restoreKey = CredentialManagerRestoreKey(this),
+            storage = FileLoginBackupStorage(this),
+            crypto = AesGcmLoginBackupCrypto,
+        )
+    }
+
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(activityTracker)
@@ -51,5 +66,7 @@ class PlayApplication : Application(), AppGraphOwner {
             trustedCertificates = graph.trustedCertificates,
             scope = publisherScope,
         ).start()
+        // Zero tap: a new device restored from a backup of this one is logged in too
+        loginBackup.start(publisherScope)
     }
 }

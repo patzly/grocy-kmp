@@ -1791,6 +1791,8 @@
   <string name="certificates_client">Клиентский сертификат</string>
   <string name="certificates_client_none">Нужен, только если его запрашивает сервер</string>
   <string name="certificates_client_remove">Больше не использовать этот сертификат</string>
+  <string name="certificates_client_missing">Клиентский сертификат недоступен</string>
+  <string name="certificates_client_missing_description">Выберите его снова, например после перехода на новое устройство</string>
   <string name="certificates_trusted">Доверенные сертификаты серверов</string>
   <string name="certificates_trusted_empty">Здесь появятся самоподписанные сертификаты, которым вы доверились при подключении</string>
   <string name="certificates_valid_until">Действителен до %1$s</string>

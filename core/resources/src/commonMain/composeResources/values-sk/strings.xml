@@ -1791,6 +1791,8 @@
   <string name="certificates_client">Klientsky certifikát</string>
   <string name="certificates_client_none">Potrebný len vtedy, keď ho server vyžaduje</string>
   <string name="certificates_client_remove">Prestať používať tento certifikát</string>
+  <string name="certificates_client_missing">Klientsky certifikát nie je k dispozícii</string>
+  <string name="certificates_client_missing_description">Vyberte ho znova, napríklad po prechode na nové zariadenie</string>
   <string name="certificates_trusted">Dôveryhodné certifikáty serverov</string>
   <string name="certificates_trusted_empty">Tu sa zobrazia certifikáty podpísané vlastníkom, ktorým pri pripojení dôverujete</string>
   <string name="certificates_valid_until">Platný do %1$s</string>

@@ -89,6 +89,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Wear OS app with the shopping list, chores, tasks, due products, meal plan with recipes and batteries, with widgets and watch face complications
 * Web app that works like the Android app
 * Several accounts and servers, quick switching between them
+* Still logged in after moving to a new phone with Android's backup (Google Play version)
 * Backup of the settings as a file, also between Android and the web app
 * Layouts for phones, foldables, tablets and desktops
 * Dark mode and dynamic color support

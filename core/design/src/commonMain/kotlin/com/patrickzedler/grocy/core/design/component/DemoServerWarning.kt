@@ -21,14 +21,32 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The warning that the app is logged in to Grocy's public demo: everything entered there is
- * public until the daily reset. A group of its own with its icon and title in the error color,
- * so it cannot be overlooked or taken for a setting; on the item's surface, since an error
- * container stands out too little from the background around it. With [onClick] it leads
- * somewhere, e.g. the server settings.
+ * public until the daily reset. With [onClick] it leads somewhere, e.g. the server settings.
+ */
+@Composable
+fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+    WarningItem(
+        title = stringResource(Res.string.settings_server_demo),
+        text = stringResource(Res.string.settings_server_demo_warning),
+        modifier = modifier,
+        onClick = onClick,
+    )
+}
+
+/**
+ * A warning the user must not overlook, e.g. [DemoServerWarning]. A group of its own with its
+ * icon and [title] in the error color, so it cannot be taken for a setting; on the item's
+ * surface, since an error container stands out too little from the background around it. With
+ * [onClick] it leads to where the user deals with it.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+fun WarningItem(
+    title: String,
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
     val error = MaterialTheme.colorScheme.error
     val shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1)
     val colors = ListItemDefaults.segmentedColors(
@@ -40,12 +58,9 @@ fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = nu
             Icon(painterResource(Res.drawable.ic_rounded_warning), contentDescription = null)
         }
     }
-    val supporting = @Composable { Text(stringResource(Res.string.settings_server_demo_warning)) }
-    val title = @Composable {
-        Text(
-            text = stringResource(Res.string.settings_server_demo),
-            style = MaterialTheme.typography.bodyLargeEmphasized,
-        )
+    val supporting = @Composable { Text(text) }
+    val titleContent = @Composable {
+        Text(text = title, style = MaterialTheme.typography.bodyLargeEmphasized)
     }
 
     if (onClick != null) {
@@ -61,7 +76,7 @@ fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = nu
             verticalAlignment = Alignment.CenterVertically,
             leadingContent = leading,
             supportingContent = supporting,
-            content = title,
+            content = titleContent,
         )
     } else {
         ListItem(
@@ -70,7 +85,7 @@ fun DemoServerWarning(modifier: Modifier = Modifier, onClick: (() -> Unit)? = nu
             supportingContent = supporting,
             shapes = shapes,
             colors = colors,
-            content = title,
+            content = titleContent,
         )
     }
 }

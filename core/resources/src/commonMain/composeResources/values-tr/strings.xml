@@ -1666,6 +1666,8 @@
   <string name="certificates_client">İstemci sertifikası</string>
   <string name="certificates_client_none">Yalnızca sunucunuz isterse gereklidir</string>
   <string name="certificates_client_remove">Bu sertifikayı kullanmayı bırak</string>
+  <string name="certificates_client_missing">İstemci sertifikası kullanılamıyor</string>
+  <string name="certificates_client_missing_description">Örneğin yeni bir cihaza geçtikten sonra yeniden seçin</string>
   <string name="certificates_trusted">Güvenilen sunucu sertifikaları</string>
   <string name="certificates_trusted_empty">Bağlanırken güvendiğiniz kendinden imzalı sertifikalar burada görünür</string>
   <string name="certificates_valid_until">Geçerlilik sonu: %1$s</string>

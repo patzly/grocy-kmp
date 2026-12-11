@@ -5,7 +5,7 @@ management server. It is a full rewrite of the old Grocy Android app in Kotlin M
 Compose Multiplatform. Targets: Android (phone, Wear OS) and Web (Kotlin/Wasm). No iOS or desktop.
 
 Current state: login (demo, QR code, manual, Home Assistant ingress, headers and a browser login for
-an auth proxy on Android), the barcode
+an auth proxy on Android; restored on a new device in the Play app), the barcode
 scanner, scanning printed due dates (Play app), update checks, the start screen, About, the settings (General, Server, Grocy settings,
 Network with the loading timeout, Tor, HTTP and SOCKS5 proxy and the local network permission on
 Android, Behavior, Scanner, backup, reset),
@@ -68,7 +68,8 @@ tasks need.
 - `docs/architecture/network.md`: HTTP client, error mapping, API key placement, Home Assistant
   ingress, proxy and Tor, the local network permission.
 - `docs/architecture/database.md`: repositories, refresh, schema history, the web worker database.
-- `docs/architecture/storage-and-variants.md`: credential and settings stores, FOSS vs Play.
+- `docs/architecture/storage-and-variants.md`: credential and settings stores, the login on a new
+  device, FOSS vs Play.
 - `docs/architecture/updates.md`: update checks per platform, the web service worker.
 - `docs/architecture/scanner.md`: barcode scanner engines, camera and permissions, scanning
   printed due dates.
@@ -263,6 +264,8 @@ core/
   scanner/       BarcodeScanner composable, BarcodeDecoder interface, ZXing on Android + Web
   scanner-mlkit/ ML Kit implementation of BarcodeDecoder, closed source, only for android-play
   update-play/   Google Play in-app updates (PlayAppUpdater), closed source, only for android-play
+  restore-credentials/ the login on a new device (LoginBackup, Credential Manager's restore key,
+                 backup agent), closed source, only for android-play
   wear/          the watch's logic (start page, areas, widgets, complications, ViewModels) and its
                  login sync (Wearable Data Layer, closed source), only for android-play and
                  apps:wear

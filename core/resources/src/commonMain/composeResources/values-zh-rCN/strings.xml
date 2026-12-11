@@ -1604,6 +1604,8 @@
   <string name="certificates_client">客户端证书</string>
   <string name="certificates_client_none">仅在服务器要求时才需要</string>
   <string name="certificates_client_remove">停止使用此证书</string>
+  <string name="certificates_client_missing">客户端证书不可用</string>
+  <string name="certificates_client_missing_description">请重新选择，例如在换用新设备之后</string>
   <string name="certificates_trusted">受信任的服务器证书</string>
   <string name="certificates_trusted_empty">连接时信任的自签名证书会显示在这里</string>
   <string name="certificates_valid_until">有效期至 %1$s</string>

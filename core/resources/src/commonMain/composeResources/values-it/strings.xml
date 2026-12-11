@@ -1729,6 +1729,8 @@
   <string name="certificates_client">Certificato client</string>
   <string name="certificates_client_none">Necessario solo se il server lo richiede</string>
   <string name="certificates_client_remove">Non usare più questo certificato</string>
+  <string name="certificates_client_missing">Certificato client non disponibile</string>
+  <string name="certificates_client_missing_description">Sceglilo di nuovo, ad esempio dopo il passaggio a un nuovo dispositivo</string>
   <string name="certificates_trusted">Certificati server attendibili</string>
   <string name="certificates_trusted_empty">Qui compaiono i certificati autofirmati che consideri attendibili durante la connessione</string>
   <string name="certificates_valid_until">Valido fino al %1$s</string>
