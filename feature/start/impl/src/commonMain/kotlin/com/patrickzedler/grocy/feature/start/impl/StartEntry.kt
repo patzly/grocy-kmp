@@ -123,6 +123,7 @@ fun EntryProviderScope<NavKey>.startEntry(
             },
             onAboutClick = { navigator.navigate(AboutRoute) },
             onPendingClick = { navigator.navigate(PendingRoute) },
+            onAppBarLongClick = dependencies.onAppBarLongClick,
         )
     }
 }

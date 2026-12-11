@@ -9,6 +9,10 @@ dependencies {
     implementation(projects.core.updatePlay)
     implementation(projects.core.wear)
     implementation(libs.play.services.wearable)
+    // Temporary experiment with Restore Credentials, only in debug builds
+    debugImplementation(libs.androidx.credentials)
+    debugImplementation(libs.androidx.credentials.play.services.auth)
+    debugImplementation(libs.kotlinx.coroutines.core)
 }
 
 // ML Kit creates its registrars by reflection; R8 removing their constructors only crashes at

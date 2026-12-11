@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.apps.android.play
 
 import android.app.Application
+import android.content.Intent
 import com.patrickzedler.grocy.apps.shared.AndroidPlatformDependencies
 import com.patrickzedler.grocy.apps.shared.AppGraph
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
@@ -37,8 +38,17 @@ class PlayApplication : Application(), AppGraphOwner {
                         fallback = gitHubUpdater,
                     )
                 },
+                developerTool = developerTool(),
             ),
         )
+    }
+
+    // Only debug builds have the activity, so released apps get no tool
+    private fun developerTool(): (() -> Unit)? {
+        val intent = Intent().setClassName(this, DEVELOPER_TOOL)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (intent.resolveActivity(packageManager) == null) return null
+        return { startActivity(intent) }
     }
 
     override fun onCreate() {
@@ -51,5 +61,10 @@ class PlayApplication : Application(), AppGraphOwner {
             trustedCertificates = graph.trustedCertificates,
             scope = publisherScope,
         ).start()
+    }
+
+    private companion object {
+        const val DEVELOPER_TOOL =
+            "com.patrickzedler.grocy.apps.android.play.spike.RestoreSpikeActivity"
     }
 }

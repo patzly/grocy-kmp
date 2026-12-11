@@ -146,6 +146,7 @@ internal fun StartScreen(
     onAboutClick: () -> Unit,
     onPendingClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onAppBarLongClick: (() -> Unit)? = null,
 ) {
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
     val pending by viewModel.pending.collectAsStateWithLifecycle()
@@ -227,6 +228,7 @@ internal fun StartScreen(
         onUserentityClick = onUserentityClick,
         menuItems = appMenu.items,
         modifier = modifier,
+        onAppBarLongClick = onAppBarLongClick,
         logo = {
             // The session being opened already, so a further swipe goes on from it
             val shown = sessionsViewModel.switching ?: sessions.firstOrNull()
@@ -267,6 +269,7 @@ private fun StartContent(
     onUserentityClick: (name: String) -> Unit,
     menuItems: List<AppBarMenuItem>,
     modifier: Modifier = Modifier,
+    onAppBarLongClick: (() -> Unit)? = null,
     logo: @Composable () -> Unit = { AppBarLogo() },
 ) {
     SegmentedListScreen(
@@ -279,6 +282,7 @@ private fun StartContent(
         snackbarHostState = snackbarHostState,
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
+        onAppBarLongClick = onAppBarLongClick,
     ) {
         // Above everything, the server settings it opens tell more and switch the demo
         if (isDemoServer) {
