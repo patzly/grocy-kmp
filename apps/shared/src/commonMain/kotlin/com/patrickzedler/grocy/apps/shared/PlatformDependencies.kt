@@ -104,8 +104,4 @@ interface PlatformDependencies {
 
     /** Asks Orbot to start Tor for this process's requests; only Android can use Tor. */
     fun requestTorStart() = Unit
-
-    /** A developer tool the start screen's app bar opens on a long press, none in released apps. */
-    val developerTool: (() -> Unit)?
-        get() = null
 }

@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.core.design.component
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,7 +59,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -113,8 +111,6 @@ import org.jetbrains.compose.resources.stringResource
  * [body] replaces the list for screens that lay out and scroll themselves, e.g. parts that stay
  * while others scroll or page sideways; it gets the bar's height and the padding a list would
  * have ([ScreenBodyPadding]).
- * [onAppBarLongClick] runs on a long press on the bar outside its buttons; it has no semantics,
- * so it is for developer tools only, never for something a user needs.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -138,7 +134,6 @@ fun SegmentedListScreen(
     secondListState: LazyListState = rememberLazyListState(),
     secondContent: (LazyListScope.() -> Unit)? = null,
     body: (@Composable (ScreenBodyPadding) -> Unit)? = null,
-    onAppBarLongClick: (() -> Unit)? = null,
     content: LazyListScope.() -> Unit = {},
 ) {
     val shownPane = shownPane(pane, LocalShowsPanes.current)
@@ -303,14 +298,6 @@ fun SegmentedListScreen(
                 containerColor = containerColor,
                 scrolledContainerColor = scrolledContainerColor,
             )
-            // Only where the bar's buttons leave the press to it
-            val barModifier = if (onAppBarLongClick != null) {
-                Modifier.pointerInput(onAppBarLongClick) {
-                    detectTapGestures(onLongPress = { onAppBarLongClick() })
-                }
-            } else {
-                Modifier
-            }
             if (isSmallBar && subtitleContent != null) {
                 TopAppBar(
                     title = titleContent,
@@ -320,7 +307,6 @@ fun SegmentedListScreen(
                     titleHorizontalAlignment = Alignment.CenterHorizontally,
                     colors = colors,
                     scrollBehavior = scrollBehavior,
-                    modifier = barModifier,
                 )
             } else if (isSmallBar) {
                 CenterAlignedTopAppBar(
@@ -329,7 +315,6 @@ fun SegmentedListScreen(
                     actions = allActions,
                     colors = colors,
                     scrollBehavior = scrollBehavior,
-                    modifier = barModifier,
                 )
             } else {
                 LargeFlexibleTopAppBar(
@@ -340,7 +325,6 @@ fun SegmentedListScreen(
                     actions = allActions,
                     colors = colors,
                     scrollBehavior = scrollBehavior,
-                    modifier = barModifier,
                 )
             }
         },

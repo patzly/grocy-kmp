@@ -45,7 +45,6 @@ class AndroidPlatformDependencies(
     additionalBarcodeDecoders: Map<ScannerEngine, BarcodeDecoderFactory> = emptyMap(),
     override val textRecognizer: TextRecognizerFactory? = null,
     private val appUpdater: (gitHubUpdater: AppUpdater) -> AppUpdater = { it },
-    override val developerTool: (() -> Unit)? = null,
 ) : PlatformDependencies {
 
     private val appContext: Context = context.applicationContext

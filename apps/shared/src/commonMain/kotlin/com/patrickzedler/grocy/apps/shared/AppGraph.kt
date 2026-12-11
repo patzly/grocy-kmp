@@ -597,8 +597,6 @@ class AppGraph(
             get() = serverRepository.serverConfig
         override val server: StateFlow<ServerState?>
             get() = serverRepository.server
-        override val onAppBarLongClick: (() -> Unit)?
-            get() = platform.developerTool
         override val calendarOptions: CalendarOptionsRepository
             get() = calendarOptionsRepository
     }

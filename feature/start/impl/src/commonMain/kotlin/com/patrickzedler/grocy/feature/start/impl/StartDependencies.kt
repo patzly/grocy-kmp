@@ -46,8 +46,4 @@ interface StartDependencies {
 
     /** The calendar's view chosen last, which decides where the calendar opens. */
     val calendarOptions: CalendarOptionsRepository
-
-    /** A developer tool started by a long press on the app bar, none in released apps. */
-    val onAppBarLongClick: (() -> Unit)?
-        get() = null
 }
