@@ -133,14 +133,27 @@ private fun ListItems(
     val shop = openApp(WidgetLinks.shoppingMode(list.id))
     val add = openApp(WidgetLinks.newShoppingItem(list.id))
     val size = LocalSize.current
+    @Composable
+    fun Header() {
+        WidgetHeader(
+            icon = ShoppingIcon,
+            title = list.name,
+            colors = colors,
+            onTitleClick = shop,
+            addLabel = texts.addItem,
+            onAddClick = add,
+            refresh = widgetRefreshOf(data, texts),
+        )
+    }
     if (isCompact(size.height)) {
         val summary = compactShoppingSummaryOf(list.name, items, texts.shoppingListEmpty)
-        CompactWidget(ShoppingIcon, summary, colors, shop)
+        CompactWidget(ShoppingIcon, summary.withSyncHint(texts.hintOf(data)), colors, shop)
         return
     }
     if (items.isEmpty()) {
         Column(GlanceModifier.fillMaxSize()) {
-            WidgetHeader(ShoppingIcon, list.name, colors, shop, texts.addItem, add)
+            Header()
+            SyncHint(data, texts, colors)
             EmptyState(R.drawable.widget_ic_check_circle, texts.shoppingListEmpty, colors, shop)
         }
         return
@@ -149,7 +162,8 @@ private fun ListItems(
     val detailLines = if (size.width >= WideWidth) WIDE_DETAIL_LINES else DETAIL_LINES
     // The title scrolls with the items like the task list's
     LazyColumn(GlanceModifier.fillMaxSize()) {
-        item { WidgetHeader(ShoppingIcon, list.name, colors, shop, texts.addItem, add) }
+        item { Header() }
+        if (texts.hintOf(data) != null) item { SyncHint(data, texts, colors) }
         items(items, itemId = { it.id.toLong() }) { item ->
             ItemRow(item, detailLines, colors, texts.checkOff)
         }

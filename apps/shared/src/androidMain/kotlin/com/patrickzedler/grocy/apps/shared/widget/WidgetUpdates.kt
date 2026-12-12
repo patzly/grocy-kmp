@@ -21,10 +21,13 @@ import androidx.glance.appwidget.updateAll
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import com.patrickzedler.grocy.apps.shared.AndroidAppLanguageStore
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
 import com.patrickzedler.grocy.apps.shared.WidgetDependencies
@@ -65,7 +68,32 @@ internal object WidgetState {
 
     /** Whether any widget is on a home screen; nothing runs for them without one. */
     val hasWidgets = MutableStateFlow(false)
+
+    /** How the last download went, stored so a new process still shows a failure. */
+    val sync = MutableStateFlow(WidgetSync.OK)
+
+    /** Whether a refresh the user asked for runs. */
+    val isRefreshing = MutableStateFlow(false)
+
+    /** Reads [sync] as the last run stored it. */
+    fun loadSync(context: Context) {
+        sync.value = widgetSyncOf(preferences(context).getString(SYNC, null))
+    }
+
+    /** Keeps [result] for the widgets; returns whether it changed what they show. */
+    fun storeSync(context: Context, result: WidgetSync): Boolean {
+        if (sync.value == result) return false
+        preferences(context).edit().putString(SYNC, result.name).apply()
+        sync.value = result
+        return true
+    }
 }
+
+private fun preferences(context: Context) =
+    context.getSharedPreferences(WIDGET_PREFERENCES, Context.MODE_PRIVATE)
+
+private const val WIDGET_PREFERENCES = "widgets"
+private const val SYNC = "sync"
 
 /** What the widgets show, anew whenever any of it changes. */
 internal fun widgetDataOf(dependencies: WidgetDependencies): Flow<WidgetData> = combine(
@@ -82,7 +110,13 @@ internal fun widgetDataOf(dependencies: WidgetDependencies): Flow<WidgetData> = 
         dependencies.masterDataRepository.users,
         ::WidgetTasksAndEvents,
     ),
-    combine(dependencies.appearance, WidgetState.today, ::Pair),
+    combine(
+        dependencies.appearance,
+        WidgetState.today,
+        WidgetState.sync,
+        WidgetState.isRefreshing,
+        ::WidgetStatus,
+    ),
     combine(
         dependencies.shoppingListRepository.lists,
         dependencies.shoppingListRepository.items,
@@ -91,22 +125,31 @@ internal fun widgetDataOf(dependencies: WidgetDependencies): Flow<WidgetData> = 
         dependencies.masterDataRepository.resolvedQuantityUnitConversions,
         ::WidgetShopping,
     ),
-) { (isLoggedIn, config, settings), tasks, (appearance, today), shopping ->
+) { (isLoggedIn, config, settings), tasks, status, shopping ->
     WidgetData(
         isLoggedIn = isLoggedIn,
         config = config,
         settings = settings,
         tasks = tasks.tasks,
         events = tasks.events,
-        appearance = appearance,
-        today = today,
+        appearance = status.appearance,
+        today = status.today,
         shopping = shopping,
         taskCategories = tasks.categories,
         users = tasks.users,
+        sync = status.sync,
+        isRefreshing = status.isRefreshing,
     )
 }
     .distinctUntilChanged()
     .flowOn(Dispatchers.Default)
+
+private class WidgetStatus(
+    val appearance: AppearanceSettings,
+    val today: Long,
+    val sync: WidgetSync,
+    val isRefreshing: Boolean,
+)
 
 private class WidgetTasksAndEvents(
     val tasks: List<Task>,
@@ -137,6 +180,7 @@ internal object WidgetUpdates {
     /** Starts redrawing the widgets on changes while the app runs in [scope]. */
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun start(context: Context, dependencies: WidgetDependencies, scope: CoroutineScope) {
+        WidgetState.loadSync(context)
         scope.launch {
             dependencies.appearance.distinctUntilChanged().collect { appearance ->
                 publishPreviews(context, appearance)
@@ -178,6 +222,19 @@ internal object WidgetUpdates {
             workManager.cancelUniqueWork(REFRESH_WORK)
             context.getSystemService(AlarmManager::class.java).cancel(midnightIntent(context))
         }
+    }
+
+    /**
+     * Downloads what the widgets show now, also without news, because the user asked: without a
+     * network it fails at once and says so instead of waiting for one.
+     */
+    fun refreshNow(context: Context) {
+        WidgetState.isRefreshing.value = true
+        val request = OneTimeWorkRequestBuilder<WidgetRefreshWorker>()
+            .setInputData(workDataOf(FORCE to true))
+            .build()
+        WorkManager.getInstance(context)
+            .enqueueUniqueWork(REFRESH_NOW_WORK, ExistingWorkPolicy.KEEP, request)
     }
 
     /** Whether a widget that shows tasks or the calendar is on a home screen. */
@@ -246,9 +303,10 @@ internal object WidgetUpdates {
     )
 
     private const val REFRESH_WORK = "widget_refresh"
+    private const val REFRESH_NOW_WORK = "widget_refresh_now"
     private const val REFRESH_INTERVAL_MINUTES = 30L
     private const val REDRAW_DELAY_MILLIS = 500L
-    private const val PREFERENCES = "widgets"
+    private const val PREFERENCES = WIDGET_PREFERENCES
     private const val LANGUAGE = "language"
     private const val PREVIEWS = "previews"
 }
@@ -261,7 +319,8 @@ private const val MILLIS_PER_DAY = 86_400_000L
 
 /**
  * Downloads what the widgets show when the server changed something since the last time, so a
- * check without news costs one small request. Offline or failing it waits for the next run.
+ * check without news costs one small request; asked by the user ([FORCE]) in any case. A failure
+ * waits for the next run and the widgets say so ([WidgetSync]).
  */
 class WidgetRefreshWorker(
     context: Context,
@@ -270,19 +329,31 @@ class WidgetRefreshWorker(
 
     override suspend fun doWork(): Result {
         val graph = (applicationContext as? AppGraphOwner)?.graph ?: return Result.success()
+        val force = inputData.getBoolean(FORCE, false)
+        WidgetState.loadSync(applicationContext)
+        var redraws = force
         try {
-            val downloaded = graph.widgetDependencies.widgetDataRefresher.refreshIfChanged(
-                today = todayEpochDay(),
-                calendarWidgets = WidgetUpdates.hasCalendarWidgets(applicationContext),
-                shoppingListWidgets = WidgetUpdates.hasShoppingListWidgets(applicationContext),
-            )
-            // The app's own redraw may have started after the download stored it
-            if (downloaded) WidgetUpdates.updateAll(applicationContext)
+            val result = try {
+                val downloaded = graph.widgetDependencies.widgetDataRefresher.refreshIfChanged(
+                    today = todayEpochDay(),
+                    calendarWidgets = WidgetUpdates.hasCalendarWidgets(applicationContext),
+                    shoppingListWidgets = WidgetUpdates.hasShoppingListWidgets(applicationContext),
+                    force = force,
+                )
+                // The app's own redraw may have started after the download stored it
+                redraws = redraws || downloaded
+                WidgetSync.OK
+            } catch (e: GrocyApiException) {
+                // The next run tries again, retrying sooner would cost more than it brings
+                widgetSyncOf(e)
+            }
+            if (WidgetState.storeSync(applicationContext, result)) redraws = true
         } catch (e: CancellationException) {
             throw e
-        } catch (_: GrocyApiException) {
-            // The next run tries again, retrying sooner would cost more than it brings
+        } finally {
+            if (force) WidgetState.isRefreshing.value = false
         }
+        if (redraws) WidgetUpdates.updateAll(applicationContext)
         return Result.success()
     }
 }
@@ -322,6 +393,26 @@ abstract class GrocyWidgetReceiver : GlanceAppWidgetReceiver() {
     }
 }
 
+/** What a failed download means for the widgets: a rejected login only the app can fix. */
+internal fun widgetSyncOf(error: GrocyApiException): WidgetSync = when (error) {
+    is GrocyApiException.Unauthorized,
+    is GrocyApiException.HomeAssistantTokenRejected,
+    -> WidgetSync.REJECTED
+    else -> WidgetSync.FAILED
+}
+
+/** The refresh button of the widgets' title rows and their failure hint. */
+class RefreshWidgetsAction : ActionCallback {
+
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters,
+    ) {
+        WidgetUpdates.refreshNow(context)
+    }
+}
+
 /** Grocy's "prev" and "next" of the month widget, kept for the rest of the day. */
 class MonthStepAction : ActionCallback {
 
@@ -342,5 +433,8 @@ class MonthStepAction : ActionCallback {
 }
 
 internal val StepsKey = ActionParameters.Key<Int>("steps")
+
+/** The input of a [WidgetRefreshWorker] run the user asked for. */
+internal const val FORCE = "force"
 internal val MonthOffsetKey = intPreferencesKey("month_offset")
 internal val SteppedOnKey = longPreferencesKey("stepped_on")

@@ -20,8 +20,10 @@ import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.Action
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.CircularProgressIndicator
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
@@ -59,6 +61,7 @@ import com.patrickzedler.grocy.core.model.calendar.CalendarEventKind
 import com.patrickzedler.grocy.core.model.calendar.calendarEventTitle
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_refresh
 import com.patrickzedler.grocy.core.resources.calendar_assigned_to
 import com.patrickzedler.grocy.core.resources.calendar_battery_due
 import com.patrickzedler.grocy.core.resources.calendar_chore_due
@@ -71,6 +74,7 @@ import com.patrickzedler.grocy.core.resources.calendar_previous
 import com.patrickzedler.grocy.core.resources.calendar_product_due
 import com.patrickzedler.grocy.core.resources.calendar_task_due
 import com.patrickzedler.grocy.core.resources.calendar_title
+import com.patrickzedler.grocy.core.resources.login_error_unauthorized
 import com.patrickzedler.grocy.core.resources.shopping_list_add_item
 import com.patrickzedler.grocy.core.resources.shopping_list_empty
 import com.patrickzedler.grocy.core.resources.shopping_list_list
@@ -81,6 +85,7 @@ import com.patrickzedler.grocy.core.resources.widget_log_in
 import com.patrickzedler.grocy.core.resources.widget_no_tasks
 import com.patrickzedler.grocy.core.resources.widget_not_available
 import com.patrickzedler.grocy.core.resources.widget_shopping_choose_hint
+import com.patrickzedler.grocy.core.resources.widget_sync_failed
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.getString
 
@@ -89,7 +94,8 @@ import org.jetbrains.compose.resources.getString
  * Glance keeps them composed. Every size the launcher asks for is drawn exactly, so they fit
  * whatever size the user gives them.
  */
-internal abstract class GrocyWidget : GlanceAppWidget() {
+// Glance's own error layout has neither the widgets' colors nor the app's language
+internal abstract class GrocyWidget : GlanceAppWidget(errorUiLayout = R.layout.widget_error) {
 
     override val sizeMode: SizeMode = SizeMode.Exact
 
@@ -98,6 +104,7 @@ internal abstract class GrocyWidget : GlanceAppWidget() {
         AndroidAppLanguageStore.wrap(context)
         val graph = (context.applicationContext as AppGraphOwner).graph
         WidgetState.today.value = todayEpochDay()
+        WidgetState.loadSync(context)
         val data = widgetDataOf(graph.widgetDependencies)
         // Read before composing, so the first drawing already shows it
         val initial = data.first()
@@ -174,9 +181,16 @@ internal class WidgetTexts(
     val shoppingListEmpty: String,
     val chooseShoppingList: String,
     val checkOff: String,
+    val refresh: String,
+    private val syncFailed: String,
+    private val syncRejected: String,
     private val kinds: Map<CalendarEventKind, String>,
     private val assignedTo: String,
 ) {
+    /** Why the widgets are not current. */
+    fun syncHint(sync: WidgetSync): String =
+        if (sync == WidgetSync.REJECTED) syncRejected else syncFailed
+
     /** Grocy's title of [event]. */
     fun title(event: CalendarEvent): String =
         calendarEventTitle(kinds[event.kind].orEmpty(), event.name)
@@ -206,6 +220,9 @@ private suspend fun widgetTexts() = WidgetTexts(
     shoppingListEmpty = getString(Res.string.shopping_list_empty),
     chooseShoppingList = getString(Res.string.widget_shopping_choose_hint),
     checkOff = getString(Res.string.shopping_list_mark_done),
+    refresh = getString(Res.string.action_refresh),
+    syncFailed = getString(Res.string.widget_sync_failed),
+    syncRejected = getString(Res.string.login_error_unauthorized),
     kinds = mapOf(
         CalendarEventKind.PRODUCT to getString(Res.string.calendar_product_due),
         CalendarEventKind.TASK to getString(Res.string.calendar_task_due),
@@ -293,10 +310,17 @@ internal fun WidgetHeader(
     onAddClick: Action?,
     actions: Int = 0,
     keepsTitle: Boolean = false,
+    refresh: WidgetRefresh? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     val hasAdd = addLabel != null && onAddClick != null
-    val layout = headerLayoutOf(LocalSize.current.width, actions, hasAdd, keepsTitle)
+    val layout = headerLayoutOf(
+        width = LocalSize.current.width,
+        actions = actions,
+        hasAdd = hasAdd,
+        keepsTitle = keepsTitle,
+        hasRefresh = refresh != null,
+    )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = GlanceModifier.fillMaxWidth().height(HeaderHeight).padding(end = HeaderEnd),
@@ -330,10 +354,75 @@ internal fun WidgetHeader(
                 )
             }
         }
+        if (refresh != null && layout.showsRefresh) RefreshButton(refresh, colors)
         trailing()
         if (addLabel != null && onAddClick != null && layout.add != HeaderAdd.None) {
             AddButton(addLabel, colors, onAddClick, isWide = layout.add == HeaderAdd.Wide)
         }
+    }
+}
+
+/** The refresh button of a title row: [isRefreshing] while the download the user asked for runs. */
+internal class WidgetRefresh(val label: String, val isRefreshing: Boolean)
+
+/** What the widgets say of [data]'s last download, null while it is fine. */
+internal fun WidgetTexts.hintOf(data: WidgetData): String? =
+    syncHintOf(data.sync, data.isRefreshing)?.let(::syncHint)
+
+/** The title row's refresh of [data], which needs a login. */
+internal fun widgetRefreshOf(data: WidgetData, texts: WidgetTexts): WidgetRefresh? =
+    if (data.isLoggedIn) WidgetRefresh(texts.refresh, data.isRefreshing) else null
+
+@Composable
+private fun RefreshButton(refresh: WidgetRefresh, colors: WidgetColors) {
+    if (refresh.isRefreshing) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = GlanceModifier.size(TouchTarget)
+                .semantics { contentDescription = refresh.label },
+        ) {
+            CircularProgressIndicator(
+                color = colors.primary,
+                modifier = GlanceModifier.size(HeaderIconSize),
+            )
+        }
+    } else {
+        HeaderIconButton(
+            icon = R.drawable.widget_ic_refresh,
+            label = refresh.label,
+            colors = colors,
+            onClick = actionRunCallback<RefreshWidgetsAction>(),
+        )
+    }
+}
+
+/**
+ * Below the title row while the last download failed: why, in the error color; a tap refreshes,
+ * or opens the app when the server rejected the login.
+ */
+@Composable
+internal fun SyncHint(data: WidgetData, texts: WidgetTexts, colors: WidgetColors) {
+    val sync = syncHintOf(data.sync, data.isRefreshing) ?: return
+    val text = texts.syncHint(sync)
+    val action = if (sync == WidgetSync.REJECTED) {
+        openApp(null)
+    } else {
+        actionRunCallback<RefreshWidgetsAction>()
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = GlanceModifier.fillMaxWidth()
+            .padding(horizontal = ChipMargin, vertical = 4.dp)
+            .clickable(action)
+            .semantics { contentDescription = text },
+    ) {
+        WidgetIcon(R.drawable.widget_ic_sync_problem, colors.error, 18.dp)
+        Spacer(GlanceModifier.width(HeaderIconGap))
+        Text(
+            text = text,
+            maxLines = 2,
+            style = TextStyle(color = colors.error, fontSize = 14.sp, fontFamily = BodyFont),
+        )
     }
 }
 
@@ -494,7 +583,11 @@ internal fun CompactWidget(
                     text = summary.detail,
                     maxLines = 1,
                     style = TextStyle(
-                        color = if (summary.isOverdue) colors.error else colors.onBackgroundVariant,
+                        color = if (summary.detailIsError) {
+                            colors.error
+                        } else {
+                            colors.onBackgroundVariant
+                        },
                         fontSize = 14.sp,
                         fontFamily = BodyFont,
                     ),

@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
 import com.patrickzedler.grocy.core.model.tasks.Task
 import com.patrickzedler.grocy.core.model.text.epochDayOf
+import com.patrickzedler.grocy.core.network.GrocyApiException
 import java.io.File
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -429,7 +430,12 @@ class WidgetModelTest {
         val summary = compactTaskSummaryOf(tasks, "No tasks") { "day $it" }
 
         assertEquals(
-            CompactSummary("Overdue", "day ${epochDayOf("2026-11-01")}", "+2", isOverdue = true),
+            CompactSummary(
+                text = "Overdue",
+                detail = "day ${epochDayOf("2026-11-01")}",
+                badge = "+2",
+                detailIsError = true,
+            ),
             summary,
         )
     }
@@ -515,6 +521,71 @@ class WidgetModelTest {
 
             assertEquals("110dp", attribute(info, "minResizeWidth"), name)
             assertEquals("40dp", attribute(info, "minResizeHeight"), name)
+        }
+    }
+
+    @Test
+    fun aStoredSyncStaysReadable() {
+        assertEquals(WidgetSync.OK, widgetSyncOf("OK"))
+        assertEquals(WidgetSync.FAILED, widgetSyncOf("FAILED"))
+        assertEquals(WidgetSync.REJECTED, widgetSyncOf("REJECTED"))
+    }
+
+    @Test
+    fun anUnknownOrMissingSyncCountsAsFine() {
+        assertEquals(WidgetSync.OK, widgetSyncOf(null))
+        assertEquals(WidgetSync.OK, widgetSyncOf("STALE"))
+    }
+
+    @Test
+    fun aRejectedLoginIsForTheAppAndEverythingElseMayBeRefreshed() {
+        assertEquals(WidgetSync.REJECTED, widgetSyncOf(GrocyApiException.Unauthorized()))
+        assertEquals(
+            WidgetSync.REJECTED,
+            widgetSyncOf(GrocyApiException.HomeAssistantTokenRejected()),
+        )
+        assertEquals(
+            WidgetSync.FAILED,
+            widgetSyncOf(GrocyApiException.Unreachable(IllegalStateException())),
+        )
+        assertEquals(WidgetSync.FAILED, widgetSyncOf(GrocyApiException.HttpError(500)))
+    }
+
+    @Test
+    fun aFailureIsShownUntilARefreshRuns() {
+        assertEquals(null, syncHintOf(WidgetSync.OK, isRefreshing = false))
+        assertEquals(WidgetSync.FAILED, syncHintOf(WidgetSync.FAILED, isRefreshing = false))
+        assertEquals(null, syncHintOf(WidgetSync.FAILED, isRefreshing = true))
+    }
+
+    @Test
+    fun aOneRowWidgetShowsAFailureAsItsSecondLine() {
+        val summary = CompactSummary("Milk", "Today", "+1")
+
+        assertEquals(summary, summary.withSyncHint(null))
+        assertEquals(
+            CompactSummary("Milk", "Could not update", "+1", detailIsError = true),
+            summary.withSyncHint("Could not update"),
+        )
+    }
+
+    @Test
+    fun refreshingOnlyTakesRoomTheRestDoesNotNeed() {
+        assertTrue(headerLayoutOf(330.dp, 0, hasAdd = true, hasRefresh = true).showsRefresh)
+        assertTrue(headerLayoutOf(330.dp, 2, true, true, hasRefresh = true).showsRefresh)
+        assertFalse(headerLayoutOf(180.dp, 0, hasAdd = true, hasRefresh = true).showsRefresh)
+        assertFalse(headerLayoutOf(330.dp, 0, hasAdd = true).showsRefresh)
+    }
+
+    @Test
+    fun widgetsHaveTheirOwnErrorLayoutInEveryLanguage() {
+        assertTrue(File("src/androidMain/res/layout/widget_error.xml").exists())
+        File("src/androidMain/res").listFiles { file ->
+            file.name.startsWith("values") && File(file, "strings.xml").exists()
+        }!!.forEach { folder ->
+            val strings = File(folder, "strings.xml").readText()
+
+            assertTrue(stringOf(strings, "widget_error").isNotBlank(), folder.name)
         }
     }
 }

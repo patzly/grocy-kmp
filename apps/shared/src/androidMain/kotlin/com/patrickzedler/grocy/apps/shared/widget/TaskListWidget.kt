@@ -58,14 +58,27 @@ private fun TaskList(data: WidgetData, colors: WidgetColors, texts: WidgetTexts)
     val size = LocalSize.current
     val openTasks = openApp(WidgetLinks.tasks())
     val createTask = openApp(WidgetLinks.newTask())
+    @Composable
+    fun Header() {
+        WidgetHeader(
+            icon = TasksIcon,
+            title = texts.tasks,
+            colors = colors,
+            onTitleClick = openTasks,
+            addLabel = texts.createTask,
+            onAddClick = createTask,
+            refresh = widgetRefreshOf(data, texts),
+        )
+    }
     if (isCompact(size.height)) {
         val summary = compactTaskSummaryOf(tasks, texts.noTasks, ::formatWeekdayDate)
-        CompactWidget(TasksIcon, summary, colors, openTasks)
+        CompactWidget(TasksIcon, summary.withSyncHint(texts.hintOf(data)), colors, openTasks)
         return
     }
     if (tasks.isEmpty()) {
         Column(GlanceModifier.fillMaxSize()) {
-            WidgetHeader(TasksIcon, texts.tasks, colors, openTasks, texts.createTask, createTask)
+            Header()
+            SyncHint(data, texts, colors)
             EmptyState(R.drawable.widget_ic_check_circle, texts.noTasks, colors, openTasks)
         }
         return
@@ -73,9 +86,8 @@ private fun TaskList(data: WidgetData, colors: WidgetColors, texts: WidgetTexts)
     val isWide = size.width >= WideWidth
     // The title scrolls with the tasks like in Google's widget
     LazyColumn(GlanceModifier.fillMaxSize()) {
-        item {
-            WidgetHeader(TasksIcon, texts.tasks, colors, openTasks, texts.createTask, createTask)
-        }
+        item { Header() }
+        if (texts.hintOf(data) != null) item { SyncHint(data, texts, colors) }
         items(tasks, itemId = { it.id.toLong() }) { task -> TaskRow(task, isWide, colors) }
         item { Spacer(GlanceModifier.height(12.dp)) }
     }

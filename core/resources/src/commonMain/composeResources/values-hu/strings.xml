@@ -1651,6 +1651,8 @@
   <string name="widget_log_in">Jelentkezz be a Grocyba</string>
   <string name="widget_no_tasks">Nincs elvégzendő feladat</string>
   <string name="widget_not_available">Ezen a szerveren nem érhető el</string>
+  <string name="action_refresh">Frissítés</string>
+  <string name="widget_sync_failed">A frissítés nem sikerült. Koppints az újrapróbáláshoz.</string>
   <string name="sessions_title">Munkamenetek</string>
   <string name="sessions_other">További munkamenetek</string>
   <string name="sessions_saved">Mentett munkamenetek</string>

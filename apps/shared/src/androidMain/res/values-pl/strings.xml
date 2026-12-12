@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Lista zadań</string>
   <string name="widget_tasks_description">Twoje zadania do wykonania według terminu, zaległe wyróżnione</string>
+  <string name="widget_error">Nie udało się wczytać tego widżetu</string>
   <string name="widget_month_label">Widok miesiąca kalendarza</string>
   <string name="widget_month_description">Miesiąc z tym, co przypada na każdy dzień</string>
   <string name="widget_schedule_label">Lista kalendarza</string>

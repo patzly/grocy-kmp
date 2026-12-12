@@ -1651,6 +1651,8 @@
   <string name="widget_log_in">Συνδεθείτε στο Grocy</string>
   <string name="widget_no_tasks">Δεν υπάρχουν καθήκοντα</string>
   <string name="widget_not_available">Δεν είναι διαθέσιμο σε αυτόν τον διακομιστή</string>
+  <string name="action_refresh">Ανανέωση</string>
+  <string name="widget_sync_failed">Δεν ήταν δυνατή η ενημέρωση. Πατήστε για να δοκιμάσετε ξανά.</string>
   <string name="sessions_title">Συνεδρίες</string>
   <string name="sessions_other">Άλλες συνεδρίες</string>
   <string name="sessions_saved">Αποθηκευμένες συνεδρίες</string>

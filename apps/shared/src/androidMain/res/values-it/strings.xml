@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Elenco dei compiti</string>
   <string name="widget_tasks_description">I tuoi compiti da fare per scadenza, quelli scaduti in evidenza</string>
+  <string name="widget_error">Impossibile caricare questo widget</string>
   <string name="widget_month_label">Vista mensile del calendario</string>
   <string name="widget_month_description">Il mese con ciò che scade ogni giorno</string>
   <string name="widget_schedule_label">Elenco del calendario</string>

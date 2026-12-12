@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Oppgaveliste</string>
   <string name="widget_tasks_description">Oppgavene dine etter forfallsdato, forfalte uthevet</string>
+  <string name="widget_error">Kunne ikke laste inn denne modulen</string>
   <string name="widget_month_label">Kalender, månedsvisning</string>
   <string name="widget_month_description">Måneden med det som forfaller hver dag</string>
   <string name="widget_schedule_label">Kalender, liste</string>

@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Lista de tareas</string>
   <string name="widget_tasks_description">Tus tareas pendientes por fecha de vencimiento, las atrasadas resaltadas</string>
+  <string name="widget_error">No se pudo cargar este widget</string>
   <string name="widget_month_label">Vista mensual del calendario</string>
   <string name="widget_month_description">El mes con lo que vence cada día</string>
   <string name="widget_schedule_label">Lista del calendario</string>

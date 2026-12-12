@@ -1651,6 +1651,8 @@
   <string name="widget_log_in">Logi Grocysse sisse</string>
   <string name="widget_no_tasks">Tegemata ülesandeid pole</string>
   <string name="widget_not_available">Selles serveris pole saadaval</string>
+  <string name="action_refresh">Värskenda</string>
+  <string name="widget_sync_failed">Värskendamine ebaõnnestus. Puuduta, et uuesti proovida.</string>
   <string name="sessions_title">Seansid</string>
   <string name="sessions_other">Muud seansid</string>
   <string name="sessions_saved">Salvestatud seansid</string>

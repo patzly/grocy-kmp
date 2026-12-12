@@ -58,6 +58,34 @@ class WidgetDataRefresherTest {
     }
 
     @Test
+    fun aForcedRefreshDownloadsWithoutChanges() = runTest(dispatcher) {
+        refreshCalendar()
+
+        val downloaded = refresher.refreshIfChanged(
+            today = 100,
+            calendarWidgets = true,
+            shoppingListWidgets = false,
+            force = true,
+        )
+
+        assertTrue(downloaded)
+        assertEquals(2, calendarDownloads())
+    }
+
+    @Test
+    fun aForcedRefreshStillDownloadsOnlyForPlacedWidgets() = runTest(dispatcher) {
+        refresher.refreshIfChanged(
+            today = 100,
+            calendarWidgets = false,
+            shoppingListWidgets = true,
+            force = true,
+        )
+
+        assertEquals(0, calendarDownloads())
+        assertEquals(1, shoppingDownloads())
+    }
+
+    @Test
     fun aChangeOnTheServerDownloadsAgain() = runTest(dispatcher) {
         refreshCalendar()
         serverChanges()

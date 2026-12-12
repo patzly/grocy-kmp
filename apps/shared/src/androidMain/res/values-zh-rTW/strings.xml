@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">任務清單</string>
   <string name="widget_tasks_description">你的待辦任務依到期日排列,逾期者醒目顯示</string>
+  <string name="widget_error">無法載入這個小工具</string>
   <string name="widget_month_label">日曆月檢視</string>
   <string name="widget_month_description">顯示每天到期事項的月份</string>
   <string name="widget_schedule_label">日曆清單</string>

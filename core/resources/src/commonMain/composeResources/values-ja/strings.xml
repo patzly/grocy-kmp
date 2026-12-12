@@ -1589,6 +1589,8 @@
   <string name="widget_log_in">Grocy にログインしてください</string>
   <string name="widget_no_tasks">未完了のタスクはありません</string>
   <string name="widget_not_available">このサーバーでは利用できません</string>
+  <string name="action_refresh">更新</string>
+  <string name="widget_sync_failed">更新できませんでした。タップして再試行してください。</string>
   <string name="sessions_title">セッション</string>
   <string name="sessions_other">他のセッション</string>
   <string name="sessions_saved">保存済みセッション</string>

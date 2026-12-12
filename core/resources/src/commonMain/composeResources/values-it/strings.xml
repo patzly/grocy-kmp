@@ -1713,6 +1713,8 @@
   <string name="widget_log_in">Accedi a Grocy</string>
   <string name="widget_no_tasks">Nessun compito da fare</string>
   <string name="widget_not_available">Non disponibile su questo server</string>
+  <string name="action_refresh">Aggiorna</string>
+  <string name="widget_sync_failed">Impossibile aggiornare. Tocca per riprovare.</string>
   <string name="sessions_title">Sessioni</string>
   <string name="sessions_other">Altre sessioni</string>
   <string name="sessions_saved">Sessioni salvate</string>

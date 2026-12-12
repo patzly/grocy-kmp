@@ -1651,6 +1651,8 @@
   <string name="widget_log_in">Logg inn på Grocy</string>
   <string name="widget_no_tasks">Ingen oppgaver å gjøre</string>
   <string name="widget_not_available">Ikke tilgjengelig på denne serveren</string>
+  <string name="action_refresh">Oppdater</string>
+  <string name="widget_sync_failed">Kunne ikke oppdatere. Trykk for å prøve igjen.</string>
   <string name="sessions_title">Økter</string>
   <string name="sessions_other">Andre økter</string>
   <string name="sessions_saved">Lagrede økter</string>

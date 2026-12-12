@@ -1588,6 +1588,8 @@
   <string name="widget_log_in">登入 Grocy</string>
   <string name="widget_no_tasks">沒有待辦任務</string>
   <string name="widget_not_available">此伺服器無法使用</string>
+  <string name="action_refresh">重新整理</string>
+  <string name="widget_sync_failed">無法更新。輕觸即可重試。</string>
   <string name="sessions_title">工作階段</string>
   <string name="sessions_other">其他工作階段</string>
   <string name="sessions_saved">已儲存的工作階段</string>

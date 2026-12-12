@@ -1774,6 +1774,8 @@
   <string name="widget_log_in">Увійдіть у Grocy</string>
   <string name="widget_no_tasks">Немає завдань</string>
   <string name="widget_not_available">Недоступно на цьому сервері</string>
+  <string name="action_refresh">Оновити</string>
+  <string name="widget_sync_failed">Не вдалося оновити. Торкніться, щоб повторити.</string>
   <string name="sessions_title">Сеанси</string>
   <string name="sessions_other">Інші сеанси</string>
   <string name="sessions_saved">Збережені сеанси</string>

@@ -24,7 +24,8 @@ class WidgetDataRefresher(
     /**
      * Downloads for [calendarWidgets] when the server's database changed or [today] is another day
      * than then (what the server computes depends on the day too), for [shoppingListWidgets] when
-     * it changed. Without a login nothing happens. Returns whether it downloaded.
+     * it changed; with [force] (the user asked) in any case. Without a login nothing happens.
+     * Returns whether it downloaded.
      *
      * @throws GrocyApiException if the server cannot be reached or refuses.
      */
@@ -32,15 +33,16 @@ class WidgetDataRefresher(
         today: Long,
         calendarWidgets: Boolean,
         shoppingListWidgets: Boolean,
+        force: Boolean = false,
     ): Boolean {
         val server = connection() ?: return false
         val changed = api.dbChangedTime(server)
         val calendarState = "$changed $today"
-        val refreshesCalendar =
-            calendarWidgets && masterData.storedServerValue(CALENDAR_STATE) != calendarState
+        val refreshesCalendar = calendarWidgets &&
+            (force || masterData.storedServerValue(CALENDAR_STATE) != calendarState)
         val refreshesShoppingLists = shoppingListWidgets &&
             masterData.serverConfig.first().shoppingList &&
-            masterData.storedServerValue(SHOPPING_LIST_STATE) != changed
+            (force || masterData.storedServerValue(SHOPPING_LIST_STATE) != changed)
         if (refreshesCalendar) {
             calendar.refresh()
             masterData.storeServerValue(CALENDAR_STATE, calendarState)

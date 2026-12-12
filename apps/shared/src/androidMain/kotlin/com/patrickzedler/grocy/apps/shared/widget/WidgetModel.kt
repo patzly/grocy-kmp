@@ -37,7 +37,32 @@ internal data class WidgetData(
     val shopping: WidgetShopping = WidgetShopping(),
     val taskCategories: List<TaskCategory> = emptyList(),
     val users: List<User> = emptyList(),
+    val sync: WidgetSync = WidgetSync.OK,
+    val isRefreshing: Boolean = false,
 )
+
+/** How the widgets' last download from the server went, which they show when it failed. */
+internal enum class WidgetSync {
+    OK,
+
+    /** The server could not be reached or answered with an error; refreshing may help. */
+    FAILED,
+
+    /** The server rejected the login; only the app can fix it. */
+    REJECTED,
+}
+
+/** What the widgets say of [sync]: nothing while it is fine or a refresh runs. */
+internal fun syncHintOf(sync: WidgetSync, isRefreshing: Boolean): WidgetSync? =
+    sync.takeIf { it != WidgetSync.OK && !isRefreshing }
+
+/** [summary] with the failure [hint] as its second line, a one row widget has no room else. */
+internal fun CompactSummary.withSyncHint(hint: String?): CompactSummary =
+    if (hint == null) this else copy(detail = hint, detailIsError = true)
+
+/** The stored [WidgetSync], [WidgetSync.OK] for anything this version does not know. */
+internal fun widgetSyncOf(stored: String?): WidgetSync =
+    WidgetSync.entries.find { it.name == stored } ?: WidgetSync.OK
 
 /** The shopping lists as stored, with the master data that names their items. */
 internal data class WidgetShopping(
@@ -258,7 +283,11 @@ private const val MAX_ROWS = 100
 internal enum class HeaderAdd { Wide, Round, None }
 
 /** What a title row [headerLayoutOf] has room for. */
-internal data class HeaderLayout(val showsTitle: Boolean, val add: HeaderAdd)
+internal data class HeaderLayout(
+    val showsTitle: Boolean,
+    val add: HeaderAdd,
+    val showsRefresh: Boolean = false,
+)
 
 /**
  * What fits in a title row [width] wide beside its icon and [actions] icon buttons: the title
@@ -270,16 +299,29 @@ internal fun headerLayoutOf(
     actions: Int,
     hasAdd: Boolean,
     keepsTitle: Boolean = false,
+    hasRefresh: Boolean = false,
 ): HeaderLayout {
     val free = width - ChipMargin - HeaderIconSize - HeaderIconGap - HeaderEnd -
         TouchTarget * actions
-    if (!hasAdd) return HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
-    return when {
-        free - WideAddWidth >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Wide)
-        free - TouchTarget >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Round)
-        keepsTitle -> HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
-        else -> HeaderLayout(false, HeaderAdd.Round)
+    val layout = if (!hasAdd) {
+        HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
+    } else {
+        when {
+            free - WideAddWidth >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Wide)
+            free - TouchTarget >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Round)
+            keepsTitle -> HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
+            else -> HeaderLayout(false, HeaderAdd.Round)
+        }
     }
+    // Refreshing is extra, only where the rest keeps its room; a failed one offers it below
+    val add = when (layout.add) {
+        HeaderAdd.Wide -> WideAddWidth
+        HeaderAdd.Round -> TouchTarget
+        HeaderAdd.None -> 0.dp
+    }
+    val showsRefresh = hasRefresh && layout.showsTitle &&
+        free - add - TouchTarget >= MinTitleWidth
+    return layout.copy(showsRefresh = showsRefresh)
 }
 
 // The parts of a title row: icon, the gap to the title, the end, buttons and the wide "+"
@@ -298,7 +340,7 @@ internal data class CompactSummary(
     val text: String,
     val detail: String? = null,
     val badge: String? = null,
-    val isOverdue: Boolean = false,
+    val detailIsError: Boolean = false,
 )
 
 /** Whether a widget [height] high shows its one row summary instead of its list or month. */
@@ -319,7 +361,7 @@ internal fun compactTaskSummaryOf(
         text = next.name,
         detail = next.dueDay?.let(dateOf),
         badge = moreBadge(tasks.size - 1),
-        isOverdue = next.isOverdue,
+        detailIsError = next.isOverdue,
     )
 }
 

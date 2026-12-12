@@ -1678,6 +1678,8 @@
   <string name="widget_log_in">Log in to Grocy</string>
   <string name="widget_no_tasks">No tasks to do</string>
   <string name="widget_not_available">Not available on this server</string>
+  <string name="action_refresh">Refresh</string>
+  <string name="widget_sync_failed">Could not update. Tap to try again.</string>
   <string name="sessions_title">Sessions</string>
   <string name="sessions_other">Other sessions</string>
   <string name="sessions_saved">Saved sessions</string>

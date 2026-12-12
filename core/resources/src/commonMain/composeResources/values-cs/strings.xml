@@ -1779,6 +1779,8 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="widget_log_in">Přihlaste se do Grocy</string>
   <string name="widget_no_tasks">Žádné úkoly k vyřízení</string>
   <string name="widget_not_available">Na tomto serveru není k dispozici</string>
+  <string name="action_refresh">Obnovit</string>
+  <string name="widget_sync_failed">Aktualizace se nezdařila. Klepnutím to zkuste znovu.</string>
   <string name="sessions_title">Relace</string>
   <string name="sessions_other">Další relace</string>
   <string name="sessions_saved">Uložené relace</string>

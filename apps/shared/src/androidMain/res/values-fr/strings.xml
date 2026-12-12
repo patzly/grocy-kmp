@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Liste des tâches</string>
   <string name="widget_tasks_description">Vos tâches à faire par échéance, celles en retard mises en évidence</string>
+  <string name="widget_error">Impossible de charger ce widget</string>
   <string name="widget_month_label">Vue mensuelle du calendrier</string>
   <string name="widget_month_description">Le mois avec ce qui arrive à échéance chaque jour</string>
   <string name="widget_schedule_label">Liste du calendrier</string>

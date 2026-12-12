@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">任务列表</string>
   <string name="widget_tasks_description">你的待办任务按到期日排列,逾期的突出显示</string>
+  <string name="widget_error">无法加载此微件</string>
   <string name="widget_month_label">日历月视图</string>
   <string name="widget_month_description">显示每天到期事项的月份</string>
   <string name="widget_schedule_label">日历列表</string>

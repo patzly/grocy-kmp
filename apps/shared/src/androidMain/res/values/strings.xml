@@ -5,6 +5,7 @@
   <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Task list</string>
   <string name="widget_tasks_description">Your tasks to do by due date, overdue ones highlighted</string>
+  <string name="widget_error">This widget could not be loaded</string>
   <string name="widget_month_label">Calendar month view</string>
   <string name="widget_month_description">The month with what is due each day</string>
   <string name="widget_schedule_label">Calendar list</string>

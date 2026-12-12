@@ -1651,6 +1651,8 @@
   <string name="widget_log_in">Bei Grocy anmelden</string>
   <string name="widget_no_tasks">Keine Aufgaben zu erledigen</string>
   <string name="widget_not_available">Auf diesem Server nicht verfügbar</string>
+  <string name="action_refresh">Aktualisieren</string>
+  <string name="widget_sync_failed">Aktualisieren fehlgeschlagen. Tippe, um es erneut zu versuchen.</string>
   <string name="sessions_title">Sitzungen</string>
   <string name="sessions_other">Weitere Sitzungen</string>
   <string name="sessions_saved">Gespeicherte Sitzungen</string>

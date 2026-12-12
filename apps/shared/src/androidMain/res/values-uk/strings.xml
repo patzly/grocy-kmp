@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Список завдань</string>
   <string name="widget_tasks_description">Ваші невиконані завдання за терміном, прострочені виділено</string>
+  <string name="widget_error">Не вдалося завантажити віджет</string>
   <string name="widget_month_label">Календар на місяць</string>
   <string name="widget_month_description">Місяць з усім, що настає кожного дня</string>
   <string name="widget_schedule_label">Список календаря</string>

@@ -1588,6 +1588,8 @@
   <string name="widget_log_in">登录 Grocy</string>
   <string name="widget_no_tasks">没有待办任务</string>
   <string name="widget_not_available">此服务器不可用</string>
+  <string name="action_refresh">刷新</string>
+  <string name="widget_sync_failed">无法更新。点按即可重试。</string>
   <string name="sessions_title">会话</string>
   <string name="sessions_other">其他会话</string>
   <string name="sessions_saved">已保存的会话</string>

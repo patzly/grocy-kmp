@@ -68,19 +68,27 @@ private fun Schedule(data: WidgetData, colors: WidgetColors, texts: WidgetTexts)
         val summary = compactScheduleSummaryOf(data.events, data.today, texts.nothingToday) {
             if (isNarrow) it.name else texts.title(it)
         }
-        CompactWidget(CalendarIcon, summary, colors, openSchedule)
+        CompactWidget(CalendarIcon, summary.withSyncHint(texts.hintOf(data)), colors, openSchedule)
         return
     }
     @Composable
     fun Today() {
-        WidgetHeader(
-            icon = CalendarIcon,
-            title = if (isNarrow) formatDayWeekday(data.today) else formatWeekdayDate(data.today),
-            colors = colors,
-            onTitleClick = openSchedule,
-            addLabel = texts.createTask.takeIf { createTask != null },
-            onAddClick = createTask,
-        )
+        Column(GlanceModifier.fillMaxWidth()) {
+            WidgetHeader(
+                icon = CalendarIcon,
+                title = if (isNarrow) {
+                    formatDayWeekday(data.today)
+                } else {
+                    formatWeekdayDate(data.today)
+                },
+                colors = colors,
+                onTitleClick = openSchedule,
+                addLabel = texts.createTask.takeIf { createTask != null },
+                onAddClick = createTask,
+                refresh = widgetRefreshOf(data, texts),
+            )
+            SyncHint(data, texts, colors)
+        }
     }
     // Nothing on any day: the message fills the widget, else today's is a tile above the others
     if (scheduleIsEmpty(rows)) {

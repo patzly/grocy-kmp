@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">רשימת משימות</string>
   <string name="widget_tasks_description">המשימות לביצוע לפי מועד היעד, אלה שבאיחור מודגשות</string>
+  <string name="widget_error">לא ניתן היה לטעון את הווידג׳ט</string>
   <string name="widget_month_label">תצוגה חודשית של היומן</string>
   <string name="widget_month_description">החודש עם כל מה שמגיע למועדו בכל יום</string>
   <string name="widget_schedule_label">רשימת היומן</string>

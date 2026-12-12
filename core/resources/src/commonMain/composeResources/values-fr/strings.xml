@@ -1713,6 +1713,8 @@
   <string name="widget_log_in">Connectez-vous à Grocy</string>
   <string name="widget_no_tasks">Aucune tâche à faire</string>
   <string name="widget_not_available">Non disponible sur ce serveur</string>
+  <string name="action_refresh">Actualiser</string>
+  <string name="widget_sync_failed">Impossible d\'actualiser. Touchez pour réessayer.</string>
   <string name="sessions_title">Sessions</string>
   <string name="sessions_other">Autres sessions</string>
   <string name="sessions_saved">Sessions enregistrées</string>

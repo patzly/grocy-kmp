@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Lista de tarefas</string>
   <string name="widget_tasks_description">As suas tarefas por fazer por data limite, as atrasadas em destaque</string>
+  <string name="widget_error">Não foi possível carregar este widget</string>
   <string name="widget_month_label">Vista mensal do calendário</string>
   <string name="widget_month_description">O mês com o que vence em cada dia</string>
   <string name="widget_schedule_label">Lista do calendário</string>

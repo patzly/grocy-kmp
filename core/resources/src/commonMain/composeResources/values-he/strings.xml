@@ -1713,6 +1713,8 @@
   <string name="widget_log_in">יש להתחבר ל־Grocy</string>
   <string name="widget_no_tasks">אין משימות לביצוע</string>
   <string name="widget_not_available">לא זמין בשרת הזה</string>
+  <string name="action_refresh">רענון</string>
+  <string name="widget_sync_failed">העדכון נכשל. יש להקיש כדי לנסות שוב.</string>
   <string name="sessions_title">הפעלות</string>
   <string name="sessions_other">הפעלות נוספות</string>
   <string name="sessions_saved">הפעלות שמורות</string>

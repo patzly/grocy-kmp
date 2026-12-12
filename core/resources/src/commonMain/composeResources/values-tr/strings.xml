@@ -1650,6 +1650,8 @@
   <string name="widget_log_in">Grocy'de oturum açın</string>
   <string name="widget_no_tasks">Yapılacak görev yok</string>
   <string name="widget_not_available">Bu sunucuda kullanılamıyor</string>
+  <string name="action_refresh">Yenile</string>
+  <string name="widget_sync_failed">Güncellenemedi. Yeniden denemek için dokunun.</string>
   <string name="sessions_title">Oturumlar</string>
   <string name="sessions_other">Diğer oturumlar</string>
   <string name="sessions_saved">Kayıtlı oturumlar</string>

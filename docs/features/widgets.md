@@ -47,8 +47,10 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   `widget_ic_calendar_month`, shopping list `widget_ic_shopping_cart`), then the title where it
   has room, its icon buttons (48 dp touch targets) and Google's "+" (`headerLayoutOf`): narrower
   the pill turns into a round "+", then the title goes and its icon names the widget for screen
-  readers; the month keeps its title and drops the "+" instead, which the app offers. The icon
-  differs from Google's widgets, the project owner's choice (12.12.2026).
+  readers; the month keeps its title and drops the "+" instead, which the app offers. Refresh
+  (`widget_ic_refresh`, a progress indicator while it runs) only where everything else keeps its
+  room. The icon differs from Google's widgets, the project owner's choice (12.12.2026); the
+  layouts of Android 12 to 14's picker show it too.
 - Sizes: no maximum (`maxResize*`), a bigger widget always shows more of its list or month. The
   picker's previews have the proportions of the target cells (`*PreviewSize`). Every widget can be
   two cells wide and one high (`minResizeHeight` 40 dp): below 110 dp (`isCompact`) it is one row
@@ -103,11 +105,23 @@ restart):
   shopping list widget therefore adds no timer or wake up of its own: changes made elsewhere reach
   it within about 30 minutes, changes in the app at once. Using the API does not change that time (Grocy keeps it when it records
   `last_used`).
+- Refresh (`RefreshWidgetsAction`): the title row's button runs `WidgetRefreshWorker` once at
+  once (`WidgetUpdates.refreshNow`, `force`, no network constraint, so offline it fails and says
+  so instead of waiting) and downloads what placed widgets show also without news
+  (`refreshIfChanged(force = true)`), for changes others made since the last run.
+- Failures: the worker stores how its last run went (`WidgetSync`, SharedPreferences `widgets`,
+  so a new process still knows; `widgetSyncOf` reads what it does not know as fine). Failed, a
+  line in the error color below the title row says so and refreshes on a tap (`SyncHint`,
+  `widget_sync_failed`); a rejected API key or Home Assistant token says that and opens the app
+  instead; a one row widget shows it as its second line. A successful run or a refresh in
+  progress hides it. Offline the periodic worker does not run and the widgets show what is stored
+  without a hint, like the app. Where Glance cannot draw a widget it shows `widget_error` in the
+  widgets' colors (`errorUiLayout`) instead of Glance's own layout.
 - A new language restarts the app; the first start in it redraws them.
 
 ## Testing
 
 `WidgetModelTest` (tasks, shopping list, list, month, stepping, places, samples, midnight, manifest,
 title row, touch targets, preview proportions, sizes, names and descriptions of every language),
-`WidgetColorsTest`, `WidgetContrastTest`, `WidgetLinksTest`, `WidgetDataRefresherTest` (refresh only on changes). How they
+`WidgetColorsTest`, `WidgetContrastTest`, `WidgetLinksTest`, `WidgetDataRefresherTest` (refresh only on changes, forced refresh). How they
 look and behave on a launcher needs a device.

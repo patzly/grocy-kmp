@@ -81,7 +81,7 @@ private fun MonthContent(month: Long, data: WidgetData, colors: WidgetColors, te
                     data.events,
                     data.today,
                     formatWeekdayDate(data.today),
-                ),
+                ).withSyncHint(texts.hintOf(data)),
                 colors = colors,
                 onClick = openApp(WidgetLinks.calendar(CalendarView.DAY, data.today)),
             )
@@ -101,7 +101,9 @@ private fun Month(month: Long, data: WidgetData, colors: WidgetColors, texts: Wi
         monthCellsOf(month, data.today, firstDayOfWeek, data.events)
     }
     val size = LocalSize.current
-    val cellHeight = (size.height - HeaderHeight - WeekdaysHeight).value / weeks.size - LINE_WIDTH
+    val hint = if (texts.hintOf(data) != null) SyncHintHeight else 0.dp
+    val cellHeight =
+        (size.height - HeaderHeight - hint - WeekdaysHeight).value / weeks.size - LINE_WIDTH
     val places = monthChipPlaces(cellHeight)
     val cellWidth = size.width.value / DAYS_PER_WEEK
     val showsIcons = cellWidth >= ICON_CELL_WIDTH
@@ -118,10 +120,12 @@ private fun Month(month: Long, data: WidgetData, colors: WidgetColors, texts: Wi
             onAddClick = if (data.config.tasks) openApp(WidgetLinks.newTask()) else null,
             actions = 2,
             keepsTitle = true,
+            refresh = widgetRefreshOf(data, texts),
         ) {
             HeaderIconButton(R.drawable.widget_ic_chevron_left, texts.previous, colors, step(-1))
             HeaderIconButton(R.drawable.widget_ic_chevron_right, texts.next, colors, step(1))
         }
+        SyncHint(data, texts, colors)
         Row(GlanceModifier.fillMaxWidth().height(WeekdaysHeight)) {
             weeks.first().forEach { cell ->
                 Text(
@@ -284,6 +288,9 @@ private fun MonthChip(
 }
 
 private val WeekdaysHeight = 24.dp
+
+// About what a hint of two lines takes, so the chips still fit below it
+private val SyncHintHeight = 44.dp
 private const val LINE_WIDTH = 1f
 
 // From about this wide on a day has room for an icon in front of the name

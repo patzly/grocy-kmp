@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a widget shows when Glance cannot draw it, in the widgets' colors instead of Glance's -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/widget_preview_surface"
+  android:clipToOutline="true"
+  android:gravity="center"
+  android:orientation="vertical"
+  android:padding="16dp">
+  <ImageView
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:importantForAccessibility="no"
+    android:src="@drawable/widget_ic_sync_problem"
+    android:tint="@color/widget_preview_text_variant" />
+  <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:fontFamily="google-sans-medium"
+    android:gravity="center"
+    android:maxLines="3"
+    android:text="@string/widget_error"
+    android:textColor="@color/widget_preview_text"
+    android:textSize="16sp" />
+</LinearLayout>

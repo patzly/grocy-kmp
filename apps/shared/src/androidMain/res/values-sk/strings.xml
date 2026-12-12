@@ -2,6 +2,7 @@
 <resources>
   <string name="widget_tasks_label">Zoznam úloh</string>
   <string name="widget_tasks_description">Úlohy na vybavenie podľa termínu, oneskorené zvýraznené</string>
+  <string name="widget_error">Tento widget sa nepodarilo načítať</string>
   <string name="widget_month_label">Mesačný kalendár</string>
   <string name="widget_month_description">Mesiac s tým, čo je kedy splatné</string>
   <string name="widget_schedule_label">Zoznam kalendára</string>

@@ -1713,6 +1713,8 @@
   <string name="widget_log_in">Inicieu la sessió a Grocy</string>
   <string name="widget_no_tasks">No hi ha tasques pendents</string>
   <string name="widget_not_available">No disponible en aquest servidor</string>
+  <string name="action_refresh">Actualitza</string>
+  <string name="widget_sync_failed">No s\'ha pogut actualitzar. Toca per tornar-ho a provar.</string>
   <string name="sessions_title">Sessions</string>
   <string name="sessions_other">Altres sessions</string>
   <string name="sessions_saved">Sessions desades</string>

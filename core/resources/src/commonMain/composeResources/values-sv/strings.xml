@@ -1650,6 +1650,8 @@
   <string name="widget_log_in">Logga in på Grocy</string>
   <string name="widget_no_tasks">Inga uppgifter att göra</string>
   <string name="widget_not_available">Inte tillgängligt på den här servern</string>
+  <string name="action_refresh">Uppdatera</string>
+  <string name="widget_sync_failed">Det gick inte att uppdatera. Tryck för att försöka igen.</string>
   <string name="sessions_title">Sessioner</string>
   <string name="sessions_other">Andra sessioner</string>
   <string name="sessions_saved">Sparade sessioner</string>
