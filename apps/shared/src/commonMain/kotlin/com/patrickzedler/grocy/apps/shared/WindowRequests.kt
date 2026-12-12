@@ -51,7 +51,16 @@ class WindowRequests {
     internal fun routeOpened() {
         mutableOpenedRoute.value = null
     }
+
+    /**
+     * The page this window shows as a `grocy://` link ([DeepLinks.handoffLinkOf]) and the server
+     * it shows it of, while logged in: what another device continues (Android's handoff).
+     */
+    internal var shownPage: ShownPage? = null
 }
+
+/** A page of the window, [link] of the server at [serverUrl]. */
+internal data class ShownPage(val link: String, val serverUrl: String)
 
 /** Opens the pages that have a `grocy://` link ([DeepLinks.linkOf]) with [openWindow]. */
 internal fun linkWindowOpener(openWindow: (link: String) -> Unit): WindowOpener =

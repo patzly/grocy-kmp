@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared
 
+import androidx.navigation3.runtime.NavKey
 import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.feature.batteries.api.BatteriesOverviewRoute
 import com.patrickzedler.grocy.feature.batteries.api.BatteryTrackingRoute
@@ -70,6 +71,43 @@ internal object DeepLinks {
         }
         return "$SCHEME://$pageAndQuery"
     }
+
+    /**
+     * The link of the page [route] shows, for continuing it on another device: every page a link
+     * opens, with the ids it was opened for; what was typed into a form stays here.
+     */
+    fun handoffLinkOf(route: NavKey): String? {
+        linkOf(route as? Route ?: return null)?.let { return it }
+        val pageAndQuery = when (route) {
+            is StartRoute -> "start"
+            is StockOverviewRoute -> "stockOverview"
+            is PurchaseRoute -> withId("purchase", PRODUCT, route.productId)
+            is ConsumeRoute -> withId("consume", PRODUCT, route.productId)
+            is TransferRoute -> withId("transfer", PRODUCT, route.productId)
+            is InventoryRoute -> withId("inventory", PRODUCT, route.productId)
+            is StockEntriesRoute -> withId("stockEntries", PRODUCT, route.productId)
+            is StockJournalRoute -> withId("stockJournal", PRODUCT, route.productId)
+            is LocationContentSheetRoute -> "locationContentSheet"
+            is StockSpendingsRoute -> "spendings"
+            is ShoppingModeRoute -> "shoppingMode"
+            is RecipesRoute -> "recipes"
+            is MealPlanRoute -> "mealPlan"
+            is ChoresOverviewRoute -> "chores"
+            is ChoreTrackingRoute -> withId("choreTracking", CHORE, route.choreId)
+            is TasksRoute -> "tasks"
+            is TaskRoute -> withId("task", ID, route.id)
+            is BatteriesOverviewRoute -> "batteries"
+            is BatteryTrackingRoute -> withId("batteryTracking", BATTERY, route.batteryId)
+            is EquipmentRoute -> "equipment"
+            is CalendarRoute -> "calendar"
+            is SettingsRoute -> "settings"
+            else -> return null
+        }
+        return "$SCHEME://$pageAndQuery"
+    }
+
+    private fun withId(page: String, name: String, id: Int?): String =
+        id?.let { "$page?$name=$it" } ?: page
 
     private fun Ids.routeOf(page: String): Route? = when (page) {
         "start" -> StartRoute

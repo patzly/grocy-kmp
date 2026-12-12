@@ -34,6 +34,9 @@ Credential and settings stores, and the FOSS vs Play variant. Moved from CLAUDE.
   values are then kept for the session only.
 - `ServerConnection.ApiKey`/`HomeAssistant.toString()` mask the secrets; keep secrets out of
   `toString`/logs.
+- Android's handoff to another device of the user (`Handoff`, `docs/features/deep-links.md`)
+  sends only the page's `grocy://` link and a SHA-256 of the server's address, never the address,
+  a key, a header or a cookie.
 
 ## Login on a new device (Play app)
 

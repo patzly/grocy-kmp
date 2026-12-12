@@ -24,6 +24,15 @@ before the login is ignored.
 - `DeepLinks.linkOf(route)` is the way back for the pages a new window opens (recipe,
   equipment, shopping list), so a window only ever opens what a link could ask for;
   `DeepLinksTest` checks `routeOf(linkOf(route)) == route`.
+- `DeepLinks.handoffLinkOf(route)` covers every page a link opens, with its ids: Android 17's
+  handoff ("Continue on" another device of the user). `GrocyNavigation` keeps the window's page
+  in `WindowRequests.shownPage` while logged in, `MainActivity` enables the handoff and answers
+  `onHandoffActivityDataRequested` with the link and the SHA-256 of the server's address
+  (`Handoff`, `androidMain`). The other device opens the link like any other (`openDeepLink`),
+  only when it is logged in to the same server; what was typed into a form stays on the first
+  device. No web fallback: the address would leave the device and a proxy or Home Assistant
+  would not let a browser in. How the system hands the extras to the activity (intent extras)
+  is still to be checked on two devices.
 
 ## Windows
 

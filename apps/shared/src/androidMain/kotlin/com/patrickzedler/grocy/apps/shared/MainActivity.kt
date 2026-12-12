@@ -1,10 +1,13 @@
 package com.patrickzedler.grocy.apps.shared
 
+import android.app.HandoffActivityData
+import android.app.HandoffActivityDataRequestInfo
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.KeyEvent
 import android.view.KeyboardShortcutGroup
 import android.view.Menu
@@ -18,7 +21,9 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.patrickzedler.grocy.apps.shared.widget.WIDGET_LINK_EXTRA
+import com.patrickzedler.grocy.core.data.auth.AuthState
 import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -50,6 +55,8 @@ class MainActivity : ComponentActivity() {
         val graph = (application as AppGraphOwner).graph
         // Recreating the activity must not open the notification's, widget's or link's page again
         if (savedInstanceState == null) openPageOf(intent)
+        // Another device of the user may continue the page shown here (Android 17)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) setHandoffEnabled(true, null)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             recreateOnLanguageChange(graph)
         }
@@ -91,6 +98,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPageOf(intent: Intent) {
+        openHandedOverPage(intent)
         requests.openPageOf(
             action = intent.action,
             dataString = intent.dataString,
@@ -99,6 +107,26 @@ class MainActivity : ComponentActivity() {
             sharedText = intent.getStringExtra(Intent.EXTRA_TEXT),
             notification = AndroidNotifier.openedKindOf(intent),
         )
+    }
+
+    override fun onHandoffActivityDataRequested(
+        info: HandoffActivityDataRequestInfo,
+    ): HandoffActivityData? {
+        val extras = Handoff.extrasOf(requests.shownPage) ?: return null
+        val bundle = PersistableBundle().apply { extras.forEach(::putString) }
+        return HandoffActivityData.Builder(componentName).setExtras(bundle).build()
+    }
+
+    /** The page another device handed over, if this device is logged in to the same server. */
+    private fun openHandedOverPage(intent: Intent) {
+        val link = intent.getStringExtra(Handoff.LINK) ?: return
+        val serverId = intent.getStringExtra(Handoff.SERVER)
+        val graph = (application as AppGraphOwner).graph
+        lifecycleScope.launch {
+            val state = graph.authRepository.authState.first()
+            val ownServerUrl = (state as? AuthState.LoggedIn)?.connection?.serverUrl
+            Handoff.linkToOpen(link, serverId, ownServerUrl)?.let(requests::openDeepLink)
+        }
     }
 
     /** Opens the page of [link] in a window of its own beside this one. */

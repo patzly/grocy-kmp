@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -239,6 +240,16 @@ private fun GrocyNavigation(
             navigator.navigateAll(openedRoutesOf(route))
         }
         requests.routeOpened()
+    }
+
+    // What another device continues, logged out nothing
+    val connection = (authState as? AuthState.LoggedIn)?.connection
+    LaunchedEffect(navigator, connection) {
+        snapshotFlow { navigator.currentRoute }.collect { route ->
+            requests.shownPage = connection?.let { connection ->
+                DeepLinks.handoffLinkOf(route)?.let { ShownPage(it, connection.serverUrl) }
+            }
+        }
     }
 
     // The app menu of the features' screens leads to the settings

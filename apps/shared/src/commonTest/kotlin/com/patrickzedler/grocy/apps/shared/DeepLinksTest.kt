@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.apps.shared
 import com.patrickzedler.grocy.feature.chores.api.ChoreTrackingRoute
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentRoute
+import com.patrickzedler.grocy.feature.login.api.LoginChoiceRoute
 import com.patrickzedler.grocy.feature.recipes.api.RecipeRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
 import com.patrickzedler.grocy.feature.stock.api.ConsumeRoute
@@ -82,5 +83,30 @@ class DeepLinksTest {
     fun screensWithoutLinkHaveNone() {
         assertNull(DeepLinks.linkOf(StockOverviewRoute))
         assertNull(DeepLinks.linkOf(ConsumeRoute(productId = 3)))
+    }
+
+    @Test
+    fun everyPageALinkOpensContinuesOnAnotherDeviceAsTheSamePage() {
+        val links = DeepLinks.pages.map { "grocy://$it" } + listOf(
+            "grocy://purchase?product=3",
+            "grocy://stockJournal?product=4",
+            "grocy://shoppingList?list=2",
+            "grocy://recipe?id=5",
+            "grocy://choreTracking?chore=6",
+            "grocy://task?id=7",
+            "grocy://batteryTracking?battery=8",
+            "grocy://equipment?id=9",
+        )
+
+        links.mapNotNull(DeepLinks::routeOf).forEach { route ->
+            val link = DeepLinks.handoffLinkOf(route)
+
+            assertEquals(route, link?.let(DeepLinks::routeOf), "$route")
+        }
+    }
+
+    @Test
+    fun aPageNoLinkOpensDoesNotContinueElsewhere() {
+        assertNull(DeepLinks.handoffLinkOf(LoginChoiceRoute))
     }
 }
