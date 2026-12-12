@@ -1168,6 +1168,7 @@
   <string name="shopping_list_only_done">vybrané produkty</string>
   <string name="shopping_list_only_undone">nevybrané produkty</string>
   <string name="shopping_list_print">Vytisknout</string>
+  <string name="action_print">Vytisknout</string>
   <string name="shopping_list_print_failed">Nedaří se tisknout</string>
   <string name="shopping_list_print_options">Nastavení tisku</string>
   <string name="shopping_list_print_show_header">Zobrazit hlavičku</string>

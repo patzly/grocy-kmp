@@ -1108,6 +1108,7 @@
   <string name="shopping_list_only_done">Sadece tamamlanmış nesneler</string>
   <string name="shopping_list_only_undone">Yalnızca geri alınan öğeler</string>
   <string name="shopping_list_print">Yazdır</string>
+  <string name="action_print">Yazdır</string>
   <string name="shopping_list_print_failed">Yazıdırılamıyor</string>
   <string name="shopping_list_print_options">Yazdırma seçenekleri</string>
   <string name="shopping_list_print_show_header">Başlığı göster</string>

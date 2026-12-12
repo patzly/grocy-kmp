@@ -1137,6 +1137,7 @@
   <string name="shopping_list_only_done">Solo oggetti finiti</string>
   <string name="shopping_list_only_undone">Solo oggetti annullati</string>
   <string name="shopping_list_print">Stampa</string>
+  <string name="action_print">Stampa</string>
   <string name="shopping_list_print_failed">Impossibile stampare</string>
   <string name="shopping_list_print_options">Opzioni di stampa</string>
   <string name="shopping_list_print_show_header">Mostra intestazione</string>

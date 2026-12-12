@@ -1137,6 +1137,7 @@
   <string name="shopping_list_only_done">Somente Itens selecionados</string>
   <string name="shopping_list_only_undone">Somente Itens faltantes</string>
   <string name="shopping_list_print">Imprimir</string>
+  <string name="action_print">Imprimir</string>
   <string name="shopping_list_print_failed">Não foi possível imprimir</string>
   <string name="shopping_list_print_options">Opções de impressão</string>
   <string name="shopping_list_print_show_header">Mostrar cabeçalho</string>

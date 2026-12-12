@@ -51,10 +51,10 @@ private external fun hasPdfViewer(): Boolean
         return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     }""",
 )
-private external fun pdfUrlOf(base64: String): String
+internal external fun pdfUrlOf(base64: String): String
 
 @JsFun("(url) => URL.revokeObjectURL(url)")
-private external fun revokeUrl(url: String)
+internal external fun revokeUrl(url: String)
 
 @JsFun(
     """() => {

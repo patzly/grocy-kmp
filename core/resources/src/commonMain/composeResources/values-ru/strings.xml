@@ -1165,6 +1165,7 @@
   <string name="shopping_list_only_done">Только выполненные пункты</string>
   <string name="shopping_list_only_undone">Только невыполненные пункты</string>
   <string name="shopping_list_print">Печать</string>
+  <string name="action_print">Печать</string>
   <string name="shopping_list_print_failed">Не могу распечатать</string>
   <string name="shopping_list_print_options">Параметры печати</string>
   <string name="shopping_list_print_show_header">Показать заголовок</string>

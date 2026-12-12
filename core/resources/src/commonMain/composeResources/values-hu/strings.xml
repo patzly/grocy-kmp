@@ -1109,6 +1109,7 @@
   <string name="shopping_list_only_done">Csak elvégzett tételek</string>
   <string name="shopping_list_only_undone">Nem elvégzett tételek</string>
   <string name="shopping_list_print">Nyomtatás</string>
+  <string name="action_print">Nyomtatás</string>
   <string name="shopping_list_print_failed">Nem lehet nyomtatni</string>
   <string name="shopping_list_print_options">Nyomtatási beállítások</string>
   <string name="shopping_list_print_show_header">Fejléc megjelenítése</string>

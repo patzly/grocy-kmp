@@ -88,6 +88,13 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   Fullscreen API, which only works in a click, so `enter()` runs in the click and again when the
   screen opens (Android after recreation), `exit()` when it leaves. Equipment's fullscreen and
   the recipes' preparation mode use it.
+- `rememberDocumentPrinter()` (`core:ui`) prints like Grocy's pages with the browser, the
+  system's print dialog also saves as PDF: `printHtml` for documents the app builds (Android: a
+  `WebView` without JavaScript or file access hands its print adapter to `PrintManager`; web: a
+  hidden `iframe` of the app's origin, sandboxed without scripts, `srcdoc` and `print()`),
+  `printPdf` for a PDF as it is (Android: a `PrintDocumentAdapter` that writes the bytes; web: the
+  same frame on a blob of the type PDF). Saved as PDF it is named after the title
+  (`printFileNameOf`).
 - Handles that move a border sideways (the panes' drag handle, `SplitColumns`) show
   `Modifier.resizeCursor()` instead of `clickCursor`: Android's double arrow, the hand in
   browsers, whose arrows Compose cannot show.

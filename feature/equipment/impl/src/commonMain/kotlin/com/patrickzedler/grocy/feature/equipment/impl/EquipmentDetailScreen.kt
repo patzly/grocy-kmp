@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.design.component.AppBarAction
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
+import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -44,6 +45,7 @@ import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_print
 import com.patrickzedler.grocy.core.resources.action_retry
 import com.patrickzedler.grocy.core.resources.data_load_failed
 import com.patrickzedler.grocy.core.resources.data_offline
@@ -68,6 +70,7 @@ import com.patrickzedler.grocy.core.ui.PdfDocumentView
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
 import com.patrickzedler.grocy.core.ui.SavedFile
 import com.patrickzedler.grocy.core.ui.rememberAppMenu
+import com.patrickzedler.grocy.core.ui.rememberDocumentPrinter
 import com.patrickzedler.grocy.core.ui.rememberFileSaver
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import kotlinx.coroutines.launch
@@ -124,6 +127,13 @@ internal fun EquipmentDetailScreen(
     AppMenuDialogs(appMenu)
     // The manual beside the app, e.g. next to the shopping list
     val newWindow = current?.let { newWindowMenuItem(EquipmentDetailRoute(it.equipment.id)) }
+    val printer = rememberDocumentPrinter()
+    val printText = stringResource(Res.string.action_print)
+    val print = (file as? FileState.Loaded)?.takeIf { it.isPdf }?.let { pdf ->
+        AppBarMenuItem(printText) {
+            printer.printPdf(current?.equipment?.name ?: pdf.fileName, pdf.bytes)
+        }
+    }
 
     SegmentedListScreen(
         title = current?.equipment?.name.orEmpty(),
@@ -184,7 +194,7 @@ internal fun EquipmentDetailScreen(
             )
         },
         menuItems = appMenu.items,
-        actionMenuGroups = listOfNotNull(newWindow?.let(::listOf)),
+        actionMenuGroups = listOf(listOfNotNull(print, newWindow)).filter { it.isNotEmpty() },
         onMenuExpandedChange = { isMenuOpen = it },
         pane = ScreenPane.Detail.takeIf { isBesideList },
         snackbarHostState = snackbarHostState,

@@ -1137,6 +1137,7 @@
   <string name="shopping_list_only_done">רק פריטים שהושלמו</string>
   <string name="shopping_list_only_undone">רק פריטים שלא הסתיימו</string>
   <string name="shopping_list_print">הדפסה</string>
+  <string name="action_print">הדפסה</string>
   <string name="shopping_list_print_failed">לא ניתן להדפיס</string>
   <string name="shopping_list_print_options">אפשרויות הדפסה</string>
   <string name="shopping_list_print_show_header">הצגת כותרת</string>

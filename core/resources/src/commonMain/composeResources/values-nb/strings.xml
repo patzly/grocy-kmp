@@ -1109,6 +1109,7 @@
   <string name="shopping_list_only_done">Bare ferdige elementer</string>
   <string name="shopping_list_only_undone">Kun angrede enheter</string>
   <string name="shopping_list_print">Skriv ut</string>
+  <string name="action_print">Skriv ut</string>
   <string name="shopping_list_print_failed">Kan ikke skrive ut</string>
   <string name="shopping_list_print_options">Printevalg</string>
   <string name="shopping_list_print_show_header">Vis overskrift</string>

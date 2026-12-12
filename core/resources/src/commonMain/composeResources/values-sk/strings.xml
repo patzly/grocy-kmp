@@ -1165,6 +1165,7 @@
   <string name="shopping_list_only_done">Iba dokončené položky</string>
   <string name="shopping_list_only_undone">Iba nedokončené položky</string>
   <string name="shopping_list_print">Tlač</string>
+  <string name="action_print">Tlač</string>
   <string name="shopping_list_print_failed">Tlač nie je možná</string>
   <string name="shopping_list_print_options">Možnosti tlače</string>
   <string name="shopping_list_print_show_header">Zobraziť hlavičku</string>

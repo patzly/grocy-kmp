@@ -1130,6 +1130,7 @@
   <string name="shopping_list_only_done">Only done items</string>
   <string name="shopping_list_only_undone">Only undone items</string>
   <string name="shopping_list_print">Print</string>
+  <string name="action_print">Print</string>
   <string name="shopping_list_print_failed">Unable to print</string>
   <string name="shopping_list_print_options">Print options</string>
   <string name="shopping_list_print_show_header">Show header</string>

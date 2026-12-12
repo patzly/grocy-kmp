@@ -1109,6 +1109,7 @@
   <string name="shopping_list_only_done">Alleen afgehandelde items</string>
   <string name="shopping_list_only_undone">Alleen nog niet afgehandelde items</string>
   <string name="shopping_list_print">Afdrukken</string>
+  <string name="action_print">Afdrukken</string>
   <string name="shopping_list_print_failed">Kan niet afdrukken</string>
   <string name="shopping_list_print_options">Printopties</string>
   <string name="shopping_list_print_show_header">Toon koptekst</string>

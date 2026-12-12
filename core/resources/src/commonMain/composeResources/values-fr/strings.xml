@@ -1137,6 +1137,7 @@
   <string name="shopping_list_only_done">Seulement les éléments faits</string>
   <string name="shopping_list_only_undone">Uniquement les éléments annulés</string>
   <string name="shopping_list_print">Imprimer</string>
+  <string name="action_print">Imprimer</string>
   <string name="shopping_list_print_failed">Impossible d'imprimer</string>
   <string name="shopping_list_print_options">Options d'impression</string>
   <string name="shopping_list_print_show_header">Montrer l'en-tête</string>

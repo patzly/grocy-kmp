@@ -1164,6 +1164,7 @@
   <string name="shopping_list_only_done">Тільки відмічені</string>
   <string name="shopping_list_only_undone">Тільки невідмінені</string>
   <string name="shopping_list_print">Друк</string>
+  <string name="action_print">Друк</string>
   <string name="shopping_list_print_failed">Неможливо надрукувати</string>
   <string name="shopping_list_print_options">Налаштування друку</string>
   <string name="shopping_list_print_show_header">Показати шапку</string>

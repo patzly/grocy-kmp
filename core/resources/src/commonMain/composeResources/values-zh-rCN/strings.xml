@@ -1080,6 +1080,7 @@
   <string name="shopping_list_only_done">‎仅完成项目‎</string>
   <string name="shopping_list_only_undone">仅未完成的项目</string>
   <string name="shopping_list_print">打印</string>
+  <string name="action_print">打印</string>
   <string name="shopping_list_print_failed">无法打印</string>
   <string name="shopping_list_print_options">打印选项</string>
   <string name="shopping_list_print_show_header">显示标题</string>

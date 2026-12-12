@@ -1108,6 +1108,7 @@
   <string name="shopping_list_only_done">Endast klara poster</string>
   <string name="shopping_list_only_undone">Endast ångrade poster</string>
   <string name="shopping_list_print">Skriv ut</string>
+  <string name="action_print">Skriv ut</string>
   <string name="shopping_list_print_failed">Kan inte skriva ut</string>
   <string name="shopping_list_print_options">Utskriftsinställningar</string>
   <string name="shopping_list_print_show_header">Visa rubrik</string>

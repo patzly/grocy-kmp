@@ -1109,6 +1109,7 @@
   <string name="shopping_list_only_done">Nur erledigte Einträge</string>
   <string name="shopping_list_only_undone">Nur unerledigte Einträge</string>
   <string name="shopping_list_print">Drucken</string>
+  <string name="action_print">Drucken</string>
   <string name="shopping_list_print_failed">Drucken nicht möglich</string>
   <string name="shopping_list_print_options">Druckoptionen</string>
   <string name="shopping_list_print_show_header">Kopfzeile anzeigen</string>
