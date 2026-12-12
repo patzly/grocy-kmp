@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -234,7 +235,12 @@ private fun DayNumber(day: CalendarDay, onClick: () -> Unit) {
             .size(DayNumberSize)
             .clip(CircleShape)
             .then(if (day.isToday) Modifier.background(scheme.primary) else Modifier)
-            .clickable(onClickLabel = openLabel, onClick = onClick)
+            .clickable(
+                interactionSource = null,
+                indication = ripple(focusRingShape = CircleShape),
+                onClickLabel = openLabel,
+                onClick = onClick,
+            )
             .clickCursor()
             .alpha(if (day.isOutside) OUTSIDE_ALPHA else 1f)
             .semantics(mergeDescendants = true) { contentDescription = description },

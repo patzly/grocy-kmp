@@ -15,9 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -325,7 +326,13 @@ private fun ColorSwatch(hex: String, isSelected: Boolean, onClick: () -> Unit) {
             .size(SwatchSize)
             .clip(CircleShape)
             .background(roles.color)
-            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .selectable(
+                selected = isSelected,
+                interactionSource = null,
+                indication = ripple(focusRingShape = CircleShape),
+                role = Role.RadioButton,
+                onClick = onClick,
+            )
             .clickCursor()
             .semantics { contentDescription = hex },
     ) {

@@ -9,13 +9,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,10 +51,11 @@ import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperField
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
-import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
+import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.model.text.CALCULATION_DECIMALS
@@ -64,13 +66,13 @@ import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.calculation_invalid
 import com.patrickzedler.grocy.core.resources.data_date_invalid
-import com.patrickzedler.grocy.core.resources.data_not_before_now
 import com.patrickzedler.grocy.core.resources.data_datetime_invalid
 import com.patrickzedler.grocy.core.resources.data_none
+import com.patrickzedler.grocy.core.resources.data_not_before_now
 import com.patrickzedler.grocy.core.resources.data_number_invalid
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 /** One item of a group; it gets its position for the segmented shape. */
 typealias GroupItem = @Composable (index: Int, count: Int) -> Unit
@@ -317,7 +319,8 @@ fun TextItem(
                             enabled = enabled,
                             role = Role.Button,
                             interactionSource = null,
-                            indication = null,
+                            // Hover and the keyboard's focus ring in the field's shape
+                            indication = ripple(focusRingShape = RoundedTextFieldDefaults.shape),
                         ) {
                             haptic.confirm()
                             onFieldClick()

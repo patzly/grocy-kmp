@@ -3,7 +3,9 @@ package com.patrickzedler.grocy.core.design
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -71,7 +73,11 @@ fun GrocyTheme(
             colorRoleSpecOf(appearance, isDark)
         }
     }
-    CompositionLocalProvider(LocalColorRoleSpec provides roleSpec) {
+    CompositionLocalProvider(
+        LocalColorRoleSpec provides roleSpec,
+        // Material 3 Expressive's focus ring instead of a faint layer, seen on every surface
+        LocalRippleThemeConfiguration provides FocusRingConfiguration,
+    ) {
         MaterialExpressiveTheme(
             colorScheme = shownColorScheme,
             typography = grocyTypography(),
@@ -80,6 +86,12 @@ fun GrocyTheme(
         )
     }
 }
+
+/**
+ * Material's inset focus ring of 2.dp in `secondary` with an inner ring in `onSecondary`, for
+ * every component with a ripple that the keyboard focuses.
+ */
+internal val FocusRingConfiguration = RippleDefaults.InsetFocusRingThemeConfiguration
 
 /** The primary color [GrocyTheme] shows for [appearance] without colors of the wallpaper. */
 fun seededPrimaryColor(appearance: AppearanceSettings, isDark: Boolean): Color =

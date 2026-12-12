@@ -49,6 +49,8 @@ import androidx.navigation3.scene.SceneDecoratorStrategy
 import androidx.navigation3.scene.SceneDecoratorStrategyScope
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
+import com.patrickzedler.grocy.core.design.component.LocalPaneFocus
+import com.patrickzedler.grocy.core.design.component.PaneFocus
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -279,7 +281,10 @@ internal class PaneBackgroundScene(val scene: Scene<NavKey>) : Scene<NavKey> by 
             // one pixel for screenshots) is measured once before the scene turns single pane,
             // and Material's scaffold throws when it clamps the handle into that width
             Box(Modifier.atLeastWidth(MinTwoPaneWidth)) {
-                CompositionLocalProvider(LocalSceneShowsPanes provides true) {
+                CompositionLocalProvider(
+                    LocalSceneShowsPanes provides true,
+                    LocalPaneFocus provides remember { PaneFocus() },
+                ) {
                     scene.content()
                 }
             }

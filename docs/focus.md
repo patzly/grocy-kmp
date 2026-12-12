@@ -115,6 +115,9 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
   of this comes with `RoundedTextField` inside a form.
 - A `HelpButton` shows its tooltip while it has the keyboard's focus, Escape closes it; touch
   input passes it like every button.
+- What has the keyboard's focus shows the focus ring (`docs/design.md`), touch shows none.
+- Beside each other, list and detail are one focus group each: F6 or Shift+F6 goes to the
+  other pane, back in a pane the focus is where it was (`docs/features/master-data.md`).
 - Tab reaches every control in order. Never make a control unfocusable to skip it on the way,
   touch input skips buttons by itself (`clickable` is not focusable in touch mode).
 - The search closes with Escape, its keyboard action only closes the keyboard.

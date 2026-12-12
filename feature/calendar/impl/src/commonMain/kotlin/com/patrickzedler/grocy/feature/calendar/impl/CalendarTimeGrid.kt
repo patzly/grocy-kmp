@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -203,7 +204,11 @@ internal fun MoreChip(count: Int, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(ChipHeight)
             .clip(MaterialTheme.shapes.small)
-            .clickable(onClick = onClick)
+            .clickable(
+                interactionSource = null,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.small),
+                onClick = onClick,
+            )
             .clickCursor(),
     ) {
         Text(

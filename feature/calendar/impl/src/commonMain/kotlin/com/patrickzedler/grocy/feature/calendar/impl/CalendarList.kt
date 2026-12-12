@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -192,7 +193,11 @@ private fun ListEventChip(
             .heightIn(min = ListChipMinHeight)
             .clip(MaterialTheme.shapes.large)
             .background(roles.container)
-            .clickable(onClick = click)
+            .clickable(
+                interactionSource = null,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.large),
+                onClick = click,
+            )
             .clickCursor()
             .clearAndSetSemantics {
                 contentDescription = description

@@ -12,6 +12,12 @@ text fields, buttons, text or a scanner), `SegmentedListDefaults.colors()`/`.sha
 for `SegmentedListItem`s, and `AppBarIconButton` for app bar actions.
 
 - Screen background is always `surfaceContainer` (`Scaffold(containerColor = ...)`).
+- The keyboard's focus is Material 3 Expressive's inset ring (2.dp `secondary`, inner ring
+  `onSecondary`, `GrocyTheme` provides `RippleDefaults.InsetFocusRingThemeConfiguration`), at
+  least 3:1 against `surface` and `surfaceContainer` in every appearance (`FocusRingTest`).
+  Material's components draw it in their shape; a raw `clickable` on a clipped shape passes the
+  shape: `indication = ripple(focusRingShape = shape)`. Never `indication = null` on something
+  the keyboard reaches.
 - Top app bar: `LargeFlexibleTopAppBar` (Material 3 Expressive) with the expanded title at the
   start and the collapsed one centered. Compose aligns both rows alike, so `SegmentedListScreen`
   centers them and lets the expanded row's title fill its width (text at its start), which puts

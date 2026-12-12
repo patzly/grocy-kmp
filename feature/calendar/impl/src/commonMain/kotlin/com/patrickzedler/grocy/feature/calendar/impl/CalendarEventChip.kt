@@ -17,13 +17,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -33,10 +34,10 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.LocalColorRoleSpec
 import com.patrickzedler.grocy.core.design.component.StatusColor
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
-import com.patrickzedler.grocy.core.design.LocalColorRoleSpec
 import com.patrickzedler.grocy.core.design.component.customStatusColorOf
 import com.patrickzedler.grocy.core.model.calendar.CalendarColorSetting
 import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
@@ -116,7 +117,11 @@ internal fun EventChip(
             .height(ChipHeight)
             .clip(MaterialTheme.shapes.small)
             .background(roles.container)
-            .clickable(onClick = click)
+            .clickable(
+                interactionSource = null,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.small),
+                onClick = click,
+            )
             .clickCursor()
             .clearAndSetSemantics {
                 contentDescription = description

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,7 +85,11 @@ internal fun DayBadge(
                 .then(
                     if (onClick != null) {
                         Modifier
-                            .clickable(onClickLabel = openLabel) {
+                            .clickable(
+                                interactionSource = null,
+                                indication = ripple(focusRingShape = CircleShape),
+                                onClickLabel = openLabel,
+                            ) {
                                 haptic.confirm()
                                 onClick()
                             }

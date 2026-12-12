@@ -209,6 +209,7 @@ fun SegmentedListScreen(
                 },
             )
             .then(if (shownPane != null) Modifier.paneMargin(shownPane) else Modifier)
+            .paneFocus(shownPane)
             .nestedScroll(scrollBehavior.nestedScrollConnection)
             .then(
                 if (floatingToolbar != null && hidesToolbar) {

@@ -12,6 +12,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -138,7 +139,12 @@ fun FormattedText(
                             .minimumInteractiveComponentSize()
                             .clip(MaterialTheme.shapes.small)
                             .clickCursor()
-                            .clickable(role = Role.Button) {
+                            .clickable(
+                                interactionSource = null,
+                                // The keyboard's focus ring follows the clipped shape
+                                indication = ripple(focusRingShape = MaterialTheme.shapes.small),
+                                role = Role.Button,
+                            ) {
                                 haptic.confirm()
                                 uriHandler.tryOpenUri(block.url)
                             }

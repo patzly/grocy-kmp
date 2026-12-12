@@ -26,7 +26,10 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   directive) the form opens beside its list, before a choice `DetailPlaceholder` (`core:design`)
   fills the detail pane with `objects_select_hint` (icon and text directly on the pane's
   `surfaceContainer`, no card); narrower windows show list and form one after
-  the other. Both panes start half and half with Material's `VerticalDragHandle` between them
+  the other. Each pane is one focus group for the keyboard (`Modifier.paneFocus` in
+  `SegmentedListScreen`, `PaneFocus` of the two pane scene): F6 or Shift+F6 moves the focus into
+  the other pane, and coming back into a pane focuses what had the focus there last
+  (`focusRestorer`). Both panes start half and half with Material's `VerticalDragHandle` between them
   (`PaneAnchors` 1/2, 1/3, 2/3: drag, the screen reader's action or the arrow keys, a tick per
   snap; `PaneBackgroundScene` measures the scene at least 48.dp wide, Material's scaffold throws
   when it clamps the handle into a window narrower than its margins, e.g. the one pixel window
