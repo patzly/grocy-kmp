@@ -1447,6 +1447,7 @@
   <string name="equipment_no_file">ファイルが選択されていません</string>
   <string name="equipment_download">ファイルをダウンロード</string>
   <string name="equipment_fullscreen">フルスクリーン拡大</string>
+  <string name="equipment_fullscreen_exit">フルスクリーンを終了</string>
   <string name="equipment_manual_none">ファイルが選択されていません</string>
   <string name="equipment_manual_will_delete">現在のファイルは保存時に削除されます</string>
   <string name="objects_delete_equipment">機器「%1$s」を削除してもよろしいですか？</string>

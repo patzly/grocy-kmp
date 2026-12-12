@@ -1544,6 +1544,7 @@
   <string name="equipment_download">Download file</string>
   <string name="equipment_save_failed">The file could not be saved</string>
   <string name="equipment_fullscreen">Expand to fullscreen</string>
+  <string name="equipment_fullscreen_exit">Exit fullscreen</string>
   <string name="equipment_choose_file">Choose a PDF file</string>
   <string name="equipment_manual_none">No file selected</string>
   <string name="equipment_manual_will_delete">The current file will be deleted on save</string>

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.feature.equipment.impl
 
+import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -17,6 +18,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.equipment_detail_hint
 import com.patrickzedler.grocy.core.resources.ic_rounded_build
 import com.patrickzedler.grocy.core.ui.appMenuItems
+import com.patrickzedler.grocy.core.ui.rememberFullscreenController
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentFormRoute
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentRoute
@@ -73,6 +75,14 @@ fun EntryProviderScope<NavKey>.equipmentEntries(
             if (route.inList) detailPaneMetadata(EQUIPMENT_SCENE) else ownScreenMetadata()
         },
     ) { route ->
+        val fullscreen = rememberFullscreenController()
+        if (!route.inList) {
+            // Also after the app was recreated; browsers only take it from the click before
+            DisposableEffect(fullscreen) {
+                fullscreen.enter()
+                onDispose { fullscreen.exit() }
+            }
+        }
         EquipmentDetailScreen(
             viewModel = viewModel { EquipmentDetailViewModel(route.id, masterData, equipment) },
             isBesideList = showsDetailBesideList(),
@@ -80,8 +90,10 @@ fun EntryProviderScope<NavKey>.equipmentEntries(
             onBackClick = navigator::goBack,
             onEditClick = { navigator.navigate(EquipmentFormRoute(route.id)) },
             onFullscreenClick = {
+                fullscreen.enter()
                 navigator.navigate(EquipmentDetailRoute(route.id, inList = false))
             },
+            isFullscreen = !route.inList,
         )
     }
 

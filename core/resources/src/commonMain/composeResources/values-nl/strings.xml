@@ -1498,6 +1498,7 @@
   <string name="equipment_no_file">Geen bestand geslecteerd</string>
   <string name="equipment_download">Download bestand</string>
   <string name="equipment_fullscreen">Fullscreen</string>
+  <string name="equipment_fullscreen_exit">Volledig scherm verlaten</string>
   <string name="equipment_manual_none">Geen bestand geslecteerd</string>
   <string name="equipment_manual_will_delete">Het huidige bestand wordt bij het opslaan verwijderd</string>
   <string name="objects_delete_equipment">Weet je zeker dat je apparaat "%1$s" wilt verwijderen?</string>

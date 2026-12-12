@@ -1549,6 +1549,7 @@
   <string name="equipment_no_file">Nenhum arquivo selecionado</string>
   <string name="equipment_download">Baixar arquivo</string>
   <string name="equipment_fullscreen">Expandir para tela inteira</string>
+  <string name="equipment_fullscreen_exit">Sair da tela cheia</string>
   <string name="equipment_manual_none">Nenhum arquivo selecionado</string>
   <string name="equipment_manual_will_delete">O arquivo atual será deletado ao salvar</string>
   <string name="objects_delete_equipment">Você tem certeza que deseja remover o eletrodoméstico "%1$s"?</string>

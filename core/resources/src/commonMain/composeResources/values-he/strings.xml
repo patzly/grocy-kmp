@@ -1549,6 +1549,7 @@
   <string name="equipment_no_file">לא נבחר קובץ</string>
   <string name="equipment_download">הורדת קובץ</string>
   <string name="equipment_fullscreen">הרחבה למסך מלא</string>
+  <string name="equipment_fullscreen_exit">יציאה ממסך מלא</string>
   <string name="equipment_manual_none">לא נבחר קובץ</string>
   <string name="equipment_manual_will_delete">הקובץ הנוכחי יימחק עם השמירה</string>
   <string name="objects_delete_equipment">למחוק את הציוד „%1$s”?</string>

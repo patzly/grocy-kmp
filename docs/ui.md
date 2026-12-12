@@ -82,6 +82,12 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   out and move to their new place with the default spring, e.g. between groups.
 - Chips: `LocalChipSize` (`core:forms`) provides `ChipSize.LARGE` for field and filter chips
   readable at arm's length (title medium, 40.dp high, 20.dp icons), e.g. the shopping mode.
+- `rememberFullscreenController()` (`core:ui`) is Grocy's "Expand to fullscreen": on Android
+  the system bars hide until swiped in and, from Android 14 in split screen or a desktop window,
+  `requestFullscreenMode` fills the display (`requestsFullscreenMode`); browsers use the
+  Fullscreen API, which only works in a click, so `enter()` runs in the click and again when the
+  screen opens (Android after recreation), `exit()` when it leaves. Equipment's fullscreen and
+  the recipes' preparation mode use it.
 - Handles that move a border sideways (the panes' drag handle, `SplitColumns`) show
   `Modifier.resizeCursor()` instead of `clickCursor`: Android's double arrow, the hand in
   browsers, whose arrows Compose cannot show.

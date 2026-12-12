@@ -50,6 +50,7 @@ import com.patrickzedler.grocy.core.resources.data_offline
 import com.patrickzedler.grocy.core.resources.equipment_download
 import com.patrickzedler.grocy.core.resources.equipment_edit
 import com.patrickzedler.grocy.core.resources.equipment_fullscreen
+import com.patrickzedler.grocy.core.resources.equipment_fullscreen_exit
 import com.patrickzedler.grocy.core.resources.equipment_manual
 import com.patrickzedler.grocy.core.resources.equipment_no_file
 import com.patrickzedler.grocy.core.resources.equipment_no_manual
@@ -60,6 +61,7 @@ import com.patrickzedler.grocy.core.resources.equipment_save_failed
 import com.patrickzedler.grocy.core.resources.ic_rounded_download
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit
 import com.patrickzedler.grocy.core.resources.ic_rounded_fullscreen
+import com.patrickzedler.grocy.core.resources.ic_rounded_fullscreen_exit
 import com.patrickzedler.grocy.core.ui.AppMenuDialogs
 import com.patrickzedler.grocy.core.ui.LocalAppMenuLinks
 import com.patrickzedler.grocy.core.ui.PdfDocumentView
@@ -87,6 +89,7 @@ internal fun EquipmentDetailScreen(
     onEditClick: () -> Unit,
     onFullscreenClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isFullscreen: Boolean = false,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -147,6 +150,21 @@ internal fun EquipmentDetailScreen(
                             painter = painterResource(Res.drawable.ic_rounded_fullscreen),
                             contentDescription = stringResource(Res.string.equipment_fullscreen),
                             onClick = onFullscreenClick,
+                            modifier = actionModifier,
+                            interactionSource = interactionSource,
+                        )
+                    },
+                )
+            }
+            if (isFullscreen) {
+                add(
+                    AppBarAction { actionModifier, interactionSource ->
+                        AppBarIconButton(
+                            painter = painterResource(Res.drawable.ic_rounded_fullscreen_exit),
+                            contentDescription = stringResource(
+                                Res.string.equipment_fullscreen_exit,
+                            ),
+                            onClick = onBackClick,
                             modifier = actionModifier,
                             interactionSource = interactionSource,
                         )

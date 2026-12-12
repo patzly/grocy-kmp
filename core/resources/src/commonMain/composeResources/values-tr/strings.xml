@@ -1497,6 +1497,7 @@
   <string name="equipment_no_file">Hiçbir dosya seçilmedi</string>
   <string name="equipment_download">Dosyayı indir</string>
   <string name="equipment_fullscreen">Tam ekran yap</string>
+  <string name="equipment_fullscreen_exit">Tam ekrandan çık</string>
   <string name="equipment_manual_none">Hiçbir dosya seçilmedi</string>
   <string name="equipment_manual_will_delete">Kayıt ettiğinizde mevcut dosya silinecek</string>
   <string name="objects_delete_equipment">"%1$s" ekipmanını silmek istediğinizden emin misiniz?</string>

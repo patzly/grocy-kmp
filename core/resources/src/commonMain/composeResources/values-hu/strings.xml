@@ -1498,6 +1498,7 @@
   <string name="equipment_no_file">Nincs fájl kiválasztva</string>
   <string name="equipment_download">Fájl letöltése</string>
   <string name="equipment_fullscreen">Teljes képernyős megjelenítés</string>
+  <string name="equipment_fullscreen_exit">Kilépés a teljes képernyőből</string>
   <string name="equipment_manual_none">Nincs fájl kiválasztva</string>
   <string name="equipment_manual_will_delete">Az aktuális fájl törlődik mentéskor</string>
   <string name="objects_delete_equipment">Biztosan törölni szeretnéd a(z) "%1$s" eszközt?</string>

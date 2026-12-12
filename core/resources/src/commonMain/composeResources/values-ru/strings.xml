@@ -1600,6 +1600,7 @@
   <string name="equipment_no_file">Файл не выбран</string>
   <string name="equipment_download">Скачать файл</string>
   <string name="equipment_fullscreen">Раскрыть на весь экран</string>
+  <string name="equipment_fullscreen_exit">Выйти из полноэкранного режима</string>
   <string name="equipment_manual_none">Файл не выбран</string>
   <string name="equipment_manual_will_delete">Текущий файл будет удален при сохранении</string>
   <string name="objects_delete_equipment">Вы действительно хотите удалить оборудование "%1$s"?</string>

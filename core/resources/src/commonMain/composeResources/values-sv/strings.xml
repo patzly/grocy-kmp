@@ -1497,6 +1497,7 @@
   <string name="equipment_no_file">Ingen fil vald</string>
   <string name="equipment_download">Ladda ner fil</string>
   <string name="equipment_fullscreen">Expandera till fullskärm</string>
+  <string name="equipment_fullscreen_exit">Avsluta helskärm</string>
   <string name="equipment_manual_none">Ingen fil vald</string>
   <string name="equipment_manual_will_delete">Den aktuella filen raderas när du sparar</string>
   <string name="objects_delete_equipment">Är du säker på att du vill radera utrustningen "%1$s"?</string>

@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.feature.recipes.impl
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
@@ -20,6 +21,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_menu_book
 import com.patrickzedler.grocy.core.resources.recipes_select_hint
 import com.patrickzedler.grocy.core.ui.appMenuItems
+import com.patrickzedler.grocy.core.ui.rememberFullscreenController
 import com.patrickzedler.grocy.feature.masterdata.api.ProductRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserfieldsRoute
 import com.patrickzedler.grocy.feature.recipes.api.MealPlanRoute
@@ -114,6 +116,7 @@ fun EntryProviderScope<NavKey>.recipesEntries(
 
     entry<RecipeRoute>(metadata = detailPaneMetadata(RECIPES_SCENE)) { route ->
         val language = appLanguage()
+        val fullscreen = rememberFullscreenController()
         RecipeScreen(
             viewModel = viewModel {
                 RecipeViewModel(
@@ -136,7 +139,11 @@ fun EntryProviderScope<NavKey>.recipesEntries(
             links = RecipeLinks(
                 // Takes the card's place beside the list, back returns to the card
                 onEditClick = { navigator.navigate(RecipeFormRoute(it)) },
-                onPreparationModeClick = { navigator.navigate(RecipePreparationRoute(it)) },
+                // Grocy's fullscreen card; browsers only allow it in the click
+                onPreparationModeClick = {
+                    fullscreen.enter()
+                    navigator.navigate(RecipePreparationRoute(it))
+                },
                 onActionDone = { event ->
                     when (event) {
                         is RecipeActionEvent.Copied -> navigator.openDetail(RecipeRoute(event.id))
@@ -154,6 +161,11 @@ fun EntryProviderScope<NavKey>.recipesEntries(
     // A screen of its own, the kitchen needs the whole window
     entry<RecipePreparationRoute>(metadata = ownScreenMetadata()) { route ->
         val language = appLanguage()
+        val fullscreen = rememberFullscreenController()
+        DisposableEffect(fullscreen) {
+            fullscreen.enter()
+            onDispose { fullscreen.exit() }
+        }
         RecipePreparationScreen(
             viewModel = viewModel {
                 RecipeViewModel(

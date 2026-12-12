@@ -1549,6 +1549,7 @@
   <string name="equipment_no_file">Nessun file selezionato</string>
   <string name="equipment_download">Scarica il file</string>
   <string name="equipment_fullscreen">Espandi a schermo intero</string>
+  <string name="equipment_fullscreen_exit">Esci da schermo intero</string>
   <string name="equipment_manual_none">Nessun file selezionato</string>
   <string name="equipment_manual_will_delete">Il file corrente verrà eliminato al salvataggio</string>
   <string name="objects_delete_equipment">Sei sicuro di voler eliminare l'attrezzatura "%1$s"?</string>

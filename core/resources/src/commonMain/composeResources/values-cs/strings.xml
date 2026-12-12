@@ -1604,6 +1604,7 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="equipment_no_file">Soubor není vybraný</string>
   <string name="equipment_download">Stáhnout soubor</string>
   <string name="equipment_fullscreen">Rozšířit na celou stránku</string>
+  <string name="equipment_fullscreen_exit">Ukončit celou obrazovku</string>
   <string name="equipment_manual_none">Soubor není vybraný</string>
   <string name="equipment_manual_will_delete">Soubor se smaže až po kliknutí na tlačítku Uložit</string>
   <string name="objects_delete_equipment">Odstranit zařízení „%1$s“?</string>

@@ -86,18 +86,19 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   the shopping list covers what is missing, like Grocy), Edit, the preparation mode (`cooking`),
   Scroll to top; the app bar's menu has the recipe actions above the app menu.
 - Preparation mode (`RecipePreparationRoute`, `RecipePreparationScreen` with its own
-  `RecipeViewModel`): the card for cooking in a screen of its own like the shopping mode, a
-  close button, "Preparation mode" as title, no toolbar or FAB. The overflow menu only holds the
-  checkable "Keep screen on", on whenever the mode opens, until it is closed (ViewModel state,
-  never saved). The desired servings are only shown (`recipeHeader(editsServings = false)`):
-  the recipe's card chooses them. From Material's expanded width (840 dp, `showsSecondColumn`) the picture,
-  servings and ingredients form the left column and the preparations the right one, each
-  scrolling on its own on a surface of its own with the drag handle between them like list and
-  details (`SegmentedListScreen(secondContent)`); narrower screens follow the card's order. A
-  half opened foldable shows both at any width: in book posture one column on each half of the
-  fold without the handle, in tabletop posture the preparations on the upright half and the
-  ingredients to check off on the half the device stands on (`SplitRows`), each scrolling on
-  its own.
+  `RecipeViewModel`): the card for cooking in a screen of its own like the shopping mode, in the
+  window's full screen like Grocy's fullscreen card (`rememberFullscreenController`, left when the
+  mode closes), a close button, "Preparation mode" as title, no toolbar or FAB. The overflow menu
+  only holds the checkable "Keep screen on", on whenever the mode opens, until it is closed
+  (ViewModel state, never saved). The desired servings are only shown
+  (`recipeHeader(editsServings = false)`): the recipe's card chooses them. From Material's expanded
+  width (840 dp, `showsSecondColumn`) the picture, servings and ingredients form the left column and
+  the preparations the right one, each scrolling on its own on a surface of its own with the drag
+  handle between them like list and details (`SegmentedListScreen(secondContent)`); narrower screens
+  follow the card's order. A half opened foldable shows both at any width: in book posture one
+  column on each half of the fold without the handle, in tabletop posture the preparations on the
+  upright half and the ingredients to check off on the half the device stands on (`SplitRows`), each
+  scrolling on its own.
 - Form (`RecipeFormScreen`, `RecipeFormViewModel` on `ObjectFormViewModel`): name, servings
   (Grocy's help), "Do not check against the shopping list" (with the shopping list feature),
   "Produces product" (with the stock feature), the preparation (plain text, an unchanged one

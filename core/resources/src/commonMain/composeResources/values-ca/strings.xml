@@ -1549,6 +1549,7 @@
   <string name="equipment_no_file">No s'ha seleccionat arxiu</string>
   <string name="equipment_download">Descarregar arxiu</string>
   <string name="equipment_fullscreen">Expandir a pantalla completa</string>
+  <string name="equipment_fullscreen_exit">Surt de la pantalla completa</string>
   <string name="equipment_manual_none">No s'ha seleccionat arxiu</string>
   <string name="equipment_manual_will_delete">L'arxiu actual serà eliminat al guardar</string>
   <string name="objects_delete_equipment">Segur que voleu suprimir l'equip "%1$s"?</string>
