@@ -2,10 +2,12 @@ package com.patrickzedler.grocy.core.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.MutableContextWrapper
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Build
 import android.security.KeyChain
+import android.view.ViewGroup
 import android.webkit.ClientCertRequest
 import android.webkit.CookieManager
 import android.webkit.SslErrorHandler
@@ -15,6 +17,7 @@ import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,12 +36,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -49,6 +48,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.webkit.ProxyConfig
 import androidx.webkit.ProxyController
 import androidx.webkit.WebViewFeature
@@ -65,16 +65,6 @@ import org.jetbrains.compose.resources.stringResource
 
 actual val isBrowserLoginSupported: Boolean = true
 
-/** Whether the browser may load: its proxy is set up, or there is none to set up. */
-private sealed interface BrowserState {
-    data object Preparing : BrowserState
-
-    data object Ready : BrowserState
-
-    /** The app sends requests through a proxy this device's WebView cannot use. */
-    data object ProxyUnsupported : BrowserState
-}
-
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 actual fun BrowserLoginDialog(
@@ -84,38 +74,19 @@ actual fun BrowserLoginDialog(
 ) {
     val networkOf = LocalBrowserLoginNetwork.current
     val network = remember { networkOf() }
-    val currentOnServerPage by rememberUpdatedState(onServerPage)
-    var state by remember { mutableStateOf<BrowserState>(BrowserState.Preparing) }
-    var progress by remember { mutableFloatStateOf(0f) }
-    var webView by remember { mutableStateOf<WebView?>(null) }
+    val activity = LocalActivity.current
+    // Outlives a recreated activity, so the login page and what was typed into it stay
+    val holder = viewModel(key = "browser login") {
+        BrowserLoginHolder<WebView>(destroy = ::destroyLoginWebView)
+    }
+    SideEffect { holder.onServerPage = onServerPage }
 
     // Starts without cookies of an earlier login and leaves none behind, the app keeps its own
-    DisposableEffect(network.proxy) {
-        val proxyRule = proxyRuleOf(network.proxy)
-        val proxyController = proxyRule?.let {
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
-                ProxyController.getInstance()
-            } else {
-                null
-            }
-        }
-        val cookieManager = CookieManager.getInstance()
-        cookieManager.removeAllCookies {
-            when {
-                !opensBrowser(network.proxy) -> state = BrowserState.ProxyUnsupported
-                proxyRule == null -> state = BrowserState.Ready
-                proxyController == null -> state = BrowserState.ProxyUnsupported
-                else -> proxyController.setProxyOverride(
-                    ProxyConfig.Builder().addProxyRule(proxyRule).build(),
-                    Runnable::run,
-                ) { state = BrowserState.Ready }
-            }
-        }
+    DisposableEffect(holder) {
+        holder.prepare { prepareSession(network) { holder.state = it } }
         onDispose {
-            cookieManager.removeAllCookies(null)
-            cookieManager.flush()
-            WebStorage.getInstance().deleteAllData()
-            proxyController?.clearProxyOverride(Runnable::run) {}
+            // A new activity shows the same browser, closing it ends the session
+            if (activity?.isChangingConfigurations != true) holder.close()
         }
     }
 
@@ -127,7 +98,7 @@ actual fun BrowserLoginDialog(
         ),
     ) {
         BackHandler {
-            val view = webView
+            val view = holder.current
             if (view != null && view.canGoBack()) view.goBack() else onDismissRequest()
         }
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
@@ -147,13 +118,13 @@ actual fun BrowserLoginDialog(
                         )
                     },
                 )
-                if (progress < 1f && state == BrowserState.Ready) {
+                if (holder.progress < 1f && holder.state == BrowserState.Ready) {
                     LinearWavyProgressIndicator(
-                        progress = { progress },
+                        progress = { holder.progress },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                when (state) {
+                when (holder.state) {
                     BrowserState.Preparing -> Unit
                     BrowserState.ProxyUnsupported -> Text(
                         text = stringResource(Res.string.login_browser_proxy_unsupported),
@@ -164,20 +135,23 @@ actual fun BrowserLoginDialog(
                     )
                     BrowserState.Ready -> AndroidView(
                         factory = { context ->
-                            loginWebView(
-                                context = context,
-                                serverUrl = serverUrl,
-                                network = network,
-                                onProgress = { progress = it },
-                                onServerPage = { currentOnServerPage(it) },
-                            ).also { webView = it }
+                            holder.view {
+                                loginWebView(
+                                    // Lent to each activity in turn, so none leaks
+                                    context = MutableContextWrapper(context.applicationContext),
+                                    serverUrl = serverUrl,
+                                    network = network,
+                                    onProgress = { holder.progress = it },
+                                    onServerPage = { holder.onServerPage(it) },
+                                )
+                            }.also { view ->
+                                (view.parent as? ViewGroup)?.removeView(view)
+                                (view.context as MutableContextWrapper).baseContext = context
+                            }
                         },
                         onRelease = { view ->
-                            view.stopLoading()
-                            view.clearCache(true)
-                            view.clearHistory()
-                            view.destroy()
-                            webView = null
+                            (view.context as MutableContextWrapper).baseContext =
+                                view.context.applicationContext
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -185,6 +159,50 @@ actual fun BrowserLoginDialog(
             }
         }
     }
+}
+
+/**
+ * Removes the cookies of an earlier login, then sets up the browser's proxy like the app's
+ * requests; [onState] gets whether it may load. Returns what undoes it once the browser closes.
+ */
+private fun prepareSession(
+    network: BrowserLoginNetwork,
+    onState: (BrowserState) -> Unit,
+): () -> Unit {
+    val proxyRule = proxyRuleOf(network.proxy)
+    val proxyController = proxyRule?.let {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
+            ProxyController.getInstance()
+        } else {
+            null
+        }
+    }
+    val cookieManager = CookieManager.getInstance()
+    cookieManager.removeAllCookies {
+        when {
+            !opensBrowser(network.proxy) -> onState(BrowserState.ProxyUnsupported)
+            proxyRule == null -> onState(BrowserState.Ready)
+            proxyController == null -> onState(BrowserState.ProxyUnsupported)
+            else -> proxyController.setProxyOverride(
+                ProxyConfig.Builder().addProxyRule(proxyRule).build(),
+                Runnable::run,
+            ) { onState(BrowserState.Ready) }
+        }
+    }
+    return {
+        cookieManager.removeAllCookies(null)
+        cookieManager.flush()
+        WebStorage.getInstance().deleteAllData()
+        proxyController?.clearProxyOverride(Runnable::run) {}
+    }
+}
+
+private fun destroyLoginWebView(view: WebView) {
+    (view.parent as? ViewGroup)?.removeView(view)
+    view.stopLoading()
+    view.clearCache(true)
+    view.clearHistory()
+    view.destroy()
 }
 
 // JavaScript, because login pages need it; no bridge to the app, no files, no other windows

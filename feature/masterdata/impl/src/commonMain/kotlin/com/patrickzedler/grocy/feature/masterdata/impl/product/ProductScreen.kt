@@ -90,6 +90,7 @@ import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.navigation.LeaveRequest
 import com.patrickzedler.grocy.core.productcard.GrocycodeItem
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.LabelPrintViewModel
@@ -259,21 +260,23 @@ internal fun ProductScreen(
     var showUnsavedDialog by rememberSaveable { mutableStateOf(false) }
     var leaveAfterSave by rememberSaveable { mutableStateOf(false) }
     // Choosing another product of the list beside the form leaves differently than back
-    var pendingLeave by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var pendingLeave by rememberSaveable(stateSaver = leaveGuard.requestSaver) {
+        mutableStateOf<LeaveRequest?>(null)
+    }
     val currentOnBackClick by rememberUpdatedState(onBackClick)
-    val leave = { (pendingLeave ?: currentOnBackClick)() }
+    val leave = { pendingLeave?.let(leaveGuard::perform) ?: currentOnBackClick() }
     val requestBack = {
         pendingLeave = null
         if (viewModel.hasUnsavedChanges) showUnsavedDialog = true else onBackClick()
     }
 
     DisposableEffect(leaveGuard, viewModel) {
-        leaveGuard.onLeaveRequest = { action ->
+        leaveGuard.onLeaveRequest = { request ->
             if (viewModel.hasUnsavedChanges) {
-                pendingLeave = action
+                pendingLeave = request
                 showUnsavedDialog = true
             } else {
-                action()
+                leaveGuard.perform(request)
             }
         }
         onDispose { leaveGuard.onLeaveRequest = null }

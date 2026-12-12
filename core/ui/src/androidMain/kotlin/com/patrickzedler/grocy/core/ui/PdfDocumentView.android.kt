@@ -19,23 +19,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.pdf_page
 import java.io.File
@@ -63,24 +61,24 @@ actual fun PdfDocumentView(
         awaitDispose { opened?.close() }
     }
     val pages = document ?: return
-    var zoom by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
+    val zoom = rememberSaveable(saver = PdfZoomState.Saver) { PdfZoomState() }
 
     BoxWithConstraints(
         modifier = modifier
             // Two fingers zoom and move; one is left to the list, which scrolls the pages
+            // A new window size keeps the zoomed pages in it
+            .onSizeChanged { zoom.coerceOffset(it.toSize()) }
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
                     do {
                         val event = awaitPointerEvent()
                         if (event.changes.count { it.pressed } >= 2) {
-                            zoom = (zoom * event.calculateZoom()).coerceIn(1f, MAX_ZOOM)
-                            offset = if (zoom == 1f) {
-                                Offset.Zero
-                            } else {
-                                offset + event.calculatePan()
-                            }
+                            zoom.transform(
+                                factor = event.calculateZoom(),
+                                pan = event.calculatePan(),
+                                size = size.toSize(),
+                            )
                             event.changes.forEach { it.consume() }
                         }
                     } while (event.changes.any { it.pressed })
@@ -91,10 +89,10 @@ actual fun PdfDocumentView(
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.graphicsLayer {
-                scaleX = zoom
-                scaleY = zoom
-                translationX = offset.x
-                translationY = offset.y
+                scaleX = zoom.zoom
+                scaleY = zoom.zoom
+                translationX = zoom.offset.x
+                translationY = zoom.offset.y
             },
         ) {
             items(pages.count) { index ->
@@ -195,6 +193,5 @@ private class PdfPages private constructor(
     }
 }
 
-private const val MAX_ZOOM = 4f
 private const val RENDER_SCALE = 2
 private const val MAX_RENDER_WIDTH = 2400

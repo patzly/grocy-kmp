@@ -59,7 +59,8 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
 - Chips: `LocalChipSize` (`core:forms`) provides `ChipSize.LARGE` for field and filter chips
   readable at arm's length (title medium, 40.dp high, 20.dp icons), e.g. the shopping mode.
 - `PdfDocumentView` (`core:ui`): a PDF in a bounded height that scrolls on its own. Android renders
-  its pages with `PdfRenderer` (two fingers zoom, one scrolls; temp file gone once opened), browsers
+  its pages with `PdfRenderer` (two fingers zoom, one scrolls; temp file gone once opened; zoom
+  and offset saved in `PdfZoomState`, kept within the window when it changes size), browsers
   use their viewer in an `iframe` on a blob that is always of the type PDF (it shares the app's
   origin, so it must never run as a page) that lies above all of Compose: `isCovered` hides it while a
   menu, dialog or snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`,
@@ -177,7 +178,8 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   text shows "Choose an entry from the list" once no suggestion is open, except in product pickers
   (`submitsTextOnLeave`), which ask what it means, and is reported through
   `onUnmatchedChange`, so forms refuse to save); the menu only suggests (fuzzy, no check marks,
-  optional fields offer "None"), opens through its arrow or while typing and closes on a choice
+  optional fields offer "None"), typed text survives rotating, folding and new window sizes
+  (`DropdownTextState`, saved with the text), opens through its arrow or while typing and closes on a choice
   or once the text names an option completely;
   a tap on the field or its trailing action (scan) only focuses, the arrow never does (choosing
   needs no keyboard); its menu is one expressive menu group in a `DropdownMenuPopup`, not

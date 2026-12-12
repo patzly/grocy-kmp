@@ -14,7 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -49,7 +49,8 @@ fun UnclaimedScanHost(
     config: ServerConfig?,
     onBookingChosen: (kind: BookingKind, code: String) -> Unit,
 ) {
-    var code by remember { mutableStateOf<String?>(null) }
+    // Saved, so the question survives rotating or folding
+    var code by rememberSaveable { mutableStateOf<String?>(null) }
     UnclaimedScanEffect(enabled = config?.stock == true) { code = it }
     val shown = code ?: return
     UnclaimedScanDialog(

@@ -43,6 +43,7 @@ import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.LeaveGuard
+import com.patrickzedler.grocy.core.navigation.LeaveRequest
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.rememberLeaveGuard
@@ -139,24 +140,26 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
     // Saveable, so the question and the pending leave survive rotating the device
     var showUnsavedDialog by rememberSaveable { mutableStateOf(false) }
     var leaveAfterSave by rememberSaveable { mutableStateOf(false) }
-    // Choosing another item of the list beside the form leaves differently than back
-    var pendingLeave by remember { mutableStateOf<(() -> Unit)?>(null) }
-    val onBackClick = frame.onBackClick
     val leaveGuard = frame.leaveGuard
+    // Choosing another item of the list beside the form leaves differently than back
+    var pendingLeave by rememberSaveable(stateSaver = leaveGuard.requestSaver) {
+        mutableStateOf<LeaveRequest?>(null)
+    }
+    val onBackClick = frame.onBackClick
     val currentOnBackClick by rememberUpdatedState(onBackClick)
-    val leave = { (pendingLeave ?: currentOnBackClick)() }
+    val leave = { pendingLeave?.let(leaveGuard::perform) ?: currentOnBackClick() }
     val requestBack = {
         pendingLeave = null
         if (viewModel.hasUnsavedChanges) showUnsavedDialog = true else onBackClick()
     }
 
     DisposableEffect(leaveGuard, viewModel) {
-        leaveGuard.onLeaveRequest = { action ->
+        leaveGuard.onLeaveRequest = { request ->
             if (viewModel.hasUnsavedChanges) {
-                pendingLeave = action
+                pendingLeave = request
                 showUnsavedDialog = true
             } else {
-                action()
+                leaveGuard.perform(request)
             }
         }
         onDispose { leaveGuard.onLeaveRequest = null }
@@ -271,7 +274,10 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
                 ObjectFormLoad.NotFound -> Unit
 
                 ObjectFormLoad.Loading -> insetItem(key = "loading") {
-                    Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                    Box(
+                        Modifier.fillMaxWidth().padding(32.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         LoadingIndicator()
                     }
                 }

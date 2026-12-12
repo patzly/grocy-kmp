@@ -71,6 +71,7 @@ CLAUDE.md.
 - A code no scanner field takes (start screen, lists, any page without one) goes to the
   unclaimed receiver (`UnclaimedScanEffect`) of `UnclaimedScanHost` (`feature:stock:impl`), shown
   by `GrocyApp` while logged in and the stock feature is on. Its dialog "Open with this barcode"
+  (its code saved, so it survives rotation)
   offers the bookings of the stock overview's scan menu in Grocy's order (`scanBookingKinds`,
   transfer only with locations); the chosen page opens with the code in `BookingRoute.barcode`
   and handles it like a scan on it (`BookingPreset.barcode`), unknown codes included. The code is

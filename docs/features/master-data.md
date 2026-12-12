@@ -63,7 +63,10 @@ scene, not the window (`PaneBackgroundScene` provides it).
   goes back until its panes change, which left the list); Material's other option, an extra
   pane that pushes the list out, is for supplementary content of a detail, not for pages. A form with unsaved changes asks
   (`UnsavedChangesDialog`) also when another item of the list beside it is chosen or the list is
-  left: `rememberLeaveGuard(route)` + `LeaveGuard.onLeaveRequest`. Beside a form
+  left: `rememberLeaveGuard(route)` + `LeaveGuard.onLeaveRequest`, which gets a `LeaveRequest`
+  (open that detail, go back from that list); the form saves it with `LeaveGuard.requestSaver`
+  (the route through `BackStackCodec`), so the target survives rotation too, and
+  `LeaveGuard.perform` runs it once the user agreed. Beside a form
   (`showsDetailBesideList`) list items are single choice items marking the shown object
   (`ListDetailItem`), otherwise plain clickable items (no radio semantics in one pane).
 - Overflow menus act on objects like Grocy's buttons and table menus (`ObjectActionsViewModel`,

@@ -8,8 +8,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -41,8 +41,9 @@ import org.jetbrains.compose.resources.stringResource
 internal fun ProxyLoginPrompt(renewal: ProxyLoginRenewal, current: ServerConnection) {
     if (!isBrowserLoginSupported || current !is ServerConnection.ApiKey) return
     val requested by renewal.requested.collectAsStateWithLifecycle(initialValue = null)
-    // Stays open while its own tries of cookies fail, those are other connections
-    var isBrowserOpen by remember(current) { mutableStateOf(false) }
+    // Stays open while its own tries of cookies fail, those are other connections; saved, so
+    // rotating or folding keeps the browser
+    var isBrowserOpen by rememberSaveable(current) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
 

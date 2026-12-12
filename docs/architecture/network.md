@@ -52,7 +52,11 @@ API key placement and Home Assistant ingress. Moved from CLAUDE.md.
   certificates the user trusts for the host (`onReceivedSslError`, Android 10+, every other
   error cancels) and the client certificate of the key store. JavaScript is on for login pages;
   no bridge, files, content access, mixed content or other windows. It starts and ends without
-  cookies and web storage, so nothing of the login stays outside the encrypted connection.
+  cookies and web storage, so nothing of the login stays outside the encrypted connection. The
+  WebView survives a recreated activity (rotating, folding, a new window size) in
+  `BrowserLoginHolder`, a ViewModel that lends it a `MutableContextWrapper` of each activity in
+  turn, so a half typed login stays; it cleans up (cookies, storage, proxy override, the WebView)
+  once the browser really closes. `ProxyLoginPrompt` saves whether its browser is open.
 - An expired browser login: `GrocyApi` reports a redirect away from the server, a 401 or a page
   instead of Grocy's JSON (`NotGrocyServer` of a GET: proxies like oauth2-proxy or Authentik's
   outpost show their login page at the server's address) of a connection with `proxyCookies` to

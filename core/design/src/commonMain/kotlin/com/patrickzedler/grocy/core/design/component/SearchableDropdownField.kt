@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -134,15 +135,15 @@ fun SearchableDropdownField(
         expanded = false
     }
     var isFocused by remember { mutableStateOf(false) }
-    // Text the field wrote itself, so it is not taken as typing
-    var writtenText by remember { mutableStateOf(selectedLabel) }
-    // True from typing until the text is replaced by a choice
-    var isTyped by remember { mutableStateOf(false) }
-    // The choice this field reported last; other changes come from outside (e.g. a scan)
-    var reportedId by remember { mutableStateOf(selectedId) }
+    // Saved like the text, so typed text survives a configuration change
+    val dropdownText = rememberSaveable(saver = DropdownTextState.Saver) {
+        DropdownTextState(writtenText = selectedLabel, reportedId = selectedId)
+    }
+    var writtenText by dropdownText::writtenText
+    var isTyped by dropdownText::isTyped
+    var reportedId by dropdownText::reportedId
     val isUnmatched = isTyped && dropdownTextMatch(options, textState.text) == NoMatch
-    // Text already handed to onSubmitText, so losing the focus to its answer does not ask again
-    var submittedText by remember { mutableStateOf<String?>(null) }
+    var submittedText by dropdownText::submittedText
     var resetKey by remember { mutableStateOf(textResetKey) }
 
     fun write(text: String) {
@@ -151,12 +152,8 @@ fun SearchableDropdownField(
         textState.setTextAndPlaceCursorAtEnd(text)
     }
 
-    // A choice from outside, or the options arriving, replace text the user did not type
     LaunchedEffect(selectedId, selectedLabel) {
-        if (selectedId != reportedId || !isTyped) {
-            reportedId = selectedId
-            write(selectedLabel)
-        }
+        dropdownText.onSelection(selectedId, selectedLabel)?.let(::write)
     }
     LaunchedEffect(textResetKey) {
         if (textResetKey != resetKey) {

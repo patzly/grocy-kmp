@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.navigation
 
+import androidx.compose.runtime.saveable.SaverScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import kotlin.test.Test
@@ -7,6 +8,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 class NavigatorTest {
 
@@ -120,13 +123,14 @@ class NavigatorTest {
     fun openDetailAsksADetailWithUnsavedChangesFirst() {
         navigator.navigate(Second)
         navigator.openDetail(Detail(1))
-        var pendingLeave: (() -> Unit)? = null
-        navigator.register(Detail(1), LeaveGuard().apply { onLeaveRequest = { pendingLeave = it } })
+        var pendingLeave: LeaveRequest? = null
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { pendingLeave = it } }
+        navigator.register(Detail(1), guard)
 
         navigator.openDetail(Detail(2))
 
         assertEquals(listOf(First, Second, Detail(1)), backStack.toList())
-        pendingLeave?.invoke()
+        pendingLeave?.let(guard::perform)
         assertEquals(listOf(First, Second, Detail(2)), backStack.toList())
     }
 
@@ -146,13 +150,14 @@ class NavigatorTest {
         navigator.navigate(Second)
         navigator.openDetail(Detail(1))
         navigator.navigate(Detail(3))
-        var pendingLeave: (() -> Unit)? = null
-        navigator.register(Detail(1), LeaveGuard().apply { onLeaveRequest = { pendingLeave = it } })
+        var pendingLeave: LeaveRequest? = null
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { pendingLeave = it } }
+        navigator.register(Detail(1), guard)
 
         navigator.openDetail(Detail(2))
 
         assertEquals(listOf(First, Second, Detail(1), Detail(3)), backStack.toList())
-        pendingLeave?.invoke()
+        pendingLeave?.let(guard::perform)
         assertEquals(listOf(First, Second, Detail(2)), backStack.toList())
     }
 
@@ -171,7 +176,8 @@ class NavigatorTest {
         navigator.navigate(Second)
         navigator.openDetail(Detail(1))
         var asked = false
-        navigator.register(Detail(1), LeaveGuard().apply { onLeaveRequest = { asked = true } })
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { asked = true } }
+        navigator.register(Detail(1), guard)
 
         navigator.goBack(from = Second)
 
@@ -183,7 +189,7 @@ class NavigatorTest {
     fun unregisteredGuardsAreNotAsked() {
         navigator.navigate(Second)
         navigator.openDetail(Detail(1))
-        val guard = LeaveGuard().apply { onLeaveRequest = { error("asked") } }
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { error("asked") } }
         navigator.register(Detail(1), guard)
 
         navigator.unregister(Detail(1), guard)
@@ -199,6 +205,85 @@ class NavigatorTest {
 
         assertEquals(Detail(1), navigator.routeAfter(First))
         assertNull(navigator.routeAfter(Detail(2)))
+    }
+
+    @Test
+    fun guardedOpenDetailHandsOverRequest() {
+        navigator.navigate(Second)
+        navigator.openDetail(Detail(1))
+        var request: LeaveRequest? = null
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { request = it } }
+        navigator.register(Detail(1), guard)
+
+        navigator.openDetail(Detail(2))
+
+        assertEquals(LeaveRequest.OpenDetail(Detail(2)), request)
+    }
+
+    @Test
+    fun guardedGoBackHandsOverRequest() {
+        navigator.navigate(Second)
+        navigator.openDetail(Detail(1))
+        var request: LeaveRequest? = null
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { request = it } }
+        navigator.register(Detail(1), guard)
+
+        navigator.goBack(from = Second)
+
+        assertEquals(LeaveRequest.GoBackFrom(Second), request)
+    }
+
+    @Test
+    fun performedOpenDetailReplacesDetailWithoutAsking() {
+        navigator.navigate(Second)
+        navigator.openDetail(Detail(1))
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { error("asked") } }
+        navigator.register(Detail(1), guard)
+
+        guard.perform(LeaveRequest.OpenDetail(Detail(2)))
+
+        assertEquals(listOf(First, Second, Detail(2)), backStack.toList())
+    }
+
+    @Test
+    fun performedGoBackFromRemovesEntriesAbove() {
+        navigator.navigate(Second)
+        navigator.openDetail(Detail(1))
+        navigator.navigate(Detail(3))
+        val guard = LeaveGuard(navigator).apply { onLeaveRequest = { error("asked") } }
+        navigator.register(Detail(1), guard)
+
+        guard.perform(LeaveRequest.GoBackFrom(Second))
+
+        assertEquals(listOf(First), backStack.toList())
+    }
+
+    @Test
+    fun leaveRequestSurvivesCodecRoundTrip() {
+        val saving = Navigator(backStack, BackStackCodec(routeSerializers))
+        val saver = LeaveGuard(saving).requestSaver
+        val requests = listOf(LeaveRequest.OpenDetail(Detail(2)), LeaveRequest.GoBackFrom(Second))
+
+        val restored = requests.map { request ->
+            saver.restore(with(saver) { SaverScope { true }.save(request) }!!)
+        }
+
+        assertEquals(requests, restored)
+    }
+
+    @Test
+    fun noRequestIsSavedAsNothing() {
+        val saver = LeaveGuard(Navigator(backStack, BackStackCodec(routeSerializers))).requestSaver
+
+        assertNull(with(saver) { SaverScope { true }.save(null) })
+    }
+
+    private val routeSerializers = SerializersModule {
+        polymorphic(NavKey::class) {
+            subclass(Detail::class, Detail.serializer())
+            subclass(First::class, First.serializer())
+            subclass(Second::class, Second.serializer())
+        }
     }
 
     @Serializable
