@@ -76,4 +76,8 @@ Grocy's meal plan page (`/mealplan`) and its sections (`/mealplansections`), par
   time; a tap edits in Grocy's form as dialog (name required, whole sort number from 0 with
   Grocy's help, time with Material's time picker, "HH:MM" like Grocy's time input), the menu
   deletes after Grocy's question, "Add" creates one.
-- Not taken over: Grocy's "Print" (the browser's print of the page).
+- Print (app bar menu) prints the shown week like Grocy's print of the page through
+  `rememberDocumentPrinter`, in landscape: the week and its costs, then Grocy's grid of a column
+  per day (weekday, date, the day's costs and energy) and a row per section, each entry with the
+  texts of its chips, done ones struck through (`mealPlanPrintBody`; the texts are composed by
+  `MealPlanPrintEffect` only while printing). Pictures and buttons stay on the screen.

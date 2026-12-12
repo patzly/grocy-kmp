@@ -29,4 +29,10 @@ class PrintHtmlTest {
         assertTrue("""dir="rtl"""" in printPage("x", "iw", ""))
         assertTrue("""dir="ltr"""" in printPage("x", "de-AT", ""))
     }
+
+    @Test
+    fun onlyAPageThatAsksForItIsLandscape() {
+        assertTrue("size: landscape" in printPage("x", "en", "", landscape = true))
+        assertFalse("size: landscape" in printPage("x", "en", ""))
+    }
 }

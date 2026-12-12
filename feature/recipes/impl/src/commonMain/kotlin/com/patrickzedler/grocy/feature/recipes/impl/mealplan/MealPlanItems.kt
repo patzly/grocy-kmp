@@ -504,7 +504,7 @@ private fun pictureOf(
  * product's amount, the same stock check, the costs by its last price and its energy.
  */
 @Composable
-private fun entryChips(item: MealPlanItem, state: MealPlanUiState): List<FieldChip> {
+internal fun entryChips(item: MealPlanItem, state: MealPlanUiState): List<FieldChip> {
     val config = state.config
     val colors = rememberStatusColors()
     val separator = platformDecimalSeparator()
@@ -568,7 +568,7 @@ private fun entryChips(item: MealPlanItem, state: MealPlanUiState): List<FieldCh
 
 /** Grocy's day summary: its costs (with price tracking) and energy "per day". */
 @Composable
-private fun daySummaryChips(summary: RecipeFulfillment?, state: MealPlanUiState): List<FieldChip> {
+internal fun daySummaryChips(summary: RecipeFulfillment?, state: MealPlanUiState): List<FieldChip> {
     summary ?: return emptyList()
     val chips = mutableListOf<FieldChip>()
     if (state.config.stockPriceTracking) chips += costsChip(summary.costs, state)

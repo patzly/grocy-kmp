@@ -128,7 +128,8 @@ internal fun buildMealPlanWeek(start: Long, today: Long, data: MealPlanData): Me
     val sectionsById = data.sections.associateBy { it.id }
     val defaultSection = sectionsById[MealPlanSection.DEFAULT_ID]
         ?: MealPlanSection(MealPlanSection.DEFAULT_ID, "", sortNumber = null)
-    val sectionOrder = data.sections.withIndex().associate { (index, section) -> section.id to index }
+    val sectionOrder = data.sections.withIndex()
+        .associate { (index, section) -> section.id to index }
     val recipesById = data.recipes.associateBy { it.id }
     val productsById = data.products.associateBy { it.id }
     val unitsById = data.units.associateBy { it.id }

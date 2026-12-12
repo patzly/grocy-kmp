@@ -17,16 +17,17 @@ fun String.escapeHtml(): String = buildString(length) {
 /**
  * A page to print like Grocy's print views: black on white, Grocy's sans serif, headlines and
  * lists, [body] (escaped by its builder) under [title]. [language] is the app's, so the browser
- * and the printer hyphenate and order right to left texts like the app.
+ * and the printer hyphenate and order right to left texts like the app. [landscape] asks for
+ * pages in landscape, e.g. for a week's columns.
  */
-fun printPage(title: String, language: String, body: String): String {
+fun printPage(title: String, language: String, body: String, landscape: Boolean = false): String {
     val direction = if (language.substringBefore('-') in RightToLeftLanguages) "rtl" else "ltr"
     return """<!DOCTYPE html>
 <html lang="${language.escapeHtml()}" dir="$direction">
 <head>
 <meta charset="utf-8">
 <title>${title.escapeHtml()}</title>
-<style>$PRINT_STYLE</style>
+<style>$PRINT_STYLE${if (landscape) LANDSCAPE_STYLE else ""}</style>
 </head>
 <body>
 $body
@@ -37,6 +38,8 @@ $body
 
 // Hebrew, the app's only right to left language, under both of its codes
 private val RightToLeftLanguages = setOf("he", "iw")
+
+private const val LANDSCAPE_STYLE = "@page { size: landscape; }\n"
 
 private const val PRINT_STYLE = """
 @page { margin: 15mm; }
@@ -59,4 +62,7 @@ tr.group th { padding-top: 8pt; }
 .facts span { margin-inline-end: 16pt; }
 .text { white-space: pre-wrap; }
 .timestamp { font-size: 9pt; color: #555; }
+table.week { table-layout: fixed; }
+.entry { margin-bottom: 6pt; break-inside: avoid; }
+.done { text-decoration: line-through; color: #555; }
 """

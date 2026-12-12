@@ -215,7 +215,10 @@ internal class MealPlanEntryDialogState(
         }
         this.errors = errors
         if (errors.isNotEmpty() || hasUnmatchedChoices) return null
-        val base = (original ?: MealPlanEntry(id = MasterDataRepository.NEW_OBJECT_ID, day = dayText, type = type))
+        val base = (
+            original
+                ?: MealPlanEntry(id = MasterDataRepository.NEW_OBJECT_ID, day = dayText, type = type)
+            )
             .copy(day = dayText, sectionId = sectionId)
         return when (type) {
             MealPlanEntryType.RECIPE -> base.copy(

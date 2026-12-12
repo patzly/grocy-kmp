@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -72,13 +73,16 @@ import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
 import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDateRange
+import com.patrickzedler.grocy.core.model.text.formatDayAndMonth
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.formatWeekday
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
+import com.patrickzedler.grocy.core.resources.action_print
 import com.patrickzedler.grocy.core.resources.action_undo
 import com.patrickzedler.grocy.core.resources.booking_consumed
 import com.patrickzedler.grocy.core.resources.booking_undone
@@ -113,6 +117,8 @@ import com.patrickzedler.grocy.core.resources.recipe_consume_failed
 import com.patrickzedler.grocy.core.resources.recipe_consumed
 import com.patrickzedler.grocy.core.resources.recipe_missing_added
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import com.patrickzedler.grocy.core.ui.printPage
+import com.patrickzedler.grocy.core.ui.rememberDocumentPrinter
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
@@ -171,6 +177,11 @@ internal fun MealPlanScreen(
         },
     )
 
+    var isPrinting by remember { mutableStateOf(false) }
+    if (isPrinting && current != null) {
+        MealPlanPrintEffect(current, onPrinted = { isPrinting = false })
+    }
+
     val density = LocalDensity.current
     val windowWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
     val isGrid = showsWeekGrid(windowWidth, isSinglePane = LocalShowsPanes.current)
@@ -197,7 +208,10 @@ internal fun MealPlanScreen(
     SegmentedListScreen(
         title = stringResource(Res.string.meal_plan_title),
         navigationIcon = { NavigateBackButton(onClick = onBackClick) },
-        actionMenuItems = listOf(
+        actionMenuItems = listOfNotNull(
+            AppBarMenuItem(stringResource(Res.string.action_print)) {
+                isPrinting = true
+            }.takeIf { current != null },
             AppBarMenuItem(stringResource(Res.string.meal_plan_configure_sections)) {
                 links.onSectionsClick()
             },
@@ -639,3 +653,56 @@ private val GroupTopPadding = SegmentedListDefaults.GroupSpacing - ListItemDefau
 private val SectionDividerTopPadding = 16.dp - ListItemDefaults.SegmentedGap
 private val SectionDividerBottomPadding = 12.dp
 
+
+/**
+ * Prints the shown week like Grocy's "Print" through the browser's or the system's print
+ * dialog, with the texts the screen shows; composed only while printing, then [onPrinted].
+ */
+@Composable
+private fun MealPlanPrintEffect(state: MealPlanUiState, onPrinted: () -> Unit) {
+    val printer = rememberDocumentPrinter()
+    val language = LocalLocale.current.toLanguageTag()
+    val title = stringResource(Res.string.meal_plan_title)
+    val week = state.week
+    val config = state.config
+    val weekCosts = week.weekRecipe?.fulfillment
+        ?.takeIf { config.stockPriceTracking }
+        ?.let {
+            stringResource(
+                Res.string.meal_plan_week_costs_value,
+                formatCurrency(it.costs, config.currency, state.priceDecimals),
+            )
+        }
+    val days = week.days.map { day ->
+        PrintedMealPlanDay(
+            weekday = formatWeekday(day.epochDay),
+            date = formatDayAndMonth(day.epochDay),
+            summary = daySummaryChips(day.summary, state).map { it.text },
+        )
+    }
+    val sections = week.sections.map { section ->
+        PrintedMealPlanSection(
+            label = sectionLabel(section),
+            days = week.days.map { day ->
+                day.itemsOf(section).map { item ->
+                    key(item.entry.id) {
+                        PrintedMealPlanEntry(
+                            name = item.name,
+                            lines = entryChips(item, state).map { it.text },
+                            done = item.entry.done,
+                        )
+                    }
+                }
+            },
+        )
+    }
+    val range = formatDateRange(week.start, week.end)
+    val plan = PrintedMealPlan(title, range, weekCosts, days, sections)
+    val latestOnPrinted by rememberUpdatedState(onPrinted)
+    LaunchedEffect(Unit) {
+        val name = "$title ${plan.week}"
+        val page = printPage(name, language, mealPlanPrintBody(plan), landscape = true)
+        printer.printHtml(name, page)
+        latestOnPrinted()
+    }
+}
