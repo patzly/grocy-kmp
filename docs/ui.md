@@ -47,6 +47,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `AppBarMenuItem(selected = ...)` is one of several choices, the current one selected
   (Material's `SelectableDropdownMenuItem`), choosing closes the menu, e.g. the calendar's views.
   `OverflowMenuPopup(above = true)` opens a menu above its button, e.g. in a floating toolbar.
+- Keyboard shortcuts: `KeyboardShortcutEffect(action, label)` while a screen is shown,
+  `FloatingToolbarIconButton(shortcut)`, `FloatingToolbarWithFab(fabShortcut)`; the table and rules
+  are in `docs/focus.md`. Ctrl+Z undoes what the newest snackbar offers to undo (`isUndoSnackbar`,
+  its action is `action_undo`).
 - Context menus: a right click (two finger tap on a trackpad) on a list item opens the menu of
   its three dots button where the pointer is, the menu key or Shift+F10 opens it at the item's
   start (`rememberContextMenuState()`, `Modifier.contextMenu(state)` on the item and the same

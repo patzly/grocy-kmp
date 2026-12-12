@@ -952,6 +952,9 @@
   <string name="data_never_overdue">Не має терміну придатності</string>
   <string name="data_per_stock_unit">За одиницю вимірювання інвентаря</string>
   <string name="action_undo">Скасувати</string>
+  <string name="shortcuts_title">Комбінації клавіш</string>
+  <string name="shortcuts_group_general">Загальні</string>
+  <string name="shortcut_next_pane">Перемкнутися між списком і подробицями</string>
   <string name="action_continue">Продовжити</string>
   <string name="action_not_now">Не зараз</string>
   <string name="local_network_title">Дозволити доступ до локальної мережі?</string>

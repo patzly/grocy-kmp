@@ -24,9 +24,12 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_save
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The form around its text fields, which find it in [LocalFormFocus]: "Done" and Enter submit it,
@@ -36,6 +39,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 @Stable
 class FormFocus(private val onSubmit: () -> Boolean) {
+
+    /** Whether Ctrl+S submits the form, also from its fields. */
+    internal var savesOnShortcut = true
 
     /** True from a refused submit until a field with an error took the focus. */
     var isSeekingError by mutableStateOf(false)
@@ -63,12 +69,21 @@ val LocalFormFocus = staticCompositionLocalOf<FormFocus?> { null }
 
 /**
  * A [FormFocus] for [onSubmit]. With [listState] it looks for an invalid field that lies outside
- * of the composed part of a long form: from the top, a page at a time.
+ * of the composed part of a long form: from the top, a page at a time. Ctrl+S submits it too,
+ * [saveLabel] naming that in the list of shortcuts; null for forms that save nothing (a login).
  */
 @Composable
-fun rememberFormFocus(listState: LazyListState? = null, onSubmit: () -> Boolean): FormFocus {
+fun rememberFormFocus(
+    listState: LazyListState? = null,
+    saveLabel: String? = stringResource(Res.string.action_save),
+    onSubmit: () -> Boolean,
+): FormFocus {
     val currentOnSubmit by rememberUpdatedState(onSubmit)
     val form = remember { FormFocus { currentOnSubmit() } }
+    form.savesOnShortcut = saveLabel != null
+    if (saveLabel != null) {
+        KeyboardShortcutEffect(ShortcutAction.Save, saveLabel, onAction = form::submit)
+    }
     LaunchedEffect(form, listState) {
         snapshotFlow { form.isSeekingError }.collect { isSeeking ->
             if (!isSeeking) return@collect
@@ -129,6 +144,11 @@ internal fun Modifier.submitOnEnter(
 ): Modifier {
     if (form == null) return this
     return onPreviewKeyEvent { event ->
+        // Here as well, for forms in dialogs, whose keys never reach the window's shortcuts
+        if (form.savesOnShortcut && shortcutActionOf(event) == ShortcutAction.Save) {
+            form.submit()
+            return@onPreviewKeyEvent true
+        }
         if (event.key != Key.Enter && event.key != Key.NumPadEnter) return@onPreviewKeyEvent false
         val withModifier = event.isCtrlPressed || event.isMetaPressed
         if (isMultiLine && !withModifier) return@onPreviewKeyEvent false

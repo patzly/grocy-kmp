@@ -900,6 +900,9 @@
   <string name="data_never_overdue">Går aldrig ut</string>
   <string name="data_per_stock_unit">Per mängdenhet i lager</string>
   <string name="action_undo">Ångra</string>
+  <string name="shortcuts_title">Kortkommandon</string>
+  <string name="shortcuts_group_general">Allmänt</string>
+  <string name="shortcut_next_pane">Växla mellan lista och detaljer</string>
   <string name="action_continue">Fortsätt</string>
   <string name="action_not_now">Inte nu</string>
   <string name="local_network_title">Vill du tillåta åtkomst till lokalt nätverk?</string>

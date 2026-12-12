@@ -953,6 +953,9 @@
   <string name="data_never_overdue">Nekazí sa</string>
   <string name="data_per_stock_unit">Na jednotku množstva zásoby</string>
   <string name="action_undo">Zrušiť</string>
+  <string name="shortcuts_title">Klávesové skratky</string>
+  <string name="shortcuts_group_general">Všeobecné</string>
+  <string name="shortcut_next_pane">Prepnúť medzi zoznamom a podrobnosťami</string>
   <string name="action_continue">Pokračovať</string>
   <string name="action_not_now">Teraz nie</string>
   <string name="local_network_title">Povoliť prístup k miestnej sieti?</string>

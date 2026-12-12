@@ -35,7 +35,8 @@ Grocy's meal plan page (`/mealplan`) and its sections (`/mealplansections`), par
   shopping list" of the week, off while the shopping list covers it, and "Consume all
   ingredients needed by this weeks recipes or products" after a question; wide tonal icon
   buttons in a button group, `animatedItem`). The floating
-  toolbar: previous week, today (off in the current week), next week; "Add recipe" as FAB, on
+  toolbar: previous week, today (off in the current week), next week (also K, T and J on the
+  keyboard, like the calendar); "Add recipe" as FAB, on
   today in the current week, else on the week's first day (`addDayOf`).
   - Narrow windows (below `showsWeekGrid`, at least 136.dp per day beside the margins: phones,
     foldables, tablets held upright): the days below each other, each a group of its header

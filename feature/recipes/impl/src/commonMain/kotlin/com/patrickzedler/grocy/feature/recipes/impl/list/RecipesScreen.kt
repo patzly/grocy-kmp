@@ -17,12 +17,12 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -40,6 +40,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
@@ -49,16 +50,16 @@ import com.patrickzedler.grocy.core.forms.showSearchAtTop
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
 import com.patrickzedler.grocy.core.model.recipes.RecipesView
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.recipe_import
-import com.patrickzedler.grocy.core.resources.ic_rounded_add_link
 import com.patrickzedler.grocy.core.resources.action_add
 import com.patrickzedler.grocy.core.resources.action_scroll_to_top
 import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.ic_rounded_add
+import com.patrickzedler.grocy.core.resources.ic_rounded_add_link
 import com.patrickzedler.grocy.core.resources.ic_rounded_grid_view
 import com.patrickzedler.grocy.core.resources.ic_rounded_search
 import com.patrickzedler.grocy.core.resources.ic_rounded_vertical_align_top
 import com.patrickzedler.grocy.core.resources.ic_rounded_view_agenda
+import com.patrickzedler.grocy.core.resources.recipe_import
 import com.patrickzedler.grocy.core.resources.recipes_due_score_value
 import com.patrickzedler.grocy.core.resources.recipes_empty
 import com.patrickzedler.grocy.core.resources.recipes_empty_filtered
@@ -166,6 +167,7 @@ internal fun RecipesScreen(
                     modifier = toolbarModifier,
                     fabPainter = painterResource(Res.drawable.ic_rounded_add),
                     fabDescription = stringResource(Res.string.action_add),
+                    fabShortcut = ShortcutAction.New,
                     onFabClick = links.onAddClick,
                 ) {
                     // Grocy's tabs: the other view than the shown one
@@ -202,6 +204,7 @@ internal fun RecipesScreen(
                         painter = painterResource(Res.drawable.ic_rounded_search),
                         contentDescription = stringResource(Res.string.action_search),
                         onClick = { scope.showSearchAtTop(listState, viewModel::showSearch) },
+                        shortcut = ShortcutAction.Search,
                     )
                     // Next to "Add": another way to a new recipe
                     if (onImport != null) {

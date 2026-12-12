@@ -874,6 +874,9 @@
   <string name="data_never_overdue">永不逾期</string>
   <string name="data_per_stock_unit">每庫存數量單位</string>
   <string name="action_undo">取消</string>
+  <string name="shortcuts_title">鍵盤快速鍵</string>
+  <string name="shortcuts_group_general">一般</string>
+  <string name="shortcut_next_pane">在清單與詳細資料之間切換</string>
   <string name="action_continue">繼續</string>
   <string name="action_not_now">稍後再說</string>
   <string name="local_network_title">要允許存取區域網路嗎？</string>

@@ -49,6 +49,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -71,6 +72,7 @@ import com.patrickzedler.grocy.core.design.LocalPointerKind
 import com.patrickzedler.grocy.core.design.StatusBarColorEffect
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_reload
+import com.patrickzedler.grocy.core.resources.action_undo
 import com.patrickzedler.grocy.core.resources.ic_rounded_refresh
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.painterResource
@@ -198,6 +200,20 @@ fun SegmentedListScreen(
     val keyboardInsets = WindowInsets.keyboard
     val navigationBarInsets = WindowInsets.navigationBars
 
+    val reload = stringResource(Res.string.action_reload)
+    val undo = stringResource(Res.string.action_undo)
+    // The shortcuts of this pane: refreshing and taking back what the snackbar offers to undo
+    CompositionLocalProvider(LocalShortcutPane provides shownPane) {
+        if (onRefresh != null) {
+            KeyboardShortcutEffect(ShortcutAction.Refresh, reload, onAction = onRefresh)
+        }
+        val snackbarData = snackbarHostState?.currentSnackbarData
+        KeyboardShortcutEffect(
+            action = ShortcutAction.Undo,
+            label = undo,
+            enabled = snackbarData != null && isUndoSnackbar(snackbarData.visuals, undo),
+        ) { snackbarHostState?.currentSnackbarData?.performAction() }
+    }
     Scaffold(
         modifier = modifier
             .then(
@@ -254,7 +270,6 @@ fun SegmentedListScreen(
                     )
                 }
             }
-            val reload = stringResource(Res.string.action_reload)
             val reloadIcon = painterResource(Res.drawable.ic_rounded_refresh)
             val allActions: @Composable RowScope.() -> Unit = {
                 // Pulling is a gesture; the menu refreshes for keyboards and screen readers
@@ -293,7 +308,9 @@ fun SegmentedListScreen(
                         )
                     }
                 }
-                AppBarActions(shownActions)
+                CompositionLocalProvider(LocalShortcutPane provides shownPane) {
+                    AppBarActions(shownActions)
+                }
             }
             val colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = containerColor,
@@ -405,30 +422,30 @@ fun SegmentedListScreen(
                     if (floatingToolbar != null) {
                         // First for the accessibility order, so its actions are reached without the
                         // list. A direct child of this box: hiding moves it below the bottom edge.
-                        floatingToolbar(
-                            toolbarScrollBehavior,
-                            Modifier
-                                .align(Alignment.BottomCenter)
-                                .windowInsetsPadding(WindowInsets.navigationBars)
-                                // The bar itself, not its layout, the screen offset above the
-                                // bottom
-                                .offset(
-                                    y = -(FloatingToolbarDefaults.ScreenOffset - ToolbarBarInset),
+                        val toolbarModifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .windowInsetsPadding(WindowInsets.navigationBars)
+                            // The bar itself, not its layout, the screen offset above the
+                            // bottom
+                            .offset(
+                                y = -(FloatingToolbarDefaults.ScreenOffset - ToolbarBarInset),
+                            )
+                            // Read during placement, in step with the keyboard's animation
+                            .offset {
+                                IntOffset(
+                                    x = 0,
+                                    y = toolbarKeyboardShift(
+                                        keyboard = keyboardInsets.getBottom(this),
+                                        navigationBar = navigationBarInsets.getBottom(this),
+                                        isPane = shownPane != null,
+                                        paneMargin = PaneMargin.roundToPx(),
+                                    ),
                                 )
-                                // Read during placement, in step with the keyboard's animation
-                                .offset {
-                                    IntOffset(
-                                        x = 0,
-                                        y = toolbarKeyboardShift(
-                                            keyboard = keyboardInsets.getBottom(this),
-                                            navigationBar = navigationBarInsets.getBottom(this),
-                                            isPane = shownPane != null,
-                                            paneMargin = PaneMargin.roundToPx(),
-                                        ),
-                                    )
-                                }
-                                .zIndex(1f),
-                        )
+                            }
+                            .zIndex(1f)
+                        CompositionLocalProvider(LocalShortcutPane provides shownPane) {
+                            floatingToolbar(toolbarScrollBehavior, toolbarModifier)
+                        }
                     }
                     val contentPadding = remember(topPadding, bottomInsets, toolbarSpace) {
                         ScreenContentPadding(

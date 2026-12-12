@@ -927,6 +927,9 @@
   <string name="data_never_overdue">Nunca vence</string>
   <string name="data_per_stock_unit">Unidade por estoque</string>
   <string name="action_undo">Desfazer</string>
+  <string name="shortcuts_title">Atalhos do teclado</string>
+  <string name="shortcuts_group_general">Geral</string>
+  <string name="shortcut_next_pane">Alternar entre a lista e os detalhes</string>
   <string name="action_continue">Continuar</string>
   <string name="action_not_now">Agora não</string>
   <string name="local_network_title">Permitir acesso à rede local?</string>

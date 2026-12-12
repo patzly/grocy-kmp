@@ -953,6 +953,9 @@
   <string name="data_never_overdue">Без срока годности</string>
   <string name="data_per_stock_unit">На единицу измерения в запасе</string>
   <string name="action_undo">Отменить</string>
+  <string name="shortcuts_title">Быстрые клавиши</string>
+  <string name="shortcuts_group_general">Общие</string>
+  <string name="shortcut_next_pane">Переключиться между списком и подробностями</string>
   <string name="action_continue">Продолжить</string>
   <string name="action_not_now">Не сейчас</string>
   <string name="local_network_title">Разрешить доступ к локальной сети?</string>

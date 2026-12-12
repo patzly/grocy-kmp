@@ -953,6 +953,9 @@
   <string name="data_never_overdue">Produkt má neomezenou trvanlivost</string>
   <string name="data_per_stock_unit">Na jednotku množství zásob</string>
   <string name="action_undo">Vrátit</string>
+  <string name="shortcuts_title">Klávesové zkratky</string>
+  <string name="shortcuts_group_general">Obecné</string>
+  <string name="shortcut_next_pane">Přepnout mezi seznamem a podrobnostmi</string>
   <string name="action_continue">Pokračovat</string>
   <string name="action_not_now">Teď ne</string>
   <string name="local_network_title">Povolit přístup k místní síti?</string>

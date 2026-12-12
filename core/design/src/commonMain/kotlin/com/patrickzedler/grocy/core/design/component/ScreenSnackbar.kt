@@ -15,6 +15,7 @@ import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -67,6 +68,10 @@ suspend fun SnackbarHostState.showNewestSnackbar(
     currentSnackbarData?.dismiss()
     return showSnackbar(message, actionLabel, withDismissAction, duration)
 }
+
+/** Whether a snackbar offers to undo what was just done, its action named [undoLabel]. */
+internal fun isUndoSnackbar(visuals: SnackbarVisuals, undoLabel: String): Boolean =
+    visuals.actionLabel == undoLabel
 
 /**
  * Material's snackbar, whose own composable always has its width limit, with [maxWidth], the

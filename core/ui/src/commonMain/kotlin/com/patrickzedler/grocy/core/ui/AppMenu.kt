@@ -11,9 +11,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
+import com.patrickzedler.grocy.core.design.component.LocalShortcutRegistry
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.model.UnlockState
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_send_feedback
+import com.patrickzedler.grocy.core.resources.shortcuts_title
 import com.patrickzedler.grocy.core.resources.title_about
 import com.patrickzedler.grocy.core.resources.title_help
 import com.patrickzedler.grocy.core.resources.title_settings
@@ -62,13 +65,29 @@ fun rememberAppMenu(
     val about = stringResource(Res.string.title_about)
     val help = stringResource(Res.string.title_help)
     val feedback = stringResource(Res.string.action_send_feedback)
-    return remember(dialog, hasSettings, hasAbout, settings, about, help, feedback) {
+    // Only where a keyboard is plugged in, whose shortcuts the entry lists
+    val shortcutRegistry = LocalShortcutRegistry.current?.takeIf { hasHardwareKeyboard() }
+    val shortcuts = stringResource(Res.string.shortcuts_title)
+    return remember(
+        dialog,
+        hasSettings,
+        hasAbout,
+        settings,
+        about,
+        help,
+        feedback,
+        shortcutRegistry,
+        shortcuts,
+    ) {
         AppMenu(
             items = listOfNotNull(
                 AppBarMenuItem(settings) { currentOnSettingsClick?.invoke() }
                     .takeIf { hasSettings },
                 AppBarMenuItem(about) { currentOnAboutClick?.invoke() }.takeIf { hasAbout },
                 AppBarMenuItem(help) { dialog.value = AppDialog.HELP },
+                shortcutRegistry?.let { registry ->
+                    AppBarMenuItem(shortcuts) { registry.handle(ShortcutAction.Shortcuts) }
+                },
                 AppBarMenuItem(feedback) { dialog.value = AppDialog.FEEDBACK },
             ),
             dialog = dialog,

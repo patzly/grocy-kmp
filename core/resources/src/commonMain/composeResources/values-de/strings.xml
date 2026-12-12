@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Nie überfällig</string>
   <string name="data_per_stock_unit">Pro Bestandsmengeneinheit</string>
   <string name="action_undo">Rückgängig machen</string>
+  <string name="shortcuts_title">Tastenkürzel</string>
+  <string name="shortcuts_group_general">Allgemein</string>
+  <string name="shortcut_next_pane">Zwischen Liste und Details wechseln</string>
   <string name="action_continue">Weiter</string>
   <string name="action_not_now">Jetzt nicht</string>
   <string name="local_network_title">Zugriff auf das lokale Netzwerk erlauben?</string>

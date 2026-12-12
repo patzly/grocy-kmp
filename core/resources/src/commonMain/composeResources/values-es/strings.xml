@@ -927,6 +927,9 @@
   <string name="data_never_overdue">Sin fecha límite</string>
   <string name="data_per_stock_unit">Por unidad por inventario</string>
   <string name="action_undo">Deshacer</string>
+  <string name="shortcuts_title">Combinaciones de teclas</string>
+  <string name="shortcuts_group_general">General</string>
+  <string name="shortcut_next_pane">Cambiar entre la lista y los detalles</string>
   <string name="action_continue">Continuar</string>
   <string name="action_not_now">Ahora no</string>
   <string name="local_network_title">¿Permitir el acceso a la red local?</string>

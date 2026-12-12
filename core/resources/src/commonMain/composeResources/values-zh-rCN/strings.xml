@@ -874,6 +874,9 @@
   <string name="data_never_overdue">永不过期</string>
   <string name="data_per_stock_unit">每库存数量单位</string>
   <string name="action_undo">撤销</string>
+  <string name="shortcuts_title">键盘快捷键</string>
+  <string name="shortcuts_group_general">常规</string>
+  <string name="shortcut_next_pane">在列表和详细信息之间切换</string>
   <string name="action_continue">继续</string>
   <string name="action_not_now">以后再说</string>
   <string name="local_network_title">要允许访问本地网络吗？</string>

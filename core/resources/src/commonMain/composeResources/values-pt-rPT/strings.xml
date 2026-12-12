@@ -927,6 +927,9 @@
   <string name="data_never_overdue">Nunca expira</string>
   <string name="data_per_stock_unit">Unidade de medida por stock</string>
   <string name="action_undo">Anular</string>
+  <string name="shortcuts_title">Atalhos de teclado</string>
+  <string name="shortcuts_group_general">Geral</string>
+  <string name="shortcut_next_pane">Alternar entre a lista e os detalhes</string>
   <string name="action_continue">Continuar</string>
   <string name="action_not_now">Agora não</string>
   <string name="local_network_title">Permitir o acesso à rede local?</string>

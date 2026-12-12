@@ -5,16 +5,25 @@ import android.content.Intent
 import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.KeyboardShortcutGroup
+import android.view.Menu
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.patrickzedler.grocy.apps.shared.widget.WIDGET_LINK_EXTRA
+import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
 import com.patrickzedler.grocy.feature.recipes.api.RecipeFormRoute
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    // The window's shortcuts, also for the keys that reach no focused element and for the
+    // system's Keyboard Shortcuts Helper (Meta + /)
+    private val shortcuts = ShortcutRegistry()
 
     override fun attachBaseContext(newBase: Context) {
         // The per-app language before Android 13, from then on the system applies it
@@ -41,8 +50,22 @@ class MainActivity : ComponentActivity() {
             GrocyApp(
                 graph = graph,
                 onContentReady = { isContentReady = true },
+                shortcuts = shortcuts,
+                onShowShortcuts = ::requestShowKeyboardShortcuts,
             )
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        super.dispatchKeyEvent(event) || shortcuts.handle(ComposeKeyEvent(event))
+
+    override fun onProvideKeyboardShortcuts(
+        data: MutableList<KeyboardShortcutGroup>,
+        menu: Menu?,
+        deviceId: Int,
+    ) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        data += shortcuts.groups().map(::keyboardShortcutGroupOf)
     }
 
     override fun onNewIntent(intent: Intent) {

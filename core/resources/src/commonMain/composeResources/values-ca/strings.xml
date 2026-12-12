@@ -927,6 +927,9 @@
   <string name="data_never_overdue">No caducar mai</string>
   <string name="data_per_stock_unit">Per unitat d'existències</string>
   <string name="action_undo">Desfer</string>
+  <string name="shortcuts_title">Dreceres de teclat</string>
+  <string name="shortcuts_group_general">General</string>
+  <string name="shortcut_next_pane">Canvia entre la llista i els detalls</string>
   <string name="action_continue">Continua</string>
   <string name="action_not_now">Ara no</string>
   <string name="local_network_title">Voleu permetre l'accés a la xarxa local?</string>

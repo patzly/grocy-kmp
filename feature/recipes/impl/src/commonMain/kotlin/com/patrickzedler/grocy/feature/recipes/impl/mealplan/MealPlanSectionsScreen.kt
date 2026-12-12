@@ -18,6 +18,7 @@ import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.insetItems
@@ -112,6 +113,7 @@ internal fun MealPlanSectionsScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.action_add),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = viewModel::add,
             ) {
                 FloatingToolbarIconButton(

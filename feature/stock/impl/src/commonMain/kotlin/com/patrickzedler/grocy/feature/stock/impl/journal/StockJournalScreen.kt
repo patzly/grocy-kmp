@@ -30,10 +30,12 @@ import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarAction
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
+import com.patrickzedler.grocy.core.design.component.KeyboardShortcutEffect
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -172,6 +174,11 @@ internal fun StockJournalScreen(
         pane = pane,
         actions = listOf(
             AppBarAction { actionModifier, interactionSource ->
+                // The shortcut only opens the search, the button also closes it
+                KeyboardShortcutEffect(
+                    action = ShortcutAction.Search,
+                    label = stringResource(Res.string.action_search),
+                ) { scope.showSearchAtTop(listState, viewModel::showSearch) }
                 AppBarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_search),
                     contentDescription = stringResource(Res.string.action_search),

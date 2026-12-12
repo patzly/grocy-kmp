@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -61,6 +62,7 @@ internal fun isPaneSwitchKey(key: Key, type: KeyEventType): Boolean =
 @Composable
 internal fun Modifier.paneFocus(pane: ScreenPane?): Modifier {
     val paneFocus = LocalPaneFocus.current
+    val shortcuts = LocalShortcutRegistry.current
     if (pane == null || paneBeside(pane) == null) return this
     val requester = remember { FocusRequester() }
     val focus = remember(requester) { { requester.requestFocus() } }
@@ -74,6 +76,8 @@ internal fun Modifier.paneFocus(pane: ScreenPane?): Modifier {
         .onPreviewKeyEvent { event ->
             isPaneSwitchKey(event.key, event.type) && paneFocus?.focusBeside(pane) == true
         }
+        // The focused pane's shortcuts win over those of the pane beside it
+        .onFocusChanged { if (it.hasFocus) shortcuts?.focusedPane = pane }
         .focusRequester(requester)
         .focusRestorer()
         .focusGroup()

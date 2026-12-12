@@ -205,7 +205,9 @@ internal fun BookingScreen(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val currentOptions = options
-    val formFocus = rememberFormFocus(listState) { viewModel.book() || !form.hasInvalidFields }
+    val formFocus = rememberFormFocus(listState, saveLabel = stringResource(kind.title)) {
+        viewModel.book() || !form.hasInvalidFields
+    }
     // The next object starts at the top, also after booking from the end of a long form
     val startsOver = viewModel.scanner.isOpen ||
         viewModel.scanner.focusTarget == FormFocusTarget.CODE_FIELD

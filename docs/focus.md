@@ -131,6 +131,30 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
   remembered and the field takes the focus; only then back leaves the form.
 - Arrow keys walk through a price chart's prices, Escape clears the shown price.
 
+### Shortcuts
+
+| Keys | Action | Where |
+| --- | --- | --- |
+| Ctrl+F | Search | lists with a search (their search button) |
+| Ctrl+N | Add | lists whose FAB adds (`fabShortcut`), a FAB menu opens |
+| Ctrl+S | Save or book | forms with `rememberFormFocus`, also from their fields in dialogs |
+| Ctrl+R, F5 | Reload | screens with `SegmentedListScreen(onRefresh)` |
+| Ctrl+Z | Undo | while a snackbar offers "Undo" (same as its button) |
+| K, J, T | Previous, next, today | calendar and meal plan, outside of text fields |
+| F6, Shift+F6 | Other pane | list beside detail |
+| Ctrl+/ | List of shortcuts | Android: Meta+/ shows the system's list too |
+
+Cmd works like Ctrl. A screen adds a shortcut with `KeyboardShortcutEffect` (or the `shortcut`
+of `FloatingToolbarIconButton`, `fabShortcut`) while it is shown, labelled like its button;
+every new frequent action gets one. Of two panes, the one with the focus takes the keys, else
+the detail (`handlerFor`). `GrocyApp` handles them at its root, so focused text fields keep
+Ctrl+Z, C, V and A; keys that reach no focused element come through
+`MainActivity.dispatchKeyEvent` on Android and a `keydown` listener of the page (only what
+Compose left alone, never in text input) on the web. Redo stays with the text fields: Grocy has no redo of bookings. The list:
+Android's Keyboard Shortcuts Helper (`onProvideKeyboardShortcuts`), in browsers
+`KeyboardShortcutsDialog`; the app menu shows "Keyboard shortcuts" with a hardware keyboard.
+Browsers keep some keys for themselves (Ctrl+N opens a window in Chrome).
+
 ## Choosing the keyboard
 
 - Numbers `KeyboardType.Decimal` or `Number`; addresses `Uri`.

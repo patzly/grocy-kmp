@@ -12,7 +12,10 @@ import com.patrickzedler.grocy.apps.shared.AppGraph
 import com.patrickzedler.grocy.apps.shared.GrocyApp
 import com.patrickzedler.grocy.apps.shared.WebPlatformDependencies
 import com.patrickzedler.grocy.apps.shared.observeNotificationClicks
+import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
+import com.patrickzedler.grocy.core.design.component.keyOfBrowserCode
 import com.patrickzedler.grocy.core.design.component.observeBrowserKeyboard
+import com.patrickzedler.grocy.core.design.component.shortcutActionOf
 import com.patrickzedler.grocy.core.model.isRightToLeft
 
 private const val VIEWPORT_CONTAINER_ID = "composeApp"
@@ -24,6 +27,14 @@ fun main() {
     )
     observeBrowserKeyboard(VIEWPORT_CONTAINER_ID)
     observeNotificationClicks(graph)
+    val shortcuts = ShortcutRegistry()
+    // Compose prevents the default of keys it took; the others, outside of text input, are
+    // the app's shortcuts too, e.g. Ctrl+F before anything has the focus
+    listenForUnhandledKeys { code, ctrl, shift, alt, meta ->
+        val key = keyOfBrowserCode(code)
+        val action = key?.let { shortcutActionOf(it, ctrl, shift, alt, meta) }
+        action != null && shortcuts.handle(action)
+    }
     // Android takes the direction from the language itself, Compose on the web does not
     val layoutDirection = if (isRightToLeft(browserLanguage())) {
         LayoutDirection.Rtl
@@ -39,6 +50,7 @@ fun main() {
             GrocyApp(
                 graph = graph,
                 onContentReady = ::hideLoadingScreen,
+                shortcuts = shortcuts,
             )
         }
     }
@@ -66,3 +78,24 @@ private external fun setDocumentDirection(direction: String)
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun("() => navigator.language || 'en'")
 private external fun browserLanguage(): String
+
+/**
+ * Calls [handler] with the `code` and modifiers of every key pressed that nothing took and that
+ * is no text input; a true result keeps the browser from doing its own (find, reload, save).
+ */
+@OptIn(ExperimentalWasmJsInterop::class)
+@JsFun(
+    """(handler) => document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented) return;
+        const target = event.target;
+        const isTextInput = target &&
+            (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+        if (isTextInput) return;
+        if (handler(event.code, event.ctrlKey, event.shiftKey, event.altKey, event.metaKey)) {
+            event.preventDefault();
+        }
+    })""",
+)
+private external fun listenForUnhandledKeys(
+    handler: (code: String, ctrl: Boolean, shift: Boolean, alt: Boolean, meta: Boolean) -> Boolean,
+)

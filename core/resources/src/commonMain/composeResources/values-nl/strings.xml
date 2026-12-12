@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Verloopt nooit</string>
   <string name="data_per_stock_unit">Voorraadhoeveelheidseenheid</string>
   <string name="action_undo">Ongedaan maken</string>
+  <string name="shortcuts_title">Sneltoetsen</string>
+  <string name="shortcuts_group_general">Algemeen</string>
+  <string name="shortcut_next_pane">Wisselen tussen lijst en details</string>
   <string name="action_continue">Doorgaan</string>
   <string name="action_not_now">Niet nu</string>
   <string name="local_network_title">Toegang tot het lokale netwerk toestaan?</string>

@@ -116,7 +116,8 @@ internal fun LoginManualScreen(
     val isEditable = !viewModel.isLoggingIn
     val isHomeAssistant = viewModel.serverType == ServerType.HOME_ASSISTANT
 
-    val formFocus = rememberFormFocus {
+    // A login saves nothing, Ctrl+S stays the browser's
+    val formFocus = rememberFormFocus(saveLabel = null) {
         viewModel.connect()
         true
     }
@@ -130,7 +131,9 @@ internal fun LoginManualScreen(
                 SegmentedContainer(index = 0, count = 1) {
                     SegmentedTexts(
                         headline = stringResource(Res.string.login_manual_server_type),
-                        supporting = stringResource(Res.string.login_manual_server_type_description),
+                        supporting = stringResource(
+                            Res.string.login_manual_server_type_description,
+                        ),
                         modifier = Modifier.padding(bottom = 12.dp),
                     )
                     ConnectedButtonGroup(

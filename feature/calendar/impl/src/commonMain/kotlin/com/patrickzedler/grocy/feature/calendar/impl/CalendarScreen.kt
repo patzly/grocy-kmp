@@ -56,6 +56,7 @@ import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
@@ -217,6 +218,7 @@ internal fun CalendarScreen(
                     if (isDay) Res.string.calendar_now else Res.string.meal_plan_today,
                 ),
                 onFabClick = showNow,
+                fabShortcut = ShortcutAction.Today,
             ) {
                 // The list goes on by scrolling, it has no periods to step through; the arrows
                 // stay disabled so the toolbar and its FAB keep their place between the views
@@ -225,6 +227,7 @@ internal fun CalendarScreen(
                     contentDescription = stringResource(Res.string.calendar_previous),
                     onClick = { step(-1) },
                     enabled = view.isPaged,
+                    shortcut = ShortcutAction.Previous,
                 )
                 ViewMenu(view, onViewChange = viewModel::chooseView)
                 FloatingToolbarIconButton(
@@ -232,6 +235,7 @@ internal fun CalendarScreen(
                     contentDescription = stringResource(Res.string.calendar_next),
                     onClick = { step(1) },
                     enabled = view.isPaged,
+                    shortcut = ShortcutAction.Next,
                 )
             }
         },

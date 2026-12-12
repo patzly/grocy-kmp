@@ -35,6 +35,8 @@ its own Material 3 Expressive version that does the same.
   above the toolbar (`FloatingToolbarMenu`, 8.dp apart), the current view selected.
 - Today: the FAB ("Today", in the day "Now") turns to today and scrolls to the current time (time
   grid) or today's row (list), animated.
+- Keyboard: K and J turn to the previous and next period, T to today, like Google Calendar
+  (`ShortcutAction.Previous`/`Next`/`Today` of the toolbar's buttons, `docs/focus.md`).
 - Changing views: a `SharedTransitionLayout` around an `AnimatedContent` of the views; events
   (`CalendarEvent.key`) and days' numbers and weekdays (`dayKey`, `weekdayKey`) share their bounds,
   so they move and grow on the theme's spatial spring into their place in the new view

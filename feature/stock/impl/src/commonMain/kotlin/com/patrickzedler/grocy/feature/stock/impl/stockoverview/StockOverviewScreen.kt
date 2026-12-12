@@ -35,6 +35,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
@@ -102,7 +103,8 @@ internal class StockOverviewLinks(
  * Grocy's "Stock overview": the products in stock or below their min. stock amount as items
  * with their fields as chips, how many and what they are worth below the title, the filters
  * and table options as chips, the search, and Grocy's links in the floating toolbar with
- * scanning as its main action, a FAB menu of the bookings that open scanning. A tap opens the product overview.
+ * scanning as its main action, a FAB menu of the bookings that open scanning. A tap opens the
+ * product overview.
  *
  * [pane]: beside the start screen, whose bar has back and the app menu.
  */
@@ -196,6 +198,7 @@ internal fun StockOverviewScreen(
                     onClick = {
                         scope.showSearchAtTop(listState, viewModel::showSearch)
                     },
+                    shortcut = ShortcutAction.Search,
                 )
             }
         },

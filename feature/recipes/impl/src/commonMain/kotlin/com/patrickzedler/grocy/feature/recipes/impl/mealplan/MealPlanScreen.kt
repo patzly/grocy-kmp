@@ -58,6 +58,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -214,6 +215,7 @@ internal fun MealPlanScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.meal_plan_add_recipe),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = {
                     current?.let { viewModel.add(MealPlanEntryType.RECIPE, addDayOf(it)) }
                 },
@@ -222,17 +224,20 @@ internal fun MealPlanScreen(
                     painter = painterResource(Res.drawable.ic_rounded_chevron_left),
                     contentDescription = stringResource(Res.string.meal_plan_previous_week),
                     onClick = viewModel::showPreviousWeek,
+                    shortcut = ShortcutAction.Previous,
                 )
                 FloatingToolbarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_today),
                     contentDescription = stringResource(Res.string.meal_plan_today),
                     onClick = viewModel::showToday,
                     enabled = current?.isCurrentWeek == false,
+                    shortcut = ShortcutAction.Today,
                 )
                 FloatingToolbarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_chevron_right),
                     contentDescription = stringResource(Res.string.meal_plan_next_week),
                     onClick = viewModel::showNextWeek,
+                    shortcut = ShortcutAction.Next,
                 )
             }
         },
@@ -335,7 +340,9 @@ private fun LazyListScope.weekGrid(
                         val items = day.itemsOf(section)
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                            verticalArrangement = Arrangement.spacedBy(
+                                ListItemDefaults.SegmentedGap,
+                            ),
                         ) {
                             items.forEachIndexed { index, item ->
                                 MealPlanEntryCard(
@@ -391,7 +398,9 @@ private fun WeekItem(state: MealPlanUiState, viewModel: MealPlanViewModel) {
                     if (config.shoppingList) {
                         animatedItem { itemModifier, interactionSource ->
                             WeekButton(
-                                painter = painterResource(Res.drawable.ic_rounded_add_shopping_cart),
+                                painter = painterResource(
+                                    Res.drawable.ic_rounded_add_shopping_cart,
+                                ),
                                 description = stringResource(Res.string.recipe_add_missing),
                                 enabled = fulfillment?.status ==
                                     RecipeStatus.NOT_ENOUGH_IN_STOCK && !viewModel.isRunning,
@@ -503,7 +512,11 @@ private fun entryMenuGroups(
         listOf(
             AppBarMenuItem(
                 stringResource(
-                    if (entry.done) Res.string.meal_plan_mark_undone else Res.string.meal_plan_mark_done,
+                    if (entry.done) {
+                        Res.string.meal_plan_mark_undone
+                    } else {
+                        Res.string.meal_plan_mark_done
+                    },
                 ),
             ) { viewModel.setDone(entry, !entry.done) },
         ),

@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Mitte kunagi üle aja</string>
   <string name="data_per_stock_unit">Varude koguseühiku kohta</string>
   <string name="action_undo">Võta tagasi</string>
+  <string name="shortcuts_title">Klaviatuuri otseteed</string>
+  <string name="shortcuts_group_general">Üldine</string>
+  <string name="shortcut_next_pane">Vaheta loendi ja üksikasjade vahel</string>
   <string name="action_continue">Jätka</string>
   <string name="action_not_now">Mitte praegu</string>
   <string name="local_network_title">Kas lubada juurdepääs kohtvõrgule?</string>

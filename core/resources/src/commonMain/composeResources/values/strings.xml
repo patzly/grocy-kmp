@@ -922,6 +922,9 @@
   <string name="data_never_overdue">Never overdue</string>
   <string name="data_per_stock_unit">Per stock quantity unit</string>
   <string name="action_undo">Undo</string>
+  <string name="shortcuts_title">Keyboard shortcuts</string>
+  <string name="shortcuts_group_general">General</string>
+  <string name="shortcut_next_pane">Switch between list and details</string>
   <string name="action_continue">Continue</string>
   <string name="action_not_now">Not now</string>
   <string name="local_network_title">Allow access to the local network?</string>

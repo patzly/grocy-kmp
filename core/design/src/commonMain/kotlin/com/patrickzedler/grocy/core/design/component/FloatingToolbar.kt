@@ -52,7 +52,8 @@ import org.jetbrains.compose.resources.stringResource
  * Material 3 Expressive floating toolbar with the screen's main action as FAB at its end, for
  * the floatingToolbar slot of [SegmentedListScreen]. It hides while the list scrolls down.
  *
- * [content] holds [FloatingToolbarIconButton]s.
+ * [content] holds [FloatingToolbarIconButton]s. [fabShortcut] is the FAB's keyboard shortcut,
+ * usually [ShortcutAction.New] for adding.
  */
 @Composable
 fun FloatingToolbarWithFab(
@@ -61,9 +62,13 @@ fun FloatingToolbarWithFab(
     fabDescription: String,
     onFabClick: () -> Unit,
     modifier: Modifier = Modifier,
+    fabShortcut: ShortcutAction? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    if (fabShortcut != null) {
+        KeyboardShortcutEffect(fabShortcut, fabDescription, onAction = onFabClick)
+    }
 
     HorizontalFloatingToolbar(
         // Centered on the bottom edge it stays expanded, the scroll behavior hides it as a whole
@@ -108,6 +113,7 @@ fun FloatingToolbarWithFabMenu(
     fabDescription: String,
     menuItems: List<FabMenuItem>,
     modifier: Modifier = Modifier,
+    fabShortcut: ShortcutAction? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -119,6 +125,12 @@ fun FloatingToolbarWithFabMenu(
         if (expanded) Res.string.fab_menu_expanded else Res.string.fab_menu_collapsed,
     )
     val closePainter = painterResource(Res.drawable.ic_rounded_close)
+    // The shortcut opens the menu, whose items the keyboard reaches from there
+    if (fabShortcut != null) {
+        KeyboardShortcutEffect(fabShortcut, fabDescription, enabled = !expanded) {
+            expanded = true
+        }
+    }
 
     HorizontalFloatingToolbar(
         expanded = true,
@@ -259,7 +271,10 @@ internal fun fabMenuPosition(
     )
 }
 
-/** An action of a [FloatingToolbarWithFab], with tooltip and haptic feedback. */
+/**
+ * An action of a [FloatingToolbarWithFab], with tooltip and haptic feedback, and with the
+ * keyboard's [shortcut] while it is enabled, e.g. [ShortcutAction.Search].
+ */
 @Composable
 fun FloatingToolbarIconButton(
     painter: Painter,
@@ -267,8 +282,12 @@ fun FloatingToolbarIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    shortcut: ShortcutAction? = null,
 ) {
     val haptic = LocalHapticFeedback.current
+    if (shortcut != null) {
+        KeyboardShortcutEffect(shortcut, contentDescription, enabled = enabled, onAction = onClick)
+    }
 
     HapticTooltipBox(text = contentDescription, modifier = modifier) {
         IconButton(

@@ -24,6 +24,7 @@ import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
@@ -113,6 +114,7 @@ internal fun UserobjectsScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.action_add),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = onAddClick,
             ) {
                 FloatingToolbarIconButton(
@@ -130,6 +132,7 @@ internal fun UserobjectsScreen(
                     painter = painterResource(Res.drawable.ic_rounded_search),
                     contentDescription = stringResource(Res.string.action_search),
                     onClick = { scope.showSearchAtTop(listState, viewModel::showSearch) },
+                    shortcut = ShortcutAction.Search,
                 )
             }
         },

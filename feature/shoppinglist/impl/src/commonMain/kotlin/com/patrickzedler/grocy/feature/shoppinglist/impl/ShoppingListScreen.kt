@@ -38,6 +38,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -175,6 +176,7 @@ internal fun ShoppingListScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.shopping_list_add_item),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = {
                     links.onAddItemClick(current?.list?.id ?: ShoppingList.DEFAULT_ID)
                 },
@@ -203,6 +205,7 @@ internal fun ShoppingListScreen(
                     painter = painterResource(Res.drawable.ic_rounded_search),
                     contentDescription = stringResource(Res.string.action_search),
                     onClick = { scope.showSearchAtTop(listState, viewModel::showSearch) },
+                    shortcut = ShortcutAction.Search,
                 )
             }
         },

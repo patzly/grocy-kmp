@@ -927,6 +927,9 @@
   <string name="data_never_overdue">Pas de date de péremption</string>
   <string name="data_per_stock_unit">Par unité de stockage</string>
   <string name="action_undo">Annuler</string>
+  <string name="shortcuts_title">Raccourcis clavier</string>
+  <string name="shortcuts_group_general">Général</string>
+  <string name="shortcut_next_pane">Basculer entre la liste et les détails</string>
   <string name="action_continue">Continuer</string>
   <string name="action_not_now">Pas maintenant</string>
   <string name="local_network_title">Autoriser l'accès au réseau local ?</string>

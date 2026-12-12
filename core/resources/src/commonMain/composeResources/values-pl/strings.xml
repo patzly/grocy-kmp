@@ -953,6 +953,9 @@
   <string name="data_never_overdue">Nigdy się nie przeterminuje</string>
   <string name="data_per_stock_unit">Na jednostkę ilości zakupów</string>
   <string name="action_undo">Anuluj</string>
+  <string name="shortcuts_title">Skróty klawiszowe</string>
+  <string name="shortcuts_group_general">Ogólne</string>
+  <string name="shortcut_next_pane">Przełącz między listą a szczegółami</string>
   <string name="action_continue">Dalej</string>
   <string name="action_not_now">Nie teraz</string>
   <string name="local_network_title">Zezwolić na dostęp do sieci lokalnej?</string>

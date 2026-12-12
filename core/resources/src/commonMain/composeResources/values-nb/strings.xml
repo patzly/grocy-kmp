@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Forfaller aldri</string>
   <string name="data_per_stock_unit">Beholdnings forpakningstype</string>
   <string name="action_undo">Angre</string>
+  <string name="shortcuts_title">Hurtigtaster</string>
+  <string name="shortcuts_group_general">Generelt</string>
+  <string name="shortcut_next_pane">Bytt mellom liste og detaljer</string>
   <string name="action_continue">Fortsett</string>
   <string name="action_not_now">Ikke nå</string>
   <string name="local_network_title">Vil du tillate tilgang til lokalt nettverk?</string>

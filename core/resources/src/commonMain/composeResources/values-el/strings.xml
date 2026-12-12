@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Δεν λήγει ποτέ</string>
   <string name="data_per_stock_unit">Ανά μονάδα ποσότητας αποθεμάτων</string>
   <string name="action_undo">Αναίρεση</string>
+  <string name="shortcuts_title">Συντομεύσεις πληκτρολογίου</string>
+  <string name="shortcuts_group_general">Γενικά</string>
+  <string name="shortcut_next_pane">Εναλλαγή μεταξύ λίστας και λεπτομερειών</string>
   <string name="action_continue">Συνέχεια</string>
   <string name="action_not_now">Όχι τώρα</string>
   <string name="local_network_title">Να επιτραπεί η πρόσβαση στο τοπικό δίκτυο;</string>

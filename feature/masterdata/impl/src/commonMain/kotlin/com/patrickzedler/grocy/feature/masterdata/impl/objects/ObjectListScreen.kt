@@ -47,6 +47,7 @@ import com.patrickzedler.grocy.core.design.component.MenuTouchTarget
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -220,6 +221,7 @@ private fun ObjectListContent(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.action_add),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = actions.onAddClick,
             ) {
                 if (userfieldEntity != null) {
@@ -242,6 +244,7 @@ private fun ObjectListContent(
                     onClick = {
                         scope.showSearchAtTop(listState, actions.onSearchClick)
                     },
+                    shortcut = ShortcutAction.Search,
                 )
             }
         },

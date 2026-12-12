@@ -41,6 +41,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.contextMenu
@@ -179,12 +180,14 @@ internal fun EquipmentScreen(
                 modifier = toolbarModifier,
                 fabPainter = painterResource(Res.drawable.ic_rounded_add),
                 fabDescription = stringResource(Res.string.equipment_create),
+                fabShortcut = ShortcutAction.New,
                 onFabClick = links.onCreateClick,
             ) {
                 FloatingToolbarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_search),
                     contentDescription = stringResource(Res.string.action_search),
                     onClick = { scope.showSearchAtTop(listState, viewModel::showSearch) },
+                    shortcut = ShortcutAction.Search,
                 )
             }
         },

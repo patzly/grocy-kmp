@@ -927,6 +927,9 @@
   <string name="data_never_overdue">Non scade mai</string>
   <string name="data_per_stock_unit">Unità quantitativa per dispensa</string>
   <string name="action_undo">Annulla</string>
+  <string name="shortcuts_title">Scorciatoie da tastiera</string>
+  <string name="shortcuts_group_general">Generali</string>
+  <string name="shortcut_next_pane">Passa dall\'elenco ai dettagli</string>
   <string name="action_continue">Continua</string>
   <string name="action_not_now">Non ora</string>
   <string name="local_network_title">Consentire l'accesso alla rete locale?</string>

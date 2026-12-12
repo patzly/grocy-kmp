@@ -900,6 +900,9 @@
   <string name="data_never_overdue">Hiçbir zaman gecikme</string>
   <string name="data_per_stock_unit">Stok miktarı birimi başına</string>
   <string name="action_undo">Geri al</string>
+  <string name="shortcuts_title">Klavye kısayolları</string>
+  <string name="shortcuts_group_general">Genel</string>
+  <string name="shortcut_next_pane">Liste ile ayrıntılar arasında geçiş yap</string>
   <string name="action_continue">Devam</string>
   <string name="action_not_now">Şimdi değil</string>
   <string name="local_network_title">Yerel ağa erişime izin verilsin mi?</string>

@@ -901,6 +901,9 @@
   <string name="data_never_overdue">Soha nem jár le</string>
   <string name="data_per_stock_unit">Készletegységenként</string>
   <string name="action_undo">Visszavonás</string>
+  <string name="shortcuts_title">Billentyűparancsok</string>
+  <string name="shortcuts_group_general">Általános</string>
+  <string name="shortcut_next_pane">Váltás a lista és a részletek között</string>
   <string name="action_continue">Tovább</string>
   <string name="action_not_now">Most nem</string>
   <string name="local_network_title">Engedélyezed a hozzáférést a helyi hálózathoz?</string>

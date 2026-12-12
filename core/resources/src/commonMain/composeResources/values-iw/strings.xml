@@ -927,6 +927,9 @@
   <string name="data_never_overdue">אין תפוגה</string>
   <string name="data_per_stock_unit">יחידת כמות לפי מלאי</string>
   <string name="action_undo">ביטול</string>
+  <string name="shortcuts_title">מקשי קיצור</string>
+  <string name="shortcuts_group_general">כללי</string>
+  <string name="shortcut_next_pane">מעבר בין הרשימה לפרטים</string>
   <string name="action_continue">המשך</string>
   <string name="action_not_now">לא עכשיו</string>
   <string name="local_network_title">לאפשר גישה לרשת המקומית?</string>
