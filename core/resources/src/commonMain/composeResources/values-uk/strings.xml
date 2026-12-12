@@ -1168,6 +1168,11 @@
   <string name="shopping_list_print_failed">Неможливо надрукувати</string>
   <string name="shopping_list_print_options">Налаштування друку</string>
   <string name="shopping_list_print_show_header">Показати шапку</string>
+  <string name="shopping_list_print_group">Групувати за групою продуктів</string>
+  <string name="shopping_list_print_layout">Тип макета</string>
+  <string name="shopping_list_print_table">Таблиця</string>
+  <string name="shopping_list_print_list">Список</string>
+  <string name="shopping_list_print_time">Час друку: %1$s</string>
   <string name="shopping_list_product_or_note_required">Необхідний продукт або нотатка</string>
   <string name="shopping_list_skip">Пропустити</string>
   <string name="shopping_list_thermal_printer">Термальний принтер</string>

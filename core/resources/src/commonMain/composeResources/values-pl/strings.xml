@@ -1169,6 +1169,11 @@
   <string name="shopping_list_print_failed">Nie można wydrukować</string>
   <string name="shopping_list_print_options">Opcje wydruku</string>
   <string name="shopping_list_print_show_header">Pokaż nagłówek</string>
+  <string name="shopping_list_print_group">Grupuj według grupy produktów</string>
+  <string name="shopping_list_print_layout">Typ układu</string>
+  <string name="shopping_list_print_table">Tabela</string>
+  <string name="shopping_list_print_list">Lista</string>
+  <string name="shopping_list_print_time">Czas wydruku: %1$s</string>
   <string name="shopping_list_product_or_note_required">Produkty lub notatka jest wymagana</string>
   <string name="shopping_list_skip">Pomiń</string>
   <string name="shopping_list_thermal_printer">Drukarka termiczna</string>

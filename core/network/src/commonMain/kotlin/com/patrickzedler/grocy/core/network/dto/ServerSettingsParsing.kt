@@ -131,6 +131,13 @@ internal fun JsonObject.toUserSettings(): UserSettings {
         ),
         shoppingListPrintShowHeader =
             flag("shopping_list_print_show_header", defaults.shoppingListPrintShowHeader),
+        shoppingListPrintGroupByProductGroup = flag(
+            "shopping_list_print_group_by_product_group",
+            defaults.shoppingListPrintGroupByProductGroup,
+        ),
+        // Grocy's "table" or "list"
+        shoppingListPrintAsList =
+            primitive("shopping_list_print_layout_type")?.content?.trim() == "list",
         recipesShowListSideBySide =
             flag("recipes_show_list_side_by_side", defaults.recipesShowListSideBySide),
         recipesShowIngredientCheckbox =

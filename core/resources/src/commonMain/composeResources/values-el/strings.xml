@@ -1113,6 +1113,11 @@
   <string name="shopping_list_print_failed">Η εκτύπωση δεν είναι δυνατή</string>
   <string name="shopping_list_print_options">Επιλογές εκτύπωσης</string>
   <string name="shopping_list_print_show_header">Εμφάνιση κεφαλίδας</string>
+  <string name="shopping_list_print_group">Ομαδοποίηση ανά ομάδα προϊόντων</string>
+  <string name="shopping_list_print_layout">Τύπος διάταξης</string>
+  <string name="shopping_list_print_table">Πίνακας</string>
+  <string name="shopping_list_print_list">Λίστα</string>
+  <string name="shopping_list_print_time">Ώρα εκτύπωσης: %1$s</string>
   <string name="shopping_list_product_or_note_required">Ένα προϊόν ή μία σημείωση απατείται</string>
   <string name="shopping_list_skip">Παραλείπω</string>
   <string name="shopping_list_thermal_printer">Θερμικός εκτυπωτής</string>

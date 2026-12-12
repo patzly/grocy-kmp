@@ -1169,6 +1169,11 @@
   <string name="shopping_list_print_failed">Tlač nie je možná</string>
   <string name="shopping_list_print_options">Možnosti tlače</string>
   <string name="shopping_list_print_show_header">Zobraziť hlavičku</string>
+  <string name="shopping_list_print_group">Zoskupiť podľa skupiny výrobkov</string>
+  <string name="shopping_list_print_layout">Rozloženie</string>
+  <string name="shopping_list_print_table">Tabuľka</string>
+  <string name="shopping_list_print_list">Zoznam</string>
+  <string name="shopping_list_print_time">Čas tlače: %1$s</string>
   <string name="shopping_list_product_or_note_required">Vyžaduje sa výrobok alebo poznámka</string>
   <string name="shopping_list_skip">Preskočiť</string>
   <string name="shopping_list_thermal_printer">Termotlačiareň</string>

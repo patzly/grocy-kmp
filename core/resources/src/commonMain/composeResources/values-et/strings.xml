@@ -1113,6 +1113,11 @@
   <string name="shopping_list_print_failed">Ei saa printida</string>
   <string name="shopping_list_print_options">Printimise valikud</string>
   <string name="shopping_list_print_show_header">Näita pealdist</string>
+  <string name="shopping_list_print_group">Rühmita tootegrupi järgi</string>
+  <string name="shopping_list_print_layout">Paigutuse tüüp</string>
+  <string name="shopping_list_print_table">Tabel</string>
+  <string name="shopping_list_print_list">Loend</string>
+  <string name="shopping_list_print_time">Printimise aeg: %1$s</string>
   <string name="shopping_list_product_or_note_required">Toode või märge on kohustuslik</string>
   <string name="shopping_list_skip">Jäta vahele</string>
   <string name="shopping_list_thermal_printer">Termoprinter</string>

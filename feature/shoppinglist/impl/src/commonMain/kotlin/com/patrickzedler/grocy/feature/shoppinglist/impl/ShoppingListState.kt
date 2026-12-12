@@ -65,6 +65,8 @@ internal data class ShoppingListUiState(
     val syncStates: Map<Int, SyncState>,
     /** False until a download stored any list. */
     val hasData: Boolean,
+    /** Every item of the list by name, unfiltered, what Grocy prints. */
+    val allRows: List<ShoppingListRow> = emptyList(),
 ) {
     val isEmpty: Boolean
         get() = groups.isEmpty()
@@ -176,6 +178,7 @@ internal fun shoppingListState(
             notesSync = list?.let { lists.notesSyncStates[it.id] },
             syncStates = lists.syncStates,
             hasData = lists.lists.isNotEmpty() || data.items.isNotEmpty(),
+            allRows = content.allRows,
         )
     }.flowOn(computeDispatcher)
 }

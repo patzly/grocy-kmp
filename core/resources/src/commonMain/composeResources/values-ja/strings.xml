@@ -1085,6 +1085,11 @@
   <string name="shopping_list_print_failed">印刷できません</string>
   <string name="shopping_list_print_options">印刷オプション</string>
   <string name="shopping_list_print_show_header">ヘッダーを表示</string>
+  <string name="shopping_list_print_group">物品グループ別にまとめる</string>
+  <string name="shopping_list_print_layout">レイアウトタイプ</string>
+  <string name="shopping_list_print_table">テーブル</string>
+  <string name="shopping_list_print_list">リスト</string>
+  <string name="shopping_list_print_time">印刷時刻: %1$s</string>
   <string name="shopping_list_product_or_note_required">物品またはメモは必須項目です</string>
   <string name="shopping_list_skip">スキップ</string>
   <string name="shopping_list_thermal_printer">感熱紙プリンター</string>

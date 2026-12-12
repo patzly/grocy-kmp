@@ -28,13 +28,20 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   only the shown list; "Ungrouped" and "Not set" groups come last. `shoppingListState` builds
   the state of both screens.
 - The overflow menu has "Open in new window" where the device has windows
-  (`docs/features/deep-links.md`), Grocy's list actions (new, edit, delete list, notes edited as plain text
-  in a dialog), clear list (asks) and clear done items, the stock actions (add products below
-  min. stock amount, overdue/expired ones, "Add all list items to stock") and Print (only
-  Grocy's thermal printer, `ServerConfig.thermalPrinter`). Left out on purpose: the month
-  calendar, browser printing, collapsing groups (only the shopping mode collapses them), sorting
-  by other columns than the name, and
-  "create or assign product" for unknown barcodes (a scan only picks known products).
+  (`docs/features/deep-links.md`), Grocy's list actions (new, edit, delete list, notes edited as
+  plain text in a dialog), clear list (asks) and clear done items, the stock actions (add products
+  below min. stock amount, overdue/expired ones, "Add all list items to stock") and Print.
+- Print opens Grocy's print options (show header, group by product group, layout type table or
+  list), saved as Grocy's user settings `shopping_list_print_show_header`,
+  `shopping_list_print_group_by_product_group` and `shopping_list_print_layout_type`. "Print"
+  builds the page of Grocy's print view (`shoppingListPrintBody`: header with the list's name
+  and the time of printing, every item of the list whatever the filter, `allRows`, then the
+  notes) for `rememberDocumentPrinter`; grouping applies to the table only, like Grocy. "Thermal
+  printer" (only with `ServerConfig.thermalPrinter`) lets the server print. Grocy's userfield
+  columns stay on the screen.
+- Left out on purpose: the month calendar, collapsing groups (only the shopping mode collapses
+  them), sorting by other columns than the name, and "create or assign product" for unknown
+  barcodes (a scan only picks known products).
 - "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`
   as detail beside the list (`openDetail`, the list it was opened from; the list marks the
   item), whose booking removes the item

@@ -1141,6 +1141,11 @@
   <string name="shopping_list_print_failed">No s'ha pogut imprimir</string>
   <string name="shopping_list_print_options">Opcions d'impressió</string>
   <string name="shopping_list_print_show_header">Mostrar capçalera</string>
+  <string name="shopping_list_print_group">Agrupar per grup de productes</string>
+  <string name="shopping_list_print_layout">Tipus de disseny</string>
+  <string name="shopping_list_print_table">Taula</string>
+  <string name="shopping_list_print_list">Llista</string>
+  <string name="shopping_list_print_time">Hora d\'impressió: %1$s</string>
   <string name="shopping_list_product_or_note_required">Es requereix un producte o nota</string>
   <string name="shopping_list_skip">Saltar</string>
   <string name="shopping_list_thermal_printer">Impressora tèrmica</string>

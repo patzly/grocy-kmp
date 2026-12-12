@@ -1112,6 +1112,11 @@
   <string name="shopping_list_print_failed">Yazıdırılamıyor</string>
   <string name="shopping_list_print_options">Yazdırma seçenekleri</string>
   <string name="shopping_list_print_show_header">Başlığı göster</string>
+  <string name="shopping_list_print_group">Ürün grubuna göre gruplandır</string>
+  <string name="shopping_list_print_layout">Düzen türü</string>
+  <string name="shopping_list_print_table">Tablo</string>
+  <string name="shopping_list_print_list">Liste</string>
+  <string name="shopping_list_print_time">Yazdırılma tarihi: %1$s</string>
   <string name="shopping_list_product_or_note_required">Ürün ya da not gerekli</string>
   <string name="shopping_list_skip">Geç</string>
   <string name="shopping_list_thermal_printer">Termal yazıcı</string>

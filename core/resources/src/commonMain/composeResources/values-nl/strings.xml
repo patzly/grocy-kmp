@@ -1113,6 +1113,11 @@
   <string name="shopping_list_print_failed">Kan niet afdrukken</string>
   <string name="shopping_list_print_options">Printopties</string>
   <string name="shopping_list_print_show_header">Toon koptekst</string>
+  <string name="shopping_list_print_group">Groeperen per productcategorie</string>
+  <string name="shopping_list_print_layout">Opmaaktype</string>
+  <string name="shopping_list_print_table">Tabel</string>
+  <string name="shopping_list_print_list">Lijst</string>
+  <string name="shopping_list_print_time">Afdruktijdstip: %1$s</string>
   <string name="shopping_list_product_or_note_required">Een product of notitie is nodig</string>
   <string name="shopping_list_skip">Overslaan</string>
   <string name="shopping_list_thermal_printer">Thermische printer</string>

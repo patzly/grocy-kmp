@@ -1169,6 +1169,11 @@
   <string name="shopping_list_print_failed">Не могу распечатать</string>
   <string name="shopping_list_print_options">Параметры печати</string>
   <string name="shopping_list_print_show_header">Показать заголовок</string>
+  <string name="shopping_list_print_group">Группировать по группе продуктов</string>
+  <string name="shopping_list_print_layout">Тип макета</string>
+  <string name="shopping_list_print_table">Таблица</string>
+  <string name="shopping_list_print_list">Список</string>
+  <string name="shopping_list_print_time">Время печати: %1$s</string>
   <string name="shopping_list_product_or_note_required">Необходим продукт или заметка</string>
   <string name="shopping_list_skip">Пропустить</string>
   <string name="shopping_list_thermal_printer">Термопринтер</string>

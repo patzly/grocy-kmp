@@ -87,6 +87,10 @@ data class UserSettings(
     val shoppingListToStockAutoSubmit: Boolean = false,
     /** The header of a printed shopping list, an option of Grocy's print dialog. */
     val shoppingListPrintShowHeader: Boolean = true,
+    /** A printed shopping list's table under the products' groups, an option of the dialog. */
+    val shoppingListPrintGroupByProductGroup: Boolean = true,
+    /** A printed shopping list as a list of lines instead of Grocy's table. */
+    val shoppingListPrintAsList: Boolean = false,
     val recipesShowListSideBySide: Boolean = true,
     val recipesShowIngredientCheckbox: Boolean = false,
     val recipeIngredientsGroupByProductGroup: Boolean = false,

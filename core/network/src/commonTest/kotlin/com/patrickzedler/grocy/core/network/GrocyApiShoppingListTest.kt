@@ -232,6 +232,31 @@ class GrocyApiShoppingListTest {
         assertFalse(api.userSettings(CONNECTION).shoppingListPrintShowHeader)
     }
 
+    @Test
+    fun userSettingsReadGrocysOtherPrintOptions() = runTest {
+        val api = api {
+            json(
+                """{"shopping_list_print_group_by_product_group":"0",
+                    |"shopping_list_print_layout_type":"list"}""".trimMargin(),
+            )
+        }
+
+        val settings = api.userSettings(CONNECTION)
+
+        assertFalse(settings.shoppingListPrintGroupByProductGroup)
+        assertTrue(settings.shoppingListPrintAsList)
+    }
+
+    @Test
+    fun printOptionsDefaultToGrocysTableGroupedByProductGroup() = runTest {
+        val api = api { json("{}") }
+
+        val settings = api.userSettings(CONNECTION)
+
+        assertTrue(settings.shoppingListPrintGroupByProductGroup)
+        assertFalse(settings.shoppingListPrintAsList)
+    }
+
     private companion object {
         val CONNECTION = ServerConnection.ApiKey("https://grocy.test", "key")
     }

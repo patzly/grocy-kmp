@@ -51,6 +51,8 @@ li { padding: 3pt 0; border-bottom: 0.5pt solid #ccc; break-inside: avoid; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: start; padding: 3pt 6pt 3pt 0; border-bottom: 0.5pt solid #ccc;
   vertical-align: top; }
+.center { text-align: center; }
+tr.group th { padding-top: 8pt; }
 .muted { color: #555; }
 .small { font-size: 9pt; }
 .end { float: inline-end; font-style: italic; margin-inline-start: 8pt; }

@@ -1141,6 +1141,11 @@
   <string name="shopping_list_print_failed">Impossible d'imprimer</string>
   <string name="shopping_list_print_options">Options d'impression</string>
   <string name="shopping_list_print_show_header">Montrer l'en-tête</string>
+  <string name="shopping_list_print_group">Grouper par groupe de produit</string>
+  <string name="shopping_list_print_layout">Type de mise en page</string>
+  <string name="shopping_list_print_table">Tableau</string>
+  <string name="shopping_list_print_list">Liste</string>
+  <string name="shopping_list_print_time">Date d\'impression : %1$s</string>
   <string name="shopping_list_product_or_note_required">Un produit ou une remarque est nécessaire</string>
   <string name="shopping_list_skip">Passer</string>
   <string name="shopping_list_thermal_printer">Imprimante thermique</string>

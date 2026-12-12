@@ -293,6 +293,58 @@ class ShoppingListViewModelTest {
         assertEquals("""{"description":""}""", (put.body as TextContent).text)
     }
 
+    private fun savedSetting(key: String) = environment.server
+        .requestsTo("/api/user/settings/$key", HttpMethod.Put)
+        .map { (it.body as TextContent).text }
+
+    @Test
+    fun printOpensWithGrocysDefaultLayout() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.openPrint()
+
+        assertEquals(
+            ShoppingListPrintLayout(showHeader = true, groupByProductGroup = true, asList = false),
+            viewModel.print?.layout,
+        )
+    }
+
+    @Test
+    fun printOptionsAreSavedAsGrocysUserSettings() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.openPrint()
+        viewModel.setPrintGrouped(false)
+        viewModel.setPrintAsList(true)
+        advanceUntilIdle()
+
+        assertEquals(
+            ShoppingListPrintLayout(showHeader = true, groupByProductGroup = false, asList = true),
+            viewModel.print?.layout,
+        )
+        assertEquals(
+            listOf("""{"value":false}"""),
+            savedSetting("shopping_list_print_group_by_product_group"),
+        )
+        assertEquals(
+            listOf("""{"value":"list"}"""),
+            savedSetting("shopping_list_print_layout_type"),
+        )
+    }
+
+    @Test
+    fun printRowsAreEveryItemOfTheListWhateverTheFilter() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        val all = viewModel.state.value?.allRows?.map { it.id }
+
+        viewModel.setStatus(ShoppingListStatus.DONE)
+        advanceUntilIdle()
+
+        assertEquals(listOf(6), viewModel.rows.map { it.id })
+        assertEquals(all, viewModel.state.value?.allRows?.map { it.id })
+        assertTrue(all.orEmpty().size > 1)
+    }
+
     @Test
     fun failedPrintStaysInItsDialog() = runTest(dispatcher) {
         val viewModel = viewModel()

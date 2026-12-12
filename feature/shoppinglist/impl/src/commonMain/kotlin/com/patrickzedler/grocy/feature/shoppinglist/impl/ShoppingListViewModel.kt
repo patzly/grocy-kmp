@@ -80,10 +80,10 @@ internal class NotesEditor(val listId: Int, text: String) {
     val text = TextFieldState(text)
 }
 
-/** Grocy's print options of the thermal printer. */
+/** Grocy's print options, for the browser's or system's print and the thermal printer. */
 @Stable
-internal class PrintOptions(val listId: Int, showHeader: Boolean) {
-    var showHeader by mutableStateOf(showHeader)
+internal class PrintOptions(val listId: Int, layout: ShoppingListPrintLayout) {
+    var layout by mutableStateOf(layout)
     var isPrinting by mutableStateOf(false)
     var error by mutableStateOf<ChangeError?>(null)
 }
@@ -273,21 +273,45 @@ internal class ShoppingListViewModel(
     fun openPrint() {
         val current = state.value ?: return
         val list = current.list ?: return
-        print = PrintOptions(list.id, current.settings.shoppingListPrintShowHeader)
+        val settings = current.settings
+        print = PrintOptions(
+            listId = list.id,
+            layout = ShoppingListPrintLayout(
+                showHeader = settings.shoppingListPrintShowHeader,
+                groupByProductGroup = settings.shoppingListPrintGroupByProductGroup,
+                asList = settings.shoppingListPrintAsList,
+            ),
+        )
     }
 
-    /** Grocy's option is a user setting, saved when changed; the dialog keeps it anyway. */
     fun setPrintHeader(showHeader: Boolean) {
-        val options = print ?: return
-        options.showHeader = showHeader
-        viewModelScope.launch {
-            changeErrorOf {
-                masterData.saveUserSetting(
-                    PRINT_SHOW_HEADER,
-                    UserSettingValue.Flag(showHeader),
-                )
-            }
+        updatePrintLayout(PRINT_SHOW_HEADER, UserSettingValue.Flag(showHeader)) {
+            it.copy(showHeader = showHeader)
         }
+    }
+
+    fun setPrintGrouped(grouped: Boolean) {
+        updatePrintLayout(PRINT_GROUP_BY_PRODUCT_GROUP, UserSettingValue.Flag(grouped)) {
+            it.copy(groupByProductGroup = grouped)
+        }
+    }
+
+    fun setPrintAsList(asList: Boolean) {
+        val type = if (asList) PRINT_LAYOUT_LIST else PRINT_LAYOUT_TABLE
+        updatePrintLayout(PRINT_LAYOUT_TYPE, UserSettingValue.Text(type)) {
+            it.copy(asList = asList)
+        }
+    }
+
+    /** Grocy's options are user settings, saved when changed; the dialog keeps them anyway. */
+    private fun updatePrintLayout(
+        key: String,
+        value: UserSettingValue,
+        transform: (ShoppingListPrintLayout) -> ShoppingListPrintLayout,
+    ) {
+        val options = print ?: return
+        options.layout = transform(options.layout)
+        viewModelScope.launch { changeErrorOf { masterData.saveUserSetting(key, value) } }
     }
 
     /** Grocy's "Thermal printer": the server prints the list. */
@@ -297,7 +321,9 @@ internal class ShoppingListViewModel(
         options.isPrinting = true
         options.error = null
         viewModelScope.launch {
-            val error = changeErrorOf { shoppingLists.print(options.listId, options.showHeader) }
+            val error = changeErrorOf {
+                shoppingLists.print(options.listId, options.layout.showHeader)
+            }
             options.isPrinting = false
             if (error == null) {
                 if (print === options) print = null
@@ -361,5 +387,9 @@ internal class ShoppingListViewModel(
         const val SEARCH_DELAY_MILLIS = 150L
         const val STOP_TIMEOUT_MILLIS = 5_000L
         const val PRINT_SHOW_HEADER = "shopping_list_print_show_header"
+        const val PRINT_GROUP_BY_PRODUCT_GROUP = "shopping_list_print_group_by_product_group"
+        const val PRINT_LAYOUT_TYPE = "shopping_list_print_layout_type"
+        const val PRINT_LAYOUT_TABLE = "table"
+        const val PRINT_LAYOUT_LIST = "list"
     }
 }

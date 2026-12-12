@@ -1113,6 +1113,11 @@
   <string name="shopping_list_print_failed">Nem lehet nyomtatni</string>
   <string name="shopping_list_print_options">Nyomtatási beállítások</string>
   <string name="shopping_list_print_show_header">Fejléc megjelenítése</string>
+  <string name="shopping_list_print_group">Csoportosítás termékcsoport szerint</string>
+  <string name="shopping_list_print_layout">Elrendezés típusa</string>
+  <string name="shopping_list_print_table">Táblázat</string>
+  <string name="shopping_list_print_list">Lista</string>
+  <string name="shopping_list_print_time">Nyomtatás időpontja: %1$s</string>
   <string name="shopping_list_product_or_note_required">Termék vagy jegyzet szükséges</string>
   <string name="shopping_list_skip">Kihagyás</string>
   <string name="shopping_list_thermal_printer">Hőnyomtató</string>

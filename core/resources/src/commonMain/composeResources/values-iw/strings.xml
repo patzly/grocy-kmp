@@ -1141,6 +1141,11 @@
   <string name="shopping_list_print_failed">לא ניתן להדפיס</string>
   <string name="shopping_list_print_options">אפשרויות הדפסה</string>
   <string name="shopping_list_print_show_header">הצגת כותרת</string>
+  <string name="shopping_list_print_group">קיבוץ לפי קבוצת מוצרים</string>
+  <string name="shopping_list_print_layout">סוג פריסה</string>
+  <string name="shopping_list_print_table">טבלה</string>
+  <string name="shopping_list_print_list">רשימה</string>
+  <string name="shopping_list_print_time">מועד ההדפסה: %1$s</string>
   <string name="shopping_list_product_or_note_required">נדרש מוצר או הערה</string>
   <string name="shopping_list_skip">דילוג</string>
   <string name="shopping_list_thermal_printer">מדפסת תרמית</string>

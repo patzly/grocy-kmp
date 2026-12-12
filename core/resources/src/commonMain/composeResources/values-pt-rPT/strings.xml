@@ -1141,6 +1141,11 @@
   <string name="shopping_list_print_failed">Não foi possível imprimir</string>
   <string name="shopping_list_print_options">Opções de impressão</string>
   <string name="shopping_list_print_show_header">Mostrar cabeçalho</string>
+  <string name="shopping_list_print_group">Agrupar por grupo de produto</string>
+  <string name="shopping_list_print_layout">Tipo de esquema</string>
+  <string name="shopping_list_print_table">Tabela</string>
+  <string name="shopping_list_print_list">Lista</string>
+  <string name="shopping_list_print_time">Hora de impressão: %1$s</string>
   <string name="shopping_list_product_or_note_required">É necessário um produto ou uma nota</string>
   <string name="shopping_list_skip">Passar</string>
   <string name="shopping_list_thermal_printer">Impressora térmica</string>

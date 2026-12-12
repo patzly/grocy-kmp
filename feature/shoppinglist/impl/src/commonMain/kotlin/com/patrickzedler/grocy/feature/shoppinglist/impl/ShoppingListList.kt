@@ -103,6 +103,8 @@ internal data class ShoppingListContent(
     val itemCount: Int,
     /** What the list's items cost last time, Grocy's "%s total value". */
     val totalValue: Double,
+    /** Every row of the list by name, unfiltered, what Grocy prints. */
+    val allRows: List<ShoppingListRow> = emptyList(),
 )
 
 /** The fields the server's features allow, in Grocy's order. */
@@ -161,6 +163,7 @@ internal fun buildShoppingList(
         totalValue = items.sumOf { item ->
             item.productId?.let { context.lastPrice(it) }?.let { it * item.amount } ?: 0.0
         },
+        allRows = rows,
     )
 }
 

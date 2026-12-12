@@ -31,10 +31,14 @@ import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_save
 import org.jetbrains.compose.resources.stringResource
 
+/** A further button of a [FormDialog], e.g. Grocy's "Thermal printer" beside "Print". */
+class FormDialogAction(val text: String, val onClick: () -> Unit)
+
 /**
  * A form in a dialog, like Grocy's forms that open as popup: [content] holds its groups of
  * segmented items, [error] shows why saving failed above them. While [isSaving] the confirm
- * button is a loading indicator and the dialog stays open.
+ * button is a loading indicator and the dialog stays open. [extraAction] sits at the start of
+ * the buttons and is disabled while saving.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -46,6 +50,7 @@ fun FormDialog(
     onDismissRequest: () -> Unit,
     subtitle: String? = null,
     saveText: String = stringResource(Res.string.action_save),
+    extraAction: FormDialogAction? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -87,6 +92,21 @@ fun FormDialog(
                     shapes = ButtonDefaults.shapes(),
                 ) {
                     Text(stringResource(Res.string.action_cancel))
+                }
+            },
+            extraButton = extraAction?.let { action ->
+                {
+                    TextButton(
+                        onClick = {
+                            haptic.confirm()
+                            action.onClick()
+                        },
+                        modifier = Modifier.clickCursor(enabled = !isSaving),
+                        enabled = !isSaving,
+                        shapes = ButtonDefaults.shapes(),
+                    ) {
+                        Text(action.text)
+                    }
                 }
             },
         ) {

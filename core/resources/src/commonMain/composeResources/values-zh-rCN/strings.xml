@@ -1084,6 +1084,11 @@
   <string name="shopping_list_print_failed">无法打印</string>
   <string name="shopping_list_print_options">打印选项</string>
   <string name="shopping_list_print_show_header">显示标题</string>
+  <string name="shopping_list_print_group">按产品组分组</string>
+  <string name="shopping_list_print_layout">布局类型</string>
+  <string name="shopping_list_print_table">表格</string>
+  <string name="shopping_list_print_list">清单</string>
+  <string name="shopping_list_print_time">打印时间：%1$s</string>
   <string name="shopping_list_product_or_note_required">请填写产品名称或者备注信息</string>
   <string name="shopping_list_skip">跳过</string>
   <string name="shopping_list_thermal_printer">热感打印机</string>

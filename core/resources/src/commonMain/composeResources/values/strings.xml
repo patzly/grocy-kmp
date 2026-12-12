@@ -1134,6 +1134,11 @@
   <string name="shopping_list_print_failed">Unable to print</string>
   <string name="shopping_list_print_options">Print options</string>
   <string name="shopping_list_print_show_header">Show header</string>
+  <string name="shopping_list_print_group">Group by product group</string>
+  <string name="shopping_list_print_layout">Layout type</string>
+  <string name="shopping_list_print_table">Table</string>
+  <string name="shopping_list_print_list">List</string>
+  <string name="shopping_list_print_time">Time of printing: %1$s</string>
   <string name="shopping_list_product_or_note_required">A product or a note is required</string>
   <string name="shopping_list_skip">Skip</string>
   <string name="shopping_list_thermal_printer">Thermal printer</string>

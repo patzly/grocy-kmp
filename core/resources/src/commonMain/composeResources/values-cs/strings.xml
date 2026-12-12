@@ -1172,6 +1172,11 @@
   <string name="shopping_list_print_failed">Nedaří se tisknout</string>
   <string name="shopping_list_print_options">Nastavení tisku</string>
   <string name="shopping_list_print_show_header">Zobrazit hlavičku</string>
+  <string name="shopping_list_print_group">Seskupit podle skupiny produktů</string>
+  <string name="shopping_list_print_layout">Rozvržení</string>
+  <string name="shopping_list_print_table">Tabulka</string>
+  <string name="shopping_list_print_list">Seznam</string>
+  <string name="shopping_list_print_time">Čas tisku: %1$s</string>
   <string name="shopping_list_product_or_note_required">Vložte jméno produktu, NEBO jen poznámku</string>
   <string name="shopping_list_skip">Přeskočit</string>
   <string name="shopping_list_thermal_printer">Tiskárna na termocitlivý papír</string>

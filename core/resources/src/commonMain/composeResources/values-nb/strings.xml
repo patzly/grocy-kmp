@@ -1113,6 +1113,11 @@
   <string name="shopping_list_print_failed">Kan ikke skrive ut</string>
   <string name="shopping_list_print_options">Printevalg</string>
   <string name="shopping_list_print_show_header">Vis overskrift</string>
+  <string name="shopping_list_print_group">Grupper etter produktgruppe</string>
+  <string name="shopping_list_print_layout">Oppsett</string>
+  <string name="shopping_list_print_table">Tabell</string>
+  <string name="shopping_list_print_list">Liste</string>
+  <string name="shopping_list_print_time">Tidspunkt for utskrift: %1$s</string>
   <string name="shopping_list_product_or_note_required">Et produkt eller en merknad kreves</string>
   <string name="shopping_list_skip">Hopp over</string>
   <string name="shopping_list_thermal_printer">Termisk skriver</string>

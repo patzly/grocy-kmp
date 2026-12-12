@@ -375,7 +375,7 @@ private fun actionMenuGroups(
             AppBarMenuItem(
                 stringResource(Res.string.shopping_list_print),
                 onClick = viewModel::openPrint,
-            ).takeIf { config.thermalPrinter && list != null },
+            ).takeIf { list != null },
         ),
     )
 }
