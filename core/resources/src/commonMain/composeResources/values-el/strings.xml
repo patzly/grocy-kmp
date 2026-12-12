@@ -820,6 +820,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Αντιγραφή</string>
+  <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
   <string name="action_merge">Συγχώνευση</string>
   <string name="action_delete">Διαγραφή</string>
   <string name="action_ok">Εντάξει</string>

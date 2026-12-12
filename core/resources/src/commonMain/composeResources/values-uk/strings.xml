@@ -871,6 +871,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Копіювати</string>
+  <string name="action_open_in_new_window">Відкрити в новому вікні</string>
   <string name="action_merge">Об'єднати</string>
   <string name="action_delete">Видалити</string>
   <string name="action_ok">Готово</string>

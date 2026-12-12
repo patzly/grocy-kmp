@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.recipeGrocycode
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -48,13 +49,15 @@ import com.patrickzedler.grocy.core.resources.recipe_ingredient_of
 import com.patrickzedler.grocy.core.resources.recipe_missing_added
 import com.patrickzedler.grocy.core.resources.recipes_add_to_meal_plan
 import com.patrickzedler.grocy.core.resources.recipes_delete_question
+import com.patrickzedler.grocy.feature.recipes.api.RecipeRoute
 import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The menu of a recipe like Grocy's: edit; put what is missing on the shopping list (with
+ * The menu of a recipe like Grocy's, after opening it in a new window where the device has
+ * windows ([newWindowMenuItem]): edit; put what is missing on the shopping list (with
  * [canPutOnShoppingList] not null, enabled while true), add to the meal plan, copy and delete;
  * the grocycode as download and, where the server prints labels, on the label printer.
  */
@@ -69,6 +72,7 @@ internal fun recipeMenuGroups(
 ): List<List<AppBarMenuItem>> {
     val recipe = stringResource(Res.string.grocycode_recipe)
     return listOf(
+        listOfNotNull(newWindowMenuItem(RecipeRoute(recipeId))),
         listOf(AppBarMenuItem(stringResource(Res.string.recipe_edit)) { onEditClick(recipeId) }),
         listOfNotNull(
             // The menu's short name of Grocy's "Put missing products on shopping list"

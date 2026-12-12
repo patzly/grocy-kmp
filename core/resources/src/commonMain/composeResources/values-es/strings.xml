@@ -846,6 +846,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Copiar</string>
+  <string name="action_open_in_new_window">Abrir en una ventana nueva</string>
   <string name="action_merge">Combinar</string>
   <string name="action_delete">Eliminar</string>
   <string name="action_ok">OK</string>

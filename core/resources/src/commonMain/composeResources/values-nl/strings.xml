@@ -820,6 +820,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopieer</string>
+  <string name="action_open_in_new_window">Openen in nieuw venster</string>
   <string name="action_merge">Samenvoegen</string>
   <string name="action_delete">Verwijderen</string>
   <string name="action_ok">OK</string>

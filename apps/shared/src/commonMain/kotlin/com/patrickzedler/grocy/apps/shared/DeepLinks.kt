@@ -57,6 +57,20 @@ internal object DeepLinks {
         return ids.routeOf(page)?.takeIf { ids.valid }
     }
 
+    /**
+     * The link that opens [route] again, null for screens a new window does not open alone;
+     * the way back over [routeOf] keeps out anything a link could not ask for.
+     */
+    fun linkOf(route: Route): String? {
+        val pageAndQuery = when (route) {
+            is RecipeRoute -> "recipe?$ID=${route.id}"
+            is EquipmentDetailRoute -> "equipment?$ID=${route.id}"
+            is ShoppingListRoute -> route.listId?.let { "shoppingList?$LIST=$it" } ?: "shoppingList"
+            else -> return null
+        }
+        return "$SCHEME://$pageAndQuery"
+    }
+
     private fun Ids.routeOf(page: String): Route? = when (page) {
         "start" -> StartRoute
         "stockoverview" -> StockOverviewRoute

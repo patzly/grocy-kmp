@@ -19,7 +19,8 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
   by and shown fields, kept like Grocy's table options (`EquipmentOptions`,
   `EquipmentOptionsRepository`); file userfields are tabs, no columns, like Grocy. "Add" as FAB, the
   search in the toolbar. Rows: name, userfields as chips; Grocy's "Edit this item" on the row, "Delete
-  this item" in the menu, swiping towards the start asks to delete as well (also in the accessibility
+  this item" in the menu, after "Open in new window" where the device has windows (also in the
+  menu of the details, `docs/features/deep-links.md`), swiping towards the start asks to delete as well (also in the accessibility
   actions). Deleting goes through `ObjectActionsViewModel`, the same question and errors as every
   object, and closes the piece shown beside the list.
 - Details (`EquipmentDetailScreen`, `EquipmentDetailViewModel`): Grocy's tabs as connected buttons:

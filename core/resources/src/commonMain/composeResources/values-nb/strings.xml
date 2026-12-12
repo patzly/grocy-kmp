@@ -820,6 +820,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopier</string>
+  <string name="action_open_in_new_window">Åpne i nytt vindu</string>
   <string name="action_merge">Sammenslå</string>
   <string name="action_delete">Slett</string>
   <string name="action_ok">OK</string>

@@ -872,6 +872,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Skopírovať</string>
+  <string name="action_open_in_new_window">Otvoriť v novom okne</string>
   <string name="action_merge">Zlúčiť</string>
   <string name="action_delete">Odstrániť</string>
   <string name="action_ok">OK</string>

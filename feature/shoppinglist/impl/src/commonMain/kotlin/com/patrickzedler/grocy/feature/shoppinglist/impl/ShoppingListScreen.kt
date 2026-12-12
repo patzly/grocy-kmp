@@ -48,6 +48,7 @@ import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.emptyListItem
+import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.forms.searchItem
 import com.patrickzedler.grocy.core.forms.showSearchAtTop
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
@@ -86,6 +87,7 @@ import com.patrickzedler.grocy.core.resources.shopping_mode
 import com.patrickzedler.grocy.core.resources.stock_overview_group_not_set
 import com.patrickzedler.grocy.core.resources.stock_overview_total_value
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
 import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -300,7 +302,10 @@ private fun subtitle(state: ShoppingListUiState): String? =
         )
     }
 
-/** Grocy's "List actions", the list's clearing, its "Stock actions" and printing. */
+/**
+ * The list in a new window (e.g. beside a recipe) where the device has windows, Grocy's "List
+ * actions", the list's clearing, its "Stock actions" and printing.
+ */
 @Composable
 private fun actionMenuGroups(
     state: ShoppingListUiState,
@@ -311,6 +316,7 @@ private fun actionMenuGroups(
     val config = state.config
     val hasItems = state.itemCount > 0 && !viewModel.isChanging
     return listOf(
+        listOfNotNull(newWindowMenuItem(ShoppingListRoute(list?.id))),
         if (config.shoppingListMultipleLists) {
             listOfNotNull(
                 AppBarMenuItem(stringResource(Res.string.shopping_list_new)) {

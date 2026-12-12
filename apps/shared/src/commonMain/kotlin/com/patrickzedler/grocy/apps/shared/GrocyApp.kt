@@ -36,6 +36,7 @@ import com.patrickzedler.grocy.core.forms.LocalEverythingDownloaded
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.navigation.GrocyNavDisplay
+import com.patrickzedler.grocy.core.navigation.LocalWindowOpener
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.navigation.rememberNavigator
@@ -111,12 +112,15 @@ internal val routeSerializers =
  * [onContentReady] is called once the first real screen is shown, platforms use it to remove
  * their splash screen. [shortcuts] are the keyboard shortcuts of this window, which also gets
  * the keys that reach no focused element; [onShowShortcuts] opens the platform's list of
- * them, null for the app's own dialog.
+ * them, null for the app's own dialog. [requests] are the pages this window was asked to show;
+ * [openWindow] opens a `grocy://` link in a new window, null where the window has no others.
  */
 @Composable
 fun GrocyApp(
     graph: AppGraph,
+    requests: WindowRequests,
     onContentReady: () -> Unit = {},
+    openWindow: ((link: String) -> Unit)? = null,
     shortcuts: ShortcutRegistry = remember { ShortcutRegistry() },
     onShowShortcuts: (() -> Unit)? = null,
 ) {
@@ -142,6 +146,7 @@ fun GrocyApp(
         ShortcutHelpEffect(shortcuts, onShowShortcuts ?: { showsShortcuts = true })
         val isEverythingDownloaded by graph.serverRepository.isEverythingDownloaded
             .collectAsStateWithLifecycle()
+        val windowOpener = remember(openWindow) { openWindow?.let(::linkWindowOpener) }
 
         CompositionLocalProvider(
             LocalBarcodeDecoderFactory provides barcodeDecoderFactory,
@@ -156,6 +161,7 @@ fun GrocyApp(
             LocalPointerKind provides pointerKind,
             LocalShortcutRegistry provides shortcuts,
             LocalUnlockState provides unlockState,
+            LocalWindowOpener provides windowOpener,
             LocalDateInput provides DateInputSettings(
                 keyboard = behavior?.dateKeyboard == true,
                 order = behavior?.dateInputOrder?.fixed ?: languageOrder,
@@ -176,7 +182,7 @@ fun GrocyApp(
                         config = hardwareScannerConfigOf(scannerOptions),
                         scanner = graph.externalScanner,
                     )
-                    GrocyNavigation(graph, it)
+                    GrocyNavigation(graph, requests, it)
                     LaunchedEffect(resourcesReady) {
                         if (resourcesReady) onContentReady()
                     }
@@ -200,6 +206,7 @@ fun GrocyApp(
 @Composable
 private fun GrocyNavigation(
     graph: AppGraph,
+    requests: WindowRequests,
     authState: AuthState,
 ) {
     val isLoggedIn = authState is AuthState.LoggedIn
@@ -217,21 +224,21 @@ private fun GrocyNavigation(
         }
     }
 
-    val openedNotification by graph.openedNotification.collectAsStateWithLifecycle()
+    val openedNotification by requests.openedNotification.collectAsStateWithLifecycle()
     LaunchedEffect(openedNotification, isLoggedIn) {
         val kind = openedNotification ?: return@LaunchedEffect
         if (isLoggedIn) navigator.showFeatureOf(kind)
-        graph.notificationOpened()
+        requests.notificationOpened()
     }
 
     // A widget's or a link's page, on top of what the user was doing, so back returns to it
-    val openedRoute by graph.openedRoute.collectAsStateWithLifecycle()
+    val openedRoute by requests.openedRoute.collectAsStateWithLifecycle()
     LaunchedEffect(openedRoute, isLoggedIn) {
         val route = openedRoute ?: return@LaunchedEffect
         if (isLoggedIn && navigator.currentRoute != route) {
             navigator.navigateAll(openedRoutesOf(route))
         }
-        graph.routeOpened()
+        requests.routeOpened()
     }
 
     // The app menu of the features' screens leads to the settings

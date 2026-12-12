@@ -793,6 +793,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">複製</string>
+  <string name="action_open_in_new_window">在新視窗中開啟</string>
   <string name="action_merge">合併</string>
   <string name="action_delete">刪除</string>
   <string name="action_ok">OK</string>

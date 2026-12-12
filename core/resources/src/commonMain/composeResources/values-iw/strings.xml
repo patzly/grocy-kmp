@@ -846,6 +846,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">העתקה</string>
+  <string name="action_open_in_new_window">פתיחה בחלון חדש</string>
   <string name="action_merge">מיזוג</string>
   <string name="action_delete">מחיקה</string>
   <string name="action_ok">אישור</string>

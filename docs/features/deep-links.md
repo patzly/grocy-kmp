@@ -17,10 +17,34 @@ before the login is ignored.
   not know are left out; a page opened by a link lies beside the list open at the moment
   (`master-data.md`), so back returns to where the user was.
 - Manifest: `VIEW` with `BROWSABLE` for scheme `grocy` and `NDEF_DISCOVERED` for NFC tags with
-  such a URI record, which Android opens without asking which app; `MainActivity` is
-  `singleTask`, so a link from another app brings the app forward instead of a second copy. The
-  activity hands `intent.dataString` to `AppGraph.openDeepLink`, which shows the page on top like
-  a widget's link (`openedRoute`).
+  such a URI record, which Android opens without asking which app; a link from another app
+  brings a window of the app forward instead of a second copy. The activity hands its intent to
+  `WindowRequests.openPageOf` (`AppWindows.kt`), which shows the page on top like a widget's link
+  (`openedRoute`).
+- `DeepLinks.linkOf(route)` is the way back for the pages a new window opens (recipe,
+  equipment, shopping list), so a window only ever opens what a link could ask for;
+  `DeepLinksTest` checks `routeOf(linkOf(route)) == route`.
+
+## Windows
+
+Several windows of the app side by side, like Grocy's pages in several browser tabs:
+
+- `MainActivity`'s launch mode is `@integer/main_launch_mode`: `singleTask` before Android 12,
+  which treats the unknown `singleInstancePerTask` as standard (copies in other apps' tasks),
+  `singleInstancePerTask` from then on. Without `FLAG_ACTIVITY_MULTIPLE_TASK` it acts like
+  `singleTask`; `PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI` gives Android 15's taskbar and
+  window header "New window".
+- Every window has its own `WindowRequests` (a `ViewModel` of the activity, a value in `main()`
+  of each browser tab) for what notifications, widgets and links ask it to show, so a link in
+  one window never moves another. Android delivers those intents to the window it brings
+  forward; logging out moves every window to the login.
+- "Open in new window" (`newWindowMenuItem` of `core:forms`, through `LocalWindowOpener`) is
+  in the menus of recipes (list and card), equipment (list and details) and the shopping list,
+  from Android 12 on where the device shows windows (split screen, free windows, `FEATURE_PC`)
+  or is a tablet (`offersNewWindows`): `MainActivity` with the page's link and
+  `NEW_TASK | MULTIPLE_TASK | LAUNCH_ADJACENT`, beside the current window. The web opens a new
+  tab with `./?open=<link>`, which `openLinkOfAddress` shows and removes from the address; a
+  second tab gets an in-memory database (`docs/architecture/database.md`).
 - Tags are written with any NFC app as URI record. The web app has its own URLs (route paths)
   and no `grocy://` scheme.
 

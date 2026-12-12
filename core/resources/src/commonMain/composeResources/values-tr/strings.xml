@@ -819,6 +819,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopyala</string>
+  <string name="action_open_in_new_window">Yeni pencerede aç</string>
   <string name="action_merge">Birleştir</string>
   <string name="action_delete">Sil</string>
   <string name="action_ok">Tamam</string>

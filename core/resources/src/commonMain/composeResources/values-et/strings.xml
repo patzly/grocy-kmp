@@ -820,6 +820,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopeeri</string>
+  <string name="action_open_in_new_window">Ava uues aknas</string>
   <string name="action_merge">Ühenda</string>
   <string name="action_delete">Kustuta</string>
   <string name="action_ok">OK</string>

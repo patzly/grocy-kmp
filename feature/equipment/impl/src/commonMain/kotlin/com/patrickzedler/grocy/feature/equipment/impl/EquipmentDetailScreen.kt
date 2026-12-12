@@ -42,6 +42,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
+import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_retry
 import com.patrickzedler.grocy.core.resources.data_load_failed
@@ -66,6 +67,7 @@ import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
 import com.patrickzedler.grocy.core.ui.SavedFile
 import com.patrickzedler.grocy.core.ui.rememberAppMenu
 import com.patrickzedler.grocy.core.ui.rememberFileSaver
+import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
@@ -117,6 +119,8 @@ internal fun EquipmentDetailScreen(
     }
 
     AppMenuDialogs(appMenu)
+    // The manual beside the app, e.g. next to the shopping list
+    val newWindow = current?.let { newWindowMenuItem(EquipmentDetailRoute(it.equipment.id)) }
 
     SegmentedListScreen(
         title = current?.equipment?.name.orEmpty(),
@@ -162,6 +166,7 @@ internal fun EquipmentDetailScreen(
             )
         },
         menuItems = appMenu.items,
+        actionMenuGroups = listOfNotNull(newWindow?.let(::listOf)),
         onMenuExpandedChange = { isMenuOpen = it },
         pane = ScreenPane.Detail.takeIf { isBesideList },
         snackbarHostState = snackbarHostState,

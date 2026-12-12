@@ -45,3 +45,6 @@ Entry decorators, the navigationevent version and the browser history of the web
   progress, so the web cannot run Compose's predictive back animation.
   From `beforeunload` until the next `pageshow` `WindowBrowserHistory` moves nothing: closing a
   dialog while the page reloads (language change) would otherwise cancel the reload.
+- "Open in new window" opens another tab at `./?open=<grocy:// link>` with a history of its
+  own; the tab shows the link's page above its start screen and drops the parameter from the
+  address (`BrowserWindows.kt`, `docs/features/deep-links.md`).

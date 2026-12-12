@@ -819,6 +819,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopiera</string>
+  <string name="action_open_in_new_window">Öppna i nytt fönster</string>
   <string name="action_merge">Sammanfoga</string>
   <string name="action_delete">Radera</string>
   <string name="action_ok">OK</string>

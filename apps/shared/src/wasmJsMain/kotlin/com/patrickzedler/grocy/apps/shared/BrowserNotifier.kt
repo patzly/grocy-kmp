@@ -4,8 +4,8 @@ package com.patrickzedler.grocy.apps.shared
 
 import com.patrickzedler.grocy.core.data.notifications.NotificationAlarm
 import com.patrickzedler.grocy.core.data.notifications.Notifier
-import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.data.notifications.ShoppingListPoller
+import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.notifications.NotificationSummary
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListChangeNames
 import com.patrickzedler.grocy.core.network.GrocyApiException
@@ -123,16 +123,16 @@ internal class BrowserNotificationAlarm(
 }
 
 /**
- * Tells [graph] about tapped notifications: of an open page by a message of the service worker, or
- * the address it opened a closed app with, which then returns to the plain one.
+ * Tells [requests] about tapped notifications: of an open page by a message of the service
+ * worker, or the address it opened a closed app with, which then returns to the plain one.
  */
-fun observeNotificationClicks(graph: AppGraph) {
+fun observeNotificationClicks(requests: WindowRequests) {
     fun open(name: String?) {
         if (name == SHOPPING_LIST_TAG) {
-            graph.openRoute(ShoppingListRoute())
+            requests.openRoute(ShoppingListRoute())
             return
         }
-        NotificationKind.entries.firstOrNull { it.name == name }?.let(graph::openNotification)
+        NotificationKind.entries.firstOrNull { it.name == name }?.let(requests::openNotification)
     }
     addNotificationClickListener { open(it.toString()) }
     open(takeNotificationOfAddress()?.toString())

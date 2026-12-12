@@ -67,4 +67,20 @@ class DeepLinksTest {
             "grocy://login",
         ).forEach { assertNull(DeepLinks.routeOf(it), it) }
     }
+
+    @Test
+    fun linksOfNewWindowPagesOpenTheSamePage() {
+        listOf(RecipeRoute(5), EquipmentDetailRoute(7), ShoppingListRoute(2), ShoppingListRoute())
+            .forEach { route ->
+                val link = DeepLinks.linkOf(route)
+
+                assertEquals(route, link?.let(DeepLinks::routeOf), link)
+            }
+    }
+
+    @Test
+    fun screensWithoutLinkHaveNone() {
+        assertNull(DeepLinks.linkOf(StockOverviewRoute))
+        assertNull(DeepLinks.linkOf(ConsumeRoute(productId = 3)))
+    }
 }

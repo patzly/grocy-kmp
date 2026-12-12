@@ -66,8 +66,8 @@ Permissions are asked for when the user turns a kind on or shows one now
 (`rememberNotificationAccess`). The page warns only once something is on: notifications blocked,
 exact alarms not allowed, battery optimization on (a link to the system's list: asking directly
 needs `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, which Google Play restricts). A tap opens
-`MainActivity` with the kind as extra (`AppGraph.openNotification`), the page opens on top of what
-the user was doing.
+`MainActivity` with the kind as extra (`WindowRequests.openNotification` of the window Android
+brings forward, `deep-links.md`), the page opens on top of what the user was doing.
 
 ## Web
 

@@ -48,7 +48,8 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   card: green (`positive`) "Enough in stock" with `priority`, yellow "2 missing" (short for the
   cards) with `warning` while the shopping list covers them, then a blue "On shopping list" with
   the cart, otherwise red with `dangerous`; screen readers get Grocy's long text. Each has the
-  narrow menu with Grocy's actions in three groups: Edit; "Put on shopping list" (Grocy's "Put
+  narrow menu with Grocy's actions in three groups, after "Open in new window" where the device
+  has windows (`docs/features/deep-links.md`): Edit; "Put on shopping list" (Grocy's "Put
   missing products on shopping list", with stock and shopping list, off while enough is in
   stock), Add to meal plan (with the meal plan feature), Copy, Delete; Download recipe
   grocycode, Print recipe grocycode (with a label printer the server runs). Swiping a row

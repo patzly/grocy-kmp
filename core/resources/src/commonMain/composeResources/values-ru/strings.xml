@@ -872,6 +872,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Копировать</string>
+  <string name="action_open_in_new_window">Открыть в новом окне</string>
   <string name="action_merge">Объединить</string>
   <string name="action_delete">Удалить</string>
   <string name="action_ok">Готово</string>

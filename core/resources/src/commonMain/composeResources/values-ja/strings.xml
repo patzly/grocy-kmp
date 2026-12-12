@@ -794,6 +794,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">コピー</string>
+  <string name="action_open_in_new_window">新しいウィンドウで開く</string>
   <string name="action_merge">統合</string>
   <string name="action_delete">削除</string>
   <string name="action_ok">OK</string>

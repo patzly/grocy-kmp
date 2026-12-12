@@ -58,16 +58,21 @@
       android:name="com.patrickzedler.grocy.apps.shared.MainActivity"
       android:configChanges="keyboard|keyboardHidden|navigation"
       android:exported="true"
-      android:launchMode="singleTask"
+      android:launchMode="@integer/main_launch_mode"
       android:theme="@style/Theme.Grocy.Splash"
       android:windowSoftInputMode="adjustResize">
+      <!-- Android 15's "New window" of the taskbar and the window's header for a second window -->
+      <property
+        android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
+        android:value="true" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
       <!--
           grocy:// links open a page of the app (DeepLinks), also from a browser or QR code;
-          one task, so a link from another app brings the app forward instead of a copy
+          a link from another app brings a window of the app forward instead of a copy
+          (main_launch_mode), only "Open in new window" starts another one
       -->
       <intent-filter>
         <action android:name="android.intent.action.VIEW" />

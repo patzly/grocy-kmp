@@ -27,7 +27,8 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   `ShoppingListOptionsRepository.status`, shared with the shopping mode). The total value counts
   only the shown list; "Ungrouped" and "Not set" groups come last. `shoppingListState` builds
   the state of both screens.
-- The overflow menu has Grocy's list actions (new, edit, delete list, notes edited as plain text
+- The overflow menu has "Open in new window" where the device has windows
+  (`docs/features/deep-links.md`), Grocy's list actions (new, edit, delete list, notes edited as plain text
   in a dialog), clear list (asks) and clear done items, the stock actions (add products below
   min. stock amount, overdue/expired ones, "Add all list items to stock") and Print (only
   Grocy's thermal printer, `ServerConfig.thermalPrinter`). Left out on purpose: the month

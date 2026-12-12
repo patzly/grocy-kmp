@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!--
+      The launchMode of MainActivity: singleTask, one window, before Android 12, which does not
+      know singleInstancePerTask and would treat it as standard (copies in other apps' tasks)
+  -->
+  <integer name="main_launch_mode">2</integer>
+</resources>

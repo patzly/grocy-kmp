@@ -95,7 +95,11 @@ private fun LocalNetworkDialogContent(
             ) {
                 Text(
                     stringResource(
-                        if (isDenied) Res.string.scanner_open_settings else Res.string.action_continue,
+                        if (isDenied) {
+                            Res.string.scanner_open_settings
+                        } else {
+                            Res.string.action_continue
+                        },
                     ),
                 )
             }

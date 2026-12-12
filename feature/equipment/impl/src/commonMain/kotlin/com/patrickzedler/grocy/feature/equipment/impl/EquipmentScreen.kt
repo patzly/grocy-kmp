@@ -65,6 +65,7 @@ import com.patrickzedler.grocy.core.forms.SortChip
 import com.patrickzedler.grocy.core.forms.emptyListItem
 import com.patrickzedler.grocy.core.forms.label
 import com.patrickzedler.grocy.core.forms.labelled
+import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.forms.searchItem
 import com.patrickzedler.grocy.core.forms.showSearchAtTop
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
@@ -95,6 +96,7 @@ import com.patrickzedler.grocy.core.resources.stock_overview_group_by
 import com.patrickzedler.grocy.core.resources.stock_overview_group_not_set
 import com.patrickzedler.grocy.core.resources.stock_overview_grouped_by
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -387,6 +389,7 @@ private fun EquipmentListItem(
                         ) { links.onEditClick(equipment.id) },
                     ),
                     menuGroups = listOf(
+                        listOfNotNull(newWindowMenuItem(EquipmentDetailRoute(equipment.id))),
                         listOf(AppBarMenuItem(deleteText) { onDelete(equipment) }),
                     ),
                     contextMenu = contextMenu,

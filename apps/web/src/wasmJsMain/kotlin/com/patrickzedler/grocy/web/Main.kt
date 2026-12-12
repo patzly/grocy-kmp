@@ -11,7 +11,10 @@ import androidx.compose.ui.window.ComposeViewport
 import com.patrickzedler.grocy.apps.shared.AppGraph
 import com.patrickzedler.grocy.apps.shared.GrocyApp
 import com.patrickzedler.grocy.apps.shared.WebPlatformDependencies
+import com.patrickzedler.grocy.apps.shared.WindowRequests
 import com.patrickzedler.grocy.apps.shared.observeNotificationClicks
+import com.patrickzedler.grocy.apps.shared.openInNewTab
+import com.patrickzedler.grocy.apps.shared.openLinkOfAddress
 import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
 import com.patrickzedler.grocy.core.design.component.keyOfBrowserCode
 import com.patrickzedler.grocy.core.design.component.observeBrowserKeyboard
@@ -26,7 +29,10 @@ fun main() {
         WebPlatformDependencies(versionName = APP_VERSION_NAME, buildId = APP_BUILD_ID),
     )
     observeBrowserKeyboard(VIEWPORT_CONTAINER_ID)
-    observeNotificationClicks(graph)
+    // The pages this tab is asked to show; every tab has its own like Android's windows
+    val requests = WindowRequests()
+    observeNotificationClicks(requests)
+    openLinkOfAddress(requests)
     val shortcuts = ShortcutRegistry()
     // Compose prevents the default of keys it took; the others, outside of text input, are
     // the app's shortcuts too, e.g. Ctrl+F before anything has the focus
@@ -49,7 +55,9 @@ fun main() {
         ) {
             GrocyApp(
                 graph = graph,
+                requests = requests,
                 onContentReady = ::hideLoadingScreen,
+                openWindow = ::openInNewTab,
                 shortcuts = shortcuts,
             )
         }

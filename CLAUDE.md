@@ -16,7 +16,7 @@ recipe sites (Android), the meal plan, the
 chores with their tracking and journal, the tasks, the batteries with their tracking and journal,
 the equipment with its manuals, the calendar, the daily notifications, new products filled in from open product
 databases, the home screen widgets (task list, calendar month and list), `grocy://` deep links
-and NFC tags, offline check offs, executions and shopping list additions with the page of pending changes, the Wear OS
+and NFC tags, several windows, offline check offs, executions and shopping list additions with the page of pending changes, the Wear OS
 app (start page, shopping list with adding by voice, chores, tasks, due products, meal plan with
 recipes and cooking steps, batteries, their widgets and complications).
 
@@ -306,6 +306,9 @@ object. Platform specifics come in through `PlatformDependencies` (`AndroidPlatf
 - Login/logout is driven by `AuthRepository.authState`: saving or clearing credentials makes
   `GrocyApp` call `navigator.replaceAll(StartRoute | LoginChoiceRoute)`. Login screens therefore
   never navigate after success; they just call `authRepository.saveLogin(...)`.
+- Pages that notifications, widgets and links open go into the `WindowRequests` of one window
+  (activity or browser tab), never a process-wide flow; several windows:
+  `docs/features/deep-links.md`.
 
 ### Screens and state
 

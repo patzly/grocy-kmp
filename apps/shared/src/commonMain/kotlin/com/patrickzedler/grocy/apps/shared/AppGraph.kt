@@ -53,11 +53,9 @@ import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
-import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.server.ServerConfig
-import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.network.GitHubReleases
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.LocalNetworkGate
@@ -91,10 +89,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -443,44 +439,6 @@ class AppGraph(
 
     /** Looks whether others changed a shopping list, see [ShoppingListNotificationRepository]. */
     internal suspend fun checkShoppingListChanges() = shoppingListNotifications.check()
-
-    private val mutableOpenedNotification = MutableStateFlow<NotificationKind?>(null)
-
-    /** The notification the user opened, until the navigation showed its feature. */
-    internal val openedNotification = mutableOpenedNotification.asStateFlow()
-
-    /** The user opened the notification of [kind]: shows its feature. */
-    fun openNotification(kind: NotificationKind) {
-        mutableOpenedNotification.value = kind
-    }
-
-    internal fun notificationOpened() {
-        mutableOpenedNotification.value = null
-    }
-
-    private val mutableOpenedRoute = MutableStateFlow<Route?>(null)
-
-    /** The screen a widget or link opened, until the navigation showed it. */
-    internal val openedRoute = mutableOpenedRoute.asStateFlow()
-
-    /** The user tapped something of a widget that leads to [link] ([WidgetLinks]). */
-    internal fun openWidgetLink(link: String) {
-        WidgetLinks.routeOfLink(link)?.let { mutableOpenedRoute.value = it }
-    }
-
-    /** An NFC tag, QR code or another app opened [link] ([DeepLinks]); others are ignored. */
-    internal fun openDeepLink(link: String) {
-        DeepLinks.routeOf(link)?.let { mutableOpenedRoute.value = it }
-    }
-
-    /** Android's settings of the app opened one of its pages, see [systemSettingsRouteOf]. */
-    internal fun openRoute(route: Route) {
-        mutableOpenedRoute.value = route
-    }
-
-    internal fun routeOpened() {
-        mutableOpenedRoute.value = null
-    }
 
     /** What the alarm of the system runs; [onFinished] once the app may go back to sleep. */
     internal fun checkNotifications(onFinished: () -> Unit) {

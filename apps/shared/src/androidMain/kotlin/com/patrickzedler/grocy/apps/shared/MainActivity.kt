@@ -2,7 +2,7 @@ package com.patrickzedler.grocy.apps.shared
 
 import android.content.Context
 import android.content.Intent
-import android.nfc.NfcAdapter
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -12,11 +12,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.patrickzedler.grocy.apps.shared.widget.WIDGET_LINK_EXTRA
 import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
-import com.patrickzedler.grocy.feature.recipes.api.RecipeFormRoute
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -24,6 +26,11 @@ class MainActivity : ComponentActivity() {
     // The window's shortcuts, also for the keys that reach no focused element and for the
     // system's Keyboard Shortcuts Helper (Meta + /)
     private val shortcuts = ShortcutRegistry()
+
+    // The pages this window is asked to show; other windows of the app have their own
+    private val requests by lazy {
+        ViewModelProvider(this)[WindowRequestsViewModel::class].requests
+    }
 
     override fun attachBaseContext(newBase: Context) {
         // The per-app language before Android 13, from then on the system applies it
@@ -47,11 +54,21 @@ class MainActivity : ComponentActivity() {
             recreateOnLanguageChange(graph)
         }
         setContent {
+            // Entering split screen or a free window changes the configuration
+            val configuration = LocalConfiguration.current
+            val opensWindows = offersNewWindows(
+                sdkInt = Build.VERSION.SDK_INT,
+                isInMultiWindowMode = isInMultiWindowMode,
+                isPc = packageManager.hasSystemFeature(PackageManager.FEATURE_PC),
+                smallestScreenWidthDp = configuration.smallestScreenWidthDp,
+            )
             GrocyApp(
                 graph = graph,
+                requests = requests,
                 onContentReady = { isContentReady = true },
                 shortcuts = shortcuts,
                 onShowShortcuts = ::requestShowKeyboardShortcuts,
+                openWindow = if (opensWindows) ::openInNewWindow else null,
             )
         }
     }
@@ -74,23 +91,21 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPageOf(intent: Intent) {
-        val graph = (application as AppGraphOwner).graph
-        intent.getStringExtra(WIDGET_LINK_EXTRA)?.let(graph::openWidgetLink)
-        // grocy:// links of NFC tags, QR codes and other apps; they only open a page
-        if (intent.action == Intent.ACTION_VIEW ||
-            intent.action == NfcAdapter.ACTION_NDEF_DISCOVERED
-        ) {
-            intent.dataString?.let(graph::openDeepLink)
-        }
-        systemSettingsRouteOf(intent.action, intent.categories)?.let(graph::openRoute)
-        // A recipe page shared from a browser or recipe app becomes a new recipe
-        if (intent.action == Intent.ACTION_SEND) {
-            sharedRecipeLinkOf(intent.getStringExtra(Intent.EXTRA_TEXT))?.let { link ->
-                graph.openRoute(RecipeFormRoute(importUrl = link))
-            }
-        }
-        val kind = AndroidNotifier.openedKindOf(intent) ?: return
-        graph.openNotification(kind)
+        requests.openPageOf(
+            action = intent.action,
+            dataString = intent.dataString,
+            categories = intent.categories,
+            widgetLink = intent.getStringExtra(WIDGET_LINK_EXTRA),
+            sharedText = intent.getStringExtra(Intent.EXTRA_TEXT),
+            notification = AndroidNotifier.openedKindOf(intent),
+        )
+    }
+
+    /** Opens the page of [link] in a window of its own beside this one. */
+    private fun openInNewWindow(link: String) {
+        val intent = Intent(Intent.ACTION_VIEW, link.toUri(), this, MainActivity::class.java)
+            .addFlags(newWindowIntentFlags())
+        startActivity(intent)
     }
 
     /** Before Android 13 a new language only applies to activities created afterwards. */

@@ -62,6 +62,7 @@
   <string name="action_reload">Reload</string>
   <string name="action_copy_to_clipboard">Copy to clipboard</string>
   <string name="action_copy">Copy</string>
+  <string name="action_open_in_new_window">Open in new window</string>
   <string name="action_merge">Merge</string>
   <string name="action_delete">Delete</string>
   <string name="action_ok">OK</string>

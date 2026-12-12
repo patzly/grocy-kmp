@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!--
+      singleInstancePerTask: like singleTask a link brings the window forward, but "Open in new
+      window" (FLAG_ACTIVITY_MULTIPLE_TASK) and the system's "New window" start another one
+  -->
+  <integer name="main_launch_mode">4</integer>
+</resources>
