@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.feature.stock.impl.reports
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import com.patrickzedler.grocy.core.model.stock.SpendingsRow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,6 +48,26 @@ class SpendingsChartTest {
         assertEquals(0, sliceAt(chart, 269f))
         assertEquals(1, sliceAt(chart, 271f))
         assertNull(sliceAt(spendingsChartOf(emptyList()), 10f))
+    }
+
+    @Test
+    fun pointerFindsTheSliceOfTheRingUnderIt() {
+        val chart = spendingsChartOf(rows(3.0, 1.0))
+        val size = Size(100f, 100f)
+
+        // Right of the middle on the ring, then up left on it
+        assertEquals(0, sliceAt(chart, Offset(92f, 50f), size))
+        assertEquals(1, sliceAt(chart, Offset(20f, 20f), size))
+    }
+
+    @Test
+    fun pointerBesideTheRingFindsNoSlice() {
+        val chart = spendingsChartOf(rows(3.0, 1.0))
+        val size = Size(100f, 100f)
+
+        // The middle, where the total is, and the corner outside of the ring
+        assertNull(sliceAt(chart, Offset(50f, 50f), size))
+        assertNull(sliceAt(chart, Offset(0f, 0f), size))
     }
 
     @Test

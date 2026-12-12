@@ -14,13 +14,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
@@ -410,13 +411,15 @@ private fun DescriptionItem(text: String, index: Int, count: Int) {
         colors = SegmentedListDefaults.colors(),
         content = {
             Column {
-                Text(
-                    text = text,
-                    maxLines = if (isExpanded) Int.MAX_VALUE else COLLAPSED_DESCRIPTION_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                    onTextLayout = { if (!isExpanded) isOverflowing = it.hasVisualOverflow },
-                    modifier = Modifier.fillMaxWidth().animateContentSize(),
-                )
+                SelectionContainer {
+                    Text(
+                        text = text,
+                        maxLines = if (isExpanded) Int.MAX_VALUE else COLLAPSED_DESCRIPTION_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { if (!isExpanded) isOverflowing = it.hasVisualOverflow },
+                        modifier = Modifier.fillMaxWidth().animateContentSize(),
+                    )
+                }
                 if (isOverflowing) {
                     FilledTonalButton(
                         onClick = {

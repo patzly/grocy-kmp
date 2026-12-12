@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -21,6 +24,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
@@ -28,6 +33,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
+import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberEqualToneChartColors
 import com.patrickzedler.grocy.core.design.withTabularNumbers
@@ -82,6 +89,22 @@ internal fun sliceAt(chart: SpendingsChart, angle: Float): Int? {
         start += sweep
     }
     return null
+}
+
+/**
+ * The slice under [position] of a chart drawn into [size]: on the ring, which leaves the middle
+ * free for the total, null beside it.
+ */
+internal fun sliceAt(chart: SpendingsChart, position: Offset, size: Size): Int? {
+    val center = Offset(size.width / 2f, size.height / 2f)
+    val outer = min(size.width, size.height) / 2f
+    val distance = hypot(position.x - center.x, position.y - center.y)
+    if (distance !in outer * (1 - RING_SHARE)..outer) return null
+    // Clockwise from the top, like the slices are drawn
+    val angle = (atan2(position.y - center.y, position.x - center.x) * 180 / PI + QUARTER_CIRCLE)
+        .let { if (it < 0) it + FULL_CIRCLE else it }
+        .toFloat()
+    return sliceAt(chart, angle)
 }
 
 /**
@@ -165,6 +188,8 @@ internal fun SpendingsDonut(
     val haptic = LocalHapticFeedback.current
     val colors = chart.slices.map { spendingsColor(it.slot) }
     val sweeps = remember(chart) { sliceSweeps(chart.slices.map { it.total }) }
+    // The slice under the mouse stands out like a selected one, without selecting it
+    var hovered by remember(chart) { mutableStateOf<Int?>(null) }
     Box(
         modifier = modifier
             .widthIn(max = 320.dp)
@@ -176,20 +201,26 @@ internal fun SpendingsDonut(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
+                .clickCursor(enabled = hovered != null)
                 .pointerInput(chart, selected) {
                     detectTapGestures { position ->
-                        val center = Offset(size.width / 2f, size.height / 2f)
-                        val outer = min(size.width, size.height) / 2f
-                        val distance = hypot(position.x - center.x, position.y - center.y)
-                        val onRing = distance in outer * (1 - RING_SHARE)..outer
-                        // Clockwise from the top, like the slices are drawn
-                        val angle = (
-                            atan2(position.y - center.y, position.x - center.x) * 180 / PI +
-                                QUARTER_CIRCLE
-                            ).let { if (it < 0) it + FULL_CIRCLE else it }.toFloat()
-                        val slice = if (onRing) sliceAt(chart, angle) else null
+                        val slice = sliceAt(chart, position, size.toSize())
                         haptic.confirm()
                         onSelect(slice.takeIf { it != selected })
+                    }
+                }
+                .pointerInput(chart) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            val mouse = event.changes.firstOrNull { it.type == PointerType.Mouse }
+                                ?: continue
+                            hovered = if (event.type == PointerEventType.Exit) {
+                                null
+                            } else {
+                                sliceAt(chart, mouse.position, size.toSize())
+                            }
+                        }
                     }
                 },
         ) {
@@ -197,8 +228,11 @@ internal fun SpendingsDonut(
             val center = Offset(size.width / 2f, size.height / 2f)
             val outer = min(size.width, size.height) / 2f
             val ring = outer * RING_SHARE
-            fun colorOf(index: Int) =
-                colors[index].copy(alpha = if (selected in setOf(null, index)) 1f else DIMMED_ALPHA)
+            val shown = listOfNotNull(selected, hovered)
+            fun colorOf(index: Int): Color {
+                val isShown = shown.isEmpty() || index in shown
+                return colors[index].copy(alpha = if (isShown) 1f else DIMMED_ALPHA)
+            }
             // A single slice is the whole ring, it has no sides to round
             if (chart.slices.size == 1) {
                 drawCircle(colorOf(0), outer - ring / 2f, center, style = Stroke(width = ring))

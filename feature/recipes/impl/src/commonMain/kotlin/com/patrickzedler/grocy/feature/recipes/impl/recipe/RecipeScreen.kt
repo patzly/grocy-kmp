@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -578,7 +579,8 @@ private fun LazyListScope.preparationGroup(
     insetItem(key = key) {
         SegmentedGroup(title = title()) {
             SegmentedContainer(index = 0, count = 1) {
-                Text(text, style = MaterialTheme.typography.bodyLarge)
+                // Steps to copy, e.g. into a timer or a note
+                SelectionContainer { Text(text, style = MaterialTheme.typography.bodyLarge) }
             }
         }
     }

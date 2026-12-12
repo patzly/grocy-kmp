@@ -1,8 +1,11 @@
 package com.patrickzedler.grocy.feature.settings.impl.general
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -25,6 +29,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonDefaults.IconButtonWidthOption
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -599,12 +605,18 @@ private fun DragHandle(
 ) {
     val description = stringResource(Res.string.start_layout_drag)
     var start by remember { mutableStateOf<DragInteraction.Start?>(null) }
+    // Material's hover state layer, the handle is no button that would bring its own
+    val hoverSource = remember { MutableInteractionSource() }
+    val isHovered by hoverSource.collectIsHoveredAsState()
+    val hoverColor = LocalContentColor.current.copy(alpha = HOVER_ALPHA)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(HandleSize)
             .clickCursor()
             .padding(end = 4.dp)
+            .hoverable(hoverSource)
+            .background(if (isHovered) hoverColor else Color.Transparent, CircleShape)
             .pointerInput(key) {
                 fun release() {
                     start?.let { interactionSource.tryEmit(DragInteraction.Stop(it)) }
@@ -640,3 +652,6 @@ private fun DragHandle(
 }
 
 private val HandleSize = 40.dp
+
+// Material's state layer opacity for hover
+private const val HOVER_ALPHA = 0.08f

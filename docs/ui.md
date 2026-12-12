@@ -47,6 +47,16 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `AppBarMenuItem(selected = ...)` is one of several choices, the current one selected
   (Material's `SelectableDropdownMenuItem`), choosing closes the menu, e.g. the calendar's views.
   `OverflowMenuPopup(above = true)` opens a menu above its button, e.g. in a floating toolbar.
+- Everything clickable shows hover, press and focus: no `indication = null` on what the user
+  sees as a button (`ripple(focusRingShape)` for clipped shapes, `docs/design.md`); own drawings
+  show what the mouse is over (the price chart's point, the spendings donut's slice, `sliceAt`),
+  the start layout's drag handle has Material's hover layer.
+- Texts to read are selectable, so a mouse or keyboard copies them (double and triple click,
+  Ctrl+A and C, the text's context menu): `SelectionContainer` around `FormattedText` (its link
+  buttons excluded with `DisableSelection`), a recipe's preparation, the product description of
+  the product overview, the descriptions of the chore and battery cards and the equipment's
+  notes. Never around clickable items, whose tap would turn into a selection; new reading texts
+  get one too.
 - Keyboard shortcuts: `KeyboardShortcutEffect(action, label)` while a screen is shown,
   `FloatingToolbarIconButton(shortcut)`, `FloatingToolbarWithFab(fabShortcut)`; the table and rules
   are in `docs/focus.md`. Ctrl+Z undoes what the newest snackbar offers to undo (`isUndoSnackbar`,

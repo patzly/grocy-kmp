@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.selection.DisableSelection
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -38,14 +40,21 @@ fun FormattedText(
 ) {
     if (text.isBlank()) return
 
+    val blocks = remember(text, isDialog) { parseFormattedText(text, isDialog) }
+    // Text to read is selectable and copyable with mouse and keyboard, links stay buttons
+    SelectionContainer(modifier = modifier.fillMaxWidth()) {
+        FormattedBlocks(blocks, isDialog, textColor)
+    }
+}
+
+@Composable
+private fun FormattedBlocks(blocks: List<TextBlock>, isDialog: Boolean, textColor: Color) {
     val uriHandler = LocalUriHandler.current
     val haptic = LocalHapticFeedback.current
     val textColorVariant = MaterialTheme.colorScheme.onSurfaceVariant
     val cardShape = MaterialTheme.shapes.medium
 
-    val blocks = remember(text, isDialog) { parseFormattedText(text, isDialog) }
-
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         blocks.fastForEach { block ->
             when (block) {
                 is TextBlock.Headline -> {
@@ -128,7 +137,7 @@ fun FormattedText(
                     }
                 }
 
-                is TextBlock.Link -> {
+                is TextBlock.Link -> DisableSelection {
                     Text(
                         text = block.text,
                         style = MaterialTheme.typography.labelLarge,

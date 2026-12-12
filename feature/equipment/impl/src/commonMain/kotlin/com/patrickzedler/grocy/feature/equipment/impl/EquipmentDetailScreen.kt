@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -178,6 +179,7 @@ internal fun EquipmentDetailScreen(
         when (tab) {
             EquipmentTab.Notes -> textItem(
                 key = "notes",
+                isSelectable = current.notes != null,
                 text = { current.notes ?: stringResource(Res.string.equipment_no_notes) },
             )
             else -> fileItem(tab, file, isPdfCovered, viewModel::retry)
@@ -192,15 +194,23 @@ private fun EquipmentTab.title(): String = when (this) {
     is EquipmentTab.File -> caption
 }
 
-private fun LazyListScope.textItem(key: String, text: @Composable () -> String) {
+/** A text of its own, [isSelectable] for what is worth copying (the notes, not messages). */
+private fun LazyListScope.textItem(
+    key: String,
+    isSelectable: Boolean = false,
+    text: @Composable () -> String,
+) {
     insetItem(key = key) {
         SegmentedContainer(index = 0, count = 1) {
-            Text(
-                text = text(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
+            val content = @Composable {
+                Text(
+                    text = text(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+            if (isSelectable) SelectionContainer { content() } else content()
         }
     }
 }

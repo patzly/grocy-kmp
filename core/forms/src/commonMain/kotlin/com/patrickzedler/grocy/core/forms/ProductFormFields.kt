@@ -207,7 +207,8 @@ fun TextItem(
                             .clickable(
                                 enabled = enabled,
                                 interactionSource = null,
-                                indication = null,
+                                // Hover and press around the action like an icon button's
+                                indication = ripple(bounded = false),
                             ) {
                                 haptic.confirm()
                                 onFieldClick?.invoke()
