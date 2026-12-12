@@ -243,8 +243,12 @@ the server has no chores; items of an area switched off since stay out.
 
 Providers in `res/xml/widget_*.xml` (both sizes, the preferred one per widget). The pickers'
 previews `drawable-nodpi/widget_*_{small,large}_preview.png` follow Google's rectangular preview
-sizes (192 × 60 and 168 × 112 dp content) and are rendered from HTML with headless Chromium; the
-large one is also the preview of the full screen picker. Update them when the layout changes.
+sizes (192 × 60 and 168 × 112 dp content) and are rendered from HTML with headless Chromium. The
+full screen picker (`androidx.wear.tiles.PREVIEW`) shows `widget_*_tile_preview.png` instead:
+400 × 400 px on black like the `FULL_SCREEN` layout (counts and up to three items, no name), in
+every language of the app (`drawable-<locale>-nodpi`, counts from the app's strings, translated
+example items; `TilePreviewTest` checks size, black corners and languages). Update them when the
+layout changes.
 
 ## Complications
 

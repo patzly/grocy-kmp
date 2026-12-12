@@ -66,7 +66,7 @@
         android:resource="@xml/widget_shopping_list" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_shopping_list_large_preview" />
+        android:resource="@drawable/widget_shopping_list_tile_preview" />
     </service>
 
     <service
@@ -85,7 +85,7 @@
         android:resource="@xml/widget_due_today" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_due_today_large_preview" />
+        android:resource="@drawable/widget_due_today_tile_preview" />
     </service>
 
     <service
@@ -104,7 +104,7 @@
         android:resource="@xml/widget_chores" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_chores_large_preview" />
+        android:resource="@drawable/widget_chores_tile_preview" />
     </service>
 
     <service
@@ -123,7 +123,7 @@
         android:resource="@xml/widget_tasks" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_tasks_large_preview" />
+        android:resource="@drawable/widget_tasks_tile_preview" />
     </service>
 
     <service
@@ -142,7 +142,7 @@
         android:resource="@xml/widget_batteries" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_batteries_large_preview" />
+        android:resource="@drawable/widget_batteries_tile_preview" />
     </service>
 
     <service
@@ -161,7 +161,7 @@
         android:resource="@xml/widget_due_products" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_due_products_large_preview" />
+        android:resource="@drawable/widget_due_products_tile_preview" />
     </service>
 
     <service
@@ -180,7 +180,7 @@
         android:resource="@xml/widget_meal_plan" />
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/widget_meal_plan_large_preview" />
+        android:resource="@drawable/widget_meal_plan_tile_preview" />
     </service>
 
     <!-- Changes in the app update the complications at once, the period catches others' -->
