@@ -37,8 +37,10 @@ CLAUDE.md.
   composition or the lifecycle stops.
 - Android: CameraX `CameraXViewfinder` in `ImplementationMode.EMBEDDED` (TextureView, so the
   rounded clip works), `ImageAnalysis` 1280x720 with KEEP_ONLY_LATEST, decoding on
-  `Dispatchers.Default`, torch button if the camera has a flash. The CAMERA permission and an
-  optional camera feature are declared in the module manifest.
+  `Dispatchers.Default`, torch button if the camera has a flash. The CAMERA permission is declared
+  in the module manifest together with `android.hardware.camera`, `.autofocus` and `.any` as
+  optional features: the permission alone implies a required back camera with autofocus, so Play
+  would hide the app from Chromebooks and XR headsets without one (`ScannerManifestTest`).
 - Web: `HtmlElementView` with a `<video>` from `getUserMedia` (needs HTTPS); the element lies
   above the Compose canvas, so its corners are rounded with CSS from the shape
   (`toCssBorderRadius`) and Compose overlays cannot cover it. Frames are decoded every 120 ms.

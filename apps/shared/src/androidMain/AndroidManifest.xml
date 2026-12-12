@@ -50,8 +50,13 @@
         android:resource="@xml/picture_paths" />
     </provider>
 
+    <!--
+        Plugging in a keyboard keeps the activity, so menus and typed text stay; size, orientation
+        and language still recreate it on purpose, the state survives that
+    -->
     <activity
       android:name="com.patrickzedler.grocy.apps.shared.MainActivity"
+      android:configChanges="keyboard|keyboardHidden|navigation"
       android:exported="true"
       android:launchMode="singleTask"
       android:theme="@style/Theme.Grocy.Splash"
@@ -106,6 +111,7 @@
     <!-- Floats over the home screen when a shopping list widget is placed or reconfigured -->
     <activity
       android:name="com.patrickzedler.grocy.apps.shared.widget.ShoppingListWidgetConfigureActivity"
+      android:configChanges="keyboard|keyboardHidden|navigation"
       android:excludeFromRecents="true"
       android:exported="true"
       android:taskAffinity=""

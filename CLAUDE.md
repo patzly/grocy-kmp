@@ -130,7 +130,7 @@ titles sits directly on the `surfaceContainer` background.
   screen), foldables, tablets in every format with freely resizable windows, and desktops
   (Chromebook, Googlebook). Follow all of Google's adaptive and large screen best practices
   (window size classes, no orientation locks, keyboard, mouse and trackpad support, state kept
-  across configuration changes) and all Material 3 / Material 3 Expressive rules for each form
+  across configuration changes; plugging in a keyboard recreates no activity, `docs/ui.md`) and all Material 3 / Material 3 Expressive rules for each form
   factor, for navigation, design and usability.
 - Use Navigation 3 scene strategies for automatic list-detail layouts.
 - The Wear OS app covers what is quick to do on the wrist: the shopping list (check off, add by

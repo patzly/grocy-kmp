@@ -107,6 +107,12 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   flash above the keyboard, so never add one back. `SegmentedListScreen` pads the list by the keyboard and puts only
   the uncovered part of the navigation bar below the content (`ScreenContentPadding`, read
   during layout, so animations relayout without recomposing).
+- Hardware keyboards: plugging one in or out does not recreate an activity
+  (`configChanges="keyboard|keyboardHidden|navigation"` on every activity in
+  `apps/shared/src/androidMain/AndroidManifest.xml`, checked by `KeyboardConfigChangesTest`), so
+  open menus and typed text stay. New activities get the same attribute. Size, orientation, UI
+  mode and language stay out of it on purpose: they recreate the activity, whose state must
+  survive that anyway.
 - Web page (`index.html`): `viewport-fit=cover` and `interactive-widget=resizes-content`; the
   page fills the screen (behind the gesture bar of an installed app) while `#composeApp` is
   fixed inside `env(safe-area-inset-*)`, because Compose on the web knows no window insets.
