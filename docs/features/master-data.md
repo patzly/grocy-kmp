@@ -228,7 +228,10 @@ scene, not the window (`PaneBackgroundScene` provides it).
   writes it to the cache through the `FileProvider` of `apps/shared` (deleted once read), after
   asking for the camera permission the scanner's manifest declares, denied for good the item
   says so and opens the app's settings; browsers on touch devices use a file input with
-  `capture`, desktop browsers and devices without a camera app show no item; its item
+  `capture`, desktop browsers and devices without a camera app show no item; a picture
+  dragged onto the preview from another app or the desktop replaces it like a chosen one
+  (`imageDropTarget`), and on Android the shown picture drags into other apps
+  (`fileDragSource`); its item
   shows the picture the product will have before its arrow, the stored list picture or the
   picked one, `ProductViewModel.thumbnail`, and "No picture available" without one), the parent
   product can also be scanned (barcode or grocycode `grcy:p:<id>`): the scanner opens inside the

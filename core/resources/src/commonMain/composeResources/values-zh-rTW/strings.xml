@@ -794,6 +794,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">複製</string>
   <string name="action_open_in_new_window">在新視窗中開啟</string>
+  <string name="drop_picture_here">放開以設定圖片</string>
+  <string name="drop_manual_here">將 PDF 拖放到這裡</string>
+  <string name="drop_backup_here">將備份拖放到這裡以還原</string>
+  <string name="drop_only_one">這裡只能拖放一個檔案</string>
+  <string name="drop_unreadable">無法讀取該檔案</string>
   <string name="action_merge">合併</string>
   <string name="action_delete">刪除</string>
   <string name="action_ok">OK</string>

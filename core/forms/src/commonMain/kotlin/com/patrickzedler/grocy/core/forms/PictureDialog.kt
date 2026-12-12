@@ -43,22 +43,29 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
+import com.patrickzedler.grocy.core.resources.drop_picture_here
 import com.patrickzedler.grocy.core.resources.ic_rounded_add_photo_alternate
 import com.patrickzedler.grocy.core.resources.ic_rounded_delete
 import com.patrickzedler.grocy.core.resources.ic_rounded_photo_camera
 import com.patrickzedler.grocy.core.resources.product_picture
-import com.patrickzedler.grocy.core.resources.product_picture_choose
 import com.patrickzedler.grocy.core.resources.product_picture_camera_denied
+import com.patrickzedler.grocy.core.resources.product_picture_choose
 import com.patrickzedler.grocy.core.resources.product_picture_delete
 import com.patrickzedler.grocy.core.resources.product_picture_load_failed
 import com.patrickzedler.grocy.core.resources.product_picture_none
-import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_take
+import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.scanner_permission_allow
 import com.patrickzedler.grocy.core.ui.CameraCapture
+import com.patrickzedler.grocy.core.ui.DropTargetState
 import com.patrickzedler.grocy.core.ui.PickedImage
+import com.patrickzedler.grocy.core.ui.dropHighlight
+import com.patrickzedler.grocy.core.ui.fileDragSource
+import com.patrickzedler.grocy.core.ui.imageDropTarget
+import com.patrickzedler.grocy.core.ui.message
 import com.patrickzedler.grocy.core.ui.rememberCameraCapture
+import com.patrickzedler.grocy.core.ui.rememberDropTargetState
 import com.patrickzedler.grocy.core.ui.rememberImagePicker
 import kotlin.coroutines.cancellation.CancellationException
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -86,10 +93,13 @@ fun PictureDialog(
     }
     val pickImage = rememberImagePicker(onPicked)
     val camera = rememberCameraCapture(onPicked)
+    val dropState = rememberDropTargetState()
     var saved by remember { mutableStateOf<PictureLoad>(PictureLoad.Loading) }
     LaunchedEffect(savedFileName) {
         saved = try {
-            loadSavedPicture()?.let { PictureLoad.Loaded(it.toImageBitmap()) } ?: PictureLoad.None
+            loadSavedPicture()
+                ?.let { PictureLoad.Loaded(it.toImageBitmap(), it, savedFileName.orEmpty()) }
+                ?: PictureLoad.None
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -100,7 +110,9 @@ fun PictureDialog(
         PictureChange.Keep -> saved
         PictureChange.Delete -> PictureLoad.None
         is PictureChange.Replace -> remember(change) {
-            change.bytes.toImageBitmapOrNull()?.let { PictureLoad.Loaded(it) } ?: PictureLoad.Failed
+            change.bytes.toImageBitmapOrNull()
+                ?.let { PictureLoad.Loaded(it, change.bytes, change.fileName) }
+                ?: PictureLoad.Failed
         }
     }
     val hasPicture = shown is PictureLoad.Loaded ||
@@ -126,7 +138,8 @@ fun PictureDialog(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                PicturePreview(shown)
+                PicturePreview(load = shown, dropState = dropState, onDropped = onPicked)
+                dropState.message(Res.string.drop_picture_here)?.let { StatusText(it) }
                 when (change) {
                     PictureChange.Delete -> StatusText(Res.string.product_picture_will_delete)
                     is PictureChange.Replace -> StatusText(Res.string.product_picture_will_upload)
@@ -214,17 +227,26 @@ private sealed interface PictureLoad {
 
     data object Failed : PictureLoad
 
-    class Loaded(val image: ImageBitmap) : PictureLoad
+    /** [bytes] and [fileName] let the picture be dragged into other apps. */
+    class Loaded(val image: ImageBitmap, val bytes: ByteArray, val fileName: String) : PictureLoad
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun PicturePreview(load: PictureLoad) {
+private fun PicturePreview(
+    load: PictureLoad,
+    dropState: DropTargetState,
+    onDropped: (PickedImage) -> Unit,
+) {
+    val shape = SegmentedListDefaults.contentShape(index = 0, count = 1)
     SegmentedContainer(index = 0, count = 1) {
+        // A picture dragged from another app or the desktop replaces the shown one
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 120.dp),
+                .heightIn(min = 120.dp)
+                .dropHighlight(dropState, shape)
+                .imageDropTarget(dropState, onDropped),
             contentAlignment = Alignment.Center,
         ) {
             when (load) {
@@ -236,7 +258,8 @@ private fun PicturePreview(load: PictureLoad) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 320.dp)
-                        .clip(SegmentedListDefaults.contentShape(index = 0, count = 1)),
+                        .clip(shape)
+                        .fileDragSource(load.bytes, load.fileName),
                 )
                 PictureLoad.None, PictureLoad.Failed -> Text(
                     text = stringResource(
@@ -259,8 +282,13 @@ private fun PicturePreview(load: PictureLoad) {
 
 @Composable
 private fun StatusText(text: StringResource) {
+    StatusText(stringResource(text))
+}
+
+@Composable
+private fun StatusText(text: String) {
     Text(
-        text = stringResource(text),
+        text = text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },

@@ -847,6 +847,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Copiar</string>
   <string name="action_open_in_new_window">Obre en una finestra nova</string>
+  <string name="drop_picture_here">Deixa anar per posar la imatge</string>
+  <string name="drop_manual_here">Deixa anar el PDF aquí</string>
+  <string name="drop_backup_here">Deixa anar la còpia de seguretat aquí per restaurar-la</string>
+  <string name="drop_only_one">Aquí només es pot deixar anar un fitxer</string>
+  <string name="drop_unreadable">No s’ha pogut llegir el fitxer</string>
   <string name="action_merge">Unir</string>
   <string name="action_delete">Esborrar</string>
   <string name="action_ok">D’acord</string>

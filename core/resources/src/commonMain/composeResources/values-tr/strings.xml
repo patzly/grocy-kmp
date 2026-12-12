@@ -820,6 +820,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopyala</string>
   <string name="action_open_in_new_window">Yeni pencerede aç</string>
+  <string name="drop_picture_here">Resmi ayarlamak için bırakın</string>
+  <string name="drop_manual_here">PDF’yi buraya bırakın</string>
+  <string name="drop_backup_here">Geri yüklemek için yedeği buraya bırakın</string>
+  <string name="drop_only_one">Buraya yalnızca bir dosya bırakılabilir</string>
+  <string name="drop_unreadable">Dosya okunamadı</string>
   <string name="action_merge">Birleştir</string>
   <string name="action_delete">Sil</string>
   <string name="action_ok">Tamam</string>

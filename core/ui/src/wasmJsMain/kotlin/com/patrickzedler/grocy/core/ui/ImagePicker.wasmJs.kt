@@ -45,7 +45,7 @@ private external fun hasCoarsePointer(): Boolean
  * they are.
  */
 @OptIn(ExperimentalWasmJsInterop::class)
-private fun prepareImage(file: JsAny, onPrepared: (PickedImage) -> Unit) {
+internal fun prepareImage(file: JsAny, onPrepared: (PickedImage) -> Unit) {
     val name = fileName(file)
     val original = {
         readFileBase64(file) { base64 -> onPrepared(PickedImage(Base64.decode(base64), name)) }
@@ -90,7 +90,7 @@ private external fun pickImageFile(capture: Boolean, callback: (file: JsAny) -> 
 
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun("(file) => file.name || ''")
-private external fun fileName(file: JsAny): String
+internal external fun fileName(file: JsAny): String
 
 @OptIn(ExperimentalWasmJsInterop::class)
 @JsFun("(file) => file.type || ''")
@@ -108,7 +108,7 @@ private external fun fileType(file: JsAny): String
         reader.readAsDataURL(file);
     }""",
 )
-private external fun readFileBase64(file: JsAny, callback: (base64: String) -> Unit)
+internal external fun readFileBase64(file: JsAny, callback: (base64: String) -> Unit)
 
 /** createImageBitmap applies the EXIF orientation, so width and height are those upright. */
 @OptIn(ExperimentalWasmJsInterop::class)

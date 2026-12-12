@@ -31,7 +31,8 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
   has Grocy's "Download file", "Expand to fullscreen" while beside the list, and the form.
 - Form (`EquipmentFormScreen`, `EquipmentFormViewModel`, on `ObjectFormViewModel`): name (required,
   focused for a new piece), notes (plain text, unchanged notes keep their HTML), userfields, instruction
-  manual: a tap chooses a PDF (`rememberFilePicker`), the item's menu deletes the current one; both
+  manual: a tap chooses a PDF (`rememberFilePicker`) or a PDF is dragged onto the item from
+  another app or the desktop (`fileDropTarget`), the item's menu deletes the current one; both
   happen on save like Grocy's ("The current file will be deleted on save"). A new file is uploaded
   first under a new name (Grocy never overwrites), so the piece never names a file the server does not
   have; a replaced or deleted file goes last and a failure there does not fail the save. File

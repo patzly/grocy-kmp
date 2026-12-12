@@ -820,6 +820,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopiera</string>
   <string name="action_open_in_new_window">Öppna i nytt fönster</string>
+  <string name="drop_picture_here">Släpp för att ange bilden</string>
+  <string name="drop_manual_here">Släpp PDF-filen här</string>
+  <string name="drop_backup_here">Släpp säkerhetskopian här för att återställa den</string>
+  <string name="drop_only_one">Bara en fil kan släppas här</string>
+  <string name="drop_unreadable">Det gick inte att läsa filen</string>
   <string name="action_merge">Sammanfoga</string>
   <string name="action_delete">Radera</string>
   <string name="action_ok">OK</string>

@@ -821,6 +821,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopieren</string>
   <string name="action_open_in_new_window">In neuem Fenster öffnen</string>
+  <string name="drop_picture_here">Ablegen, um das Bild festzulegen</string>
+  <string name="drop_manual_here">PDF hier ablegen</string>
+  <string name="drop_backup_here">Sicherung hier ablegen, um sie wiederherzustellen</string>
+  <string name="drop_only_one">Hier lässt sich nur eine Datei ablegen</string>
+  <string name="drop_unreadable">Die Datei konnte nicht gelesen werden</string>
   <string name="action_merge">Zusammenführen</string>
   <string name="action_delete">Löschen</string>
   <string name="action_ok">OK</string>

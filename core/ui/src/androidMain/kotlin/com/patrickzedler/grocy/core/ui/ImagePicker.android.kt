@@ -101,7 +101,7 @@ private fun uprightScaled(bitmap: Bitmap, orientation: PictureOrientation): Bitm
     }
 }
 
-private fun readImage(context: Context, uri: Uri): PickedImage? = try {
+internal fun readImage(context: Context, uri: Uri): PickedImage? = try {
     val resolver = context.contentResolver
     val bytes = resolver.openInputStream(uri)?.use { it.readBytes() }
     val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)

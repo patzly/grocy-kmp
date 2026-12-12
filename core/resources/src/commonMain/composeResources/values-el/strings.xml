@@ -821,6 +821,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Αντιγραφή</string>
   <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
+  <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
+  <string name="drop_manual_here">Αφήστε το PDF εδώ</string>
+  <string name="drop_backup_here">Αφήστε το αντίγραφο ασφαλείας εδώ για επαναφορά</string>
+  <string name="drop_only_one">Εδώ μπορείτε να αφήσετε μόνο ένα αρχείο</string>
+  <string name="drop_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
   <string name="action_merge">Συγχώνευση</string>
   <string name="action_delete">Διαγραφή</string>
   <string name="action_ok">Εντάξει</string>

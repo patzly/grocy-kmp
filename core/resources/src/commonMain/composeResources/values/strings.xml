@@ -63,6 +63,11 @@
   <string name="action_copy_to_clipboard">Copy to clipboard</string>
   <string name="action_copy">Copy</string>
   <string name="action_open_in_new_window">Open in new window</string>
+  <string name="drop_picture_here">Drop to set the picture</string>
+  <string name="drop_manual_here">Drop the PDF here</string>
+  <string name="drop_backup_here">Drop the backup here to restore it</string>
+  <string name="drop_only_one">Only one file can be dropped here</string>
+  <string name="drop_unreadable">The file could not be read</string>
   <string name="action_merge">Merge</string>
   <string name="action_delete">Delete</string>
   <string name="action_ok">OK</string>

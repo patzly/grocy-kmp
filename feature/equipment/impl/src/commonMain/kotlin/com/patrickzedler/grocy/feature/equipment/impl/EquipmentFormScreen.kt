@@ -14,6 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import com.patrickzedler.grocy.core.data.masterdata.PictureChange
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
@@ -33,6 +36,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
+import com.patrickzedler.grocy.core.resources.drop_manual_here
 import com.patrickzedler.grocy.core.resources.equipment_choose_file
 import com.patrickzedler.grocy.core.resources.equipment_create
 import com.patrickzedler.grocy.core.resources.equipment_edit
@@ -45,6 +49,11 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
 import com.patrickzedler.grocy.core.resources.product_name
 import com.patrickzedler.grocy.core.resources.product_name_required
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
+import com.patrickzedler.grocy.core.ui.PickedFile
+import com.patrickzedler.grocy.core.ui.dropHighlight
+import com.patrickzedler.grocy.core.ui.fileDropTarget
+import com.patrickzedler.grocy.core.ui.message
+import com.patrickzedler.grocy.core.ui.rememberDropTargetState
 import com.patrickzedler.grocy.core.ui.rememberFilePicker
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -114,9 +123,12 @@ internal fun EquipmentFormScreen(
 @Composable
 private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
     val haptic = LocalHapticFeedback.current
-    val pick = rememberFilePicker(mimeType = "application/pdf") { file ->
+    val onPicked = { file: PickedFile ->
         form.manual = PictureChange.Replace(file.bytes, file.fileName)
     }
+    val pick = rememberFilePicker(mimeType = MANUAL_TYPE, onPicked = onPicked)
+    val dropState = rememberDropTargetState()
+    val dropMessage = dropState.message(Res.string.drop_manual_here)
     val change = form.manual
     val text = when {
         change is PictureChange.Replace -> change.fileName
@@ -132,7 +144,13 @@ private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
             haptic.confirm()
             pick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu, canDelete),
+        // A PDF dragged from another app or the desktop is taken like a chosen one
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickCursor()
+            .contextMenu(contextMenu, canDelete)
+            .dropHighlight(dropState, SegmentedListDefaults.contentShape(index = 0, count = 1))
+            .fileDropTarget(MANUAL_TYPE, dropState, onPicked),
         shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -144,7 +162,12 @@ private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
                 )
             }
         },
-        supportingContent = { Text(text) },
+        supportingContent = {
+            Text(
+                text = dropMessage ?: text,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        },
         trailingContent = if (canDelete) {
             {
                 val deleteText = stringResource(Res.string.action_delete)
@@ -171,3 +194,5 @@ private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
         Text(stringResource(Res.string.equipment_choose_file))
     }
 }
+
+private const val MANUAL_TYPE = "application/pdf"

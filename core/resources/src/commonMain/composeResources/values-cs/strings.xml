@@ -873,6 +873,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopírovat</string>
   <string name="action_open_in_new_window">Otevřít v novém okně</string>
+  <string name="drop_picture_here">Pusťte pro nastavení obrázku</string>
+  <string name="drop_manual_here">Pusťte PDF sem</string>
+  <string name="drop_backup_here">Pusťte zálohu sem a obnovte ji</string>
+  <string name="drop_only_one">Sem lze pustit jen jeden soubor</string>
+  <string name="drop_unreadable">Soubor nelze přečíst</string>
   <string name="action_merge">Sloučit</string>
   <string name="action_delete">Smazat</string>
   <string name="action_ok">OK</string>

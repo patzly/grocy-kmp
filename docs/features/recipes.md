@@ -105,7 +105,8 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   Grocy's right column: the ingredients list and the included recipes (tap edits in a
   `FormDialog`, the menu deletes after Grocy's question; "Add" is off with a hint until the
   recipe is saved, a created recipe becomes its edit form like "Save & continue"), the picture
-  (`PictureDialog` of `core:forms`, shared with the product form, applied on saving) and the
+  (`PictureDialog` of `core:forms`, shared with the product form, applied on saving, also
+  taking a dragged picture) and the
   grocycode. The form has no copy or delete, like Grocy's (`objectActionsOf`).
 - Import from recipe sites (Android only: browsers may not read other sites' pages,
   `isRecipeImportSupported`; `RecipesDependencies.recipeImport` is null on the web): the list's

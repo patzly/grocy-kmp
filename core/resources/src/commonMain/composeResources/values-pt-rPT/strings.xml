@@ -847,6 +847,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Copiar</string>
   <string name="action_open_in_new_window">Abrir numa nova janela</string>
+  <string name="drop_picture_here">Largue para definir a imagem</string>
+  <string name="drop_manual_here">Largue o PDF aqui</string>
+  <string name="drop_backup_here">Largue a cópia de segurança aqui para a restaurar</string>
+  <string name="drop_only_one">Só é possível largar um ficheiro aqui</string>
+  <string name="drop_unreadable">Não foi possível ler o ficheiro</string>
   <string name="action_merge">Combinar</string>
   <string name="action_delete">Apagar</string>
   <string name="action_ok">OK</string>

@@ -33,7 +33,7 @@ actual fun rememberFilePicker(mimeType: String, onPicked: (PickedFile) -> Unit):
     return remember(launcher, mimeType) { { launcher.launch(arrayOf(mimeType)) } }
 }
 
-private fun readFile(context: Context, uri: Uri): PickedFile? = try {
+internal fun readFile(context: Context, uri: Uri): PickedFile? = try {
     val resolver = context.contentResolver
     val bytes = resolver.openInputStream(uri)?.use { it.readBytes() }
     val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)

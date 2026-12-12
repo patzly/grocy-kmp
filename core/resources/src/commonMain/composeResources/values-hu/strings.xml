@@ -821,6 +821,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Másolás</string>
   <string name="action_open_in_new_window">Megnyitás új ablakban</string>
+  <string name="drop_picture_here">Engedje el a kép beállításához</string>
+  <string name="drop_manual_here">Engedje el ide a PDF-et</string>
+  <string name="drop_backup_here">Engedje el ide a biztonsági mentést a visszaállításhoz</string>
+  <string name="drop_only_one">Ide csak egy fájl engedhető el</string>
+  <string name="drop_unreadable">A fájlt nem sikerült beolvasni</string>
   <string name="action_merge">Összevonás</string>
   <string name="action_delete">Törlés</string>
   <string name="action_ok">OK</string>

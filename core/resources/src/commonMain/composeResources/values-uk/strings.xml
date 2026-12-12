@@ -872,6 +872,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Копіювати</string>
   <string name="action_open_in_new_window">Відкрити в новому вікні</string>
+  <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
+  <string name="drop_manual_here">Перетягніть PDF сюди</string>
+  <string name="drop_backup_here">Перетягніть резервну копію сюди, щоб відновити її</string>
+  <string name="drop_only_one">Сюди можна перетягнути лише один файл</string>
+  <string name="drop_unreadable">Не вдалося прочитати файл</string>
   <string name="action_merge">Об'єднати</string>
   <string name="action_delete">Видалити</string>
   <string name="action_ok">Готово</string>

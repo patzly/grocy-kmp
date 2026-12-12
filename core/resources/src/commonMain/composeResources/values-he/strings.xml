@@ -847,6 +847,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">העתקה</string>
   <string name="action_open_in_new_window">פתיחה בחלון חדש</string>
+  <string name="drop_picture_here">שחררו כדי להגדיר את התמונה</string>
+  <string name="drop_manual_here">שחררו את קובץ ה־PDF כאן</string>
+  <string name="drop_backup_here">שחררו את הגיבוי כאן כדי לשחזר אותו</string>
+  <string name="drop_only_one">ניתן לשחרר כאן קובץ אחד בלבד</string>
+  <string name="drop_unreadable">לא ניתן היה לקרוא את הקובץ</string>
   <string name="action_merge">מיזוג</string>
   <string name="action_delete">מחיקה</string>
   <string name="action_ok">אישור</string>

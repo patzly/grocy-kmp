@@ -15,6 +15,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.data.settings.SettingsBackup
@@ -29,6 +32,7 @@ import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_restore
+import com.patrickzedler.grocy.core.resources.drop_backup_here
 import com.patrickzedler.grocy.core.resources.ic_rounded_save
 import com.patrickzedler.grocy.core.resources.ic_rounded_settings_backup_restore
 import com.patrickzedler.grocy.core.resources.settings_backup
@@ -43,7 +47,12 @@ import com.patrickzedler.grocy.core.resources.settings_backup_save
 import com.patrickzedler.grocy.core.resources.settings_backup_save_description
 import com.patrickzedler.grocy.core.resources.settings_backup_save_failed
 import com.patrickzedler.grocy.core.resources.settings_backup_saved
+import com.patrickzedler.grocy.core.ui.PickedFile
 import com.patrickzedler.grocy.core.ui.SavedFile
+import com.patrickzedler.grocy.core.ui.dropHighlight
+import com.patrickzedler.grocy.core.ui.fileDropTarget
+import com.patrickzedler.grocy.core.ui.message
+import com.patrickzedler.grocy.core.ui.rememberDropTargetState
 import com.patrickzedler.grocy.core.ui.rememberFilePicker
 import com.patrickzedler.grocy.core.ui.rememberFileSaver
 import com.patrickzedler.grocy.feature.settings.impl.QuestionDialog
@@ -76,9 +85,14 @@ internal fun BackupSettingsScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val save = rememberFileSaver(mimeType = SettingsBackup.MIME_TYPE, onSaved = viewModel::onSaved)
-    val pick = rememberFilePicker(mimeType = SettingsBackup.MIME_TYPE) { file ->
-        viewModel.onPicked(file.bytes)
-    }
+    val onPicked = { file: PickedFile -> viewModel.onPicked(file.bytes) }
+    val pick = rememberFilePicker(mimeType = SettingsBackup.MIME_TYPE, onPicked = onPicked)
+    val dropState = rememberDropTargetState()
+    val dropMessage = dropState.message(Res.string.drop_backup_here)
+    // A backup file dragged from the desktop or another app asks like a chosen one
+    val restoreModifier = Modifier
+        .dropHighlight(dropState, SegmentedListDefaults.contentShape(index = 1, count = 2))
+        .fileDropTarget(SettingsBackup.MIME_TYPE, dropState, onPicked)
 
     viewModel.pendingRestore?.let {
         QuestionDialog(
@@ -120,6 +134,8 @@ internal fun BackupSettingsScreen(
             },
             onRestoreClick = pick,
             onRestartClick = onRestart,
+            restoreModifier = restoreModifier,
+            restoreMessage = dropMessage,
         )
     }
 }
@@ -138,6 +154,8 @@ private fun LazyListScope.backupSettings(
     onSaveClick: () -> Unit,
     onRestoreClick: () -> Unit,
     onRestartClick: () -> Unit,
+    restoreModifier: Modifier = Modifier,
+    restoreMessage: String? = null,
 ) {
     segmentedGroup(key = "backup") {
         BackupItem(
@@ -153,6 +171,8 @@ private fun LazyListScope.backupSettings(
             icon = Res.drawable.ic_rounded_settings_backup_restore,
             index = 1,
             onClick = onRestoreClick,
+            modifier = restoreModifier,
+            message = restoreMessage,
         )
     }
     if (isRestartOffered) {
@@ -170,6 +190,8 @@ private fun BackupItem(
     icon: DrawableResource,
     index: Int,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    message: String? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     SegmentedListItem(
@@ -179,14 +201,19 @@ private fun BackupItem(
         },
         shapes = ListItemDefaults.segmentedShapes(index = index, count = 2),
         colors = SegmentedListDefaults.colors(),
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = modifier.fillMaxWidth().clickCursor(),
         verticalAlignment = Alignment.CenterVertically,
         leadingContent = {
             LeadingTrailingContentWrapper {
                 Icon(painter = painterResource(icon), contentDescription = null)
             }
         },
-        supportingContent = { Text(stringResource(description)) },
+        supportingContent = {
+            Text(
+                text = message ?: stringResource(description),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        },
         content = { Text(stringResource(title)) },
     )
 }

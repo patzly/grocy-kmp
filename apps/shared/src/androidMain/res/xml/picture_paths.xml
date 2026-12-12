@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Where the camera app writes a picture taken for a product or recipe (CameraCapture) -->
+<!-- Where the camera app writes a picture taken for a product or recipe (CameraCapture) and
+     where a picture dragged into another app is shared from (fileDragSource) -->
 <paths>
   <cache-path name="pictures" path="pictures/" />
+  <cache-path name="shared" path="shared/" />
 </paths>

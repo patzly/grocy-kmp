@@ -795,6 +795,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">コピー</string>
   <string name="action_open_in_new_window">新しいウィンドウで開く</string>
+  <string name="drop_picture_here">ドロップして画像を設定</string>
+  <string name="drop_manual_here">ここにPDFをドロップ</string>
+  <string name="drop_backup_here">ここにバックアップをドロップして復元</string>
+  <string name="drop_only_one">ここにドロップできるファイルは1つだけです</string>
+  <string name="drop_unreadable">ファイルを読み込めませんでした</string>
   <string name="action_merge">統合</string>
   <string name="action_delete">削除</string>
   <string name="action_ok">OK</string>

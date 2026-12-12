@@ -821,6 +821,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopeeri</string>
   <string name="action_open_in_new_window">Ava uues aknas</string>
+  <string name="drop_picture_here">Pildi määramiseks lohista siia</string>
+  <string name="drop_manual_here">Lohista PDF siia</string>
+  <string name="drop_backup_here">Taastamiseks lohista varukoopia siia</string>
+  <string name="drop_only_one">Siia saab lohistada ainult ühe faili</string>
+  <string name="drop_unreadable">Faili ei õnnestunud lugeda</string>
   <string name="action_merge">Ühenda</string>
   <string name="action_delete">Kustuta</string>
   <string name="action_ok">OK</string>

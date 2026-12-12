@@ -821,6 +821,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopieer</string>
   <string name="action_open_in_new_window">Openen in nieuw venster</string>
+  <string name="drop_picture_here">Loslaten om de afbeelding in te stellen</string>
+  <string name="drop_manual_here">Laat de pdf hier los</string>
+  <string name="drop_backup_here">Laat de back-up hier los om hem terug te zetten</string>
+  <string name="drop_only_one">Hier kan maar één bestand worden losgelaten</string>
+  <string name="drop_unreadable">Het bestand kon niet worden gelezen</string>
   <string name="action_merge">Samenvoegen</string>
   <string name="action_delete">Verwijderen</string>
   <string name="action_ok">OK</string>

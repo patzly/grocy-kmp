@@ -60,7 +60,8 @@ scene, and the page's back button) returns to the products in one step) and Back
   user chooses (`rememberFileSaver`, "Save as" on Android, a download in browsers; the file waits
   in `PendingFileHolder`, so turning the device in the system's dialog still saves it, and a
   process ended meanwhile reports a failure and removes the empty file), "Restore
-  settings" reads one (`rememberFilePicker`) and asks before it replaces anything; a snackbar
+  settings" reads one (`rememberFilePicker`, or one dragged onto the item, `fileDropTarget`) and
+  asks before it replaces anything; a snackbar
   tells the outcome. `SettingsBackup` (core:data) writes every setting of `SettingsStore` the user
   chose (appearance, scanner engine and options, due date scanning, the forms that open with the
   scanner, behavior, network, start screen, the options of every list and table, the calendar's

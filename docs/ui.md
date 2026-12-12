@@ -87,6 +87,19 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   menu, dialog or snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`,
   `AppMenu.isDialogOpen`); without a viewer (`navigator.pdfViewerEnabled`) `onFailed`
   lets the screen offer the download. `rememberFilePicker(mimeType)` chooses any file.
+- Drag and drop (`core:ui`): `fileDropTarget(mimeType)` and `imageDropTarget` take one file
+  dragged onto an element from another app (Android, with the permission the dragging app grants,
+  `requestDragAndDropPermissions`, given back once read) or the desktop (browsers), wherever a
+  picker chooses one: the product and recipe picture, the equipment manual, the settings backup.
+  Touch drags start with a long press, mouse drags at once. `DropTargetState` follows the drag:
+  `dropHighlight` outlines the target in primary while a file is above it, `message(hint)` says
+  what dropping does and afterwards why a drop was refused (several files, unreadable), shown
+  in the target's text with a polite live region, so it never relies on the outline alone.
+  Pictures are prepared like chosen ones. `fileDragSource` drags a file out into other apps on
+  Android (written ahead to `cache/shared/`, only the latest kept, shared through the
+  `FileProvider` of `apps/shared` with `DRAG_FLAG_GLOBAL_URI_READ`); browsers take no files out
+  of a canvas, so it does nothing there. Not dragged on purpose: shopping list rows, whose swipe
+  and mouse gestures would collide with it, and manuals, which their page downloads.
 - Pictures (`ProductThumbnail`, `RecipePicture`) go through `rememberPicture` (`core:forms`): it
   keeps decoded pictures by file name in an LRU cache of 64 MB for the whole app, so a screen
   opened again shows them in its first frame (Grocy gives every upload a new name, a name never

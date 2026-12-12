@@ -847,6 +847,11 @@
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Copier</string>
   <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
+  <string name="drop_picture_here">Déposez pour définir l’image</string>
+  <string name="drop_manual_here">Déposez le PDF ici</string>
+  <string name="drop_backup_here">Déposez la sauvegarde ici pour la restaurer</string>
+  <string name="drop_only_one">Un seul fichier peut être déposé ici</string>
+  <string name="drop_unreadable">Le fichier n’a pas pu être lu</string>
   <string name="action_merge">Fusionner</string>
   <string name="action_delete">Supprimer</string>
   <string name="action_ok">OK</string>
