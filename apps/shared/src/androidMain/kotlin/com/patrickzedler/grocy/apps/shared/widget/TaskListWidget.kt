@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalSize
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
@@ -51,23 +52,41 @@ class TaskListWidgetReceiver : GrocyWidgetReceiver() {
 
 @Composable
 private fun TaskList(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
-    val tasks = remember(data.tasks, data.today) { widgetTasksOf(data.tasks, data.today) }
+    val tasks = remember(data.tasks, data.today, data.taskCategories, data.users) {
+        widgetTasksOf(data.tasks, data.today, data.taskCategories, data.users)
+    }
+    val size = LocalSize.current
     val openTasks = openApp(WidgetLinks.tasks())
     val createTask = openApp(WidgetLinks.newTask())
+    if (isCompact(size.height)) {
+        val summary = compactTaskSummaryOf(tasks, texts.noTasks, ::formatWeekdayDate)
+        CompactWidget(TasksIcon, summary, colors, openTasks)
+        return
+    }
+    if (tasks.isEmpty()) {
+        Column(GlanceModifier.fillMaxSize()) {
+            WidgetHeader(TasksIcon, texts.tasks, colors, openTasks, texts.createTask, createTask)
+            EmptyState(R.drawable.widget_ic_check_circle, texts.noTasks, colors, openTasks)
+        }
+        return
+    }
+    val isWide = size.width >= WideWidth
     // The title scrolls with the tasks like in Google's widget
     LazyColumn(GlanceModifier.fillMaxSize()) {
         item {
             WidgetHeader(TasksIcon, texts.tasks, colors, openTasks, texts.createTask, createTask)
         }
-        if (tasks.isEmpty()) item { MessageTile(texts.noTasks, colors, openTasks) }
-        items(tasks, itemId = { it.id.toLong() }) { task -> TaskRow(task, colors) }
+        items(tasks, itemId = { it.id.toLong() }) { task -> TaskRow(task, isWide, colors) }
         item { Spacer(GlanceModifier.height(12.dp)) }
     }
 }
 
-/** A task with its due date below it, in line with the title: a list of tasks needs no marks. */
+/**
+ * A task with its due date below it, in line with the title: a list of tasks needs no marks.
+ * Wide its category and who it is assigned to follow, like the columns of Grocy's page.
+ */
 @Composable
-private fun TaskRow(task: WidgetTask, colors: WidgetColors) {
+private fun TaskRow(task: WidgetTask, isWide: Boolean, colors: WidgetColors) {
     Column(
         GlanceModifier
             .fillMaxWidth()
@@ -95,6 +114,18 @@ private fun TaskRow(task: WidgetTask, colors: WidgetColors) {
                     style = TextStyle(color = color, fontSize = 14.sp, fontFamily = BodyFont),
                 )
             }
+        }
+        taskDetailsOf(task, isWide)?.let { details ->
+            Spacer(GlanceModifier.height(2.dp))
+            Text(
+                text = details,
+                maxLines = 1,
+                style = TextStyle(
+                    color = colors.onBackgroundVariant,
+                    fontSize = 14.sp,
+                    fontFamily = BodyFont,
+                ),
+            )
         }
     }
 }

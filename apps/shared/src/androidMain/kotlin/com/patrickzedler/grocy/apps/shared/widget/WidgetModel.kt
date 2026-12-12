@@ -4,12 +4,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.calendar.CalendarEventKind
 import com.patrickzedler.grocy.core.model.calendar.calendarMonthWeeks
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
+import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
 import com.patrickzedler.grocy.core.model.recipes.DAYS_PER_WEEK
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
@@ -33,6 +35,8 @@ internal data class WidgetData(
     val appearance: AppearanceSettings,
     val today: Long,
     val shopping: WidgetShopping = WidgetShopping(),
+    val taskCategories: List<TaskCategory> = emptyList(),
+    val users: List<User> = emptyList(),
 )
 
 /** The shopping lists as stored, with the master data that names their items. */
@@ -92,39 +96,58 @@ internal fun widgetShoppingItemsOf(
         .take(limit)
 }
 
-/** A task still to do, [dueDay] its due date. */
+/** A task still to do, [dueDay] its due date, [category] and [assignee] by name. */
 internal data class WidgetTask(
     val id: Int,
     val name: String,
     val dueDay: Long?,
     val isOverdue: Boolean,
+    val category: String? = null,
+    val assignee: String? = null,
 )
 
 /**
  * The tasks to do like Grocy's tasks page sorts them by default, by due date, those without one
- * after them; at most [limit], a widget is no place for hundreds.
+ * after them; at most [limit], a widget is no place for hundreds. Categories and users name
+ * what Grocy's page shows in its columns.
  */
 internal fun widgetTasksOf(
     tasks: List<Task>,
     today: Long,
+    categories: List<TaskCategory> = emptyList(),
+    users: List<User> = emptyList(),
     limit: Int = MAX_ROWS,
-): List<WidgetTask> = tasks
-    .filter { !it.done }
-    .map { task ->
-        val day = task.dueDate?.let(::epochDayOf)
-        WidgetTask(
-            id = task.id,
-            name = task.name,
-            dueDay = day,
-            isOverdue = day != null && day < today,
+): List<WidgetTask> {
+    val categoryNames = categories.associate { it.id to it.name }
+    val userNames = users.associate { it.id to it.displayName }
+    return tasks
+        .filter { !it.done }
+        .map { task ->
+            val day = task.dueDate?.let(::epochDayOf)
+            WidgetTask(
+                id = task.id,
+                name = task.name,
+                dueDay = day,
+                isOverdue = day != null && day < today,
+                category = task.categoryId?.let(categoryNames::get),
+                assignee = task.assignedToUserId?.let(userNames::get),
+            )
+        }
+        .sortedWith(
+            compareBy<WidgetTask> { it.dueDay == null }
+                .thenBy { it.dueDay }
+                .thenBy { it.name.lowercase() },
         )
+        .take(limit)
+}
+
+/** What a wide task list adds below a task's date: its category and who it is assigned to. */
+internal fun taskDetailsOf(task: WidgetTask, isWide: Boolean): String? =
+    if (isWide) {
+        listOfNotNull(task.category, task.assignee).joinToString(" · ").ifEmpty { null }
+    } else {
+        null
     }
-    .sortedWith(
-        compareBy<WidgetTask> { it.dueDay == null }
-            .thenBy { it.dueDay }
-            .thenBy { it.name.lowercase() },
-    )
-    .take(limit)
 
 /** A row of the schedule widget. */
 internal sealed interface ScheduleRow {
@@ -158,6 +181,10 @@ internal fun scheduleRowsOf(
         }
     }
 }
+
+/** Whether the schedule has nothing at all from today on, so its message fills the widget. */
+internal fun scheduleIsEmpty(rows: List<ScheduleRow>): Boolean =
+    rows.none { it is ScheduleRow.Event }
 
 /** A day of the month widget; [isOutside] of the month it shows. */
 internal data class MonthCell(
@@ -262,6 +289,89 @@ internal val HeaderEnd = 4.dp
 internal val TouchTarget = 48.dp
 internal val WideAddWidth = 64.dp
 internal val MinTitleWidth = 72.dp
+
+/**
+ * A widget two cells wide and one high, a single row: [text] and below it [detail] where there is
+ * room, [badge] at its end, e.g. how many more there are.
+ */
+internal data class CompactSummary(
+    val text: String,
+    val detail: String? = null,
+    val badge: String? = null,
+    val isOverdue: Boolean = false,
+)
+
+/** Whether a widget [height] high shows its one row summary instead of its list or month. */
+internal fun isCompact(height: Dp): Boolean = height < CompactHeight
+
+/** Whether the month widget is too small for its grid and shows today instead. */
+internal fun isCompactMonth(width: Dp, height: Dp): Boolean =
+    isCompact(height) || width < MonthGridMinWidth
+
+/** The next task, overdue ones first like the list, with how many more there are. */
+internal fun compactTaskSummaryOf(
+    tasks: List<WidgetTask>,
+    noTasks: String,
+    dateOf: (Long) -> String,
+): CompactSummary {
+    val next = tasks.firstOrNull() ?: return CompactSummary(noTasks)
+    return CompactSummary(
+        text = next.name,
+        detail = next.dueDay?.let(dateOf),
+        badge = moreBadge(tasks.size - 1),
+        isOverdue = next.isOverdue,
+    )
+}
+
+/** Today's next event with its time and section, with how many more today has. */
+internal fun compactScheduleSummaryOf(
+    events: List<CalendarEvent>,
+    today: Long,
+    nothingToday: String,
+    titleOf: (CalendarEvent) -> String,
+): CompactSummary {
+    val todays = events.filter { it.epochDay == today }
+    val next = todays.firstOrNull() ?: return CompactSummary(nothingToday)
+    return CompactSummary(
+        text = titleOf(next),
+        detail = listOfNotNull(next.time, next.section).joinToString(" · ").ifEmpty { null },
+        badge = moreBadge(todays.size - 1),
+    )
+}
+
+/** The list's name and what is left on it, by name. */
+internal fun compactShoppingSummaryOf(
+    listName: String,
+    items: List<WidgetShoppingItem>,
+    empty: String,
+): CompactSummary = CompactSummary(
+    text = listName,
+    detail = items.joinToString(", ") { it.name }.ifEmpty { empty },
+    badge = items.size.takeIf { it > 0 }?.toString(),
+)
+
+/** Today's date with the names of today's events and how many there are. */
+internal fun compactMonthSummaryOf(
+    events: List<CalendarEvent>,
+    today: Long,
+    todayText: String,
+): CompactSummary {
+    val todays = events.filter { it.epochDay == today }
+    return CompactSummary(
+        text = todayText,
+        detail = todays.joinToString(", ") { it.name }.ifEmpty { null },
+        badge = todays.size.takeIf { it > 0 }?.toString(),
+    )
+}
+
+private fun moreBadge(more: Int): String? = if (more > 0) "+$more" else null
+
+// Below two cells high a widget is one row; the month's grid needs three cells across
+internal val CompactHeight = 110.dp
+internal val MonthGridMinWidth = 180.dp
+
+/** From four cells across lists show more of each row, like Grocy's columns. */
+internal val WideWidth = 250.dp
 
 // The sizes of the widgets in the picker, in the proportions of their target cells
 internal val TasksPreviewSize = DpSize(260.dp, 260.dp)

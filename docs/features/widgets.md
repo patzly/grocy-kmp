@@ -7,8 +7,9 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
 - Task list (`TaskListWidget`): Grocy's tasks to do by due date, those without one last
   (`widgetTasksOf`), the date with a clock, in the error color when overdue; no circles, in line
   with the title (the project owner's choice: a list of tasks needs no marks). A tap on the task
-  opens its form, on the title the tasks page, "+" a new task. Google's list dropdown has no
-  counterpart and is left out.
+  opens its form, on the title the tasks page, "+" a new task. From four cells across
+  (`WideWidth`) each task also names its category and who it is assigned to like the columns of
+  Grocy's page (`taskDetailsOf`). Google's list dropdown has no counterpart and is left out.
 - Calendar month view (`MonthWidget`): the month like the app's (`monthCellsOf`, the weeks start at
   `CALENDAR_FIRST_DAY_OF_WEEK`), as many one line chips per day as fit (`monthChipPlaces`), dots for
   the rest; an icon where a day is wide enough. Previous and next step through the months
@@ -27,7 +28,7 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   about (`routeOf` of the calendar), on a day the calendar's list. Narrow it writes the date short
   like Google ("5 Thu").
 - Shopping list (`ShoppingListWidget`): what is left to buy on one list by name
-  (`widgetShoppingItemsOf`), amount and note below. The title is the list's name and starts the
+  (`widgetShoppingItemsOf`), amount and note below (two lines, four from `WideWidth`). The title is the list's name and starts the
   shopping mode with it, a tap on an item opens its form, the checkbox at its end checks it off
   (`CheckOffShoppingItemAction`, `ShoppingListRepository.setDone`: offline too, queued like the
   app's, the item then leaves the widget), "+" adds to the list. Which list is the
@@ -49,11 +50,23 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   readers; the month keeps its title and drops the "+" instead, which the app offers. The icon
   differs from Google's widgets, the project owner's choice (12.12.2026).
 - Sizes: no maximum (`maxResize*`), a bigger widget always shows more of its list or month. The
-  picker's previews have the proportions of the target cells (`*PreviewSize`).
+  picker's previews have the proportions of the target cells (`*PreviewSize`). Every widget can be
+  two cells wide and one high (`minResizeHeight` 40 dp): below 110 dp (`isCompact`) it is one row
+  with its icon, a summary, a second line from 64 dp and a badge, the whole widget one target
+  (`CompactWidget`): the next task, overdue first, with "+2" for the others
+  (`compactTaskSummaryOf`), today's next event (`compactScheduleSummaryOf`), the list's name with
+  what is left and how many (`compactShoppingSummaryOf`), today's date with its events and their
+  number (`compactMonthSummaryOf`, also narrower than 180 dp, `isCompactMonth`, where the grid
+  is unreadable; it opens the day). Checking off needs the list, a row that small has no target
+  for it.
+- Empty and unavailable: nothing to show fills the space below the title row with an icon and the
+  message, all one target (`EmptyState`): no tasks, an empty list, a list to choose, logged out,
+  the server without the feature. The calendar list keeps "Nothing due today" as a tile while
+  later days follow (`scheduleIsEmpty`).
 - Scrollbars stay the launcher's: a widget's list is the system's view, whose scrollbar no app can
   shape.
 - Without a login or the server's feature (`FEATURE_FLAG_TASKS`, `_CALENDAR`) they say so and open
-  the app. All texts come from `core:resources` (`WidgetTexts`, read before drawing); the picker's
+  the app (`WidgetMessage`). All texts come from `core:resources` (`WidgetTexts`, read before drawing); the picker's
   names and descriptions are Android resources of `apps/shared` in every language.
 - Links: a tap opens `MainActivity` with a text of `WidgetLinks` (`WIDGET_LINK_EXTRA`), which
   `GrocyApp` opens on top like a notification. Only those few links exist, so another app cannot

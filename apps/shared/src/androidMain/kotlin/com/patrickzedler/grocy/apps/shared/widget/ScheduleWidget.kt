@@ -60,25 +60,41 @@ class ScheduleWidgetReceiver : GrocyWidgetReceiver() {
 @Composable
 private fun Schedule(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
     val rows = remember(data.events, data.today) { scheduleRowsOf(data.events, data.today) }
-    val isNarrow = LocalSize.current.width < NarrowWidth
+    val size = LocalSize.current
+    val isNarrow = size.width < NarrowWidth
     val openSchedule = openApp(WidgetLinks.calendar(CalendarView.LIST, data.today))
     val createTask = if (data.config.tasks) openApp(WidgetLinks.newTask()) else null
+    if (isCompact(size.height)) {
+        val summary = compactScheduleSummaryOf(data.events, data.today, texts.nothingToday) {
+            if (isNarrow) it.name else texts.title(it)
+        }
+        CompactWidget(CalendarIcon, summary, colors, openSchedule)
+        return
+    }
+    @Composable
+    fun Today() {
+        WidgetHeader(
+            icon = CalendarIcon,
+            title = if (isNarrow) formatDayWeekday(data.today) else formatWeekdayDate(data.today),
+            colors = colors,
+            onTitleClick = openSchedule,
+            addLabel = texts.createTask.takeIf { createTask != null },
+            onAddClick = createTask,
+        )
+    }
+    // Nothing on any day: the message fills the widget, else today's is a tile above the others
+    if (scheduleIsEmpty(rows)) {
+        Column(GlanceModifier.fillMaxSize()) {
+            Today()
+            EmptyState(CalendarIcon, texts.nothingToday, colors, openSchedule)
+        }
+        return
+    }
     LazyColumn(GlanceModifier.fillMaxSize()) {
         itemsIndexed(rows, itemId = { index, _ -> index.toLong() }) { _, row ->
             when (row) {
                 is ScheduleRow.Day -> if (row.isToday) {
-                    WidgetHeader(
-                        icon = CalendarIcon,
-                        title = if (isNarrow) {
-                            formatDayWeekday(row.epochDay)
-                        } else {
-                            formatWeekdayDate(row.epochDay)
-                        },
-                        colors = colors,
-                        onTitleClick = openSchedule,
-                        addLabel = texts.createTask.takeIf { createTask != null },
-                        onAddClick = createTask,
-                    )
+                    Today()
                 } else {
                     DayHeading(row.epochDay, colors)
                 }

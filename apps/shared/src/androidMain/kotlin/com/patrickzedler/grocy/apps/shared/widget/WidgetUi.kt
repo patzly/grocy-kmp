@@ -30,6 +30,7 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.ColumnScope
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
@@ -43,6 +44,7 @@ import androidx.glance.semantics.semantics
 import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
+import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.patrickzedler.grocy.apps.shared.AndroidAppLanguageStore
@@ -397,7 +399,10 @@ internal fun MessageTile(text: String, colors: WidgetColors, onClick: Action) {
     }
 }
 
-/** A widget that cannot show its content: logged out or the server lacks the feature. */
+/**
+ * A widget that cannot show its content: logged out or the server lacks the feature; its message
+ * fills the widget and opens the app.
+ */
 @Composable
 internal fun WidgetMessage(
     @DrawableRes icon: Int,
@@ -406,11 +411,122 @@ internal fun WidgetMessage(
     colors: WidgetColors,
 ) {
     val open = openApp(null)
+    if (isCompact(LocalSize.current.height)) {
+        CompactWidget(icon, CompactSummary(text), colors, open)
+        return
+    }
     Column(GlanceModifier.fillMaxSize()) {
         WidgetHeader(icon, title, colors, open, addLabel = null, onAddClick = null)
-        MessageTile(text, colors, open)
+        EmptyState(icon, text, colors, open)
     }
 }
+
+/**
+ * What a widget without anything to show says below its title row: [icon] and [text] in the
+ * middle of the space left, all of it one target, so no part of the widget stays empty.
+ */
+@Composable
+internal fun ColumnScope.EmptyState(
+    @DrawableRes icon: Int,
+    text: String,
+    colors: WidgetColors,
+    onClick: Action,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = GlanceModifier.fillMaxWidth().defaultWeight()
+            .padding(horizontal = WidgetInset)
+            .clickable(onClick),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            WidgetIcon(icon, colors.onBackgroundVariant, EmptyIconSize)
+            Spacer(GlanceModifier.height(8.dp))
+            Text(
+                text = text,
+                maxLines = 3,
+                style = TextStyle(
+                    color = colors.onBackground,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = TitleFont,
+                    textAlign = TextAlign.Center,
+                ),
+            )
+        }
+    }
+}
+
+/**
+ * A widget two cells wide and one high: its icon and [summary] in one row, the whole widget one
+ * target that opens what its title would.
+ */
+@Composable
+internal fun CompactWidget(
+    @DrawableRes icon: Int,
+    summary: CompactSummary,
+    colors: WidgetColors,
+    onClick: Action,
+) {
+    val showsDetail = LocalSize.current.height >= CompactDetailHeight
+    val description = listOfNotNull(summary.text, summary.detail, summary.badge).joinToString(", ")
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = GlanceModifier.fillMaxSize()
+            .padding(horizontal = ChipMargin)
+            .clickable(onClick)
+            .semantics { contentDescription = description },
+    ) {
+        WidgetIcon(icon, colors.onBackgroundVariant, HeaderIconSize)
+        Spacer(GlanceModifier.width(HeaderIconGap))
+        Column(GlanceModifier.defaultWeight()) {
+            Text(
+                text = summary.text,
+                maxLines = 1,
+                style = TextStyle(
+                    color = colors.onBackground,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = TitleFont,
+                ),
+            )
+            if (showsDetail && summary.detail != null) {
+                Text(
+                    text = summary.detail,
+                    maxLines = 1,
+                    style = TextStyle(
+                        color = if (summary.isOverdue) colors.error else colors.onBackgroundVariant,
+                        fontSize = 14.sp,
+                        fontFamily = BodyFont,
+                    ),
+                )
+            }
+        }
+        summary.badge?.let { badge ->
+            Spacer(GlanceModifier.width(HeaderIconGap))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = GlanceModifier.height(24.dp)
+                    .rounded(colors.primary, WidgetShape.FULL)
+                    .padding(horizontal = 8.dp),
+            ) {
+                Text(
+                    text = badge,
+                    maxLines = 1,
+                    style = TextStyle(
+                        color = colors.onPrimary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = BodyFont,
+                    ),
+                )
+            }
+        }
+    }
+}
+
+// From this high a compact widget has room for a second line
+private val CompactDetailHeight = 64.dp
+private val EmptyIconSize = 48.dp
 
 /** The message a widget shows instead of its content, null when it can show it. */
 internal fun unavailableText(data: WidgetData, texts: WidgetTexts, isAvailable: Boolean): String? =

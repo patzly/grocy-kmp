@@ -2,11 +2,13 @@ package com.patrickzedler.grocy.apps.shared.widget
 
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.calendar.CalendarEventKind
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
+import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
@@ -107,7 +109,10 @@ class WidgetModelTest {
     fun aSteppedMonthHoldsForTheDayAndReturnsToTodaysAfterwards() {
         assertEquals(epochDayOf("2027-01-01"), shownMonthOf(offset = 2, steppedOn = today, today))
         val tomorrow = today + 1
-        assertEquals(epochDayOf("2026-11-01"), shownMonthOf(offset = 2, steppedOn = today, tomorrow))
+        assertEquals(
+            epochDayOf("2026-11-01"),
+            shownMonthOf(offset = 2, steppedOn = today, tomorrow),
+        )
         assertEquals(epochDayOf("2026-11-01"), shownMonthOf(offset = 0, steppedOn = null, today))
     }
 
@@ -390,4 +395,126 @@ class WidgetModelTest {
     private fun stringOf(xml: String, name: String): String =
         Regex("""<string name="$name">([^<]*)</string>""").find(xml)?.groupValues?.get(1)
             ?: error("$name is missing")
+
+    @Test
+    fun aWidgetBelowTwoCellsHighIsOneRow() {
+        assertTrue(isCompact(109.dp))
+        assertFalse(isCompact(110.dp))
+    }
+
+    @Test
+    fun aNarrowMonthShowsTodayInsteadOfItsGrid() {
+        assertTrue(isCompactMonth(width = 179.dp, height = 300.dp))
+        assertFalse(isCompactMonth(width = 180.dp, height = 110.dp))
+    }
+
+    @Test
+    fun aCompactTaskListSaysThereAreNoTasks() {
+        val summary = compactTaskSummaryOf(emptyList(), "No tasks") { "" }
+
+        assertEquals(CompactSummary("No tasks"), summary)
+    }
+
+    @Test
+    fun aCompactTaskListShowsTheNextTaskOverdueFirstWithHowManyMore() {
+        val tasks = widgetTasksOf(
+            listOf(
+                Task(1, "Later", dueDate = "2026-11-09"),
+                Task(2, "Overdue", dueDate = "2026-11-01"),
+                Task(3, "Undated"),
+            ),
+            today,
+        )
+
+        val summary = compactTaskSummaryOf(tasks, "No tasks") { "day $it" }
+
+        assertEquals(
+            CompactSummary("Overdue", "day ${epochDayOf("2026-11-01")}", "+2", isOverdue = true),
+            summary,
+        )
+    }
+
+    @Test
+    fun aCompactScheduleShowsTodaysNextEventWithHowManyMoreToday() {
+        val events = listOf(
+            CalendarEvent(CalendarEventKind.CHORE, "Vacuum", today, time = "10:00"),
+            CalendarEvent(CalendarEventKind.TASK, "Mow", today),
+            event("2026-11-06", "Tomorrow"),
+        )
+
+        val summary = compactScheduleSummaryOf(events, today, "Nothing") { "Title ${it.name}" }
+
+        assertEquals(CompactSummary("Title Vacuum", "10:00", "+1"), summary)
+    }
+
+    @Test
+    fun aCompactScheduleWithoutEventsTodaySaysSo() {
+        val summary = compactScheduleSummaryOf(listOf(event("2026-11-06")), today, "Nothing") { "" }
+
+        assertEquals(CompactSummary("Nothing"), summary)
+    }
+
+    @Test
+    fun aCompactShoppingListNamesWhatIsLeftAndCountsIt() {
+        val items = listOf(WidgetShoppingItem(1, "Milk", null), WidgetShoppingItem(2, "Eggs", null))
+
+        assertEquals(
+            CompactSummary("Groceries", "Milk, Eggs", "2"),
+            compactShoppingSummaryOf("Groceries", items, "Empty"),
+        )
+        assertEquals(
+            CompactSummary("Groceries", "Empty"),
+            compactShoppingSummaryOf("Groceries", emptyList(), "Empty"),
+        )
+    }
+
+    @Test
+    fun aCompactMonthShowsTodayWithItsEventsAndTheirNumber() {
+        val events = listOf(event("2026-11-05", "Milk"), event("2026-11-05", "Mow"))
+
+        assertEquals(
+            CompactSummary("Thu, 5 Nov", "Milk, Mow", "2"),
+            compactMonthSummaryOf(events, today, "Thu, 5 Nov"),
+        )
+        assertEquals(
+            CompactSummary("Thu, 5 Nov"),
+            compactMonthSummaryOf(emptyList(), today, "Thu, 5 Nov"),
+        )
+    }
+
+    @Test
+    fun anEmptyScheduleFillsTheWidgetWithItsMessage() {
+        assertTrue(scheduleIsEmpty(scheduleRowsOf(emptyList(), today)))
+        assertFalse(scheduleIsEmpty(scheduleRowsOf(listOf(event("2026-11-08")), today)))
+    }
+
+    @Test
+    fun aWideTaskListNamesTheCategoryAndTheAssignee() {
+        val tasks = widgetTasksOf(
+            listOf(Task(1, "Mow", categoryId = 4, assignedToUserId = 2)),
+            today,
+            categories = listOf(TaskCategory(4, "Garden")),
+            users = listOf(User(2, "alex", "Alex")),
+        )
+
+        assertEquals("Garden · Alex", taskDetailsOf(tasks.single(), isWide = true))
+        assertEquals(null, taskDetailsOf(tasks.single(), isWide = false))
+    }
+
+    @Test
+    fun aTaskWithoutCategoryOrAssigneeAddsNothing() {
+        val task = widgetTasksOf(listOf(Task(1, "Mow", categoryId = 9)), today).single()
+
+        assertEquals(null, taskDetailsOf(task, isWide = true))
+    }
+
+    @Test
+    fun everyWidgetCanBeTwoCellsWideAndOneHigh() {
+        listOf("tasks", "month", "schedule", "shopping").forEach { name ->
+            val info = File("src/androidMain/res/xml/widget_${name}_info.xml").readText()
+
+            assertEquals("110dp", attribute(info, "minResizeWidth"), name)
+            assertEquals("40dp", attribute(info, "minResizeHeight"), name)
+        }
+    }
 }

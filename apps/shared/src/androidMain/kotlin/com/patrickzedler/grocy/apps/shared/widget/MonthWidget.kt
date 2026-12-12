@@ -71,10 +71,21 @@ internal class MonthWidget : GrocyWidget() {
 private fun MonthContent(month: Long, data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
     WidgetSurface(colors) {
         val message = unavailableText(data, texts, isAvailable = data.config.calendar)
-        if (message != null) {
-            WidgetMessage(CalendarIcon, texts.calendar, message, colors)
-        } else {
-            Month(month, data, colors, texts)
+        val size = LocalSize.current
+        when {
+            message != null -> WidgetMessage(CalendarIcon, texts.calendar, message, colors)
+            // Too small for a readable month: today with its events opens the day
+            isCompactMonth(size.width, size.height) -> CompactWidget(
+                icon = CalendarIcon,
+                summary = compactMonthSummaryOf(
+                    data.events,
+                    data.today,
+                    formatWeekdayDate(data.today),
+                ),
+                colors = colors,
+                onClick = openApp(WidgetLinks.calendar(CalendarView.DAY, data.today)),
+            )
+            else -> Month(month, data, colors, texts)
         }
     }
 }

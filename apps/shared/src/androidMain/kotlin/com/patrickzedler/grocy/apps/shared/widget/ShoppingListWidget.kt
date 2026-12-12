@@ -13,6 +13,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
 import androidx.glance.LocalGlanceId
+import androidx.glance.LocalSize
 import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
@@ -96,6 +97,10 @@ private fun ChooseList(colors: WidgetColors, texts: WidgetTexts) {
             manager.getAppWidgetId(LocalGlanceId.current),
         )
     val choose: Action = actionStartActivity(intent)
+    if (isCompact(LocalSize.current.height)) {
+        CompactWidget(ShoppingIcon, CompactSummary(texts.chooseShoppingList), colors, choose)
+        return
+    }
     Column(GlanceModifier.fillMaxSize()) {
         WidgetHeader(
             ShoppingIcon,
@@ -105,7 +110,7 @@ private fun ChooseList(colors: WidgetColors, texts: WidgetTexts) {
             addLabel = null,
             onAddClick = null,
         )
-        MessageTile(texts.chooseShoppingList, colors, choose)
+        EmptyState(ShoppingIcon, texts.chooseShoppingList, colors, choose)
     }
 }
 
@@ -127,12 +132,26 @@ private fun ListItems(
     }
     val shop = openApp(WidgetLinks.shoppingMode(list.id))
     val add = openApp(WidgetLinks.newShoppingItem(list.id))
+    val size = LocalSize.current
+    if (isCompact(size.height)) {
+        val summary = compactShoppingSummaryOf(list.name, items, texts.shoppingListEmpty)
+        CompactWidget(ShoppingIcon, summary, colors, shop)
+        return
+    }
+    if (items.isEmpty()) {
+        Column(GlanceModifier.fillMaxSize()) {
+            WidgetHeader(ShoppingIcon, list.name, colors, shop, texts.addItem, add)
+            EmptyState(R.drawable.widget_ic_check_circle, texts.shoppingListEmpty, colors, shop)
+        }
+        return
+    }
+    // Wide the notes have room for more of what the user wrote
+    val detailLines = if (size.width >= WideWidth) WIDE_DETAIL_LINES else DETAIL_LINES
     // The title scrolls with the items like the task list's
     LazyColumn(GlanceModifier.fillMaxSize()) {
         item { WidgetHeader(ShoppingIcon, list.name, colors, shop, texts.addItem, add) }
-        if (items.isEmpty()) item { MessageTile(texts.shoppingListEmpty, colors, shop) }
         items(items, itemId = { it.id.toLong() }) { item ->
-            ItemRow(item, colors, texts.checkOff)
+            ItemRow(item, detailLines, colors, texts.checkOff)
         }
         item { Spacer(GlanceModifier.height(12.dp)) }
     }
@@ -143,7 +162,12 @@ private fun ListItems(
  * form, the checkbox at its end checks it off like in the app, offline too.
  */
 @Composable
-private fun ItemRow(item: WidgetShoppingItem, colors: WidgetColors, checkOffLabel: String) {
+private fun ItemRow(
+    item: WidgetShoppingItem,
+    detailLines: Int,
+    colors: WidgetColors,
+    checkOffLabel: String,
+) {
     Row(
         GlanceModifier.fillMaxWidth().padding(end = CheckBoxEndPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -166,7 +190,7 @@ private fun ItemRow(item: WidgetShoppingItem, colors: WidgetColors, checkOffLabe
             item.details?.let {
                 Text(
                     text = it,
-                    maxLines = 2,
+                    maxLines = detailLines,
                     style = TextStyle(
                         color = colors.onBackgroundVariant,
                         fontSize = 14.sp,
@@ -188,6 +212,9 @@ private fun ItemRow(item: WidgetShoppingItem, colors: WidgetColors, checkOffLabe
         )
     }
 }
+
+private const val DETAIL_LINES = 2
+private const val WIDE_DETAIL_LINES = 4
 
 // The checkbox brings its own touch target, so the row ends where the add button ends
 private val CheckBoxEndPadding = 4.dp

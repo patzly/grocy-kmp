@@ -30,6 +30,10 @@ import com.patrickzedler.grocy.apps.shared.AppGraphOwner
 import com.patrickzedler.grocy.apps.shared.WidgetDependencies
 import com.patrickzedler.grocy.apps.shared.utcMillisOfLocal
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.User
+import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
+import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
+import com.patrickzedler.grocy.core.model.tasks.Task
 import com.patrickzedler.grocy.core.model.text.regionalDateLocale
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.network.GrocyApiException
@@ -74,7 +78,9 @@ internal fun widgetDataOf(dependencies: WidgetDependencies): Flow<WidgetData> = 
     combine(
         dependencies.tasksRepository.tasks,
         dependencies.calendarRepository.events,
-        ::Pair,
+        dependencies.masterDataRepository.taskCategories,
+        dependencies.masterDataRepository.users,
+        ::WidgetTasksAndEvents,
     ),
     combine(dependencies.appearance, WidgetState.today, ::Pair),
     combine(
@@ -85,11 +91,29 @@ internal fun widgetDataOf(dependencies: WidgetDependencies): Flow<WidgetData> = 
         dependencies.masterDataRepository.resolvedQuantityUnitConversions,
         ::WidgetShopping,
     ),
-) { (isLoggedIn, config, settings), (tasks, events), (appearance, today), shopping ->
-    WidgetData(isLoggedIn, config, settings, tasks, events, appearance, today, shopping)
+) { (isLoggedIn, config, settings), tasks, (appearance, today), shopping ->
+    WidgetData(
+        isLoggedIn = isLoggedIn,
+        config = config,
+        settings = settings,
+        tasks = tasks.tasks,
+        events = tasks.events,
+        appearance = appearance,
+        today = today,
+        shopping = shopping,
+        taskCategories = tasks.categories,
+        users = tasks.users,
+    )
 }
     .distinctUntilChanged()
     .flowOn(Dispatchers.Default)
+
+private class WidgetTasksAndEvents(
+    val tasks: List<Task>,
+    val events: List<CalendarEvent>,
+    val categories: List<TaskCategory>,
+    val users: List<User>,
+)
 
 /**
  * Keeps the widgets up to date and costs nothing without them: they redraw when what they show
@@ -157,7 +181,8 @@ internal object WidgetUpdates {
     }
 
     /** Whether a widget that shows tasks or the calendar is on a home screen. */
-    fun hasCalendarWidgets(context: Context): Boolean = calendarReceivers.any { isPlaced(context, it) }
+    fun hasCalendarWidgets(context: Context): Boolean =
+        calendarReceivers.any { isPlaced(context, it) }
 
     /** Whether a shopping list widget is on a home screen. */
     fun hasShoppingListWidgets(context: Context): Boolean =
