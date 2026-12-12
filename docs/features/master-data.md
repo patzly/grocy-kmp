@@ -33,8 +33,12 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   (`PaneAnchors` 1/2, 1/3, 2/3: drag, the screen reader's action or the arrow keys, a tick per
   snap; `PaneBackgroundScene` measures the scene at least 48.dp wide, Material's scaffold throws
   when it clamps the handle into a window narrower than its margins, e.g. the one pixel window
-  of headless browsers' screenshots); the pane expansion overrides the hinge avoidance, the middle lies on a book posture's
-  fold anyway. The scene never moves the focus into its destination pane
+  of headless browsers' screenshots). In book posture (a half opened foldable whose vertical
+  fold divides the window, `currentWindowFold`) the scene shows two panes from the medium width
+  on (`calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth`) and one on each half of the
+  fold, without the handle (`PaneSetup.splitsAtHinge`): Material lays panes beside the hinge
+  only while the pane expansion is unspecified, so that scene gets an expansion state of its
+  own that is never dragged; opened flat the anchors and the handle return. The scene never moves the focus into its destination pane
   (`withoutAutoFocus`): browsers let items take the focus without keyboard, so after a reload
   the first item of the list showed the focus state layer (grey) until the first click. Both panes are `SegmentedListScreen(pane = ScreenPane.List / Detail)`: on a
   `surfaceContainerHighest` background like the scrolled app bars (`PaneBackgroundDecorator`, a

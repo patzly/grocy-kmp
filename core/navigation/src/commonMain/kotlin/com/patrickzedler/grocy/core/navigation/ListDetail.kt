@@ -17,6 +17,7 @@ import androidx.compose.material3.adaptive.layout.PaneExpansionState
 import androidx.compose.material3.adaptive.layout.PaneScaffoldDirective
 import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldScope
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
+import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth
 import androidx.compose.material3.adaptive.layout.rememberPaneExpansionState
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -51,7 +52,9 @@ import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 import com.patrickzedler.grocy.core.design.component.LocalPaneFocus
 import com.patrickzedler.grocy.core.design.component.PaneFocus
+import com.patrickzedler.grocy.core.design.component.WindowFold
 import com.patrickzedler.grocy.core.design.component.clickCursor
+import com.patrickzedler.grocy.core.design.component.currentWindowFold
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
@@ -142,7 +145,27 @@ private val LocalSceneShowsPanes = compositionLocalOf { false }
 /** Whether the current window has room for two panes, the rule the list-detail scene follows. */
 @Composable
 internal fun windowShowsPanes(): Boolean =
-    calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2()).maxHorizontalPartitions > 1
+    paneDirective(currentWindowFold()).maxHorizontalPartitions > 1
+
+/**
+ * How list and details share the window: [splitsAtHinge] in book posture, where the fold
+ * divides the window into two halves anyway, so two panes also in medium windows, one on each
+ * half; otherwise at Material's anchors with its drag handle between them.
+ */
+internal class PaneSetup(val splitsAtHinge: Boolean)
+
+internal fun paneSetupOf(fold: WindowFold) = PaneSetup(splitsAtHinge = fold.verticalHinge != null)
+
+/** Material's pane rules of the current window, two panes in medium windows at a [fold]. */
+@Composable
+private fun paneDirective(fold: WindowFold): PaneScaffoldDirective {
+    val info = currentWindowAdaptiveInfoV2()
+    return if (paneSetupOf(fold).splitsAtHinge) {
+        calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth(info)
+    } else {
+        calculatePaneScaffoldDirective(info)
+    }
+}
 
 /**
  * [this] without moving the focus into the pane that becomes the destination: in browsers, where
@@ -186,20 +209,28 @@ internal fun neighbourAnchor(
 
 /**
  * Material's list-detail scene with its default pane rules of the current window, its panes
- * split half and half with Material's drag handle between them; back from a detail opened from
- * another detail returns to that one.
+ * split half and half with Material's drag handle between them, in book posture one on each
+ * half of the fold ([PaneSetup]); back from a detail opened from another detail returns to that
+ * one.
  */
 @Composable
 internal fun rememberListDetailStrategy(): SceneStrategy<NavKey> {
-    val expansionState = rememberPaneExpansionState(
+    val fold = currentWindowFold()
+    val setup = paneSetupOf(fold)
+    val anchoredState = rememberPaneExpansionState(
         anchors = PaneAnchors,
         initialAnchoredIndex = 0,
     )
+    // Never dragged, so Material lays the panes beside the hinge (its excluded bounds)
+    val hingeState = rememberPaneExpansionState()
     val strategy = rememberListDetailSceneStrategy<NavKey>(
-        directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
-            .withoutAutoFocus(),
-        paneExpansionState = expansionState,
-        paneExpansionDragHandle = { state -> PaneDragHandle(state) },
+        directive = paneDirective(fold).withoutAutoFocus(),
+        paneExpansionState = if (setup.splitsAtHinge) hingeState else anchoredState,
+        paneExpansionDragHandle = if (setup.splitsAtHinge) {
+            null
+        } else {
+            { state -> PaneDragHandle(state) }
+        },
     )
     return remember(strategy) { NestedDetailSceneStrategy(strategy) }
 }

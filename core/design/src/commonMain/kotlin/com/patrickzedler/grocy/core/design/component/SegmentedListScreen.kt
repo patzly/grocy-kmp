@@ -380,8 +380,11 @@ fun SegmentedListScreen(
         },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            // Two lists side by side, each on a surface of its own in a pane like list and details
-            val isSplit = body == null && secondContent != null && showsSecondColumn(maxWidth)
+            // Two lists side by side, each on a surface of its own in a pane like list and details;
+            // in tabletop posture the second one above the first
+            val fold = currentWindowFold()
+            val isSplit = body == null && secondContent != null && showsSecondColumn(maxWidth, fold)
+            val tabletopHinge = fold.horizontalHinge.takeIf { isSplit }
             // Below the list only the part of the navigation bar the keyboard leaves visible; a
             // pane's surface ends above both
             val bottomInsets = if (shownPane != null) {
@@ -454,13 +457,32 @@ fun SegmentedListScreen(
                             spacing = SegmentedListDefaults.GroupSpacing + toolbarSpace,
                         )
                     }
+                    // The upper row of the tabletop posture ends at the hinge, the lower one starts
+                    // there: only one of them lies below the bar, only the other one above the
+                    // navigation bar
+                    val upperPadding = remember(topPadding) {
+                        ScreenContentPadding(
+                            top = topPadding,
+                            bottomInsets = PaddingValues(),
+                            spacing = SegmentedListDefaults.GroupSpacing,
+                        )
+                    }
+                    val lowerPadding = remember(bottomInsets, toolbarSpace) {
+                        ScreenContentPadding(
+                            top = SegmentedListDefaults.GroupSpacing,
+                            bottomInsets = bottomInsets,
+                            spacing = SegmentedListDefaults.GroupSpacing + toolbarSpace,
+                        )
+                    }
                     // Over the list's part between the app bar and the navigation bar (a pane's
-                    // surface), beside the cutouts at the [sides]
+                    // surface), beside the cutouts at the [sides]; [row] is the tabletop
+                    // posture's upper (true) or lower (false) one
                     @Composable
                     fun ScreenList(
                         state: LazyListState,
                         sides: WindowInsetsSides,
                         modifier: Modifier,
+                        row: Boolean? = null,
                         items: LazyListScope.() -> Unit,
                     ) {
                         Box(modifier) {
@@ -472,7 +494,11 @@ fun SegmentedListScreen(
                                     .windowInsetsPadding(WindowInsets.keyboard)
                                     .consumeWindowInsets(padding),
                                 state = state,
-                                contentPadding = contentPadding,
+                                contentPadding = when (row) {
+                                    null -> contentPadding
+                                    true -> upperPadding
+                                    false -> lowerPadding
+                                },
                                 verticalArrangement = Arrangement.spacedBy(itemSpacing),
                                 content = items,
                             )
@@ -480,8 +506,8 @@ fun SegmentedListScreen(
                                 Modifier
                                     .matchParentSize()
                                     .windowInsetsPadding(WindowInsets.keyboard)
-                                    .padding(top = barPadding)
-                                    .padding(bottomInsets)
+                                    .padding(top = if (row == false) 0.dp else barPadding)
+                                    .padding(if (row == true) PaddingValues() else bottomInsets)
                                     .then(
                                         if (shownPane != null) {
                                             Modifier
@@ -504,8 +530,35 @@ fun SegmentedListScreen(
                         ) {
                             body(ScreenBodyPadding(barPadding, contentPadding))
                         }
-                        secondContent == null ->
-                            ScreenList(listState, horizontal, Modifier.fillMaxSize(), content)
+                        secondContent == null -> ScreenList(
+                            listState,
+                            horizontal,
+                            Modifier.fillMaxSize(),
+                            items = content,
+                        )
+                        tabletopHinge != null -> SplitRows(
+                            hinge = tabletopHinge,
+                            modifier = Modifier.fillMaxSize(),
+                            // The second content is read, the first one worked with
+                            top = { rowModifier ->
+                                ScreenList(
+                                    secondListState,
+                                    horizontal,
+                                    rowModifier,
+                                    row = true,
+                                    items = secondContent,
+                                )
+                            },
+                            bottom = { rowModifier ->
+                                ScreenList(
+                                    listState,
+                                    horizontal,
+                                    rowModifier,
+                                    row = false,
+                                    items = content,
+                                )
+                            },
+                        )
                         isSplit -> {
                             val surface = if (shownPane != null) {
                                 Modifier.paneSurfaceShape()
@@ -514,12 +567,13 @@ fun SegmentedListScreen(
                             }
                             SplitColumns(
                                 modifier = Modifier.fillMaxSize(),
+                                hinge = fold.verticalHinge,
                                 start = { columnModifier ->
                                     ScreenList(
                                         listState,
                                         WindowInsetsSides.Start,
                                         columnModifier.then(surface),
-                                        content,
+                                        items = content,
                                     )
                                 },
                                 end = { columnModifier ->
@@ -527,7 +581,7 @@ fun SegmentedListScreen(
                                         secondListState,
                                         WindowInsetsSides.End,
                                         columnModifier.then(surface),
-                                        secondContent,
+                                        items = secondContent,
                                     )
                                 },
                             )
@@ -683,7 +737,9 @@ internal fun hidesToolbarOnScroll(windowHeight: Dp): Boolean = windowHeight < Co
 private val ExpandedWidth = 840.dp
 
 /**
- * Whether a [SegmentedListScreen] this [width] shows its second content beside the first one,
- * for screens whose content differs then.
+ * Whether a [SegmentedListScreen] this [width] shows its second content beside the first one, or
+ * above it in tabletop posture, for screens whose content differs then: in expanded windows and
+ * wherever a [fold] divides the window, which is two halves anyway.
  */
-fun showsSecondColumn(width: Dp): Boolean = width >= ExpandedWidth
+fun showsSecondColumn(width: Dp, fold: WindowFold = WindowFold.None): Boolean =
+    width >= ExpandedWidth || fold.verticalHinge != null || fold.horizontalHinge != null

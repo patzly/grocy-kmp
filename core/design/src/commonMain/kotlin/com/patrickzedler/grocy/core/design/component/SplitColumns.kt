@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -27,6 +28,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -88,12 +91,15 @@ internal fun splitPercent(fraction: Float): Int = (fraction * 100).roundToInt()
  * Two columns side by side with Material's [VerticalDragHandle] in the [SplitSpacing] between
  * them, like the panes of a list-detail layout: half and half first, dragging, the screen
  * reader's actions or the arrow keys move it between the [SplitAnchors], each snap ticks.
- * [start] and [end] put the given modifier on their outermost layout.
+ * [start] and [end] put the given modifier on their outermost layout. A vertical [hinge] (book
+ * posture, window coordinates) that divides them fixes the split: one column on each half, no
+ * handle.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun SplitColumns(
     modifier: Modifier = Modifier,
+    hinge: Rect? = null,
     start: @Composable (Modifier) -> Unit,
     end: @Composable (Modifier) -> Unit,
 ) {
@@ -136,13 +142,19 @@ internal fun SplitColumns(
         }
     }
     val flingVelocity = with(density) { FlingVelocity.toPx() }
+    // Where the columns start in the window, to find the hinge between them
+    var originX by remember { mutableFloatStateOf(Float.NaN) }
 
     Layout(
-        modifier = modifier,
+        modifier = if (hinge != null) {
+            modifier.onPlaced { originX = it.positionInWindow().x }
+        } else {
+            modifier
+        },
         content = {
             start(Modifier)
             end(Modifier)
-            VerticalDragHandle(
+            if (hinge == null) VerticalDragHandle(
                 modifier = Modifier
                     .draggable(
                         state = rememberDraggableState { delta ->
@@ -190,18 +202,36 @@ internal fun SplitColumns(
         val spacing = SplitSpacing.roundToPx()
         val width = constraints.maxWidth
         val height = constraints.maxHeight
+        val hingeSplit = hinge?.takeUnless { originX.isNaN() }?.let {
+            hingeSplit(originX, width.toFloat(), it.left, it.right, spacing.toFloat())
+        }
+        if (hingeSplit != null) {
+            val left = hingeSplit.first.roundToInt()
+            val right = hingeSplit.second.roundToInt()
+            val (startWidth, endWidth) = if (isRtl) right to left else left to right
+            val startColumn = measurables[0].measure(Constraints.fixed(startWidth, height))
+            val endColumn = measurables[1].measure(Constraints.fixed(endWidth, height))
+            val (leftColumn, rightColumn) =
+                if (isRtl) endColumn to startColumn else startColumn to endColumn
+            return@Layout layout(width, height) {
+                leftColumn.place(0, 0)
+                rightColumn.place(width - right, 0)
+            }
+        }
         val shared = (width - spacing).coerceAtLeast(0)
         available[0] = shared.coerceAtLeast(1).toFloat()
         val startWidth = (shared * fraction).roundToInt()
         val endWidth = shared - startWidth
         val startColumn = measurables[0].measure(Constraints.fixed(startWidth, height))
         val endColumn = measurables[1].measure(Constraints.fixed(endWidth, height))
-        val handle = measurables[2].measure(Constraints(maxWidth = width, maxHeight = height))
+        // None while a hinge is known, until the columns know where they lie
+        val handle = measurables.getOrNull(2)
+            ?.measure(Constraints(maxWidth = width, maxHeight = height))
         layout(width, height) {
             startColumn.placeRelative(0, 0)
             endColumn.placeRelative(startWidth + spacing, 0)
             // Last, so its touch target lies above the columns' edges
-            handle.placeRelative(
+            handle?.placeRelative(
                 x = startWidth + (spacing - handle.width) / 2,
                 y = (height - handle.height) / 2,
             )

@@ -54,8 +54,9 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 /**
- * The question mark of Grocy's forms: an icon button whose rich tooltip explains a field, with [title] (the field's label) above [text]. A tap or click opens it until a tap
- * beside it or on the button again, the mouse shows it while hovering (a click keeps it open),
+ * The question mark of Grocy's forms: an icon button whose rich tooltip explains a field, with
+ * [title] (the field's label) above [text]. A tap or click opens it until a tap beside it or on
+ * the button again, the mouse shows it while hovering (a click keeps it open),
  * keyboard focus shows it while focused and Escape closes it. Screen readers announce it when it
  * opens, Material's tooltip is a live region.
  *

@@ -13,12 +13,14 @@ import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneDecoratorStrategyScope
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
+import com.patrickzedler.grocy.core.design.component.WindowFold
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 class ListDetailTest {
 
@@ -230,5 +232,24 @@ class ListDetailTest {
         override val key: Any = "scene"
         override val previousEntries: List<NavEntry<NavKey>> = emptyList()
         override val content: @Composable () -> Unit = {}
+    }
+
+    @Test
+    fun bookPostureSplitsTheWindowAtTheHinge() {
+        val fold = WindowFold(verticalHinge = Rect(700f, 0f, 700f, 1800f), horizontalHinge = null)
+
+        assertTrue(paneSetupOf(fold).splitsAtHinge)
+    }
+
+    @Test
+    fun flatWindowSplitsAtTheAnchors() {
+        assertFalse(paneSetupOf(WindowFold.None).splitsAtHinge)
+    }
+
+    @Test
+    fun tabletopPostureKeepsTheAnchors() {
+        val fold = WindowFold(verticalHinge = null, horizontalHinge = Rect(0f, 900f, 1600f, 900f))
+
+        assertFalse(paneSetupOf(fold).splitsAtHinge)
     }
 }

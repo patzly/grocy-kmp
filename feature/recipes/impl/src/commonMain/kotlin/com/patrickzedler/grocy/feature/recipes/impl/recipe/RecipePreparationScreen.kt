@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
+import com.patrickzedler.grocy.core.design.component.currentWindowFold
 import com.patrickzedler.grocy.core.design.component.showsSecondColumn
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.StockPageActions
@@ -46,7 +47,7 @@ internal fun RecipePreparationScreen(
     RecipeDialogs(viewModel, current)
 
     BoxWithConstraints(modifier) {
-        val isSplit = showsSecondColumn(maxWidth)
+        val isSplit = showsSecondColumn(maxWidth, currentWindowFold())
         SegmentedListScreen(
             title = stringResource(Res.string.recipe_preparation_mode),
             navigationIcon = {

@@ -190,7 +190,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   Material's limit of 624 dp, which Material's own composable always applies (`snackbarMaxWidth`); `secondContent` adds a second list beside the first
   from 840 dp width, `showsSecondColumn`, laid out like list and details: each on its own pane
   surface, Material's `VerticalDragHandle` in the 24 dp between them, `SplitColumns` with the
-  anchors and key, screen reader and haptic behaviour of the list-detail panes), `SegmentedSwitchItem`,
+  anchors and key, screen reader and haptic behaviour of the list-detail panes; a vertical fold
+  of book posture fixes the split, one column per half without the handle, a horizontal one of
+  tabletop posture puts the second list on the upper half and the first on the lower one,
+  `SplitRows`; `WindowFold`, `currentWindowFold`, `hingeSplit`), `SegmentedSwitchItem`,
   `SupportingLines` for every multi-line supporting content in lazy lists (Material sizes items
   by the slot's baselines, a reused column kept those of its former line count, so items stayed
   too high), `SupportingBulletList` for a text with a bulleted list in that slot (wrapping
