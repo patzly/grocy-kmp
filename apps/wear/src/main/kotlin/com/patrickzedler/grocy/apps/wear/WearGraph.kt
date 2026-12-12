@@ -36,6 +36,8 @@ import com.patrickzedler.grocy.core.network.TlsOptions
 import com.patrickzedler.grocy.core.network.createGrocyHttpClient
 import com.patrickzedler.grocy.core.wear.DataLayerPhoneLink
 import com.patrickzedler.grocy.core.wear.PhoneLoginMarker
+import com.patrickzedler.grocy.core.wear.WearAreaWidget
+import com.patrickzedler.grocy.core.wear.WearAreaWidgets
 import com.patrickzedler.grocy.core.wear.WearBatteries
 import com.patrickzedler.grocy.core.wear.WearChores
 import com.patrickzedler.grocy.core.wear.WearComplication
@@ -47,10 +49,8 @@ import com.patrickzedler.grocy.core.wear.WearHome
 import com.patrickzedler.grocy.core.wear.WearMealPlan
 import com.patrickzedler.grocy.core.wear.WearShoppingAdd
 import com.patrickzedler.grocy.core.wear.WearShoppingList
-import com.patrickzedler.grocy.core.wear.WearAreaWidget
-import com.patrickzedler.grocy.core.wear.WearWidgetState
-import com.patrickzedler.grocy.core.wear.WearAreaWidgets
 import com.patrickzedler.grocy.core.wear.WearTasks
+import com.patrickzedler.grocy.core.wear.WearWidgetState
 import com.patrickzedler.grocy.core.wear.WearWidgetSummary
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** Manual dependency injection of the watch app, created once per process. */
@@ -291,6 +292,12 @@ class WearGraph(context: Context) {
         mealPlan.sendPendingInBackground()
         choresRepository.sendPendingInBackground()
         batteriesRepository.sendPendingInBackground()
+        // Should the process end first, the system sends it once there is a network
+        scope.launch {
+            pending.overview.map(::needsSend).distinctUntilChanged().collect { waits ->
+                if (waits) WearPendingWorker.enqueue(appContext)
+            }
+        }
         // Connections that exist were made with the former certificates
         scope.launch {
             certificates.settings.filterNotNull().drop(1).collect { tlsOptions.notifyChanged() }

@@ -36,7 +36,8 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   it brings the configuration), `/chores`, the tasks, `/stock` alone
   (`StockRepository.refreshAmounts`), the meal plan, `/batteries`. The edge button reloads.
 - Pending changes: `WearGraph` sends every queue at start and when a network comes, like the
-  phone. While something waits or was discarded a card leads to `WearPendingScreen`, the phone's
+  phone. While something waits, `WearPendingWorker` (WorkManager, unique `wear_pending`, network
+  required, exponential backoff) sends it also after the app's process ended. While something waits or was discarded a card leads to `WearPendingScreen`, the phone's
   page on the watch (same `PendingRepository`): changes by area with their state, a tap asks
   whether to discard (`AlertDialog`), discarded executions with why, a tap hides them, the edge
   button sends everything.
