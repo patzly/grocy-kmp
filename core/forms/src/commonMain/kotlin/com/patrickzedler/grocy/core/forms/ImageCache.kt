@@ -39,6 +39,11 @@ internal class LruCache<K : Any, V : Any>(
             size -= sizeOf(entries.remove(oldest)!!)
         }
     }
+
+    fun clear() {
+        entries.clear()
+        size = 0
+    }
 }
 
 /**
@@ -51,6 +56,15 @@ private val pictures = LruCache<Any, ImageBitmap>(
     maxSize = PICTURE_CACHE_BYTES,
     sizeOf = { it.width.toLong() * it.height * 4 },
 )
+
+/**
+ * Drops the decoded pictures kept for screens opened again, so an app nobody sees holds no
+ * bitmaps for them; pictures on screens that still exist stay with their screens. Call it on the
+ * main thread, like the cache's other uses.
+ */
+fun releasePictures() {
+    pictures.clear()
+}
 
 /**
  * The picture [load] reads, decoded; null while loading and when it is no picture. With a

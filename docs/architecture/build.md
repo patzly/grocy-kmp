@@ -19,6 +19,34 @@ Build logic, convention plugins and adding a feature. Moved from CLAUDE.md.
   shared by all apps. The web app gets it through a generated `BuildInfo.kt`
   (`apps/web/build.gradle.kts`). Wear adds `1_000_000` to the version code.
 
+## Play's requirements on DEX and native code
+
+- Release and Nightly run R8 in full mode with `proguard-android-optimize.txt`, without
+  `-dontobfuscate`; the only own keep rule is in `core:scanner-mlkit`.
+- From 15 February 2027 Play requires at least 25 % shrinking, optimization and obfuscation for
+  apps with more than 10 MB DEX (App bundle explorer in the Play Console). The phone apps are
+  above that, the watch app is not.
+- Check locally with `./gradlew :apps:android-play:analyzeReleaseR8Config` (AGP's R8
+  Configuration Analyzer, report in `build/reports/r8/`; a release build writes it to
+  `build/outputs/mapping/release/configanalyzer.html` too). Each score is the share of classes,
+  fields and methods no keep rule blocks. Measured in December 2026:
+
+  | App | DEX | Shrinking | Optimization | Obfuscation |
+  |---|---|---|---|---|
+  | Play | 12.1 MiB | over 95 % | over 95 % | over 95 % |
+  | FOSS | 10.0 MiB | over 98 % | over 98 % | over 98 % |
+  | Wear | 3.8 MiB | not required | not required | not required |
+
+  The lowest values are the Play app's fields (95.5 % of the live ones, mostly ML Kit's own rules
+  on its protobuf fields); classes and methods are at about 99 %. The broadest rules come from
+  libraries (ML Kit, `androidx.webkit`'s `org.chromium.support_lib_boundary`, enums, Parcelable,
+  serialization). Leave them as they are; check again after adding a library with wide keep
+  rules.
+- 16 KB pages: every native library of the 64-bit ABIs (`arm64-v8a`, `x86_64`) of the three
+  Android apps has 16 KB aligned LOAD segments and lies uncompressed at a 16 KB offset of the
+  APK (checked in December 2026). Only ML Kit's 32-bit libraries use 4 KB, which does not matter:
+  16 KB pages exist on 64-bit devices only. Check again after adding a library with native code.
+
 ## Convention plugins (`build-logic/convention`)
 
 Apply these instead of raw plugins; IDs are aliased in `gradle/libs.versions.toml`:

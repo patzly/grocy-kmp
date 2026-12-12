@@ -69,6 +69,9 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   keeps decoded pictures by file name in an LRU cache of 64 MB for the whole app, so a screen
   opened again shows them in its first frame (Grocy gives every upload a new name, a name never
   shows an old picture), and decodes new ones off the main thread where there is another one.
+  On Android the phone apps empty it once no screen is visible (`onTrimMemory` from
+  `TRIM_MEMORY_UI_HIDDEN` on, `trimAppMemory` in `apps:shared`), so the app holds no cached
+  bitmaps in the background, where Play limits them (200 MB, 400 MB cached).
 - `KeepScreenOn(enabled)` (`core:ui`): the window's `keepScreenOn` on Android, a screen wake lock
   in browsers that offer one (requested again whenever the page becomes visible).
 - Font is Google Sans Flex from Compose Resources. On web fonts load async;

@@ -4,6 +4,7 @@ import android.app.Application
 import com.patrickzedler.grocy.apps.shared.AndroidPlatformDependencies
 import com.patrickzedler.grocy.apps.shared.AppGraph
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
+import com.patrickzedler.grocy.apps.shared.trimAppMemory
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.restore.credentials.AesGcmLoginBackupCrypto
 import com.patrickzedler.grocy.core.restore.credentials.CredentialManagerRestoreKey
@@ -68,5 +69,10 @@ class PlayApplication : Application(), AppGraphOwner, LoginBackupOwner {
         ).start()
         // Zero tap: a new device restored from a backup of this one is logged in too
         loginBackup.start(publisherScope)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        trimAppMemory(level)
     }
 }

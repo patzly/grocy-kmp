@@ -63,7 +63,8 @@ tasks need.
   the phone and offline check offs.
 - `docs/features/settings.md`: settings categories, Grocy settings, server, appearance, language.
 - `docs/features/deep-links.md`: `grocy://` links and NFC tags, their pages and parameters.
-- `docs/architecture/build.md`: build logic, yarn.lock, convention plugins, adding a feature.
+- `docs/architecture/build.md`: build logic, yarn.lock, R8 and Play's DEX and 16 KB
+  requirements, convention plugins, adding a feature.
 - `docs/architecture/web-navigation.md`: browser history, entry decorators, navigationevent.
 - `docs/architecture/network.md`: HTTP client, error mapping, API key placement, Home Assistant
   ingress, proxy and Tor, the local network permission.

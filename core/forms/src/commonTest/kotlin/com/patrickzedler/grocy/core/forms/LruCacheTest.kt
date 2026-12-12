@@ -49,4 +49,25 @@ class LruCacheTest {
         assertNull(cache["b"])
         assertEquals("1234", cache["a"])
     }
+
+    @Test
+    fun clearingDropsAllValues() {
+        cache.put("a", "1234")
+        cache.put("b", "1234")
+
+        cache.clear()
+
+        assertNull(cache["a"])
+        assertNull(cache["b"])
+    }
+
+    @Test
+    fun aClearedCacheHasItsFullSizeAgain() {
+        cache.put("a", "1234")
+        cache.clear()
+
+        cache.put("b", "1234567890")
+
+        assertEquals("1234567890", cache["b"])
+    }
 }
