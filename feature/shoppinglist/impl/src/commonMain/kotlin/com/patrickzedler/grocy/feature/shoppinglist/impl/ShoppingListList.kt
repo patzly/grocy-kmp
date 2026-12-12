@@ -78,6 +78,8 @@ internal data class ShoppingListRow(
     val barcodes: List<String>,
     /** Caption and value of the userfields Grocy shows as columns, the item's and product's. */
     val userfields: List<Pair<String, String>>,
+    /** A text per column of [ShoppingListContent.printColumns], empty without a value. */
+    val printedUserfields: List<String> = emptyList(),
     /** The texts of [userfields] by the userfield's name, what a userfield column sorts by. */
     val userfieldTexts: Map<String, String> = emptyMap(),
     /** Null for items without product, which cannot be added to the stock. */
@@ -113,6 +115,11 @@ internal data class ShoppingListContent(
     val totalValue: Double,
     /** Every row of the list by name, unfiltered, what Grocy prints. */
     val allRows: List<ShoppingListRow> = emptyList(),
+    /**
+     * The captions of the userfield columns Grocy prints: the item's, the product's and the
+     * product group's shown as table columns.
+     */
+    val printColumns: List<String> = emptyList(),
 )
 
 /** The fields the server's features allow, in Grocy's order. */
@@ -223,6 +230,7 @@ internal fun buildShoppingList(
             item.productId?.let { context.lastPrice(it) }?.let { it * item.amount } ?: 0.0
         },
         allRows = rows,
+        printColumns = context.printFields.map { it.caption },
     )
 }
 
@@ -254,6 +262,29 @@ private class RowContext(
     private val productFields = data.userfields.filter {
         it.entity == MasterDataRepository.PRODUCTS && it.showAsColumnInTables
     }
+    private val productGroupFields = data.userfields.filter {
+        it.entity == MasterDataRepository.PRODUCT_GROUPS && it.showAsColumnInTables
+    }
+
+    /** Grocy's printed userfield columns that print as text, files and pictures left out. */
+    val printFields: List<Userfield> = sortableUserfieldColumns(
+        itemFields + productFields + productGroupFields,
+    )
+
+    private fun printedUserfields(
+        item: ShoppingListItem,
+        product: Product?,
+    ): List<String> {
+        val group = product?.productGroupId?.let { groups[it] }
+        return printFields.map { field ->
+            val values = when (field.entity) {
+                MasterDataRepository.SHOPPING_LIST -> item.userfields
+                MasterDataRepository.PRODUCTS -> product?.userfields.orEmpty()
+                else -> group?.userfields.orEmpty()
+            }
+            userfieldText(field, values[field.name]).orEmpty()
+        }
+    }
 
     /** The last price per stock unit of the product, null without price tracking. */
     fun lastPrice(productId: Int): Double? =
@@ -278,6 +309,7 @@ private class RowContext(
                 barcodes = emptyList(),
                 userfields = userfields(itemFields, item.userfields),
                 userfieldTexts = userfieldTexts(itemFields, item.userfields),
+                printedUserfields = printedUserfields(item, null),
                 purchase = null,
             )
         }
@@ -311,6 +343,7 @@ private class RowContext(
             // The item's value wins over the product's of the same name
             userfieldTexts = userfieldTexts(productFields, product.userfields) +
                 userfieldTexts(itemFields, item.userfields),
+            printedUserfields = printedUserfields(item, product),
             purchase = ShoppingListPurchase(item.id, product.id, item.amount, item.quId)
                 .takeIf { config.stock },
         )

@@ -136,7 +136,14 @@ private fun rememberShoppingListPrint(
                 ungrouped = ungrouped,
                 notes = notes,
             )
-            val body = shoppingListPrintBody(listName, state.allRows, state.notes, layout, texts)
+            val body = shoppingListPrintBody(
+                listName = listName,
+                rows = state.allRows,
+                notes = state.notes,
+                layout = layout,
+                texts = texts,
+                userfieldColumns = state.printColumns,
+            )
             printer.printHtml(listName, printPage(listName, language, body))
         }
     }

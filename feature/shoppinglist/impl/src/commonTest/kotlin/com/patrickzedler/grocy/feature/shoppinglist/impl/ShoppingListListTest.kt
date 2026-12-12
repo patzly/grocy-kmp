@@ -395,4 +395,43 @@ class ShoppingListListTest {
 
         assertEquals(listOf(itemBrand), sortable)
     }
+
+    @Test
+    fun theItemsProductsAndProductGroupsUserfieldsArePrintedAsColumns() {
+        val shelf = Userfield(
+            id = 3,
+            entity = MasterDataRepository.PRODUCT_GROUPS,
+            name = "shelf",
+            caption = "Shelf",
+            type = UserfieldType.TEXT_SINGLE_LINE,
+            showAsColumnInTables = true,
+        )
+        val picture = shelf.copy(id = 4, name = "photo", type = UserfieldType.IMAGE)
+        val withGroupFields = data.copy(
+            productGroups = listOf(
+                ProductGroup(1, "Dairy", userfields = mapOf("shelf" to "A3")),
+                ProductGroup(2, "Fruit"),
+            ),
+            userfields = data.userfields + shelf + picture,
+        )
+
+        val list = buildShoppingList(
+            data = withGroupFields,
+            listId = 1,
+            status = null,
+            query = "",
+            grouping = ShoppingListGrouping.NONE,
+            config = ServerConfig(),
+            settings = UserSettings(),
+            decimalSeparator = '.',
+            language = "en",
+        )
+
+        // Pictures do not print as text
+        assertEquals(listOf("Brand", "Shelf"), list.printColumns)
+        val milk = list.allRows.first { it.title == "Milk" }
+        val batteries = list.allRows.first { it.title == "Batteries" }
+        assertEquals(listOf("Acme", "A3"), milk.printedUserfields)
+        assertEquals(listOf("", ""), batteries.printedUserfields)
+    }
 }

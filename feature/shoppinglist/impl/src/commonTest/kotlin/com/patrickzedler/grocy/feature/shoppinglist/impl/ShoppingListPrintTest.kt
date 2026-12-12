@@ -143,4 +143,41 @@ class ShoppingListPrintTest {
         assertTrue("&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;" in body)
         assertTrue("&quot;x&quot;" in body)
     }
+
+    @Test
+    fun theTableHasAColumnPerPrintedUserfield() {
+        val withBrand = listOf(
+            row(1, "Bread", "1 Piece").copy(printedUserfields = listOf("Baker & Co", "")),
+        )
+
+        val body = shoppingListPrintBody(
+            listName = "Shopping list",
+            rows = withBrand,
+            notes = "",
+            layout = table,
+            texts = texts,
+            userfieldColumns = listOf("Brand", "Shelf"),
+        )
+
+        assertTrue("<th>Amount</th><th>Brand</th><th>Shelf</th>" in body)
+        assertTrue("<td>1 Piece</td><td>Baker &amp; Co</td><td></td>" in body)
+        // The group title spans the userfield columns too
+        assertTrue("<th colspan=\"4\">Ungrouped</th>" in body)
+    }
+
+    @Test
+    fun theListLayoutLeavesTheUserfieldsOut() {
+        val withBrand = listOf(row(1, "Bread", "1 Piece").copy(printedUserfields = listOf("Acme")))
+
+        val body = shoppingListPrintBody(
+            listName = "Shopping list",
+            rows = withBrand,
+            notes = "",
+            layout = table.copy(asList = true),
+            texts = texts,
+            userfieldColumns = listOf("Brand"),
+        )
+
+        assertFalse("Acme" in body)
+    }
 }

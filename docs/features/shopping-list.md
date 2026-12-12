@@ -36,12 +36,13 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   below min. stock amount, overdue/expired ones, "Add all list items to stock") and Print.
 - Print opens Grocy's print options (show header, group by product group, layout type table or
   list), saved as Grocy's user settings `shopping_list_print_show_header`,
-  `shopping_list_print_group_by_product_group` and `shopping_list_print_layout_type`. "Print"
-  builds the page of Grocy's print view (`shoppingListPrintBody`: header with the list's name
-  and the time of printing, every item of the list whatever the filter, `allRows`, then the
-  notes) for `rememberDocumentPrinter`; grouping applies to the table only, like Grocy. "Thermal
-  printer" (only with `ServerConfig.thermalPrinter`) lets the server print. Grocy's userfield
-  columns stay on the screen.
+  `shopping_list_print_group_by_product_group` and `shopping_list_print_layout_type`. "Print" builds
+  the page of Grocy's print view (`shoppingListPrintBody`: header with the list's name and the time
+  of printing, every item of the list whatever the filter, `allRows`, then the notes) for
+  `rememberDocumentPrinter`; grouping applies to the table only, like Grocy. The table has Grocy's
+  userfield columns after the amount: the item's, the product's and the product group's shown as
+  table columns, files and pictures left out (`printColumns`, `ShoppingListRow.printedUserfields`).
+  "Thermal printer" (only with `ServerConfig.thermalPrinter`) lets the server print.
 - Left out on purpose: the month calendar of `shopping_list_show_calendar` (a plain date picker
   without data beside the table) and collapsing groups (only the shopping mode collapses them).
 - "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`

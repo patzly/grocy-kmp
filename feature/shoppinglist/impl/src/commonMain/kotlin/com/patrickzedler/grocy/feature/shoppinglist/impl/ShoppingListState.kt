@@ -74,6 +74,8 @@ internal data class ShoppingListUiState(
     val hasData: Boolean,
     /** Every item of the list by name, unfiltered, what Grocy prints. */
     val allRows: List<ShoppingListRow> = emptyList(),
+    /** The captions of the printed userfield columns, [ShoppingListRow.printedUserfields]. */
+    val printColumns: List<String> = emptyList(),
 ) {
     val isEmpty: Boolean
         get() = groups.isEmpty()
@@ -198,6 +200,7 @@ internal fun shoppingListState(
             syncStates = lists.syncStates,
             hasData = lists.lists.isNotEmpty() || data.items.isNotEmpty(),
             allRows = content.allRows,
+            printColumns = content.printColumns,
         )
     }.flowOn(computeDispatcher)
 }
