@@ -7,6 +7,9 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,10 +33,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -44,7 +51,10 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.center
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toOffset
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -85,8 +95,10 @@ import com.patrickzedler.grocy.core.resources.shopping_mode_auto_sync
 import com.patrickzedler.grocy.core.resources.shopping_mode_settings
 import com.patrickzedler.grocy.core.resources.stock_overview_total_value
 import com.patrickzedler.grocy.core.ui.KeepScreenOn
-import com.patrickzedler.grocy.core.ui.ShowWhenLocked
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
+import com.patrickzedler.grocy.core.ui.ShowWhenLocked
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -317,7 +329,9 @@ private const val GROUP_FADE_MILLIS = 150
 
 /**
  * The title of a group of the shopping mode with an arrow at its end that collapses the group
- * or expands it again; the arrow turns with it. The same space above and below it.
+ * or expands it again; the arrow turns with it. The same space above and below it. A tap
+ * anywhere on the title works like the arrow, whose ripple shows it; screen readers and the
+ * keyboard reach the arrow itself.
  */
 @Composable
 private fun ShoppingModeGroupTitle(
@@ -332,9 +346,28 @@ private fun ShoppingModeGroupTitle(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
     )
+    val toggle by rememberUpdatedState {
+        haptic.confirm()
+        onToggle()
+    }
+    val buttonInteractions = remember { MutableInteractionSource() }
+    var buttonSize by remember { mutableStateOf(IntSize.Zero) }
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .clickCursor()
+            .pointerInput(buttonInteractions) {
+                detectTapGestures(
+                    onPress = {
+                        showPress(
+                            interactions = buttonInteractions,
+                            center = { buttonSize.center.toOffset() },
+                            awaitRelease = { tryAwaitRelease() },
+                        )
+                    },
+                    onTap = { toggle() },
+                )
+            }
             .padding(
                 // Below the chips the filter gap is room enough
                 top = if (isFirst) 0.dp else GroupTitleVerticalPadding,
@@ -351,12 +384,12 @@ private fun ShoppingModeGroupTitle(
                 .semantics { heading() },
         )
         IconButton(
-            onClick = {
-                haptic.confirm()
-                onToggle()
-            },
-            modifier = smallIconButtonSize(IconButtonWidthOption.Narrow).clickCursor(),
+            onClick = toggle,
+            modifier = smallIconButtonSize(IconButtonWidthOption.Narrow)
+                .clickCursor()
+                .onSizeChanged { buttonSize = it },
             shapes = IconButtonDefaults.shapes(),
+            interactionSource = buttonInteractions,
         ) {
             Icon(
                 painter = painterResource(Res.drawable.ic_rounded_expand_more),
@@ -368,6 +401,37 @@ private fun ShoppingModeGroupTitle(
         }
     }
 }
+
+/**
+ * Shows a press elsewhere as a press of the button with [interactions] at [center], like a
+ * clickable does: only after a short delay, so scrolling over it shows none, but always for a
+ * tap released before. [awaitRelease] is true for a release, false for a cancelled gesture.
+ */
+internal suspend fun showPress(
+    interactions: MutableInteractionSource,
+    center: () -> Offset,
+    awaitRelease: suspend () -> Boolean,
+): Unit = coroutineScope {
+    val shown = async {
+        delay(TAP_INDICATION_DELAY_MILLIS)
+        PressInteraction.Press(center()).also { interactions.emit(it) }
+    }
+    val released = awaitRelease()
+    val press = if (shown.isCompleted) {
+        shown.await()
+    } else {
+        shown.cancel()
+        if (released) PressInteraction.Press(center()).also { interactions.emit(it) } else null
+    }
+    if (press != null) {
+        interactions.emit(
+            if (released) PressInteraction.Release(press) else PressInteraction.Cancel(press),
+        )
+    }
+}
+
+// The tap timeout after which a clickable in a scrolling list shows its press
+private const val TAP_INDICATION_DELAY_MILLIS = 100L
 
 /**
  * A row of the shopping mode: the checkbox shows whether the item is done, a tap anywhere checks

@@ -104,7 +104,9 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   the same space above and below and a narrow icon button with an arrow at its end
   (`ic_rounded_expand_more`, turned up while expanded; "Collapse"/"Expand") that collapses the
   group: its rows leave the list (`ShoppingModeViewModel.collapsedGroups`, kept until the
-  shopping mode closes). Like the help dialog's answers nothing is cut off: expanding makes room
+  shopping mode closes). A tap anywhere on the title works like the arrow and shows the arrow's
+  ripple (`showPress`, delayed like a clickable's so scrolling shows none); screen readers and
+  the keyboard reach the arrow alone. Like the help dialog's answers nothing is cut off: expanding makes room
   first and fades the rows in afterwards, collapsing fades them out first and moves the items
   below up afterwards (`ItemAnimation` of `insetItem(s)`, only while a toggle runs). Pull to
   refresh; with
