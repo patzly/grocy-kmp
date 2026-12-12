@@ -4,6 +4,7 @@ import com.patrickzedler.grocy.core.wear.WearSection
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.serialization.json.Json
 
 class WearRoutesTest {
 
@@ -41,5 +42,22 @@ class WearRoutesTest {
 
         assertEquals(target, wearWidgetTargetOf(WearSection.DUE_PRODUCTS.name, 7))
         assertEquals(null, wearWidgetTargetOf("REMOVED_AREA", 7))
+    }
+
+    @Test
+    fun theListsNameStaysTheTitleAcrossTheEndOfTheProcess() {
+        val route = ChoreRoute(3, "Mow the lawn")
+
+        val restored = Json.decodeFromString<ChoreRoute>(Json.encodeToString(route))
+
+        assertEquals("Mow the lawn", restored.name)
+    }
+
+    @Test
+    fun aPageSavedBeforeTitlesFromTheListOpensWithoutOne() {
+        val restored = Json.decodeFromString<MealEntryRoute>("""{"id":5}""")
+
+        assertEquals(MealEntryRoute(5), restored)
+        assertEquals(null, restored.name)
     }
 }

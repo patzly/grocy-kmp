@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.apps.wear
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -149,7 +148,7 @@ internal enum class WearDueKind(
 internal fun WearDueListScreen(
     kind: WearDueKind,
     viewModel: WearDueListViewModel,
-    onItemClick: (Int) -> Unit,
+    onItemClick: (id: Int, name: String) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberTransformingLazyColumnState()
@@ -217,7 +216,7 @@ internal fun WearDueListScreen(
                         item = item,
                         group = section.group,
                         today = today,
-                        onClick = { onItemClick(item.id) },
+                        onClick = { onItemClick(item.id, item.name) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem()
@@ -343,7 +342,11 @@ private fun QueuedIcon(sync: SyncState) {
  * the page is left. A confirmation follows every booking.
  */
 @Composable
-internal fun WearDueDetailScreen(kind: WearDueKind, viewModel: WearDueDetailViewModel) {
+internal fun WearDueDetailScreen(
+    kind: WearDueKind,
+    title: String?,
+    viewModel: WearDueDetailViewModel,
+) {
     val detail by viewModel.detail.collectAsStateWithLifecycle()
     val canUndo by viewModel.canUndo.collectAsStateWithLifecycle()
     val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
@@ -354,9 +357,7 @@ internal fun WearDueDetailScreen(kind: WearDueKind, viewModel: WearDueDetailView
 
     val current = detail
     if (current == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
+        DetailSkeleton(title, SkeletonEdge(kind.trackIcon, kind.track))
     } else {
         // Tracking again waits until the server has what was tracked offline
         val canTrack = current.item.queued == null && !isBusy

@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.apps.wear
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,7 +71,10 @@ import org.jetbrains.compose.resources.stringResource
  * mark completes a task or undoes it, the rest of the row opens it.
  */
 @Composable
-internal fun WearTasksScreen(viewModel: WearTasksViewModel, onTaskClick: (Int) -> Unit) {
+internal fun WearTasksScreen(
+    viewModel: WearTasksViewModel,
+    onTaskClick: (id: Int, name: String) -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberTransformingLazyColumnState()
     val spec = rememberTransformationSpec()
@@ -140,7 +142,7 @@ internal fun WearTasksScreen(viewModel: WearTasksViewModel, onTaskClick: (Int) -
                         group = section.group,
                         today = today,
                         onDoneChange = { viewModel.setDone(task.id, it) },
-                        onClick = { onTaskClick(task.id) },
+                        onClick = { onTaskClick(task.id, task.name) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem()
@@ -255,7 +257,7 @@ private fun TaskButton(
  * it is done, undoes it.
  */
 @Composable
-internal fun WearTaskScreen(viewModel: WearTaskViewModel) {
+internal fun WearTaskScreen(viewModel: WearTaskViewModel, title: String?) {
     val task by viewModel.task.collectAsStateWithLifecycle()
     val listState = rememberTransformingLazyColumnState()
     val spec = rememberTransformationSpec()
@@ -263,9 +265,7 @@ internal fun WearTaskScreen(viewModel: WearTaskViewModel) {
 
     val current = task
     if (current == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
+        DetailSkeleton(title, SkeletonEdge(Res.drawable.ic_rounded_check, Res.string.task_done))
         return
     }
     ScreenScaffold(

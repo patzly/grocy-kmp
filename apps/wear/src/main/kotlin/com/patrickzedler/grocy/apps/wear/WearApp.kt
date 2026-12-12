@@ -243,12 +243,13 @@ fun WearApp(
                         WearDueListScreen(
                             kind = WearDueKind.CHORES,
                             viewModel = viewModel { WearDueListViewModel(graph.chores) },
-                            onItemClick = { navigate(ChoreRoute(it)) },
+                            onItemClick = { id, name -> navigate(ChoreRoute(id, name)) },
                         )
                     }
                     entry<ChoreRoute> { route ->
                         WearDueDetailScreen(
                             kind = WearDueKind.CHORES,
+                            title = route.name,
                             viewModel = viewModel {
                                 WearDueDetailViewModel(graph.chores, route.id)
                             },
@@ -257,27 +258,33 @@ fun WearApp(
                     entry<TasksRoute> {
                         WearTasksScreen(
                             viewModel = viewModel { WearTasksViewModel(graph.tasks) },
-                            onTaskClick = { navigate(TaskRoute(it)) },
+                            onTaskClick = { id, name -> navigate(TaskRoute(id, name)) },
                         )
                     }
                     entry<TaskRoute> { route ->
-                        WearTaskScreen(viewModel { WearTaskViewModel(graph.tasks, route.id) })
+                        WearTaskScreen(
+                            viewModel = viewModel { WearTaskViewModel(graph.tasks, route.id) },
+                            title = route.name,
+                        )
                     }
                     entry<DueProductsRoute> {
                         WearDueProductsScreen(
                             viewModel = viewModel { WearDueProductsViewModel(graph.dueProducts) },
-                            onProductClick = { navigate(ProductRoute(it)) },
+                            onProductClick = { id, name -> navigate(ProductRoute(id, name)) },
                         )
                     }
                     entry<ProductRoute> { route ->
                         WearProductScreen(
-                            viewModel { WearProductViewModel(graph.dueProducts, route.id) },
+                            viewModel = viewModel {
+                                WearProductViewModel(graph.dueProducts, route.id)
+                            },
+                            title = route.name,
                         )
                     }
                     entry<MealPlanRoute> {
                         WearMealPlanScreen(
                             viewModel = viewModel { WearMealPlanViewModel(graph.mealPlanPages) },
-                            onEntryClick = { navigate(MealEntryRoute(it)) },
+                            onEntryClick = { id, name -> navigate(MealEntryRoute(id, name)) },
                         )
                     }
                     entry<MealEntryRoute> { route ->
@@ -285,6 +292,7 @@ fun WearApp(
                             viewModel = viewModel {
                                 WearMealEntryViewModel(graph.mealPlanPages, route.id)
                             },
+                            title = route.name,
                             onCookClick = { navigate(CookingRoute(route.id)) },
                         )
                     }
@@ -297,12 +305,13 @@ fun WearApp(
                         WearDueListScreen(
                             kind = WearDueKind.BATTERIES,
                             viewModel = viewModel { WearDueListViewModel(graph.batteries) },
-                            onItemClick = { navigate(BatteryRoute(it)) },
+                            onItemClick = { id, name -> navigate(BatteryRoute(id, name)) },
                         )
                     }
                     entry<BatteryRoute> { route ->
                         WearDueDetailScreen(
                             kind = WearDueKind.BATTERIES,
+                            title = route.name,
                             viewModel = viewModel {
                                 WearDueDetailViewModel(graph.batteries, route.id)
                             },

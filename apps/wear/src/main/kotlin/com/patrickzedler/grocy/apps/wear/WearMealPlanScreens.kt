@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -102,7 +101,10 @@ import org.jetbrains.compose.resources.stringResource
  * done ones faded with a check mark.
  */
 @Composable
-internal fun WearMealPlanScreen(viewModel: WearMealPlanViewModel, onEntryClick: (Int) -> Unit) {
+internal fun WearMealPlanScreen(
+    viewModel: WearMealPlanViewModel,
+    onEntryClick: (id: Int, name: String) -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberTransformingLazyColumnState()
     val spec = rememberTransformationSpec()
@@ -188,7 +190,7 @@ internal fun WearMealPlanScreen(viewModel: WearMealPlanViewModel, onEntryClick: 
                             entry = entry,
                             onClick = {
                                 haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-                                onEntryClick(entry.id)
+                                onEntryClick(entry.id, entry.title)
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -279,7 +281,11 @@ private const val DONE_ALPHA = 0.6f
  * amount; a note. The edge button marks it done or undone, offline too.
  */
 @Composable
-internal fun WearMealEntryScreen(viewModel: WearMealEntryViewModel, onCookClick: () -> Unit) {
+internal fun WearMealEntryScreen(
+    viewModel: WearMealEntryViewModel,
+    title: String?,
+    onCookClick: () -> Unit,
+) {
     val detail by viewModel.detail.collectAsStateWithLifecycle()
     val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
     val event by viewModel.event.collectAsStateWithLifecycle()
@@ -290,9 +296,10 @@ internal fun WearMealEntryScreen(viewModel: WearMealEntryViewModel, onCookClick:
 
     val current = detail
     if (current == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
+        DetailSkeleton(
+            title = title,
+            edge = SkeletonEdge(Res.drawable.ic_rounded_check, Res.string.meal_plan_done),
+        )
         return
     }
     val entry = current.entry
@@ -500,9 +507,7 @@ internal fun WearCookingScreen(viewModel: WearMealEntryViewModel) {
     }
 
     if (steps.isEmpty()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
+        DetailSkeleton(title = null, edge = null)
         return
     }
     HorizontalPagerScaffold(pagerState = pagerState) {

@@ -2,7 +2,6 @@ package com.patrickzedler.grocy.apps.wear
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -94,7 +93,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun WearDueProductsScreen(
     viewModel: WearDueProductsViewModel,
-    onProductClick: (Int) -> Unit,
+    onProductClick: (id: Int, name: String) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberTransformingLazyColumnState()
@@ -160,7 +159,7 @@ internal fun WearDueProductsScreen(
                         product = product,
                         group = section.group,
                         today = today,
-                        onClick = { onProductClick(product.id) },
+                        onClick = { onProductClick(product.id, product.name) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem()
@@ -219,7 +218,7 @@ private fun DueProductButton(
  * booked here until the page is left.
  */
 @Composable
-internal fun WearProductScreen(viewModel: WearProductViewModel) {
+internal fun WearProductScreen(viewModel: WearProductViewModel, title: String?) {
     val detail by viewModel.detail.collectAsStateWithLifecycle()
     val canUndo by viewModel.canUndo.collectAsStateWithLifecycle()
     val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
@@ -232,9 +231,10 @@ internal fun WearProductScreen(viewModel: WearProductViewModel) {
 
     val current = detail
     if (current == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
+        DetailSkeleton(
+            title = title,
+            edge = SkeletonEdge(Res.drawable.ic_rounded_restaurant, Res.string.stock_consume),
+        )
         return
     }
     val consumeDescription = stringResource(Res.string.stock_overview_consume, current.quickConsume)

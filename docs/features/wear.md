@@ -37,12 +37,16 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   (`StockRepository.refreshAmounts`), the meal plan, `/batteries`. The edge button reloads.
 - Pending changes: `WearGraph` sends every queue at start and when a network comes, like the
   phone. While something waits, `WearPendingWorker` (WorkManager, unique `wear_pending`, network
-  required, exponential backoff) sends it also after the app's process ended. While something waits or was discarded a card leads to `WearPendingScreen`, the phone's
-  page on the watch (same `PendingRepository`): changes by area with their state, a tap asks
-  whether to discard (`AlertDialog`), discarded executions with why, a tap hides them, the edge
-  button sends everything.
+  required, exponential backoff) sends it also after the app's process ended. While something
+  waits or was discarded a card leads to `WearPendingScreen`, the phone's page on the watch
+  (same `PendingRepository`): changes by area with their state, a tap asks whether to discard
+  (`AlertDialog`), discarded executions with why, a tap hides them, the edge button sends
+  everything.
 - Navigation 3 with typed `@Serializable` routes (`WearRoutes.kt`) and Wear's
   `rememberSwipeDismissableSceneStrategy`; a logout from the phone leaves only the start page.
+  The routes of items carry the list's name, so a detail page shows its title at once;
+  until its data is there `DetailSkeleton` shows shimmering placeholders (Wear's
+  `placeholderShimmer`) and its main edge button switched off, never a full screen spinner.
 - `WearStatusColors` (in `GrocyWearTheme`): the phone's status colors, overdue/expired red, due
   today blue, due soon yellow, harmonized with the theme's primary in the tones of Material's dark
   roles (`statusColorOf` with MaterialKolor, like `core:design`); containers for rows, `color`
@@ -104,8 +108,8 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   `canConsumeAll`: tare weight handling and "disable open" leave them out). The edge button
   consumes the quick consume amount, a `ButtonGroup` opens (quick open amount) or consumes it as
   spoiled (on watches narrower than 200 dp or with text above 115 % one below the other with
-  labels of two lines, `quickButtonsSideBySide`), "Consume all" asks first in an `AlertDialog`. Amounts are named in the consume unit,
-  booked in the stock unit.
+  labels of two lines, `quickButtonsSideBySide`), "Consume all" asks first in an
+  `AlertDialog`. Amounts are named in the consume unit, booked in the stock unit.
 - Online only; afterwards only the amounts are downloaded again (`amountsOnly`), a product
   consumed completely leaves the list. "Undo" takes back the last booking of the page through its
   transaction until the page is left. Success and failure (offline, rejected) confirm like the
@@ -221,10 +225,10 @@ counts, no items), `LARGE` (name with icon, counts, the items that fit, one at 1
 dp) and `FULL_SCREEN` (the full screen container, the system shows the name above it, so only counts
 and up to three items). The background of a card is `surfaceContainerLow` of
 `dynamicRemoteColorScheme` with `GrocyColorScheme` as fallback, full screen it is black like every
-Wear OS screen (`widgetBackgroundIsBlack`); text asks the system font for full roundness (`RoundedText`),
-widgets cannot load fonts. A tap of the card opens the area, of an item its page with the area below
-it (`openIntent`: a `PendingIntent` per target, told apart by `Intent.setIdentifier`, extras
-`EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and passes them to `WearApp`,
+Wear OS screen (`widgetBackgroundIsBlack`); text asks the system font for full roundness
+(`RoundedText`), widgets cannot load fonts. A tap of the card opens the area, of an item its page
+with the area below it (`openIntent`: a `PendingIntent` per target, told apart by
+`Intent.setIdentifier`, extras `EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and passes them to `WearApp`,
 `WearWidgetTarget.routes`). Widgets cannot draw an edge button.
 
 `ShoppingListWidget`: the cart in a ring of what is done, how many items are left, the list name

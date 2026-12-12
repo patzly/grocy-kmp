@@ -22,6 +22,7 @@ tasks.register("allTests") {
 
 dependencies {
     testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.kotlinx.serialization.json)
     implementation(projects.core.data)
     implementation(projects.core.database)
     implementation(projects.core.network)
