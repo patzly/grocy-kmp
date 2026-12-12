@@ -12,6 +12,7 @@ import com.patrickzedler.grocy.feature.equipment.api.EquipmentRoute
 import com.patrickzedler.grocy.feature.recipes.api.MealPlanRoute
 import com.patrickzedler.grocy.feature.recipes.api.RecipeRoute
 import com.patrickzedler.grocy.feature.recipes.api.RecipesRoute
+import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.NotificationSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
@@ -169,5 +170,7 @@ internal object DeepLinks {
 }
 
 /** What goes on the back stack for an opened [route]: a settings page comes with its list. */
-internal fun openedRoutesOf(route: Route): List<Route> =
-    if (route is NotificationSettingsRoute) listOf(SettingsRoute, route) else listOf(route)
+internal fun openedRoutesOf(route: Route): List<Route> = when (route) {
+    is NotificationSettingsRoute, is BackupSettingsRoute -> listOf(SettingsRoute, route)
+    else -> listOf(route)
+}

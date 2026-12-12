@@ -89,10 +89,10 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             menuActions = menuActions,
             isBesideDetail = showsDetailBesideList(),
             shownCategory = settingsCategoryOf(navigator.currentRoute),
-            isBackupShown = navigator.currentRoute == BackupSettingsRoute,
+            isBackupShown = navigator.currentRoute is BackupSettingsRoute,
             onBackClick = { navigator.goBack(from = route) },
             onCategoryClick = { category -> navigator.openDetail(category.route) },
-            onBackupClick = { navigator.openDetail(BackupSettingsRoute) },
+            onBackupClick = { navigator.openDetail(BackupSettingsRoute()) },
             resetViewModel = viewModel {
                 ResetSettingsViewModel(
                     reset = {
@@ -302,12 +302,13 @@ fun EntryProviderScope<NavKey>.settingsEntries(
         )
     }
 
-    entry<BackupSettingsRoute>(metadata = detailPaneMetadata(SettingsRoute)) {
+    entry<BackupSettingsRoute>(metadata = detailPaneMetadata(SettingsRoute)) { route ->
         BackupSettingsScreen(
             viewModel = viewModel {
                 BackupSettingsViewModel(
                     backup = SettingsBackup(dependencies.settingsStore),
                     restartRequired = { isNetworkRestartRequired(dependencies) },
+                    openedFile = route.openedFile?.let(dependencies.openedFiles::take),
                 )
             },
             menuViewModel = settingsMenuViewModel(dependencies),

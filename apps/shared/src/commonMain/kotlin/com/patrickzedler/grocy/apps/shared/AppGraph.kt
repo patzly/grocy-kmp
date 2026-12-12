@@ -32,6 +32,7 @@ import com.patrickzedler.grocy.core.data.settings.ChoresOverviewOptionsRepositor
 import com.patrickzedler.grocy.core.data.settings.ClientCertificateCheck
 import com.patrickzedler.grocy.core.data.settings.EquipmentOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.OpenedFiles
 import com.patrickzedler.grocy.core.data.settings.RecipesOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ScannerFormsRepository
 import com.patrickzedler.grocy.core.data.settings.SettingsStore
@@ -499,7 +500,12 @@ class AppGraph(
         )
     }
 
+    /** Backups another app opened with this one, until the window's backup page takes them. */
+    internal val openedFiles = OpenedFiles()
+
     internal val settingsDependencies: SettingsDependencies = object : SettingsDependencies {
+        override val openedFiles: OpenedFiles
+            get() = this@AppGraph.openedFiles
         override val pendingRepository: PendingRepository
             get() = this@AppGraph.pendingRepository
         override val startLayoutRepository: StartLayoutRepository

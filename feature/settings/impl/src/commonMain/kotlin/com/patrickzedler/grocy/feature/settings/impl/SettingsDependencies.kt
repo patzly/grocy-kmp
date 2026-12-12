@@ -12,6 +12,7 @@ import com.patrickzedler.grocy.core.data.settings.AppearanceRepository
 import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.CertificateRepository
 import com.patrickzedler.grocy.core.data.settings.NetworkSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.OpenedFiles
 import com.patrickzedler.grocy.core.data.settings.SettingsStore
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
@@ -20,6 +21,9 @@ import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 
 interface SettingsDependencies {
     val settingsStore: SettingsStore
+
+    /** Backups another app opened with this one, until their page takes them. */
+    val openedFiles: OpenedFiles
     val appearanceRepository: AppearanceRepository
     val appLanguageStore: AppLanguageStore
     val unlockRepository: UnlockRepository

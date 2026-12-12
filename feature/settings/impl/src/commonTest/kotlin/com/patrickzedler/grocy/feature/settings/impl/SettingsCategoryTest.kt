@@ -59,7 +59,7 @@ class SettingsCategoryTest {
 
     @Test
     fun backupPageMarksNoCategory() {
-        assertNull(settingsCategoryOf(BackupSettingsRoute))
+        assertNull(settingsCategoryOf(BackupSettingsRoute()))
     }
 
     @Test

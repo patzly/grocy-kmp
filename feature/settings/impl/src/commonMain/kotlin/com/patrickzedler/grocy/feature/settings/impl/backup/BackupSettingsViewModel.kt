@@ -25,6 +25,8 @@ internal class BackupFile(val name: String, val text: String)
 internal class BackupSettingsViewModel(
     private val backup: SettingsBackup,
     private val restartRequired: () -> Boolean,
+    /** A backup another app opened with this one, asked about at once like a chosen one. */
+    openedFile: ByteArray? = null,
     private val today: () -> Long = ::todayEpochDay,
 ) : ViewModel() {
 
@@ -41,9 +43,16 @@ internal class BackupSettingsViewModel(
     var message by mutableStateOf<BackupMessage?>(null)
         private set
 
+    init {
+        openedFile?.let(::onPicked)
+    }
+
     /** The file of the current settings, named after today. */
     suspend fun backupFile(): BackupFile =
-        BackupFile(name = "grocy-settings-${isoDateOf(today())}.json", text = backup.export())
+        BackupFile(
+            name = "grocy-settings-${isoDateOf(today())}.${SettingsBackup.EXTENSION}",
+            text = backup.export(),
+        )
 
     fun onSaved(success: Boolean) {
         message = if (success) BackupMessage.SAVED else BackupMessage.SAVE_FAILED

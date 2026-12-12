@@ -305,8 +305,11 @@ class SettingsBackup(private val store: SettingsStore) {
     }
 
     companion object {
-        /** The type of a backup file. */
-        const val MIME_TYPE = "application/json"
+        /** The type of a backup file, the app's own so that opening one restores it. */
+        const val MIME_TYPE = "application/vnd.grocy-kmp.settings+json"
+
+        /** The extension of a backup file. */
+        const val EXTENSION = "grocysettings"
 
         private const val FORMAT = "grocy-kmp-settings"
         private const val VERSION = 1

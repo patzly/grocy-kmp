@@ -25,8 +25,12 @@ import androidx.lifecycle.lifecycleScope
 import com.patrickzedler.grocy.apps.shared.widget.WIDGET_LINK_EXTRA
 import com.patrickzedler.grocy.core.data.auth.AuthState
 import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
+import com.patrickzedler.grocy.core.ui.readFile
+import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -106,6 +110,7 @@ class MainActivity : ComponentActivity() {
 
     private fun openPageOf(intent: Intent) {
         openHandedOverPage(intent)
+        openBackupOf(intent)
         requests.openPageOf(
             action = intent.action,
             dataString = intent.dataString,
@@ -144,6 +149,17 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Before Android 13 a new language only applies to activities created afterwards. */
+    /** A settings backup tapped in a file manager asks to restore it, like a chosen one. */
+    private fun openBackupOf(intent: Intent) {
+        val uri = intent.data?.takeIf { opensFile(intent.action, it.scheme) } ?: return
+        val graph = (application as AppGraphOwner).graph
+        lifecycleScope.launch {
+            val file = withContext(Dispatchers.IO) { readFile(this@MainActivity, uri) }
+                ?: return@launch
+            requests.openRoute(BackupSettingsRoute(graph.openedFiles.put(file.bytes)))
+        }
+    }
+
     private fun recreateOnLanguageChange(graph: AppGraph) {
         lifecycleScope.launch {
             graph.appLanguageStore.language.collect { tag ->

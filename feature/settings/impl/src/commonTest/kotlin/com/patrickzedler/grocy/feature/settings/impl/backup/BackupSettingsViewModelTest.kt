@@ -51,8 +51,33 @@ class BackupSettingsViewModelTest {
 
         val file = viewModel.backupFile()
 
-        assertEquals("grocy-settings-2026-12-06.json", file.name)
+        assertEquals("grocy-settings-2026-12-06.grocysettings", file.name)
         assertTrue("DARK" in file.text)
+    }
+
+    @Test
+    fun backupOpenedByAnotherAppAsksAtOnce() = runTest {
+        val opened = backupOf(AppearanceSettings(theme = AppTheme.LIGHT))
+
+        val viewModel = BackupSettingsViewModel(
+            backup = SettingsBackup(store),
+            restartRequired = { restartRequired },
+            openedFile = opened,
+        )
+
+        assertNotNull(viewModel.pendingRestore)
+    }
+
+    @Test
+    fun openedFileThatIsNoBackupSaysSo() {
+        val viewModel = BackupSettingsViewModel(
+            backup = SettingsBackup(store),
+            restartRequired = { restartRequired },
+            openedFile = "not a backup".encodeToByteArray(),
+        )
+
+        assertNull(viewModel.pendingRestore)
+        assertEquals(BackupMessage.INVALID, viewModel.message)
     }
 
     @Test

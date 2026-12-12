@@ -17,7 +17,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-actual fun rememberFilePicker(mimeType: String, onPicked: (PickedFile) -> Unit): () -> Unit {
+actual fun rememberFilePicker(
+    mimeType: String,
+    extension: String?,
+    onPicked: (PickedFile) -> Unit,
+): () -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val currentOnPicked by rememberUpdatedState(onPicked)
@@ -30,10 +34,13 @@ actual fun rememberFilePicker(mimeType: String, onPicked: (PickedFile) -> Unit):
             }
         }
     }
-    return remember(launcher, mimeType) { { launcher.launch(arrayOf(mimeType)) } }
+    // Providers report a file of an unknown extension as bytes of no particular type
+    val types = if (extension != null) arrayOf(mimeType, UNKNOWN_TYPE) else arrayOf(mimeType)
+    return remember(launcher, mimeType, extension) { { launcher.launch(types) } }
 }
 
-internal fun readFile(context: Context, uri: Uri): PickedFile? = try {
+/** The file behind [uri] with its name, null when it cannot be read. */
+fun readFile(context: Context, uri: Uri): PickedFile? = try {
     val resolver = context.contentResolver
     val bytes = resolver.openInputStream(uri)?.use { it.readBytes() }
     val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
@@ -46,3 +53,5 @@ internal fun readFile(context: Context, uri: Uri): PickedFile? = try {
 }
 
 private const val DEFAULT_NAME = "file"
+
+private const val UNKNOWN_TYPE = "application/octet-stream"

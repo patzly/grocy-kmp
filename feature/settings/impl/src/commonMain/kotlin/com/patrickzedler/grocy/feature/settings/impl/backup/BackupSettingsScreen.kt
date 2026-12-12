@@ -86,13 +86,18 @@ internal fun BackupSettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val save = rememberFileSaver(mimeType = SettingsBackup.MIME_TYPE, onSaved = viewModel::onSaved)
     val onPicked = { file: PickedFile -> viewModel.onPicked(file.bytes) }
-    val pick = rememberFilePicker(mimeType = SettingsBackup.MIME_TYPE, onPicked = onPicked)
+    val pick = rememberFilePicker(
+        mimeType = SettingsBackup.MIME_TYPE,
+        extension = SettingsBackup.EXTENSION,
+        onPicked = onPicked,
+    )
     val dropState = rememberDropTargetState()
     val dropMessage = dropState.message(Res.string.drop_backup_here)
     // A backup file dragged from the desktop or another app asks like a chosen one
     val restoreModifier = Modifier
         .dropHighlight(dropState, SegmentedListDefaults.contentShape(index = 1, count = 2))
-        .fileDropTarget(SettingsBackup.MIME_TYPE, dropState, onPicked)
+        // Any file: systems and browsers do not know the backup's type; its content tells
+        .fileDropTarget(ANY_FILE, dropState, onPicked)
 
     viewModel.pendingRestore?.let {
         QuestionDialog(
@@ -238,3 +243,5 @@ private fun BackupSettingsPreview() {
         }
     }
 }
+
+private const val ANY_FILE = "*/*"

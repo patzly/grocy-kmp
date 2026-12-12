@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.apps.shared
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.os.Build
+import com.patrickzedler.grocy.core.data.settings.SettingsBackup
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.feature.recipes.api.RecipeFormRoute
 import com.patrickzedler.grocy.feature.recipes.api.RecipeRoute
@@ -110,6 +111,30 @@ class AppWindowsTest {
         requests.open(action = Intent.ACTION_MAIN, notification = kind)
 
         assertEquals(kind, requests.openedNotification.value)
+    }
+
+    @Test
+    fun aViewedContentUriIsAnOpenedFile() {
+        assertTrue(opensFile(Intent.ACTION_VIEW, "content"))
+    }
+
+    @Test
+    fun linksAndOtherActionsAreNoOpenedFile() {
+        assertFalse(opensFile(Intent.ACTION_VIEW, "grocy"))
+        assertFalse(opensFile(Intent.ACTION_VIEW, "file"))
+        assertFalse(opensFile(Intent.ACTION_SEND, "content"))
+        assertFalse(opensFile(Intent.ACTION_VIEW, null))
+    }
+
+    @Test
+    fun backupsOpenByTheirTypeAndExtension() {
+        val types = elementsOf("src/androidMain/AndroidManifest.xml", "data")
+            .map { it.getAttributeNS(ANDROID, "mimeType") }
+        val patterns = elementsOf("src/androidMain/AndroidManifest.xml", "data")
+            .map { it.getAttributeNS(ANDROID, "pathPattern") }
+
+        assertTrue(SettingsBackup.MIME_TYPE in types)
+        assertTrue(patterns.any { it.endsWith(".${SettingsBackup.EXTENSION}") })
     }
 
     @Test

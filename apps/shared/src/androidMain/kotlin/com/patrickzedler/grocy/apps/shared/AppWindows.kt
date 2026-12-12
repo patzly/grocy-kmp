@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared
 
+import android.content.ContentResolver
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.os.Build
@@ -59,3 +60,10 @@ internal fun WindowRequests.openPageOf(
     }
     notification?.let(::openNotification)
 }
+
+/**
+ * Whether an intent hands over a file to open, a settings backup by the manifest's filter: only
+ * a content URI, which comes with read permission; `grocy://` links open a page instead.
+ */
+internal fun opensFile(action: String?, scheme: String?): Boolean =
+    action == Intent.ACTION_VIEW && scheme == ContentResolver.SCHEME_CONTENT

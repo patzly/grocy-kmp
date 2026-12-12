@@ -7,11 +7,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import kotlin.io.encoding.Base64
 
 @Composable
-actual fun rememberFilePicker(mimeType: String, onPicked: (PickedFile) -> Unit): () -> Unit {
+actual fun rememberFilePicker(
+    mimeType: String,
+    extension: String?,
+    onPicked: (PickedFile) -> Unit,
+): () -> Unit {
     val currentOnPicked by rememberUpdatedState(onPicked)
-    return remember(mimeType) {
+    val accept = listOfNotNull(mimeType, extension?.let { ".$it" }).joinToString(",")
+    return remember(accept) {
         {
-            pickFile(mimeType) { name, base64 ->
+            pickFile(accept) { name, base64 ->
                 currentOnPicked(PickedFile(Base64.decode(base64), name))
             }
         }

@@ -86,6 +86,26 @@
         <category android:name="android.intent.category.DEFAULT" />
         <data android:scheme="grocy" />
       </intent-filter>
+      <!--
+          A settings backup tapped in a file manager asks to restore it (MainActivity,
+          openBackupOf): by the app's own type, and by its extension for providers that report
+          the type of unknown files as bytes; the content decides whether it is a backup
+      -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="content" />
+        <data android:mimeType="application/vnd.grocy-kmp.settings+json" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="content" />
+        <data android:host="*" />
+        <data android:mimeType="application/octet-stream" />
+        <data android:pathPattern=".*\\.grocysettings" />
+        <data android:pathPattern=".*\\..*\\.grocysettings" />
+      </intent-filter>
       <!-- The items of Android's app info that lead to the settings and notification settings -->
       <intent-filter>
         <action android:name="android.intent.action.APPLICATION_PREFERENCES" />

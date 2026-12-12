@@ -91,10 +91,13 @@ data object ScannerSettingsRoute : DetailRoute
 @SerialName("settings/notifications")
 data object NotificationSettingsRoute : DetailRoute
 
-/** Saving the settings of the device to a file and restoring them from one. */
+/**
+ * Saving the settings of the device to a file and restoring them from one; [openedFile] is the
+ * number of a backup another app opened with this one (`OpenedFiles`), which it asks to restore.
+ */
 @Serializable
 @SerialName("settings/backup")
-data object BackupSettingsRoute : DetailRoute
+data class BackupSettingsRoute(val openedFile: Long? = null) : DetailRoute
 
 /** Recent errors of the app: logcat on Android, the errors the web app recorded. */
 @Serializable
