@@ -2,22 +2,22 @@ package com.patrickzedler.grocy.apps.shared.widget
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.Preferences
 import androidx.glance.GlanceModifier
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.SizeMode
 import androidx.glance.LocalSize
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.background
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.ColumnScope
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxHeight
@@ -47,7 +47,7 @@ import com.patrickzedler.grocy.core.model.text.localeFirstDayOfWeek
  */
 internal class MonthWidget : GrocyWidget() {
 
-    override val previewSizeMode = SizeMode.Responsive(setOf(DpSize(330.dp, 330.dp)))
+    override val previewSizeMode = SizeMode.Responsive(setOf(MonthPreviewSize))
 
     @Composable
     override fun Content(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
@@ -72,7 +72,7 @@ private fun MonthContent(month: Long, data: WidgetData, colors: WidgetColors, te
     WidgetSurface(colors) {
         val message = unavailableText(data, texts, isAvailable = data.config.calendar)
         if (message != null) {
-            WidgetMessage(texts.calendar, message, colors)
+            WidgetMessage(CalendarIcon, texts.calendar, message, colors)
         } else {
             Month(month, data, colors, texts)
         }
@@ -92,14 +92,21 @@ private fun Month(month: Long, data: WidgetData, colors: WidgetColors, texts: Wi
     val size = LocalSize.current
     val cellHeight = (size.height - HeaderHeight - WeekdaysHeight).value / weeks.size - LINE_WIDTH
     val places = monthChipPlaces(cellHeight)
-    val showsIcons = size.width.value / DAYS_PER_WEEK >= ICON_CELL_WIDTH
+    val cellWidth = size.width.value / DAYS_PER_WEEK
+    val showsIcons = cellWidth >= ICON_CELL_WIDTH
+    val openMonth = openApp(WidgetLinks.calendar(CalendarView.MONTH, month))
+    // Days too small to hit each open the month as one
+    val daysAreTargets = monthDayTargets(cellWidth, cellHeight)
     Column(GlanceModifier.fillMaxSize()) {
         WidgetHeader(
+            icon = CalendarIcon,
             title = formatMonthTitle(month, data.today),
             colors = colors,
-            onTitleClick = openApp(WidgetLinks.calendar(CalendarView.MONTH, month)),
+            onTitleClick = openMonth,
             addLabel = texts.createTask.takeIf { data.config.tasks },
             onAddClick = if (data.config.tasks) openApp(WidgetLinks.newTask()) else null,
+            actions = 2,
+            keepsTitle = true,
         ) {
             HeaderIconButton(R.drawable.widget_ic_chevron_left, texts.previous, colors, step(-1))
             HeaderIconButton(R.drawable.widget_ic_chevron_right, texts.next, colors, step(1))
@@ -118,29 +125,48 @@ private fun Month(month: Long, data: WidgetData, colors: WidgetColors, texts: Wi
                 )
             }
         }
-        weeks.forEach { week ->
-            Column(GlanceModifier.fillMaxWidth().defaultWeight()) {
-                Spacer(GlanceModifier.fillMaxWidth().height(LINE_WIDTH.dp).background(colors.line))
-                Row(GlanceModifier.fillMaxSize()) {
-                    week.forEachIndexed { index, cell ->
-                        val openDay = openApp(WidgetLinks.calendar(CalendarView.DAY, cell.epochDay))
-                        Row(GlanceModifier.defaultWeight().fillMaxHeight().clickable(openDay)) {
-                            if (index > 0) {
-                                Spacer(
-                                    GlanceModifier.width(LINE_WIDTH.dp).fillMaxHeight()
-                                        .background(colors.line),
-                                )
-                            }
-                            DayCell(
-                                cell = cell,
-                                places = places,
-                                showsIcons = showsIcons,
-                                data = data,
-                                colors = colors,
-                                modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
-                            )
-                        }
+        Column(
+            GlanceModifier.fillMaxWidth().defaultWeight()
+                .then(if (daysAreTargets) GlanceModifier else GlanceModifier.clickable(openMonth)),
+        ) {
+            weeks.forEach { week ->
+                Week(week, places, showsIcons, daysAreTargets, data, colors)
+            }
+        }
+    }
+}
+
+/** A week of the month, its days each a target where [daysAreTargets]. */
+@Composable
+private fun ColumnScope.Week(
+    week: List<MonthCell>,
+    places: Int,
+    showsIcons: Boolean,
+    daysAreTargets: Boolean,
+    data: WidgetData,
+    colors: WidgetColors,
+) {
+    Column(GlanceModifier.fillMaxWidth().defaultWeight()) {
+        Spacer(GlanceModifier.fillMaxWidth().height(LINE_WIDTH.dp).background(colors.line))
+        Row(GlanceModifier.fillMaxSize()) {
+            week.forEachIndexed { index, cell ->
+                val openDay = openApp(WidgetLinks.calendar(CalendarView.DAY, cell.epochDay))
+                val day = GlanceModifier.defaultWeight().fillMaxHeight()
+                Row(if (daysAreTargets) day.clickable(openDay) else day) {
+                    if (index > 0) {
+                        Spacer(
+                            GlanceModifier.width(LINE_WIDTH.dp).fillMaxHeight()
+                                .background(colors.line),
+                        )
                     }
+                    DayCell(
+                        cell = cell,
+                        places = places,
+                        showsIcons = showsIcons,
+                        data = data,
+                        colors = colors,
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
+                    )
                 }
             }
         }

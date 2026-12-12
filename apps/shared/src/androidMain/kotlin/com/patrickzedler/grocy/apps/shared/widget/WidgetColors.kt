@@ -31,8 +31,8 @@ internal class WidgetColors(
         ColorProvider(day = role(light), night = role(dark))
 
     val background = ColorProvider(
-        day = toneOf(light.secondary, LIGHT_BACKGROUND_TONE),
-        night = toneOf(dark.secondary, DARK_BACKGROUND_TONE),
+        day = widgetBackgroundOf(light, isDark = false),
+        night = widgetBackgroundOf(dark, isDark = true),
     )
     val onBackground = of { it.onSurface }
     val onBackgroundVariant = of { it.onSurfaceVariant }
@@ -64,6 +64,10 @@ internal class EventColors(val container: ColorProvider, val content: ColorProvi
 internal fun eventColorOf(hex: String, scheme: ColorScheme, spec: ColorRoleSpec): StatusColor =
     argbOfHexColor(hex)?.let { customStatusColorOf(Color(it), scheme.primary, spec) }
         ?: StatusColor(scheme.secondary, scheme.onSecondary, scheme.secondary)
+
+/** The widgets' background in [scheme]: its secondary color at Google's tone. */
+internal fun widgetBackgroundOf(scheme: ColorScheme, isDark: Boolean): Color =
+    toneOf(scheme.secondary, if (isDark) DARK_BACKGROUND_TONE else LIGHT_BACKGROUND_TONE)
 
 private fun toneOf(color: Color, tone: Double): Color {
     val hct = color.toHct()

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared.widget
 
+import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.calendar.CalendarEventKind
@@ -292,4 +293,101 @@ class WidgetModelTest {
         assertTrue("""android:widgetFeatures="reconfigurable"""" in info)
         assertFalse("configuration_optional" in info)
     }
+
+    @Test
+    fun aWideTitleRowHasTheTitleAndThePill() {
+        assertEquals(HeaderLayout(true, HeaderAdd.Wide), headerLayoutOf(250.dp, 0, true))
+    }
+
+    @Test
+    fun aNarrowerTitleRowMakesThePlusRound() {
+        assertEquals(HeaderLayout(true, HeaderAdd.Round), headerLayoutOf(180.dp, 0, true))
+    }
+
+    @Test
+    fun theNarrowestTitleRowKeepsTheIconAndThePlus() {
+        assertEquals(HeaderLayout(false, HeaderAdd.Round), headerLayoutOf(110.dp, 0, true))
+    }
+
+    @Test
+    fun theMonthKeepsItsTitleAndDropsThePlusBesideItsButtons() {
+        assertEquals(HeaderLayout(true, HeaderAdd.Wide), headerLayoutOf(330.dp, 2, true, true))
+        assertEquals(HeaderLayout(true, HeaderAdd.None), headerLayoutOf(250.dp, 2, true, true))
+    }
+
+    @Test
+    fun theTitleAlwaysHasItsRoomBesideTheActions() {
+        listOf(110, 180, 250, 330).forEach { width ->
+            listOf(0, 2).forEach { actions ->
+                val layout = headerLayoutOf(width.dp, actions, hasAdd = true)
+                val add = when (layout.add) {
+                    HeaderAdd.Wide -> WideAddWidth
+                    HeaderAdd.Round -> TouchTarget
+                    HeaderAdd.None -> 0.dp
+                }
+                val title = width.dp - ChipMargin - HeaderIconSize - HeaderIconGap - HeaderEnd -
+                    TouchTarget * actions - add
+
+                assertTrue(!layout.showsTitle || title >= MinTitleWidth, "$width dp, $actions")
+            }
+        }
+    }
+
+    @Test
+    fun daysAreTappedOneByOneFrom48DpOn() {
+        assertTrue(monthDayTargets(48f, 48f))
+        assertFalse(monthDayTargets(47f, 60f))
+        assertFalse(monthDayTargets(60f, 47f))
+    }
+
+    @Test
+    fun everyPreviewHasTheProportionsOfTheWidgetsTargetSize() {
+        val previews = mapOf(
+            "tasks" to TasksPreviewSize,
+            "month" to MonthPreviewSize,
+            "schedule" to SchedulePreviewSize,
+            "shopping" to ShoppingPreviewSize,
+        )
+        previews.forEach { (name, size) ->
+            val info = File("src/androidMain/res/xml/widget_${name}_info.xml").readText()
+            val cells = attribute(info, "targetCellWidth").toFloat() /
+                attribute(info, "targetCellHeight").toFloat()
+
+            val ratio = size.width / size.height / cells
+            assertTrue(ratio in 0.8f..1.2f, "$name preview is $size")
+        }
+    }
+
+    @Test
+    fun widgetsHaveNoMaximumSize() {
+        listOf("tasks", "month", "schedule", "shopping").forEach { name ->
+            val info = File("src/androidMain/res/xml/widget_${name}_info.xml").readText()
+
+            assertFalse("maxResize" in info, name)
+        }
+    }
+
+    @Test
+    fun everyLanguageNamesAndDescribesTheWidgetsApart() {
+        val folders = File("src/androidMain/res").listFiles { file ->
+            file.name.startsWith("values") && File(file, "strings.xml").exists()
+        }!!
+        val widgets = listOf("tasks", "month", "schedule", "shopping")
+        folders.forEach { folder ->
+            val strings = File(folder, "strings.xml").readText()
+            val labels = widgets.map { stringOf(strings, "widget_${it}_label") }
+
+            assertEquals(widgets.size, labels.distinct().size, folder.name)
+            widgets.forEach { widget ->
+                assertTrue(stringOf(strings, "widget_${widget}_description").isNotBlank())
+            }
+        }
+    }
+
+    private fun attribute(xml: String, name: String): String =
+        Regex("""android:$name="([^"]*)"""").find(xml)!!.groupValues[1]
+
+    private fun stringOf(xml: String, name: String): String =
+        Regex("""<string name="$name">([^<]*)</string>""").find(xml)?.groupValues?.get(1)
+            ?: error("$name is missing")
 }

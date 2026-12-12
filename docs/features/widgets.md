@@ -13,7 +13,9 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   `CALENDAR_FIRST_DAY_OF_WEEK`), as many one line chips per day as fit (`monthChipPlaces`), dots for
   the rest; an icon where a day is wide enough. Previous and next step through the months
   (`MonthStepAction`, Glance's state of the widget), for the rest of the day (`shownMonthOf`). A tap
-  on a day opens the calendar's day, on the title its month.
+  on a day opens the calendar's day, on the title its month; while a day is smaller than 48 dp
+  either way (`monthDayTargets`) the days are no targets of their own and the whole grid opens
+  the month.
 - Event titles in the calendar list: from three columns (`NarrowWidth`) Grocy's whole title
   ("Product due: Milk"), narrower only the name with the icon, so the kind never takes its place;
   both wrap, a widget's list rows may differ in height.
@@ -40,6 +42,14 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   and language. `WidgetUpdates` publishes them at start when the app's version, language or
   appearance changed since (the system limits how often). Android 12 to 14 show the layouts
   `widget_preview_*` instead: the same with those names in the wallpaper's colors.
+- Title row (`WidgetHeader`): the widget's icon always (tasks `widget_ic_checklist`, calendar
+  `widget_ic_calendar_month`, shopping list `widget_ic_shopping_cart`), then the title where it
+  has room, its icon buttons (48 dp touch targets) and Google's "+" (`headerLayoutOf`): narrower
+  the pill turns into a round "+", then the title goes and its icon names the widget for screen
+  readers; the month keeps its title and drops the "+" instead, which the app offers. The icon
+  differs from Google's widgets, the project owner's choice (12.12.2026).
+- Sizes: no maximum (`maxResize*`), a bigger widget always shows more of its list or month. The
+  picker's previews have the proportions of the target cells (`*PreviewSize`).
 - Scrollbars stay the launcher's: a widget's list is the system's view, whose scrollbar no app can
   shape.
 - Without a login or the server's feature (`FEATURE_FLAG_TASKS`, `_CALENDAR`) they say so and open
@@ -57,7 +67,8 @@ switches with the device's dark theme by itself from Android 12 on, before that 
 does. The background is the secondary color at tone 95 and 20 like Google's widgets, "+" primary.
 Events use `customStatusColorOf` like the app's calendar, harmonized for light and dark
 (`eventColorOf`). Corners: the launcher's radius and `cornerRadius` from Android 12 on, tinted shape
-drawables before. Google's system fonts where the device has them (`google-sans`), else the
+drawables before. Every text color has a contrast of at least 4.5:1 on its background for every
+hue, palette style and contrast level, light and dark (`WidgetContrastTest`). Google's system fonts where the device has them (`google-sans`), else the
 system's.
 
 ## Staying current
@@ -83,6 +94,7 @@ restart):
 
 ## Testing
 
-`WidgetModelTest` (tasks, shopping list, list, month, stepping, places, samples, midnight, manifest),
-`WidgetColorsTest`, `WidgetLinksTest`, `WidgetDataRefresherTest` (refresh only on changes). How they
+`WidgetModelTest` (tasks, shopping list, list, month, stepping, places, samples, midnight, manifest,
+title row, touch targets, preview proportions, sizes, names and descriptions of every language),
+`WidgetColorsTest`, `WidgetContrastTest`, `WidgetLinksTest`, `WidgetDataRefresherTest` (refresh only on changes). How they
 look and behave on a launcher needs a device.

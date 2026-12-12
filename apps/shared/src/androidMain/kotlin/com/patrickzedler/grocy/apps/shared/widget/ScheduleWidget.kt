@@ -2,14 +2,13 @@ package com.patrickzedler.grocy.apps.shared.widget
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.SizeMode
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.itemsIndexed
 import androidx.glance.layout.Alignment
@@ -39,14 +38,14 @@ import com.patrickzedler.grocy.core.model.calendar.CalendarView
  */
 internal class ScheduleWidget : GrocyWidget() {
 
-    override val previewSizeMode = SizeMode.Responsive(setOf(DpSize(200.dp, 280.dp)))
+    override val previewSizeMode = SizeMode.Responsive(setOf(SchedulePreviewSize))
 
     @Composable
     override fun Content(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
         WidgetSurface(colors) {
             val message = unavailableText(data, texts, isAvailable = data.config.calendar)
             if (message != null) {
-                WidgetMessage(texts.calendar, message, colors)
+                WidgetMessage(CalendarIcon, texts.calendar, message, colors)
             } else {
                 Schedule(data, colors, texts)
             }
@@ -69,6 +68,7 @@ private fun Schedule(data: WidgetData, colors: WidgetColors, texts: WidgetTexts)
             when (row) {
                 is ScheduleRow.Day -> if (row.isToday) {
                     WidgetHeader(
+                        icon = CalendarIcon,
                         title = if (isNarrow) {
                             formatDayWeekday(row.epochDay)
                         } else {

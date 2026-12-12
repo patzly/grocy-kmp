@@ -1,14 +1,17 @@
 package com.patrickzedler.grocy.apps.shared.widget
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.calendar.CalendarEvent
 import com.patrickzedler.grocy.core.model.calendar.CalendarEventKind
 import com.patrickzedler.grocy.core.model.calendar.calendarMonthWeeks
-import com.patrickzedler.grocy.core.model.recipes.DAYS_PER_WEEK
-import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
+import com.patrickzedler.grocy.core.model.recipes.DAYS_PER_WEEK
+import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingItemAmounts
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
@@ -203,6 +206,10 @@ internal fun monthChipPlaces(cellHeight: Float): Int =
     ((cellHeight - MONTH_DAY_HEIGHT) / (MONTH_CHIP_HEIGHT + MONTH_CHIP_GAP)).toInt()
         .coerceIn(0, MAX_MONTH_CHIPS)
 
+/** Whether the days of a month [cellWidth] by [cellHeight] dp each are big enough to tap. */
+internal fun monthDayTargets(cellWidth: Float, cellHeight: Float): Boolean =
+    cellWidth >= TouchTarget.value && cellHeight >= TouchTarget.value
+
 /** How many of [count] events a cell with [places] shows as chips, keeping one place for dots. */
 internal fun shownMonthChips(count: Int, places: Int): Int =
     if (count <= places) count else (places - 1).coerceAtLeast(0)
@@ -219,6 +226,48 @@ internal const val MONTH_CHIP_HEIGHT = 16f
 internal const val MONTH_CHIP_GAP = 2f
 private const val MAX_MONTH_CHIPS = 4
 private const val MAX_ROWS = 100
+
+/** How a widget's "+" is drawn in its title row. */
+internal enum class HeaderAdd { Wide, Round, None }
+
+/** What a title row [headerLayoutOf] has room for. */
+internal data class HeaderLayout(val showsTitle: Boolean, val add: HeaderAdd)
+
+/**
+ * What fits in a title row [width] wide beside its icon and [actions] icon buttons: the title
+ * needs at least [MinTitleWidth]. Narrow the "+" turns round, then the title goes (its icon still
+ * names the widget), or with [keepsTitle] the "+" goes first, which the app still offers.
+ */
+internal fun headerLayoutOf(
+    width: Dp,
+    actions: Int,
+    hasAdd: Boolean,
+    keepsTitle: Boolean = false,
+): HeaderLayout {
+    val free = width - ChipMargin - HeaderIconSize - HeaderIconGap - HeaderEnd -
+        TouchTarget * actions
+    if (!hasAdd) return HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
+    return when {
+        free - WideAddWidth >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Wide)
+        free - TouchTarget >= MinTitleWidth -> HeaderLayout(true, HeaderAdd.Round)
+        keepsTitle -> HeaderLayout(free >= MinTitleWidth, HeaderAdd.None)
+        else -> HeaderLayout(false, HeaderAdd.Round)
+    }
+}
+
+// The parts of a title row: icon, the gap to the title, the end, buttons and the wide "+"
+internal val HeaderIconSize = 24.dp
+internal val HeaderIconGap = 8.dp
+internal val HeaderEnd = 4.dp
+internal val TouchTarget = 48.dp
+internal val WideAddWidth = 64.dp
+internal val MinTitleWidth = 72.dp
+
+// The sizes of the widgets in the picker, in the proportions of their target cells
+internal val TasksPreviewSize = DpSize(260.dp, 260.dp)
+internal val MonthPreviewSize = DpSize(330.dp, 330.dp)
+internal val SchedulePreviewSize = DpSize(200.dp, 280.dp)
+internal val ShoppingPreviewSize = DpSize(260.dp, 260.dp)
 
 /** The names of what the widgets show in the picker, in the app's language. */
 internal class SampleNames(

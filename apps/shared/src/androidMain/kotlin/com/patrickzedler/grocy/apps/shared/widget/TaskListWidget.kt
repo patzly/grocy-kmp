@@ -2,7 +2,6 @@ package com.patrickzedler.grocy.apps.shared.widget
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
@@ -31,14 +30,14 @@ import com.patrickzedler.grocy.apps.shared.WidgetLinks
  */
 internal class TaskListWidget : GrocyWidget() {
 
-    override val previewSizeMode = SizeMode.Responsive(setOf(DpSize(260.dp, 260.dp)))
+    override val previewSizeMode = SizeMode.Responsive(setOf(TasksPreviewSize))
 
     @Composable
     override fun Content(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
         WidgetSurface(colors) {
             val message = unavailableText(data, texts, isAvailable = data.config.tasks)
             if (message != null) {
-                WidgetMessage(texts.tasks, message, colors)
+                WidgetMessage(TasksIcon, texts.tasks, message, colors)
             } else {
                 TaskList(data, colors, texts)
             }
@@ -58,7 +57,7 @@ private fun TaskList(data: WidgetData, colors: WidgetColors, texts: WidgetTexts)
     // The title scrolls with the tasks like in Google's widget
     LazyColumn(GlanceModifier.fillMaxSize()) {
         item {
-            WidgetHeader(texts.tasks, colors, openTasks, texts.createTask, createTask)
+            WidgetHeader(TasksIcon, texts.tasks, colors, openTasks, texts.createTask, createTask)
         }
         if (tasks.isEmpty()) item { MessageTile(texts.noTasks, colors, openTasks) }
         items(tasks, itemId = { it.id.toLong() }) { task -> TaskRow(task, colors) }
@@ -99,3 +98,6 @@ private fun TaskRow(task: WidgetTask, colors: WidgetColors) {
         }
     }
 }
+
+private val TasksIcon: Int
+    get() = R.drawable.widget_ic_checklist

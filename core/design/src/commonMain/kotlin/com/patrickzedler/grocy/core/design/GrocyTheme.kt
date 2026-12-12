@@ -98,7 +98,7 @@ fun seededPrimaryColor(appearance: AppearanceSettings, isDark: Boolean): Color =
     seededColorScheme(appearance, isDark).primary
 
 /** The colors [GrocyTheme] shows for [appearance] without colors of the wallpaper. */
-internal fun seededColorScheme(appearance: AppearanceSettings, isDark: Boolean): ColorScheme =
+fun seededColorScheme(appearance: AppearanceSettings, isDark: Boolean): ColorScheme =
     dynamicColorScheme(
         seedColor = seedColorOf(appearance.hue),
         isDark = isDark,

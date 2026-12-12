@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widget_tasks_label">Görev listesi</string>
-  <string name="widget_tasks_description">Yapılacak görevleriniz, tek dokunuşla tamamlanır</string>
+  <string name="widget_tasks_description">Yapılacak görevleriniz bitiş tarihine göre, gecikenler vurgulanmış</string>
   <string name="widget_month_label">Takvim ay görünümü</string>
   <string name="widget_month_description">Her gün vadesi gelenlerle birlikte ay</string>
   <string name="widget_schedule_label">Takvim listesi</string>

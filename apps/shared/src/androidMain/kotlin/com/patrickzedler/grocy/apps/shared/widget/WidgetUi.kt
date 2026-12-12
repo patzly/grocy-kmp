@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
@@ -16,6 +17,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
 import androidx.glance.action.Action
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -29,11 +31,13 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
+import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
+import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
 import androidx.glance.text.FontFamily
@@ -41,7 +45,6 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.compose.runtime.collectAsState
 import com.patrickzedler.grocy.apps.shared.AndroidAppLanguageStore
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
 import com.patrickzedler.grocy.apps.shared.MainActivity
@@ -273,55 +276,79 @@ internal fun WidgetIcon(
     )
 }
 
-/** The title row of a widget with its "+" like Google's widgets. */
+/**
+ * The title row of a widget: its [icon] always, so it is known at every size, the title where
+ * there is room, [actions] icon buttons in [trailing] and the "+" like Google's widgets, a round
+ * one or none when narrow ([headerLayoutOf]).
+ */
 @Composable
 internal fun WidgetHeader(
+    @DrawableRes icon: Int,
     title: String,
     colors: WidgetColors,
     onTitleClick: Action,
     addLabel: String?,
     onAddClick: Action?,
-    start: Dp = WidgetInset,
+    actions: Int = 0,
+    keepsTitle: Boolean = false,
     trailing: @Composable () -> Unit = {},
 ) {
+    val hasAdd = addLabel != null && onAddClick != null
+    val layout = headerLayoutOf(LocalSize.current.width, actions, hasAdd, keepsTitle)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = GlanceModifier.fillMaxWidth().height(HeaderHeight).padding(end = 4.dp),
+        modifier = GlanceModifier.fillMaxWidth().height(HeaderHeight).padding(end = HeaderEnd),
     ) {
-        Box(
-            contentAlignment = Alignment.CenterStart,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier = GlanceModifier.defaultWeight().height(HeaderHeight)
-                .padding(start = start, end = 4.dp)
-                .clickable(onTitleClick),
-        ) {
-            Text(
-                text = title,
-                maxLines = 1,
-                style = TextStyle(
-                    color = colors.onBackground,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = TitleFont,
+                .padding(start = ChipMargin, end = 4.dp)
+                .clickable(onTitleClick)
+                // Without its title the icon names the widget for screen readers
+                .then(
+                    if (layout.showsTitle) {
+                        GlanceModifier
+                    } else {
+                        GlanceModifier.semantics { contentDescription = title }
+                    },
                 ),
-            )
+        ) {
+            WidgetIcon(icon, colors.onBackgroundVariant, HeaderIconSize)
+            if (layout.showsTitle) {
+                Spacer(GlanceModifier.width(HeaderIconGap))
+                Text(
+                    text = title,
+                    maxLines = 1,
+                    style = TextStyle(
+                        color = colors.onBackground,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = TitleFont,
+                    ),
+                )
+            }
         }
         trailing()
-        if (addLabel != null && onAddClick != null) AddButton(addLabel, colors, onAddClick)
+        if (addLabel != null && onAddClick != null && layout.add != HeaderAdd.None) {
+            AddButton(addLabel, colors, onAddClick, isWide = layout.add == HeaderAdd.Wide)
+        }
     }
 }
 
-/** Google's filled "+" of its widgets, with a touch target of 48.dp. */
+/** Google's filled "+" of its widgets, a pill or narrow a circle, with a touch target of 48.dp. */
 @Composable
-private fun AddButton(label: String, colors: WidgetColors, onClick: Action) {
+private fun AddButton(label: String, colors: WidgetColors, onClick: Action, isWide: Boolean) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = GlanceModifier.size(64.dp, 48.dp)
+        modifier = GlanceModifier.size(if (isWide) WideAddWidth else TouchTarget, TouchTarget)
             .clickable(onClick)
             .semantics { contentDescription = label },
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = GlanceModifier.size(56.dp, 36.dp).rounded(colors.primary, WidgetShape.FULL),
+            modifier = GlanceModifier
+                .then(if (isWide) GlanceModifier.size(56.dp, 36.dp) else GlanceModifier.size(40.dp))
+                .rounded(colors.primary, WidgetShape.FULL),
         ) {
             WidgetIcon(R.drawable.widget_ic_add, colors.onPrimary, 24.dp)
         }
@@ -338,7 +365,7 @@ internal fun HeaderIconButton(
 ) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = GlanceModifier.size(40.dp, 48.dp)
+        modifier = GlanceModifier.size(TouchTarget)
             .clickable(onClick)
             .semantics { contentDescription = label },
     ) {
@@ -372,10 +399,15 @@ internal fun MessageTile(text: String, colors: WidgetColors, onClick: Action) {
 
 /** A widget that cannot show its content: logged out or the server lacks the feature. */
 @Composable
-internal fun WidgetMessage(title: String, text: String, colors: WidgetColors) {
+internal fun WidgetMessage(
+    @DrawableRes icon: Int,
+    title: String,
+    text: String,
+    colors: WidgetColors,
+) {
     val open = openApp(null)
     Column(GlanceModifier.fillMaxSize()) {
-        WidgetHeader(title, colors, open, addLabel = null, onAddClick = null)
+        WidgetHeader(icon, title, colors, open, addLabel = null, onAddClick = null)
         MessageTile(text, colors, open)
     }
 }
@@ -412,3 +444,7 @@ internal val CalendarEventKind.icon: Int
         CalendarEventKind.MEAL_PLAN_NOTE -> R.drawable.widget_ic_edit_note
         CalendarEventKind.MEAL_PLAN_PRODUCT -> R.drawable.widget_ic_restaurant
     }
+
+/** The icon of the calendar's widgets in their title rows. */
+internal val CalendarIcon: Int
+    get() = R.drawable.widget_ic_calendar_month

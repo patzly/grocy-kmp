@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Drawn by Glance; updatePeriodMillis is 0 because WidgetUpdates keeps it current -->
+<!-- Drawn by Glance; updatePeriodMillis is 0 because WidgetUpdates keeps it current. No maximum
+     size: a bigger widget shows more of the list or month, never only empty space -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
   android:description="@string/widget_month_description"
   android:initialLayout="@layout/glance_default_loading_layout"

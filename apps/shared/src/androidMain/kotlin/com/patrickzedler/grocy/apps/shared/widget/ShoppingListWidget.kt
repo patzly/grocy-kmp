@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.Preferences
@@ -42,6 +41,7 @@ import androidx.glance.semantics.semantics
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.patrickzedler.grocy.apps.shared.AppGraphOwner
+import com.patrickzedler.grocy.apps.shared.R
 import com.patrickzedler.grocy.apps.shared.WidgetLinks
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -56,7 +56,7 @@ internal val ShoppingListIdKey = intPreferencesKey("shopping_list_id")
  */
 internal class ShoppingListWidget : GrocyWidget() {
 
-    override val previewSizeMode = SizeMode.Responsive(setOf(DpSize(200.dp, 260.dp)))
+    override val previewSizeMode = SizeMode.Responsive(setOf(ShoppingPreviewSize))
 
     @Composable
     override fun Content(data: WidgetData, colors: WidgetColors, texts: WidgetTexts) {
@@ -79,7 +79,7 @@ private fun Shown(data: WidgetData, listId: Int?, colors: WidgetColors, texts: W
         val message = unavailableText(data, texts, isAvailable = data.config.shoppingList)
         val list = data.shopping.lists.find { it.id == listId }
         when {
-            message != null -> WidgetMessage(texts.shoppingList, message, colors)
+            message != null -> WidgetMessage(ShoppingIcon, texts.shoppingList, message, colors)
             list != null -> ListItems(list, data, colors, texts)
             // Nothing chosen yet, the list was deleted or another account logged in
             else -> ChooseList(colors, texts)
@@ -97,7 +97,14 @@ private fun ChooseList(colors: WidgetColors, texts: WidgetTexts) {
         )
     val choose: Action = actionStartActivity(intent)
     Column(GlanceModifier.fillMaxSize()) {
-        WidgetHeader(texts.shoppingList, colors, choose, addLabel = null, onAddClick = null)
+        WidgetHeader(
+            ShoppingIcon,
+            texts.shoppingList,
+            colors,
+            choose,
+            addLabel = null,
+            onAddClick = null,
+        )
         MessageTile(texts.chooseShoppingList, colors, choose)
     }
 }
@@ -122,7 +129,7 @@ private fun ListItems(
     val add = openApp(WidgetLinks.newShoppingItem(list.id))
     // The title scrolls with the items like the task list's
     LazyColumn(GlanceModifier.fillMaxSize()) {
-        item { WidgetHeader(list.name, colors, shop, texts.addItem, add) }
+        item { WidgetHeader(ShoppingIcon, list.name, colors, shop, texts.addItem, add) }
         if (items.isEmpty()) item { MessageTile(texts.shoppingListEmpty, colors, shop) }
         items(items, itemId = { it.id.toLong() }) { item ->
             ItemRow(item, colors, texts.checkOff)
@@ -201,3 +208,6 @@ class CheckOffShoppingItemAction : ActionCallback {
 }
 
 internal val ShoppingItemIdKey = ActionParameters.Key<Int>("shopping_item_id")
+
+private val ShoppingIcon: Int
+    get() = R.drawable.widget_ic_shopping_cart
