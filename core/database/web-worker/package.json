@@ -7,6 +7,6 @@
   "type": "module",
   "main": "worker.js",
   "dependencies": {
-    "@sqlite.org/sqlite-wasm": "3.54.1-build1"
+    "@sqlite.org/sqlite-wasm": "3.55.0-build1"
   }
 }

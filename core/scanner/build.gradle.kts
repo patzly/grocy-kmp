@@ -21,7 +21,7 @@ kotlin {
             implementation(libs.zxing.core)
         }
         wasmJsMain.dependencies {
-            implementation(npm("zxing-wasm", libs.versions.npm.zxing.wasm.get()))
+            npm("zxing-wasm", libs.versions.npm.zxing.wasm.get())
             implementation(libs.kotlinx.browser)
         }
     }

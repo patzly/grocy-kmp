@@ -228,8 +228,8 @@ and up to three items). The background of a card is `surfaceContainerLow` of
 Wear OS screen (`widgetBackgroundIsBlack`); text asks the system font for full roundness
 (`RoundedText`), widgets cannot load fonts. A tap of the card opens the area, of an item its page
 with the area below it (`openIntent`: a `PendingIntent` per target, told apart by
-`Intent.setIdentifier`, extras `EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and passes them to `WearApp`,
-`WearWidgetTarget.routes`). Widgets cannot draw an edge button.
+`Intent.setIdentifier`, extras `EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and
+passes them to `WearApp`, `WearWidgetTarget.routes`). Widgets cannot draw an edge button.
 
 `ShoppingListWidget`: the cart in a ring of what is done, how many items are left, the list name
 and, outside the small card, the next items. `AreaWidget` (Chores & tasks, overdue or due today
@@ -249,10 +249,9 @@ Providers in `res/xml/widget_*.xml` (both sizes, the preferred one per widget). 
 previews `drawable-nodpi/widget_*_{small,large}_preview.png` follow Google's rectangular preview
 sizes (192 × 60 and 168 × 112 dp content) and are rendered from HTML with headless Chromium. The
 full screen picker (`androidx.wear.tiles.PREVIEW`) shows `widget_*_tile_preview.png` instead:
-400 × 400 px on black like the `FULL_SCREEN` layout (counts and up to three items, no name), in
-every language of the app (`drawable-<locale>-nodpi`, counts from the app's strings, translated
-example items; `TilePreviewTest` checks size, black corners and languages). Update them when the
-layout changes.
+400 × 400 px on black like the `FULL_SCREEN` layout (counts and up to three items, no name),
+English only like the other previews (`TilePreviewTest` checks size and black corners). Update
+them when the layout changes.
 
 ## Complications
 

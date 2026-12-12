@@ -1,7 +1,7 @@
 [versions]
 # Core build tooling
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 # Android SDK levels
 android-compileSdk = "37"
@@ -13,11 +13,11 @@ android-wear-minSdk = "30"
 
 # Multiplatform Compose and navigation
 kotlinx-browser = "0.6.1"
-# Pre-release on purpose: newest Compose and Material 3 Expressive design state
-compose-multiplatform = "1.13.0-rc01"
+# Newest of the design stack, pre-releases included: newest Compose and Material 3 Expressive
+compose-multiplatform = "1.13.0"
 kotlinx-coroutines = "1.11.0"
-# Pre-release on purpose: Material 3 Expressive, matching Compose Multiplatform 1.13.0-rc01
-compose-material3 = "1.13.0-rc01"
+# Newest Material 3 Expressive like Compose Multiplatform, pre-releases included
+compose-material3 = "1.13.0"
 # Alpha on purpose like Material 3: list-detail scenes for Navigation 3
 compose-material3-adaptive = "1.4.0-alpha01"
 jetbrains-navigation3 = "1.2.0"
@@ -40,9 +40,9 @@ androidx-credentials = "1.6.0"
 androidx-room3 = "3.0.3"
 androidx-sqlite = "2.7.1"
 # Not tied to the Kotlin version since KSP 2.3
-ksp = "2.3.14"
+ksp = "2.3.15"
 # npm package of the web database worker, used via npm() in Gradle
-npm-sqlite-wasm = "3.54.1-build1"
+npm-sqlite-wasm = "3.55.0-build1"
 
 # Android runner entry point
 androidx-activity = "1.13.0"
@@ -66,12 +66,12 @@ mlkit-text-recognition = "16.0.1"
 # In-app updates of the Play app
 play-app-update = "2.1.0"
 # npm package for the web scanner, used via npm() in Gradle, not a Maven artifact
-npm-zxing-wasm = "3.1.8"
+npm-zxing-wasm = "3.1.9"
 
 # Wear OS
 androidx-wear-compose = "1.7.2"
-# Navigation 3 of the watch, the version JetBrains' Navigation 3 brings to the phone
-androidx-navigation3 = "1.2.0"
+# Navigation 3 of the watch, at least the version JetBrains' Navigation 3 brings to the phone
+androidx-navigation3 = "1.2.2"
 androidx-wear-input = "1.2.0"
 # Wear Widgets, the tiles' successor; alphas like the rest of the design stack
 androidx-glance-wear = "1.0.0-alpha24"

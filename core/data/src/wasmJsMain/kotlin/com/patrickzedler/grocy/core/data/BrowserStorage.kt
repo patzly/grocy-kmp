@@ -31,11 +31,12 @@ internal open class BrowserStorage(private val storage: () -> Storage) : KeyValu
     override fun get(key: String): String? = runCatching { storage().getItem(key) }.getOrNull()
 
     override fun set(key: String, value: String) {
-        runCatching { storage().setItem(key, value) }
+        // Storage may be full or blocked; the value then lives only for this session
+        val _ = runCatching { storage().setItem(key, value) }
     }
 
     override fun remove(key: String) {
-        runCatching { storage().removeItem(key) }
+        val _ = runCatching { storage().removeItem(key) }
     }
 }
 

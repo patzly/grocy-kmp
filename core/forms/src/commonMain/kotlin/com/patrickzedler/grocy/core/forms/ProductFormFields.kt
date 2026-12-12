@@ -243,7 +243,9 @@ fun TextItem(
                         },
                     )
                     .onFocusChanged {
-                        if (wasFocused && !it.isFocused) calculateText(false)
+                        if (wasFocused && !it.isFocused) {
+                            val _ = calculateText(false)
+                        }
                         wasFocused = it.isFocused
                         onFocusChange(it.isFocused)
                     },

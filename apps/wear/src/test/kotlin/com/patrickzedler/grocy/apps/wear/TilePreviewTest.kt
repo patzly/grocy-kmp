@@ -21,11 +21,6 @@ class TilePreviewTest {
             .map { it.groupValues[1] }
             .toList()
 
-    private val localized: List<File> = res.listFiles { file ->
-        file.name.startsWith("drawable-") && file.name.endsWith("-nodpi") &&
-            file.name != "drawable-nodpi"
-    }.orEmpty().toList()
-
     @Test
     fun everyWidgetServiceHasItsTilePreview() {
         assertEquals(7, previews.size)
@@ -34,27 +29,13 @@ class TilePreviewTest {
 
     @Test
     fun everyTilePreviewIsFourHundredPixelsSquareOnBlack() {
-        (localized + File(res, "drawable-nodpi")).forEach { folder ->
-            previews.forEach { name ->
-                val image = ImageIO.read(File(folder, "$name.png"))
-                assertEquals(400 to 400, image.width to image.height, "${folder.name}/$name")
-                // The corners lie outside the round screen
-                listOf(0 to 0, 399 to 0, 0 to 399, 399 to 399).forEach { (x, y) ->
-                    assertEquals(0, image.getRGB(x, y) and 0xFFFFFF, "${folder.name}/$name")
-                }
+        previews.forEach { name ->
+            val image = ImageIO.read(File(res, "drawable-nodpi/$name.png"))
+            assertEquals(400 to 400, image.width to image.height, name)
+            // The corners lie outside the round screen
+            listOf(0 to 0, 399 to 0, 0 to 399, 399 to 399).forEach { (x, y) ->
+                assertEquals(0, image.getRGB(x, y) and 0xFFFFFF, name)
             }
         }
-    }
-
-    @Test
-    fun theTilePreviewsAreTranslatedIntoEveryLanguageOfTheApp() {
-        val languages = res.listFiles { file -> file.name.startsWith("values-") }.orEmpty()
-            .map { it.name.removePrefix("values-") }
-            .filter { File(res, "values-$it/strings.xml").exists() }
-            .toSet()
-
-        val drawn = localized.map { it.name.removePrefix("drawable-").removeSuffix("-nodpi") }
-
-        assertEquals(languages, drawn.toSet())
     }
 }

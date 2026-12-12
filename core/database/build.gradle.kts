@@ -21,7 +21,7 @@ kotlin {
             implementation(libs.androidx.sqlite.web)
             // org.w3c.dom.Worker for the database worker
             implementation(libs.kotlinx.browser)
-            implementation(npm("grocy-sqlite-worker", file("web-worker")))
+            npm("grocy-sqlite-worker", file("web-worker"))
         }
     }
 }
