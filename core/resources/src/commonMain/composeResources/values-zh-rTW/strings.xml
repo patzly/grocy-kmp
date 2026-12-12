@@ -1451,6 +1451,8 @@
   <string name="equipment_no_manual">所選設備沒有說明書</string>
   <string name="equipment_no_file">未選擇檔案</string>
   <string name="equipment_download">下載檔案</string>
+  <string name="equipment_open_with">開啟方式</string>
+  <string name="equipment_open_failed">沒有可以開啟此檔案的應用程式</string>
   <string name="equipment_fullscreen">全螢幕模式</string>
   <string name="equipment_fullscreen_exit">結束全螢幕</string>
   <string name="equipment_manual_none">未選擇檔案</string>

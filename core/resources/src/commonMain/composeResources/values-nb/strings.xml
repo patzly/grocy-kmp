@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">Merket utstyr har ingen instruksjonsmanual</string>
   <string name="equipment_no_file">Produktbilde ikke valgt</string>
   <string name="equipment_download">Last ned fil</string>
+  <string name="equipment_open_with">Åpne med</string>
+  <string name="equipment_open_failed">Ingen app kan åpne denne filen</string>
   <string name="equipment_fullscreen">Full skjerm</string>
   <string name="equipment_fullscreen_exit">Avslutt fullskjerm</string>
   <string name="equipment_manual_none">Produktbilde ikke valgt</string>

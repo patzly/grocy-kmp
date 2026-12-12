@@ -1452,6 +1452,8 @@
   <string name="equipment_no_manual">選択した機器に取扱説明書はありません</string>
   <string name="equipment_no_file">ファイルが選択されていません</string>
   <string name="equipment_download">ファイルをダウンロード</string>
+  <string name="equipment_open_with">アプリで開く</string>
+  <string name="equipment_open_failed">このファイルを開けるアプリがありません</string>
   <string name="equipment_fullscreen">フルスクリーン拡大</string>
   <string name="equipment_fullscreen_exit">フルスクリーンを終了</string>
   <string name="equipment_manual_none">ファイルが選択されていません</string>

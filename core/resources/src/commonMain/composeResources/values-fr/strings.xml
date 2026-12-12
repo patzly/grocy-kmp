@@ -1554,6 +1554,8 @@
   <string name="equipment_no_manual">L'équipement sélectionné n'a pas de manuel d'utilisation</string>
   <string name="equipment_no_file">Aucun fichier sélectionné</string>
   <string name="equipment_download">Télécharger le fichier</string>
+  <string name="equipment_open_with">Ouvrir avec</string>
+  <string name="equipment_open_failed">Aucune application ne peut ouvrir ce fichier</string>
   <string name="equipment_fullscreen">Mettre en plein écran</string>
   <string name="equipment_fullscreen_exit">Quitter le plein écran</string>
   <string name="equipment_manual_none">Aucun fichier sélectionné</string>

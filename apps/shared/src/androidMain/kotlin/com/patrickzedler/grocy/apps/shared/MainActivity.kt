@@ -14,8 +14,10 @@ import android.view.Menu
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
@@ -60,23 +62,28 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             recreateOnLanguageChange(graph)
         }
+        val isPc = packageManager.hasSystemFeature(PackageManager.FEATURE_PC)
+        val uriHandler = AdjacentUriHandler(this, isPc)
         setContent {
             // Entering split screen or a free window changes the configuration
             val configuration = LocalConfiguration.current
             val opensWindows = offersNewWindows(
                 sdkInt = Build.VERSION.SDK_INT,
                 isInMultiWindowMode = isInMultiWindowMode,
-                isPc = packageManager.hasSystemFeature(PackageManager.FEATURE_PC),
+                isPc = isPc,
                 smallestScreenWidthDp = configuration.smallestScreenWidthDp,
             )
-            GrocyApp(
-                graph = graph,
-                requests = requests,
-                onContentReady = { isContentReady = true },
-                shortcuts = shortcuts,
-                onShowShortcuts = ::requestShowKeyboardShortcuts,
-                openWindow = if (opensWindows) ::openInNewWindow else null,
-            )
+            // Links open beside the app while it shares the screen
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                GrocyApp(
+                    graph = graph,
+                    requests = requests,
+                    onContentReady = { isContentReady = true },
+                    shortcuts = shortcuts,
+                    onShowShortcuts = ::requestShowKeyboardShortcuts,
+                    openWindow = if (opensWindows) ::openInNewWindow else null,
+                )
+            }
         }
     }
 

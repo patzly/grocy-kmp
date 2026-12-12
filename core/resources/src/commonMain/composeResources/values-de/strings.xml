@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">Die ausgewählte Ausstattung hat keine Bedienungsanleitung</string>
   <string name="equipment_no_file">Keine Datei ausgewählt</string>
   <string name="equipment_download">Datei herunterladen</string>
+  <string name="equipment_open_with">Öffnen mit</string>
+  <string name="equipment_open_failed">Keine App kann diese Datei öffnen</string>
   <string name="equipment_fullscreen">Auf ganzen Bildschirm vergrößern</string>
   <string name="equipment_fullscreen_exit">Vollbild beenden</string>
   <string name="equipment_manual_none">Keine Datei ausgewählt</string>

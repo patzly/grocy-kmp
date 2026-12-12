@@ -1605,6 +1605,8 @@
   <string name="equipment_no_manual">Vybrané vybavenie nemá návod na použitie</string>
   <string name="equipment_no_file">Nie je vybraný žiadny súbor</string>
   <string name="equipment_download">Stiahnuť súbor</string>
+  <string name="equipment_open_with">Otvoriť v aplikácii</string>
+  <string name="equipment_open_failed">Tento súbor nedokáže otvoriť žiadna aplikácia</string>
   <string name="equipment_fullscreen">Rozšíriť na celú obrazovku</string>
   <string name="equipment_fullscreen_exit">Ukončiť celú obrazovku</string>
   <string name="equipment_manual_none">Nie je vybraný žiadny súbor</string>

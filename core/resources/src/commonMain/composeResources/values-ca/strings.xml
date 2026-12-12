@@ -1554,6 +1554,8 @@
   <string name="equipment_no_manual">L'equipament seleccionat no té cap manual d'instruccions</string>
   <string name="equipment_no_file">No s'ha seleccionat arxiu</string>
   <string name="equipment_download">Descarregar arxiu</string>
+  <string name="equipment_open_with">Obre amb</string>
+  <string name="equipment_open_failed">Cap aplicació pot obrir aquest fitxer</string>
   <string name="equipment_fullscreen">Expandir a pantalla completa</string>
   <string name="equipment_fullscreen_exit">Surt de la pantalla completa</string>
   <string name="equipment_manual_none">No s'ha seleccionat arxiu</string>

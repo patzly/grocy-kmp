@@ -59,6 +59,8 @@ import com.patrickzedler.grocy.core.resources.equipment_no_manual
 import com.patrickzedler.grocy.core.resources.equipment_no_notes
 import com.patrickzedler.grocy.core.resources.equipment_no_preview
 import com.patrickzedler.grocy.core.resources.equipment_notes
+import com.patrickzedler.grocy.core.resources.equipment_open_failed
+import com.patrickzedler.grocy.core.resources.equipment_open_with
 import com.patrickzedler.grocy.core.resources.equipment_save_failed
 import com.patrickzedler.grocy.core.resources.ic_rounded_download
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit
@@ -71,6 +73,7 @@ import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
 import com.patrickzedler.grocy.core.ui.SavedFile
 import com.patrickzedler.grocy.core.ui.rememberAppMenu
 import com.patrickzedler.grocy.core.ui.rememberDocumentPrinter
+import com.patrickzedler.grocy.core.ui.rememberFileOpener
 import com.patrickzedler.grocy.core.ui.rememberFileSaver
 import com.patrickzedler.grocy.feature.equipment.api.EquipmentDetailRoute
 import kotlinx.coroutines.launch
@@ -134,6 +137,22 @@ internal fun EquipmentDetailScreen(
             printer.printPdf(current?.equipment?.name ?: pdf.fileName, pdf.bytes)
         }
     }
+    // The file in an app of the user's choice, beside this one while it shares the screen
+    val opener = rememberFileOpener()
+    val openWithText = stringResource(Res.string.equipment_open_with)
+    val openWith = (file as? FileState.Loaded)
+        ?.takeIf { it.isPdf || opener.opensEveryFile }
+        ?.let { loaded ->
+            AppBarMenuItem(openWithText) {
+                if (!opener.open(SavedFile(loaded.fileName, loaded.bytes), loaded.isPdf)) {
+                    scope.launch {
+                        snackbarHostState.showNewestSnackbar(
+                            getString(Res.string.equipment_open_failed),
+                        )
+                    }
+                }
+            }
+        }
 
     SegmentedListScreen(
         title = current?.equipment?.name.orEmpty(),
@@ -194,7 +213,8 @@ internal fun EquipmentDetailScreen(
             )
         },
         menuItems = appMenu.items,
-        actionMenuGroups = listOf(listOfNotNull(print, newWindow)).filter { it.isNotEmpty() },
+        actionMenuGroups = listOf(listOfNotNull(openWith, print, newWindow))
+            .filter { it.isNotEmpty() },
         onMenuExpandedChange = { isMenuOpen = it },
         pane = ScreenPane.Detail.takeIf { isBesideList },
         snackbarHostState = snackbarHostState,

@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">Valitud tehnikal pole juhendit</string>
   <string name="equipment_no_file">Faili pole valitud</string>
   <string name="equipment_download">Laadi fail alla</string>
+  <string name="equipment_open_with">Ava rakendusega</string>
+  <string name="equipment_open_failed">Ükski rakendus ei saa seda faili avada</string>
   <string name="equipment_fullscreen">Täisekraanile</string>
   <string name="equipment_fullscreen_exit">Välju täisekraanist</string>
   <string name="equipment_manual_none">Faili pole valitud</string>

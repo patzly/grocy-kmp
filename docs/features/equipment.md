@@ -31,7 +31,10 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
   through `PdfDocumentView` (`docs/ui.md`); only what starts like a PDF is shown, whatever it is called
   (`isPdf`), everything else and every browser without a viewer says it can be downloaded. The app bar
   has Grocy's "Download file", "Expand to fullscreen" while beside the list, and the form; its
-  menu prints a shown PDF as it is ("Print", `rememberDocumentPrinter().printPdf`).
+  menu prints a shown PDF as it is ("Print", `rememberDocumentPrinter().printPdf`) and has "Open
+  with" (`rememberFileOpener`): on Android any file of the tab, PDF or not, in the app the user
+  picks from the system's chooser, beside the app while it shares the screen; in browsers only a
+  PDF, in a new tab.
 - Form (`EquipmentFormScreen`, `EquipmentFormViewModel`, on `ObjectFormViewModel`): name (required,
   focused for a new piece), notes (plain text, unchanged notes keep their HTML), userfields, instruction
   manual: a tap chooses a PDF (`rememberFilePicker`) or a PDF is dragged onto the item from

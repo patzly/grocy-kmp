@@ -1502,6 +1502,8 @@
   <string name="equipment_no_manual">Seçili ekipmanın kullanım kılavuzu yok</string>
   <string name="equipment_no_file">Hiçbir dosya seçilmedi</string>
   <string name="equipment_download">Dosyayı indir</string>
+  <string name="equipment_open_with">Birlikte aç</string>
+  <string name="equipment_open_failed">Bu dosyayı açabilecek uygulama yok</string>
   <string name="equipment_fullscreen">Tam ekran yap</string>
   <string name="equipment_fullscreen_exit">Tam ekrandan çık</string>
   <string name="equipment_manual_none">Hiçbir dosya seçilmedi</string>

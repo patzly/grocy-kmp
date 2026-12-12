@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">Het geselecteerde apparaat heeft geen gebruikershandleiding</string>
   <string name="equipment_no_file">Geen bestand geslecteerd</string>
   <string name="equipment_download">Download bestand</string>
+  <string name="equipment_open_with">Openen met</string>
+  <string name="equipment_open_failed">Geen app kan dit bestand openen</string>
   <string name="equipment_fullscreen">Fullscreen</string>
   <string name="equipment_fullscreen_exit">Volledig scherm verlaten</string>
   <string name="equipment_manual_none">Geen bestand geslecteerd</string>

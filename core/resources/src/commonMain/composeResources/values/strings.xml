@@ -1548,6 +1548,8 @@
   <string name="equipment_no_file">No file selected</string>
   <string name="equipment_no_preview">This file cannot be shown here, but you can download it.</string>
   <string name="equipment_download">Download file</string>
+  <string name="equipment_open_with">Open with</string>
+  <string name="equipment_open_failed">No app can open this file</string>
   <string name="equipment_save_failed">The file could not be saved</string>
   <string name="equipment_fullscreen">Expand to fullscreen</string>
   <string name="equipment_fullscreen_exit">Exit fullscreen</string>

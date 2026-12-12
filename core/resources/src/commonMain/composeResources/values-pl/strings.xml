@@ -1605,6 +1605,8 @@
   <string name="equipment_no_manual">Wybrany element wyposażenia nie ma instrukcji obsługi</string>
   <string name="equipment_no_file">Nie wybrano pliku</string>
   <string name="equipment_download">Pobierz plik</string>
+  <string name="equipment_open_with">Otwórz za pomocą</string>
+  <string name="equipment_open_failed">Żadna aplikacja nie może otworzyć tego pliku</string>
   <string name="equipment_fullscreen">Pokaż w pełnym ekranie</string>
   <string name="equipment_fullscreen_exit">Zamknij pełny ekran</string>
   <string name="equipment_manual_none">Nie wybrano pliku</string>

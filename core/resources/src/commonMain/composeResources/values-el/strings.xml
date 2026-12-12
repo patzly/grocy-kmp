@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">Ο επιλεγμένος εξοπλισμός δεν έχει εγχειρίδιο οδηγιών</string>
   <string name="equipment_no_file">Κανένα επιλεγμένο αρχείο</string>
   <string name="equipment_download">Λήψη αρχείου</string>
+  <string name="equipment_open_with">Άνοιγμα με</string>
+  <string name="equipment_open_failed">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτό το αρχείο</string>
   <string name="equipment_fullscreen">Ανάπτυξη σε πλήρη οθόνη</string>
   <string name="equipment_fullscreen_exit">Έξοδος από πλήρη οθόνη</string>
   <string name="equipment_manual_none">Κανένα επιλεγμένο αρχείο</string>

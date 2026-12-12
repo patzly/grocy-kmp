@@ -1503,6 +1503,8 @@
   <string name="equipment_no_manual">A kiválasztott eszköznek nincs használati útmutatója</string>
   <string name="equipment_no_file">Nincs fájl kiválasztva</string>
   <string name="equipment_download">Fájl letöltése</string>
+  <string name="equipment_open_with">Megnyitás ezzel</string>
+  <string name="equipment_open_failed">Egyetlen alkalmazás sem tudja megnyitni ezt a fájlt</string>
   <string name="equipment_fullscreen">Teljes képernyős megjelenítés</string>
   <string name="equipment_fullscreen_exit">Kilépés a teljes képernyőből</string>
   <string name="equipment_manual_none">Nincs fájl kiválasztva</string>

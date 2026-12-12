@@ -1605,6 +1605,8 @@
   <string name="equipment_no_manual">У данной техники нет инструкции</string>
   <string name="equipment_no_file">Файл не выбран</string>
   <string name="equipment_download">Скачать файл</string>
+  <string name="equipment_open_with">Открыть с помощью</string>
+  <string name="equipment_open_failed">Нет приложения, которое может открыть этот файл</string>
   <string name="equipment_fullscreen">Раскрыть на весь экран</string>
   <string name="equipment_fullscreen_exit">Выйти из полноэкранного режима</string>
   <string name="equipment_manual_none">Файл не выбран</string>

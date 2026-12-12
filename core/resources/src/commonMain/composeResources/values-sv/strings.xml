@@ -1502,6 +1502,8 @@
   <string name="equipment_no_manual">Den valda utrustningen har ingen bruksanvisning</string>
   <string name="equipment_no_file">Ingen fil vald</string>
   <string name="equipment_download">Ladda ner fil</string>
+  <string name="equipment_open_with">Öppna med</string>
+  <string name="equipment_open_failed">Ingen app kan öppna den här filen</string>
   <string name="equipment_fullscreen">Expandera till fullskärm</string>
   <string name="equipment_fullscreen_exit">Avsluta helskärm</string>
   <string name="equipment_manual_none">Ingen fil vald</string>

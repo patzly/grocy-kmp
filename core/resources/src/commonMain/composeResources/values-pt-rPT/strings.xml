@@ -1554,6 +1554,8 @@
   <string name="equipment_no_manual">O equipamento seleccionado não tem manual de instruções</string>
   <string name="equipment_no_file">Não existe ficheiro seleccionado</string>
   <string name="equipment_download">Descarregar ficheiro</string>
+  <string name="equipment_open_with">Abrir com</string>
+  <string name="equipment_open_failed">Nenhuma aplicação consegue abrir este ficheiro</string>
   <string name="equipment_fullscreen">Expandir para ecrã inteiro</string>
   <string name="equipment_fullscreen_exit">Sair do ecrã inteiro</string>
   <string name="equipment_manual_none">Não existe ficheiro seleccionado</string>

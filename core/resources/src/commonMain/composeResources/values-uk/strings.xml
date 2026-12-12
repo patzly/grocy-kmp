@@ -1604,6 +1604,8 @@
   <string name="equipment_no_manual">Обране обладнання не має інструкції</string>
   <string name="equipment_no_file">Файл не обрано</string>
   <string name="equipment_download">Завантажити файл</string>
+  <string name="equipment_open_with">Відкрити за допомогою</string>
+  <string name="equipment_open_failed">Жоден застосунок не може відкрити цей файл</string>
   <string name="equipment_fullscreen">На весь екран</string>
   <string name="equipment_fullscreen_exit">Вийти з повноекранного режиму</string>
   <string name="equipment_manual_none">Файл не обрано</string>

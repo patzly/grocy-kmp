@@ -95,6 +95,13 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `printPdf` for a PDF as it is (Android: a `PrintDocumentAdapter` that writes the bytes; web: the
   same frame on a blob of the type PDF). Saved as PDF it is named after the title
   (`printFileNameOf`).
+- Links open beside the app while it shares the screen: `MainActivity` provides
+  `AdjacentUriHandler` as `LocalUriHandler`, which adds `FLAG_ACTIVITY_LAUNCH_ADJACENT` in split
+  screen, free windows and on desktops (`viewIntentFlags`, `core:ui`), e.g. Grocy's API keys page
+  next to the login form. `rememberFileOpener()` (`core:ui`) opens a file in another app the same
+  way: Android writes only the latest one to `cacheDir/opened/` (`cacheFileNameOf` keeps a
+  server's name from leaving it) and hands it over through the `.pictures` `FileProvider` with
+  read permission; browsers open only PDFs, as blob of their type in a new tab.
 - Handles that move a border sideways (the panes' drag handle, `SplitColumns`) show
   `Modifier.resizeCursor()` instead of `clickCursor`: Android's double arrow, the hand in
   browsers, whose arrows Compose cannot show.
