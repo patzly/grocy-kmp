@@ -102,7 +102,8 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   quick buttons of the stock overview row with its rules (`canConsume`, `canOpen`,
   `canConsumeAll`: tare weight handling and "disable open" leave them out). The edge button
   consumes the quick consume amount, a `ButtonGroup` opens (quick open amount) or consumes it as
-  spoiled, "Consume all" asks first in an `AlertDialog`. Amounts are named in the consume unit,
+  spoiled (on watches narrower than 200 dp or with text above 115 % one below the other with
+  labels of two lines, `quickButtonsSideBySide`), "Consume all" asks first in an `AlertDialog`. Amounts are named in the consume unit,
   booked in the stock unit.
 - Online only; afterwards only the amounts are downloaded again (`amountsOnly`), a product
   consumed completely leaves the list. "Undo" takes back the last booking of the page through its
@@ -181,7 +182,11 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   `RadioButton`s with their stock, last "Add as note" with the whole text; one exact match or no
   match at all chooses itself, so the edge button "Add" is all it takes. The amount (only for
   products) is in the product's purchase unit on its own page, a `Stepper` that the crown and
-  bezel also turn (`rotarySteps`); its minus and plus are "Decrease" and "Increase" for TalkBack. A product goes through Grocy's "Add to shopping list"
+  bezel also turn (`rotarySteps`); its minus and plus are "Decrease" and "Increase" for TalkBack,
+  a long unit wraps. What was said, the amount and the choice are kept in the `SavedStateHandle`
+  of `WearAddViewModel` (`add_text`, `add_amount`, `add_choice`), so both pages show them again
+  after the system ended the process; the manual login keeps only its address, never the API
+  key. A product goes through Grocy's "Add to shopping list"
   (amount converted to the stock unit, which adds to an item of it on the list), a note as a new
   item of the shown list. Offline both are queued like on the phone and the row shows the `sync`
   icon until sent. Success confirms and returns to the list; a rejected request shows a failure

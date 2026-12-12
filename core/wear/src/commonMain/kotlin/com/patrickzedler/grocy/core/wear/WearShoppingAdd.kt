@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.wear
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
@@ -151,12 +152,32 @@ class WearShoppingAdd(
 
 /**
  * The page of adding what was said: asks for the system's input first, then shows the matching
- * products and the note to choose from, with the amount.
+ * products and the note to choose from, with the amount. What was said, the amount and the choice
+ * are kept in [savedState], so the pages show them again after the system ended the process.
  */
-class WearAddViewModel(private val source: WearShoppingAdd) : ViewModel() {
+class WearAddViewModel(
+    private val source: WearShoppingAdd,
+    private val savedState: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
 
-    private val input = MutableStateFlow<WearAddInput?>(null)
+    private val input = MutableStateFlow(
+        wearAddInputOf(
+            text = savedState[TEXT_KEY],
+            amount = savedState[AMOUNT_KEY],
+            choice = savedState[CHOICE_KEY],
+        ),
+    )
     private val isSaving = MutableStateFlow(false)
+
+    init {
+        viewModelScope.launch {
+            input.collect { current ->
+                savedState[TEXT_KEY] = current?.text
+                savedState[AMOUNT_KEY] = current?.amount
+                savedState[CHOICE_KEY] = current?.chosen?.stored()
+            }
+        }
+    }
 
     val state: StateFlow<WearAddState> = combine(
         input,
@@ -224,6 +245,37 @@ class WearAddViewModel(private val source: WearShoppingAdd) : ViewModel() {
         mutableEvent.value = null
     }
 }
+
+/** What was entered as [WearAddViewModel] kept it, null without a text. */
+internal fun wearAddInputOf(text: String?, amount: Int?, choice: String?): WearAddInput? =
+    text?.let {
+        WearAddInput(
+            text = it,
+            amount = amount?.takeIf { value -> value in WEAR_ADD_AMOUNTS } ?: 1,
+            chosen = wearAddChoiceOf(choice),
+        )
+    }
+
+/** A kept choice: "note" or "product:" with its id; null for anything else. */
+internal fun wearAddChoiceOf(stored: String?): WearAddChoice? = when {
+    stored == NOTE_CHOICE -> WearAddChoice.Note
+    stored?.startsWith(PRODUCT_CHOICE) == true ->
+        stored.removePrefix(PRODUCT_CHOICE).toIntOrNull()?.let { WearAddChoice.Product(it) }
+    else -> null
+}
+
+/** How [wearAddChoiceOf] reads the choice back. */
+internal fun WearAddChoice.stored(): String = when (this) {
+    WearAddChoice.Note -> NOTE_CHOICE
+    is WearAddChoice.Product -> "$PRODUCT_CHOICE$productId"
+}
+
+// The keys and values of what the add page keeps; stored, so they never change
+internal const val TEXT_KEY = "add_text"
+internal const val AMOUNT_KEY = "add_amount"
+internal const val CHOICE_KEY = "add_choice"
+private const val NOTE_CHOICE = "note"
+private const val PRODUCT_CHOICE = "product:"
 
 /** What the amount can be set to on the watch. */
 val WEAR_ADD_AMOUNTS: IntRange = 1..99

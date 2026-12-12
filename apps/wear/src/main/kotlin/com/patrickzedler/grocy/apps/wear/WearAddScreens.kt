@@ -216,7 +216,8 @@ internal fun WearAddAmountScreen(viewModel: WearAddViewModel) {
                     style = MaterialTheme.typography.displayMedium,
                 )
                 state.unit?.let {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                    // Large text wraps a long unit instead of cutting it
+                    Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
                 }
             }
         }

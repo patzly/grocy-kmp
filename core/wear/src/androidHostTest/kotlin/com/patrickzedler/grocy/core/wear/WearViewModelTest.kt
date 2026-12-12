@@ -17,6 +17,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
+import androidx.lifecycle.SavedStateHandle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -99,7 +100,9 @@ class WearViewModelTest {
         )
     }
 
-    private fun TestScope.viewModel(): WearViewModel {
+    private fun TestScope.viewModel(
+        savedState: SavedStateHandle = SavedStateHandle(),
+    ): WearViewModel {
         val shopping = shoppingList()
         return WearViewModel(
             auth = auth,
@@ -117,7 +120,27 @@ class WearViewModelTest {
             ),
             sync = WearConnectionSync(store, auth, marker),
             phone = phone,
+            savedState = savedState,
         ).also { advanceUntilIdle() }
+    }
+
+    @Test
+    fun theManualLoginKeepsItsAddressButNeverTheApiKey() = runTest(dispatcher) {
+        val savedState = SavedStateHandle()
+        val viewModel = viewModel(savedState)
+
+        viewModel.setServerUrl("https://grocy.test")
+        viewModel.setApiKey("secret")
+
+        assertEquals("https://grocy.test", savedState[SERVER_URL_KEY])
+        assertTrue(savedState.keys().none { savedState.get<Any>(it) == "secret" })
+    }
+
+    @Test
+    fun theManualLoginRestoresItsAddress() = runTest(dispatcher) {
+        val viewModel = viewModel(SavedStateHandle(mapOf(SERVER_URL_KEY to "https://grocy.test")))
+
+        assertEquals(WearLoginForm(serverUrl = "https://grocy.test"), viewModel.login.value)
     }
 
     private fun WearViewModel.home() = assertIs<WearState.LoggedIn>(state.value).home

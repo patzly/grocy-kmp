@@ -15,7 +15,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -236,6 +238,29 @@ internal fun WearProductScreen(viewModel: WearProductViewModel) {
         return
     }
     val consumeDescription = stringResource(Res.string.stock_overview_consume, current.quickConsume)
+    val sideBySide = quickButtonsSideBySide(
+        screenWidthDp = LocalWindowInfo.current.containerDpSize.width.value,
+        fontScale = LocalDensity.current.fontScale,
+    )
+    val open = QuickAction(
+        key = "open",
+        icon = Res.drawable.ic_rounded_box,
+        label = stringResource(Res.string.wear_open),
+        description = stringResource(Res.string.stock_overview_open, current.quickOpen),
+        enabled = current.canOpen && !isBusy,
+        onClick = viewModel::open,
+    )
+    val spoiled = QuickAction(
+        key = "spoiled",
+        icon = Res.drawable.ic_rounded_delete,
+        label = stringResource(Res.string.stock_entry_spoiled),
+        description = stringResource(
+            Res.string.stock_overview_consume_spoiled,
+            current.quickConsume,
+        ),
+        enabled = current.canConsume && !isBusy,
+        onClick = viewModel::consumeSpoiled,
+    )
     ScreenScaffold(
         scrollState = listState,
         edgeButton = {
@@ -306,44 +331,46 @@ internal fun WearProductScreen(viewModel: WearProductViewModel) {
                     )
                 }
             }
-            item(key = "open-spoiled") {
-                val openSource = remember { MutableInteractionSource() }
-                val spoiledSource = remember { MutableInteractionSource() }
-                // Two equal actions side by side, the pressed one widens
-                ButtonGroup(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .transformedHeight(this, spec),
-                    transformation = SurfaceTransformation(spec),
-                ) {
-                    QuickButton(
-                        icon = Res.drawable.ic_rounded_box,
-                        label = stringResource(Res.string.wear_open),
-                        description = stringResource(
-                            Res.string.stock_overview_open,
-                            current.quickOpen,
-                        ),
-                        enabled = current.canOpen && !isBusy,
-                        interactionSource = openSource,
+            if (sideBySide) {
+                item(key = "open-spoiled") {
+                    val openSource = remember { MutableInteractionSource() }
+                    val spoiledSource = remember { MutableInteractionSource() }
+                    // Two equal actions side by side, the pressed one widens
+                    ButtonGroup(
                         modifier = Modifier
-                            .weight(1f)
-                            .animateWidth(openSource),
-                        onClick = viewModel::open,
-                    )
-                    QuickButton(
-                        icon = Res.drawable.ic_rounded_delete,
-                        label = stringResource(Res.string.stock_entry_spoiled),
-                        description = stringResource(
-                            Res.string.stock_overview_consume_spoiled,
-                            current.quickConsume,
-                        ),
-                        enabled = current.canConsume && !isBusy,
-                        interactionSource = spoiledSource,
-                        modifier = Modifier
-                            .weight(1f)
-                            .animateWidth(spoiledSource),
-                        onClick = viewModel::consumeSpoiled,
-                    )
+                            .fillMaxWidth()
+                            .transformedHeight(this, spec),
+                        transformation = SurfaceTransformation(spec),
+                    ) {
+                        QuickButton(
+                            action = open,
+                            interactionSource = openSource,
+                            modifier = Modifier
+                                .weight(1f)
+                                .animateWidth(openSource),
+                        )
+                        QuickButton(
+                            action = spoiled,
+                            interactionSource = spoiledSource,
+                            modifier = Modifier
+                                .weight(1f)
+                                .animateWidth(spoiledSource),
+                        )
+                    }
+                }
+            } else {
+                // Large text or a small watch: one below the other, so the labels are whole
+                listOf(open, spoiled).forEach { action ->
+                    item(key = action.key) {
+                        QuickButton(
+                            action = action,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .transformedHeight(this, spec),
+                            transformation = SurfaceTransformation(spec),
+                            maxLines = 2,
+                        )
+                    }
                 }
             }
             item(key = "consume-all") {
@@ -398,31 +425,50 @@ internal fun WearProductScreen(viewModel: WearProductViewModel) {
     ProductEventConfirmation(event, viewModel::onEventShown)
 }
 
-/** One of the two quick buttons of a group: icon and short label, the amount read aloud. */
+/** A quick action of a product: icon and short label, the amount read aloud. */
+private class QuickAction(
+    val key: String,
+    val icon: DrawableResource,
+    val label: String,
+    val description: String,
+    val enabled: Boolean,
+    val onClick: () -> Unit,
+)
+
+/** A quick button, one of two side by side or one of them on its own row. */
 @Composable
 private fun QuickButton(
-    icon: DrawableResource,
-    label: String,
-    description: String,
-    enabled: Boolean,
-    interactionSource: MutableInteractionSource,
+    action: QuickAction,
     modifier: Modifier,
-    onClick: () -> Unit,
+    interactionSource: MutableInteractionSource? = null,
+    transformation: SurfaceTransformation? = null,
+    maxLines: Int = 1,
 ) {
     val haptic = LocalHapticFeedback.current
     Button(
         onClick = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-            onClick()
+            action.onClick()
         },
-        modifier = modifier.semantics { contentDescription = description },
-        enabled = enabled,
+        modifier = modifier.semantics { contentDescription = action.description },
+        enabled = action.enabled,
         colors = ButtonDefaults.filledTonalButtonColors(),
         interactionSource = interactionSource,
-        icon = { Icon(painter = painterResource(icon), contentDescription = null) },
-        label = { Text(label, maxLines = 1) },
+        transformation = transformation,
+        icon = { Icon(painter = painterResource(action.icon), contentDescription = null) },
+        label = { Text(action.label, maxLines = maxLines) },
     )
 }
+
+/**
+ * Whether the two quick buttons fit side by side with whole labels: not on a watch narrower than
+ * [SIDE_BY_SIDE_MIN_WIDTH] dp or with text larger than [SIDE_BY_SIDE_MAX_FONT_SCALE].
+ */
+internal fun quickButtonsSideBySide(screenWidthDp: Float, fontScale: Float): Boolean =
+    screenWidthDp >= SIDE_BY_SIDE_MIN_WIDTH && fontScale <= SIDE_BY_SIDE_MAX_FONT_SCALE
+
+private const val SIDE_BY_SIDE_MIN_WIDTH = 200f
+private const val SIDE_BY_SIDE_MAX_FONT_SCALE = 1.15f
 
 /** The confirmation of a booking: success with its animation, or what failed. */
 @Composable

@@ -5,6 +5,7 @@ import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.MasterDataJson
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
+import androidx.lifecycle.SavedStateHandle
 import io.ktor.http.HttpMethod
 import io.ktor.http.content.TextContent
 import kotlin.test.AfterTest
@@ -41,7 +42,9 @@ class WearAddViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private suspend fun TestScope.viewModel(): WearAddViewModel {
+    private suspend fun TestScope.viewModel(
+        savedState: SavedStateHandle = SavedStateHandle(),
+    ): WearAddViewModel {
         val scope = backgroundScope + UnconfinedTestDispatcher(testScheduler)
         val shoppingList = WearShoppingList(
             shopping = environment.shoppingListRepository,
@@ -59,7 +62,7 @@ class WearAddViewModelTest {
             language = "en",
             decimalSeparator = '.',
         )
-        return WearAddViewModel(add).also { viewModel ->
+        return WearAddViewModel(add, savedState).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.state.collect {}
             }
@@ -69,6 +72,36 @@ class WearAddViewModelTest {
     private fun addedProductBody(): String {
         val request = server.requestsTo("/api/stock/shoppinglist/add-product", HttpMethod.Post)
         return (request.single().body as TextContent).text
+    }
+
+    @Test
+    fun whatWasSaidItsAmountAndChoiceAreKeptForAfterTheProcessEnded() = runTest(dispatcher) {
+        val savedState = SavedStateHandle()
+        val viewModel = viewModel(savedState)
+
+        viewModel.start("mil")
+        viewModel.select(WearAddChoice.Product(1))
+        viewModel.setAmount(4)
+        advanceUntilIdle()
+
+        assertEquals("mil", savedState[TEXT_KEY])
+        assertEquals(4, savedState[AMOUNT_KEY])
+        assertEquals("product:1", savedState[CHOICE_KEY])
+    }
+
+    @Test
+    fun theAddPageShowsWhatWasKeptAgain() = runTest(dispatcher) {
+        val savedState = SavedStateHandle(
+            mapOf(TEXT_KEY to "mil", AMOUNT_KEY to 3, CHOICE_KEY to "product:1"),
+        )
+
+        val viewModel = viewModel(savedState)
+        advanceUntilIdle()
+
+        val state = viewModel.state.value
+        assertEquals("mil", state.text)
+        assertEquals(3, state.amount)
+        assertEquals(WearAddChoice.Product(1), state.choice)
     }
 
     @Test

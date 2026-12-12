@@ -10,6 +10,8 @@ kotlin {
             // The view model of the watch takes the repositories
             api(projects.core.data)
             api(libs.jetbrains.lifecycle.viewmodel.compose)
+            // The add page's view model takes a SavedStateHandle, to survive the process' end
+            api(libs.jetbrains.lifecycle.viewmodel.savedstate)
         }
         androidMain.dependencies {
             implementation(libs.play.services.wearable)

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.wear
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
@@ -37,6 +38,9 @@ sealed interface WearState {
     ) : WearState
 }
 
+/** The key the manual login keeps its address under; stored, so it never changes. */
+internal const val SERVER_URL_KEY = "login_server_url"
+
 /** Whether the splash screen stays: until the stored login is read, so no login page flashes. */
 fun keepsSplash(state: WearState): Boolean = state == WearState.Loading
 
@@ -64,12 +68,15 @@ class WearViewModel(
     private val home: WearHome,
     private val sync: WearConnectionSync,
     private val phone: PhoneLink,
+    private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
 
     private val mutableIsRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = mutableIsRefreshing.asStateFlow()
 
-    private val mutableLogin = MutableStateFlow(WearLoginForm())
+    // Only the address outlives the process; the API key is a secret and is never kept
+    private val mutableLogin =
+        MutableStateFlow(WearLoginForm(serverUrl = savedState[SERVER_URL_KEY] ?: ""))
     val login: StateFlow<WearLoginForm> = mutableLogin.asStateFlow()
 
     val state: StateFlow<WearState> = combine(
@@ -179,6 +186,7 @@ class WearViewModel(
 
     fun setServerUrl(serverUrl: String) {
         mutableLogin.value = mutableLogin.value.copy(serverUrl = serverUrl, error = null)
+        savedState[SERVER_URL_KEY] = serverUrl
     }
 
     fun setApiKey(apiKey: String) {

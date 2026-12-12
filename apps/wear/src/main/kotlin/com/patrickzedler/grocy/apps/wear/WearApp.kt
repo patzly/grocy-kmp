@@ -18,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -93,11 +94,18 @@ fun WearApp(
     onContentReady: () -> Unit = {},
 ) {
     val viewModel = viewModel {
-        WearViewModel(graph.auth, graph.shoppingList, graph.home, graph.sync, graph.phone)
+        WearViewModel(
+            auth = graph.auth,
+            shopping = graph.shoppingList,
+            home = graph.home,
+            sync = graph.sync,
+            phone = graph.phone,
+            savedState = createSavedStateHandle(),
+        )
     }
     val pendingViewModel = viewModel { WearPendingViewModel(graph.pending) }
     // Shared by the page of what was said and the page of its amount
-    val addViewModel = viewModel { WearAddViewModel(graph.shoppingAdd) }
+    val addViewModel = viewModel { WearAddViewModel(graph.shoppingAdd, createSavedStateHandle()) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
     LaunchedEffect(state) { if (!keepsSplash(state)) onContentReady() }
