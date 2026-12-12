@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Der Kamerazugriff ist blockiert. Du kannst ihn in den Website-Einstellungen deines Browsers erlauben.</string>
   <string name="scanner_open_settings">Einstellungen öffnen</string>
   <string name="scanner_no_camera">Keine Kamera gefunden</string>
+  <string name="scanner_camera_in_use">Eine andere App verwendet die Kamera. Das Scannen geht weiter, sobald sie frei ist.</string>
   <string name="scanner_unsupported">Dieser Browser erlaubt hier keinen Kamerazugriff</string>
   <string name="scanner_error">Die Kamera konnte nicht gestartet werden</string>
   <string name="scanner_retry">Erneut versuchen</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Kamera</string>
   <string name="scanner_front_camera">Frontkamera</string>
   <string name="scanner_front_camera_description">Scannt mit der Kamera auf der Seite des Bildschirms, z. B. eines Tablets an der Wand</string>
+  <string name="scanner_back_camera">Rückkamera</string>
+  <string name="scanner_back_camera_description">Scannt mit der Kamera auf der Rückseite des Geräts</string>
+  <string name="scanner_external_camera">Externe Kamera</string>
+  <string name="scanner_external_camera_description">Eine angeschlossene Kamera, z. B. per USB; solange keine da ist, die Rückkamera</string>
+  <string name="scanner_switch_camera">Kamera wechseln</string>
   <string name="scanner_sound">Ton beim Scannen</string>
   <string name="scanner_sound_description">Piept, wenn ein Code erkannt wird</string>
   <string name="scanner_hardware">Hardware-Scanner</string>

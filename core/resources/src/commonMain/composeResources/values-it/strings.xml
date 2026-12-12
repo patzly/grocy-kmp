@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">L’accesso alla fotocamera è bloccato. Puoi consentirlo nelle impostazioni del sito del tuo browser.</string>
   <string name="scanner_open_settings">Apri impostazioni</string>
   <string name="scanner_no_camera">Nessuna fotocamera trovata</string>
+  <string name="scanner_camera_in_use">Un’altra app sta usando la fotocamera. La scansione riprende non appena è libera.</string>
   <string name="scanner_unsupported">Questo browser non consente l’accesso alla fotocamera qui</string>
   <string name="scanner_error">Impossibile avviare la fotocamera</string>
   <string name="scanner_retry">Riprova</string>
@@ -595,6 +596,11 @@
   <string name="scanner_camera">Fotocamera</string>
   <string name="scanner_front_camera">Fotocamera anteriore</string>
   <string name="scanner_front_camera_description">Scansiona con la fotocamera dal lato dello schermo, ad es. di un tablet a parete</string>
+  <string name="scanner_back_camera">Fotocamera posteriore</string>
+  <string name="scanner_back_camera_description">Scansiona con la fotocamera sul retro del dispositivo</string>
+  <string name="scanner_external_camera">Fotocamera esterna</string>
+  <string name="scanner_external_camera_description">Una fotocamera collegata, ad es. via USB; quella posteriore finché non ce n’è una</string>
+  <string name="scanner_switch_camera">Cambia fotocamera</string>
   <string name="scanner_sound">Suono alla scansione</string>
   <string name="scanner_sound_description">Emette un bip quando riconosce un codice</string>
   <string name="scanner_hardware">Scanner hardware</string>

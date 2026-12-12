@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">A kamera-hozzáférés le van tiltva. A böngésződ webhelybeállításaiban engedélyezheted.</string>
   <string name="scanner_open_settings">Beállítások megnyitása</string>
   <string name="scanner_no_camera">Nem található kamera</string>
+  <string name="scanner_camera_in_use">Egy másik alkalmazás használja a kamerát. A beolvasás folytatódik, amint felszabadul.</string>
   <string name="scanner_unsupported">Ez a böngésző itt nem engedélyezi a kamera-hozzáférést</string>
   <string name="scanner_error">A kamerát nem sikerült elindítani</string>
   <string name="scanner_retry">Újrapróbálás</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Kamera</string>
   <string name="scanner_front_camera">Előlapi kamera</string>
   <string name="scanner_front_camera_description">A kijelző oldali kamerával szkennel, pl. egy falra szerelt táblagépen</string>
+  <string name="scanner_back_camera">Hátsó kamera</string>
+  <string name="scanner_back_camera_description">Az eszköz hátoldalán lévő kamerával olvas be</string>
+  <string name="scanner_external_camera">Külső kamera</string>
+  <string name="scanner_external_camera_description">Csatlakoztatott kamera, pl. USB-n; amíg nincs ilyen, a hátsó kamera</string>
+  <string name="scanner_switch_camera">Kameraváltás</string>
   <string name="scanner_sound">Hang szkenneléskor</string>
   <string name="scanner_sound_description">Sípol, ha felismer egy kódot</string>
   <string name="scanner_hardware">Hardveres szkenner</string>

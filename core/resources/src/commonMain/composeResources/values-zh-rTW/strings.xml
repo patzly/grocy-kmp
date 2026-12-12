@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">相機存取權已遭封鎖。您可以在瀏覽器的網站設定中允許存取。</string>
   <string name="scanner_open_settings">開啟設定</string>
   <string name="scanner_no_camera">找不到相機</string>
+  <string name="scanner_camera_in_use">另一個應用程式正在使用相機。相機空出後將繼續掃描。</string>
   <string name="scanner_unsupported">此瀏覽器不允許在此存取相機</string>
   <string name="scanner_error">無法啟動相機</string>
   <string name="scanner_retry">重試</string>
@@ -555,6 +556,11 @@
   <string name="scanner_camera">相機</string>
   <string name="scanner_front_camera">前置相機</string>
   <string name="scanner_front_camera_description">使用螢幕那一側的相機掃描,例如掛在牆上的平板電腦</string>
+  <string name="scanner_back_camera">後置相機</string>
+  <string name="scanner_back_camera_description">使用裝置背面的相機掃描</string>
+  <string name="scanner_external_camera">外接相機</string>
+  <string name="scanner_external_camera_description">已連接的相機,例如透過 USB;未連接時使用後置相機</string>
+  <string name="scanner_switch_camera">切換相機</string>
   <string name="scanner_sound">掃描提示音</string>
   <string name="scanner_sound_description">辨識到條碼時發出提示音</string>
   <string name="scanner_hardware">硬體掃描器</string>

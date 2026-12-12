@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">L’accès à la caméra est bloqué. Vous pouvez l’autoriser dans les paramètres du site de votre navigateur.</string>
   <string name="scanner_open_settings">Ouvrir les paramètres</string>
   <string name="scanner_no_camera">Aucune caméra trouvée</string>
+  <string name="scanner_camera_in_use">Une autre application utilise la caméra. Le scan reprend dès qu’elle est libre.</string>
   <string name="scanner_unsupported">Ce navigateur n’autorise pas l’accès à la caméra ici</string>
   <string name="scanner_error">Impossible de démarrer la caméra</string>
   <string name="scanner_retry">Réessayer</string>
@@ -595,6 +596,11 @@
   <string name="scanner_camera">Caméra</string>
   <string name="scanner_front_camera">Caméra frontale</string>
   <string name="scanner_front_camera_description">Scanne avec la caméra côté écran, par ex. d’une tablette fixée au mur</string>
+  <string name="scanner_back_camera">Caméra arrière</string>
+  <string name="scanner_back_camera_description">Scanne avec la caméra au dos de l’appareil</string>
+  <string name="scanner_external_camera">Caméra externe</string>
+  <string name="scanner_external_camera_description">Une caméra branchée, par ex. en USB ; la caméra arrière tant qu’il n’y en a pas</string>
+  <string name="scanner_switch_camera">Changer de caméra</string>
   <string name="scanner_sound">Son lors du scan</string>
   <string name="scanner_sound_description">Émet un bip quand un code est reconnu</string>
   <string name="scanner_hardware">Scanner matériel</string>

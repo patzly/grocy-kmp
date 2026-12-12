@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Přístup ke kameře je zablokovaný. Můžete ho povolit v nastavení webu ve svém prohlížeči.</string>
   <string name="scanner_open_settings">Otevřít nastavení</string>
   <string name="scanner_no_camera">Nebyla nalezena žádná kamera</string>
+  <string name="scanner_camera_in_use">Kameru používá jiná aplikace. Skenování pokračuje, jakmile bude volná.</string>
   <string name="scanner_unsupported">Tento prohlížeč zde nepovoluje přístup ke kameře</string>
   <string name="scanner_error">Kameru se nepodařilo spustit</string>
   <string name="scanner_retry">Zkusit znovu</string>
@@ -615,6 +616,11 @@
   <string name="scanner_camera">Fotoaparát</string>
   <string name="scanner_front_camera">Přední fotoaparát</string>
   <string name="scanner_front_camera_description">Skenuje fotoaparátem na straně displeje, např. tabletu na zdi</string>
+  <string name="scanner_back_camera">Zadní kamera</string>
+  <string name="scanner_back_camera_description">Skenuje kamerou na zadní straně zařízení</string>
+  <string name="scanner_external_camera">Externí kamera</string>
+  <string name="scanner_external_camera_description">Připojená kamera, např. přes USB; dokud žádná není, zadní kamera</string>
+  <string name="scanner_switch_camera">Přepnout kameru</string>
   <string name="scanner_sound">Zvuk při skenování</string>
   <string name="scanner_sound_description">Pípne, když rozpozná kód</string>
   <string name="scanner_hardware">Hardwarová čtečka</string>

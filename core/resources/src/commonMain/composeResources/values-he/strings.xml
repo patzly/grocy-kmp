@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">הגישה למצלמה חסומה. אפשר לאשר אותה בהגדרות האתר בדפדפן.</string>
   <string name="scanner_open_settings">פתיחת ההגדרות</string>
   <string name="scanner_no_camera">לא נמצאה מצלמה</string>
+  <string name="scanner_camera_in_use">אפליקציה אחרת משתמשת במצלמה. הסריקה תימשך ברגע שהמצלמה תתפנה.</string>
   <string name="scanner_unsupported">הדפדפן הזה לא מאפשר כאן גישה למצלמה</string>
   <string name="scanner_error">לא ניתן היה להפעיל את המצלמה</string>
   <string name="scanner_retry">ניסיון חוזר</string>
@@ -595,6 +596,11 @@
   <string name="scanner_camera">מצלמה</string>
   <string name="scanner_front_camera">מצלמה קדמית</string>
   <string name="scanner_front_camera_description">סורק עם המצלמה שבצד המסך, למשל של טאבלט על הקיר</string>
+  <string name="scanner_back_camera">מצלמה אחורית</string>
+  <string name="scanner_back_camera_description">סורק עם המצלמה בגב המכשיר</string>
+  <string name="scanner_external_camera">מצלמה חיצונית</string>
+  <string name="scanner_external_camera_description">מצלמה מחוברת, למשל ב-USB; המצלמה האחורית כל עוד אין כזו</string>
+  <string name="scanner_switch_camera">החלפת מצלמה</string>
   <string name="scanner_sound">צליל בסריקה</string>
   <string name="scanner_sound_description">מצפצף כשקוד מזוהה</string>
   <string name="scanner_hardware">סורק חומרה</string>

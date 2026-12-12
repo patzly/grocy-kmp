@@ -37,6 +37,7 @@ import com.patrickzedler.grocy.core.scanner.HardwareScannerEffect
 import com.patrickzedler.grocy.core.scanner.LocalBarcodeDecoderFactory
 import com.patrickzedler.grocy.core.scanner.LocalExternalScanner
 import com.patrickzedler.grocy.core.scanner.LocalScannerBehavior
+import com.patrickzedler.grocy.core.scanner.LocalScannerCameraChoice
 import com.patrickzedler.grocy.core.scanner.LocalTextRecognizerFactory
 import com.patrickzedler.grocy.core.ui.AppMenuLinks
 import com.patrickzedler.grocy.core.ui.LocalAppMenuLinks
@@ -124,6 +125,7 @@ fun GrocyApp(
         CompositionLocalProvider(
             LocalBarcodeDecoderFactory provides barcodeDecoderFactory,
             LocalScannerBehavior provides scannerBehaviorOf(scannerOptions),
+            LocalScannerCameraChoice provides graph::chooseScannerCamera,
             LocalExternalScanner provides graph.externalScanner
                 .takeIf { scannerOptions?.hardwareScanner == true },
             LocalBrowserLoginNetwork provides graph::browserLoginNetwork,

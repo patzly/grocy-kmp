@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -47,13 +49,19 @@ import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.ic_rounded_cameraswitch
 import com.patrickzedler.grocy.core.resources.ic_rounded_error
 import com.patrickzedler.grocy.core.resources.ic_rounded_flashlight_off
 import com.patrickzedler.grocy.core.resources.ic_rounded_flashlight_on
 import com.patrickzedler.grocy.core.resources.ic_rounded_no_photography
 import com.patrickzedler.grocy.core.resources.ic_rounded_photo_camera
+import com.patrickzedler.grocy.core.resources.scanner_back_camera
+import com.patrickzedler.grocy.core.resources.scanner_camera_in_use
 import com.patrickzedler.grocy.core.resources.scanner_error
+import com.patrickzedler.grocy.core.resources.scanner_external_camera
+import com.patrickzedler.grocy.core.resources.scanner_front_camera
 import com.patrickzedler.grocy.core.resources.scanner_no_camera
 import com.patrickzedler.grocy.core.resources.scanner_open_settings
 import com.patrickzedler.grocy.core.resources.scanner_permission_allow
@@ -61,6 +69,7 @@ import com.patrickzedler.grocy.core.resources.scanner_permission_denied
 import com.patrickzedler.grocy.core.resources.scanner_permission_denied_browser
 import com.patrickzedler.grocy.core.resources.scanner_permission_message
 import com.patrickzedler.grocy.core.resources.scanner_retry
+import com.patrickzedler.grocy.core.resources.scanner_switch_camera
 import com.patrickzedler.grocy.core.resources.scanner_torch_off
 import com.patrickzedler.grocy.core.resources.scanner_torch_on
 import com.patrickzedler.grocy.core.resources.scanner_unsupported
@@ -128,7 +137,7 @@ fun BarcodeScanner(
         modifier = modifier,
         shape = shape,
         containerColor = containerColor,
-    ) { torchEnabled, onStateChange, previewModifier ->
+    ) { torchEnabled, selection, onStateChange, previewModifier ->
         val decoder = remember(decoderFactory) { decoderFactory.create() }
         DisposableEffect(decoder) {
             onDispose { decoder.close() }
@@ -140,6 +149,7 @@ fun BarcodeScanner(
             analyzer = analyzer,
             isAnalyzing = !paused,
             torchEnabled = torchEnabled,
+            selection = selection,
             shape = shape,
             onResult = { barcodes ->
                 filter.accept(barcodes)?.let {
@@ -167,6 +177,7 @@ internal fun CameraScannerBox(
     containerColor: Color,
     preview: @Composable (
         torchEnabled: Boolean,
+        selection: CameraSelection,
         onStateChange: (CameraState) -> Unit,
         modifier: Modifier,
     ) -> Unit,
@@ -174,6 +185,8 @@ internal fun CameraScannerBox(
     val access = rememberCameraAccess()
     var cameraState by remember { mutableStateOf<CameraState>(CameraState.Starting) }
     var torchEnabled by rememberSaveable { mutableStateOf(false) }
+    val selection = rememberSaveable(saver = CameraSelection.Saver) { CameraSelection() }
+    val onCameraChosen = LocalScannerCameraChoice.current
     // Changing it restarts the camera after a failure
     var attempt by remember { mutableIntStateOf(0) }
 
@@ -225,6 +238,7 @@ internal fun CameraScannerBox(
                     key(attempt) {
                         preview(
                             torchEnabled,
+                            selection,
                             { cameraState = it },
                             Modifier
                                 .fillMaxSize()
@@ -233,13 +247,44 @@ internal fun CameraScannerBox(
                     }
                     when (val state = cameraState) {
                         CameraState.Starting -> LoadingIndicator()
-                        is CameraState.Running -> if (state.hasTorch) {
-                            TorchButton(
-                                enabled = torchEnabled,
-                                onEnabledChange = { torchEnabled = it },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(12.dp),
+                        is CameraState.Running -> {
+                            if (state.hasTorch) {
+                                TorchButton(
+                                    enabled = torchEnabled,
+                                    onEnabledChange = { torchEnabled = it },
+                                    modifier = Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .padding(12.dp),
+                                )
+                            }
+                            val current = selection.current
+                            if (current != null && selection.cameras.size > 1) {
+                                CameraSwitchButton(
+                                    current = current.lens,
+                                    onClick = {
+                                        selection.switch()?.let { next ->
+                                            // The next camera may have no flash to keep on
+                                            torchEnabled = false
+                                            onCameraChosen(next.lens)
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .align(Alignment.BottomStart)
+                                        .padding(12.dp),
+                                )
+                            }
+                        }
+                        // Over the preview, which stays bound, so the camera returns by itself
+                        CameraState.InUse -> Box(
+                            Modifier
+                                .fillMaxSize()
+                                .background(containerColor),
+                        ) {
+                            ScannerMessage(
+                                icon = Res.drawable.ic_rounded_no_photography,
+                                text = stringResource(Res.string.scanner_camera_in_use),
+                                actionLabel = null,
+                                onAction = {},
                             )
                         }
                         is CameraState.Failed -> Unit
@@ -344,6 +389,42 @@ private fun TorchButton(
             )
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CameraSwitchButton(
+    current: CameraLens,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = LocalHapticFeedback.current
+    val description = stringResource(Res.string.scanner_switch_camera)
+    val currentName = stringResource(current.title())
+
+    HapticTooltipBox(text = description, modifier = modifier) {
+        FilledIconButton(
+            onClick = {
+                haptic.confirm()
+                onClick()
+            },
+            modifier = Modifier
+                .clickCursor()
+                .semantics { stateDescription = currentName },
+            shapes = IconButtonDefaults.shapes(),
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_rounded_cameraswitch),
+                contentDescription = description,
+            )
+        }
+    }
+}
+
+private fun CameraLens.title() = when (this) {
+    CameraLens.BACK -> Res.string.scanner_back_camera
+    CameraLens.FRONT -> Res.string.scanner_front_camera
+    CameraLens.EXTERNAL -> Res.string.scanner_external_camera
 }
 
 private fun CameraFailure.message() = when (this) {

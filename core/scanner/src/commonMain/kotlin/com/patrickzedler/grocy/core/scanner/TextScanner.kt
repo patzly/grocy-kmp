@@ -61,7 +61,7 @@ fun TextScanner(
         modifier = modifier,
         shape = shape,
         containerColor = containerColor,
-    ) { torchEnabled, onStateChange, previewModifier ->
+    ) { torchEnabled, selection, onStateChange, previewModifier ->
         val recognizer = remember(recognizerFactory) { recognizerFactory.create() }
         DisposableEffect(recognizer) {
             onDispose { recognizer.close() }
@@ -71,6 +71,7 @@ fun TextScanner(
             analyzer = analyzer,
             isAnalyzing = !paused,
             torchEnabled = torchEnabled,
+            selection = selection,
             shape = shape,
             onResult = { currentOnLines(it) },
             onStateChange = onStateChange,

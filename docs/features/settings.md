@@ -26,7 +26,10 @@ mention nothing of the unlock app. Where the app can read text (`ScannerReposito
 the Play app with ML Kit, once unlocked), a group "Due dates" follows with the switch "Scan
 due dates", on by default (`scan_due_dates`, `grocy.scanDueDates`), which hides the date
 scanners of due date fields when off, see `docs/architecture/scanner.md`. Then a group "Camera"
-with "Front camera" and "Sound on scan", both off by default, and on Android a group "Hardware
+with the single choice "Back camera" (the default), "Front camera" and "External camera" (a
+camera plugged in, the back camera while none is; `frontCamera`, `externalCamera`,
+`ScannerOptions.camera`), which the scanner's switch button also changes, then "Sound on scan",
+off by default, and on Android a group "Hardware
 scanner" with "Built-in scanner", off by default, whose broadcast action and extra show below its
 switch while on and are saved once typing pauses; all in `ScannerOptions`, stored as JSON
 (`scanner_options`, `grocy.scannerOptions`), see `docs/architecture/scanner.md`), Notifications

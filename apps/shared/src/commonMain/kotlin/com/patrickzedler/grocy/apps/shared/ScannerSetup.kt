@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared
 
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.scanner.HardwareScannerConfig
 import com.patrickzedler.grocy.core.scanner.ScannerBehavior
@@ -7,7 +8,7 @@ import com.patrickzedler.grocy.core.scanner.ScannerBehavior
 /** What the camera scanners do with [options], the defaults until they are read. */
 internal fun scannerBehaviorOf(options: ScannerOptions?): ScannerBehavior =
     ScannerBehavior(
-        frontCamera = options?.frontCamera == true,
+        camera = options?.camera ?: CameraLens.BACK,
         scanSound = options?.scanSound == true,
     )
 

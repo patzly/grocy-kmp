@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Kameratilgang er blokkert. Du kan tillate den i nettstedsinnstillingene i nettleseren din.</string>
   <string name="scanner_open_settings">Åpne innstillinger</string>
   <string name="scanner_no_camera">Fant ikke noe kamera</string>
+  <string name="scanner_camera_in_use">En annen app bruker kameraet. Skanningen fortsetter så snart det er ledig.</string>
   <string name="scanner_unsupported">Denne nettleseren tillater ikke kameratilgang her</string>
   <string name="scanner_error">Kameraet kunne ikke startes</string>
   <string name="scanner_retry">Prøv igjen</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Kamera</string>
   <string name="scanner_front_camera">Frontkamera</string>
   <string name="scanner_front_camera_description">Skanner med kameraet på skjermsiden, f.eks. på et nettbrett på veggen</string>
+  <string name="scanner_back_camera">Bakkamera</string>
+  <string name="scanner_back_camera_description">Skanner med kameraet på baksiden av enheten</string>
+  <string name="scanner_external_camera">Eksternt kamera</string>
+  <string name="scanner_external_camera_description">Et tilkoblet kamera, f.eks. via USB; bakkameraet så lenge ingen er tilkoblet</string>
+  <string name="scanner_switch_camera">Bytt kamera</string>
   <string name="scanner_sound">Lyd ved skanning</string>
   <string name="scanner_sound_description">Piper når en kode gjenkjennes</string>
   <string name="scanner_hardware">Maskinvareskanner</string>

@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">相机访问已被阻止。您可以在浏览器的网站设置中允许访问。</string>
   <string name="scanner_open_settings">打开设置</string>
   <string name="scanner_no_camera">未找到相机</string>
+  <string name="scanner_camera_in_use">另一个应用正在使用相机。相机空闲后将继续扫描。</string>
   <string name="scanner_unsupported">此浏览器不允许在此处访问相机</string>
   <string name="scanner_error">无法启动相机</string>
   <string name="scanner_retry">重试</string>
@@ -555,6 +556,11 @@
   <string name="scanner_camera">相机</string>
   <string name="scanner_front_camera">前置相机</string>
   <string name="scanner_front_camera_description">使用屏幕一侧的相机扫描,例如挂在墙上的平板电脑</string>
+  <string name="scanner_back_camera">后置相机</string>
+  <string name="scanner_back_camera_description">使用设备背面的相机扫描</string>
+  <string name="scanner_external_camera">外部相机</string>
+  <string name="scanner_external_camera_description">已连接的相机,例如通过 USB;未连接时使用后置相机</string>
+  <string name="scanner_switch_camera">切换相机</string>
   <string name="scanner_sound">扫描提示音</string>
   <string name="scanner_sound_description">识别到条码时发出提示音</string>
   <string name="scanner_hardware">硬件扫描器</string>

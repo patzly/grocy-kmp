@@ -5,6 +5,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import com.patrickzedler.grocy.core.data.scanner.ScannerRepository
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.FakeUnlockChecker
@@ -204,7 +205,7 @@ class ScannerSettingsViewModelTest {
     fun frontCameraAndSoundAreOffUntilSwitchedOn() = runTest(dispatcher) {
         val viewModel = viewModel()
 
-        viewModel.setFrontCamera(true)
+        viewModel.setCamera(CameraLens.FRONT)
         viewModel.setScanSound(true)
         advanceUntilIdle()
 
@@ -213,6 +214,17 @@ class ScannerSettingsViewModelTest {
             settingsStore.scannerOptions.value,
         )
         assertEquals(settingsStore.scannerOptions.value, viewModel.options.value)
+    }
+
+    @Test
+    fun anExternalCameraReplacesTheFrontCamera() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        viewModel.setCamera(CameraLens.FRONT)
+
+        viewModel.setCamera(CameraLens.EXTERNAL)
+        advanceUntilIdle()
+
+        assertEquals(ScannerOptions(externalCamera = true), settingsStore.scannerOptions.value)
     }
 
     @Test

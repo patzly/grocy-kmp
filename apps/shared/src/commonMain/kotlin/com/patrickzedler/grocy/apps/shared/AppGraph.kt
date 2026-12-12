@@ -54,6 +54,7 @@ import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.navigation.Route
@@ -503,6 +504,11 @@ class AppGraph(
     internal val scansDueDates: StateFlow<Boolean> by lazy { scannerRepository.scansDueDates }
 
     internal val scannerOptions: StateFlow<ScannerOptions?> by lazy { scannerRepository.options }
+
+    /** Keeps the kind of camera switched to in a scanner for the next scanner. */
+    internal fun chooseScannerCamera(camera: CameraLens) {
+        appScope.launch { scannerRepository.updateOptions { it.withCamera(camera) } }
+    }
 
     /** Codes of a hardware scanner, provided to every scanner field by GrocyApp. */
     internal val externalScanner: ExternalScanner by lazy { ExternalScanner() }

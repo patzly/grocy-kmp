@@ -41,15 +41,32 @@ CLAUDE.md.
   in the module manifest together with `android.hardware.camera`, `.autofocus` and `.any` as
   optional features: the permission alone implies a required back camera with autofocus, so Play
   would hide the app from Chromebooks and XR headsets without one (`ScannerManifestTest`).
+  Preview and analysis follow the display's rotation (`CameraRotation`, a display listener):
+  turning by 180° keeps the activity, without it the image and the frames to read would stand
+  on their head. CameraX gives the camera to another app (split screen, a second window) and
+  opens it again once it is free; the scanner watches `cameraInfo.cameraState` (`cameraStateOf`)
+  and shows "Another app is using the camera" over the preview meanwhile, without a retry
+  button. Browsers report no such state reliably, the web scanner keeps its frozen image.
 - Web: `HtmlElementView` with a `<video>` from `getUserMedia` (needs HTTPS); the element lies
   above the Compose canvas, so its corners are rounded with CSS from the shape
   (`toCssBorderRadius`) and Compose overlays cannot cover it. Frames are decoded every 120 ms.
   `zxing_reader.wasm` is copied from node_modules into the web app (`copyZxingWasm` in
   `apps/web`) and loaded from there instead of zxing-wasm's default CDN.
 
-- Front camera and sound (`ScannerOptions`, `ScannerSettingsRoute`): `GrocyApp` provides them as
-  `LocalScannerBehavior`. `cameraFacings` tries the chosen camera first, then the other one
-  (CameraX selectors on Android, any camera last; `facingMode` as `ideal` in browsers). The front
+- Camera and sound (`ScannerOptions`, `ScannerSettingsRoute`): `GrocyApp` provides them as
+  `LocalScannerBehavior` (`camera`, a `CameraLens` of core:model: back, front or external).
+  Each scanner lists the cameras (`orderedCameras`: one back and one front camera like the
+  platform's defaults, then every one plugged in; CameraX's `availableCameraInfos` with their
+  `lensFacing`, external for an unknown one, the browser's `enumerateDevices` with
+  `browserCameraLens` from the reported `facingMode` or the label) and starts `chooseCamera`:
+  the one switched to in this scanner, then the settings' kind, then back, front, external.
+  With more than one camera a switch button (`CameraSwitchButton`, bottom start, its state the
+  camera in use) goes round them (`CameraSelection`, saved with the screen) and keeps the kind
+  for the next scanner (`LocalScannerCameraChoice`, `ScannerOptions.withCamera`); external
+  camera ids are not stored, they change when replugged. Cameras plugged in or out while a
+  scanner is open update the list at once (CameraX's `CameraPresenceListener`, the browser's
+  `devicechange`); an unplugged camera in use gives way to the next one. Browsers start the
+  chosen camera with `deviceId: { exact }`, otherwise by `facingMode` as `ideal`. The front
   camera shows like a mirror (CameraX's viewfinder by itself, `scaleX(-1)` on the web video, by the
   `facingMode` the browser reports for the camera it started, `isMirrored`), its frames are
   decoded unmirrored. The sound is a short beep with every accepted code: Android's

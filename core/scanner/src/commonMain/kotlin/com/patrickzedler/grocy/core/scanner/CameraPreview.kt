@@ -9,6 +9,12 @@ internal sealed interface CameraState {
 
     data class Running(val hasTorch: Boolean) : CameraState
 
+    /**
+     * Another app (or window) took the camera; the platform opens it again once it is free, so
+     * the preview stays and nothing needs a retry.
+     */
+    data object InUse : CameraState
+
     data class Failed(val reason: CameraFailure) : CameraState
 }
 
@@ -34,12 +40,14 @@ internal fun interface FrameAnalyzer<T> {
  *
  * Starts the camera when it enters the composition and stops it when it leaves. Analyzes only
  * while [isAnalyzing]. [shape] rounds the image where the platform cannot clip it otherwise.
+ * Starts the camera [selection] chooses and reports the cameras there are to it.
  */
 @Composable
 internal expect fun <T> CameraPreview(
     analyzer: FrameAnalyzer<T>,
     isAnalyzing: Boolean,
     torchEnabled: Boolean,
+    selection: CameraSelection,
     shape: Shape,
     onResult: (T) -> Unit,
     onStateChange: (CameraState) -> Unit,

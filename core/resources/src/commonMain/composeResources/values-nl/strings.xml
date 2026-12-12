@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Cameratoegang is geblokkeerd. Je kunt die toestaan in de website-instellingen van je browser.</string>
   <string name="scanner_open_settings">Instellingen openen</string>
   <string name="scanner_no_camera">Geen camera gevonden</string>
+  <string name="scanner_camera_in_use">Een andere app gebruikt de camera. Het scannen gaat verder zodra deze vrij is.</string>
   <string name="scanner_unsupported">Deze browser staat hier geen cameratoegang toe</string>
   <string name="scanner_error">De camera kon niet worden gestart</string>
   <string name="scanner_retry">Opnieuw proberen</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Camera</string>
   <string name="scanner_front_camera">Camera aan de voorkant</string>
   <string name="scanner_front_camera_description">Scant met de camera aan de schermkant, bijv. van een tablet aan de muur</string>
+  <string name="scanner_back_camera">Achtercamera</string>
+  <string name="scanner_back_camera_description">Scant met de camera aan de achterkant van het apparaat</string>
+  <string name="scanner_external_camera">Externe camera</string>
+  <string name="scanner_external_camera_description">Een aangesloten camera, bijv. via USB; zolang er geen is, de achtercamera</string>
+  <string name="scanner_switch_camera">Andere camera</string>
   <string name="scanner_sound">Geluid bij scannen</string>
   <string name="scanner_sound_description">Piept wanneer een code wordt herkend</string>
   <string name="scanner_hardware">Hardwarescanner</string>

@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Доступ к камере заблокирован. Его можно разрешить в настройках сайта в браузере.</string>
   <string name="scanner_open_settings">Открыть настройки</string>
   <string name="scanner_no_camera">Камера не найдена</string>
+  <string name="scanner_camera_in_use">Камеру использует другое приложение. Сканирование продолжится, как только она освободится.</string>
   <string name="scanner_unsupported">Этот браузер не разрешает здесь доступ к камере</string>
   <string name="scanner_error">Не удалось запустить камеру</string>
   <string name="scanner_retry">Повторить</string>
@@ -615,6 +616,11 @@
   <string name="scanner_camera">Камера</string>
   <string name="scanner_front_camera">Фронтальная камера</string>
   <string name="scanner_front_camera_description">Сканирует камерой со стороны экрана, например планшета на стене</string>
+  <string name="scanner_back_camera">Основная камера</string>
+  <string name="scanner_back_camera_description">Сканирует камерой на задней стороне устройства</string>
+  <string name="scanner_external_camera">Внешняя камера</string>
+  <string name="scanner_external_camera_description">Подключённая камера, например по USB; пока её нет — основная камера</string>
+  <string name="scanner_switch_camera">Сменить камеру</string>
   <string name="scanner_sound">Звук при сканировании</string>
   <string name="scanner_sound_description">Подаёт сигнал при распознавании кода</string>
   <string name="scanner_hardware">Аппаратный сканер</string>

@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Kamera erişimi engellendi. Tarayıcınızın site ayarlarından izin verebilirsiniz.</string>
   <string name="scanner_open_settings">Ayarları aç</string>
   <string name="scanner_no_camera">Kamera bulunamadı</string>
+  <string name="scanner_camera_in_use">Kamerayı başka bir uygulama kullanıyor. Kamera boşalır boşalmaz taramaya devam edilir.</string>
   <string name="scanner_unsupported">Bu tarayıcı burada kamera erişimine izin vermiyor</string>
   <string name="scanner_error">Kamera başlatılamadı</string>
   <string name="scanner_retry">Tekrar dene</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Kamera</string>
   <string name="scanner_front_camera">Ön kamera</string>
   <string name="scanner_front_camera_description">Ekran tarafındaki kamerayla tarar, ör. duvardaki bir tablette</string>
+  <string name="scanner_back_camera">Arka kamera</string>
+  <string name="scanner_back_camera_description">Cihazın arkasındaki kamerayla tarar</string>
+  <string name="scanner_external_camera">Harici kamera</string>
+  <string name="scanner_external_camera_description">Takılı bir kamera, ör. USB ile; takılı değilken arka kamera</string>
+  <string name="scanner_switch_camera">Kamerayı değiştir</string>
   <string name="scanner_sound">Taramada ses</string>
   <string name="scanner_sound_description">Bir kod tanındığında bip sesi çıkarır</string>
   <string name="scanner_hardware">Donanım tarayıcı</string>

@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.data.scanner.ScannerRepository
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.UnlockState
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.StateFlow
@@ -94,8 +95,8 @@ internal class ScannerSettingsViewModel(
         }
     }
 
-    fun setFrontCamera(frontCamera: Boolean) {
-        update { it.copy(frontCamera = frontCamera) }
+    fun setCamera(camera: CameraLens) {
+        update { it.withCamera(camera) }
     }
 
     fun setScanSound(scanSound: Boolean) {

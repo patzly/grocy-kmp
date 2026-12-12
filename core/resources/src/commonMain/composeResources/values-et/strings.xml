@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Juurdepääs kaamerale on blokeeritud. Saad selle oma brauseri saidiseadetes lubada.</string>
   <string name="scanner_open_settings">Ava seaded</string>
   <string name="scanner_no_camera">Kaamerat ei leitud</string>
+  <string name="scanner_camera_in_use">Kaamerat kasutab teine rakendus. Skannimine jätkub kohe, kui see vabaneb.</string>
   <string name="scanner_unsupported">See brauser ei luba siin kaamerale juurde pääseda</string>
   <string name="scanner_error">Kaamerat ei õnnestunud käivitada</string>
   <string name="scanner_retry">Proovi uuesti</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Kaamera</string>
   <string name="scanner_front_camera">Esikaamera</string>
   <string name="scanner_front_camera_description">Skannib ekraanipoolse kaameraga, nt seinal oleva tahvelarvuti puhul</string>
+  <string name="scanner_back_camera">Tagakaamera</string>
+  <string name="scanner_back_camera_description">Skannib seadme tagaküljel oleva kaameraga</string>
+  <string name="scanner_external_camera">Väline kaamera</string>
+  <string name="scanner_external_camera_description">Ühendatud kaamera, nt USB kaudu; kuni seda pole, tagakaamera</string>
+  <string name="scanner_switch_camera">Vaheta kaamerat</string>
   <string name="scanner_sound">Heli skannimisel</string>
   <string name="scanner_sound_description">Piiksub, kui kood tuvastatakse</string>
   <string name="scanner_hardware">Riistvaraskanner</string>

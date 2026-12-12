@@ -5,6 +5,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            // ScannerBehavior and LocalScannerCameraChoice take its CameraLens
+            api(projects.core.model)
             implementation(projects.core.design)
             implementation(projects.core.resources)
             implementation(libs.jetbrains.lifecycle.runtime.compose)

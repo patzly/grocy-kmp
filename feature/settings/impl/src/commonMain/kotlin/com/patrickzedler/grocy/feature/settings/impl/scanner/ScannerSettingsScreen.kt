@@ -43,19 +43,24 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.model.ScannerEngine
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.app_vending_key
 import com.patrickzedler.grocy.core.resources.ic_rounded_key
 import com.patrickzedler.grocy.core.resources.msg_unlock_description
+import com.patrickzedler.grocy.core.resources.scanner_back_camera
+import com.patrickzedler.grocy.core.resources.scanner_back_camera_description
 import com.patrickzedler.grocy.core.resources.scanner_camera
+import com.patrickzedler.grocy.core.resources.scanner_due_dates
 import com.patrickzedler.grocy.core.resources.scanner_engine
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit_description
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit_locked
 import com.patrickzedler.grocy.core.resources.scanner_engine_zxing
 import com.patrickzedler.grocy.core.resources.scanner_engine_zxing_description
-import com.patrickzedler.grocy.core.resources.scanner_due_dates
+import com.patrickzedler.grocy.core.resources.scanner_external_camera
+import com.patrickzedler.grocy.core.resources.scanner_external_camera_description
 import com.patrickzedler.grocy.core.resources.scanner_front_camera
 import com.patrickzedler.grocy.core.resources.scanner_front_camera_description
 import com.patrickzedler.grocy.core.resources.scanner_hardware
@@ -73,6 +78,7 @@ import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffoldContent
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -127,7 +133,7 @@ internal fun ScannerSettingsScreen(
             scannerOptions(
                 options = currentOptions,
                 actions = ScannerOptionActions(
-                    onFrontCameraChange = viewModel::setFrontCamera,
+                    onCameraChange = viewModel::setCamera,
                     onScanSoundChange = viewModel::setScanSound,
                     onHardwareScannerChange = viewModel::setHardwareScanner,
                 ),
@@ -142,7 +148,7 @@ internal fun ScannerSettingsScreen(
 
 /** What the switches of camera, sound and hardware scanner change. */
 private class ScannerOptionActions(
-    val onFrontCameraChange: (Boolean) -> Unit,
+    val onCameraChange: (CameraLens) -> Unit,
     val onScanSoundChange: (Boolean) -> Unit,
     val onHardwareScannerChange: (Boolean) -> Unit,
 )
@@ -160,21 +166,30 @@ private fun LazyListScope.scannerOptions(
     hardwareFields: HardwareScannerFields?,
 ) {
     segmentedGroup(key = "camera", title = Res.string.scanner_camera) {
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.scanner_front_camera),
-            supporting = stringResource(Res.string.scanner_front_camera_description),
-            checked = options.frontCamera,
-            onCheckedChange = actions.onFrontCameraChange,
-            index = 0,
-            count = 2,
-        )
+        val lenses = CameraLens.entries
+        // Announced together as one choice
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+        ) {
+            lenses.forEachIndexed { index, lens ->
+                ScannerChoiceItem(
+                    title = stringResource(lens.title),
+                    description = stringResource(lens.description),
+                    selected = lens == options.camera,
+                    index = index,
+                    count = lenses.size + 1,
+                    onClick = { actions.onCameraChange(lens) },
+                )
+            }
+        }
         SegmentedSwitchItem(
             headline = stringResource(Res.string.scanner_sound),
             supporting = stringResource(Res.string.scanner_sound_description),
             checked = options.scanSound,
             onCheckedChange = actions.onScanSoundChange,
-            index = 1,
-            count = 2,
+            index = lenses.size,
+            count = lenses.size + 1,
         )
     }
     if (hardwareFields == null) return
@@ -292,10 +307,12 @@ private fun ScannerEngineChoices(
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         engines.forEachIndexed { index, engine ->
-            ScannerEngineItem(
-                engine = engine,
+            val enabled = isSelectable(engine)
+            ScannerChoiceItem(
+                title = stringResource(engine.title),
+                description = stringResource(engine.description(enabled)),
                 selected = engine == activeEngine,
-                enabled = isSelectable(engine),
+                enabled = enabled,
                 index = index,
                 count = engines.size,
                 onClick = { onEngineClick(engine) },
@@ -304,15 +321,17 @@ private fun ScannerEngineChoices(
     }
 }
 
+/** One of the options of a single choice, e.g. the engine or the camera. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ScannerEngineItem(
-    engine: ScannerEngine,
+private fun ScannerChoiceItem(
+    title: String,
+    description: String,
     selected: Boolean,
-    enabled: Boolean,
     index: Int,
     count: Int,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -333,10 +352,24 @@ private fun ScannerEngineItem(
                 RadioButton(selected = selected, enabled = enabled, onClick = null)
             }
         },
-        supportingContent = { Text(stringResource(engine.description(enabled))) },
-        content = { Text(stringResource(engine.title)) },
+        supportingContent = { Text(description) },
+        content = { Text(title) },
     )
 }
+
+private val CameraLens.title: StringResource
+    get() = when (this) {
+        CameraLens.BACK -> Res.string.scanner_back_camera
+        CameraLens.FRONT -> Res.string.scanner_front_camera
+        CameraLens.EXTERNAL -> Res.string.scanner_external_camera
+    }
+
+private val CameraLens.description: StringResource
+    get() = when (this) {
+        CameraLens.BACK -> Res.string.scanner_back_camera_description
+        CameraLens.FRONT -> Res.string.scanner_front_camera_description
+        CameraLens.EXTERNAL -> Res.string.scanner_external_camera_description
+    }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

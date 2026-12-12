@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">L’accés a la càmera està bloquejat. Pots permetre’l a la configuració del lloc del teu navegador.</string>
   <string name="scanner_open_settings">Obrir la configuració</string>
   <string name="scanner_no_camera">No s’ha trobat cap càmera</string>
+  <string name="scanner_camera_in_use">Una altra aplicació està fent servir la càmera. L’escaneig continua tan aviat com quedi lliure.</string>
   <string name="scanner_unsupported">Aquest navegador no permet l’accés a la càmera aquí</string>
   <string name="scanner_error">No s’ha pogut iniciar la càmera</string>
   <string name="scanner_retry">Tornar-ho a provar</string>
@@ -595,6 +596,11 @@
   <string name="scanner_camera">Càmera</string>
   <string name="scanner_front_camera">Càmera frontal</string>
   <string name="scanner_front_camera_description">Escaneja amb la càmera del costat de la pantalla, p. ex. d'una tauleta a la paret</string>
+  <string name="scanner_back_camera">Càmera posterior</string>
+  <string name="scanner_back_camera_description">Escaneja amb la càmera de la part posterior del dispositiu</string>
+  <string name="scanner_external_camera">Càmera externa</string>
+  <string name="scanner_external_camera_description">Una càmera connectada, p. ex. per USB; la càmera posterior mentre no n’hi hagi cap</string>
+  <string name="scanner_switch_camera">Canvia de càmera</string>
   <string name="scanner_sound">So en escanejar</string>
   <string name="scanner_sound_description">Emet un bip quan es reconeix un codi</string>
   <string name="scanner_hardware">Escàner de maquinari</string>

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared
 
+import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.scanner.HardwareScannerConfig
 import com.patrickzedler.grocy.core.scanner.ScannerBehavior
@@ -39,7 +40,14 @@ class ScannerSetupTest {
     fun cameraBehaviorFollowsTheOptions() {
         val options = ScannerOptions(frontCamera = true, scanSound = true)
 
-        assertEquals(ScannerBehavior(frontCamera = true, scanSound = true), scannerBehaviorOf(options))
+        assertEquals(
+            ScannerBehavior(camera = CameraLens.FRONT, scanSound = true),
+            scannerBehaviorOf(options),
+        )
+        assertEquals(
+            CameraLens.EXTERNAL,
+            scannerBehaviorOf(ScannerOptions(externalCamera = true)).camera,
+        )
         assertEquals(ScannerBehavior(), scannerBehaviorOf(null))
     }
 }

@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">カメラへのアクセスがブロックされています。ブラウザーのサイト設定で許可できます。</string>
   <string name="scanner_open_settings">設定を開く</string>
   <string name="scanner_no_camera">カメラが見つかりません</string>
+  <string name="scanner_camera_in_use">別のアプリがカメラを使用しています。空き次第スキャンを続けます。</string>
   <string name="scanner_unsupported">このブラウザーでは、ここでカメラにアクセスできません</string>
   <string name="scanner_error">カメラを起動できませんでした</string>
   <string name="scanner_retry">再試行</string>
@@ -555,6 +556,11 @@
   <string name="scanner_camera">カメラ</string>
   <string name="scanner_front_camera">フロントカメラ</string>
   <string name="scanner_front_camera_description">画面側のカメラでスキャンします(壁に設置したタブレットなど)</string>
+  <string name="scanner_back_camera">背面カメラ</string>
+  <string name="scanner_back_camera_description">端末の背面のカメラでスキャンします</string>
+  <string name="scanner_external_camera">外部カメラ</string>
+  <string name="scanner_external_camera_description">USB などで接続したカメラ。接続されていない間は背面カメラ</string>
+  <string name="scanner_switch_camera">カメラを切り替え</string>
   <string name="scanner_sound">スキャン時の音</string>
   <string name="scanner_sound_description">コードを認識するとビープ音を鳴らします</string>
   <string name="scanner_hardware">ハードウェアスキャナー</string>

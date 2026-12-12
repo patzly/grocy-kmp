@@ -136,6 +136,7 @@
   <string name="scanner_permission_denied_browser">Η πρόσβαση στην κάμερα είναι αποκλεισμένη. Μπορείτε να την επιτρέψετε στις ρυθμίσεις ιστοτόπου του προγράμματος περιήγησής σας.</string>
   <string name="scanner_open_settings">Άνοιγμα ρυθμίσεων</string>
   <string name="scanner_no_camera">Δεν βρέθηκε κάμερα</string>
+  <string name="scanner_camera_in_use">Μια άλλη εφαρμογή χρησιμοποιεί την κάμερα. Η σάρωση συνεχίζεται μόλις ελευθερωθεί.</string>
   <string name="scanner_unsupported">Αυτό το πρόγραμμα περιήγησης δεν επιτρέπει εδώ την πρόσβαση στην κάμερα</string>
   <string name="scanner_error">Δεν ήταν δυνατή η εκκίνηση της κάμερας</string>
   <string name="scanner_retry">Δοκιμάστε ξανά</string>
@@ -575,6 +576,11 @@
   <string name="scanner_camera">Κάμερα</string>
   <string name="scanner_front_camera">Μπροστινή κάμερα</string>
   <string name="scanner_front_camera_description">Σαρώνει με την κάμερα της πλευράς της οθόνης, π.χ. ενός tablet στον τοίχο</string>
+  <string name="scanner_back_camera">Πίσω κάμερα</string>
+  <string name="scanner_back_camera_description">Σαρώνει με την κάμερα στο πίσω μέρος της συσκευής</string>
+  <string name="scanner_external_camera">Εξωτερική κάμερα</string>
+  <string name="scanner_external_camera_description">Μια συνδεδεμένη κάμερα, π.χ. μέσω USB· η πίσω κάμερα όσο δεν υπάρχει καμία</string>
+  <string name="scanner_switch_camera">Εναλλαγή κάμερας</string>
   <string name="scanner_sound">Ήχος κατά τη σάρωση</string>
   <string name="scanner_sound_description">Ηχεί όταν αναγνωρίζεται ένας κωδικός</string>
   <string name="scanner_hardware">Σαρωτής υλικού</string>
