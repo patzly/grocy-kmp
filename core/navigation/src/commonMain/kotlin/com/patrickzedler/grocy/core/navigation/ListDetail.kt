@@ -53,8 +53,8 @@ import androidx.navigation3.scene.SceneStrategyScope
 import com.patrickzedler.grocy.core.design.component.LocalPaneFocus
 import com.patrickzedler.grocy.core.design.component.PaneFocus
 import com.patrickzedler.grocy.core.design.component.WindowFold
-import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.currentWindowFold
+import com.patrickzedler.grocy.core.design.component.resizeCursor
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
@@ -274,7 +274,7 @@ private fun ThreePaneScaffoldScope.PaneDragHandle(state: PaneExpansionState) {
                 }
                 true
             }
-            .clickCursor(),
+            .resizeCursor(),
         interactionSource = interactionSource,
     )
 }

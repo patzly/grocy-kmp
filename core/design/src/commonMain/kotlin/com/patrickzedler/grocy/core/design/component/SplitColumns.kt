@@ -193,7 +193,7 @@ internal fun SplitColumns(
                         stateDescription = stateText
                         customActions = actions
                     }
-                    .clickCursor()
+                    .resizeCursor()
                     .minimumInteractiveComponentSize(),
                 interactionSource = interactionSource,
             )

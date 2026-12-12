@@ -38,6 +38,26 @@ fun Modifier.verticalScrollbar(
     )
 }
 
+/**
+ * [verticalScrollbar] for sideways scrolling: the thumb along the bottom edge of this node,
+ * [bottomInset] above it, e.g. for rows of chips and unwrapped text a mouse cannot scroll
+ * sideways.
+ */
+@Composable
+fun Modifier.horizontalScrollbar(
+    state: ScrollableState,
+    bottomInset: Dp = ScrollbarInset,
+): Modifier {
+    val indicatorState = state.scrollIndicatorState ?: return this
+    return nonInteractiveScrollbar(
+        state = indicatorState,
+        orientation = Orientation.Horizontal,
+        thickness = ScrollbarThickness,
+        mainAxisTrackInset = ScrollbarInset,
+        crossAxisTrackInset = bottomInset,
+    )
+}
+
 internal val ScrollbarThickness = 4.dp
 
 // From the edges of the scrolling area

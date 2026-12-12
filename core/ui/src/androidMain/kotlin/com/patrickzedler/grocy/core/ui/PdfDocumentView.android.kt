@@ -7,6 +7,7 @@ import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
@@ -19,14 +20,31 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.isCtrlPressed
+import androidx.compose.ui.input.pointer.isPrimaryPressed
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -62,12 +80,59 @@ actual fun PdfDocumentView(
     }
     val pages = document ?: return
     val zoom = rememberSaveable(saver = PdfZoomState.Saver) { PdfZoomState() }
+    var viewSize by remember { mutableStateOf(Size.Zero) }
 
     BoxWithConstraints(
         modifier = modifier
             // Two fingers zoom and move; one is left to the list, which scrolls the pages
             // A new window size keeps the zoomed pages in it
-            .onSizeChanged { zoom.coerceOffset(it.toSize()) }
+            .onSizeChanged {
+                viewSize = it.toSize()
+                zoom.coerceOffset(viewSize)
+            }
+            // A mouse zooms with Ctrl and the wheel and, zoomed in, moves the pages by dragging,
+            // before the list scrolls or drags them
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val change = event.changes.firstOrNull() ?: continue
+                        when {
+                            event.type == PointerEventType.Scroll &&
+                                event.keyboardModifiers.isCtrlPressed -> {
+                                zoom.wheel(change.scrollDelta.y, size.toSize())
+                                change.consume()
+                            }
+                            event.type == PointerEventType.Move &&
+                                change.type == PointerType.Mouse &&
+                                event.buttons.isPrimaryPressed &&
+                                zoom.zoom > 1f -> {
+                                zoom.transform(
+                                    factor = 1f,
+                                    pan = change.position - change.previousPosition,
+                                    size = size.toSize(),
+                                )
+                                change.consume()
+                            }
+                        }
+                    }
+                }
+            }
+            .pointerHoverIcon(if (zoom.zoom > 1f) GrabIcon else PointerIcon.Default)
+            // Ctrl+Plus, Ctrl+Minus and Ctrl+0 like a browser, once Tab reached the pages
+            .onKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed) {
+                    return@onKeyEvent false
+                }
+                when (event.key) {
+                    Key.Plus, Key.Equals, Key.NumPadAdd -> zoom.step(zoomIn = true, viewSize)
+                    Key.Minus, Key.NumPadSubtract -> zoom.step(zoomIn = false, viewSize)
+                    Key.Zero, Key.NumPad0 -> zoom.reset()
+                    else -> return@onKeyEvent false
+                }
+                true
+            }
+            .focusable()
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
@@ -122,6 +187,9 @@ actual fun PdfDocumentView(
         }
     }
 }
+
+// Android's open hand over pages that can be moved
+private val GrabIcon = PointerIcon(android.view.PointerIcon.TYPE_GRAB)
 
 /** An open PDF; the renderer only takes one page at a time. */
 private class PdfPages private constructor(

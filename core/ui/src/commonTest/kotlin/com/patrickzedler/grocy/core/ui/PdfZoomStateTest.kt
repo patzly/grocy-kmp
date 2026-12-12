@@ -55,4 +55,40 @@ class PdfZoomStateTest {
 
         assertEquals(PdfZoomState.MAX_ZOOM, state.zoom)
     }
+
+    @Test
+    fun aNotchOfTheWheelAwayFromTheUserZoomsIn() {
+        val state = PdfZoomState()
+
+        state.wheel(wheelDelta = -1f, size = window)
+
+        assertEquals(PdfZoomState.WHEEL_STEP, state.zoom)
+    }
+
+    @Test
+    fun theWheelNeverZoomsOutBelowThePagesWidth() {
+        val state = PdfZoomState(zoom = 1.5f, offset = Offset(50f, 50f))
+
+        state.wheel(wheelDelta = 10f, size = window)
+
+        assertEquals(1f to Offset.Zero, state.zoom to state.offset)
+    }
+
+    @Test
+    fun theKeysZoomInStepsUpToTheMaximum() {
+        val state = PdfZoomState()
+
+        repeat(20) { state.step(zoomIn = true, size = window) }
+
+        assertEquals(PdfZoomState.MAX_ZOOM, state.zoom)
+    }
+
+    @Test
+    fun ctrlZeroGoesBackToThePagesWidth() {
+        val state = PdfZoomState(zoom = 3f, offset = Offset(100f, -100f))
+
+        state.reset()
+
+        assertEquals(1f to Offset.Zero, state.zoom to state.offset)
+    }
 }

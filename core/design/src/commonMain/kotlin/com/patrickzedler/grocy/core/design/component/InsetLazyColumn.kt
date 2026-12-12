@@ -224,9 +224,12 @@ fun EdgeToEdgeRow(
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val viewportWidth = constraints.maxWidth
+        val scrollState = rememberScrollState()
         Row(
             modifier = Modifier
-                .horizontalScroll(rememberScrollState())
+                // Below the chips, inside the row's height
+                .horizontalScrollbar(scrollState, bottomInset = 0.dp)
+                .horizontalScroll(scrollState)
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints.copy(minWidth = 0))
                     fun PaddingValues.start() = calculateStartPadding(layoutDirection).roundToPx()

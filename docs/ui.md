@@ -19,7 +19,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `LazyListScrollIndicatorState` instead of Compose's estimate (the visible items' average
   size for all of them, so the thumb jumped with every item of another height): it remembers
   each laid out item's size (`ItemSizes`) and estimates only the others, by the known average;
-  other items at the same indices start anew.
+  other items at the same indices start anew. What scrolls sideways shows the same thumb along
+  its bottom edge (`Modifier.horizontalScrollbar`): the filter chips of `EdgeToEdgeRow` and the
+  unwrapped log text; the whole day events of the calendar's time grid scroll with
+  `verticalScrollbar`.
 - Button groups of icon buttons (`ButtonGroupItems.kt` of `core:design`): Material's 12.dp lie
   between the visible containers, the touch targets take no room in the group (48.dp targets
   of narrow 32.dp buttons would leave 16.dp at least): Compose's hit test extends small
@@ -79,9 +82,14 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   out and move to their new place with the default spring, e.g. between groups.
 - Chips: `LocalChipSize` (`core:forms`) provides `ChipSize.LARGE` for field and filter chips
   readable at arm's length (title medium, 40.dp high, 20.dp icons), e.g. the shopping mode.
+- Handles that move a border sideways (the panes' drag handle, `SplitColumns`) show
+  `Modifier.resizeCursor()` instead of `clickCursor`: Android's double arrow, the hand in
+  browsers, whose arrows Compose cannot show.
 - `PdfDocumentView` (`core:ui`): a PDF in a bounded height that scrolls on its own. Android renders
-  its pages with `PdfRenderer` (two fingers zoom, one scrolls; temp file gone once opened; zoom
-  and offset saved in `PdfZoomState`, kept within the window when it changes size), browsers
+  its pages with `PdfRenderer` (two fingers zoom, one scrolls; with a mouse Ctrl+wheel zooms,
+  zoomed in a drag moves the pages under Android's grab cursor; Ctrl+Plus/Minus/0 once Tab
+  reached them; temp file gone once opened; zoom and offset saved in `PdfZoomState`, kept within
+  the window when it changes size), browsers
   use their viewer in an `iframe` on a blob that is always of the type PDF (it shares the app's
   origin, so it must never run as a page) that lies above all of Compose: `isCovered` hides it while a
   menu, dialog or snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`,

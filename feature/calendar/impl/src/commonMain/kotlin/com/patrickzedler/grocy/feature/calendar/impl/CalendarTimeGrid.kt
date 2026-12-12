@@ -178,9 +178,12 @@ private fun AllDayChips(
     BoxWithConstraints(modifier.heightIn(max = AllDayMaxHeight)) {
         val showsIcon = maxWidth >= ChipIconMinWidth
         val showsKind = maxWidth >= ChipKindMinWidth
+        val scrollState = rememberScrollState()
         Column(
             verticalArrangement = Arrangement.spacedBy(ChipGap),
-            modifier = Modifier.verticalScroll(rememberScrollState()),
+            modifier = Modifier
+                .verticalScrollbar(scrollState)
+                .verticalScroll(scrollState),
         ) {
             wholeDay.take(shown).forEach { event ->
                 EventChip(event, showsKind, colors, showsIcon, onEventClick)

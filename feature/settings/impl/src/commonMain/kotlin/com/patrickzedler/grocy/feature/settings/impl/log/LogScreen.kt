@@ -59,6 +59,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.horizontalScrollbar
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
 import com.patrickzedler.grocy.core.resources.Res
@@ -346,12 +347,15 @@ private fun LogText(log: String?) {
 
         // Long lines stay readable as they are, the text scrolls sideways
         else -> SelectionContainer {
+            val scrollState = rememberScrollState()
             Text(
                 text = log,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 softWrap = false,
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                modifier = Modifier
+                    .horizontalScrollbar(scrollState)
+                    .horizontalScroll(scrollState),
             )
         }
     }
