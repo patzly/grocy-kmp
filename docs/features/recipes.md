@@ -64,6 +64,11 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   (`/recipes/{id}/printlabel`), and "Put on shopping list" without Grocy's question: all
   missing products (`add-not-fulfilled-products-to-shoppinglist`), but nothing is sent while
   the shopping list covers what is missing already, so repeating it never adds anything twice.
+- Print (the card's menu, Grocy's print button): `recipePrintBody` builds Grocy's printout per
+  recipe of the card, its name, energy and costs, "Ingredients" by group with note, variable
+  amount, "Disabled", energy and costs at the end of a line, then "Preparation" as text
+  (`htmlToPlainText`, no markup of the server); picture, stock and buttons stay on the screen like
+  in Grocy. `rememberDocumentPrinter().printHtml` hands it to the system's print dialog.
 - Card (`RecipeScreen`, `RecipeViewModel`): "Recipe" as title, the picture right below the app
   bar, as wide as the content and fully rounded (`CircleShape`, 2:1); then the recipe's name
   (headline small, a heading) with the requirements as status chips like the list's, Grocy's

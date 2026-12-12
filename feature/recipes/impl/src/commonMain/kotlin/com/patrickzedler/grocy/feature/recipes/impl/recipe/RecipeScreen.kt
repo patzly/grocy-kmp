@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -113,6 +114,8 @@ import com.patrickzedler.grocy.core.resources.recipes_status_enough
 import com.patrickzedler.grocy.core.resources.stock_entry_due_soon
 import com.patrickzedler.grocy.core.resources.stock_entry_expired
 import com.patrickzedler.grocy.core.resources.stock_entry_overdue
+import com.patrickzedler.grocy.core.ui.printPage
+import com.patrickzedler.grocy.core.ui.rememberDocumentPrinter
 import com.patrickzedler.grocy.feature.recipes.impl.RecipePicture
 import com.patrickzedler.grocy.feature.recipes.impl.actions.RecipeActionEvent
 import com.patrickzedler.grocy.feature.recipes.impl.actions.RecipeActionsHost
@@ -170,6 +173,7 @@ internal fun RecipeScreen(
     RecipeActionsHost(actions, snackbarHostState, links.onActionDone)
     LabelPrintEffect(stockPageActions.labels, snackbarHostState)
     RecipeDialogs(viewModel, current)
+    val printRecipe = rememberRecipePrint(current)
 
     SegmentedListScreen(
         // The name heads the first item, like the picture it belongs to the content
@@ -187,6 +191,7 @@ internal fun RecipeScreen(
                 actions = actions,
                 onEditClick = links.onEditClick,
                 onGrocycodeDownload = downloadGrocycode,
+                onPrintClick = printRecipe,
             )
         }.orEmpty(),
         pane = pane,
@@ -484,6 +489,68 @@ private fun NameItem(state: RecipeUiState, isSavingServings: Boolean, index: Int
                 }
             }
         }
+    }
+}
+
+/** Prints the card like Grocy's print button, null until it is loaded. */
+@Composable
+private fun rememberRecipePrint(state: RecipeUiState?): (() -> Unit)? {
+    state ?: return null
+    val printer = rememberDocumentPrinter()
+    val language = LocalLocale.current.toLanguageTag()
+    val separator = platformDecimalSeparator()
+    val texts = RecipePrintTexts(
+        ingredients = stringResource(Res.string.recipe_ingredients),
+        preparation = stringResource(Res.string.recipe_preparation),
+        variableAmount = stringResource(Res.string.recipe_ingredient_variable_amount),
+        disabled = stringResource(Res.string.products_disabled),
+    )
+    val config = state.config
+    val fulfillment = state.fulfillment
+    val facts = listOfNotNull(
+        fulfillment?.takeIf { it.calories > 0 }?.let {
+            stringResource(
+                Res.string.recipe_energy_per_serving,
+                formatDecimal(it.calories, ENERGY_DECIMALS, separator),
+                config.energyUnit,
+            )
+        },
+        costsText(state).takeIf { fulfillment != null && config.stockPriceTracking },
+    )
+    return {
+        val recipes = state.sections.mapIndexed { index, section ->
+            PrintedRecipe(
+                name = section.name,
+                facts = if (index == 0) facts else emptyList(),
+                groups = section.groups.map { group ->
+                    PrintedGroup(
+                        title = group.title,
+                        ingredients = group.lines.map { line ->
+                            PrintedIngredient(
+                                text = line.text,
+                                note = line.note,
+                                isVariableAmount = line.isVariableAmount,
+                                isDisabled = !line.productActive,
+                                energy = line.calories.takeIf { it > 0 }?.let {
+                                    val energy = formatDecimal(it, ENERGY_DECIMALS, separator)
+                                    "$energy ${config.energyUnit}"
+                                },
+                                costs = if (config.stockPriceTracking) {
+                                    formatCurrency(line.costs, config.currency, state.priceDecimals)
+                                } else {
+                                    null
+                                },
+                            )
+                        },
+                    )
+                },
+                description = section.description,
+            )
+        }
+        printer.printHtml(
+            title = state.recipe.name,
+            html = printPage(state.recipe.name, language, recipePrintBody(recipes, texts)),
+        )
     }
 }
 

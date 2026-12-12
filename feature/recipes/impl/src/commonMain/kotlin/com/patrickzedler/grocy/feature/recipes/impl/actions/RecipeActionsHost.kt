@@ -28,6 +28,7 @@ import com.patrickzedler.grocy.core.productcard.rememberGrocycodeDownload
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_copy
 import com.patrickzedler.grocy.core.resources.action_delete
+import com.patrickzedler.grocy.core.resources.action_print
 import com.patrickzedler.grocy.core.resources.data_none
 import com.patrickzedler.grocy.core.resources.data_save_failed
 import com.patrickzedler.grocy.core.resources.grocycode_download_of
@@ -69,11 +70,18 @@ internal fun recipeMenuGroups(
     onEditClick: (recipeId: Int) -> Unit,
     onGrocycodeDownload: (recipeId: Int) -> Unit,
     canPutOnShoppingList: Boolean? = null,
+    onPrintClick: (() -> Unit)? = null,
 ): List<List<AppBarMenuItem>> {
     val recipe = stringResource(Res.string.grocycode_recipe)
     return listOf(
         listOfNotNull(newWindowMenuItem(RecipeRoute(recipeId))),
-        listOf(AppBarMenuItem(stringResource(Res.string.recipe_edit)) { onEditClick(recipeId) }),
+        listOfNotNull(
+            AppBarMenuItem(stringResource(Res.string.recipe_edit)) { onEditClick(recipeId) },
+            // Grocy's print button of the card
+            onPrintClick?.let { onClick ->
+                AppBarMenuItem(stringResource(Res.string.action_print), onClick = onClick)
+            },
+        ),
         listOfNotNull(
             // The menu's short name of Grocy's "Put missing products on shopping list"
             canPutOnShoppingList?.let { enabled ->
