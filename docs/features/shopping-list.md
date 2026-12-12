@@ -43,8 +43,7 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   printer" (only with `ServerConfig.thermalPrinter`) lets the server print. Grocy's userfield
   columns stay on the screen.
 - Left out on purpose: the month calendar of `shopping_list_show_calendar` (a plain date picker
-  without data beside the table) and collapsing groups (only the shopping mode collapses them);
-  "create or assign product" for unknown barcodes (a scan only picks known products).
+  without data beside the table) and collapsing groups (only the shopping mode collapses them).
 - "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`
   as detail beside the list (`openDetail`, the list it was opened from; the list marks the
   item), whose booking removes the item
@@ -121,4 +120,5 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   locked.
 - "Add to shopping list" and the item form share their fields (`ShoppingListItemInputs`,
   `ShoppingListItemFields`); `ShoppingListRepository.addProduct` keeps Grocy's merge of
-  add-product.
+  add-product. A scanned or typed code no product has asks Grocy's "Create or assign product"
+  in the item form (`UnknownProductDialog`, like the stock bookings).
