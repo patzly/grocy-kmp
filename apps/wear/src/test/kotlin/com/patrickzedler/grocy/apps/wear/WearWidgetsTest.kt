@@ -6,6 +6,8 @@ import com.patrickzedler.grocy.core.wear.WearAreaWidget
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class WearWidgetsTest {
 
@@ -59,5 +61,24 @@ class WearWidgetsTest {
 
         // The system finds a widget's service by its class, a shared one would update the others
         assertEquals(WearAreaWidget.entries.size, classes.toSet().size)
+    }
+
+    @Test
+    fun aLoggedOutCardOrFullScreenWidgetAsksToLogIn() {
+        assertTrue(showsLoginButton(WidgetKind.LARGE, isLoggedOut = true))
+        assertTrue(showsLoginButton(WidgetKind.FULL_SCREEN, isLoggedOut = true))
+    }
+
+    @Test
+    fun aSmallOrLoggedInWidgetHasNoLoginButton() {
+        assertFalse(showsLoginButton(WidgetKind.SMALL, isLoggedOut = true))
+        assertFalse(showsLoginButton(WidgetKind.LARGE, isLoggedOut = false))
+    }
+
+    @Test
+    fun onlyAFullScreenWidgetIsOnBlack() {
+        assertTrue(widgetBackgroundIsBlack(WidgetKind.FULL_SCREEN))
+        assertFalse(widgetBackgroundIsBlack(WidgetKind.SMALL))
+        assertFalse(widgetBackgroundIsBlack(WidgetKind.LARGE))
     }
 }

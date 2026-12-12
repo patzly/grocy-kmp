@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon at Wear OS's splash size; the splash screen masks it round -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+    android:width="@dimen/splash_icon_size"
+    android:height="@dimen/splash_icon_size"
+    android:drawable="@mipmap/ic_launcher_nightly"
+    android:gravity="center" />
+</layer-list>

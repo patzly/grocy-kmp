@@ -37,6 +37,9 @@ sealed interface WearState {
     ) : WearState
 }
 
+/** Whether the splash screen stays: until the stored login is read, so no login page flashes. */
+fun keepsSplash(state: WearState): Boolean = state == WearState.Loading
+
 /** The login entered on the watch. */
 data class WearLoginForm(
     val serverUrl: String = "",

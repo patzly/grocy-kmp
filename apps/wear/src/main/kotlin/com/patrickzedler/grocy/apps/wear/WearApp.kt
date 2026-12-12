@@ -73,9 +73,10 @@ import com.patrickzedler.grocy.core.wear.WearShoppingItem
 import com.patrickzedler.grocy.core.wear.WearShoppingState
 import com.patrickzedler.grocy.core.wear.WearState
 import com.patrickzedler.grocy.core.wear.WearTaskViewModel
-import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import com.patrickzedler.grocy.core.wear.WearTasksViewModel
 import com.patrickzedler.grocy.core.wear.WearViewModel
+import com.patrickzedler.grocy.core.wear.WearWidgetTarget
+import com.patrickzedler.grocy.core.wear.keepsSplash
 import kotlinx.coroutines.flow.StateFlow
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -89,6 +90,7 @@ fun WearApp(
     graph: WearGraph,
     widgetTarget: StateFlow<WearWidgetTarget?>,
     onWidgetTargetOpened: () -> Unit,
+    onContentReady: () -> Unit = {},
 ) {
     val viewModel = viewModel {
         WearViewModel(graph.auth, graph.shoppingList, graph.home, graph.sync, graph.phone)
@@ -98,6 +100,7 @@ fun WearApp(
     val addViewModel = viewModel { WearAddViewModel(graph.shoppingAdd) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
+    LaunchedEffect(state) { if (!keepsSplash(state)) onContentReady() }
 
     LifecycleResumeEffect(viewModel) {
         viewModel.onStart()

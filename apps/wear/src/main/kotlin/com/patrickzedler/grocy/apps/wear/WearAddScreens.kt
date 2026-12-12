@@ -43,6 +43,8 @@ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_add
+import com.patrickzedler.grocy.core.resources.action_decrease
+import com.patrickzedler.grocy.core.resources.action_increase
 import com.patrickzedler.grocy.core.resources.data_amount
 import com.patrickzedler.grocy.core.resources.ic_rounded_add
 import com.patrickzedler.grocy.core.resources.ic_rounded_remove
@@ -186,13 +188,13 @@ internal fun WearAddAmountScreen(viewModel: WearAddViewModel) {
             decreaseIcon = {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_remove),
-                    contentDescription = null,
+                    contentDescription = stringResource(Res.string.action_decrease),
                 )
             },
             increaseIcon = {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_add),
-                    contentDescription = null,
+                    contentDescription = stringResource(Res.string.action_increase),
                 )
             },
             modifier = Modifier

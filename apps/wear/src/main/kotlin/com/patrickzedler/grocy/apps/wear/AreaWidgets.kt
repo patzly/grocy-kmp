@@ -28,10 +28,11 @@ import androidx.wear.compose.remote.material3.RemoteCompactButton
 import androidx.wear.compose.remote.material3.RemoteIcon
 import androidx.wear.compose.remote.material3.RemoteMaterialTheme
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.login_title
 import com.patrickzedler.grocy.core.resources.wear_area_off
 import com.patrickzedler.grocy.core.resources.wear_login_waiting
-import com.patrickzedler.grocy.core.wear.WearSection
 import com.patrickzedler.grocy.core.wear.WearAreaWidget
+import com.patrickzedler.grocy.core.wear.WearSection
 import com.patrickzedler.grocy.core.wear.WearWidgetLine
 import com.patrickzedler.grocy.core.wear.WearWidgetState
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
@@ -70,9 +71,14 @@ abstract class AreaWidget(private val area: WearAreaWidget) : GlanceWearWidget()
                 ).joinToString(" · ")
             },
             lines = (state as? WearWidgetState.Shown)?.lines.orEmpty().take(layout.items),
+            login = if (showsLoginButton(layout.kind, state == WearWidgetState.LoggedOut)) {
+                getString(Res.string.login_title)
+            } else {
+                null
+            },
         )
         val section = (state as? WearWidgetState.Shown)?.section ?: area.sections.first()
-        return grocyWidgetDocument {
+        return grocyWidgetDocument(layout.kind) {
             AreaContent(texts, area.icon, section, layout.kind)
         }
     }
@@ -81,6 +87,7 @@ abstract class AreaWidget(private val area: WearAreaWidget) : GlanceWearWidget()
         val title: String,
         val headline: String,
         val lines: List<WearWidgetLine>,
+        val login: String?,
     )
 
     @RemoteComposable
@@ -135,6 +142,7 @@ abstract class AreaWidget(private val area: WearAreaWidget) : GlanceWearWidget()
                 maxLines = if (texts.lines.isEmpty()) 3 else 1,
             )
             texts.lines.forEach { LineButton(it) }
+            texts.login?.let { LoginButton(it) }
         }
     }
 

@@ -10,6 +10,14 @@ Deliberately not on the watch: purchase, inventory, transfer, the scanner, maste
 forms, manuals, the calendar. Each screen is checked on a small (192 dp) and a large (227 dp)
 round display, also with large text.
 
+## Start
+
+The splash screen follows Wear OS: the round launcher icon at 48 dp on black
+(`Theme.Grocy.Wear.Starting`, `androidx.core:core-splashscreen`, so Wear OS 3 shows it too; the
+nightly build its own icon, `src/nightly/res`), kept until the stored login is read
+(`keepsSplash`), so neither a spinner nor the login page flashes up. The launcher names the
+nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
+
 ## Start page
 
 - `WearHome` counts what each area has from the database, with the user's "due soon" days and
@@ -173,7 +181,7 @@ round display, also with large text.
   `RadioButton`s with their stock, last "Add as note" with the whole text; one exact match or no
   match at all chooses itself, so the edge button "Add" is all it takes. The amount (only for
   products) is in the product's purchase unit on its own page, a `Stepper` that the crown and
-  bezel also turn (`rotarySteps`). A product goes through Grocy's "Add to shopping list"
+  bezel also turn (`rotarySteps`); its minus and plus are "Decrease" and "Increase" for TalkBack. A product goes through Grocy's "Add to shopping list"
   (amount converted to the stock unit, which adds to an item of it on the list), a note as a new
   item of the shown list. Offline both are queued like on the phone and the row shows the `sync`
   icon until sent. Success confirms and returns to the list; a rejected request shows a failure
@@ -205,8 +213,9 @@ the system finds a widget's service by its class name.
 `widgetLayoutOf` turns the container into a `WidgetLayout`: `SMALL` (a short card, icon, name and
 counts, no items), `LARGE` (name with icon, counts, the items that fit, one at 104 dp and two at 136
 dp) and `FULL_SCREEN` (the full screen container, the system shows the name above it, so only counts
-and up to three items). The background is `surfaceContainerLow` of `dynamicRemoteColorScheme` with
-`GrocyColorScheme` as fallback; text asks the system font for full roundness (`RoundedText`),
+and up to three items). The background of a card is `surfaceContainerLow` of
+`dynamicRemoteColorScheme` with `GrocyColorScheme` as fallback, full screen it is black like every
+Wear OS screen (`widgetBackgroundIsBlack`); text asks the system font for full roundness (`RoundedText`),
 widgets cannot load fonts. A tap of the card opens the area, of an item its page with the area below
 it (`openIntent`: a `PendingIntent` per target, told apart by `Intent.setIdentifier`, extras
 `EXTRA_SECTION`/`EXTRA_ID`; `MainActivity` is `singleTask` and passes them to `WearApp`,
@@ -217,7 +226,9 @@ and, outside the small card, the next items. `AreaWidget` (Chores & tasks, overd
 together, `WearAreaWidget.DUE_TODAY`; Chores, Tasks, Batteries, Stock, Meal plan): `WearAreaWidgets`
 builds them in `core:wear` from the start page's counts and the areas' own lists
 (`wearWidgetState`), the items in the order of the areas' pages, overdue and expired ones in the
-error colors. Logged out they ask for the phone, an area the server switched off says so. Each
+error colors. Logged out they ask for the phone, cards and full screen with a "Login" button that
+opens the app's login (`showsLoginButton`, `openAppIntent`); an area the server switched off says
+so. Each
 answers from the database, then `refreshForWidget` / `WearAreaWidgets.refresh` downloads at most
 once a minute (the meal plan not the recipes); `WearGraph` pushes an update (`triggerUpdateAll`,
 failures only logged) whenever a widget's state changes. The start page and the widgets share their

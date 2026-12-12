@@ -27,6 +27,7 @@ import androidx.wear.compose.remote.material3.RemoteCircularProgressIndicator
 import androidx.wear.compose.remote.material3.RemoteIcon
 import androidx.wear.compose.remote.material3.RemoteMaterialTheme
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.login_title
 import com.patrickzedler.grocy.core.resources.shopping_list_list
 import com.patrickzedler.grocy.core.resources.shopping_list_status_done
 import com.patrickzedler.grocy.core.resources.shopping_list_status_undone
@@ -58,9 +59,14 @@ class ShoppingListWidget : GlanceWearWidget() {
             headline = summary?.let { headlineOf(it) } ?: getString(Res.string.wear_login_waiting),
             body = summary?.nextItems?.takeIf { it.isNotEmpty() && layout.kind != WidgetKind.SMALL }
                 ?.joinToString(", "),
+            login = if (showsLoginButton(layout.kind, isLoggedOut = summary == null)) {
+                getString(Res.string.login_title)
+            } else {
+                null
+            },
         )
         val progress = summary?.takeIf { it.total > 0 }?.let { 1f - it.left.toFloat() / it.total }
-        return grocyWidgetDocument { ShoppingContent(texts, progress) }
+        return grocyWidgetDocument(layout.kind) { ShoppingContent(texts, progress) }
     }
 
     private suspend fun headlineOf(summary: WearWidgetSummary): String = when {
@@ -69,7 +75,12 @@ class ShoppingListWidget : GlanceWearWidget() {
         else -> getString(Res.string.shopping_list_status_undone, summary.left)
     }
 
-    private class ShoppingTexts(val title: String, val headline: String, val body: String?)
+    private class ShoppingTexts(
+        val title: String,
+        val headline: String,
+        val body: String?,
+        val login: String?,
+    )
 
     @RemoteComposable
     @Composable
@@ -96,6 +107,7 @@ class ShoppingListWidget : GlanceWearWidget() {
             texts.body?.let {
                 RoundedText(it, typography.bodySmall, color = colors.onSurfaceVariant, maxLines = 3)
             }
+            texts.login?.let { LoginButton(it) }
         }
     }
 

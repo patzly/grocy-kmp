@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -13,12 +14,21 @@ class MainActivity : ComponentActivity() {
     private val widgetTarget = MutableStateFlow<WearWidgetTarget?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Must run before super.onCreate, it swaps the starting theme for the app's
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        var isContentReady = false
+        splashScreen.setKeepOnScreenCondition { !isContentReady }
         val graph = (application as WearApplication).graph
         // A recreated activity keeps its pages, the tap that started it was handled
         if (savedInstanceState == null) widgetTarget.value = intent.widgetTarget()
         setContent {
-            WearApp(graph, widgetTarget, onWidgetTargetOpened = { widgetTarget.value = null })
+            WearApp(
+                graph = graph,
+                widgetTarget = widgetTarget,
+                onWidgetTargetOpened = { widgetTarget.value = null },
+                onContentReady = { isContentReady = true },
+            )
         }
     }
 

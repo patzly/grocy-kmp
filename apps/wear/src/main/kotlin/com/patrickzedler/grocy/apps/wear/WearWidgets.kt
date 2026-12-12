@@ -3,11 +3,13 @@ package com.patrickzedler.grocy.apps.wear
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import androidx.compose.remote.creation.compose.action.rememberPendingIntentAction
 import androidx.compose.remote.creation.compose.layout.RemoteBox
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.background
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
+import androidx.compose.remote.creation.compose.modifier.fillMaxWidth
 import androidx.compose.remote.creation.compose.state.RemoteColor
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.creation.compose.state.rs
@@ -15,11 +17,14 @@ import androidx.compose.remote.creation.compose.text.RemoteFontVariation
 import androidx.compose.remote.creation.compose.text.RemoteTextOverflow
 import androidx.compose.remote.creation.compose.text.RemoteTextStyle
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.glance.wear.WearWidgetDocument
 import androidx.glance.wear.core.ContainerInfo
+import androidx.wear.compose.remote.material3.RemoteCompactButton
 import androidx.wear.compose.remote.material3.RemoteMaterialTheme
 import androidx.wear.compose.remote.material3.RemoteText
 import androidx.wear.compose.remote.material3.dynamicRemoteColorScheme
+import com.patrickzedler.grocy.core.wear.WearPalette
 import com.patrickzedler.grocy.core.wear.WearSection
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
 
@@ -66,6 +71,25 @@ internal fun Context.openIntent(target: WearWidgetTarget): PendingIntent =
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
+/** A tap of a widget that opens the app at its start page, its login while logged out. */
+internal fun Context.openAppIntent(): PendingIntent =
+    PendingIntent.getActivity(
+        this,
+        0,
+        Intent(this, MainActivity::class.java).setIdentifier(APP_INTENT_KEY),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+// Apart from the targets' intents, whose keys always name a section
+private const val APP_INTENT_KEY = "app"
+
+/** Whether a logged out widget of [kind] has room for its Login button. */
+internal fun showsLoginButton(kind: WidgetKind, isLoggedOut: Boolean): Boolean =
+    isLoggedOut && kind != WidgetKind.SMALL
+
+/** Whether a widget of [kind] fills the screen, which is black on Wear OS, not a card. */
+internal fun widgetBackgroundIsBlack(kind: WidgetKind): Boolean = kind == WidgetKind.FULL_SCREEN
+
 /** What tells the intents of two targets apart. */
 internal val WearWidgetTarget.key: String
     get() = "${section.name}-${id ?: ""}"
@@ -79,9 +103,10 @@ internal const val EXTRA_ID = "com.patrickzedler.grocy.wear.ID"
 
 /**
  * A widget's document: the card in the watch face's colors where the system offers them,
- * otherwise the app's green, [content] on it.
+ * otherwise the app's green, [content] on it; full screen on black like every Wear OS screen.
  */
 internal fun grocyWidgetDocument(
+    kind: WidgetKind,
     content: @RemoteComposable @Composable () -> Unit,
 ): WearWidgetDocument = WearWidgetDocument(
     background = {
@@ -89,7 +114,13 @@ internal fun grocyWidgetDocument(
             RemoteBox(
                 modifier = RemoteModifier
                     .fillMaxSize()
-                    .background(RemoteMaterialTheme.colorScheme.surfaceContainerLow),
+                    .background(
+                        if (widgetBackgroundIsBlack(kind)) {
+                            RemoteColor(Color(WearPalette.background))
+                        } else {
+                            RemoteMaterialTheme.colorScheme.surfaceContainerLow
+                        },
+                    ),
             )
         }
     },
@@ -102,6 +133,18 @@ private fun GrocyWidgetTheme(content: @RemoteComposable @Composable () -> Unit) 
     RemoteMaterialTheme(
         colorScheme = dynamicRemoteColorScheme(fallbackColorScheme = GrocyColorScheme),
         content = content,
+    )
+}
+
+/** The call to log in of a logged out widget; it opens the app's login. */
+@RemoteComposable
+@Composable
+internal fun LoginButton(label: String) {
+    val open = rememberPendingIntentAction { it.openAppIntent() }
+    RemoteCompactButton(
+        onClick = open,
+        modifier = RemoteModifier.fillMaxWidth(),
+        label = { RoundedText(label, RemoteMaterialTheme.typography.labelMedium) },
     )
 }
 
