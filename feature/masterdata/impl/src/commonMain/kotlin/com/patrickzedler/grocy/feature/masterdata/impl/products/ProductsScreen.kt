@@ -37,8 +37,10 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.ListDetailItem
 import com.patrickzedler.grocy.core.forms.ObjectActionEvent
@@ -332,6 +334,7 @@ private fun ProductItem(
     }
     val supporting = listOfNotNull(details.ifEmpty { null }, minStock)
     val pictureDescription = stringResource(Res.string.products_has_picture)
+    val contextMenu = rememberContextMenuState()
 
     ListDetailItem(
         selected = selected,
@@ -341,6 +344,7 @@ private fun ProductItem(
         // The picture hint belongs to the item, not to a node of its own
         modifier = Modifier
             .fillMaxWidth()
+            .contextMenu(contextMenu)
             .semantics { if (item.pictureFileName != null) stateDescription = pictureDescription },
         overlineContent = if (!item.active) {
             { Text(stringResource(Res.string.products_disabled)) }
@@ -361,7 +365,7 @@ private fun ProductItem(
                 item.pictureFileName?.let { fileName ->
                     ProductThumbnail(fileName = fileName, load = loadThumbnail)
                 }
-                ListItemOverflowMenu(groups = menuGroups)
+                ListItemOverflowMenu(groups = menuGroups, contextMenu = contextMenu)
             }
         },
     ) {

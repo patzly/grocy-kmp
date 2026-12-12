@@ -36,6 +36,8 @@ import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
@@ -112,6 +114,7 @@ internal fun ShoppingListRowItem(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
+    val contextMenu = rememberContextMenuState()
     val doneText = stringResource(
         if (row.done) Res.string.shopping_list_mark_undone else Res.string.shopping_list_mark_done,
     )
@@ -142,6 +145,7 @@ internal fun ShoppingListRowItem(
             count = count,
             modifier = Modifier
                 .fillMaxWidth()
+                .contextMenu(contextMenu)
                 .semantics {
                     customActions = listOfNotNull(
                         CustomAccessibilityAction(doneText) {
@@ -180,6 +184,7 @@ internal fun ShoppingListRowItem(
                         canAddToStock = canAddToStock,
                         hasStock = style.hasStock,
                     ),
+                    contextMenu = contextMenu,
                 )
             },
         ) {

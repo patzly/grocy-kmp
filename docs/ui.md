@@ -47,6 +47,13 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `AppBarMenuItem(selected = ...)` is one of several choices, the current one selected
   (Material's `SelectableDropdownMenuItem`), choosing closes the menu, e.g. the calendar's views.
   `OverflowMenuPopup(above = true)` opens a menu above its button, e.g. in a floating toolbar.
+- Context menus: a right click (two finger tap on a trackpad) on a list item opens the menu of
+  its three dots button where the pointer is, the menu key or Shift+F10 opens it at the item's
+  start (`rememberContextMenuState()`, `Modifier.contextMenu(state)` on the item and the same
+  state in `ListItemOverflowMenu(contextMenu)`; `ItemButtons(contextMenu)` shows its buttons'
+  actions first, then its menu; `ContextMenuPopup` for other menus). The menu turns at the
+  window's edges (`contextMenuPosition`). The whole right click is consumed, so it neither taps
+  nor swipes the item. Every new list item with a menu gets one.
 - `SegmentedListScreen(body = ...)` replaces the list for screens that lay out and scroll
   themselves (parts that stay, pages sideways, e.g. the calendar); `ScreenBodyPadding` gives the
   bar's height and the padding a list would have.

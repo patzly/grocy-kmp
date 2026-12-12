@@ -35,6 +35,8 @@ import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.DeleteDialog
@@ -43,9 +45,9 @@ import com.patrickzedler.grocy.core.forms.FormFrame
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormLoad
-import com.patrickzedler.grocy.core.forms.ProductFormRequest
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.PictureDialog
+import com.patrickzedler.grocy.core.forms.ProductFormRequest
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
@@ -389,12 +391,13 @@ private fun RelatedItem(
     onClick: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val contextMenu = rememberContextMenuState()
     SegmentedListItem(
         onClick = {
             haptic.confirm()
             onClick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu),
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -403,7 +406,9 @@ private fun RelatedItem(
         } else {
             { SupportingLines(supportingLines) }
         },
-        trailingContent = { ListItemOverflowMenu(groups = listOf(menuItems)) },
+        trailingContent = {
+            ListItemOverflowMenu(groups = listOf(menuItems), contextMenu = contextMenu)
+        },
     ) {
         Text(text)
     }

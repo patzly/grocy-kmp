@@ -40,6 +40,8 @@ import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.EntryPrice
 import com.patrickzedler.grocy.core.forms.FieldChip
@@ -130,6 +132,7 @@ internal fun StockOverviewListItem(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
+    val contextMenu = rememberContextMenuState()
     val consumeText = stringResource(Res.string.stock_overview_consume, item.quickConsume)
     val openText = stringResource(Res.string.stock_overview_open, item.quickOpen)
     val canOpen = style.canOpen && item.canOpen
@@ -164,6 +167,7 @@ internal fun StockOverviewListItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickCursor()
+                .contextMenu(contextMenu)
                 .semantics {
                     customActions = listOfNotNull(
                         CustomAccessibilityAction(consumeText) {
@@ -190,6 +194,7 @@ internal fun StockOverviewListItem(
                     }
                     ListItemOverflowMenu(
                         groups = menuGroups(item, style, actions, consumeText, openText),
+                        contextMenu = contextMenu,
                     )
                 }
             },

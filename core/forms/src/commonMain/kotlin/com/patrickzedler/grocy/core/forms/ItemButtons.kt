@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.ButtonGroupOverflowIndicator
+import com.patrickzedler.grocy.core.design.component.ContextMenuPopup
+import com.patrickzedler.grocy.core.design.component.ContextMenuState
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.MenuTouchTarget
@@ -43,14 +45,19 @@ class ItemButton(
 /**
  * The quick actions of a list item and its menu as a standard button group of narrow buttons,
  * so the item keeps room for its texts; where the item is too narrow the buttons move into the
- * group's own menu.
+ * group's own menu. With a [contextMenu], whose [Modifier.contextMenu] the item has, a right
+ * click on the item opens the buttons' actions and the menu together.
  */
 @Composable
 fun ItemButtons(
     buttons: List<ItemButton>,
     menuGroups: List<List<AppBarMenuItem>>,
+    contextMenu: ContextMenuState? = null,
 ) {
     val haptic = LocalHapticFeedback.current
+    if (contextMenu != null) {
+        ContextMenuPopup(contextMenu, contextMenuGroups(buttons, menuGroups))
+    }
 
     ButtonGroup(
         overflowIndicator = { menuState ->
@@ -150,3 +157,13 @@ private fun NarrowIconButton(
         }
     }
 }
+
+/** The buttons' actions as the first group of a context menu, then the menu's groups. */
+internal fun contextMenuGroups(
+    buttons: List<ItemButton>,
+    menuGroups: List<List<AppBarMenuItem>>,
+): List<List<AppBarMenuItem>> = listOf(
+    buttons.map { button ->
+        AppBarMenuItem(button.description, enabled = button.enabled, onClick = button.onClick)
+    },
+) + menuGroups

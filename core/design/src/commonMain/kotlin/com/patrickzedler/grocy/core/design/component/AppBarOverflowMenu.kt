@@ -100,7 +100,9 @@ fun AppBarOverflowMenu(
 /**
  * The standard narrow three dots button at the end of a list item and its menu with the
  * actions on the item's object, like [AppBarOverflowMenu]. In a button group, pass the
- * group's `animateWidth` as [modifier] with the same [interactionSource].
+ * group's `animateWidth` as [modifier] with the same [interactionSource]. With a
+ * [contextMenu], whose [Modifier.contextMenu] the item has, a right click on the item opens the
+ * same menu where the pointer is.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -108,8 +110,9 @@ fun ListItemOverflowMenu(
     groups: List<List<AppBarMenuItem>>,
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource? = null,
+    contextMenu: ContextMenuState? = null,
 ) {
-    NarrowOverflowMenu(groups, modifier) { description, onClick ->
+    NarrowOverflowMenu(groups, modifier, contextMenu = contextMenu) { description, onClick ->
         IconButton(
             onClick = onClick,
             modifier = smallIconButtonSize(IconButtonDefaults.IconButtonWidthOption.Narrow)
@@ -182,6 +185,7 @@ private fun NarrowOverflowMenu(
     groups: List<List<AppBarMenuItem>>,
     modifier: Modifier,
     description: String = stringResource(Res.string.action_more_options),
+    contextMenu: ContextMenuState? = null,
     button: @Composable (description: String, onClick: () -> Unit) -> Unit,
 ) {
     val shownGroups = groups.filter { it.isNotEmpty() }
@@ -202,6 +206,7 @@ private fun NarrowOverflowMenu(
             groups = shownGroups,
             onDismissRequest = { showMenu = false },
         )
+        if (contextMenu != null) ContextMenuPopup(contextMenu, shownGroups)
     }
 }
 

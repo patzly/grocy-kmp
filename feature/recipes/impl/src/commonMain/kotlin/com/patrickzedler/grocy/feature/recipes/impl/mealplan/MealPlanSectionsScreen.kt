@@ -19,7 +19,9 @@ import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.DeleteDialog
 import com.patrickzedler.grocy.core.forms.ListDetailItem
@@ -165,12 +167,13 @@ private fun SectionRow(
         },
         section.timeInfo?.let { labelled(stringResource(Res.string.meal_plan_section_time), it) },
     )
+    val contextMenu = rememberContextMenuState()
     ListDetailItem(
         selected = null,
         onClick = onClick,
         index = index,
         count = count,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().contextMenu(contextMenu),
         supportingContent = supporting.takeIf { it.isNotEmpty() }?.let {
             { SupportingLines(it) }
         },
@@ -188,6 +191,7 @@ private fun SectionRow(
                         ),
                     ),
                 ),
+                contextMenu = contextMenu,
             )
         },
     ) {

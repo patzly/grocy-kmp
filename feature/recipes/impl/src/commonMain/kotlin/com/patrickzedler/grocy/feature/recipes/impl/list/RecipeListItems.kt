@@ -38,6 +38,8 @@ import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
@@ -91,6 +93,7 @@ internal fun RecipeRow(
     val pictureDescription = stringResource(Res.string.products_has_picture)
     val putText = stringResource(Res.string.recipe_add_missing_confirm)
     val picture = item.pictureFileName?.takeIf { RecipeField.PICTURE in fields }
+    val contextMenu = rememberContextMenuState()
     SwipeActionBox(
         startAction = putOnShoppingList?.let { action ->
             SwipeAction(
@@ -108,6 +111,7 @@ internal fun RecipeRow(
             count = count,
             modifier = Modifier
                 .fillMaxWidth()
+                .contextMenu(contextMenu)
                 .semantics {
                     if (picture != null) stateDescription = pictureDescription
                     customActions = listOfNotNull(
@@ -125,7 +129,7 @@ internal fun RecipeRow(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     picture?.let { ProductThumbnail(it, loadPicture) }
-                    ListItemOverflowMenu(groups = menuGroups)
+                    ListItemOverflowMenu(groups = menuGroups, contextMenu = contextMenu)
                 }
             },
         ) {
@@ -156,6 +160,7 @@ internal fun RecipeCard(
     val putText = stringResource(Res.string.recipe_add_missing_confirm)
     val picture = item.pictureFileName?.takeIf { RecipeField.PICTURE in fields }
     val details = recipeDetails(item, fields, decimals, topPadding = CardPadding)
+    val contextMenu = rememberContextMenuState()
     val shape = RoundedCornerShape(CardCornerSize)
     val click = {
         haptic.confirm()
@@ -170,6 +175,7 @@ internal fun RecipeCard(
     // The picture hint belongs to the card, not to a node of its own
     val cardModifier = modifier
         .clickCursor()
+        .contextMenu(contextMenu)
         .semantics {
             if (picture != null) stateDescription = pictureDescription
             // The gallery has no swipe action, but the same shortcut as the rows
@@ -206,6 +212,7 @@ internal fun RecipeCard(
                     Text(text = item.name, style = titleStyle, modifier = Modifier.weight(1f))
                     ListItemOverflowMenu(
                         groups = menuGroups,
+                        contextMenu = contextMenu,
                         modifier = Modifier.centeredOnFirstLine(
                             lineHeight = titleStyle.lineHeight,
                             endOverhang = CardPadding - CardMenuPadding,

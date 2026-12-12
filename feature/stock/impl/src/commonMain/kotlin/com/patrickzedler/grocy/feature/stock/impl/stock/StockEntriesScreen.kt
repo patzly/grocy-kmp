@@ -33,8 +33,10 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
@@ -421,13 +423,14 @@ private fun StockEntryListItem(
         item.purchasedDay?.let { stringResource(Res.string.stock_entry_purchased, formatDate(it)) },
         item.entry.note,
     )
+    val contextMenu = rememberContextMenuState()
 
     SegmentedListItem(
         onClick = {
             haptic.confirm()
             onClick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu),
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -443,7 +446,7 @@ private fun StockEntryListItem(
             }
         },
         supportingContent = { SupportingLines(lines) },
-        trailingContent = { ItemButtons(buttons, menuGroups) },
+        trailingContent = { ItemButtons(buttons, menuGroups, contextMenu) },
     ) {
         Text(headline)
     }

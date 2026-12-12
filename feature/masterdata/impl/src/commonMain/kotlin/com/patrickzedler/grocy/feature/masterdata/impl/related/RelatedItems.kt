@@ -20,6 +20,8 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 
 /**
  * An object that belongs to the form's object, e.g. a barcode of a product: a tap edits it,
@@ -35,12 +37,13 @@ internal fun RelatedObjectItem(
     content: @Composable () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val contextMenu = rememberContextMenuState()
     SegmentedListItem(
         onClick = {
             haptic.confirm()
             onClick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu),
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -49,7 +52,9 @@ internal fun RelatedObjectItem(
         } else {
             { SupportingLines(supportingLines) }
         },
-        trailingContent = { ListItemOverflowMenu(groups = listOf(menuItems)) },
+        trailingContent = {
+            ListItemOverflowMenu(groups = listOf(menuItems), contextMenu = contextMenu)
+        },
         content = content,
     )
 }

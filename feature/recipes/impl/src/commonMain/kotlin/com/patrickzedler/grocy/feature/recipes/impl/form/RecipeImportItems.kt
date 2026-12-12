@@ -28,6 +28,8 @@ import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.model.recipes.ImportTexts
 import com.patrickzedler.grocy.core.model.recipes.RecipeNutrient
@@ -212,13 +214,17 @@ internal fun LazyListScope.importLinesGroup(
         val leaveOut = stringResource(Res.string.recipe_import_leave_out)
         val noProduct = stringResource(Res.string.recipe_import_no_product)
         lines.forEachIndexed { index, line ->
+            val contextMenu = rememberContextMenuState()
             SegmentedListItem(
                 onClick = {
                     haptic.confirm()
                     onLineClick(line.key)
                 },
                 enabled = canAdd,
-                modifier = Modifier.fillMaxWidth().clickCursor(enabled = canAdd),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickCursor(enabled = canAdd)
+                    .contextMenu(contextMenu),
                 shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
                 colors = SegmentedListDefaults.colors(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -226,6 +232,7 @@ internal fun LazyListScope.importLinesGroup(
                 trailingContent = {
                     ListItemOverflowMenu(
                         groups = listOf(listOf(AppBarMenuItem(leaveOut) { onLeaveOut(line.key) })),
+                        contextMenu = contextMenu,
                     )
                 },
             ) {

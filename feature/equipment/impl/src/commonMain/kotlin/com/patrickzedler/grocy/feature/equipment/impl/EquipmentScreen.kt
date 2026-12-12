@@ -43,9 +43,11 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
@@ -341,6 +343,7 @@ private fun EquipmentListItem(
             contentColor = colors.onError,
         ) { onDelete(equipment) },
     ) {
+        val contextMenu = rememberContextMenuState()
         ListDetailItem(
             selected = selected,
             onClick = { links.onEquipmentClick(equipment.id) },
@@ -348,6 +351,7 @@ private fun EquipmentListItem(
             count = count,
             modifier = Modifier
                 .fillMaxWidth()
+                .contextMenu(contextMenu)
                 .semantics {
                     customActions = listOf(
                         CustomAccessibilityAction(deleteText) {
@@ -382,6 +386,7 @@ private fun EquipmentListItem(
                     menuGroups = listOf(
                         listOf(AppBarMenuItem(deleteText) { onDelete(equipment) }),
                     ),
+                    contextMenu = contextMenu,
                 )
             },
         ) {

@@ -25,8 +25,10 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.ListDetailItem
 import com.patrickzedler.grocy.core.forms.ObjectActionEvent
@@ -168,17 +170,21 @@ internal fun UserobjectsScreen(
             key = { it.value.id },
             contentType = { "userobject" },
         ) { (index, row) ->
+            val contextMenu = rememberContextMenuState()
             ListDetailItem(
                 selected = if (isBesideDetail) row.id == selectedId else null,
                 onClick = { onObjectClick(row.id) },
                 index = index,
                 count = current.rows.size,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().contextMenu(contextMenu),
                 supportingContent = row.lines.takeIf { it.isNotEmpty() }?.let { lines ->
                     { SupportingLines(lines = lines) }
                 },
                 trailingContent = {
-                    ListItemOverflowMenu(groups = listOf(objectActionItems(objectActions, row.id)))
+                    ListItemOverflowMenu(
+                        groups = listOf(objectActionItems(objectActions, row.id)),
+                        contextMenu = contextMenu,
+                    )
                 },
             ) {
                 // Nothing filled in yet still has to be an item that can be told apart

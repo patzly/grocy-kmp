@@ -37,8 +37,10 @@ import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
@@ -410,13 +412,14 @@ private fun JournalListItem(
     )
     // Undone bookings are muted and struck through like Grocy's rows
     val contentAlpha = if (booking.undone) DisabledAlpha else 1f
+    val contextMenu = rememberContextMenuState()
 
     SegmentedListItem(
         onClick = {
             haptic.confirm()
             onClick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu),
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -429,7 +432,7 @@ private fun JournalListItem(
         supportingContent = {
             SupportingLines(lines, modifier = Modifier.alpha(contentAlpha))
         },
-        trailingContent = { ItemButtons(buttons, menuGroups) },
+        trailingContent = { ItemButtons(buttons, menuGroups, contextMenu) },
     ) {
         Text(
             text = item.productName,

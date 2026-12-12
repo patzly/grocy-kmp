@@ -46,6 +46,8 @@ import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
@@ -263,6 +265,7 @@ internal fun MealPlanEntryRow(
     val done = item.entry.done
     val chips = entryChips(item, state)
     val section = sectionLabel(item.section).takeIf { showsSection }
+    val contextMenu = rememberContextMenuState()
     SwipeActionBox(
         startAction = SwipeAction(
             icon = painterResource(
@@ -278,7 +281,10 @@ internal fun MealPlanEntryRow(
             onClick = { actions.onClick(item) },
             index = index,
             count = count,
-            modifier = Modifier.fillMaxWidth().doneSemantics(item, actions),
+            modifier = Modifier
+                .fillMaxWidth()
+                .contextMenu(contextMenu)
+                .doneSemantics(item, actions),
             overlineContent = section?.let { { Text(it) } },
             supportingContent = if (chips.isEmpty()) null else { { ChipRow(chips) } },
             // Button and picture bring enough space of their own, unlike icons and switches
@@ -290,7 +296,7 @@ internal fun MealPlanEntryRow(
                     pictureOf(item, actions)?.let { (fileName, load) ->
                         ProductThumbnail(fileName, load)
                     }
-                    ListItemOverflowMenu(groups = menuGroups)
+                    ListItemOverflowMenu(groups = menuGroups, contextMenu = contextMenu)
                 }
             },
         ) {
@@ -315,6 +321,7 @@ internal fun MealPlanEntryCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val chips = entryChips(item, state)
+    val contextMenu = rememberContextMenuState()
     Surface(
         onClick = {
             haptic.confirm()
@@ -322,7 +329,10 @@ internal fun MealPlanEntryCard(
         },
         shape = SegmentedListDefaults.shape(index = index, count = count),
         color = SegmentedListDefaults.containerColor,
-        modifier = modifier.clickCursor().doneSemantics(item, actions),
+        modifier = modifier
+            .clickCursor()
+            .contextMenu(contextMenu)
+            .doneSemantics(item, actions),
     ) {
         Column {
             pictureOf(item, actions)?.let { (fileName, load) ->
@@ -362,6 +372,7 @@ internal fun MealPlanEntryCard(
                     }
                     ListItemOverflowMenu(
                         groups = menuGroups,
+                        contextMenu = contextMenu,
                         modifier = Modifier.centeredOnFirstLine(
                             lineHeight = nameStyle.lineHeight,
                             endOverhang = CardPadding - CardMenuPadding,

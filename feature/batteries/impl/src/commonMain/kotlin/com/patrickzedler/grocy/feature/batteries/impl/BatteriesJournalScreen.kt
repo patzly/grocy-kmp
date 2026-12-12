@@ -37,9 +37,11 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
@@ -333,13 +335,14 @@ private fun BatteriesJournalListItem(
     // Undone charge cycles are muted and struck through like Grocy's rows
     val contentAlpha = if (cycle.undone) DisabledAlpha else 1f
     val chips = journalChips(item, fields)
+    val contextMenu = rememberContextMenuState()
 
     ListDetailItem(
         selected = null,
         onClick = onBatteryClick,
         index = index,
         count = count,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().contextMenu(contextMenu),
         supportingContent = {
             key(chips.map { it.text }) {
                 FlowRow(
@@ -373,6 +376,7 @@ private fun BatteriesJournalListItem(
                         ),
                     ),
                 ),
+                contextMenu = contextMenu,
             )
         },
     ) {

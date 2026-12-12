@@ -24,6 +24,8 @@ import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
@@ -102,6 +104,7 @@ internal fun BatteryListItem(
         endAction = null,
         modifier = modifier,
     ) {
+        val contextMenu = rememberContextMenuState()
         ListDetailItem(
             selected = selected,
             onClick = { actions.onClick(battery) },
@@ -109,6 +112,7 @@ internal fun BatteryListItem(
             count = count,
             modifier = Modifier
                 .fillMaxWidth()
+                .contextMenu(contextMenu)
                 .semantics {
                     customActions = listOf(
                         CustomAccessibilityAction(trackText) {
@@ -126,6 +130,7 @@ internal fun BatteryListItem(
                         },
                     ),
                     menuGroups = menuGroups(battery, style, actions),
+                    contextMenu = contextMenu,
                 )
             },
         ) {

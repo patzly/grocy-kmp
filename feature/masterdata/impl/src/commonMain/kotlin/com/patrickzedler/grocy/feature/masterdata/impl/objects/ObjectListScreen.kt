@@ -37,6 +37,8 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.ButtonGroupOverflowIndicator
+import com.patrickzedler.grocy.core.design.component.ContextMenuPopup
+import com.patrickzedler.grocy.core.design.component.ContextMenuState
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
@@ -49,8 +51,10 @@ import com.patrickzedler.grocy.core.design.component.SupportingLines
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
@@ -377,6 +381,7 @@ private fun ObjectItem(
     onConfigureFieldsClick: (() -> Unit)?,
 ) {
     val contentAlpha = if (row.active) 1f else DisabledAlpha
+    val contextMenu = rememberContextMenuState()
     val supporting = kind.supporting.mapNotNull { columns ->
         columns.mapNotNull { row.texts[it] }.joinToString(" · ").ifEmpty { null }
     }
@@ -386,7 +391,7 @@ private fun ObjectItem(
         onClick = onClick,
         index = index,
         count = count,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().contextMenu(contextMenu),
         overlineContent = if (!row.active) {
             { Text(stringResource(Res.string.products_disabled)) }
         } else {
@@ -400,9 +405,9 @@ private fun ObjectItem(
         // Buttons bring enough space of their own, unlike icons and switches
         trailingContent = {
             if (onConfigureFieldsClick != null) {
-                UserentityButtons(onConfigureFieldsClick, menuItems)
+                UserentityButtons(onConfigureFieldsClick, menuItems, contextMenu)
             } else {
-                ListItemOverflowMenu(groups = listOf(menuItems))
+                ListItemOverflowMenu(groups = listOf(menuItems), contextMenu = contextMenu)
             }
         },
     ) {
@@ -421,6 +426,7 @@ private fun ObjectItem(
 private fun UserentityButtons(
     onConfigureFieldsClick: () -> Unit,
     menuItems: List<AppBarMenuItem>,
+    contextMenu: ContextMenuState,
 ) {
     val haptic = LocalHapticFeedback.current
     val configureText = stringResource(Res.string.objects_configure_fields)
@@ -428,6 +434,13 @@ private fun UserentityButtons(
         haptic.confirm()
         onConfigureFieldsClick()
     }
+    ContextMenuPopup(
+        state = contextMenu,
+        groups = listOf(
+            listOf(AppBarMenuItem(configureText, onClick = onConfigureFieldsClick)),
+            menuItems,
+        ),
+    )
 
     ButtonGroup(
         // Only where the item is too narrow for both buttons

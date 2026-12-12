@@ -27,6 +27,8 @@ import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.SwipeAction
 import com.patrickzedler.grocy.core.design.component.SwipeActionBox
 import com.patrickzedler.grocy.core.design.component.SyncIndicator
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.FieldChip
@@ -108,6 +110,7 @@ internal fun TaskListItem(
         ) { actions.onDelete(task) },
         modifier = modifier,
     ) {
+        val contextMenu = rememberContextMenuState()
         ListDetailItem(
             selected = selected,
             onClick = { actions.onClick(task) },
@@ -115,6 +118,7 @@ internal fun TaskListItem(
             count = count,
             modifier = Modifier
                 .fillMaxWidth()
+                .contextMenu(contextMenu)
                 .semantics {
                     if (task.done) stateDescription = doneText
                     customActions = listOf(
@@ -142,6 +146,7 @@ internal fun TaskListItem(
                             AppBarMenuItem(deleteText) { actions.onDelete(task) },
                         ),
                     ),
+                    contextMenu = contextMenu,
                 )
             },
         ) {

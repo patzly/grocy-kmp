@@ -74,7 +74,8 @@ scene, not the window (`PaneBackgroundScene` provides it).
   with its warning for products), products copied (`stock/products/{id}/copy`, the copy opens)
   and merged, chores merged (Grocy's merge dialog, the object preset as the one to keep, a
   refresh afterwards). Every list item has the narrow three dots button (`ListItemOverflowMenu`
-  of `core:design`), products with "Product overview" as first group; forms put the actions as a
+  of `core:design`, also as context menu on a right click or the menu key, `docs/ui.md`), products
+  with "Product overview" as first group; forms put the actions as a
   group before Help and Send feedback (`SegmentedListScreen(actionMenuItems)`, the app menu
   without Settings: `rememberAppMenu()` without it). A deleted or merged away object
   closes its form. Forms get menu, leave guard, back and actions as one `FormFrame`.

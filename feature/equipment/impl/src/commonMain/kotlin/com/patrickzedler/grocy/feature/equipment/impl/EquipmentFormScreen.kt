@@ -22,6 +22,8 @@ import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.contextMenu
+import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.forms.FormFrame
 import com.patrickzedler.grocy.core.forms.GroupItems
@@ -123,13 +125,14 @@ private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
     }
     val canDelete = change is PictureChange.Replace ||
         (change == PictureChange.Keep && savedManual != null)
+    val contextMenu = rememberContextMenuState()
 
     SegmentedListItem(
         onClick = {
             haptic.confirm()
             pick()
         },
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor().contextMenu(contextMenu, canDelete),
         shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
         colors = SegmentedListDefaults.colors(),
         verticalAlignment = Alignment.CenterVertically,
@@ -158,6 +161,7 @@ private fun ManualItem(form: EquipmentFormState, savedManual: String?) {
                             },
                         ),
                     ),
+                    contextMenu = contextMenu,
                 )
             }
         } else {
