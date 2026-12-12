@@ -10,6 +10,7 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
@@ -18,6 +19,7 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import com.patrickzedler.grocy.core.model.sync.SyncState
@@ -54,6 +56,11 @@ internal data class ShoppingListUiState(
     val availableFields: List<ShoppingListField>,
     val grouping: ShoppingListGrouping,
     val availableGroupings: List<ShoppingListGrouping>,
+    /** The order within the groups and whether it goes up. */
+    val sort: Pair<TableColumn<ShoppingListSortField>, Boolean> = NAME_SORT,
+    val availableSortColumns: List<TableColumn<ShoppingListSortField>> = emptyList(),
+    /** The userfield columns it can sort by, for their captions. */
+    val sortUserfields: List<Userfield> = emptyList(),
     val availableStatuses: List<ShoppingListStatus>,
     val config: ServerConfig,
     val settings: UserSettings,
@@ -141,6 +148,15 @@ internal fun shoppingListState(
         val grouping = options.options.grouping
             .takeIf { it in availableShoppingListGroupings(config) }
             ?: ShoppingListGrouping.NONE
+        val available = availableShoppingListFields(config)
+        val fields = available.filter { it in options.options.fields }
+        val sortUserfields = sortableShoppingListUserfields(data.userfields)
+        val sortColumns = availableShoppingListSortColumns(fields, sortUserfields)
+        val sort = effectiveShoppingListSort(
+            column = options.options.sortColumn,
+            ascending = options.options.ascending,
+            available = sortColumns,
+        )
         val content = buildShoppingList(
             data = data,
             listId = shownId,
@@ -152,8 +168,8 @@ internal fun shoppingListState(
             decimalSeparator = decimalSeparator,
             language = language,
             doneGroup = options.view.doneGroup,
+            sort = sort,
         )
-        val available = availableShoppingListFields(config)
         val counts = data.items.groupingBy { it.listId }.eachCount()
         ShoppingListUiState(
             lists = lists.lists
@@ -167,10 +183,13 @@ internal fun shoppingListState(
             currency = config.currency,
             priceDecimals = options.settings.stockDecimalPlacesPricesDisplay,
             status = options.status,
-            fields = available.filter { it in options.options.fields },
+            fields = fields,
             availableFields = available,
             grouping = grouping,
             availableGroupings = availableShoppingListGroupings(config),
+            sort = sort,
+            availableSortColumns = sortColumns,
+            sortUserfields = sortUserfields,
             availableStatuses = availableShoppingListStatuses(config),
             config = config,
             settings = options.settings,

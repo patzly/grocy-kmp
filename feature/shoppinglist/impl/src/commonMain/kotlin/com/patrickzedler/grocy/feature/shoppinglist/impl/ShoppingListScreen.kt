@@ -220,6 +220,7 @@ internal fun ShoppingListScreen(
                 onListSelect = viewModel::selectList,
                 onStatusChange = viewModel::setStatus,
                 onGroupingChange = viewModel::setGrouping,
+                onSortChange = viewModel::setSort,
                 onFieldShownChange = viewModel::setFieldShown,
                 onClearClick = viewModel::clearFilter,
                 contentPadding = contentPadding,

@@ -5,28 +5,31 @@ Grocy's shopping list, including offline check offs. Moved from CLAUDE.md.
 Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
 - `ShoppingListRoute(listId)` is the list pane of a list-detail scene of its own (scene key
   "shoppinglist"), the item form `ShoppingListItemRoute(id, listId, productId)` and the list form
-  `ShoppingListFormRoute(id)` its details (`DetailRoute`s; the start screen's quick add in
-  narrow windows opens the form alone, beside the start screen once the window grows). A new item without preset product
-  starts with the product field or its scanner as last used, an edited item or a preset product with the amount (`ScannerFieldState`, `docs/focus.md`); both
-  forms close after creating (`ObjectFormViewModel.closesWhenCreated`), a new item without list
-  goes to Grocy's first list by name, a list created in its form becomes the shown one
-  (`ShoppingListRepository.selectedListId`, kept for the process). The item form is titled
-  "Add item" / "Edit item", Grocy's titles do not fit the app bar.
+  `ShoppingListFormRoute(id)` its details (`DetailRoute`s; the start screen's quick add in narrow
+  windows opens the form alone, beside the start screen once the window grows). A new item without
+  preset product starts with the product field or its scanner as last used, an edited item or a
+  preset product with the amount (`ScannerFieldState`, `docs/focus.md`); both forms close after
+  creating (`ObjectFormViewModel.closesWhenCreated`), a new item without list goes to Grocy's first
+  list by name, a list created in its form becomes the shown one
+  (`ShoppingListRepository.selectedListId`, kept for the process). The item form is titled "Add
+  item" / "Edit item", Grocy's titles do not fit the app bar.
 - The app bar's title is always "Shopping list" with the total value as subtitle; the floating
   toolbar starts with the shopping mode (`storefront`), then the stock, notes and search actions
   and "Add item" as FAB.
-- Rows: a checkbox checks off (in `LeadingTrailingContentWrapper`, so it keeps its distance from
-  the top edge of items aligned to the top; done items struck through), a tap opens the item form, swipe
+- Rows: a checkbox checks off (in `LeadingTrailingContentWrapper`, so it keeps its distance from the
+  top edge of items aligned to the top; done items struck through), a tap opens the item form, swipe
   towards the end checks off, towards the start "Add this item to stock"; the menu has Product
-  overview, done/edit, add to stock and delete (no question, like Grocy). The amount chip is
-  blue below the min. stock amount. Chips: the list ("Name (count)", with several lists), status
-  with counts, group by (none, product group,
-  default store) and the shown fields (amount, product group, last price per unit and total,
-  default store, barcodes, the userfields Grocy shows as columns), kept in `SettingsStore`
+  overview, done/edit, add to stock and delete (no question, like Grocy). The amount chip is blue
+  below the min. stock amount. Chips: the list ("Name (count)", with several lists), status with
+  counts, the sort (`SortChip`: the name or a shown column, the userfield columns included, like a
+  click on Grocy's column headers; within the groups, rows without a value last in both directions,
+  Grocy's name order for the rest; the name again while the column is hidden), group by (none,
+  product group, default store) and the shown fields (amount, product group, last price per unit and
+  total, default store, barcodes, the userfields Grocy shows as columns), kept in `SettingsStore`
   (`ShoppingListOptions`, `ShoppingListOptionsRepository`; the status only for the process,
   `ShoppingListOptionsRepository.status`, shared with the shopping mode). The total value counts
-  only the shown list; "Ungrouped" and "Not set" groups come last. `shoppingListState` builds
-  the state of both screens.
+  only the shown list; "Ungrouped" and "Not set" groups come last. `shoppingListState` builds the
+  state of both screens.
 - The overflow menu has "Open in new window" where the device has windows
   (`docs/features/deep-links.md`), Grocy's list actions (new, edit, delete list, notes edited as
   plain text in a dialog), clear list (asks) and clear done items, the stock actions (add products
@@ -39,9 +42,9 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   notes) for `rememberDocumentPrinter`; grouping applies to the table only, like Grocy. "Thermal
   printer" (only with `ServerConfig.thermalPrinter`) lets the server print. Grocy's userfield
   columns stay on the screen.
-- Left out on purpose: the month calendar, collapsing groups (only the shopping mode collapses
-  them), sorting by other columns than the name, and "create or assign product" for unknown
-  barcodes (a scan only picks known products).
+- Left out on purpose: the month calendar of `shopping_list_show_calendar` (a plain date picker
+  without data beside the table) and collapsing groups (only the shopping mode collapses them);
+  "create or assign product" for unknown barcodes (a scan only picks known products).
 - "Add this item to stock" opens `PurchaseRoute(productId, amount, quId, shoppingListItemId)`
   as detail beside the list (`openDetail`, the list it was opened from; the list marks the
   item), whose booking removes the item
@@ -89,35 +92,33 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   (PUT of only `description`, dropped on a 4xx, kept on a 5xx or offline, removed only while
   unchanged, the same retries); downloads and saved lists keep queued notes on top. The notes
   item shows `notesSyncStates` like a row its check off.
-- Shopping mode (`ShoppingModeRoute`, `ShoppingModeScreen`, `ShoppingModeViewModel`), opened by
-  the start screen's `storefront` button and the shopping list's toolbar: beside the list it
-  was opened from (`master-data.md`) with a close button, "Shopping mode" as title without subtitle, no search or toolbar. Its
-  overflow menu holds "Reload", then the checkable "Auto sync" and "Shopping mode settings" in
-  one group. The shopping list's chips (list, status and table options are the same, not
-  separate settings) and rows in large type (`LocalChipSize` large: title medium chips; titles
-  in headline small, wrapping; group titles in title large emphasized), the total value below on
-  the background in title large with prices. A tap anywhere on a row checks it off (no swiping,
-  no menu), sent at once where possible; with the setting done items move into a group "Done"
-  after all others, which exists only while an item is done (`buildShoppingList(doneGroup)`).
-  Rows, group titles and the total are animated items (`insetItems(animate = true)`, Compose's
-  `animateItem`: they move to their new place with its default spring). Each group title has
-  the same space above and below and a narrow icon button with an arrow at its end
-  (`ic_rounded_expand_more`, turned up while expanded; "Collapse"/"Expand") that collapses the
-  group: its rows leave the list (`ShoppingModeViewModel.collapsedGroups`, kept until the
-  shopping mode closes). A tap anywhere on the title works like the arrow and shows the arrow's
-  ripple (`showPress`, delayed like a clickable's so scrolling shows none); screen readers and
-  the keyboard reach the arrow alone. Like the help dialog's answers nothing is cut off: expanding makes room
-  first and fades the rows in afterwards, collapsing fades them out first and moves the items
-  below up afterwards (`ItemAnimation` of `insetItem(s)`, only while a toggle runs). Pull to
-  refresh; with
-  auto sync
+- Shopping mode (`ShoppingModeRoute`, `ShoppingModeScreen`, `ShoppingModeViewModel`), opened by the
+  start screen's `storefront` button and the shopping list's toolbar: beside the list it was opened
+  from (`master-data.md`) with a close button, "Shopping mode" as title without subtitle, no search
+  or toolbar. Its overflow menu holds "Reload", then the checkable "Auto sync" and "Shopping mode
+  settings" in one group. The shopping list's chips (list, status and table options are the same,
+  not separate settings) and rows in large type (`LocalChipSize` large: title medium chips; titles
+  in headline small, wrapping; group titles in title large emphasized), the total value below on the
+  background in title large with prices. A tap anywhere on a row checks it off (no swiping, no
+  menu), sent at once where possible; with the setting done items move into a group "Done" after all
+  others, which exists only while an item is done (`buildShoppingList(doneGroup)`). Rows, group
+  titles and the total are animated items (`insetItems(animate = true)`, Compose's `animateItem`:
+  they move to their new place with its default spring). Each group title has the same space above
+  and below and a narrow icon button with an arrow at its end (`ic_rounded_expand_more`, turned up
+  while expanded; "Collapse"/"Expand") that collapses the group: its rows leave the list
+  (`ShoppingModeViewModel.collapsedGroups`, kept until the shopping mode closes). A tap anywhere on
+  the title works like the arrow and shows the arrow's ripple (`showPress`, delayed like a
+  clickable's so scrolling shows none); screen readers and the keyboard reach the arrow alone. Like
+  the help dialog's answers nothing is cut off: expanding makes room first and fades the rows in
+  afterwards, collapsing fades them out first and moves the items below up afterwards
+  (`ItemAnimation` of `insetItem(s)`, only while a toggle runs). Pull to refresh; with auto sync
   `syncWhileShown` downloads only the items (`ShoppingListRepository.refreshItemsOnly`, queued
-  changes first) every interval while the screen is started, quietly offline, so several people
-  can shop together. The screen stays on with the setting (`KeepScreenOn`).
-  "Show on lock screen" (Android 8.1+, off by default, `ShoppingModeSettings.showWhenLocked`)
-  sets `setShowWhenLocked` only while the shopping mode is shown (`ShowWhenLocked`, `core:ui`):
-  the power button brings the list without unlocking, leaving it brings the lock screen back, so
-  no other page is reachable locked.
+  changes first) every interval while the screen is started, quietly offline, so several people can
+  shop together. The screen stays on with the setting (`KeepScreenOn`). "Show on lock screen"
+  (Android 8.1+, off by default, `ShoppingModeSettings.showWhenLocked`) sets `setShowWhenLocked`
+  only while the shopping mode is shown (`ShowWhenLocked`, `core:ui`): the power button brings the
+  list without unlocking, leaving it brings the lock screen back, so no other page is reachable
+  locked.
 - "Add to shopping list" and the item form share their fields (`ShoppingListItemInputs`,
   `ShoppingListItemFields`); `ShoppingListRepository.addProduct` keeps Grocy's merge of
   add-product.

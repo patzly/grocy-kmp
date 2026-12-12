@@ -17,11 +17,13 @@ import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.server.UserSettingValue
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.text.plainTextToHtml
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -181,6 +183,11 @@ internal class ShoppingListViewModel(
 
     fun setGrouping(grouping: ShoppingListGrouping) {
         updateOptions { it.copy(grouping = grouping) }
+    }
+
+    /** The order within the groups, kept like Grocy's table options. */
+    fun setSort(column: TableColumn<ShoppingListSortField>, ascending: Boolean) {
+        updateOptions { it.withSort(column, ascending) }
     }
 
     fun setFieldShown(field: ShoppingListField, shown: Boolean) {

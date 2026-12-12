@@ -116,13 +116,24 @@ class AndroidSettingsStore(
     }
 
     override val shoppingListOptions: Flow<ShoppingListOptions> = preferences
-        .map { ShoppingListOptions.of(it[SHOPPING_LIST_FIELDS], it[SHOPPING_LIST_GROUPING]) }
+        .map {
+            ShoppingListOptions.of(
+                fields = it[SHOPPING_LIST_FIELDS],
+                grouping = it[SHOPPING_LIST_GROUPING],
+                sortField = it[SHOPPING_LIST_SORT],
+                ascending = it[SHOPPING_LIST_ASCENDING],
+                sortUserfield = it[SHOPPING_LIST_SORT_USERFIELD],
+            )
+        }
         .distinctUntilChanged()
 
     override suspend fun setShoppingListOptions(options: ShoppingListOptions) {
         dataStore.edit {
             it[SHOPPING_LIST_FIELDS] = ShoppingListOptions.storedFields(options.fields)
             it[SHOPPING_LIST_GROUPING] = options.grouping.name
+            it[SHOPPING_LIST_SORT] = options.sortField.name
+            it[SHOPPING_LIST_ASCENDING] = options.ascending
+            it[SHOPPING_LIST_SORT_USERFIELD] = options.sortUserfield.orEmpty()
         }
     }
 
@@ -356,6 +367,9 @@ class AndroidSettingsStore(
         val STOCK_OVERVIEW_ASCENDING = booleanPreferencesKey("stock_overview_ascending")
         val SHOPPING_LIST_FIELDS = stringPreferencesKey("shopping_list_fields")
         val SHOPPING_LIST_GROUPING = stringPreferencesKey("shopping_list_grouping")
+        val SHOPPING_LIST_SORT = stringPreferencesKey("shopping_list_sort")
+        val SHOPPING_LIST_ASCENDING = booleanPreferencesKey("shopping_list_ascending")
+        val SHOPPING_LIST_SORT_USERFIELD = stringPreferencesKey("shopping_list_sort_userfield")
         val BEHAVIOR_PRODUCT_FACTS = stringPreferencesKey("behavior_product_facts")
         val BEHAVIOR_DATE_KEYBOARD = booleanPreferencesKey("behavior_date_keyboard")
         val BEHAVIOR_DATE_ORDER = stringPreferencesKey("behavior_date_order")

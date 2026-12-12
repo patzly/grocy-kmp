@@ -3,13 +3,16 @@ package com.patrickzedler.grocy.feature.shoppinglist.impl
 import androidx.compose.runtime.Immutable
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.forms.EntryPrice
+import com.patrickzedler.grocy.core.forms.sortableUserfieldColumns
+import com.patrickzedler.grocy.core.forms.userfieldText
+import com.patrickzedler.grocy.core.forms.userfieldTextOrder
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.Store
-import com.patrickzedler.grocy.core.forms.userfieldText
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -17,6 +20,7 @@ import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
@@ -61,6 +65,8 @@ internal data class ShoppingListRow(
     val note: String?,
     /** In the item's unit, e.g. "2 Packs"; the plain number for items without product. */
     val amount: String,
+    /** The number of [amount], what it sorts by. */
+    val amountValue: Double = 0.0,
     val done: Boolean,
     val isBelowMinStock: Boolean,
     val productGroupName: String?,
@@ -72,6 +78,8 @@ internal data class ShoppingListRow(
     val barcodes: List<String>,
     /** Caption and value of the userfields Grocy shows as columns, the item's and product's. */
     val userfields: List<Pair<String, String>>,
+    /** The texts of [userfields] by the userfield's name, what a userfield column sorts by. */
+    val userfieldTexts: Map<String, String> = emptyMap(),
     /** Null for items without product, which cannot be added to the stock. */
     val purchase: ShoppingListPurchase?,
 )
@@ -125,13 +133,62 @@ internal fun availableShoppingListGroupings(config: ServerConfig): List<Shopping
         it != ShoppingListGrouping.DEFAULT_STORE || config.stockPriceTracking
     }
 
+/** The name and the shown columns, what the list can be sorted by, in Grocy's order. */
+internal fun availableShoppingListSortColumns(
+    fields: Collection<ShoppingListField>,
+    userfieldColumns: List<Userfield>,
+): List<TableColumn<ShoppingListSortField>> =
+    ShoppingListSortField.entries.filter {
+        it == ShoppingListSortField.NAME || it.field in fields
+    }.map { TableColumn.Own(it) } + if (ShoppingListField.USERFIELDS in fields) {
+        userfieldColumns.map { TableColumn.OfUserfield(it.name) }
+    } else {
+        emptyList()
+    }
+
+/** The order the list has: the chosen one, Grocy's by name while its column is hidden. */
+internal fun effectiveShoppingListSort(
+    column: TableColumn<ShoppingListSortField>,
+    ascending: Boolean,
+    available: List<TableColumn<ShoppingListSortField>>,
+): Pair<TableColumn<ShoppingListSortField>, Boolean> =
+    if (column in available) column to ascending else NAME_SORT
+
+/** Grocy's default order, by product name ascending. */
+internal val NAME_SORT: Pair<TableColumn<ShoppingListSortField>, Boolean> =
+    TableColumn.Own(ShoppingListSortField.NAME) to true
+
+/**
+ * The userfield columns the shopping list can sort by: the item's, then the product's whose
+ * name the item's do not have already.
+ */
+internal fun sortableShoppingListUserfields(userfields: List<Userfield>): List<Userfield> {
+    val sortable = sortableUserfieldColumns(userfields)
+    val itemFields = sortable.filter { it.entity == MasterDataRepository.SHOPPING_LIST }
+    val productFields = sortable.filter { field ->
+        field.entity == MasterDataRepository.PRODUCTS && itemFields.none { it.name == field.name }
+    }
+    return itemFields + productFields
+}
+
+private val ShoppingListSortField.field: ShoppingListField?
+    get() = when (this) {
+        ShoppingListSortField.NAME -> null
+        ShoppingListSortField.AMOUNT -> ShoppingListField.AMOUNT
+        ShoppingListSortField.PRODUCT_GROUP -> ShoppingListField.PRODUCT_GROUP
+        ShoppingListSortField.LAST_PRICE_UNIT -> ShoppingListField.LAST_PRICE_UNIT
+        ShoppingListSortField.LAST_PRICE_TOTAL -> ShoppingListField.LAST_PRICE_TOTAL
+        ShoppingListSortField.DEFAULT_STORE -> ShoppingListField.DEFAULT_STORE
+    }
+
 /** The statuses of the filter; below min. stock amount needs the stock. */
 internal fun availableShoppingListStatuses(config: ServerConfig): List<ShoppingListStatus> =
     ShoppingListStatus.entries.filter { it != ShoppingListStatus.BELOW_MIN_STOCK || config.stock }
 
 /**
- * Grocy's shopping list [listId]: every item, done ones too, by product name (or note), in
- * groups of [grouping]; filtered by [status] and searched in every column, like Grocy's table.
+ * Grocy's shopping list [listId]: every item, done ones too, in groups of [grouping], within
+ * them in the order of [sort] (by product name, or note, by default); filtered by [status] and
+ * searched in every column, like Grocy's table.
  * [doneGroup] moves done items into a group of their own after all others, e.g. while
  * shopping; it exists only while an item is done.
  */
@@ -146,6 +203,7 @@ internal fun buildShoppingList(
     decimalSeparator: Char,
     language: String,
     doneGroup: Boolean = false,
+    sort: Pair<TableColumn<ShoppingListSortField>, Boolean> = NAME_SORT,
 ): ShoppingListContent {
     val context = RowContext(data, config, settings, decimalSeparator, language)
     val items = data.items.filter { it.listId == listId }
@@ -155,8 +213,9 @@ internal fun buildShoppingList(
         rows.count { it.hasStatus(candidate) }
     }
     val filtered = rows.filter { status == null || it.hasStatus(status) }
+    val sorted = sorted(filtered, sort, data.userfields)
     return ShoppingListContent(
-        groups = groups(search(filtered, query), grouping, doneGroup),
+        groups = groups(search(sorted, query), grouping, doneGroup),
         statusCounts = statusCounts,
         itemCount = items.size,
         // The list's own items only, unlike Grocy, whose request sums every list
@@ -209,6 +268,7 @@ private class RowContext(
                 title = item.note.orEmpty(),
                 note = null,
                 amount = decimal(item.amount),
+                amountValue = item.amount,
                 done = item.done,
                 isBelowMinStock = false,
                 productGroupName = null,
@@ -217,6 +277,7 @@ private class RowContext(
                 defaultStoreName = null,
                 barcodes = emptyList(),
                 userfields = userfields(itemFields, item.userfields),
+                userfieldTexts = userfieldTexts(itemFields, item.userfields),
                 purchase = null,
             )
         }
@@ -235,6 +296,7 @@ private class RowContext(
             note = item.note,
             amount = listOfNotNull(decimal(shown), unit?.nameFor(shown, language))
                 .joinToString(" "),
+            amountValue = shown,
             done = item.done,
             isBelowMinStock = config.stock && info[product.id]?.amountMissing != null,
             productGroupName = product.productGroupId?.let { groups[it]?.name },
@@ -246,6 +308,9 @@ private class RowContext(
             barcodes = barcodes[product.id].orEmpty(),
             userfields = userfields(itemFields, item.userfields) +
                 userfields(productFields, product.userfields),
+            // The item's value wins over the product's of the same name
+            userfieldTexts = userfieldTexts(productFields, product.userfields) +
+                userfieldTexts(itemFields, item.userfields),
             purchase = ShoppingListPurchase(item.id, product.id, item.amount, item.quId)
                 .takeIf { config.stock },
         )
@@ -268,6 +333,56 @@ private fun userfields(
     userfieldText(field, values[field.name])?.let { field.caption to it }
 }
 
+/** The shown userfields with a value, their texts by name. */
+private fun userfieldTexts(
+    fields: List<Userfield>,
+    values: Map<String, String?>,
+): Map<String, String> = fields.mapNotNull { field ->
+    userfieldText(field, values[field.name])?.let { field.name to it }
+}.toMap()
+
+/**
+ * Sorted by the chosen column, rows without a value last in both directions, then by name like
+ * Grocy's default.
+ */
+private fun sorted(
+    rows: List<ShoppingListRow>,
+    sort: Pair<TableColumn<ShoppingListSortField>, Boolean>,
+    userfields: List<Userfield>,
+): List<ShoppingListRow> {
+    val (column, ascending) = sort
+    val byName = compareBy<ShoppingListRow>({ it.title.normalizedForSearch() }, { it.id })
+    val order: Comparator<ShoppingListRow>
+    val hasValue: (ShoppingListRow) -> Boolean
+    when (column) {
+        is TableColumn.OfUserfield -> {
+            val textOrder = userfieldTextOrder(
+                sortableShoppingListUserfields(userfields).firstOrNull { it.name == column.name },
+            )
+            order = compareBy(textOrder) { it.userfieldTexts[column.name].orEmpty() }
+            hasValue = { column.name in it.userfieldTexts }
+        }
+        is TableColumn.Own -> {
+            val value: (ShoppingListRow) -> Comparable<*>? = when (column.column) {
+                ShoppingListSortField.NAME ->
+                    return rows.sortedWith(if (ascending) byName else byName.reversed())
+                ShoppingListSortField.AMOUNT -> { row -> row.amountValue }
+                ShoppingListSortField.PRODUCT_GROUP ->
+                    { row -> row.productGroupName?.normalizedForSearch() }
+                ShoppingListSortField.LAST_PRICE_UNIT -> { row -> row.lastPriceUnit?.price }
+                ShoppingListSortField.LAST_PRICE_TOTAL -> { row -> row.lastPriceTotal }
+                ShoppingListSortField.DEFAULT_STORE ->
+                    { row -> row.defaultStoreName?.normalizedForSearch() }
+            }
+            order = compareBy(value)
+            hasValue = { value(it) != null }
+        }
+    }
+    val (withValue, withoutValue) = rows.partition(hasValue)
+    val directed = if (ascending) order else order.reversed()
+    return withValue.sortedWith(directed.then(byName)) + withoutValue.sortedWith(byName)
+}
+
 private fun search(rows: List<ShoppingListRow>, query: String): List<ShoppingListRow> {
     if (query.isBlank()) return rows
     val code = query.trim()
@@ -279,7 +394,6 @@ private fun search(rows: List<ShoppingListRow>, query: String): List<ShoppingLis
     return rows.filter { it.id in matches || code in it.barcodes }
 }
 
-/** The rows in groups of [grouping] by name, the rows without a value last. */
 /** The rows in groups of [grouping], with [doneGroup] the done ones last in a group of theirs. */
 private fun groups(
     rows: List<ShoppingListRow>,

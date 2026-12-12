@@ -12,8 +12,10 @@ import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
 import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -142,6 +144,11 @@ internal class ShoppingModeViewModel(
 
     fun setGrouping(grouping: ShoppingListGrouping) {
         viewModelScope.launch { optionsRepository.update { it.copy(grouping = grouping) } }
+    }
+
+    /** The order within the groups, kept like Grocy's table options. */
+    fun setSort(column: TableColumn<ShoppingListSortField>, ascending: Boolean) {
+        viewModelScope.launch { optionsRepository.update { it.withSort(column, ascending) } }
     }
 
     fun setFieldShown(field: ShoppingListField, shown: Boolean) {

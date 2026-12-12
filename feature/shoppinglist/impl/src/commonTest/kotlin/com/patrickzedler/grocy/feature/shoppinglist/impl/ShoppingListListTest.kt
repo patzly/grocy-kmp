@@ -9,6 +9,7 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -17,6 +18,7 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListItem
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
 import kotlin.test.Test
@@ -83,6 +85,7 @@ class ShoppingListListTest {
         settings: UserSettings = UserSettings(stockDecimalPlacesAmounts = 2),
         listId: Int = 1,
         doneGroup: Boolean = false,
+        sort: Pair<TableColumn<ShoppingListSortField>, Boolean> = NAME_SORT,
     ) = buildShoppingList(
         data = data,
         listId = listId,
@@ -94,6 +97,7 @@ class ShoppingListListTest {
         decimalSeparator = '.',
         language = "en",
         doneGroup = doneGroup,
+        sort = sort,
     )
 
     private fun ShoppingListContent.rows() = groups.flatMap { it.rows }
@@ -303,5 +307,92 @@ class ShoppingListListTest {
             availableShoppingListFields(config),
         )
         assertFalse(ShoppingListGrouping.DEFAULT_STORE in availableShoppingListGroupings(config))
+    }
+
+    @Test
+    fun rowsAreSortedByTheShownAmountWithinTheirGroups() {
+        val list = build(
+            grouping = ShoppingListGrouping.NONE,
+            sort = TableColumn.Own(ShoppingListSortField.AMOUNT) to false,
+        )
+
+        // Milk's 9 pieces show as 1.5 packs
+        assertEquals(
+            listOf("Apples", "Batteries", "Milk", "bread"),
+            list.rows().map { it.title },
+        )
+    }
+
+    @Test
+    fun rowsWithoutAValueComeLastInBothDirections() {
+        val byPrice = TableColumn.Own(ShoppingListSortField.LAST_PRICE_TOTAL)
+
+        val up = build(grouping = ShoppingListGrouping.NONE, sort = byPrice to true)
+        val down = build(grouping = ShoppingListGrouping.NONE, sort = byPrice to false)
+
+        assertEquals(listOf("bread", "Milk", "Apples", "Batteries"), up.rows().map { it.title })
+        assertEquals(listOf("Milk", "bread", "Apples", "Batteries"), down.rows().map { it.title })
+    }
+
+    @Test
+    fun aUserfieldColumnSortsByItsText() {
+        val list = build(
+            grouping = ShoppingListGrouping.NONE,
+            sort = TableColumn.OfUserfield("brand") to true,
+        )
+
+        assertEquals("Milk", list.rows().first().title)
+    }
+
+    @Test
+    fun theListPrintsByNameWhateverItIsSortedBy() {
+        val list = build(sort = TableColumn.Own(ShoppingListSortField.AMOUNT) to false)
+
+        assertEquals(
+            listOf("Apples", "Batteries", "bread", "Milk"),
+            list.allRows.map { it.title },
+        )
+    }
+
+    @Test
+    fun onlyTheNameAndShownColumnsCanBeSortedBy() {
+        val brand = data.userfields.single()
+
+        val columns = availableShoppingListSortColumns(
+            fields = listOf(ShoppingListField.LAST_PRICE_TOTAL, ShoppingListField.USERFIELDS),
+            userfieldColumns = listOf(brand),
+        )
+
+        assertEquals(
+            listOf(
+                TableColumn.Own(ShoppingListSortField.NAME),
+                TableColumn.Own(ShoppingListSortField.LAST_PRICE_TOTAL),
+                TableColumn.OfUserfield("brand"),
+            ),
+            columns,
+        )
+    }
+
+    @Test
+    fun aSortByAHiddenColumnFallsBackToTheName() {
+        val available = listOf(TableColumn.Own(ShoppingListSortField.NAME))
+
+        val sort = effectiveShoppingListSort(
+            column = TableColumn.Own(ShoppingListSortField.AMOUNT),
+            ascending = false,
+            available = available,
+        )
+
+        assertEquals(NAME_SORT, sort)
+    }
+
+    @Test
+    fun anItemsUserfieldHidesTheProductsOfTheSameNameAsSortColumn() {
+        val itemBrand = data.userfields.single()
+            .copy(id = 2, entity = MasterDataRepository.SHOPPING_LIST)
+
+        val sortable = sortableShoppingListUserfields(data.userfields + itemBrand)
+
+        assertEquals(listOf(itemBrand), sortable)
     }
 }

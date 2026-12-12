@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.model.shoppinglist
 
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import kotlinx.serialization.Serializable
 
 /** The columns of Grocy's shopping list table besides product and note, in its order. */
@@ -27,21 +28,52 @@ enum class ShoppingListGrouping {
     DEFAULT_STORE,
 }
 
+/** The columns of Grocy's shopping list table it can be sorted by, besides userfields. */
+enum class ShoppingListSortField {
+    NAME,
+    AMOUNT,
+    PRODUCT_GROUP,
+    LAST_PRICE_UNIT,
+    LAST_PRICE_TOTAL,
+    DEFAULT_STORE,
+}
+
 /**
  * How the user set up the shopping list, kept across app starts like Grocy keeps its table
- * options: the shown fields besides product and note, and the grouping. The defaults are
- * Grocy's: the amount and the userfield columns shown, grouped by product group.
+ * options: the shown fields besides product and note, the grouping and the order within the
+ * groups. The defaults are Grocy's: the amount and the userfield columns shown, grouped by
+ * product group, by product name.
  */
 @Serializable
 data class ShoppingListOptions(
     val fields: Set<ShoppingListField> = DEFAULT_FIELDS,
     val grouping: ShoppingListGrouping = ShoppingListGrouping.PRODUCT_GROUP,
+    val sortField: ShoppingListSortField = ShoppingListSortField.NAME,
+    val ascending: Boolean = true,
+    /** The userfield column it is sorted by instead of [sortField]. */
+    val sortUserfield: String? = null,
 ) {
+    val sortColumn: TableColumn<ShoppingListSortField>
+        get() = sortUserfield?.let { TableColumn.OfUserfield(it) } ?: TableColumn.Own(sortField)
+
+    fun withSort(column: TableColumn<ShoppingListSortField>, ascending: Boolean) =
+        when (column) {
+            is TableColumn.Own ->
+                copy(sortField = column.column, sortUserfield = null, ascending = ascending)
+            is TableColumn.OfUserfield -> copy(sortUserfield = column.name, ascending = ascending)
+        }
+
     companion object {
         val DEFAULT_FIELDS = setOf(ShoppingListField.AMOUNT, ShoppingListField.USERFIELDS)
 
         /** Options from their stored parts; missing or unknown values fall back to defaults. */
-        fun of(fields: String?, grouping: String?): ShoppingListOptions {
+        fun of(
+            fields: String?,
+            grouping: String?,
+            sortField: String? = null,
+            ascending: Boolean? = null,
+            sortUserfield: String? = null,
+        ): ShoppingListOptions {
             val default = ShoppingListOptions()
             return ShoppingListOptions(
                 fields = fields?.let { stored ->
@@ -51,6 +83,10 @@ data class ShoppingListOptions(
                 } ?: default.fields,
                 grouping = ShoppingListGrouping.entries.firstOrNull { it.name == grouping }
                     ?: default.grouping,
+                sortField = ShoppingListSortField.entries.firstOrNull { it.name == sortField }
+                    ?: default.sortField,
+                ascending = ascending ?: default.ascending,
+                sortUserfield = sortUserfield?.ifEmpty { null },
             )
         }
 

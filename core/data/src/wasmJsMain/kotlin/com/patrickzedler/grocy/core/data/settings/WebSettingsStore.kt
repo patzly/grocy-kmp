@@ -121,6 +121,9 @@ class WebSettingsStore internal constructor(
         ShoppingListOptions.of(
             fields = storage.get(SHOPPING_LIST_FIELDS),
             grouping = storage.get(SHOPPING_LIST_GROUPING),
+            sortField = storage.get(SHOPPING_LIST_SORT),
+            ascending = storage.get(SHOPPING_LIST_ASCENDING)?.toBooleanStrictOrNull(),
+            sortUserfield = storage.get(SHOPPING_LIST_SORT_USERFIELD),
         ),
     )
 
@@ -130,6 +133,9 @@ class WebSettingsStore internal constructor(
     override suspend fun setShoppingListOptions(options: ShoppingListOptions) {
         storage.set(SHOPPING_LIST_FIELDS, ShoppingListOptions.storedFields(options.fields))
         storage.set(SHOPPING_LIST_GROUPING, options.grouping.name)
+        storage.set(SHOPPING_LIST_SORT, options.sortField.name)
+        storage.set(SHOPPING_LIST_ASCENDING, options.ascending.toString())
+        storage.set(SHOPPING_LIST_SORT_USERFIELD, options.sortUserfield.orEmpty())
         shoppingListOptionsState.value = options
     }
 
@@ -376,6 +382,9 @@ class WebSettingsStore internal constructor(
         const val STOCK_OVERVIEW_ASCENDING = "grocy.stockOverviewAscending"
         const val SHOPPING_LIST_FIELDS = "grocy.shoppingListFields"
         const val SHOPPING_LIST_GROUPING = "grocy.shoppingListGrouping"
+        const val SHOPPING_LIST_SORT = "grocy.shoppingListSort"
+        const val SHOPPING_LIST_ASCENDING = "grocy.shoppingListAscending"
+        const val SHOPPING_LIST_SORT_USERFIELD = "grocy.shoppingListSortUserfield"
         const val BEHAVIOR_PRODUCT_FACTS = "grocy.behaviorProductFacts"
         const val BEHAVIOR_DATE_KEYBOARD = "grocy.behaviorDateKeyboard"
         const val BEHAVIOR_DATE_ORDER = "grocy.behaviorDateOrder"

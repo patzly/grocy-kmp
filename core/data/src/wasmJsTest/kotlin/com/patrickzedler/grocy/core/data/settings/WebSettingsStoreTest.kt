@@ -31,6 +31,7 @@ import com.patrickzedler.grocy.core.model.recipes.RecipesView
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListSortField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
 import com.patrickzedler.grocy.core.model.stock.StockOverviewField
@@ -211,6 +212,9 @@ class WebSettingsStoreTest {
         val options = ShoppingListOptions(
             fields = setOf(ShoppingListField.LAST_PRICE_TOTAL),
             grouping = ShoppingListGrouping.DEFAULT_STORE,
+            sortField = ShoppingListSortField.LAST_PRICE_TOTAL,
+            ascending = false,
+            sortUserfield = "brand",
         )
 
         WebSettingsStore(storage).setShoppingListOptions(options)
