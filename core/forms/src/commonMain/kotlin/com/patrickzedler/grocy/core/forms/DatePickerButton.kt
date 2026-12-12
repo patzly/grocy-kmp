@@ -501,6 +501,7 @@ fun DateTextItem(
                     val text = state.text.toString()
                     state.setTextAndPlaceCursorAtEnd(withPickedDate(text, epochDay, withTime))
                 },
+                onClose = { isScannerOpen = false },
             )
         }
     } else {

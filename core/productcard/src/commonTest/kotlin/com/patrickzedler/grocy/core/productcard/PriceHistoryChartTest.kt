@@ -1,7 +1,9 @@
 package com.patrickzedler.grocy.core.productcard
 
+import androidx.compose.ui.input.key.Key
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class PriceHistoryChartTest {
 
@@ -42,5 +44,25 @@ class PriceHistoryChartTest {
     fun resourceTemplatesAreFilledInOrder() {
         assertEquals("2 per Pack", "%1\$s per %2\$s".fill("2", "Pack"))
         assertEquals("Pack: 2", "%2\$s: %1\$s".fill("2", "Pack"))
+    }
+
+    @Test
+    fun arrowKeysWalkThroughThePricesInReadingDirection() {
+        assertEquals(ChartKeySelection(0), chartKeySelection(Key.DirectionRight, null, 3, true))
+        assertEquals(ChartKeySelection(2), chartKeySelection(Key.DirectionLeft, null, 3, true))
+        assertEquals(ChartKeySelection(1), chartKeySelection(Key.DirectionLeft, 0, 3, false))
+        assertEquals(ChartKeySelection(2), chartKeySelection(Key.DirectionRight, 2, 3, true))
+    }
+
+    @Test
+    fun escapeClearsTheSelectedPrice() {
+        assertEquals(ChartKeySelection(null), chartKeySelection(Key.Escape, 1, 3, true))
+    }
+
+    @Test
+    fun escapeWithoutASelectionGoesBackAsUsual() {
+        assertNull(chartKeySelection(Key.Escape, null, 3, true))
+        assertNull(chartKeySelection(Key.DirectionRight, null, 0, true))
+        assertNull(chartKeySelection(Key.Enter, 1, 3, true))
     }
 }

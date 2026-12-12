@@ -16,10 +16,11 @@ import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.TimePickerButton
+import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
@@ -31,7 +32,6 @@ import com.patrickzedler.grocy.core.resources.action_copy
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
 import com.patrickzedler.grocy.core.resources.booking_not_in_stock
 import com.patrickzedler.grocy.core.resources.booking_product_required
-import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.booking_unit_required
 import com.patrickzedler.grocy.core.resources.data_amount
 import com.patrickzedler.grocy.core.resources.data_none
@@ -53,6 +53,7 @@ import com.patrickzedler.grocy.core.resources.meal_plan_servings
 import com.patrickzedler.grocy.core.resources.objects_column_sort_number
 import com.patrickzedler.grocy.core.resources.product_name
 import com.patrickzedler.grocy.core.resources.product_name_required
+import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.recipe_consume_confirm
 import com.patrickzedler.grocy.core.resources.recipe_consume_hint
 import com.patrickzedler.grocy.core.resources.recipe_nesting_recipe
@@ -229,6 +230,7 @@ private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = lis
             textResetKey = state.unknownProduct.fieldResetKey,
             below = if (scanner.isOpen) {
                 {
+                    ScannerBackHandler(onClose = scanner::toggle)
                     BarcodeScanner(
                         onBarcodeScanned = { state.onScanned(it.value) },
                         shape = MaterialTheme.shapes.small,

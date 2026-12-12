@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.data.productfacts.isLookupBarcode
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.resources.Res
@@ -80,6 +81,7 @@ internal fun ProductFactsDialog(
                         },
                         below = if (isScannerOpen) {
                             {
+                                ScannerBackHandler(onClose = { isScannerOpen = false })
                                 BarcodeScanner(
                                     onBarcodeScanned = { scanned ->
                                         barcode.setTextAndPlaceCursorAtEnd(scanned.value)

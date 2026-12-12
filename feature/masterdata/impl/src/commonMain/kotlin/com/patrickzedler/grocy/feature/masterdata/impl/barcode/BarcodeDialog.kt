@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItem
@@ -94,6 +95,7 @@ internal fun BarcodeDialog(
                         },
                         below = if (scanner.isOpen) {
                             {
+                                ScannerBackHandler(onClose = scanner::toggle)
                                 BarcodeScanner(
                                     onBarcodeScanned = { barcode ->
                                         state.barcode.setTextAndPlaceCursorAtEnd(barcode.value)

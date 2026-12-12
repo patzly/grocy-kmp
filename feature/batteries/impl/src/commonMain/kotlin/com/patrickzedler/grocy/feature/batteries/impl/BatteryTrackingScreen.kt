@@ -28,6 +28,7 @@ import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItem
@@ -177,6 +178,7 @@ internal fun BatteryTrackingScreen(
                             onFocusChange = scanner::onFieldFocusChange,
                             below = if (scanner.isOpen) {
                                 {
+                                    ScannerBackHandler(onClose = scanner::toggle)
                                     BarcodeScanner(
                                         onBarcodeScanned = { viewModel.onScanned(it.value) },
                                         shape = MaterialTheme.shapes.small,

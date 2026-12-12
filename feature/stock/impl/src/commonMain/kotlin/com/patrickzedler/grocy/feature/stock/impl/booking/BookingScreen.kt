@@ -62,6 +62,7 @@ import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ProductFormRequest
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
@@ -419,6 +420,7 @@ private fun productItem(
         onFocusChange = scanner::onFieldFocusChange,
         below = if (scanner.isOpen) {
             {
+                ScannerBackHandler(onClose = scanner::toggle)
                 BarcodeScanner(
                     onBarcodeScanned = { barcode -> viewModel.onScanned(barcode.value) },
                     shape = MaterialTheme.shapes.small,

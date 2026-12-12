@@ -118,6 +118,15 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 - Tab reaches every control in order. Never make a control unfocusable to skip it on the way,
   touch input skips buttons by itself (`clickable` is not focusable in touch mode).
 - The search closes with Escape, its keyboard action only closes the keyboard.
+- A picker is a combobox: arrow down opens its suggestions and moves through them, arrow up
+  back (from the first one back to the text), Home and End jump while one is highlighted, Enter
+  takes the highlighted one, Escape closes the suggestions without leaving the form
+  (`suggestionKeyAction`). The focus stays in the field; the highlighted suggestion gets the
+  focus state layer, scrolls into view and is announced as the field's state.
+- Escape and every other back close an open camera of a scanner field first, like its button
+  (`ScannerBackHandler` next to the scanner, also for the date scanners), so the keyboard is
+  remembered and the field takes the focus; only then back leaves the form.
+- Arrow keys walk through a price chart's prices, Escape clears the shown price.
 
 ## Choosing the keyboard
 

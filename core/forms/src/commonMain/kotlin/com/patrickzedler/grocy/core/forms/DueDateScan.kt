@@ -139,11 +139,12 @@ internal fun DateScanButton(
 /**
  * The camera below a due date field, reading the date printed on a package. A date counts once
  * frames agree on it ([PrintedDueDateVotes]), so a misread digit never fills the field; a date
- * whose day and month could be swapped asks which one is meant. [onDate] gets the date.
+ * whose day and month could be swapped asks which one is meant. [onDate] gets the date, back
+ * closes the camera with [onClose].
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun DueDateScanner(onDate: (epochDay: Long) -> Unit) {
+internal fun DueDateScanner(onDate: (epochDay: Long) -> Unit, onClose: () -> Unit) {
     val order = LocalDateInput.current.order
     val haptic = LocalHapticFeedback.current
     val votes = remember { PrintedDueDateVotes() }
@@ -151,6 +152,7 @@ internal fun DueDateScanner(onDate: (epochDay: Long) -> Unit) {
         mutableStateOf<PrintedDueDate?>(null)
     }
 
+    ScannerBackHandler(onClose = onClose)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TextScanner(
             onLines = { lines ->
@@ -241,7 +243,12 @@ class DueDaysScan internal constructor(private val state: TextFieldState) {
     /** The camera below the field while it is open, for [TextItem]'s `below`. */
     val below: (@Composable () -> Unit)?
         get() = if (isOpen) {
-            { DueDateScanner(onDate = { onDate(it, todayEpochDay()) }) }
+            {
+                DueDateScanner(
+                    onDate = { onDate(it, todayEpochDay()) },
+                    onClose = { isOpen = false },
+                )
+            }
         } else {
             null
         }

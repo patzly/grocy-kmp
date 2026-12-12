@@ -1,9 +1,12 @@
 package com.patrickzedler.grocy.core.design.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -14,6 +17,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
@@ -36,6 +40,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -44,6 +53,7 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -191,6 +201,11 @@ fun SearchableDropdownField(
         searchIndex.filter(query).take(MAX_SHOWN_OPTIONS)
     }
     val showNone = noneLabel != null && query.isBlank()
+    val suggestionCount = matches.size + if (showNone) 1 else 0
+    // The suggestion the arrow keys moved to, -1 for none; new text or a closed menu start over
+    var highlighted by remember(query, expanded) { mutableIntStateOf(-1) }
+    // Esc closed the menu on its key down, its key up must not go back either
+    var escapeHandled by remember { mutableStateOf(false) }
 
     fun choose(id: Int?) {
         haptic.confirm()
@@ -242,6 +257,17 @@ fun SearchableDropdownField(
 
     val unmatchedText = stringResource(Res.string.msg_choose_from_list)
     val isMenuShown = expanded && enabled && (matches.isNotEmpty() || showNone)
+    // The id of a highlighted suggestion, null for "None"
+    fun highlightedId(): Int? = if (showNone && highlighted == 0) {
+        null
+    } else {
+        matches[highlighted - if (showNone) 1 else 0].id
+    }
+    val highlightedLabel = when {
+        !isMenuShown || highlighted !in 0 until suggestionCount -> null
+        showNone && highlighted == 0 -> noneLabel
+        else -> matches[highlighted - if (showNone) 1 else 0].label
+    }
     val showUnmatched = showsUnmatchedError(isUnmatched, isMenuShown, submitsTextOnLeave)
     // Material's ExposedDropdownMenuBox focuses the field whenever its menu opens, which opened
     // the keyboard for a tap on the arrow, and the menu jumped up once it was there
@@ -253,7 +279,45 @@ fun SearchableDropdownField(
                 .fillMaxWidth()
                 .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
                 .onSizeChanged { fieldWidth = it.width }
+                // A combobox: the arrows move through the suggestions, the focus stays here
+                .onPreviewKeyEvent { event ->
+                    if (event.key == Key.Escape && event.type == KeyEventType.KeyUp) {
+                        return@onPreviewKeyEvent escapeHandled.also { escapeHandled = false }
+                    }
+                    if (event.type != KeyEventType.KeyDown || !enabled) {
+                        return@onPreviewKeyEvent false
+                    }
+                    when (
+                        val action = suggestionKeyAction(
+                            key = event.key,
+                            isMenuShown = isMenuShown,
+                            highlighted = highlighted,
+                            count = suggestionCount,
+                        )
+                    ) {
+                        null -> false
+                        SuggestionKeyAction.Open -> {
+                            expanded = true
+                            true
+                        }
+                        SuggestionKeyAction.Close -> {
+                            close()
+                            escapeHandled = true
+                            true
+                        }
+                        SuggestionKeyAction.Choose -> {
+                            choose(highlightedId())
+                            true
+                        }
+                        is SuggestionKeyAction.Highlight -> {
+                            highlighted = action.index
+                            true
+                        }
+                    }
+                }
                 .semantics {
+                    // Announced while the arrows move, Compose has no active descendant
+                    highlightedLabel?.let { stateDescription = it }
                     if (enabled) {
                         if (isMenuShown) {
                             collapse {
@@ -361,6 +425,7 @@ fun SearchableDropdownField(
                         supporting = null,
                         index = 0,
                         count = count,
+                        highlighted = highlighted == 0,
                         onClick = { chooseFromMenu(null) },
                     )
                 }
@@ -371,6 +436,7 @@ fun SearchableDropdownField(
                         supporting = option.supporting,
                         index = index + offset,
                         count = count,
+                        highlighted = highlighted == index + offset,
                         onClick = { chooseFromMenu(option.id) },
                     )
                 }
@@ -405,13 +471,32 @@ private fun OptionItem(
     supporting: String?,
     index: Int,
     count: Int,
+    highlighted: Boolean,
     onClick: () -> Unit,
 ) {
+    val shape = menuItemShape(index = index, count = count)
+    val bringIntoView = remember { BringIntoViewRequester() }
+    LaunchedEffect(highlighted) {
+        if (highlighted) bringIntoView.bringIntoView()
+    }
     DropdownMenuItem(
         onClick = onClick,
-        modifier = Modifier.clickCursor(),
+        modifier = Modifier
+            .bringIntoViewRequester(bringIntoView)
+            .clickCursor()
+            // The state layer of a focused item, the field keeps the real focus
+            .then(
+                if (highlighted) {
+                    Modifier.background(
+                        MaterialTheme.colorScheme.onSurface.copy(alpha = FOCUS_ALPHA),
+                        shape,
+                    )
+                } else {
+                    Modifier
+                },
+            ),
         text = { Text(text) },
-        shape = menuItemShape(index = index, count = count),
+        shape = shape,
         supportingText = supporting?.let { { Text(it) } },
     )
 }
@@ -455,6 +540,42 @@ internal fun showsUnmatchedError(
     asksAboutText: Boolean,
 ): Boolean = isUnmatched && !isMenuShown && !asksAboutText
 
+/** What a key does to the suggestions of a [SearchableDropdownField]. */
+internal sealed interface SuggestionKeyAction {
+    data object Open : SuggestionKeyAction
+
+    data object Close : SuggestionKeyAction
+
+    /** Takes the highlighted suggestion. */
+    data object Choose : SuggestionKeyAction
+
+    /** Moves the highlight to [index], -1 back to the text. */
+    data class Highlight(val index: Int) : SuggestionKeyAction
+}
+
+/**
+ * What [key] does with the menu ([isMenuShown]) of [count] suggestions, [highlighted] of them
+ * (-1 for none); null leaves the key to the field, e.g. Esc goes back while no menu is open.
+ * Like a combobox the arrows stop at the ends, up from the first goes back to the text.
+ */
+internal fun suggestionKeyAction(
+    key: Key,
+    isMenuShown: Boolean,
+    highlighted: Int,
+    count: Int,
+): SuggestionKeyAction? = when {
+    !isMenuShown -> SuggestionKeyAction.Open.takeIf { key == Key.DirectionDown }
+    key == Key.Escape -> SuggestionKeyAction.Close
+    key == Key.DirectionDown && count > 0 ->
+        SuggestionKeyAction.Highlight((highlighted + 1).coerceAtMost(count - 1))
+    key == Key.DirectionUp && highlighted >= 0 -> SuggestionKeyAction.Highlight(highlighted - 1)
+    key == Key.MoveHome && highlighted >= 0 && count > 0 -> SuggestionKeyAction.Highlight(0)
+    key == Key.MoveEnd && highlighted >= 0 && count > 0 -> SuggestionKeyAction.Highlight(count - 1)
+    (key == Key.Enter || key == Key.NumPadEnter) && highlighted in 0 until count ->
+        SuggestionKeyAction.Choose
+    else -> null
+}
+
 /** Result of [dropdownTextMatch] for a text that names no option. */
 internal const val NoMatch = Int.MIN_VALUE
 
@@ -462,6 +583,9 @@ internal const val NoMatch = Int.MIN_VALUE
 private const val MAX_SHOWN_OPTIONS = 50
 
 private val MenuMaxHeight = 320.dp
+
+// Material's state layer of a focused element
+private const val FOCUS_ALPHA = 0.1f
 
 // Longer than a tap, shorter than a deliberate second tap
 private val ReopenDelay = 400.milliseconds

@@ -159,16 +159,16 @@ private fun PlotArea(
                 contentDescription = description
                 if (selectedText != null) stateDescription = selectedText
             }
-            // Arrow keys walk through the prices for keyboards
+            // Arrow keys walk through the prices for keyboards, Esc shows none again
             .onKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || points.isEmpty()) return@onKeyEvent false
-                val forward = when (event.key) {
-                    Key.DirectionRight -> layoutDirection == LayoutDirection.Ltr
-                    Key.DirectionLeft -> layoutDirection == LayoutDirection.Rtl
-                    else -> return@onKeyEvent false
-                }
-                val current = selected ?: if (forward) -1 else points.size
-                select((current + if (forward) 1 else -1).coerceIn(points.indices))
+                if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                val result = chartKeySelection(
+                    key = event.key,
+                    selected = selected,
+                    count = points.size,
+                    isLtr = layoutDirection == LayoutDirection.Ltr,
+                ) ?: return@onKeyEvent false
+                select(result.index)
                 true
             }
             .focusable()
@@ -556,3 +556,27 @@ private const val SQUARE_HALF_SIDE = 0.886f
 private const val DIAMOND_HALF_DIAGONAL = 1.253f
 private const val TRIANGLE_CIRCUMRADIUS = 1.555f
 private const val SIN_60 = 0.866f
+
+/** The price a key selects in the chart; null leaves the key to others. */
+internal data class ChartKeySelection(val index: Int?)
+
+/**
+ * What [key] selects among [count] prices with [selected] chosen: the arrows walk through them
+ * (in reading direction, [isLtr]), Esc clears a selection; without one Esc goes back as usual.
+ */
+internal fun chartKeySelection(
+    key: Key,
+    selected: Int?,
+    count: Int,
+    isLtr: Boolean,
+): ChartKeySelection? {
+    if (key == Key.Escape) return ChartKeySelection(null).takeIf { selected != null }
+    if (count == 0) return null
+    val forward = when (key) {
+        Key.DirectionRight -> isLtr
+        Key.DirectionLeft -> !isLtr
+        else -> return null
+    }
+    val current = selected ?: if (forward) -1 else count
+    return ChartKeySelection((current + if (forward) 1 else -1).coerceIn(0, count - 1))
+}

@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ProductFormRequest
+import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
@@ -25,13 +26,13 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
 import com.patrickzedler.grocy.core.resources.booking_not_in_stock
 import com.patrickzedler.grocy.core.resources.booking_product_required
-import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.booking_unit_required
 import com.patrickzedler.grocy.core.resources.data_amount
 import com.patrickzedler.grocy.core.resources.data_note
 import com.patrickzedler.grocy.core.resources.data_product
 import com.patrickzedler.grocy.core.resources.data_quantity_unit
 import com.patrickzedler.grocy.core.resources.meal_plan_servings
+import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.recipe_ingredient_add
 import com.patrickzedler.grocy.core.resources.recipe_ingredient_edit
 import com.patrickzedler.grocy.core.resources.recipe_ingredient_group
@@ -132,6 +133,7 @@ internal fun IngredientDialog(
                         textResetKey = state.unknownProduct.fieldResetKey,
                         below = if (scanner.isOpen) {
                             {
+                                ScannerBackHandler(onClose = scanner::toggle)
                                 BarcodeScanner(
                                     onBarcodeScanned = { state.onScanned(it.value) },
                                     shape = MaterialTheme.shapes.small,
