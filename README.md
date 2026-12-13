@@ -68,6 +68,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * **New products filled in** from Open Food Facts and its sister databases
 * **Several accounts and servers**, switched with one swipe
 * **Material 3 Expressive** design with dynamic colors, dark mode and layouts for every screen size, from phones to desktops
+* **Made for big screens too**: several windows side by side, book and tabletop layouts on foldables, keyboard shortcuts, right-click menus, drag and drop of pictures and files, and the stylus
 * **Accessibility** in every screen: labels for screen readers, headings, announced errors, large touch targets and full keyboard and mouse support
 
 ## Features
@@ -78,10 +79,11 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Shopping lists with in-store shopping mode
 * Recipes with their cards and the meal plan, imported from Chefkoch, Allrecipes and most other recipe sites (Android)
 * Chores, tasks, batteries, equipment and calendar
-* Editing of all master data, including userfields and userentities
+* Editing of all master data, including userfields and userentities, and of the users and their permissions
 * Fast barcode scanning, also of Grocycodes and with the built-in scanners of Zebra, Honeywell and other devices
 * Amount fields that calculate, e.g. `6*250`
 * Open Food Facts and its sister databases fill in new products
+* Printing of shopping lists, recipes, the meal plan and manuals, with Grocy's print options
 * Daily notifications about what is due
 * Home screen widgets for the shopping list, tasks and calendar
 * Launcher shortcuts to the shopping list, purchase, consume, a new task and tracking a chore (Android)
@@ -91,7 +93,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Several accounts and servers, quick switching between them
 * Still logged in after moving to a new phone with Android's backup (Google Play version)
 * Backup of the settings as a file, also between Android and the web app
-* Layouts for phones, foldables, tablets and desktops
+* Layouts for phones, foldables, tablets and desktops, with several windows, keyboard shortcuts and drag and drop
 * Dark mode and dynamic color support
 * Accessible with screen readers, keyboard and mouse
 * No ads or analytics

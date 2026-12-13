@@ -7,7 +7,8 @@ Grocy has been rebuilt from the ground up. This is the first release of the new 
 - Every part of Grocy: stock overview with its reports, purchase, consume, transfer and inventory, shopping lists, recipes and meal plan, chores, tasks, batteries, equipment, calendar and all master data
 - Pages, forms and lists like in Grocy's web frontend, so you find your way immediately
 - A start screen with everything at a glance, in the order you choose
-- Layouts for phones, foldables, tablets and desktops
+- Layouts for phones, foldables, tablets and desktops, with several windows, keyboard shortcuts and drag and drop
+- Printing of shopping lists, recipes, the meal plan and manuals, with Grocy's print options
 - Works offline: check off the shopping list, complete tasks, track chores and batteries and mark meal plan entries done without a connection, sent when you are back online without overwriting what others changed
 - Daily notifications about what is due
 - Home screen widgets for the shopping list, tasks and calendar
