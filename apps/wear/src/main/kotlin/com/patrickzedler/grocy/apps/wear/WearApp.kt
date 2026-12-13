@@ -77,6 +77,7 @@ import com.patrickzedler.grocy.core.wear.WearTaskViewModel
 import com.patrickzedler.grocy.core.wear.WearTasksViewModel
 import com.patrickzedler.grocy.core.wear.WearViewModel
 import com.patrickzedler.grocy.core.wear.WearWidgetTarget
+import com.patrickzedler.grocy.core.wear.ambientItems
 import com.patrickzedler.grocy.core.wear.keepsSplash
 import kotlinx.coroutines.flow.StateFlow
 import org.jetbrains.compose.resources.painterResource
@@ -362,8 +363,30 @@ private fun Loading() {
     }
 }
 
+/** The list, which stays on screen with the wrist down, showing what is still to buy. */
 @Composable
 private fun ShoppingListScreen(
+    state: WearShoppingState,
+    onListClick: () -> Unit,
+    onDoneChange: (Int, Boolean) -> Unit,
+    onAddClick: () -> Unit,
+    onOptionsClick: () -> Unit,
+) {
+    AmbientAware(
+        ambient = {
+            AmbientShoppingList(
+                name = state.lists.firstOrNull { it.id == state.listId }?.name.orEmpty(),
+                items = state.ambientItems,
+                empty = stringResource(Res.string.wear_list_empty),
+            )
+        },
+    ) {
+        ShoppingListContent(state, onListClick, onDoneChange, onAddClick, onOptionsClick)
+    }
+}
+
+@Composable
+private fun ShoppingListContent(
     state: WearShoppingState,
     onListClick: () -> Unit,
     onDoneChange: (Int, Boolean) -> Unit,

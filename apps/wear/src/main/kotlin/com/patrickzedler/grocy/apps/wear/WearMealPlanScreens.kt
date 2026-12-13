@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -34,6 +32,7 @@ import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.foundation.pager.HorizontalPager
+import androidx.wear.compose.foundation.pager.PagerState
 import androidx.wear.compose.foundation.pager.rememberPagerState
 import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
@@ -92,6 +91,7 @@ import com.patrickzedler.grocy.core.wear.WearMealEntryViewModel
 import com.patrickzedler.grocy.core.wear.WearMealEvent
 import com.patrickzedler.grocy.core.wear.WearMealKind
 import com.patrickzedler.grocy.core.wear.WearMealPlanViewModel
+import com.patrickzedler.grocy.core.wear.cookingAmbientStep
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -490,8 +490,8 @@ private fun IngredientRow(ingredient: WearIngredient, modifier: Modifier) {
 }
 
 /**
- * The recipe's steps, one page each in large type with the page indicator; the screen stays on
- * while they are shown.
+ * The recipe's steps, one page each in large type with the page indicator; with the wrist down
+ * the watch keeps showing the current step in white on black instead of the watch face.
  */
 @Composable
 internal fun WearCookingScreen(viewModel: WearMealEntryViewModel) {
@@ -499,17 +499,23 @@ internal fun WearCookingScreen(viewModel: WearMealEntryViewModel) {
     val steps = detail?.steps.orEmpty()
     val pagerState = rememberPagerState { steps.size }
 
-    // Only here, for the battery: leaving the steps lets the screen go off again
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
-    }
-
     if (steps.isEmpty()) {
         DetailSkeleton(title = null, edge = null)
         return
     }
+    AmbientAware(
+        ambient = {
+            cookingAmbientStep(steps, pagerState.currentPage)?.let { step ->
+                AmbientStep(step, stringResource(Res.string.wear_step, step.number, step.count))
+            }
+        },
+    ) {
+        CookingSteps(steps, pagerState)
+    }
+}
+
+@Composable
+private fun CookingSteps(steps: List<String>, pagerState: PagerState) {
     HorizontalPagerScaffold(pagerState = pagerState) {
         HorizontalPager(state = pagerState) { page ->
             AnimatedPage(pageIndex = page, pagerState = pagerState) {

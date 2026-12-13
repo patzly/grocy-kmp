@@ -55,6 +55,13 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   screen (`withCenteredEnd`), where it is whole and large instead of cut off by the curve.
 - Details of a page (chores, batteries, tasks, products, meal plan entries) are one item of
   labels with their values (`Facts`), so scrolling does not squeeze each row on its own.
+- Ambient mode only where the user looks at the watch with the wrist down: the shopping list and
+  the cooking steps (`AmbientAware`, Wear Compose's `rememberAmbientModeManager`, only while they
+  are shown, so every other page gives way to the watch face). Lowering the wrist keeps the app
+  and shows white and grey text on black: the list's name and up to five items still to buy
+  (`ambientItems`), or the step's number and text (`cookingAmbientStep`); where the display needs
+  burn-in protection it moves by 4 dp every minute (`burnInOffset`). The page stays composed
+  below, so raising the wrist brings back its scroll position and step. No `keepScreenOn`.
 
 ## Chores and batteries
 
@@ -134,8 +141,8 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   with the shadow recipe, which marks the entry done).
 - `WearCookingScreen`: `cookingSteps` splits the preparation (HTML) into steps: every list item
   (nested ones too), paragraph and heading; plain text at its blank lines. One page per step in
-  large type, `HorizontalPagerScaffold` with its page indicator; the screen stays on only while
-  the steps are shown. Recipes without preparation have no "Cook".
+  large type, `HorizontalPagerScaffold` with its page indicator. Recipes without preparation have
+  no "Cook".
 
 ## Login
 
