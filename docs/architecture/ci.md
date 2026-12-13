@@ -39,3 +39,6 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
 - Reproducible FOSS builds matter (F-Droid/IzzyOnDroid): `vcsInfo` and the dependency info block
   are disabled. Do not add build inputs that vary per machine, path or time.
 - Actions are pinned by commit SHA; Dependabot updates them weekly.
+- Maven Central answers bursts of downloads (the parallel jobs of a run after a new dependency)
+  with 429 Too Many Requests: `gradle.properties` raises Gradle's retries to 8 attempts from a
+  2 s backoff, doubling each time.
