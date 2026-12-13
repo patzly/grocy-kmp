@@ -17,6 +17,8 @@ android {
 
 // The watch app is no multiplatform module, the tests run with everyone else's
 tasks.register("allTests") {
+    group = "verification"
+    description = "Runs the watch app's unit tests, like allTests of the multiplatform modules."
     dependsOn("testDebugUnitTest")
 }
 

@@ -27,6 +27,8 @@ class SqliteHostTestsConventionPlugin : Plugin<Project> {
         // Injected instead of Project.zipTree, which the configuration cache cannot store
         val archives = objects.newInstance<ArchiveServices>().archives
         val extract = tasks.register<Sync>("extractBundledSqliteNatives") {
+            group = "verification"
+            description = "Extracts the bundled SQLite natives of this host for the host tests."
             from(natives.elements.map { files -> files.map { archives.zipTree(it) } }) {
                 include("natives/$hostPlatform/**")
                 eachFile { path = name }
