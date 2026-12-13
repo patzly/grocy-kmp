@@ -10,10 +10,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   harmonized with primary (`grocyLogoColors`).
 - Every vertically scrolling list, form, dialog and menu shows Material's
   `nonInteractiveScrollbar` through `Modifier.verticalScrollbar` (`core:design`): no track, a
-  4.dp fully round thumb in Material's default `outline` at 70 % while scrolling, 3.dp from the
+  4.dp fully round thumb in Material's default `outline` at 70 % while scrolling, 2.dp from the
   end edge and as far from the top and bottom (`ScrollbarInset`), where the rounded corners of
   panes and menus cover it; `SegmentedListScreen` lays it between app bar and navigation bar
-  (beside side cutouts), dialogs 3.dp from their edge between the dividers, also lists that
+  (beside side cutouts), dialogs 2.dp from their edge between the dividers, also lists that
   scroll a dialog themselves (`dialogListScrollbar`, in the dialog's end padding). Material's
   scrollbar cannot be dragged, on purpose no own one that can. Lazy lists use
   `LazyListScrollIndicatorState` instead of Compose's estimate (the visible items' average
