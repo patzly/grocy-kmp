@@ -1,7 +1,10 @@
 package com.patrickzedler.grocy.feature.stock.impl.reports
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -9,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,14 +29,23 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -124,6 +138,33 @@ internal fun sliceCornerRadius(
     return minOf(wanted, (outer - inner) / 2f, atOuter, atInner).coerceAtLeast(0f)
 }
 
+/** The slice a key selects in the doughnut; null leaves the key to others. */
+internal data class SliceKeySelection(val index: Int?)
+
+/**
+ * What [key] selects among [count] slices with [selected] chosen: the arrows walk around the ring,
+ * right and down clockwise (in reading direction, [isLtr]), Esc clears a selection; without one
+ * Esc goes back as usual.
+ */
+internal fun sliceKeySelection(
+    key: Key,
+    selected: Int?,
+    count: Int,
+    isLtr: Boolean,
+): SliceKeySelection? {
+    if (key == Key.Escape) return SliceKeySelection(null).takeIf { selected != null }
+    if (count == 0) return null
+    val forward = when (key) {
+        Key.DirectionRight -> isLtr
+        Key.DirectionLeft -> !isLtr
+        Key.DirectionDown -> true
+        Key.DirectionUp -> false
+        else -> return null
+    }
+    val current = selected ?: if (forward) -1 else count
+    return SliceKeySelection((current + if (forward) 1 else -1).mod(count))
+}
+
 /** Part of a ring from [start] over [sweep] radians, its sides [gap] apart from the next part. */
 private fun slicePath(
     center: Offset,
@@ -171,8 +212,9 @@ private fun slicePath(
 /**
  * Grocy's doughnut of the spendings: rounded slices clockwise from the top with a gap between
  * them, the total in the middle, or the [selected] slice's [selectedText]. A
- * tap on a slice selects it, again or beside the ring shows the total again; the table below
- * is the accessible view, so the chart is one image to screen readers.
+ * tap on a slice selects it, again or beside the ring shows the total again; the arrow keys walk
+ * around the ring, Esc shows the total. The table below is the accessible view, so the chart is
+ * one image to screen readers, which hear the selected slice as its state.
  */
 @Composable
 internal fun SpendingsDonut(
@@ -186,6 +228,8 @@ internal fun SpendingsDonut(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
+    val layoutDirection = LocalLayoutDirection.current
+    val interactionSource = remember { MutableInteractionSource() }
     val colors = chart.slices.map { spendingsColor(it.slot) }
     val sweeps = remember(chart) { sliceSweeps(chart.slices.map { it.total }) }
     // The slice under the mouse stands out like a selected one, without selecting it
@@ -195,7 +239,35 @@ internal fun SpendingsDonut(
             .widthIn(max = 320.dp)
             .fillMaxWidth()
             .aspectRatio(1f)
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                selectedText?.let { (amount, name) -> stateDescription = "$name, $amount" }
+            }
+            .onKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                val result = sliceKeySelection(
+                    key = event.key,
+                    selected = selected,
+                    count = chart.slices.size,
+                    isLtr = layoutDirection == LayoutDirection.Ltr,
+                ) ?: return@onKeyEvent false
+                if (result.index != null) {
+                    haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                }
+                onSelect(result.index)
+                true
+            }
+            // Material's focus ring around the ring for the keyboard, the slices show the rest
+            .indication(
+                interactionSource = interactionSource,
+                indication = ripple(
+                    focusRingShape = CircleShape,
+                    enablePressIndication = false,
+                    enableHoverIndication = false,
+                    enableDragIndication = false,
+                ),
+            )
+            .focusable(enabled = chart.total > 0.0, interactionSource = interactionSource),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(

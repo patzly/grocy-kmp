@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.feature.stock.impl.reports
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.key.Key
 import com.patrickzedler.grocy.core.model.stock.SpendingsRow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -115,5 +116,32 @@ class SpendingsChartTest {
 
         assertTrue(corner in 0f..16f)
         assertTrue(corner < 16f)
+    }
+
+    @Test
+    fun arrowsWithoutSelectionStartAtEitherEndOfTheRing() {
+        assertEquals(SliceKeySelection(0), sliceKeySelection(Key.DirectionRight, null, 3, true))
+        assertEquals(SliceKeySelection(2), sliceKeySelection(Key.DirectionLeft, null, 3, true))
+    }
+
+    @Test
+    fun arrowsWalkAroundTheRingAndWrap() {
+        assertEquals(SliceKeySelection(0), sliceKeySelection(Key.DirectionRight, 2, 3, true))
+        assertEquals(SliceKeySelection(2), sliceKeySelection(Key.DirectionUp, 0, 3, true))
+        assertEquals(SliceKeySelection(1), sliceKeySelection(Key.DirectionDown, 0, 3, true))
+    }
+
+    @Test
+    fun rightToLeftSwapsTheSidewaysArrows() {
+        assertEquals(SliceKeySelection(0), sliceKeySelection(Key.DirectionRight, 1, 3, false))
+        assertEquals(SliceKeySelection(2), sliceKeySelection(Key.DirectionLeft, 1, 3, false))
+    }
+
+    @Test
+    fun escapeClearsASelectionAndOtherwiseLeavesTheKey() {
+        assertEquals(SliceKeySelection(null), sliceKeySelection(Key.Escape, 1, 3, true))
+        assertNull(sliceKeySelection(Key.Escape, null, 3, true))
+        assertNull(sliceKeySelection(Key.Enter, 1, 3, true))
+        assertNull(sliceKeySelection(Key.DirectionRight, null, 0, true))
     }
 }

@@ -32,11 +32,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.LocalPointerKind
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -198,13 +200,25 @@ private fun MonthDay(
         haptic.confirm()
         onDayClick(day.epochDay)
     }
-    val shown = shownChips(day.events.size, MonthDayChips)
+    val description = "${formatWeekday(day.epochDay)}, ${formatDate(day.epochDay)}"
+    val openLabel = stringResource(Res.string.calendar_view_day)
+    val shown = shownChips(day.events.size, monthDayChips(LocalPointerKind.current.usesMouse))
+    // The whole day opens it like in Google's month, a target far larger than its number
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ChipGap),
-        modifier = modifier.padding(start = 2.dp, end = 2.dp, top = 4.dp, bottom = 8.dp),
+        modifier = modifier
+            .clickable(
+                interactionSource = null,
+                indication = ripple(),
+                onClickLabel = openLabel,
+                onClick = open,
+            )
+            .clickCursor()
+            .semantics { contentDescription = description }
+            .padding(start = 2.dp, end = 2.dp, top = 4.dp, bottom = 8.dp),
     ) {
-        DayNumber(day, onClick = open)
+        DayNumber(day)
         day.events.take(shown).forEach { event ->
             EventChip(
                 event = event,
@@ -220,14 +234,12 @@ private fun MonthDay(
 }
 
 /**
- * The day's number, today's on a filled circle, those of other months muted; a tap shows the day,
- * where it moves to as the day's heading.
+ * The day's number, today's on a filled circle, those of other months muted; its day opens on a
+ * tap anywhere, where the number moves to as the day's heading.
  */
 @Composable
-private fun DayNumber(day: CalendarDay, onClick: () -> Unit) {
+private fun DayNumber(day: CalendarDay) {
     val scheme = MaterialTheme.colorScheme
-    val description = "${formatWeekday(day.epochDay)}, ${formatDate(day.epochDay)}"
-    val openLabel = stringResource(Res.string.calendar_view_day)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -235,15 +247,8 @@ private fun DayNumber(day: CalendarDay, onClick: () -> Unit) {
             .size(DayNumberSize)
             .clip(CircleShape)
             .then(if (day.isToday) Modifier.background(scheme.primary) else Modifier)
-            .clickable(
-                interactionSource = null,
-                indication = ripple(focusRingShape = CircleShape),
-                onClickLabel = openLabel,
-                onClick = onClick,
-            )
-            .clickCursor()
             .alpha(if (day.isOutside) OUTSIDE_ALPHA else 1f)
-            .semantics(mergeDescendants = true) { contentDescription = description },
+            .clearAndSetSemantics { },
     ) {
         Text(
             text = dayOfMonthOf(day.epochDay).toString(),
@@ -255,6 +260,13 @@ private fun DayNumber(day: CalendarDay, onClick: () -> Unit) {
 }
 
 /**
+ * How many chips a day of the month shows before "+n": fewer for fingers, whose chips need more
+ * room around them, more for a mouse, which hits the dense chips of Google's month.
+ */
+internal fun monthDayChips(usesMouse: Boolean): Int =
+    if (usesMouse) MOUSE_MONTH_DAY_CHIPS else TOUCH_MONTH_DAY_CHIPS
+
+/**
  * How high a month's rows are: they share the [available] height, so a month shows at once, but
  * stay high enough for a chip below the number.
  */
@@ -262,7 +274,8 @@ internal fun monthRowHeight(available: Dp, weeks: Int): Dp =
     ((available - ListItemDefaults.SegmentedGap * (weeks - 1)) / weeks)
         .coerceAtLeast(MinMonthRowHeight)
 
-private const val MonthDayChips = 4
+private const val MOUSE_MONTH_DAY_CHIPS = 4
+private const val TOUCH_MONTH_DAY_CHIPS = 3
 private const val OUTSIDE_ALPHA = 0.6f
 
 private val WeekNumberWidth = 24.dp

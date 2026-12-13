@@ -9,6 +9,7 @@ import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.test.assertNull
 
 class RecipeListTest {
@@ -189,9 +190,21 @@ class RecipeListTest {
     }
 
     @Test
-    fun galleryKeepsToTheListsMaximumWidth() {
-        // The cards of wide windows share the list's 640.dp, they never get narrower
-        assertEquals(3, galleryColumns(900.dp))
-        assertEquals(3, galleryColumns(3000.dp))
+    fun galleryAddsColumnsInWideWindows() {
+        assertEquals(4, galleryColumns(900.dp))
+        assertEquals(7, galleryColumns(1600.dp))
+    }
+
+    @Test
+    fun galleryCardsStayBetweenTheirSmallestAndLargestWidth() {
+        // A single card of a narrow window takes what there is
+        listOf(360, 412, 600, 840, 900, 1280, 1600, 1920, 3000).forEach { window ->
+            val content = window.dp - 32.dp
+            val columns = galleryColumns(window.dp)
+            val card = (content - GalleryGap * (columns - 1)) / columns
+
+            assertTrue(card <= GalleryCardMaxWidth, "card of $card in $window dp")
+            assertTrue(card >= GalleryCardWidth, "card of $card in $window dp")
+        }
     }
 }

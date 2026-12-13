@@ -102,4 +102,6 @@ circle, `rememberEqualToneChartColors`; at least 6 degrees per slice, `sliceSwee
   so no color repeats. 2dp of the container's color
   between slices. Tapping a slice or a row shows that slice's total and name in the middle and
   dims the others; the list is the chart's table view, the doughnut one image to screen readers
-  with its total.
+  with its total and the selected slice as its state. The keyboard focuses the doughnut with
+  Material's focus ring (`ripple(focusRingShape = CircleShape)`), the arrow keys walk around the
+  ring (`sliceKeySelection`, right and down clockwise), Esc shows the total again.

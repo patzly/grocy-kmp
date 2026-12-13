@@ -73,6 +73,7 @@ import com.patrickzedler.grocy.feature.recipes.impl.actions.RecipeActionsHost
 import com.patrickzedler.grocy.feature.recipes.impl.actions.RecipeActionsViewModel
 import com.patrickzedler.grocy.feature.recipes.impl.actions.recipeMenuGroups
 import com.patrickzedler.grocy.feature.recipes.impl.actions.rememberRecipeGrocycodeDownload
+import kotlin.math.ceil
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -330,6 +331,8 @@ private fun LazyListScope.recipeItems(
                 items = group.items.chunked(columns).withIndex().toList(),
                 key = { "${group.title}-row-${it.value.first().id}" },
                 contentType = { "recipeRow" },
+                // The rows use the window's width, their cards stay narrow enough by themselves
+                maxWidth = Dp.Infinity,
             ) { (rowIndex, row) ->
                 Row(
                     // The rows keep the cards' gap between them, the list only the items' one;
@@ -372,20 +375,23 @@ private fun groupTitleText(title: RecipeGroupTitle, decimals: Int): String = whe
 }
 
 /**
- * Cards of at least [GalleryCardWidth] next to each other in the list's width, [width] less its
- * margins and at most [GalleryMaxWidth].
+ * How many cards fit next to each other in the list's width, [width] less its margins: as many as
+ * keep each card at most [GalleryCardMaxWidth], so wide windows get more columns instead of huge
+ * cards, but never so many that a card gets narrower than [GalleryCardWidth].
  */
 internal fun galleryColumns(width: Dp): Int {
-    val content = minOf(width - GalleryMargins, GalleryMaxWidth)
-    return ((content + GalleryGap) / (GalleryCardWidth + GalleryGap)).toInt().coerceAtLeast(1)
+    val content = width - GalleryMargins
+    val wanted = ceil((content + GalleryGap) / (GalleryCardMaxWidth + GalleryGap)).toInt()
+    val fitting = ((content + GalleryGap) / (GalleryCardWidth + GalleryGap)).toInt()
+    return minOf(wanted, fitting).coerceAtLeast(1)
 }
 
 // Two cards side by side on every phone held upright
-private val GalleryCardWidth = 156.dp
-private val GalleryGap = 8.dp
+internal val GalleryCardWidth = 156.dp
 
-// The width the list's items keep at most
-private val GalleryMaxWidth = 640.dp
+// Wide enough for a sharp picture of the 1200 px Grocy sends and the card's texts
+internal val GalleryCardMaxWidth = 240.dp
+internal val GalleryGap = 8.dp
 
 // The list's margins of 16.dp at both sides
 private val GalleryMargins = 32.dp

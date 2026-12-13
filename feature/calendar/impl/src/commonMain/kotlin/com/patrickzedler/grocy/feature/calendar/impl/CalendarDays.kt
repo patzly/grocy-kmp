@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -78,6 +79,10 @@ internal fun DayBadge(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
+                // A tappable number gets the touch target of 48.dp around its circle
+                .then(
+                    if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier,
+                )
                 .sharedCalendarBounds(dayKey(day.epochDay))
                 .size(size)
                 .clip(CircleShape)

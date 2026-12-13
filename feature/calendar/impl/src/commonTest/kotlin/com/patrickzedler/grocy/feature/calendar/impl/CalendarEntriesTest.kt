@@ -92,6 +92,12 @@ class CalendarEntriesTest {
     }
 
     @Test
+    fun fingersGetFewerChipsPerDayThanAMouse() {
+        assertEquals(2, shownChips(count = 5, limit = monthDayChips(usesMouse = false)))
+        assertEquals(3, shownChips(count = 5, limit = monthDayChips(usesMouse = true)))
+    }
+
+    @Test
     fun monthRowsShareTheHeightButKeepRoomForAChip() {
         assertEquals(100.dp, monthRowHeight(508.dp, weeks = 5))
         assertEquals(72.dp, monthRowHeight(300.dp, weeks = 6))

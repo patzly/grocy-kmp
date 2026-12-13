@@ -57,8 +57,13 @@ its own Material 3 Expressive version that does the same.
   a tap on a number shows that day, the columns themselves do not react. Every page of both views shares one scroll
   state, so paging and switching keep the time; it opens around now on today, else at 7:00.
 - Month (`MonthPage`): the weekdays stay, a segmented row per week shares the height that is left
-  (`monthRowHeight`), four places per day with the names only (a tap on "3 more" or the
-  number shows the day, the cell itself does not react).
+  (`monthRowHeight`), places per day with the names only: four with a mouse, three with fingers
+  (`monthDayChips`), the last one "3 more" when they do not fit. A tap anywhere on the day or on
+  "3 more" shows the day, like Google's month, so the day's target is the whole cell.
+- Touch targets: chips are 32.dp high with 4.dp between them (`ChipGap`), less than Material's
+  48.dp, on purpose: a dense calendar shows its events like Google Calendar, and every event is
+  also an item of 48.dp in the list. The days' badges that open a day get 48.dp around their
+  circle (`minimumInteractiveComponentSize`).
 - List (`CalendarList`, `listRowsOf`): every day with events and today, below the headings of their
   weeks ("Nov 9 – 15"), within the width of the screen's lists. Each day's badge at the start (a tap
   shows the day, the number moves to the day's heading), its events as Google's schedule chips with

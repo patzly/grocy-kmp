@@ -238,5 +238,6 @@ internal val ChipKindMinWidth = 200.dp
 
 // As high as Material's chips, and still dense enough for many events
 internal val ChipHeight = 32.dp
-internal val ChipGap = 2.dp
+// Room between the dense chips, so a finger hits the one it means
+internal val ChipGap = 4.dp
 private val ChipIconSize = 18.dp

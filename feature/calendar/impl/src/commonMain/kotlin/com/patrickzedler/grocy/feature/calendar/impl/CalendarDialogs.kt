@@ -226,7 +226,9 @@ private fun ColorMark(hex: String) {
         modifier = Modifier
             .size(ColorMarkSize)
             .clip(CircleShape)
-            .background(if (argbOfHexColor(hex) != null) colorRolesOf(hex).color else Color.Transparent)
+            .background(
+                if (argbOfHexColor(hex) != null) colorRolesOf(hex).color else Color.Transparent,
+            )
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
     )
 }
