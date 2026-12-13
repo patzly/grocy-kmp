@@ -90,4 +90,7 @@ goes for updates: `PlayApplication` wraps the GitHub updater in `PlayAppUpdater`
 publishes the login with `PhoneConnectionPublisher` (`core:wear`, `docs/features/wear.md`), the
 FOSS app does not, its users log in on the watch through the phone's keyboard. And for the login
 on a new device: `PlayApplication` starts `LoginBackup` (`core:restore-credentials`, see above);
-FOSS has no Play services for the restore key, so its users log in again after moving.
+FOSS has no Play services for the restore key, so its users log in again after moving. And for
+assistants: only `android-play` declares `GrocyAppFunctions` and depends on
+`androidx.appfunctions`, since Google links Gemini's connected apps to a Play listing
+(`docs/features/assistant.md`); `AssistantActions` itself is in `core:assistant` for both.

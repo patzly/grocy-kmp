@@ -18,7 +18,8 @@ the equipment with its manuals, the calendar, the daily notifications, new produ
 databases, the home screen widgets (task list, calendar month and list), `grocy://` deep links
 and NFC tags, several windows, offline check offs, executions and shopping list additions with the page of pending changes, the Wear OS
 app (start page, shopping list with adding by voice, chores, tasks, due products, meal plan with
-recipes and cooking steps, batteries, their widgets and complications).
+recipes and cooking steps, batteries, their widgets and complications), the AppFunctions for Gemini
+and other assistants (Play app).
 
 ## Details
 
@@ -63,6 +64,8 @@ tasks need.
   the phone and offline check offs.
 - `docs/features/settings.md`: settings categories, Grocy settings, server, appearance, language.
 - `docs/features/deep-links.md`: `grocy://` links and NFC tags, their pages and parameters.
+- `docs/features/assistant.md`: what Gemini and other assistants can do through the Play app's
+  AppFunctions, how names are found, the Connected Apps preview.
 - `docs/architecture/build.md`: build logic, yarn.lock, R8 and Play's DEX and 16 KB
   requirements, convention plugins, adding a feature.
 - `docs/architecture/web-navigation.md`: browser history, entry decorators, navigationevent.
@@ -244,7 +247,8 @@ apps/
                  Android MainActivity, home screen widgets, launcher icons, themes, splash,
                  backup + network config
   android-foss/  Android app, FossApplication -> AppGraph(isPlayVariant = false)
-  android-play/  Android app, PlayApplication -> AppGraph(isPlayVariant = true), <queries> for unlock app
+  android-play/  Android app, PlayApplication -> AppGraph(isPlayVariant = true), <queries> for
+                 unlock app, GrocyAppFunctions for assistants
   wear/          standalone Wear OS app (Android only, not KMP), its screens and WearGraph
   web/           Kotlin/Wasm browser app, main() + index.html loading screen
 core/
@@ -267,6 +271,8 @@ core/
   update-play/   Google Play in-app updates (PlayAppUpdater), closed source, only for android-play
   restore-credentials/ the login on a new device (LoginBackup, Credential Manager's restore key,
                  backup agent), closed source, only for android-play
+  assistant/     AssistantActions: what Gemini and other assistants do through the Play app's
+                 AppFunctions (GrocyAppFunctions in android-play)
   wear/          the watch's logic (start page, areas, widgets, complications, ViewModels) and its
                  login sync (Wearable Data Layer, closed source), only for android-play and
                  apps:wear

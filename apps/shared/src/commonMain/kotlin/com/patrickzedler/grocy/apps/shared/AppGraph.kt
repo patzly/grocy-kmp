@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.apps.shared
 
+import com.patrickzedler.grocy.core.assistant.AssistantActions
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
 import com.patrickzedler.grocy.core.data.auth.ProxyLoginRenewal
 import com.patrickzedler.grocy.core.data.batteries.BatteriesRepository
@@ -263,6 +264,21 @@ class AppGraph(
             networkAvailable = platform.networkAvailable,
         )
     }
+
+    /**
+     * What assistants like Gemini can do through the Play app's AppFunctions, with the units
+     * named in [language].
+     */
+    fun assistantActions(language: () -> String): AssistantActions = AssistantActions(
+        masterData = masterDataRepository,
+        stock = stockRepository,
+        shopping = shoppingListRepository,
+        chores = choresRepository,
+        tasks = tasksRepository,
+        batteries = batteriesRepository,
+        isLoggedIn = { platform.credentialStore.connection.first() != null },
+        language = language,
+    )
 
     /** Executions tracked offline that someone else tracked meanwhile, until the user saw it. */
     internal val discardedExecutionsRepository by lazy {

@@ -93,6 +93,7 @@ include(":core:scanner-mlkit")
 include(":core:update-play")
 include(":core:restore-credentials")
 include(":core:wear")
+include(":core:assistant")
 include(":core:testing")
 
 // Feature Modules

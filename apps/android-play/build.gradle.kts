@@ -1,8 +1,21 @@
 plugins {
     alias(libs.plugins.grocy.android.application)
+    // Generates the AppFunctions service and its description for assistants
+    alias(libs.plugins.ksp)
+}
+
+// The app is no multiplatform module, the tests run with everyone else's
+tasks.register("allTests") {
+    group = "verification"
+    description = "Runs the Play app's unit tests, like allTests of the multiplatform modules."
+    dependsOn("testDebugUnitTest")
 }
 
 dependencies {
+    testImplementation(libs.kotlin.test.junit)
+    // Gemini and other assistants act through AppFunctions, which Google links to the Play app
+    implementation(libs.androidx.appfunctions)
+    ksp(libs.androidx.appfunctions.compiler)
     implementation(projects.apps.shared)
     // Closed source, which is why only this app may use it
     implementation(projects.core.scannerMlkit)

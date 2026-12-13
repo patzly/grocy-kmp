@@ -55,6 +55,9 @@ androidx-core-splashscreen = "1.2.0"
 androidx-glance = "1.2.0"
 androidx-work = "2.12.0"
 
+# Gemini and other assistants act through Android's AppFunctions (Play app)
+androidx-appfunctions = "1.0.0"
+
 # Barcode scanning
 androidx-camera = "1.7.0"
 androidx-webkit = "1.18.0"
@@ -139,6 +142,8 @@ androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "androidx-core-splashscreen" }
 androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "androidx-glance" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "androidx-work" }
+androidx-appfunctions = { module = "androidx.appfunctions:appfunctions", version.ref = "androidx-appfunctions" }
+androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-compiler", version.ref = "androidx-appfunctions" }
 
 # Browser APIs for Kotlin/Wasm (HTMLVideoElement for the web scanner)
 kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinx-browser" }

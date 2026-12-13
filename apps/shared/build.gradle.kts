@@ -21,6 +21,8 @@ kotlin {
             // PlatformDependencies exposes the barcode decoders of the platform by engine
             api(projects.core.scanner)
             api(projects.core.model)
+            // AppGraph hands the Play app's AppFunctions their AssistantActions
+            api(projects.core.assistant)
             implementation(projects.feature.batteries.api)
             implementation(projects.feature.batteries.impl)
             implementation(projects.feature.calendar.api)
