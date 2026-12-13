@@ -17,9 +17,9 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -63,6 +63,43 @@ class ObjectFormViewModelTest {
         assertEquals("Remote", viewModel.form.name.text.toString())
         assertEquals("30", viewModel.form.chargeIntervalDays.text.toString())
         assertFalse(viewModel.hasUnsavedChanges)
+    }
+
+    @Test
+    fun pluralTestFollowsTheFormsAsTypedWithoutSaving() = runTest(dispatcher) {
+        refreshed()
+        val viewModel = SimpleObjectViewModel(
+            ObjectListKind.QUANTITY_UNITS,
+            2,
+            environment.repository,
+            language = "pl",
+        )
+        advanceUntilIdle()
+        viewModel.form.pluralForms.setTextAndPlaceCursorAtEnd("Packs\nPackets\nPacks")
+
+        viewModel.openPluralTest()
+        val one = viewModel.pluralTestResult
+        viewModel.pluralTest?.setTextAndPlaceCursorAtEnd("5")
+
+        assertTrue(viewModel.showPluralForms)
+        assertEquals("Pack", one)
+        assertEquals("Packets", viewModel.pluralTestResult)
+        val puts = environment.server.requestsTo("/api/objects/quantity_units/2", HttpMethod.Put)
+        assertTrue(puts.isEmpty())
+    }
+
+    @Test
+    fun closedPluralTestShowsNothing() = runTest(dispatcher) {
+        refreshed()
+        val viewModel =
+            SimpleObjectViewModel(ObjectListKind.QUANTITY_UNITS, 2, environment.repository)
+        advanceUntilIdle()
+        viewModel.openPluralTest()
+
+        viewModel.dismissPluralTest()
+
+        assertNull(viewModel.pluralTest)
+        assertNull(viewModel.pluralTestResult)
     }
 
     @Test

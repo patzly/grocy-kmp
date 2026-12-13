@@ -679,6 +679,9 @@
   <string name="quantity_unit_name_plural">复数形式名称</string>
   <string name="quantity_unit_plural_forms">复数形式</string>
   <string name="quantity_unit_plural_forms_hint">每行一种复数形式，当前语言需要 %1$d 种</string>
+  <string name="quantity_unit_test_plural_forms">测试复数形式</string>
+  <string name="quantity_unit_plural_testing">数量单位复数形式测试</string>
+  <string name="quantity_unit_plural_result">结果</string>
   <string name="quantity_unit_save_hint">保存并继续添加转换</string>
   <string name="product_group_create">新建产品组</string>
   <string name="product_group_edit">编辑产品组</string>

@@ -680,6 +680,9 @@
   <string name="quantity_unit_name_plural">名前(複数形)</string>
   <string name="quantity_unit_plural_forms">複数形</string>
   <string name="quantity_unit_plural_forms_hint">1行につき1つの複数形、現在の言語では %1$d 個必要です</string>
+  <string name="quantity_unit_test_plural_forms">複数形テスト</string>
+  <string name="quantity_unit_plural_testing">単位の複数形テスト</string>
+  <string name="quantity_unit_plural_result">結果</string>
   <string name="quantity_unit_save_hint">保存して単位変換の追加を続けます</string>
   <string name="product_group_create">新規作成/物品グループ</string>
   <string name="product_group_edit">物品グループを編集</string>

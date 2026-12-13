@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Όνομα σε πληθυντικό</string>
   <string name="quantity_unit_plural_forms">Πληθυντικές μορφές</string>
   <string name="quantity_unit_plural_forms_hint">Μία πληθυντική μορφή ανά γραμμή, η τρέχουσα γλώσσα απαιτεί %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Δοκιμή πληθυντικών μορφών</string>
+  <string name="quantity_unit_plural_testing">Δοκιμή πληθυντικών μορφών μονάδας ποσότητας</string>
+  <string name="quantity_unit_plural_result">Αποτέλεσμα</string>
   <string name="quantity_unit_save_hint">Αποθήκευση και συνέχεια για προσθήκη μετατροπών</string>
   <string name="product_group_create">Δημιουργία ομάδας προϊόντων</string>
   <string name="product_group_edit">Επεξεργασία ομάδας προϊόντων</string>

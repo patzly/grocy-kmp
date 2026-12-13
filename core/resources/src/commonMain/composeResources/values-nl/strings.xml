@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Naam in meervoud</string>
   <string name="quantity_unit_plural_forms">Meervoudsvormen</string>
   <string name="quantity_unit_plural_forms_hint">Een meervoudsvorm per regel, de huidige taal vereist %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Test meervoudsvormen</string>
+  <string name="quantity_unit_plural_testing">Hoeveelheidseenheid meervoudsvorm testen</string>
+  <string name="quantity_unit_plural_result">Resultaat</string>
   <string name="quantity_unit_save_hint">Opslaan en ga door met het toevoegen van conversies</string>
   <string name="product_group_create">Maak productcategorie</string>
   <string name="product_group_edit">Bewerk productcategorie</string>

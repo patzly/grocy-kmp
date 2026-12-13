@@ -11,7 +11,6 @@ import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.forms.ObjectActionEvent
 import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.formFrame
-import com.patrickzedler.grocy.core.model.masterdata.grocyPluralFormCount
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.Route
@@ -346,10 +345,9 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
     entry<D>(metadata = detailPaneMetadata(kind)) { route ->
         // Grocy asks for a unit's plural forms in languages with more than two
         val language = appLanguage()
-        val pluralFormCount = grocyPluralFormCount(language)
         SimpleObjectScreen(
             viewModel = viewModel {
-                SimpleObjectViewModel(kind, detailId(route), repository, pluralFormCount)
+                SimpleObjectViewModel(kind, detailId(route), repository, language)
             },
             frame = formFrame(navigator, route, kind.entity, repository, detail = detail),
             onConfigureUserfieldsClick = { navigator.navigate(UserfieldsRoute(it)) },

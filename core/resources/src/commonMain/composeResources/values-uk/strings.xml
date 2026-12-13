@@ -742,6 +742,9 @@
   <string name="quantity_unit_name_plural">Назва у формі множини</string>
   <string name="quantity_unit_plural_forms">Множинна форма</string>
   <string name="quantity_unit_plural_forms_hint">Одна множинна форма на рядок, поточна мова потребує %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Перевірити форми множини</string>
+  <string name="quantity_unit_plural_testing">Перевірка форм множини одиниці виміру</string>
+  <string name="quantity_unit_plural_result">Результат</string>
   <string name="quantity_unit_save_hint">Зберегти та продовжити додавати конверсії</string>
   <string name="product_group_create">Створити групу продуктів</string>
   <string name="product_group_edit">Редагувати групу продуктів</string>

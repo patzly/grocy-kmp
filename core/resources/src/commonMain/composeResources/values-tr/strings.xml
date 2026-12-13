@@ -700,6 +700,9 @@
   <string name="quantity_unit_name_plural">Çoğul formda isim</string>
   <string name="quantity_unit_plural_forms">Çoğul formlar</string>
   <string name="quantity_unit_plural_forms_hint">Her satıra bir çoğul form, şu anki dil %1$d tane gerektiriyor</string>
+  <string name="quantity_unit_test_plural_forms">Çoğul formları test et</string>
+  <string name="quantity_unit_plural_testing">Miktar birimi çoğul form testi</string>
+  <string name="quantity_unit_plural_result">Sonuç</string>
   <string name="quantity_unit_save_hint">Kaydet ve dönüşüm eklemeye devam et</string>
   <string name="product_group_create">Ürün grubu oluştur</string>
   <string name="product_group_edit">Ürün grubunu düzenle</string>

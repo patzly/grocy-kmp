@@ -10,71 +10,73 @@ printing, which the products, the stock pages and the shopping list open, lives 
 `core:productcard` (`rememberStockPageActions` creates its ViewModels for a page).
 
 Master data (`feature:masterdata`), built after Grocy's web frontend:
-- `MasterDataScreen` (beside the start screen without back button and app menu, the start
-  screen's bar has it) lists the categories of Grocy's "Manage master data" menu in its order,
-  in three groups like the start screen's default sections (`MasterDataGroup`: products to
-  product groups, chores to task categories, userfields and userentities; a group without
-  available categories is left out), and hides the ones whose feature flag is off (`MasterDataCategory.isAvailable`), from the eager
-  `ServerRepository.serverConfig` (`MasterDataDependencies.serverConfig`), so they show in the
-  first frame: on the web a refresh's write transaction keeps the single database connection
-  busy for seconds while animations run, and reads wait behind it; every category shows its
-  number of objects (`MasterDataCategory.count`, disabled ones included) once it is known (stored
-  objects or a finished download), without holding back the categories.
+- `MasterDataScreen` (beside the start screen without back button and app menu, the start screen's
+  bar has it) lists the categories of Grocy's "Manage master data" menu in its order, in three
+  groups like the start screen's default sections (`MasterDataGroup`: products to product groups,
+  chores to task categories, userfields and userentities; a group without available categories is
+  left out), and hides the ones whose feature flag is off (`MasterDataCategory.isAvailable`), from
+  the eager `ServerRepository.serverConfig` (`MasterDataDependencies.serverConfig`), so they show in
+  the first frame: on the web a refresh's write transaction keeps the single database connection
+  busy for seconds while animations run, and reads wait behind it; every category shows its number
+  of objects (`MasterDataCategory.count`, disabled ones included) once it is known (stored objects
+  or a finished download), without holding back the categories.
 - Lists and their forms are list-detail scenes of Navigation 3 (`listPaneMetadata` /
   `detailPaneMetadata` of `core:navigation`, Material's `ListDetailSceneStrategy` in
-  `GrocyNavDisplay`): from Material's expanded window width on (840.dp, the default pane
-  directive) the form opens beside its list, before a choice `DetailPlaceholder` (`core:design`)
-  fills the detail pane with `objects_select_hint` (icon and text directly on the pane's
-  `surfaceContainer`, no card); narrower windows show list and form one after
-  the other. Each pane is one focus group for the keyboard (`Modifier.paneFocus` in
-  `SegmentedListScreen`, `PaneFocus` of the two pane scene): F6 or Shift+F6 moves the focus into
-  the other pane, and coming back into a pane focuses what had the focus there last
-  (`focusRestorer`). Both panes start half and half with Material's `VerticalDragHandle` between them
-  (`PaneAnchors` 1/2, 1/3, 2/3: drag, the screen reader's action or the arrow keys, a tick per
-  snap; `PaneBackgroundScene` measures the scene at least 48.dp wide, Material's scaffold throws
-  when it clamps the handle into a window narrower than its margins, e.g. the one pixel window
-  of headless browsers' screenshots). In book posture (a half opened foldable whose vertical
-  fold divides the window, `currentWindowFold`) the scene shows two panes from the medium width
-  on (`calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth`) and one on each half of the
-  fold, without the handle (`PaneSetup.splitsAtHinge`): Material lays panes beside the hinge
-  only while the pane expansion is unspecified, so that scene gets an expansion state of its
-  own that is never dragged; opened flat the anchors and the handle return. The scene never moves the focus into its destination pane
-  (`withoutAutoFocus`): browsers let items take the focus without keyboard, so after a reload
-  the first item of the list showed the focus state layer (grey) until the first click. Both panes are `SegmentedListScreen(pane = ScreenPane.List / Detail)`: on a
+  `GrocyNavDisplay`): from Material's expanded window width on (840.dp, the default pane directive)
+  the form opens beside its list, before a choice `DetailPlaceholder` (`core:design`) fills the
+  detail pane with `objects_select_hint` (icon and text directly on the pane's `surfaceContainer`,
+  no card); narrower windows show list and form one after the other. Each pane is one focus group
+  for the keyboard (`Modifier.paneFocus` in `SegmentedListScreen`, `PaneFocus` of the two pane
+  scene): F6 or Shift+F6 moves the focus into the other pane, and coming back into a pane focuses
+  what had the focus there last (`focusRestorer`). Both panes start half and half with Material's
+  `VerticalDragHandle` between them (`PaneAnchors` 1/2, 1/3, 2/3: drag, the screen reader's action
+  or the arrow keys, a tick per snap; `PaneBackgroundScene` measures the scene at least 48.dp wide,
+  Material's scaffold throws when it clamps the handle into a window narrower than its margins, e.g.
+  the one pixel window of headless browsers' screenshots). In book posture (a half opened foldable
+  whose vertical fold divides the window, `currentWindowFold`) the scene shows two panes from the
+  medium width on (`calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth`) and one on each half
+  of the fold, without the handle (`PaneSetup.splitsAtHinge`): Material lays panes beside the hinge
+  only while the pane expansion is unspecified, so that scene gets an expansion state of its own
+  that is never dragged; opened flat the anchors and the handle return. The scene never moves the
+  focus into its destination pane (`withoutAutoFocus`): browsers let items take the focus without
+  keyboard, so after a reload the first item of the list showed the focus state layer (grey) until
+  the first click. Both panes are `SegmentedListScreen(pane = ScreenPane.List / Detail)`: on a
   `surfaceContainerHighest` background like the scrolled app bars (`PaneBackgroundDecorator`, a
-  `SceneDecoratorStrategy` of `GrocyNavDisplay` for two-pane scenes of lists, so it also fills
-  the space between the panes) with 16.dp margin at the screen's start, end and bottom edges,
-  each with a small app bar in its scrolled color (buttons included) on that background, and
-  below it a `surfaceContainer` surface with
-  `extraLargeIncreased` corners that holds the list, the background of single screens, so the
-  content looks the same in every window size (`paneMargin`, `paneSurface`;
-  `DetailPlaceholder` draws the same surface below the bar's height). Beside its list a form has no back button (the list's leaves both), unless it was opened from
+  `SceneDecoratorStrategy` of `GrocyNavDisplay` for two-pane scenes of lists, so it also fills the
+  space between the panes) with 16.dp margin at the screen's start, end and bottom edges, each with
+  a small app bar in its scrolled color (buttons included) on that background, and below it a
+  `surfaceContainer` surface with `extraLargeIncreased` corners that holds the list, the background
+  of single screens, so the content looks the same in every window size (`paneMargin`,
+  `paneSurface`; `DetailPlaceholder` draws the same surface below the bar's height). Beside its list
+  a form has no back button (the list's leaves both), unless it was opened from
 another detail, which its back button returns to (`hasBackButton()`, `isOpenedOnDetail()` of
 `core:navigation`; e.g. a recipe's form, the chores journal from a chore's tracking), so two
 pane windows can always go back to the previous screen too. `showsDetailBesideList` asks the
 scene, not the window (`PaneBackgroundScene` provides it).
 - One rule places every screen (`scenePlacements`, applied by `GrocyNavDisplay` through
   `rememberScenePlacingProvider`): a list starts its scene, its details stay in it; every other
-  screen opens as detail in the scene it was opened from, beside that scene's list in place of
-  the detail shown there, and back returns to that detail (also its back button). So a page
-  without a list of its own (About, the log, the shopping mode, the stock pages, the calendar's
-  list) and a detail of another list (a product from a stock page, a chore's tracking from the
-  calendar) never open as a single screen while a list is open; every route but lists and
-  screens of their own is a `DetailRoute`, so `openDetail` replaces them too. Screens of their own
-  (`ownScreenMetadata`: the meal plan, the recipe's preparation, the calendar but its list,
-  Grocy's "Expand to fullscreen" of a piece of equipment) end the scene, and what opens from
-  them is on its own too; the login has no list. Every screen without a pane of its own is `ScreenPane.Single` in windows wide enough for two (`LocalShowsPanes` of `GrocyNavDisplay`, `SegmentedListScreen`): the same surface and small bar in the scrolled color, with the margin on both sides. Forms are `DetailRoute`s opened with `Navigator.openDetail` (replaces the form beside
-  the list, and the details opened from it), lists leave with `goBack(from = route)`. A detail
-  opened from a detail (`navigate`, e.g. the stock settings from Grocy's settings) takes its
-  place beside the list and back returns to it (`NestedDetailSceneStrategy`: Material's scene
-  goes back until its panes change, which left the list); Material's other option, an extra
-  pane that pushes the list out, is for supplementary content of a detail, not for pages. A form with unsaved changes asks
-  (`UnsavedChangesDialog`) also when another item of the list beside it is chosen or the list is
-  left: `rememberLeaveGuard(route)` + `LeaveGuard.onLeaveRequest`, which gets a `LeaveRequest`
-  (open that detail, go back from that list); the form saves it with `LeaveGuard.requestSaver`
-  (the route through `BackStackCodec`), so the target survives rotation too, and
-  `LeaveGuard.perform` runs it once the user agreed. Beside a form
-  (`showsDetailBesideList`) list items are single choice items marking the shown object
+  screen opens as detail in the scene it was opened from, beside that scene's list in place of the
+  detail shown there, and back returns to that detail (also its back button). So a page without a
+  list of its own (About, the log, the shopping mode, the stock pages, the calendar's list) and a
+  detail of another list (a product from a stock page, a chore's tracking from the calendar) never
+  open as a single screen while a list is open; every route but lists and screens of their own is a
+  `DetailRoute`, so `openDetail` replaces them too. Screens of their own (`ownScreenMetadata`: the
+  meal plan, the recipe's preparation, the calendar but its list, Grocy's "Expand to fullscreen" of
+  a piece of equipment) end the scene, and what opens from them is on its own too; the login has no
+  list. Every screen without a pane of its own is `ScreenPane.Single` in windows wide enough for two
+  (`LocalShowsPanes` of `GrocyNavDisplay`, `SegmentedListScreen`): the same surface and small bar in
+  the scrolled color, with the margin on both sides. Forms are `DetailRoute`s opened with
+  `Navigator.openDetail` (replaces the form beside the list, and the details opened from it), lists
+  leave with `goBack(from = route)`. A detail opened from a detail (`navigate`, e.g. the stock
+  settings from Grocy's settings) takes its place beside the list and back returns to it
+  (`NestedDetailSceneStrategy`: Material's scene goes back until its panes change, which left the
+  list); Material's other option, an extra pane that pushes the list out, is for supplementary
+  content of a detail, not for pages. A form with unsaved changes asks (`UnsavedChangesDialog`) also
+  when another item of the list beside it is chosen or the list is left: `rememberLeaveGuard(route)`
+  + `LeaveGuard.onLeaveRequest`, which gets a `LeaveRequest` (open that detail, go back from that
+  list); the form saves it with `LeaveGuard.requestSaver` (the route through `BackStackCodec`), so
+  the target survives rotation too, and `LeaveGuard.perform` runs it once the user agreed. Beside a
+  form (`showsDetailBesideList`) list items are single choice items marking the shown object
   (`ListDetailItem`), otherwise plain clickable items (no radio semantics in one pane).
 - Overflow menus act on objects like Grocy's buttons and table menus (`ObjectActionsViewModel`,
   one per list and per form, `objectActionsOf`): every object can be deleted (Grocy's question,
@@ -102,43 +104,44 @@ scene, not the window (`PaneBackgroundScene` provides it).
   the printed date is none of theirs.
 - Number fields are Grocy's number pickers: minus and plus after the field in the same item
   (`NumberStepperField` of `core:design`, narrow filled `secondaryContainer` icon buttons in a
-  standard `ButtonGroup`, `TextItem(stepper)`; 12.dp between the buttons, to the field and, the
-  row reaching 4.dp into the item's end padding, to the item's end (see "Button groups" in `docs/ui.md`); the
-  buttons are centered on the field, which
-  grows with a wrapped label, so its error shows below the whole row through
-  `NumberStepperField(error)` instead of the field's supporting text), stepping by one within Grocy's range (`NumberStepper`,
-  `NumberStepper.Positive` for amounts above zero; the pure `steppedDecimal` of `core:model`
-  keeps the typed decimals and separator, an empty field becomes 1 or 0 like Grocy's).
-- The other categories share one list (`objects/`): `ObjectListKind` describes each like its
-  Grocy table (columns in Grocy's order to sort by, first column as default sort, e.g. Entity for
-  userfields, "Show disabled" where objects can be disabled, the entity of "Configure
-  userfields"), `ObjectListViewModel` turns the database into `ObjectRow`s (shown texts and
-  numeric sort values per `ObjectColumn`, enum labels through `ListTexts`, product count of
-  groups, charge cycle of batteries) and the pure `buildObjectList` filters, sorts (empty values
-  last, ties by name) and searches every column. Userfields filter by entity (Grocy's entity list:
-  OpenAPI's exposed entities, `userentity-<name>`, users; `UserfieldsRoute(entity)` from every
-  "Configure userfields"), userentities link to their fields (narrow icon button and the item's
-  menu as a standard `ButtonGroup`, 12.dp apart, see "Button groups" in `docs/ui.md`). The filter chips
-  (`FilterChipRow`, `DropdownFilterChip`, `ShowDisabledChip`, `SortChip`, `ClearFilterChip`;
-  their menus scroll their groups together and leave room for the groups' shadows inside the
-  scrolling, which clips at its bounds; each group draws its container and shadow only for its
-  visible part, so the menu keeps its outer shape and shadow while only the items scroll, a cut
-  off group ends at the edge with the menu's outer corners: `ScrollingMenuGroup`), the search
-  item and the empty states (`ListParts.kt`)
-  are shared with the product list; a list without search (stock entries) keeps the same gap
-  below the chips (`filterGapItem`).
+  standard `ButtonGroup`, `TextItem(stepper)`; 12.dp between the buttons, to the field and, the row
+  reaching 4.dp into the item's end padding, to the item's end (see "Button groups" in
+  `docs/ui.md`); the buttons are centered on the field, which grows with a wrapped label, so its
+  error shows below the whole row through `NumberStepperField(error)` instead of the field's
+  supporting text), stepping by one within Grocy's range (`NumberStepper`, `NumberStepper.Positive`
+  for amounts above zero; the pure `steppedDecimal` of `core:model` keeps the typed decimals and
+  separator, an empty field becomes 1 or 0 like Grocy's).
+- The other categories share one list (`objects/`): `ObjectListKind` describes each like its Grocy
+  table (columns in Grocy's order to sort by, first column as default sort, e.g. Entity for
+  userfields, "Show disabled" where objects can be disabled, the entity of "Configure userfields"),
+  `ObjectListViewModel` turns the database into `ObjectRow`s (shown texts and numeric sort values
+  per `ObjectColumn`, enum labels through `ListTexts`, product count of groups, charge cycle of
+  batteries) and the pure `buildObjectList` filters, sorts (empty values last, ties by name) and
+  searches every column. Userfields filter by entity (Grocy's entity list: OpenAPI's exposed
+  entities, `userentity-<name>`, users; `UserfieldsRoute(entity)` from every "Configure
+  userfields"), userentities link to their fields (narrow icon button and the item's menu as a
+  standard `ButtonGroup`, 12.dp apart, see "Button groups" in `docs/ui.md`). The filter chips
+  (`FilterChipRow`, `DropdownFilterChip`, `ShowDisabledChip`, `SortChip`, `ClearFilterChip`; their
+  menus scroll their groups together and leave room for the groups' shadows inside the scrolling,
+  which clips at its bounds; each group draws its container and shadow only for its visible part, so
+  the menu keeps its outer shape and shadow while only the items scroll, a cut off group ends at the
+  edge with the menu's outer corners: `ScrollingMenuGroup`), the search item and the empty states
+  (`ListParts.kt`) are shared with the product list; a list without search (stock entries) keeps the
+  same gap below the chips (`filterGapItem`).
 - Forms of the other categories build on `ObjectFormViewModel` (load, refresh for unknown ids,
   validation, unsaved changes, userfields of `userfieldEntity`, `ObjectFormEvent`s) and
   `ObjectFormScreen` (save FAB, Scroll to top, userfield group, leave guard). Fields and rules
   follow Grocy's forms, each with pure `XxxValues.validate` and conversion tested:
-  `SimpleObjectViewModel` for locations (freezer only with freezing), stores, quantity units
-  (plural forms only for languages with more than two, `grocyPluralFormCount` of the app
-  language; default conversions as placeholder), product groups, batteries and task categories;
+  `SimpleObjectViewModel` for locations (freezer only with freezing), stores, quantity units (plural
+  forms only for languages with more than two, `grocyPluralFormCount` of the app language, and only
+  then Grocy's "Test plural forms" in the toolbar: `PluralTestDialog` with the amount, focused, and
+  the unit's name for it, `pluralTestResult` of the forms as typed, so unlike Grocy nothing is saved
+  first; default conversions as placeholder), product groups, batteries and task categories;
   `ChoreViewModel` (Grocy's first period and assignment type for new chores, start now, hidden
-  period fields set like Grocy's JS, assignment only with `choresAssignments`, consumed product
-  with stock; saving lets Grocy calculate the next assignment), `UserfieldViewModel` (entity and
-  type start empty, options for preset types, "Now / today" for dates) and
-  `UserentityViewModel`. Saved objects close the form, created ones become their edit form.
+  period fields set like Grocy's JS, assignment only with `choresAssignments`, consumed product with
+  stock; saving lets Grocy calculate the next assignment), `UserfieldViewModel` (entity and type
+  start empty, options for preset types, "Now / today" for dates) and `UserentityViewModel`. Saved
+  objects close the form, created ones become their edit form.
 - List pictures are stored for offline use: `MasterDataRepository.productThumbnail` keeps them
   in `product_thumbnails` (Grocy gives every new picture a new file name, so they never get
   outdated), the product list downloads the missing ones after each refresh
@@ -154,48 +157,45 @@ scene, not the window (`PaneBackgroundScene` provides it).
   `menuItemShape(index, count, groupIndex, groupCount)`.
 - Every list screen (start, master data, products) has pull to refresh through
   `SegmentedListScreen(isRefreshing, onRefresh)`: Material's own
-  `PullToRefreshDefaults.LoadingIndicator`, sliding out from below the app bar, and "Reload" in
-  the app bar's overflow menu (`AppBarOverflowMenu`, narrow three dots button) for keyboards and
-  screen readers. With a mouse or trackpad (`LocalPointerKind`, below) pulling is off (a wheel
-  only showed the indicator without refreshing) and "Reload" is a round icon button of the bar
-  instead (only the three dots are narrow). These screens use the small centered app bar with `pinnedScrollBehavior` (no
-  collapsing, which would fight with pulling), always in its scrolled color
-  (`surfaceContainerHighest`), so the indicator visibly comes from below it; the others keep
-  the large one, except while a mouse is used: its wheel has no gesture end the large bar could
-  settle on, so every screen gets the small centered bar then, changing only its color.
-  Menus opened from list items get `LocalMinimumInteractiveComponentSize` back to 48dp
-  (`MenuTouchTarget`): a list item's trailing slot lowers it by its padding and the popup
-  inherits it, so the items were 44dp with tighter padding than the app bar's menus.
-  Single items of a menu group use `menuItemShape(0, 1)`: Material's standalone item shape has
-  the small corners of middle items, so its ripple would not fill the rounded group. ViewModels run downloads through
-  `RefreshController` (`core:data`: one at a time, offline/failed errors, `loadedOnce`);
-  `RefreshErrorEffect` (`core:ui`) shows a failed download as snackbar.
+  `PullToRefreshDefaults.LoadingIndicator`, sliding out from below the app bar, and "Reload" in the
+  app bar's overflow menu (`AppBarOverflowMenu`, narrow three dots button) for keyboards and screen
+  readers. With a mouse or trackpad (`LocalPointerKind`, below) pulling is off (a wheel only showed
+  the indicator without refreshing) and "Reload" is a round icon button of the bar instead (only the
+  three dots are narrow). These screens use the small centered app bar with `pinnedScrollBehavior`
+  (no collapsing, which would fight with pulling), always in its scrolled color
+  (`surfaceContainerHighest`), so the indicator visibly comes from below it; the others keep the
+  large one, except while a mouse is used: its wheel has no gesture end the large bar could settle
+  on, so every screen gets the small centered bar then, changing only its color. Menus opened from
+  list items get `LocalMinimumInteractiveComponentSize` back to 48dp (`MenuTouchTarget`): a list
+  item's trailing slot lowers it by its padding and the popup inherits it, so the items were 44dp
+  with tighter padding than the app bar's menus. Single items of a menu group use
+  `menuItemShape(0, 1)`: Material's standalone item shape has the small corners of middle items, so
+  its ripple would not fill the rounded group. ViewModels run downloads through `RefreshController`
+  (`core:data`: one at a time, offline/failed errors, `loadedOnce`); `RefreshErrorEffect`
+  (`core:ui`) shows a failed download as snackbar.
 - `ProductsScreen`: one segmented item per product (`itemSpacing = SegmentedGap`, a product with
-  picture shows it at the item's end before the overflow menu button, `ProductThumbnail`, 56.dp with small corners, without
-  `LeadingTrailingContentWrapper`, whose padding only icons and switches need), first the
-  filter row directly on the background
-  (`edgeToEdgeItem` + `EdgeToEdgeRow` of `InsetLazyColumn`: centered on the screen while all
-  chips fit between its 16.dp margins, otherwise lined up with the items and scrolling sideways
-  up to the screen's edges, the padding scrolls along) and, while open, the search as its own
-  segmented item below it (full width, opens with Material's spatial spring from its top edge,
-  so it can be focused, keyboard included, right away without scrolling the list; closing
-  clears the focus at its start; `showSearchAtTop` opens it only once the list scrolled to the
-  top: opened while scrolling, the field took the focus when the list passed it and bringing it
-  into view stopped the scrolling short of the top).
-  `ProductFilterBar` has outlined Material 3 chips with a `surfaceContainerLow` container (they
-  lie on the background) and no elevation in any state, one per filter: product group and status
-  as dropdown filter chips that are selected and show the value while not "All", "Show
-  disabled" as toggle chip, a sort chip, and "Clear filter" as assist chip with a reset icon
-  at its start while a filter (not the search) is active; chips use the standard overloads with Material's 8.dp rounded rectangle, not the
-  morphing `shapes` overloads whose tokens are full round). Every chip, also the choices of
-  forms (weekdays, checklist userfields), has no elevation in any state
-  (`filterChipElevation`): the web draws the hover elevation of an outlined chip as a dark
-  frame. Back closes an open search first
-  (`NavigationBackHandler`, also the browser's back) and stays on the list
-  and a floating toolbar (Add as FAB, Configure userfields (the product userfields), Presets for
-  new products, Scroll to
-  top, Search last). Filtering, sorting and the fuzzy search are the pure `buildProductList`:
-  in stock means `amount_aggregated > 0` of an active product, like Grocy's `stock_current`.
+  picture shows it at the item's end before the overflow menu button, `ProductThumbnail`, 56.dp with
+  small corners, without `LeadingTrailingContentWrapper`, whose padding only icons and switches
+  need), first the filter row directly on the background (`edgeToEdgeItem` + `EdgeToEdgeRow` of
+  `InsetLazyColumn`: centered on the screen while all chips fit between its 16.dp margins, otherwise
+  lined up with the items and scrolling sideways up to the screen's edges, the padding scrolls
+  along) and, while open, the search as its own segmented item below it (full width, opens with
+  Material's spatial spring from its top edge, so it can be focused, keyboard included, right away
+  without scrolling the list; closing clears the focus at its start; `showSearchAtTop` opens it only
+  once the list scrolled to the top: opened while scrolling, the field took the focus when the list
+  passed it and bringing it into view stopped the scrolling short of the top). `ProductFilterBar`
+  has outlined Material 3 chips with a `surfaceContainerLow` container (they lie on the background)
+  and no elevation in any state, one per filter: product group and status as dropdown filter chips
+  that are selected and show the value while not "All", "Show disabled" as toggle chip, a sort chip,
+  and "Clear filter" as assist chip with a reset icon at its start while a filter (not the search)
+  is active; chips use the standard overloads with Material's 8.dp rounded rectangle, not the
+  morphing `shapes` overloads whose tokens are full round). Every chip, also the choices of forms
+  (weekdays, checklist userfields), has no elevation in any state (`filterChipElevation`): the web
+  draws the hover elevation of an outlined chip as a dark frame. Back closes an open search first
+  (`NavigationBackHandler`, also the browser's back) and stays on the list and a floating toolbar
+  (Add as FAB, Configure userfields (the product userfields), Presets for new products, Scroll to
+  top, Search last). Filtering, sorting and the fuzzy search are the pure `buildProductList`: in
+  stock means `amount_aggregated > 0` of an active product, like Grocy's `stock_current`.
 - Related objects of forms (`barcode/`, `conversion/`, `related/`): Grocy's popup forms are
   `FormDialog`s (Save with loading indicator, Cancel, the server's error above the groups),
   their state lives in a ViewModel (`ProductBarcodesViewModel`, `ConversionsViewModel`, shown
@@ -281,10 +281,10 @@ so a new name never silently becomes a similar product.
   field clears, keeps the focus and shows Grocy's "This product is not in stock"
   (`onTextWithoutProduct`, `showNotOffered`), the text Grocy shows on every page, not only those
   about stock. A grocycode is no name or barcode, so Grocy asks for one of those.
-- "Add as new product" opens `ProductRoute(name)`, "... and prefill barcode" `ProductRoute(barcode)`,
-  both with `returnsWhenSaved` like Grocy's `returnto`. The form then chooses the product that
-  appeared (`takeCreatedProduct`): the new id, or the one with that barcode. Choosing another
-  product stops waiting for it.
+- "Add as new product" opens `ProductRoute(name)`, "... and prefill barcode"
+  `ProductRoute(barcode)`, both with `returnsWhenSaved` like Grocy's `returnto`. The form then
+  chooses the product that appeared (`takeCreatedProduct`): the new id, or the one with that
+  barcode. Choosing another product stops waiting for it.
 - "Add as barcode" clears the field, a hint names the code, and the form saves it with the next
   chosen product (`savePendingBarcode`, a booking with its own values).
 - "External barcode lookup" asks the server's plugin (`STOCK_BARCODE_LOOKUP_PLUGIN`,

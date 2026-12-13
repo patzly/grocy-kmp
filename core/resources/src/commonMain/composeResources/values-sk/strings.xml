@@ -743,6 +743,9 @@
   <string name="quantity_unit_name_plural">Názov v množnom čísle</string>
   <string name="quantity_unit_plural_forms">Formy plurálu</string>
   <string name="quantity_unit_plural_forms_hint">Jedna forma množného čísla na riadok, aktuálny jazyk vyžaduje %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Otestovať množné čísla</string>
+  <string name="quantity_unit_plural_testing">Testovanie plurálu množstevnej jednotky</string>
+  <string name="quantity_unit_plural_result">Výsledok</string>
   <string name="quantity_unit_save_hint">Uložiť a pokračovať na pridanie prevodov</string>
   <string name="product_group_create">Vytvoriť skupinu výrobkov</string>
   <string name="product_group_edit">Upraviť skupinu výrobkov</string>

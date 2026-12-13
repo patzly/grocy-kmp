@@ -722,6 +722,9 @@
   <string name="quantity_unit_name_plural">שם בצורת ריבוי</string>
   <string name="quantity_unit_plural_forms">צורות ריבוי</string>
   <string name="quantity_unit_plural_forms_hint">צורת ריבוי אחת בכל שורה, השפה הנוכחית דורשת %1$d</string>
+  <string name="quantity_unit_test_plural_forms">בדיקת צורות ריבוי</string>
+  <string name="quantity_unit_plural_testing">בדיקת צורות ריבוי של יחידת הכמות</string>
+  <string name="quantity_unit_plural_result">תוצאה</string>
   <string name="quantity_unit_save_hint">לשמור ולהמשיך להוספת המרה</string>
   <string name="product_group_create">יצירת קבוצת מוצרים</string>
   <string name="product_group_edit">עריכת קבוצת מוצרים</string>

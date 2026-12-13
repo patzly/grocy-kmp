@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.ObjectField
+import com.patrickzedler.grocy.core.forms.ObjectFormLoad
 import com.patrickzedler.grocy.core.forms.ObjectFormState
 import com.patrickzedler.grocy.core.forms.ObjectFormViewModel
 import com.patrickzedler.grocy.core.model.masterdata.Battery
@@ -16,6 +17,9 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.masterdata.TaskCategory
+import com.patrickzedler.grocy.core.model.masterdata.grocyPluralFormCount
+import com.patrickzedler.grocy.core.model.masterdata.nameFor
+import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import kotlinx.coroutines.flow.first
 
 /**
@@ -115,6 +119,26 @@ internal fun TaskCategory.toValues() = SimpleObjectValues(name, active, descript
 internal fun SimpleObjectValues.toTaskCategory(id: Int) =
     TaskCategory(id = id, name = name.trim(), description = description, active = active)
 
+/**
+ * What Grocy's plural form test shows for [amount]: the name of the unit of [values] for it in
+ * [language]; null without a name or a number.
+ */
+internal fun pluralTestResult(
+    values: SimpleObjectValues,
+    amount: String,
+    language: String,
+): String? {
+    val name = values.name.trim().ifEmpty { return null }
+    val number = parseNumberInput(amount) ?: return null
+    val unit = QuantityUnit(
+        id = 0,
+        name = name,
+        namePlural = values.namePlural.trim().ifEmpty { null },
+        pluralForms = values.pluralForms.ifBlank { null },
+    )
+    return unit.nameFor(number, language)
+}
+
 @Stable
 internal class SimpleObjectFormState(initial: SimpleObjectValues) :
     ObjectFormState<SimpleObjectValues> {
@@ -142,15 +166,38 @@ internal class SimpleObjectFormState(initial: SimpleObjectValues) :
 /**
  * Grocy's form of a location, store, quantity unit, product group, battery or task category.
  *
- * @param pluralFormCount plural forms of the user's language; Grocy asks for a unit's plural
- *   forms from three on.
+ * @param language the app's language, whose plural forms the units have.
  */
 internal class SimpleObjectViewModel(
     val kind: ObjectListKind,
     id: Int?,
     repository: MasterDataRepository,
-    val pluralFormCount: Int = 2,
+    private val language: String = "en",
 ) : ObjectFormViewModel<SimpleObjectValues, SimpleObjectFormState>(id, repository) {
+
+    /** Plural forms of the language; Grocy asks for a unit's plural forms from three on. */
+    val pluralFormCount: Int = grocyPluralFormCount(language)
+
+    /** The amount of Grocy's "Test plural forms" while its dialog is open. */
+    var pluralTest by mutableStateOf<TextFieldState?>(null)
+        private set
+
+    /** The unit's name for the test's amount as typed in the form, saved or not. */
+    val pluralTestResult: String?
+        get() {
+            val amount = pluralTest ?: return null
+            val form = (load as? ObjectFormLoad.Ready)?.form ?: return null
+            return pluralTestResult(form.values(), amount.text.toString(), language)
+        }
+
+    /** Grocy starts the test with one of the unit. */
+    fun openPluralTest() {
+        pluralTest = TextFieldState("1")
+    }
+
+    fun dismissPluralTest() {
+        pluralTest = null
+    }
 
     var showFreezer by mutableStateOf(false)
         private set

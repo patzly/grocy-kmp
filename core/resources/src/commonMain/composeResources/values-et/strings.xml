@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Nimi mitmuse vormis</string>
   <string name="quantity_unit_plural_forms">Mitmuse vormid</string>
   <string name="quantity_unit_plural_forms_hint">Üks mitmuse vorm rea kohta, praegune keel nõuab %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Testi mitmuse vorme</string>
+  <string name="quantity_unit_plural_testing">Kogusühiku mitmuse vormide testimine</string>
+  <string name="quantity_unit_plural_result">Tulemus</string>
   <string name="quantity_unit_save_hint">Salvesta &amp; jätka teisenduste lisamisega</string>
   <string name="product_group_create">Loo tootegrupp</string>
   <string name="product_group_edit">Muuda tootegruppi</string>

@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Navn i flertall</string>
   <string name="quantity_unit_plural_forms">Flertallsformer</string>
   <string name="quantity_unit_plural_forms_hint">Én flertallsform per linje, valgt språk krever %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Test flertallsform</string>
+  <string name="quantity_unit_plural_testing">Forpakningstype flertalls testing</string>
+  <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Lagre og fortsett å legge til konverteringer</string>
   <string name="product_group_create">Opprett produktgruppe</string>
   <string name="product_group_edit">Endre produktgruppe</string>

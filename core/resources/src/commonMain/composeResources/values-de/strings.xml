@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Name in der Mehrzahl</string>
   <string name="quantity_unit_plural_forms">Pluralformen</string>
   <string name="quantity_unit_plural_forms_hint">Eine Pluralform pro Zeile, die aktuelle Sprache erfordert %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Pluralformen testen</string>
+  <string name="quantity_unit_plural_testing">ME Pluralformen testen</string>
+  <string name="quantity_unit_plural_result">Ergebnis</string>
   <string name="quantity_unit_save_hint">Speichern &amp; fortfahren, um ME-Umrechnungen hinzuzufügen</string>
   <string name="product_group_create">Produktgruppe erstellen</string>
   <string name="product_group_edit">Produktgruppe bearbeiten</string>

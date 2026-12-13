@@ -700,6 +700,9 @@
   <string name="quantity_unit_name_plural">Namn i plural</string>
   <string name="quantity_unit_plural_forms">Pluralformer</string>
   <string name="quantity_unit_plural_forms_hint">En pluralform per rad. Det aktuella språket kräver %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Testa pluralformer</string>
+  <string name="quantity_unit_plural_testing">Test för pluralform av mängdenhet</string>
+  <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Spara och fortsätt för att lägga till omvandlingar</string>
   <string name="product_group_create">Skapa produktgrupp</string>
   <string name="product_group_edit">Redigera produktgrupp</string>

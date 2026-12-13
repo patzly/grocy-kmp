@@ -722,6 +722,9 @@
   <string name="quantity_unit_name_plural">Nome no plural</string>
   <string name="quantity_unit_plural_forms">Formas de plural</string>
   <string name="quantity_unit_plural_forms_hint">Uma forma de plural por linha, o idioma atual requer %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Testar formas de plural</string>
+  <string name="quantity_unit_plural_testing">Teste de forma de plural de unidade de quantidade</string>
+  <string name="quantity_unit_plural_result">Resultado</string>
   <string name="quantity_unit_save_hint">Salvar e continuar adicionando conversões</string>
   <string name="product_group_create">Criar grupo</string>
   <string name="product_group_edit">Editar grupo</string>

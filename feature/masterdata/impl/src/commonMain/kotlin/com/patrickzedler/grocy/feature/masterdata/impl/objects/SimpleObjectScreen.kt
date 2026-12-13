@@ -27,6 +27,7 @@ import com.patrickzedler.grocy.core.resources.battery_create
 import com.patrickzedler.grocy.core.resources.battery_edit
 import com.patrickzedler.grocy.core.resources.battery_used_in
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
+import com.patrickzedler.grocy.core.resources.ic_rounded_science
 import com.patrickzedler.grocy.core.resources.location_create
 import com.patrickzedler.grocy.core.resources.location_edit
 import com.patrickzedler.grocy.core.resources.location_is_freezer
@@ -46,6 +47,7 @@ import com.patrickzedler.grocy.core.resources.quantity_unit_name_plural
 import com.patrickzedler.grocy.core.resources.quantity_unit_plural_forms
 import com.patrickzedler.grocy.core.resources.quantity_unit_plural_forms_hint
 import com.patrickzedler.grocy.core.resources.quantity_unit_save_hint
+import com.patrickzedler.grocy.core.resources.quantity_unit_test_plural_forms
 import com.patrickzedler.grocy.core.resources.store_create
 import com.patrickzedler.grocy.core.resources.store_edit
 import com.patrickzedler.grocy.core.resources.task_category_create
@@ -92,6 +94,13 @@ internal fun SimpleObjectScreen(
     if (conversionActions != null) {
         ObjectActionsHost(conversionActions, snackbarHostState) {}
     }
+    viewModel.pluralTest?.let { amount ->
+        PluralTestDialog(
+            amount = amount,
+            result = viewModel.pluralTestResult,
+            onDismissRequest = viewModel::dismissPluralTest,
+        )
+    }
 
     ObjectFormScreen(
         title = stringResource(if (viewModel.isNew) createTitle else editTitle),
@@ -100,6 +109,14 @@ internal fun SimpleObjectScreen(
         modifier = modifier,
         snackbarHostState = snackbarHostState,
         toolbarActions = {
+            // Grocy's "Test plural forms", only where the unit has plural forms
+            if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
+                FloatingToolbarIconButton(
+                    painter = painterResource(Res.drawable.ic_rounded_science),
+                    contentDescription = stringResource(Res.string.quantity_unit_test_plural_forms),
+                    onClick = viewModel::openPluralTest,
+                )
+            }
             kind.userfieldEntity?.let { entity ->
                 FloatingToolbarIconButton(
                     painter = painterResource(Res.drawable.ic_rounded_edit_attributes),

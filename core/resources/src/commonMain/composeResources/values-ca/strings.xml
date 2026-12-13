@@ -722,6 +722,9 @@
   <string name="quantity_unit_name_plural">Nom en plural</string>
   <string name="quantity_unit_plural_forms">Formes plurals</string>
   <string name="quantity_unit_plural_forms_hint">Una forma plural per línia, la llengua actual en requereix %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Comprova formes plurals</string>
+  <string name="quantity_unit_plural_testing">Prova de les formes plurals de la unitat de quantitat</string>
+  <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Guardar i continuar per afegir conversions</string>
   <string name="product_group_create">Afegir grup de productes</string>
   <string name="product_group_edit">Editar grup de productes</string>

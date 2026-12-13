@@ -701,6 +701,9 @@
   <string name="quantity_unit_name_plural">Név többesszámban</string>
   <string name="quantity_unit_plural_forms">Többesszámok</string>
   <string name="quantity_unit_plural_forms_hint">Soronként egy többesszám, a jelenlegi nyelv %1$d darabot kíván meg</string>
+  <string name="quantity_unit_test_plural_forms">Teszt többesszám</string>
+  <string name="quantity_unit_plural_testing">Mennyiségi egység többesszám tesztelés</string>
+  <string name="quantity_unit_plural_result">Eredmény</string>
   <string name="quantity_unit_save_hint">Mentsd és folytasd az átváltások hozzáadásához</string>
   <string name="product_group_create">Termékcsoport létrehozása</string>
   <string name="product_group_edit">Termékcsoport szerkesztése</string>

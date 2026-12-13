@@ -679,6 +679,9 @@
   <string name="quantity_unit_name_plural">複數形式名稱</string>
   <string name="quantity_unit_plural_forms">複數形式</string>
   <string name="quantity_unit_plural_forms_hint">請每行寫入一種符合該語言的複數型，目前語言需要 %1$d 種</string>
+  <string name="quantity_unit_test_plural_forms">測試複數形式</string>
+  <string name="quantity_unit_plural_testing">數量單位複數形式檢查</string>
+  <string name="quantity_unit_plural_result">結果</string>
   <string name="quantity_unit_save_hint">儲存並繼續新增轉換</string>
   <string name="product_group_create">新增物品分類</string>
   <string name="product_group_edit">編輯物品分類</string>

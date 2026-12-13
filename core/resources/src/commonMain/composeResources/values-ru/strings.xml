@@ -743,6 +743,9 @@
   <string name="quantity_unit_name_plural">Название во множественном числе</string>
   <string name="quantity_unit_plural_forms">Множественные числа</string>
   <string name="quantity_unit_plural_forms_hint">Одно множественное число на строчку, текущему языку нужно %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Проба форм множественного числа</string>
+  <string name="quantity_unit_plural_testing">Проверка множественных форм</string>
+  <string name="quantity_unit_plural_result">Результат</string>
   <string name="quantity_unit_save_hint">Сохранить и продолжить добавлять конвертации</string>
   <string name="product_group_create">Создать группу продуктов</string>
   <string name="product_group_edit">Изменить группу продуктов</string>

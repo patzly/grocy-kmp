@@ -764,6 +764,9 @@
   <string name="quantity_unit_name_plural">Name in plural form</string>
   <string name="quantity_unit_plural_forms">Plural forms</string>
   <string name="quantity_unit_plural_forms_hint">One plural form per line, the current language requires %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Test plural forms</string>
+  <string name="quantity_unit_plural_testing">Quantity unit plural form testing</string>
+  <string name="quantity_unit_plural_result">Result</string>
   <string name="quantity_unit_save_hint">Save &amp; continue to add conversions</string>
   <string name="product_group_create">Create product group</string>
   <string name="product_group_edit">Edit product group</string>

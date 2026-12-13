@@ -743,6 +743,9 @@
   <string name="quantity_unit_name_plural">Nazwa w liczbie mnogiej</string>
   <string name="quantity_unit_plural_forms">Formy liczby mnogiej</string>
   <string name="quantity_unit_plural_forms_hint">Jedna forma liczby mnogiej na linię. Ten język wymaga %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Sprawdź formy liczby mnogiej</string>
+  <string name="quantity_unit_plural_testing">Testowa jednostka ilości w liczbie mnogiej</string>
+  <string name="quantity_unit_plural_result">Wynik</string>
   <string name="quantity_unit_save_hint">Zapisz i kontynuuj dodawanie konwersji</string>
   <string name="product_group_create">Dodaj grupę produktów</string>
   <string name="product_group_edit">Edytuj grupę produktów</string>

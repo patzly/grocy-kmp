@@ -743,6 +743,9 @@
   <string name="quantity_unit_name_plural">Název v množném čísle</string>
   <string name="quantity_unit_plural_forms">Množné číslo</string>
   <string name="quantity_unit_plural_forms_hint">Zapište po jednom množném tvaru na řádek, aktuální jazyk jich vyžaduje %1$d</string>
+  <string name="quantity_unit_test_plural_forms">Vyzkoušet množná čísla</string>
+  <string name="quantity_unit_plural_testing">Zobrazení tvarů množných čísel měrných jednotek</string>
+  <string name="quantity_unit_plural_result">Výsledek</string>
   <string name="quantity_unit_save_hint">Uložit a pokračovat k přidání konverzí měrných jednotek</string>
   <string name="product_group_create">Vytvořit skupinu produktů</string>
   <string name="product_group_edit">Upravit skupinu produktů</string>
