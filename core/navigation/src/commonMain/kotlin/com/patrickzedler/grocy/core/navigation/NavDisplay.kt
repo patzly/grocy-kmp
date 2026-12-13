@@ -32,10 +32,15 @@ import com.patrickzedler.grocy.core.design.component.LocalShowsPanes
 private const val SMALLER_SCALE = 0.9f
 private const val LARGER_SCALE = 1.1f
 
+/**
+ * The screens of [navigator]'s back stack, lists and their details side by side where the
+ * window is wide enough, shared as [paneLayout] says.
+ */
 @Composable
 fun GrocyNavDisplay(
     navigator: Navigator,
     modifier: Modifier = Modifier,
+    paneLayout: PaneLayout = PaneLayout.Default,
     entries: EntryProviderScope<NavKey>.() -> Unit,
 ) {
     val scaleSpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
@@ -87,7 +92,7 @@ fun GrocyNavDisplay(
                 rememberLookaheadNavEntryDecorator(),
             ),
             // Lists and their details side by side where the window is wide enough
-            sceneStrategies = listOf(rememberListDetailStrategy()),
+            sceneStrategies = listOf(rememberListDetailStrategy(paneLayout)),
             // Both panes on one background, also between them
             sceneDecoratorStrategies = listOf(rememberPaneBackgroundDecorator()),
             // Screens without a list of their own open beside the list they came from

@@ -136,6 +136,13 @@ class SettingsBackup(private val store: SettingsStore) {
             },
         ),
         Section(
+            key = "listPaneWidth",
+            serializer = Int.serializer(),
+            current = store.listPaneWidth,
+            default = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH,
+            apply = { percent -> if (percent in 0..100) store.setListPaneWidth(percent) },
+        ),
+        Section(
             "stockOverview",
             StockOverviewOptions.serializer(),
             store.stockOverviewOptions,

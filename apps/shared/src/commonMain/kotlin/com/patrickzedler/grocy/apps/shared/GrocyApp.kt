@@ -39,6 +39,7 @@ import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.navigation.GrocyNavDisplay
 import com.patrickzedler.grocy.core.navigation.LocalWindowOpener
 import com.patrickzedler.grocy.core.navigation.Navigator
+import com.patrickzedler.grocy.core.navigation.PaneLayout
 import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.navigation.rememberNavigator
 import com.patrickzedler.grocy.core.resources.Res
@@ -256,8 +257,15 @@ private fun GrocyNavigation(
     val appMenuLinks = remember(navigator) {
         AppMenuLinks(onSettingsClick = { navigator.navigate(SettingsRoute) })
     }
+    // Read at app start like the login, so the panes open at their kept width in the first frame
+    val listPaneWidth = graph.paneLayoutRepository.listPaneWidth
+        .collectAsStateWithLifecycle().value ?: return
+    // Only the first width: the panes' own state follows the handle from there
+    val paneLayout = remember {
+        PaneLayout(listPercent = listPaneWidth, onListPercentChange = graph::saveListPaneWidth)
+    }
     CompositionLocalProvider(LocalAppMenuLinks provides appMenuLinks) {
-        GrocyNavDisplay(navigator) {
+        GrocyNavDisplay(navigator, paneLayout = paneLayout) {
             loginEntries(graph.loginDependencies, navigator)
             startEntry(graph.startDependencies, navigator)
             aboutEntries(graph.aboutDependencies, navigator)

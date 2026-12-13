@@ -24,6 +24,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
 
 class SettingsBackupTest {
@@ -49,7 +50,10 @@ class SettingsBackupTest {
             proxyType = ProxyType.SOCKS,
             loadingTimeoutSeconds = 90,
         ),
-    ).apply { startLayout.value = "layout" }
+    ).apply {
+        startLayout.value = "layout"
+        listPaneWidth.value = 33
+    }
 
     @Test
     fun restoringABackupOnAnotherDeviceBringsBackEverySetting() = runTest {
@@ -73,12 +77,16 @@ class SettingsBackupTest {
         assertEquals(changed.calendarView.value, other.calendarView.value)
         assertEquals(changed.networkSettings.value, other.networkSettings.value)
         assertEquals("layout", other.startLayout.value)
+        assertEquals(33, other.listPaneWidth.value)
     }
 
     @Test
     fun resetBringsBackWhatANewInstallationHas() = runTest {
-        // A new installation stores no layout, which reads as the default one
-        val fresh = FakeSettingsStore().apply { startLayout.value = StartLayout.Default.stored() }
+        // A new installation stores no layout and width, which read as the default ones
+        val fresh = FakeSettingsStore().apply {
+            startLayout.value = StartLayout.Default.stored()
+            listPaneWidth.value = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH
+        }
 
         SettingsBackup(changed).reset()
 
@@ -161,7 +169,8 @@ class SettingsBackupTest {
             """"shoppingMode": {"syncIntervalSeconds": 0},""" +
                 """"appearance": {"hue": 999.0},""" +
                 """"network": {"httpProxyHost": "a b", "httpProxyPort": 0,""" +
-                """ "loadingTimeoutSeconds": 1}""",
+                """ "loadingTimeoutSeconds": 1},""" +
+                """"listPaneWidth": 150""",
         )
         val store = FakeSettingsStore()
         val backup = SettingsBackup(store)
@@ -171,6 +180,7 @@ class SettingsBackupTest {
         assertEquals(ShoppingModeSettings(), store.shoppingModeSettings.value)
         assertEquals(AppearanceSettings(), store.appearance.value)
         assertEquals(NetworkSettings(), store.networkSettings.value)
+        assertNull(store.listPaneWidth.value)
     }
 
     @Test

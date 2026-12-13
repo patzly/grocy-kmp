@@ -98,6 +98,14 @@ interface SettingsStore {
 
     suspend fun setStartLayout(layout: String)
 
+    /**
+     * How wide the list beside its details is, in percent of the window (0 folds it away, 100
+     * the details); null for half and half.
+     */
+    val listPaneWidth: Flow<Int?>
+
+    suspend fun setListPaneWidth(percent: Int)
+
     /** Which changes of the shopping lists notify the user. */
     val shoppingListNotifications: Flow<ShoppingListNotificationSettings>
 

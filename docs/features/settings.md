@@ -66,7 +66,7 @@ the products in one step) and Backup and restore (below) and "Reset all" (below)
   out of the saved state; logged out nothing opens, like other links. Browsers have no such filter.
   A snackbar tells the outcome. `SettingsBackup` (core:data) writes every setting of `SettingsStore`
   the user chose (appearance, scanner engine and options, due date scanning, the forms that open
-  with the scanner, behavior, network, start screen, the options of every list and table, the
+  with the scanner, behavior, network, start screen, the width of lists beside their details, the options of every list and table, the
   calendar's view) as one JSON section each under `format` `grocy-kmp-settings` and `version` 1, the
   same file on every platform (the models are `@Serializable` for it). Not in it: logins (credential
   store), certificates (whom the app trusts; a file must never add that), notifications (they need

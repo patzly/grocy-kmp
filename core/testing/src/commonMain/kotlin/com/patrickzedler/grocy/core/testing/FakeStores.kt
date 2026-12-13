@@ -176,6 +176,12 @@ class FakeSettingsStore(
         startLayout.value = layout
     }
 
+    override val listPaneWidth = MutableStateFlow<Int?>(null)
+
+    override suspend fun setListPaneWidth(percent: Int) {
+        listPaneWidth.value = percent
+    }
+
     override val notificationSettings = MutableStateFlow(notificationSettings)
 
     override suspend fun setNotificationSettings(settings: NotificationSettings) {

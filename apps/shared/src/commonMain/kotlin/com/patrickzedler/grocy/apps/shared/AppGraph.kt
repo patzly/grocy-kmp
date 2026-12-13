@@ -38,6 +38,7 @@ import com.patrickzedler.grocy.core.data.settings.ScannerFormsRepository
 import com.patrickzedler.grocy.core.data.settings.SettingsStore
 import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
+import com.patrickzedler.grocy.core.data.settings.PaneLayoutRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.data.settings.StockOverviewOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.TasksOverviewOptionsRepository
@@ -130,6 +131,13 @@ class AppGraph(
 
     /** How the user arranged the start screen, read at app start for its first frame. */
     private val startLayoutRepository = StartLayoutRepository(platform.settingsStore, appScope)
+
+    /** How lists and their details share the window, kept across starts. */
+    internal val paneLayoutRepository = PaneLayoutRepository(platform.settingsStore, appScope)
+
+    internal fun saveListPaneWidth(percent: Int) {
+        appScope.launch { paneLayoutRepository.saveListPaneWidth(percent) }
+    }
 
     /** The servers' certificates the user trusts, for the Play app, which hands them to a watch. */
     val trustedCertificates: Flow<List<TrustedCertificate>>

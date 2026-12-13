@@ -81,6 +81,28 @@ class ListDetailTest {
     }
 
     @Test
+    fun arrowKeysFoldAPaneAwayBeyondAThird() {
+        val third = PaneAnchorsInOrder.first { it.proportion == 1f / 3 }
+        val twoThirds = PaneAnchorsInOrder.first { it.proportion == 2f / 3 }
+
+        assertEquals(0f, neighbourAnchor(third, towardsEnd = false)?.proportion)
+        assertEquals(1f, neighbourAnchor(twoThirds, towardsEnd = true)?.proportion)
+    }
+
+    @Test
+    fun theKeptWidthBringsBackItsAnchor() {
+        PaneAnchors.forEachIndexed { index, anchor ->
+            assertEquals(index, anchorIndexOf(listPercentOf(anchor)))
+        }
+        assertEquals(listOf(50, 33, 67, 0, 100), PaneAnchors.map(::listPercentOf))
+    }
+
+    @Test
+    fun anUnknownKeptWidthStartsHalfAndHalf() {
+        assertEquals(0, anchorIndexOf(42))
+    }
+
+    @Test
     fun handleWithoutAnchorGoesToHalfAndHalf() {
         assertEquals(0.5f, neighbourAnchor(null, towardsEnd = true)?.proportion)
     }

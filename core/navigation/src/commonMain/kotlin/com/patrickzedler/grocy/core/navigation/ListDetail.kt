@@ -23,10 +23,13 @@ import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -55,7 +58,9 @@ import com.patrickzedler.grocy.core.design.component.PaneFocus
 import com.patrickzedler.grocy.core.design.component.WindowFold
 import com.patrickzedler.grocy.core.design.component.currentWindowFold
 import com.patrickzedler.grocy.core.design.component.resizeCursor
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 
 /**
@@ -184,11 +189,16 @@ internal fun PaneScaffoldDirective.withoutAutoFocus() = PaneScaffoldDirective(
     shouldAutoFocusCurrentDestination = false,
 )
 
-/** Where the drag handle between list and details snaps to, half and half first. */
+/**
+ * Where the drag handle between list and details snaps to, half and half first; at the edges the
+ * list or the details fold away, the handle brings them back.
+ */
 internal val PaneAnchors = listOf(
     PaneExpansionAnchor.Proportion(1f / 2),
     PaneExpansionAnchor.Proportion(1f / 3),
     PaneExpansionAnchor.Proportion(2f / 3),
+    PaneExpansionAnchor.Proportion(0f),
+    PaneExpansionAnchor.Proportion(1f),
 )
 
 /** The anchors in their order on the screen, from the start edge. */
@@ -207,20 +217,48 @@ internal fun neighbourAnchor(
     return PaneAnchorsInOrder.getOrNull(if (towardsEnd) index + 1 else index - 1)
 }
 
+/** The list's width at [anchor] in percent of the window, as [PaneLayout] keeps it. */
+internal fun listPercentOf(anchor: PaneExpansionAnchor.Proportion): Int =
+    (anchor.proportion * 100).roundToInt()
+
+/** The index in [PaneAnchors] of the anchor of [percent], half and half for others. */
+internal fun anchorIndexOf(percent: Int): Int =
+    PaneAnchors.indexOfFirst { listPercentOf(it) == percent }.coerceAtLeast(0)
+
+/**
+ * How wide the list beside its details starts, [listPercent] of the window (0 folds it away, 100
+ * the details), and where the handle's new width goes, e.g. into the settings.
+ */
+@Immutable
+class PaneLayout(val listPercent: Int, val onListPercentChange: (Int) -> Unit) {
+    companion object {
+        /** Half and half each time, nothing kept. */
+        val Default = PaneLayout(listPercent = 50, onListPercentChange = {})
+    }
+}
+
 /**
  * Material's list-detail scene with its default pane rules of the current window, its panes
- * split half and half with Material's drag handle between them, in book posture one on each
+ * split as [PaneLayout] keeps it with Material's drag handle between them, in book posture one on each
  * half of the fold ([PaneSetup]); back from a detail opened from another detail returns to that
  * one.
  */
 @Composable
-internal fun rememberListDetailStrategy(): SceneStrategy<NavKey> {
+internal fun rememberListDetailStrategy(paneLayout: PaneLayout): SceneStrategy<NavKey> {
     val fold = currentWindowFold()
     val setup = paneSetupOf(fold)
     val anchoredState = rememberPaneExpansionState(
         anchors = PaneAnchors,
-        initialAnchoredIndex = 0,
+        initialAnchoredIndex = anchorIndexOf(paneLayout.listPercent),
     )
+    val onListPercentChange by rememberUpdatedState(paneLayout.onListPercentChange)
+    LaunchedEffect(anchoredState) {
+        // Only what the user chose, not the anchor it starts at
+        snapshotFlow { anchoredState.currentAnchor }
+            .drop(1)
+            .filterIsInstance<PaneExpansionAnchor.Proportion>()
+            .collect { onListPercentChange(listPercentOf(it)) }
+    }
     // Never dragged, so Material lays the panes beside the hinge (its excluded bounds)
     val hingeState = rememberPaneExpansionState()
     val strategy = rememberListDetailSceneStrategy<NavKey>(
