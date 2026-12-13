@@ -119,9 +119,13 @@ fun formFrame(
 
 /**
  * The screen of a master data form like the product form: [content] adds the groups of the
- * form, its userfields follow in a group of their own. Saving is the toolbar's FAB; leaving with
- * unsaved changes asks first, also when the list beside it leaves. The overflow menu acts on the
- * saved object; a deleted object, or one merged into another, closes the form.
+ * form, its userfields follow in a group of their own, then [trailingContent]. Saving is the
+ * toolbar's FAB; leaving with unsaved changes asks first, also when the list beside it leaves.
+ * The overflow menu acts on the saved object; a deleted object, or one merged into another,
+ * closes the form.
+ *
+ * @param objectActionsEnabled false shows the actions on the object disabled, e.g. deleting the
+ *   logged in user, which Grocy does not offer.
  */
 @Composable
 fun <F : ObjectFormState<*>> ObjectFormScreen(
@@ -133,6 +137,8 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
     toolbarActions: @Composable RowScope.() -> Unit = {},
     userfieldsTitle: StringResource? = Res.string.product_userfields,
     focusFirstUserfield: Boolean = false,
+    trailingContent: LazyListScope.(form: F) -> Unit = {},
+    objectActionsEnabled: Boolean = true,
     content: LazyListScope.(form: F) -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -228,7 +234,13 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
             actionMenuItems = if (viewModel.isNew || viewModel.load !is ObjectFormLoad.Ready) {
                 emptyList()
             } else {
-                objectActionItems(frame.objectActions, viewModel.objectId)
+                objectActionItems(frame.objectActions, viewModel.objectId).map { item ->
+                    if (objectActionsEnabled) {
+                        item
+                    } else {
+                        AppBarMenuItem(item.text, enabled = false) {}
+                    }
+                }
             },
             pane = ScreenPane.Detail.takeIf { frame.isBesideList },
             listState = listState,
@@ -269,6 +281,7 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
                             }
                         }
                     }
+                    trailingContent(load.form)
                 }
 
                 ObjectFormLoad.NotFound -> Unit

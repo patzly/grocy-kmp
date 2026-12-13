@@ -87,6 +87,7 @@ import com.patrickzedler.grocy.core.resources.objects_column_entity
 import com.patrickzedler.grocy.core.resources.objects_configure_fields
 import com.patrickzedler.grocy.core.resources.objects_empty
 import com.patrickzedler.grocy.core.resources.objects_empty_filtered
+import com.patrickzedler.grocy.core.resources.permissions_configure
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
 import com.patrickzedler.grocy.core.resources.products_disabled
 import com.patrickzedler.grocy.core.resources.userentity_show_objects
@@ -104,6 +105,7 @@ import org.jetbrains.compose.resources.stringResource
  *   that succeeded.
  * @param onConfigureUserfieldsClick opens the userfields of [entity], the objects' own or those
  *   of a userentity.
+ * @param onPermissionsClick opens the permissions of a user, Grocy's button of the users page.
  */
 @Composable
 internal fun ObjectListScreen(
@@ -119,6 +121,7 @@ internal fun ObjectListScreen(
     onShowUserobjectsClick: (name: String) -> Unit,
     onActionDone: (ObjectActionEvent) -> Unit,
     modifier: Modifier = Modifier,
+    onPermissionsClick: (userId: Int) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
@@ -156,6 +159,7 @@ internal fun ObjectListScreen(
             onAddClick = onAddClick,
             onConfigureUserfieldsClick = onConfigureUserfieldsClick,
             onShowUserobjectsClick = onShowUserobjectsClick,
+            onPermissionsClick = onPermissionsClick,
             onSearchClick = viewModel::showSearch,
             onCloseSearchClick = viewModel::hideSearch,
             onFilterChange = viewModel::setFilter,
@@ -174,6 +178,7 @@ private class ObjectListActions(
     val onAddClick: () -> Unit,
     val onConfigureUserfieldsClick: (entity: String) -> Unit,
     val onShowUserobjectsClick: (name: String) -> Unit,
+    val onPermissionsClick: (userId: Int) -> Unit,
     val onSearchClick: () -> Unit,
     val onCloseSearchClick: () -> Unit,
     val onFilterChange: ((ObjectFilter) -> ObjectFilter) -> Unit,
@@ -203,7 +208,7 @@ private fun ObjectListContent(
     val userfieldEntity = kind.userfieldEntity
 
     SegmentedListScreen(
-        title = stringResource(kind.category.title),
+        title = stringResource(kind.title),
         modifier = modifier,
         navigationIcon = { NavigateBackButton(onClick = actions.onBackClick) },
         pane = ScreenPane.List.takeIf { isBesideDetail },
@@ -347,7 +352,11 @@ private fun LazyListScope.objectItems(
             count = state.rows.size,
             onClick = { actions.onObjectClick(row.id) },
             menuItems = userobjectsMenuItem(kind, row, actions) +
-                objectActionItems(actions.objectActions, row.id),
+                permissionsMenuItem(kind, row, actions) +
+                objectActionItems(actions.objectActions, row.id).map { item ->
+                    // Like Grocy's disabled button of the logged in user
+                    if (row.deletable) item else AppBarMenuItem(item.text, enabled = false) {}
+                },
             onConfigureFieldsClick = row.entity
                 ?.takeIf { kind == ObjectListKind.USERENTITIES }
                 ?.let { entity -> { actions.onConfigureUserfieldsClick(entity) } },
@@ -372,6 +381,21 @@ private fun userobjectsMenuItem(
     )
 }
 
+/** Grocy's "Configure user permissions" of a user's row. */
+@Composable
+private fun permissionsMenuItem(
+    kind: ObjectListKind,
+    row: ObjectRow,
+    actions: ObjectListActions,
+): List<AppBarMenuItem> {
+    if (kind != ObjectListKind.USERS) return emptyList()
+    return listOf(
+        AppBarMenuItem(stringResource(Res.string.permissions_configure)) {
+            actions.onPermissionsClick(row.id)
+        },
+    )
+}
+
 @Composable
 private fun ObjectItem(
     kind: ObjectListKind,
@@ -386,7 +410,7 @@ private fun ObjectItem(
     val contentAlpha = if (row.active) 1f else DisabledAlpha
     val contextMenu = rememberContextMenuState()
     val supporting = kind.supporting.mapNotNull { columns ->
-        columns.mapNotNull { row.texts[it] }.joinToString(" · ").ifEmpty { null }
+        columns.mapNotNull { row.texts[it] }.joinToString(kind.separator).ifEmpty { null }
     }
 
     ListDetailItem(

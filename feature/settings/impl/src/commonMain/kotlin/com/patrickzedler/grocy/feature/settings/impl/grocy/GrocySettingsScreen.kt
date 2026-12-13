@@ -16,7 +16,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.log.LogSource
+import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -25,33 +27,71 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.model.server.ServerConfig
+import com.patrickzedler.grocy.core.network.GrocyApiException
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_box
 import com.patrickzedler.grocy.core.resources.ic_rounded_cloud_sync
+import com.patrickzedler.grocy.core.resources.ic_rounded_group
+import com.patrickzedler.grocy.core.resources.ic_rounded_key
 import com.patrickzedler.grocy.core.resources.ic_rounded_person
 import com.patrickzedler.grocy.core.resources.settings_grocy
 import com.patrickzedler.grocy.core.resources.settings_stock
 import com.patrickzedler.grocy.core.resources.settings_user
 import com.patrickzedler.grocy.core.resources.settings_user_synced
 import com.patrickzedler.grocy.core.resources.settings_user_synced_hint
+import com.patrickzedler.grocy.core.resources.user_change_password
+import com.patrickzedler.grocy.core.resources.users_manage
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsPage
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffoldContent
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The server's feature flags, which hide the pages of switched off features like Grocy. */
-internal class GrocySettingsViewModel(val serverConfig: StateFlow<ServerConfig?>) : ViewModel()
+/**
+ * Grocy's settings: the server's features and who is logged in, for their own account; the
+ * latter is downloaded when no download stored it yet.
+ */
+internal class GrocySettingsViewModel(
+    val serverConfig: StateFlow<ServerConfig?>,
+    repository: MasterDataRepository,
+) : ViewModel() {
+
+    /** The logged in user, null until known. */
+    val currentUserId: StateFlow<Int?> =
+        repository.currentUserId.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    init {
+        viewModelScope.launch {
+            if (repository.currentUserId.first() != null) return@launch
+            try {
+                repository.refreshCurrentUser()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: GrocyApiException) {
+                // "Change password" stays off until the next time
+            }
+        }
+    }
+}
 
 /** Where the items of Grocy's settings lead. */
 internal class GrocySettingsLinks(
     val onStockSettingsClick: () -> Unit,
     val onPageClick: (GrocySettingsPage) -> Unit,
     val onUserSettingsClick: () -> Unit,
+    val onManageUsersClick: () -> Unit,
+    /** The own account's form with "Change password" on, like Grocy's user menu. */
+    val onChangePasswordClick: (userId: Int) -> Unit,
 )
 
 /**
@@ -70,6 +110,7 @@ internal fun GrocySettingsScreen(
     pane: ScreenPane? = null,
 ) {
     val config by viewModel.serverConfig.collectAsStateWithLifecycle()
+    val currentUserId by viewModel.currentUserId.collectAsStateWithLifecycle()
 
     SettingsScaffold(
         title = stringResource(Res.string.settings_grocy),
@@ -82,11 +123,15 @@ internal fun GrocySettingsScreen(
         hasBackButton = true,
     ) {
         // Shown while the configuration is unknown, Grocy's defaults have every feature on
-        grocySettings(config ?: ServerConfig(), links)
+        grocySettings(config ?: ServerConfig(), currentUserId, links)
     }
 }
 
-private fun LazyListScope.grocySettings(config: ServerConfig, links: GrocySettingsLinks) {
+private fun LazyListScope.grocySettings(
+    config: ServerConfig,
+    currentUserId: Int?,
+    links: GrocySettingsLinks,
+) {
     segmentedGroup(key = "synced") {
         SyncedItem()
     }
@@ -111,13 +156,29 @@ private fun LazyListScope.grocySettings(config: ServerConfig, links: GrocySettin
             )
         }
     }
+    // Like Grocy's settings and user menus
     segmentedGroup(key = "user") {
         PageItem(
             title = stringResource(Res.string.settings_user),
             icon = Res.drawable.ic_rounded_person,
             index = 0,
-            count = 1,
+            count = 3,
             onClick = links.onUserSettingsClick,
+        )
+        PageItem(
+            title = stringResource(Res.string.users_manage),
+            icon = Res.drawable.ic_rounded_group,
+            index = 1,
+            count = 3,
+            onClick = links.onManageUsersClick,
+        )
+        PageItem(
+            title = stringResource(Res.string.user_change_password),
+            icon = Res.drawable.ic_rounded_key,
+            index = 2,
+            count = 3,
+            enabled = currentUserId != null,
+            onClick = { currentUserId?.let(links.onChangePasswordClick) },
         )
     }
 }
@@ -144,6 +205,7 @@ private fun PageItem(
     index: Int,
     count: Int,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -152,9 +214,10 @@ private fun PageItem(
             haptic.confirm()
             onClick()
         },
+        enabled = enabled,
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         colors = SegmentedListDefaults.colors(),
-        modifier = Modifier.fillMaxWidth().clickCursor(),
+        modifier = Modifier.fillMaxWidth().clickCursor(enabled),
         verticalAlignment = Alignment.CenterVertically,
         leadingContent = { PageIcon(icon) },
         content = { Text(title) },
@@ -182,7 +245,7 @@ private fun GrocySettingsPreview() {
             onHelpClick = {},
             onFeedbackClick = {},
         ) {
-            grocySettings(ServerConfig(), GrocySettingsLinks({}, {}, {}))
+            grocySettings(ServerConfig(), 1, GrocySettingsLinks({}, {}, {}, {}, {}))
         }
     }
 }

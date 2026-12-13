@@ -10,7 +10,7 @@ scanner, scanning printed due dates (Play app), update checks, the start screen,
 Network with the loading timeout, Tor, HTTP and SOCKS5 proxy and the local network permission on
 Android, Behavior, Scanner, backup, reset),
 Grocy's stock overview with its reports (location content sheet, spendings) and scan menu,
-master data with all their forms, the stock bookings,
+master data with all their forms, the users with their form and permissions, the stock bookings,
 the shopping list and its shopping mode, the recipes with their cards and forms and the import from
 recipe sites (Android), the meal plan, the
 chores with their tracking and journal, the tasks, the batteries with their tracking and journal,
@@ -57,7 +57,7 @@ tasks need.
 - `docs/features/product-overview.md`: the product overview card (`core:productcard`), price
   chart, grocycodes, "Add to shopping list".
 - `docs/features/master-data.md`: master data lists and forms, list-detail scenes, menus, pull to
-  refresh, products, barcodes, conversions.
+  refresh, products, barcodes, conversions, the users and their permissions.
 - `docs/features/product-facts.md`: Open Food Facts and its sister databases, what they fill in.
 - `docs/features/wear.md`: the Wear OS app, its areas, widgets and complications, its login from
   the phone and offline check offs.

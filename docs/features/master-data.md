@@ -261,6 +261,42 @@ the master data, every entity's menu in the userentities list opens it too.
   object; saving goes back to the list like Grocy (`closesWhenCreated`).
 - The sidebar's icon (`icon_css_class`, Font Awesome) is not shown, every entity has the same one.
 
+## Users
+
+Grocy's users page and user form (`/users`, `/user/<id>`; `users/`, `UsersRoute`, `UserRoute`),
+which Grocy opens from its settings menu, not the master data: Grocy's settings here have "Manage
+users" and "Change password" below "User settings".
+
+- The list is `ObjectListKind.USERS` without a master data category: Grocy's columns username,
+  first name and last name, sorted by username. It downloads with `refreshUsers` (the users with
+  their userfield values and who is logged in, `currentUserId`); without Grocy's permission to
+  read users the download fails with its error and the stored users stay. The logged in user's
+  delete is disabled in the list and the form, like Grocy's button (`ObjectRow.deletable`,
+  `ObjectFormScreen(objectActionsEnabled)`).
+- The form (`UserViewModel`): username (required), first and last name, password and its
+  confirmation (`PasswordItem` of `core:forms`, `ContentType.NewPassword`), the users'
+  userfields, then the picture (`files/userpictures`, `PictureDialog`, after the userfields like
+  Grocy's right column). A new user needs a password; a saved one keeps theirs until "Change
+  password" turns the fields on, which focuses the password and clears both when turned off.
+  Saving sends `password` always, null keeps it, because Grocy reads the key on every edit.
+  Saving returns to the list like Grocy (`closesWhenCreated`).
+- `UserValues` keeps the password out of `toString`; it is never stored or logged.
+- "Change password" of the settings opens the own account (`UserRoute(changePassword = true)`,
+  Grocy's `changepw`). Its id comes from `currentUserId`, which the settings download once when
+  no download stored it; offline before that the item is disabled. A user who may not read the
+  other users still opens their own account (`MasterDataRepository.currentUser`).
+- The delete question is Grocy's "Are you sure you want to delete user …?"
+  (`objects_delete_user`).
+- Permissions (`UserPermissionsRoute`, `UserPermissionsViewModel`), Grocy's button of a user's
+  row, here "Configure user permissions" in its menu, beside the list like the form: Grocy's tree
+  (`/objects/permission_hierarchy`) as switches, "All permissions" alone, then a group per branch
+  (`permissionGroups`). A granted permission shows everything below it on and disabled; saving
+  (the FAB, like Grocy's "Save") sends only what no granted parent includes
+  (`permissionsToSave`) and says "Permissions saved". Turning off the own "All permissions" asks
+  first like Grocy. The names are Grocy's texts of its `permissions.po`; a permission of a newer
+  Grocy shows its name. Online only, reading and saving need Grocy's "ADMIN"; offline or refused
+  the page says so with a retry.
+
 ## Unknown products ("Create or assign product")
 
 Grocy's product picker asks what to do with text or a code that names no product

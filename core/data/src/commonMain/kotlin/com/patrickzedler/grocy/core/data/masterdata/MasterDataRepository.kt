@@ -108,6 +108,10 @@ class MasterDataRepository(
     /** The server's users; empty when the API key's user may not read them. */
     val users: Flow<List<User>> = dao.observeUsers().map { list -> list.map { it.toModel() } }
 
+    /** The logged in user, known once the users, chores or tasks were downloaded. */
+    val currentUserId: Flow<Int?> =
+        dao.observeServerValue(CURRENT_USER_ID).map { it?.json?.toIntOrNull() }
+
     /** The userfields of every entity, ordered by entity and like Grocy's forms. */
     val allUserfields: Flow<List<Userfield>> =
         dao.observeAllUserfields().map { list -> list.map { it.toModel() } }
@@ -361,9 +365,34 @@ class MasterDataRepository(
      */
     suspend fun refreshUsers() {
         val connection = requireConnection()
-        val users = usersOrNull(connection) { api.allUserfields(connection) }
-            ?: throw GrocyApiException.HttpError(HTTP_FORBIDDEN, null)
+        val users = coroutineScope {
+            val users = async { usersOrNull(connection) { api.allUserfields(connection) } }
+            refreshCurrentUser()
+            users.await()
+        } ?: throw GrocyApiException.HttpError(HTTP_FORBIDDEN, null)
         storeUsers(users)
+    }
+
+    /**
+     * Downloads who is logged in, e.g. for the settings' "Change password" of the own account.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
+     */
+    suspend fun refreshCurrentUser() {
+        val user = api.currentUser(requireConnection())
+        dao.upsertServerValue(ServerValueEntity(CURRENT_USER_ID, user.id.toString()))
+    }
+
+    /**
+     * The logged in user with their userfield values, for editing their own account, which
+     * needs no permission to read the other users. Online only.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
+     */
+    suspend fun currentUser(): User {
+        val connection = requireConnection()
+        val user = api.currentUser(connection)
+        return user.copy(userfields = api.userobjectValues(connection, USERS, user.id))
     }
 
     private suspend fun storeUsers(users: List<User>) {
@@ -919,6 +948,9 @@ class MasterDataRepository(
         const val USERENTITY_PREFIX = "userentity-"
 
         private const val HTTP_FORBIDDEN = 403
+
+        /** Server value of the logged in user's id, which chores and tasks store too. */
+        const val CURRENT_USER_ID = "current_user_id"
 
         /** Pixels of a list picture: the 56.dp of the list on screens of up to 3.5x density. */
         const val THUMBNAIL_WIDTH = 196

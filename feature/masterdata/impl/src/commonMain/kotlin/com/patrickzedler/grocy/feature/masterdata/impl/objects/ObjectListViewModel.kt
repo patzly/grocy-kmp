@@ -84,7 +84,10 @@ internal class ObjectListViewModel(
     private val filter = MutableStateFlow(ObjectFilter(entity = entity))
     private val sort = MutableStateFlow(defaultSort)
 
-    private val refreshController = RefreshController(viewModelScope) { repository.refresh() }
+    // Grocy's users page downloads the users with their userfields and the logged in user
+    private val refreshController = RefreshController(viewModelScope) {
+        if (kind == ObjectListKind.USERS) repository.refreshUsers() else repository.refresh()
+    }
     val refresh: StateFlow<RefreshState> = refreshController.state
 
     // Typing stays smooth with many objects: the list follows after a short pause
@@ -225,6 +228,21 @@ internal class ObjectListViewModel(
                 )
             }
         }
+
+        ObjectListKind.USERS ->
+            combine(repository.users, repository.currentUserId) { users, currentUserId ->
+                users.map { user ->
+                    ObjectRow(
+                        id = user.id,
+                        texts = textsOf(
+                            ObjectColumn.USERNAME to user.username,
+                            ObjectColumn.FIRST_NAME to user.firstName,
+                            ObjectColumn.LAST_NAME to user.lastName,
+                        ),
+                        deletable = user.id != currentUserId,
+                    )
+                }
+            }
 
         ObjectListKind.USERENTITIES -> repository.userentities.map { list ->
             list.map { entity ->

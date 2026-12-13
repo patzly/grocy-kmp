@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.resources.chore_period_manually
 import com.patrickzedler.grocy.core.resources.chore_period_monthly
 import com.patrickzedler.grocy.core.resources.chore_period_weekly
 import com.patrickzedler.grocy.core.resources.chore_period_yearly
+import com.patrickzedler.grocy.core.resources.ic_rounded_group
 import com.patrickzedler.grocy.core.resources.objects_column_caption
 import com.patrickzedler.grocy.core.resources.objects_column_charge_interval
 import com.patrickzedler.grocy.core.resources.objects_column_description
@@ -26,6 +27,9 @@ import com.patrickzedler.grocy.core.resources.objects_column_sort_number
 import com.patrickzedler.grocy.core.resources.objects_column_type
 import com.patrickzedler.grocy.core.resources.objects_column_used_in
 import com.patrickzedler.grocy.core.resources.products_sort_name
+import com.patrickzedler.grocy.core.resources.user_first_name
+import com.patrickzedler.grocy.core.resources.user_last_name
+import com.patrickzedler.grocy.core.resources.user_username
 import com.patrickzedler.grocy.core.resources.userfield_type_checkbox
 import com.patrickzedler.grocy.core.resources.userfield_type_date
 import com.patrickzedler.grocy.core.resources.userfield_type_datetime
@@ -40,22 +44,31 @@ import com.patrickzedler.grocy.core.resources.userfield_type_preset_checklist
 import com.patrickzedler.grocy.core.resources.userfield_type_preset_list
 import com.patrickzedler.grocy.core.resources.userfield_type_text_multi_line
 import com.patrickzedler.grocy.core.resources.userfield_type_text_single_line
+import com.patrickzedler.grocy.core.resources.users_title
 import com.patrickzedler.grocy.feature.masterdata.impl.MasterDataCategory
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.CAPTION
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.CHARGE_INTERVAL
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.DESCRIPTION
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.ENTITY
+import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.FIRST_NAME
+import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.LAST_NAME
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.NAME
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.PERIOD_TYPE
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.PRODUCT_COUNT
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.SORT_NUMBER
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.TYPE
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.USED_IN
+import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.USERNAME
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
-/** Grocy's master data lists besides products, each like its table in the web frontend. */
+/**
+ * Grocy's master data lists besides products and its users, each like its table in the web
+ * frontend.
+ */
 internal enum class ObjectListKind(
-    val category: MasterDataCategory,
+    /** The entry of the master data menu, null for the users, which the settings open. */
+    val category: MasterDataCategory?,
     /** The columns of Grocy's table in its order, the fields the list can be sorted by. */
     val columns: List<ObjectColumn>,
     /** Grocy's tables start sorted by their first column. */
@@ -67,6 +80,8 @@ internal enum class ObjectListKind(
     val hasActive: Boolean = true,
     /** Grocy's entity of the objects' userfields, null where they have none. */
     val userfieldEntity: String?,
+    /** What joins the values of a supporting line. */
+    val separator: String = " · ",
 ) {
     LOCATIONS(
         category = MasterDataCategory.LOCATIONS,
@@ -126,7 +141,23 @@ internal enum class ObjectListKind(
         hasActive = false,
         userfieldEntity = null,
     ),
+    USERS(
+        category = null,
+        columns = listOf(USERNAME, FIRST_NAME, LAST_NAME),
+        headline = USERNAME,
+        supporting = listOf(listOf(FIRST_NAME, LAST_NAME)),
+        hasActive = false,
+        userfieldEntity = MasterDataRepository.USERS,
+        // The full name
+        separator = " ",
+    ),
 }
+
+internal val ObjectListKind.title: StringResource
+    get() = category?.title ?: Res.string.users_title
+
+internal val ObjectListKind.icon: DrawableResource
+    get() = category?.icon ?: Res.drawable.ic_rounded_group
 
 internal val ObjectColumn.label: StringResource
     get() = when (this) {
@@ -140,6 +171,9 @@ internal val ObjectColumn.label: StringResource
         CAPTION -> Res.string.objects_column_caption
         TYPE -> Res.string.objects_column_type
         SORT_NUMBER -> Res.string.objects_column_sort_number
+        USERNAME -> Res.string.user_username
+        FIRST_NAME -> Res.string.user_first_name
+        LAST_NAME -> Res.string.user_last_name
     }
 
 internal val ChorePeriodType.label: StringResource
@@ -230,4 +264,5 @@ internal val ObjectListKind.entity: String
         ObjectListKind.TASK_CATEGORIES -> MasterDataRepository.TASK_CATEGORIES
         ObjectListKind.USERFIELDS -> MasterDataRepository.USERFIELDS
         ObjectListKind.USERENTITIES -> MasterDataRepository.USERENTITIES
+        ObjectListKind.USERS -> MasterDataRepository.USERS
     }

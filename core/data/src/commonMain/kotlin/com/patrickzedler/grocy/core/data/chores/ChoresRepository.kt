@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.data.chores
 
 import androidx.room3.withWriteTransaction
+import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.sync.DiscardedExecutionsRepository
 import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
@@ -400,6 +401,6 @@ class ChoresRepository(
     private companion object {
         val KIND = ExecutionKind.CHORE.name
         const val CHORES_LOG = "chores_log"
-        const val CURRENT_USER = "current_user_id"
+        const val CURRENT_USER = MasterDataRepository.CURRENT_USER_ID
     }
 }

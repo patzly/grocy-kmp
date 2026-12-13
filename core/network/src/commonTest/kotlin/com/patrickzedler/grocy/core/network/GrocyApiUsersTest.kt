@@ -15,7 +15,6 @@ import io.ktor.http.content.TextContent
 import io.ktor.http.headersOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
@@ -109,7 +108,8 @@ class GrocyApiUsersTest {
         val put = requests.single()
         assertEquals(HttpMethod.Put, put.method)
         assertEquals("/api/users/3", put.url.encodedPath)
-        assertFalse("password" in put.json)
+        // Grocy reads the key always, null keeps the password
+        assertEquals(JsonNull, put.json["password"])
     }
 
     @Test

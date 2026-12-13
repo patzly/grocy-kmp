@@ -31,8 +31,9 @@ and waits for the window's focus, without which a dialog would not get its keybo
 
 ## Scanner or keyboard
 
-Forms whose first field can be scanned (Purchase, Consume, Transfer, Inventory, shopping list
-item, recipe ingredient, meal plan product, barcode dialog, chore and battery tracking) remember per form (`ScannerForm`) what the user entered with last:
+Forms whose first field can be scanned (Purchase, Consume, Transfer, Inventory, shopping list item,
+recipe ingredient, meal plan product, barcode dialog, chore and battery tracking) remember per form
+(`ScannerForm`) what the user entered with last:
 
 - The form opens with the scanner and no keyboard if the scanner was used last, else with the
   focus in the field and the keyboard. It shows that in its first frame, the repository is an
@@ -41,8 +42,8 @@ item, recipe ingredient, meal plan product, barcode dialog, chore and battery tr
   keyboard, which would cover the camera.
 - A scan means "the scanner": it closes the scanner and the amount takes the focus, but the next
   empty form opens with the scanner again. Scan mode leaves it open and books. Where everything
-  after the scan is prefilled (chore and battery tracking) nothing takes the focus: the keyboard would only
-  cover the FAB, one tap on which books.
+  after the scan is prefilled (chore and battery tracking) nothing takes the focus: the keyboard
+  would only cover the FAB, one tap on which books.
 - Tapping into the field while scanning means "the keyboard": the scanner closes and that is
   remembered.
 - Opened to scan (the stock overview's scan menu, `opensScanner`): the form scans this time
@@ -102,17 +103,17 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 ## Hardware keyboard, browser
 
 - Enter submits like in Grocy's forms, except where the field uses it itself: a picker takes its
-  suggestion first, Enter again submits. A number field with a stepper (amounts) calculates what
-  was typed first (`TextItem(calculates)`, `calculate` of `core:model`): "2 × 1,5 + 3" with plus,
-  minus, times ("*", "×", "·"), divided by ("/", "÷", ":") and brackets, spaces ignored, either
-  decimal separator, becomes its result (up to 4 decimals) and the next Enter goes on; a wrong
-  calculation shows "Invalid calculation" until the text changes. The soft keyboard's action
-  does the same before going on or submitting, and so does leaving the field (without the
-  reject vibration). Saving reads a calculation still in a field as its result
-  (`parseNumberInput`, `numberInputPlaces` for the decimal places; forms and validations of
-  number input use them instead of `parseDecimal`), so "2*3" next to the save button books 6
-  instead of failing as invalid number. Nothing is calculated while typing. In multi-line fields Ctrl or Cmd with Enter submits. All
-  of this comes with `RoundedTextField` inside a form.
+  suggestion first, Enter again submits. A number field with a stepper (amounts) calculates what was
+  typed first (`TextItem(calculates)`, `calculate` of `core:model`): "2 × 1,5 + 3" with plus, minus,
+  times ("*", "×", "·"), divided by ("/", "÷", ":") and brackets, spaces ignored, either decimal
+  separator, becomes its result (up to 4 decimals) and the next Enter goes on; a wrong calculation
+  shows "Invalid calculation" until the text changes. The soft keyboard's action does the same
+  before going on or submitting, and so does leaving the field (without the reject vibration).
+  Saving reads a calculation still in a field as its result (`parseNumberInput`, `numberInputPlaces`
+  for the decimal places; forms and validations of number input use them instead of `parseDecimal`),
+  so "2*3" next to the save button books 6 instead of failing as invalid number. Nothing is
+  calculated while typing. In multi-line fields Ctrl or Cmd with Enter submits. All of this comes
+  with `RoundedTextField` inside a form.
 - A `HelpButton` shows its tooltip while it has the keyboard's focus, Escape closes it; touch
   input passes it like every button.
 - What has the keyboard's focus shows the focus ring (`docs/design.md`), touch shows none.
@@ -144,16 +145,16 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 | F6, Shift+F6 | Other pane | list beside detail |
 | Ctrl+/ | List of shortcuts | Android: Meta+/ shows the system's list too |
 
-Cmd works like Ctrl. A screen adds a shortcut with `KeyboardShortcutEffect` (or the `shortcut`
-of `FloatingToolbarIconButton`, `fabShortcut`) while it is shown, labelled like its button;
-every new frequent action gets one. Of two panes, the one with the focus takes the keys, else
-the detail (`handlerFor`). `GrocyApp` handles them at its root, so focused text fields keep
-Ctrl+Z, C, V and A; keys that reach no focused element come through
-`MainActivity.dispatchKeyEvent` on Android and a `keydown` listener of the page (only what
-Compose left alone, never in text input) on the web. Redo stays with the text fields: Grocy has no redo of bookings. The list:
-Android's Keyboard Shortcuts Helper (`onProvideKeyboardShortcuts`), in browsers
-`KeyboardShortcutsDialog`; the app menu shows "Keyboard shortcuts" with a hardware keyboard.
-Browsers keep some keys for themselves (Ctrl+N opens a window in Chrome).
+Cmd works like Ctrl. A screen adds a shortcut with `KeyboardShortcutEffect` (or the `shortcut` of
+`FloatingToolbarIconButton`, `fabShortcut`) while it is shown, labelled like its button; every new
+frequent action gets one. Of two panes, the one with the focus takes the keys, else the detail
+(`handlerFor`). `GrocyApp` handles them at its root, so focused text fields keep Ctrl+Z, C, V and A;
+keys that reach no focused element come through `MainActivity.dispatchKeyEvent` on Android and a
+`keydown` listener of the page (only what Compose left alone, never in text input) on the web. Redo
+stays with the text fields: Grocy has no redo of bookings. The list: Android's Keyboard Shortcuts
+Helper (`onProvideKeyboardShortcuts`), in browsers `KeyboardShortcutsDialog`; the app menu shows
+"Keyboard shortcuts" with a hardware keyboard. Browsers keep some keys for themselves (Ctrl+N opens
+a window in Chrome).
 
 ## Choosing the keyboard
 
@@ -171,7 +172,8 @@ Browsers keep some keys for themselves (Ctrl+N opens a window in Chrome).
   the field and closes it, a date whose day and month could be swapped first asks which one.
 - `autoCorrect = false` for what is no language (codes). Pickers and the search turn it off
   themselves.
-- Secrets use `RoundedSecureTextField` with `ContentType.Password` for password managers.
+- Secrets use `RoundedSecureTextField` with `ContentType.Password` for password managers; a
+  new password `PasswordItem` with `ContentType.NewPassword`, so they offer to generate one.
 
 ## Checklist for a new screen or dialog
 

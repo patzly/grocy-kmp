@@ -13,7 +13,6 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -64,6 +63,24 @@ class MasterDataUsersRepositoryTest {
     }
 
     @Test
+    fun usersPageKnowsTheLoggedInUser() = runTest {
+        repository.refreshUsers()
+
+        assertEquals(1, repository.currentUserId.first())
+    }
+
+    @Test
+    fun ownAccountComesWithItsUserfieldsWithoutReadingTheUsers() = runTest {
+        withUserfieldOfUsers()
+        server.respond("/api/users", HttpStatusCode.Forbidden, """{"error_message":"No"}""")
+
+        val me = repository.currentUser()
+
+        assertEquals("admin", me.username)
+        assertEquals(mapOf("phone" to "123"), me.userfields)
+    }
+
+    @Test
     fun usersPageWithoutThePermissionFails() = runTest {
         server.respond("/api/users", HttpStatusCode.Forbidden, """{"error_message":"No"}""")
 
@@ -90,14 +107,14 @@ class MasterDataUsersRepositoryTest {
     }
 
     @Test
-    fun anEditWithoutNewPasswordSendsNone() = runTest {
+    fun anEditWithoutNewPasswordKeepsIt() = runTest {
         repository.refresh()
         val bob = repository.users.first().first { it.id == 2 }
 
         repository.saveUser(bob.copy(lastName = "Builder"), password = null)
 
         val body = (server.requestsTo("/api/users/2", HttpMethod.Put).single().body as TextContent)
-        assertFalse("password" in body.text)
+        assertTrue("\"password\":null" in body.text)
         assertTrue("Builder" in body.text)
     }
 

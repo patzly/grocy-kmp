@@ -63,6 +63,15 @@ class ObjectListViewModelTest {
     }
 
     @Test
+    fun usersAreSortedByUsernameAndTheLoggedInOneCannotBeDeleted() = runTest(dispatcher) {
+        val viewModel = viewModel(ObjectListKind.USERS)
+
+        assertEquals(listOf("alice", "bob"), viewModel.rows.map { it.texts[ObjectColumn.USERNAME] })
+        // The fake server's logged in user is user 1
+        assertEquals(listOf(false, true), viewModel.rows.map { it.deletable })
+    }
+
+    @Test
     fun showDisabledAddsTheDisabledObjects() = runTest(dispatcher) {
         val viewModel = viewModel(ObjectListKind.CHORES)
 

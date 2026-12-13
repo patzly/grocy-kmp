@@ -12,6 +12,7 @@ kotlin {
             implementation(projects.core.forms)
             implementation(projects.core.resources)
             implementation(projects.core.ui)
+            implementation(projects.feature.masterdata.api)
             implementation(projects.feature.settings.api)
             implementation(libs.jetbrains.lifecycle.runtime.compose)
             implementation(libs.jetbrains.lifecycle.viewmodel.compose)

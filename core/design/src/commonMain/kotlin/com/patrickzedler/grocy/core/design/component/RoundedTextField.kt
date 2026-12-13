@@ -97,7 +97,11 @@ fun RoundedTextField(
     )
 }
 
-/** Filled field for secrets such as API keys, with rounded top corners. */
+/**
+ * Filled field for secrets such as API keys, with rounded top corners.
+ *
+ * @param autoFocus takes the focus once when the form opens.
+ */
 @Composable
 fun RoundedSecureTextField(
     state: TextFieldState,
@@ -108,9 +112,11 @@ fun RoundedSecureTextField(
     isError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     onKeyboardAction: KeyboardActionHandler? = null,
+    autoFocus: Boolean = false,
 ) {
     val form = LocalFormFocus.current
     val focusRequester = remember { FocusRequester() }
+    AutoFocusEffect(autoFocus, focusRequester)
     InvalidFieldFocusEffect(form, isError, focusRequester)
     SecureTextField(
         state = state,

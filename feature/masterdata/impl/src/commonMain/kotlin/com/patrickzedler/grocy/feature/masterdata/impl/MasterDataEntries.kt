@@ -15,6 +15,7 @@ import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Navigator
 import com.patrickzedler.grocy.core.navigation.Route
 import com.patrickzedler.grocy.core.navigation.detailPaneMetadata
+import com.patrickzedler.grocy.core.navigation.hasBackButton
 import com.patrickzedler.grocy.core.navigation.listPaneMetadata
 import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.productcard.LabelPrintViewModel
@@ -41,12 +42,15 @@ import com.patrickzedler.grocy.feature.masterdata.api.StoreRoute
 import com.patrickzedler.grocy.feature.masterdata.api.StoresRoute
 import com.patrickzedler.grocy.feature.masterdata.api.TaskCategoriesRoute
 import com.patrickzedler.grocy.feature.masterdata.api.TaskCategoryRoute
+import com.patrickzedler.grocy.feature.masterdata.api.UserPermissionsRoute
+import com.patrickzedler.grocy.feature.masterdata.api.UserRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserentitiesRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserentityRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserfieldRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserfieldsRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserobjectRoute
 import com.patrickzedler.grocy.feature.masterdata.api.UserobjectsRoute
+import com.patrickzedler.grocy.feature.masterdata.api.UsersRoute
 import com.patrickzedler.grocy.feature.masterdata.impl.barcode.ProductBarcodesViewModel
 import com.patrickzedler.grocy.feature.masterdata.impl.conversion.ConversionsViewModel
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ChoreScreen
@@ -61,6 +65,7 @@ import com.patrickzedler.grocy.feature.masterdata.impl.objects.UserentityViewMod
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.UserfieldScreen
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.UserfieldViewModel
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.entity
+import com.patrickzedler.grocy.feature.masterdata.impl.objects.icon
 import com.patrickzedler.grocy.feature.masterdata.impl.product.ProductRelated
 import com.patrickzedler.grocy.feature.masterdata.impl.product.ProductScreen
 import com.patrickzedler.grocy.feature.masterdata.impl.product.ProductViewModel
@@ -71,6 +76,10 @@ import com.patrickzedler.grocy.feature.masterdata.impl.userobjects.UserobjectScr
 import com.patrickzedler.grocy.feature.masterdata.impl.userobjects.UserobjectViewModel
 import com.patrickzedler.grocy.feature.masterdata.impl.userobjects.UserobjectsScreen
 import com.patrickzedler.grocy.feature.masterdata.impl.userobjects.UserobjectsViewModel
+import com.patrickzedler.grocy.feature.masterdata.impl.users.UserPermissionsScreen
+import com.patrickzedler.grocy.feature.masterdata.impl.users.UserPermissionsViewModel
+import com.patrickzedler.grocy.feature.masterdata.impl.users.UserScreen
+import com.patrickzedler.grocy.feature.masterdata.impl.users.UserViewModel
 import com.patrickzedler.grocy.feature.settings.api.GrocySettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.StockSettingsRoute
@@ -79,6 +88,7 @@ import com.patrickzedler.grocy.feature.stock.api.StockEntriesRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalRoute
 import com.patrickzedler.grocy.feature.stock.api.StockJournalSummaryRoute
 import com.patrickzedler.grocy.feature.stock.api.bookingRoute
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -104,7 +114,9 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
     }
 
     entry<ProductsRoute>(
-        metadata = listPaneMetadata(ProductsRoute) { SelectHint(MasterDataCategory.PRODUCTS) },
+        metadata = listPaneMetadata(ProductsRoute) {
+            SelectHint(MasterDataCategory.PRODUCTS.icon)
+        },
     ) { route ->
         val isBesideDetail = showsDetailBesideList()
         val language = appLanguage()
@@ -244,7 +256,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
 
     entry<UserfieldsRoute>(
         metadata = listPaneMetadata(ObjectListKind.USERFIELDS) {
-            SelectHint(MasterDataCategory.USERFIELDS)
+            SelectHint(MasterDataCategory.USERFIELDS.icon)
         },
     ) { route ->
         ObjectListScreen(
@@ -287,7 +299,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
     )
     entry<UserobjectsRoute>(
         metadata = listPaneMetadata(USEROBJECTS_SCENE) {
-            SelectHint(MasterDataCategory.USERENTITIES)
+            SelectHint(MasterDataCategory.USERENTITIES.icon)
         },
     ) { route ->
         UserobjectsScreen(
@@ -319,6 +331,33 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
             onConfigureFieldsClick = {
                 openUserfields(MasterDataRepository.USERENTITY_PREFIX + route.entity)
             },
+        )
+    }
+    // Grocy's users page, which its settings menu opens, not the master data menu
+    objectListEntry<UsersRoute, UserRoute>(
+        kind = ObjectListKind.USERS,
+        detail = { UserRoute(it) },
+        detailId = UserRoute::id,
+        repository = repository,
+        navigator = navigator,
+        onPermissionsClick = { navigator.openDetail(UserPermissionsRoute(it)) },
+    )
+    entry<UserPermissionsRoute>(metadata = detailPaneMetadata(ObjectListKind.USERS)) { route ->
+        UserPermissionsScreen(
+            viewModel = viewModel { UserPermissionsViewModel(route.id, repository) },
+            menuItems = appMenuItems(),
+            hasBackButton = hasBackButton(),
+            onBackClick = navigator::goBack,
+            pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },
+        )
+    }
+    entry<UserRoute>(metadata = detailPaneMetadata(ObjectListKind.USERS)) { route ->
+        UserScreen(
+            viewModel = viewModel { UserViewModel(route.id, route.changePassword, repository) },
+            frame = formFrame(navigator, route, MasterDataRepository.USERS, repository) {
+                UserRoute(it)
+            },
+            onConfigureUserfieldsClick = openUserfields,
         )
     }
     entry<UserentityRoute>(metadata = detailPaneMetadata(ObjectListKind.USERENTITIES)) { route ->
@@ -376,8 +415,9 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
     noinline detailId: (D) -> Int?,
     repository: MasterDataRepository,
     navigator: Navigator,
+    noinline onPermissionsClick: (userId: Int) -> Unit = {},
 ) {
-    entry<L>(metadata = listPaneMetadata(kind) { SelectHint(kind.category) }) { route ->
+    entry<L>(metadata = listPaneMetadata(kind) { SelectHint(kind.icon) }) { route ->
         ObjectListScreen(
             menuItems = appMenuItems(),
             viewModel = viewModel { ObjectListViewModel(kind, repository) },
@@ -390,6 +430,7 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
             onConfigureUserfieldsClick = { navigator.navigate(UserfieldsRoute(it)) },
             onShowUserobjectsClick = { navigator.navigate(UserobjectsRoute(it)) },
             onActionDone = listActionDone(navigator, detail) { (it as? D)?.let(detailId) },
+            onPermissionsClick = onPermissionsClick,
         )
     }
 }
@@ -441,9 +482,9 @@ private const val USEROBJECTS_SCENE = "userobjects"
 
 /** The detail pane beside a list until an item is chosen. */
 @Composable
-private fun SelectHint(category: MasterDataCategory) {
+private fun SelectHint(icon: DrawableResource) {
     DetailPlaceholder(
-        icon = painterResource(category.icon),
+        icon = painterResource(icon),
         text = stringResource(Res.string.objects_select_hint),
     )
 }

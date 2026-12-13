@@ -16,6 +16,8 @@ import com.patrickzedler.grocy.core.navigation.showsDetailBesideList
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_settings
 import com.patrickzedler.grocy.core.resources.settings_select_hint
+import com.patrickzedler.grocy.feature.masterdata.api.UserRoute
+import com.patrickzedler.grocy.feature.masterdata.api.UsersRoute
 import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.BehaviorSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.CertificateSettingsRoute
@@ -150,7 +152,10 @@ fun EntryProviderScope<NavKey>.settingsEntries(
     entry<GrocySettingsRoute>(metadata = detailPaneMetadata(SettingsRoute)) {
         GrocySettingsScreen(
             viewModel = viewModel {
-                GrocySettingsViewModel(dependencies.serverRepository.serverConfig)
+                GrocySettingsViewModel(
+                    serverConfig = dependencies.serverRepository.serverConfig,
+                    repository = dependencies.masterDataRepository,
+                )
             },
             menuViewModel = settingsMenuViewModel(dependencies),
             menuActions = menuActions,
@@ -161,6 +166,10 @@ fun EntryProviderScope<NavKey>.settingsEntries(
                 },
                 onPageClick = { navigator.navigate(GrocySettingsPageRoute(it)) },
                 onUserSettingsClick = { navigator.navigate(UserSettingsRoute) },
+                onManageUsersClick = { navigator.navigate(UsersRoute) },
+                onChangePasswordClick = {
+                    navigator.navigate(UserRoute(it, changePassword = true))
+                },
             ),
             onBackClick = navigator::goBack,
             pane = ScreenPane.Detail.takeIf { showsDetailBesideList() },

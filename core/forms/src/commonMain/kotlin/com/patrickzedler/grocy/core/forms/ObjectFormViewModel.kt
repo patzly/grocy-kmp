@@ -32,6 +32,9 @@ enum class ObjectField {
     PRODUCT,
     AMOUNT,
     NOTE,
+    USERNAME,
+    PASSWORD,
+    PASSWORD_CONFIRM,
 }
 
 /** The editable state of a form, which turns into its typed [values]. */

@@ -190,6 +190,7 @@ class ObjectActionsViewModel(
             repository.userentities.first().find { it.id == id }?.name
         MasterDataRepository.USERFIELDS ->
             repository.allUserfields.first().find { it.id == id }?.name
+        MasterDataRepository.USERS -> repository.users.first().find { it.id == id }?.username
         // Grocy asks about barcodes and conversions without naming them
         else -> null
     }

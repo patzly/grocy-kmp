@@ -16,6 +16,9 @@ internal enum class ObjectColumn {
     CAPTION,
     TYPE,
     SORT_NUMBER,
+    USERNAME,
+    FIRST_NAME,
+    LAST_NAME,
 }
 
 /** A row of one of Grocy's tables: its column values as the table shows them. */
@@ -29,6 +32,8 @@ internal data class ObjectRow(
     val numbers: Map<ObjectColumn, Double> = emptyMap(),
     /** The userfield entity of a userfield, for the entity filter. */
     val entity: String? = null,
+    /** False for the logged in user, whom Grocy does not let delete themselves. */
+    val deletable: Boolean = true,
 )
 
 /** The filters of Grocy's master data lists; the defaults show every active object. */

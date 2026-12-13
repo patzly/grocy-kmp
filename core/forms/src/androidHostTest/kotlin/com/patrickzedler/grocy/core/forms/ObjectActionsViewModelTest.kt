@@ -53,6 +53,16 @@ class ObjectActionsViewModelTest {
     }
 
     @Test
+    fun deleteOfAUserAsksWithItsUsername() = runTest(dispatcher) {
+        val viewModel = viewModel(MasterDataRepository.USERS)
+
+        viewModel.request(ObjectAction.DELETE, 2)
+        advanceUntilIdle()
+
+        assertEquals(ObjectActionDialog.Delete(2, "bob"), viewModel.dialog)
+    }
+
+    @Test
     fun confirmedDeleteRemovesTheObject() = runTest(dispatcher) {
         val viewModel = viewModel(MasterDataRepository.LOCATIONS)
 

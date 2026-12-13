@@ -558,7 +558,8 @@ class GrocyApi(
             // Grocy's edit takes no null names
             put("first_name", user.firstName.orEmpty())
             put("last_name", user.lastName.orEmpty())
-            if (password != null) put("password", password)
+            // Grocy reads the key always; null keeps the password
+            put("password", password)
             put("picture_file_name", user.pictureFileName)
         }
         if (user.id != NEW_OBJECT_ID) {

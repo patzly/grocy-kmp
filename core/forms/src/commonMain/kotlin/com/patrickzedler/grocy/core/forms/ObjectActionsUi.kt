@@ -64,6 +64,7 @@ import com.patrickzedler.grocy.core.resources.objects_delete_store
 import com.patrickzedler.grocy.core.resources.objects_delete_task
 import com.patrickzedler.grocy.core.resources.objects_delete_task_category
 import com.patrickzedler.grocy.core.resources.objects_delete_userentity
+import com.patrickzedler.grocy.core.resources.objects_delete_user
 import com.patrickzedler.grocy.core.resources.objects_delete_userfield
 import com.patrickzedler.grocy.core.resources.objects_delete_userobject
 import com.patrickzedler.grocy.core.resources.objects_merge_failed
@@ -174,6 +175,7 @@ private fun deleteQuestionOf(entity: String): StringResource = when (entity) {
     MasterDataRepository.USEROBJECTS -> Res.string.objects_delete_userobject
     MasterDataRepository.PRODUCT_BARCODES -> Res.string.objects_delete_barcode
     MasterDataRepository.QU_CONVERSIONS -> Res.string.objects_delete_conversion
+    MasterDataRepository.USERS -> Res.string.objects_delete_user
     else -> Res.string.objects_delete_userfield
 }
 

@@ -120,6 +120,24 @@ data class UserobjectRoute(val entity: String, val id: Int? = null) : DetailRout
 @SerialName("masterdata/userentity")
 data class UserentityRoute(val id: Int? = null) : DetailRoute
 
+/** Grocy's users page, opened from the settings. */
+@Serializable
+@SerialName("users")
+data object UsersRoute : Route
+
+/**
+ * Edits user [id], or creates one without; [changePassword] turns on its "Change password"
+ * like Grocy's `changepw` of the user menu.
+ */
+@Serializable
+@SerialName("user")
+data class UserRoute(val id: Int? = null, val changePassword: Boolean = false) : DetailRoute
+
+/** Grocy's permissions page of user [id]. */
+@Serializable
+@SerialName("user/permissions")
+data class UserPermissionsRoute(val id: Int) : DetailRoute
+
 val masterDataRouteSerializers = SerializersModule {
     polymorphic(NavKey::class) {
         subclass(MasterDataRoute::class, MasterDataRoute.serializer())
@@ -145,5 +163,8 @@ val masterDataRouteSerializers = SerializersModule {
         subclass(UserentityRoute::class, UserentityRoute.serializer())
         subclass(UserobjectsRoute::class, UserobjectsRoute.serializer())
         subclass(UserobjectRoute::class, UserobjectRoute.serializer())
+        subclass(UsersRoute::class, UsersRoute.serializer())
+        subclass(UserRoute::class, UserRoute.serializer())
+        subclass(UserPermissionsRoute::class, UserPermissionsRoute.serializer())
     }
 }

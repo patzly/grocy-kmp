@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.data.tasks
 
 import androidx.room3.withWriteTransaction
+import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
@@ -214,6 +215,6 @@ class TasksRepository(
 
     private companion object {
         const val TASKS = "tasks"
-        const val CURRENT_USER = "current_user_id"
+        const val CURRENT_USER = MasterDataRepository.CURRENT_USER_ID
     }
 }

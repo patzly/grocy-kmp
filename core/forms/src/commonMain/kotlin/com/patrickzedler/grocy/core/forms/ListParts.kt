@@ -254,8 +254,9 @@ private fun SearchField(
     }
 }
 
+/** A message in a container of its own, e.g. why a page has nothing to show, with a button. */
 @Composable
-internal fun MessageItem(
+fun MessageItem(
     text: String,
     actionText: String? = null,
     onActionClick: () -> Unit = {},
