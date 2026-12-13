@@ -33,7 +33,8 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
   The app bar has Grocy's "Download file", "Expand to fullscreen" while beside the list, and the
   form. On Android the download button also drags the file into another app, e.g. a mail beside the
   app (`fileDragSource`: right away with a mouse, after a long press on touch); the document keeps
-  its own gestures for scrolling and zooming. Its menu prints a shown PDF as it is ("Print",
+  its own gestures for scrolling and zooming; on a foldable in book posture whose fold divides
+  it, two pages lie side by side like a book, each in its half (`pagePairs`). Its menu prints a shown PDF as it is ("Print",
   `rememberDocumentPrinter().printPdf`) and has "Open with" (`rememberFileOpener`): on Android any
   file of the tab, PDF or not, in the app the user picks from the system's chooser, beside the app
   while it shares the screen; in browsers only a PDF, in a new tab.

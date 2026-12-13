@@ -37,8 +37,9 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
 - Items: a row has the name, the shown fields as chips that wrap (servings, "Due score: 11",
   the requirements) and at its end the picture as thumbnail before the menu, both centered to
   each other at the top of higher rows; a gallery card (as many per row as `galleryColumns` fits
-  into the list's 640.dp, cards at least 156.dp: two on every upright phone, 8.dp apart in both
-  directions; `extraLarge` corners) has the picture across its top with 8.dp padding (half the text's) and
+  into the window's width, cards between 156.dp and 240.dp: two on every upright phone, more
+  columns in wider windows, whose rows leave the list's 640.dp like the meal plan's grid; 8.dp
+  apart in both directions; `extraLarge` corners) has the picture across its top with 8.dp padding (half the text's) and
   concentric corners (24 - 8 = 16.dp), the name below (body large emphasized, 16.dp from the
   picture, or the card's edge without one, and from the chips; chips wider than the card
   shorten their text with "…", 16.dp below them) with the menu at its end, centered on its first
@@ -70,7 +71,9 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   (`htmlToPlainText`, no markup of the server); picture, stock and buttons stay on the screen like
   in Grocy. `rememberDocumentPrinter().printHtml` hands it to the system's print dialog.
 - Card (`RecipeScreen`, `RecipeViewModel`): "Recipe" as title, the picture right below the app
-  bar, as wide as the content and fully rounded (`CircleShape`, 2:1); then the recipe's name
+  bar, as wide as the content and fully rounded (`CircleShape`, 2:1), a tap shows it whole in
+  the `PictureViewerDialog` (`RecipesRepository.largePicture`, the window's width online, the
+  stored picture offline); then the recipe's name
   (headline small, a heading) with the requirements as status chips like the list's, Grocy's
   "Desired servings" (a number field with stepper, filled before the card shows so its label
   never jumps, saved once typing pauses like Grocy's field, the server scales the ingredients

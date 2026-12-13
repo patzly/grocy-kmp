@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Tittel</string>
   <string name="product_userfield_link">Link</string>
   <string name="product_userfield_file">Filer kan legges til i Grocys nettgrensesnitt</string>
+  <string name="userfield_choose_file">Velg fil</string>
   <string name="product_barcodes">Strekkoder</string>
   <string name="product_qu_conversions">Produktspesifikke forpakningskonverteringer</string>
   <string name="product_picture">Bilde</string>
@@ -873,6 +874,7 @@
   <string name="action_open_in_new_window">Åpne i nytt vindu</string>
   <string name="drop_picture_here">Slipp for å angi bildet</string>
   <string name="drop_manual_here">Slipp PDF-en her</string>
+  <string name="drop_file_here">Slipp filen her</string>
   <string name="drop_backup_here">Slipp sikkerhetskopien her for å gjenopprette den</string>
   <string name="drop_only_one">Bare én fil kan slippes her</string>
   <string name="drop_unreadable">Kunne ikke lese filen</string>
@@ -961,6 +963,10 @@
   <string name="shortcuts_title">Hurtigtaster</string>
   <string name="shortcuts_group_general">Generelt</string>
   <string name="shortcut_next_pane">Bytt mellom liste og detaljer</string>
+  <string name="zoom_in">Zoom inn</string>
+  <string name="zoom_out">Zoom ut</string>
+  <string name="zoom_reset">Tilbakestill zoom</string>
+  <string name="picture_show">Vis bilde</string>
   <string name="action_continue">Fortsett</string>
   <string name="action_not_now">Ikke nå</string>
   <string name="local_network_title">Vil du tillate tilgang til lokalt nettverk?</string>

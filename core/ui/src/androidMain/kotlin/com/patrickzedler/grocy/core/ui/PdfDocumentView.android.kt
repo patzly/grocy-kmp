@@ -8,50 +8,42 @@ import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.calculatePan
-import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isCtrlPressed
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.PointerType
-import androidx.compose.ui.input.pointer.isCtrlPressed
-import androidx.compose.ui.input.pointer.isPrimaryPressed
-import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSize
+import com.patrickzedler.grocy.core.design.component.currentWindowFold
+import com.patrickzedler.grocy.core.design.component.hingeSplit
+import com.patrickzedler.grocy.core.design.component.rememberZoomState
+import com.patrickzedler.grocy.core.design.component.zoomable
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.pdf_page
 import java.io.File
@@ -79,80 +71,26 @@ actual fun PdfDocumentView(
         awaitDispose { opened?.close() }
     }
     val pages = document ?: return
-    val zoom = rememberSaveable(saver = PdfZoomState.Saver) { PdfZoomState() }
-    var viewSize by remember { mutableStateOf(Size.Zero) }
+    val zoom = rememberZoomState()
+    val fold = currentWindowFold()
+    var left by remember { mutableFloatStateOf(0f) }
 
     BoxWithConstraints(
         modifier = modifier
-            // Two fingers zoom and move; one is left to the list, which scrolls the pages
-            // A new window size keeps the zoomed pages in it
-            .onSizeChanged {
-                viewSize = it.toSize()
-                zoom.coerceOffset(viewSize)
-            }
-            // A mouse zooms with Ctrl and the wheel and, zoomed in, moves the pages by dragging,
-            // before the list scrolls or drags them
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        val change = event.changes.firstOrNull() ?: continue
-                        when {
-                            event.type == PointerEventType.Scroll &&
-                                event.keyboardModifiers.isCtrlPressed -> {
-                                zoom.wheel(change.scrollDelta.y, size.toSize())
-                                change.consume()
-                            }
-                            event.type == PointerEventType.Move &&
-                                change.type == PointerType.Mouse &&
-                                event.buttons.isPrimaryPressed &&
-                                zoom.zoom > 1f -> {
-                                zoom.transform(
-                                    factor = 1f,
-                                    pan = change.position - change.previousPosition,
-                                    size = size.toSize(),
-                                )
-                                change.consume()
-                            }
-                        }
-                    }
-                }
-            }
-            .pointerHoverIcon(if (zoom.zoom > 1f) GrabIcon else PointerIcon.Default)
-            // Ctrl+Plus, Ctrl+Minus and Ctrl+0 like a browser, once Tab reached the pages
-            .onKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed) {
-                    return@onKeyEvent false
-                }
-                when (event.key) {
-                    Key.Plus, Key.Equals, Key.NumPadAdd -> zoom.step(zoomIn = true, viewSize)
-                    Key.Minus, Key.NumPadSubtract -> zoom.step(zoomIn = false, viewSize)
-                    Key.Zero, Key.NumPad0 -> zoom.reset()
-                    else -> return@onKeyEvent false
-                }
-                true
-            }
-            .focusable()
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
-                    do {
-                        val event = awaitPointerEvent()
-                        if (event.changes.count { it.pressed } >= 2) {
-                            zoom.transform(
-                                factor = event.calculateZoom(),
-                                pan = event.calculatePan(),
-                                size = size.toSize(),
-                            )
-                            event.changes.forEach { it.consume() }
-                        }
-                    } while (event.changes.any { it.pressed })
-                }
-            },
+            .onGloballyPositioned { left = it.positionInWindow().x }
+            // Two fingers, Ctrl and the wheel or the keys zoom; one finger scrolls the pages
+            .zoomable(zoom)
+            .focusable(),
     ) {
-        val width = with(LocalDensity.current) { maxWidth.roundToPx() }
+        val density = LocalDensity.current
+        val width = with(density) { maxWidth.roundToPx() }
+        val gap = with(density) { PageGap.toPx() }
+        // A fold through the pages in book posture: two pages, each in its half
+        val halves = fold.verticalHinge?.let {
+            hingeSplit(left, width.toFloat(), it.left, it.right, gap)
+        }
         LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(PageGap),
             modifier = Modifier.graphicsLayer {
                 scaleX = zoom.zoom
                 scaleY = zoom.zoom
@@ -160,27 +98,29 @@ actual fun PdfDocumentView(
                 translationY = zoom.offset.y
             },
         ) {
-            items(pages.count) { index ->
-                val page by produceState<ImageBitmap?>(null, pages, index, width) {
-                    value = pages.render(index, width)
+            if (halves == null) {
+                items(pages.count) { index ->
+                    PdfPage(pages, index, width, Modifier.fillMaxWidth())
                 }
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(pages.aspectRatio(index))
-                        .background(Color.White),
-                ) {
-                    page?.let {
-                        Image(
-                            bitmap = it,
-                            contentDescription = stringResource(
-                                Res.string.pdf_page,
-                                index + 1,
-                                pages.count,
-                            ),
-                            contentScale = ContentScale.FillWidth,
+            } else {
+                val (start, end) = halves
+                items(pagePairs(pages.count)) { (first, second) ->
+                    // Pages of a document read from the left like a printed book
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top,
                             modifier = Modifier.fillMaxWidth(),
-                        )
+                        ) {
+                            val startWidth = with(density) { start.toDp() }
+                            val endWidth = with(density) { end.toDp() }
+                            PdfPage(pages, first, start.toInt(), Modifier.width(startWidth))
+                            if (second != null) {
+                                PdfPage(pages, second, end.toInt(), Modifier.width(endWidth))
+                            } else {
+                                Spacer(Modifier.width(endWidth))
+                            }
+                        }
                     }
                 }
             }
@@ -188,8 +128,29 @@ actual fun PdfDocumentView(
     }
 }
 
-// Android's open hand over pages that can be moved
-private val GrabIcon = PointerIcon(android.view.PointerIcon.TYPE_GRAB)
+/** Page [index] of [pages] rendered [width] pixels wide on white, its number for readers. */
+@Composable
+private fun PdfPage(pages: PdfPages, index: Int, width: Int, modifier: Modifier) {
+    val page by produceState<ImageBitmap?>(null, pages, index, width) {
+        value = pages.render(index, width)
+    }
+    Box(
+        modifier
+            .aspectRatio(pages.aspectRatio(index))
+            .background(Color.White),
+    ) {
+        page?.let {
+            Image(
+                bitmap = it,
+                contentDescription = stringResource(Res.string.pdf_page, index + 1, pages.count),
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+private val PageGap = 8.dp
 
 /** An open PDF; the renderer only takes one page at a time. */
 private class PdfPages private constructor(

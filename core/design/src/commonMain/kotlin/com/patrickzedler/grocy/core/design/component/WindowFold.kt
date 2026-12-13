@@ -49,7 +49,7 @@ internal fun windowFoldOf(posture: Posture): WindowFold {
  * from [hingeStart] to [hingeEnd] (the same axis and coordinates), [spacing] apart from it
  * beside the hinge; null when the hinge does not divide the area into two usable parts.
  */
-internal fun hingeSplit(
+fun hingeSplit(
     start: Float,
     length: Float,
     hingeStart: Float,

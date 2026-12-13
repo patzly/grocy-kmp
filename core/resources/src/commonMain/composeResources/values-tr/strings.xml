@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Başlık</string>
   <string name="product_userfield_link">Bağlantı</string>
   <string name="product_userfield_file">Dosyalar Grocy web arayüzünde eklenebilir</string>
+  <string name="userfield_choose_file">Dosya seç</string>
   <string name="product_barcodes">Barkod</string>
   <string name="product_qu_conversions">Ürüne özel QU dönüşümleri</string>
   <string name="product_picture">Resim</string>
@@ -872,6 +873,7 @@
   <string name="action_open_in_new_window">Yeni pencerede aç</string>
   <string name="drop_picture_here">Resmi ayarlamak için bırakın</string>
   <string name="drop_manual_here">PDF’yi buraya bırakın</string>
+  <string name="drop_file_here">Dosyayı buraya bırakın</string>
   <string name="drop_backup_here">Geri yüklemek için yedeği buraya bırakın</string>
   <string name="drop_only_one">Buraya yalnızca bir dosya bırakılabilir</string>
   <string name="drop_unreadable">Dosya okunamadı</string>
@@ -960,6 +962,10 @@
   <string name="shortcuts_title">Klavye kısayolları</string>
   <string name="shortcuts_group_general">Genel</string>
   <string name="shortcut_next_pane">Liste ile ayrıntılar arasında geçiş yap</string>
+  <string name="zoom_in">Yakınlaştır</string>
+  <string name="zoom_out">Uzaklaştır</string>
+  <string name="zoom_reset">Yakınlaştırmayı sıfırla</string>
+  <string name="picture_show">Resmi göster</string>
   <string name="action_continue">Devam</string>
   <string name="action_not_now">Şimdi değil</string>
   <string name="local_network_title">Yerel ağa erişime izin verilsin mi?</string>

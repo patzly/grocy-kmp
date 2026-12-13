@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.paneTitle
@@ -53,6 +54,26 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.dialog_pane_title
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * How far below the top of the dialog's area its content starts: below a tabletop posture's
+ * [hingeBottom] (window coordinates), [spacing] apart, where the area starts at [windowTop] and
+ * is [height] high; 0 without a hinge or where less than [minHeight] would be left below it.
+ */
+internal fun tabletopDialogTop(
+    hingeBottom: Float?,
+    windowTop: Float,
+    height: Float,
+    spacing: Float,
+    minHeight: Float,
+): Float {
+    if (hingeBottom == null) return 0f
+    val top = (hingeBottom + spacing - windowTop).coerceAtLeast(0f)
+    return if (height - top >= minHeight) top else 0f
+}
+
+// What a dialog needs at least below the fold: its title, a line and its buttons
+private val TabletopDialogMinHeight = 240.dp
+
 @Composable
 fun ScrollableAlertDialog(
     onDismissRequest: () -> Unit,
@@ -63,6 +84,8 @@ fun ScrollableAlertDialog(
     properties: DialogProperties = scrollableAlertDialogProperties(),
     content: @Composable () -> Unit,
 ) {
+    // Read in the window's composition, a dialog's own window knows no posture
+    val hinge = currentWindowFold().horizontalHinge
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         val layoutDirection = LocalLayoutDirection.current
         val safePadding = WindowInsets.safeDrawing.asPaddingValues()
@@ -87,7 +110,27 @@ fun ScrollableAlertDialog(
                         .union(WindowInsets.keyboard)
                         .only(WindowInsetsSides.Vertical),
                 )
-                .padding(horizontal = horizontalPadding, vertical = verticalBasePadding),
+                .padding(horizontal = horizontalPadding, vertical = verticalBasePadding)
+                // On a foldable in tabletop posture the dialog lies in the lower half, where
+                // the user's hands are, never on the fold
+                .layout { measurable, constraints ->
+                    val windowTop = safePadding.calculateTopPadding().roundToPx() +
+                        verticalBasePadding.roundToPx()
+                    val top = tabletopDialogTop(
+                        hingeBottom = hinge?.bottom,
+                        windowTop = windowTop.toFloat(),
+                        height = constraints.maxHeight.toFloat(),
+                        spacing = verticalBasePadding.toPx(),
+                        minHeight = TabletopDialogMinHeight.toPx(),
+                    ).toInt()
+                    val placeable = measurable.measure(
+                        constraints.copy(
+                            minHeight = (constraints.minHeight - top).coerceAtLeast(0),
+                            maxHeight = constraints.maxHeight - top,
+                        ),
+                    )
+                    layout(placeable.width, placeable.height + top) { placeable.place(0, top) }
+                },
             contentAlignment = Alignment.Center,
         ) {
             Box(

@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Τίτλος</string>
   <string name="product_userfield_link">Σύνδεση</string>
   <string name="product_userfield_file">Μπορείτε να προσθέσετε αρχεία στο web περιβάλλον του Grocy</string>
+  <string name="userfield_choose_file">Επιλογή αρχείου</string>
   <string name="product_barcodes">Barcodes</string>
   <string name="product_qu_conversions">Μετατροπές QU ειδικά για το προϊόν</string>
   <string name="product_picture">Εικόνα</string>
@@ -873,6 +874,7 @@
   <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
   <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
   <string name="drop_manual_here">Αφήστε το PDF εδώ</string>
+  <string name="drop_file_here">Αφήστε το αρχείο εδώ</string>
   <string name="drop_backup_here">Αφήστε το αντίγραφο ασφαλείας εδώ για επαναφορά</string>
   <string name="drop_only_one">Εδώ μπορείτε να αφήσετε μόνο ένα αρχείο</string>
   <string name="drop_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
@@ -961,6 +963,10 @@
   <string name="shortcuts_title">Συντομεύσεις πληκτρολογίου</string>
   <string name="shortcuts_group_general">Γενικά</string>
   <string name="shortcut_next_pane">Εναλλαγή μεταξύ λίστας και λεπτομερειών</string>
+  <string name="zoom_in">Μεγέθυνση</string>
+  <string name="zoom_out">Σμίκρυνση</string>
+  <string name="zoom_reset">Επαναφορά ζουμ</string>
+  <string name="picture_show">Εμφάνιση εικόνας</string>
   <string name="action_continue">Συνέχεια</string>
   <string name="action_not_now">Όχι τώρα</string>
   <string name="local_network_title">Να επιτραπεί η πρόσβαση στο τοπικό δίκτυο;</string>

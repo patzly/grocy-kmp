@@ -27,10 +27,14 @@ import androidx.compose.ui.input.key.type
 data class KeyChord(val key: Key, val ctrl: Boolean = false, val shift: Boolean = false)
 
 /**
- * The app's keyboard shortcuts for frequent actions. Letters without Ctrl only reach the app
+ * The app's keyboard shortcuts for frequent actions, [chords] as the list of shortcuts shows
+ * them, [otherChords] the same keys on other keyboards. Letters without Ctrl only reach the app
  * outside of text fields, which take typed letters themselves.
  */
-enum class ShortcutAction(val chords: List<KeyChord>) {
+enum class ShortcutAction(
+    val chords: List<KeyChord>,
+    val otherChords: List<KeyChord> = emptyList(),
+) {
     Search(listOf(KeyChord(Key.F, ctrl = true))),
     New(listOf(KeyChord(Key.N, ctrl = true))),
     Save(listOf(KeyChord(Key.S, ctrl = true))),
@@ -42,6 +46,22 @@ enum class ShortcutAction(val chords: List<KeyChord>) {
     Next(listOf(KeyChord(Key.J))),
     Today(listOf(KeyChord(Key.T))),
     Shortcuts(listOf(KeyChord(Key.Slash, ctrl = true))),
+
+    // A browser's zoom; plus is Shift and equals on US keyboards, its own key on others
+    ZoomIn(
+        listOf(KeyChord(Key.Plus, ctrl = true)),
+        listOf(
+            KeyChord(Key.Equals, ctrl = true),
+            KeyChord(Key.Equals, ctrl = true, shift = true),
+            KeyChord(Key.Plus, ctrl = true, shift = true),
+            KeyChord(Key.NumPadAdd, ctrl = true),
+        ),
+    ),
+    ZoomOut(
+        listOf(KeyChord(Key.Minus, ctrl = true)),
+        listOf(KeyChord(Key.NumPadSubtract, ctrl = true)),
+    ),
+    ZoomReset(listOf(KeyChord(Key.Zero, ctrl = true)), listOf(KeyChord(Key.NumPad0, ctrl = true))),
 }
 
 /** The action of a pressed key, null for keys that are no shortcut (Alt never is one). */
@@ -54,7 +74,7 @@ fun shortcutActionOf(
 ): ShortcutAction? {
     if (alt) return null
     val chord = KeyChord(key, ctrl = ctrl || meta, shift = shift)
-    return ShortcutAction.entries.firstOrNull { chord in it.chords }
+    return ShortcutAction.entries.firstOrNull { chord in it.chords || chord in it.otherChords }
 }
 
 /** The action of a pressed key's [KeyEvent], null for releases and other keys. */
@@ -226,6 +246,9 @@ internal fun keyName(key: Key): String = when (key) {
     Key.Slash -> "/"
     Key.F5 -> "F5"
     Key.F6 -> "F6"
+    Key.Plus -> "+"
+    Key.Minus -> "-"
+    Key.Zero -> "0"
     else -> letterKeys.entries.firstOrNull { it.value == key }?.key?.toString() ?: "?"
 }
 
@@ -249,6 +272,12 @@ fun keyOfBrowserCode(code: String): Key? = when (code) {
     "F5" -> Key.F5
     "F6" -> Key.F6
     "Escape" -> Key.Escape
+    "Equal" -> Key.Equals
+    "Minus" -> Key.Minus
+    "Digit0" -> Key.Zero
+    "NumpadAdd" -> Key.NumPadAdd
+    "NumpadSubtract" -> Key.NumPadSubtract
+    "Numpad0" -> Key.NumPad0
     else -> if (code.startsWith("Key")) {
         code.removePrefix("Key").singleOrNull()?.let(letterKeys::get)
     } else {

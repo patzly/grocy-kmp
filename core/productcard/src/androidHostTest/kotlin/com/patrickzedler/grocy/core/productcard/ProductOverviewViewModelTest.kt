@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.productcard
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
+import io.ktor.http.HttpMethod
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -170,7 +171,20 @@ class ProductOverviewViewModelTest {
         environment.repository.productThumbnail("x1bread.jpg")
         environment.server.unreachable = true
 
-        assertEquals("jpeg", viewModel.picture("x1bread.jpg")?.decodeToString())
-        assertNull(viewModel.picture("unknown.jpg"))
+        assertEquals("jpeg", viewModel.picture("x1bread.jpg", 2400)?.decodeToString())
+        assertNull(viewModel.picture("unknown.jpg", 2400))
+    }
+
+    @Test
+    fun theViewersPictureIsAskedForAtItsWidth() = runTest(dispatcher) {
+        val path = "/api/files/productpictures/eDFicmVhZC5qcGc="
+        environment.server.respond(path, body = "large")
+        val viewModel = viewModel(productId = 2)
+
+        val picture = viewModel.picture("x1bread.jpg", maxWidth = 2400)
+
+        val request = environment.server.requestsTo(path, HttpMethod.Get).single()
+        assertEquals("large", picture?.decodeToString())
+        assertEquals("2400", request.url.parameters["best_fit_width"])
     }
 }

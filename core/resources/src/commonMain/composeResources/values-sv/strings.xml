@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Titel</string>
   <string name="product_userfield_link">Länk</string>
   <string name="product_userfield_file">Filer kan läggas till i Grocys webbgränssnitt</string>
+  <string name="userfield_choose_file">Välj fil</string>
   <string name="product_barcodes">Streckkoder</string>
   <string name="product_qu_conversions">Produktspecifika omvandlingar mellan mängdenheter</string>
   <string name="product_picture">Bild</string>
@@ -872,6 +873,7 @@
   <string name="action_open_in_new_window">Öppna i nytt fönster</string>
   <string name="drop_picture_here">Släpp för att ange bilden</string>
   <string name="drop_manual_here">Släpp PDF-filen här</string>
+  <string name="drop_file_here">Släpp filen här</string>
   <string name="drop_backup_here">Släpp säkerhetskopian här för att återställa den</string>
   <string name="drop_only_one">Bara en fil kan släppas här</string>
   <string name="drop_unreadable">Det gick inte att läsa filen</string>
@@ -960,6 +962,10 @@
   <string name="shortcuts_title">Kortkommandon</string>
   <string name="shortcuts_group_general">Allmänt</string>
   <string name="shortcut_next_pane">Växla mellan lista och detaljer</string>
+  <string name="zoom_in">Zooma in</string>
+  <string name="zoom_out">Zooma ut</string>
+  <string name="zoom_reset">Återställ zoom</string>
+  <string name="picture_show">Visa bild</string>
   <string name="action_continue">Fortsätt</string>
   <string name="action_not_now">Inte nu</string>
   <string name="local_network_title">Vill du tillåta åtkomst till lokalt nätverk?</string>

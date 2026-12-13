@@ -27,6 +27,36 @@ class KeyboardShortcutsTest {
     ) = ShortcutRegistration(action, label, pane, onAction)
 
     @Test
+    fun zoomTakesTheBrowsersKeysOfEveryKeyboard() {
+        listOf(
+            action(Key.Plus, ctrl = true),
+            action(Key.Equals, ctrl = true),
+            action(Key.Equals, ctrl = true, shift = true),
+            action(Key.NumPadAdd, meta = true),
+        ).forEach { assertEquals(ShortcutAction.ZoomIn, it) }
+        assertEquals(ShortcutAction.ZoomOut, action(Key.Minus, ctrl = true))
+        assertEquals(ShortcutAction.ZoomOut, action(Key.NumPadSubtract, ctrl = true))
+        assertEquals(ShortcutAction.ZoomReset, action(Key.Zero, ctrl = true))
+        assertEquals(ShortcutAction.ZoomReset, action(Key.NumPad0, ctrl = true))
+        assertNull(action(Key.Minus))
+    }
+
+    @Test
+    fun theListOfShortcutsShowsZoomWithItsPlusKeyOnly() {
+        assertEquals(listOf("Ctrl + +"), ShortcutAction.ZoomIn.chords.map { chordText(it) })
+        assertEquals(listOf("Ctrl + -"), ShortcutAction.ZoomOut.chords.map { chordText(it) })
+        assertEquals(listOf("Ctrl + 0"), ShortcutAction.ZoomReset.chords.map { chordText(it) })
+    }
+
+    @Test
+    fun browsersZoomKeysAreShortcuts() {
+        assertEquals(Key.Equals, keyOfBrowserCode("Equal"))
+        assertEquals(Key.Minus, keyOfBrowserCode("Minus"))
+        assertEquals(Key.Zero, keyOfBrowserCode("Digit0"))
+        assertEquals(Key.NumPadAdd, keyOfBrowserCode("NumpadAdd"))
+    }
+
+    @Test
     fun everyActionHasItsKeys() {
         assertEquals(ShortcutAction.Search, action(Key.F, ctrl = true))
         assertEquals(ShortcutAction.New, action(Key.N, ctrl = true))

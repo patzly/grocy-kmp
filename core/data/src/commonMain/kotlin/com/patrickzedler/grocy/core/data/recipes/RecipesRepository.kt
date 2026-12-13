@@ -278,6 +278,18 @@ class RecipesRepository(
         return bytes
     }
 
+    /**
+     * The recipe picture [fileName] at [maxWidth] pixels for a picture viewer, not stored; where
+     * it cannot be downloaded, e.g. offline, the stored one of [PICTURE_WIDTH] pixels.
+     *
+     * @throws GrocyApiException when it is neither downloadable nor stored.
+     */
+    suspend fun largePicture(fileName: String, maxWidth: Int): ByteArray = try {
+        api.recipePicture(requireConnection(), fileName, maxWidth)
+    } catch (e: GrocyApiException) {
+        dao.picture(fileName) ?: throw e
+    }
+
     /** Downloads the pictures of recipes not stored yet, so they show offline later. */
     suspend fun downloadMissingPictures() {
         dao.missingPictures().forEach { picture(it) }

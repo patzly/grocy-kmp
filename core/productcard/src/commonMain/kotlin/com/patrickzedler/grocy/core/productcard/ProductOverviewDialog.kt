@@ -4,6 +4,7 @@ package com.patrickzedler.grocy.core.productcard
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,6 +68,7 @@ import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
+import com.patrickzedler.grocy.core.forms.PictureViewerDialog
 import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.text.durationOf
 import com.patrickzedler.grocy.core.model.text.formatCurrency
@@ -97,6 +100,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_no_photography
 import com.patrickzedler.grocy.core.resources.ic_rounded_payments
 import com.patrickzedler.grocy.core.resources.ic_rounded_sell
 import com.patrickzedler.grocy.core.resources.ic_rounded_shopping_cart
+import com.patrickzedler.grocy.core.resources.picture_show
 import com.patrickzedler.grocy.core.resources.product_description
 import com.patrickzedler.grocy.core.resources.product_edit
 import com.patrickzedler.grocy.core.resources.product_location
@@ -127,6 +131,7 @@ import com.patrickzedler.grocy.core.resources.product_picture_load_failed
 import com.patrickzedler.grocy.core.resources.product_stock_entries
 import com.patrickzedler.grocy.core.resources.product_stock_journal
 import com.patrickzedler.grocy.core.resources.product_stock_journal_summary
+import com.patrickzedler.grocy.core.ui.fileDragSource
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.painterResource
@@ -171,7 +176,7 @@ private fun ProductOverviewContent(
     name: String,
     state: ProductOverviewUiState?,
     refresh: RefreshState,
-    loadPicture: suspend (fileName: String) -> ByteArray?,
+    loadPicture: suspend (fileName: String, maxWidth: Int) -> ByteArray?,
     onRetryClick: () -> Unit,
     actions: ProductActions,
     onCloseClick: () -> Unit,
@@ -236,7 +241,9 @@ private fun ProductOverviewContent(
 
                 else -> refresh.error?.let { ErrorItem(error = it, onRetryClick = onRetryClick) }
             }
-            state.pictureFileName?.let { PictureItem(fileName = it, load = loadPicture) }
+            state.pictureFileName?.let {
+                PictureItem(fileName = it, description = state.name ?: name, load = loadPicture)
+            }
             if (state.showPrices && details != null) {
                 PriceHistoryGroup(state, details.priceHistory)
             }
@@ -678,37 +685,61 @@ private fun ErrorItem(error: RefreshError, onRetryClick: () -> Unit) {
     }
 }
 
-/** The picture in the dialog's width, offline the smaller list picture. */
+/**
+ * The picture in the dialog's width, offline the smaller list picture; a tap shows it over the
+ * whole window, sharper where the window is wider.
+ */
 @Composable
 private fun PictureItem(
     fileName: String,
-    load: suspend (fileName: String) -> ByteArray?,
+    description: String,
+    load: suspend (fileName: String, maxWidth: Int) -> ByteArray?,
 ) {
+    val haptic = LocalHapticFeedback.current
+    var showsViewer by rememberSaveable(fileName) { mutableStateOf(false) }
     val picture by produceState<PictureState>(PictureState.Loading, fileName) {
-        value = load(fileName)
+        value = load(fileName, ProductOverviewViewModel.PICTURE_WIDTH)
             ?.let { bytes ->
                 try {
-                    bytes.decodeToImageBitmap()
+                    PictureState.Loaded(bytes.decodeToImageBitmap(), bytes)
                 } catch (_: Exception) {
                     // Not an image Compose can show
                     null
                 }
             }
-            ?.let { PictureState.Loaded(it) }
             ?: PictureState.Failed
     }
 
     SegmentedContainer(index = 0, count = 1) {
         when (val current = picture) {
-            is PictureState.Loaded -> Image(
-                bitmap = current.bitmap,
-                contentDescription = stringResource(Res.string.product_picture),
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = MaxPictureHeight)
-                    .clip(SegmentedListDefaults.contentShape(index = 0, count = 1)),
-            )
+            is PictureState.Loaded -> {
+                val showLabel = stringResource(Res.string.picture_show)
+                Image(
+                    bitmap = current.bitmap,
+                    contentDescription = stringResource(Res.string.product_picture),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = MaxPictureHeight)
+                        .clip(SegmentedListDefaults.contentShape(index = 0, count = 1))
+                        // A long press or a mouse drags the picture into another app
+                        .fileDragSource(current.bytes, fileName)
+                        .clickCursor()
+                        .clickable(onClickLabel = showLabel, role = Role.Button) {
+                            haptic.confirm()
+                            showsViewer = true
+                        },
+                )
+                if (showsViewer) {
+                    PictureViewerDialog(
+                        description = description,
+                        preview = current.bitmap,
+                        storedWidth = ProductOverviewViewModel.PICTURE_WIDTH,
+                        load = { width -> load(fileName, width) },
+                        onDismissRequest = { showsViewer = false },
+                    )
+                }
+            }
 
             PictureState.Loading -> Box(
                 modifier = Modifier.fillMaxWidth().height(PlaceholderHeight),
@@ -741,7 +772,7 @@ private sealed interface PictureState {
 
     data object Failed : PictureState
 
-    class Loaded(val bitmap: ImageBitmap) : PictureState
+    class Loaded(val bitmap: ImageBitmap, val bytes: ByteArray) : PictureState
 }
 
 @Composable
@@ -826,7 +857,7 @@ private fun ProductOverviewPreview() {
                 ),
             ),
             refresh = RefreshState(),
-            loadPicture = { null },
+            loadPicture = { _, _ -> null },
             onRetryClick = {},
             onCloseClick = {},
         )

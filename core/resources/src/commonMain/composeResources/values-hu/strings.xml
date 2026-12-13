@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Cím</string>
   <string name="product_userfield_link">Hivatkozás</string>
   <string name="product_userfield_file">Fájlokat a Grocy webes felületén lehet hozzáadni</string>
+  <string name="userfield_choose_file">Fájl kiválasztása</string>
   <string name="product_barcodes">Vonalkódok</string>
   <string name="product_qu_conversions">Termékspecifikus mennyiségi egység átváltások</string>
   <string name="product_picture">Kép</string>
@@ -873,6 +874,7 @@
   <string name="action_open_in_new_window">Megnyitás új ablakban</string>
   <string name="drop_picture_here">Engedje el a kép beállításához</string>
   <string name="drop_manual_here">Engedje el ide a PDF-et</string>
+  <string name="drop_file_here">Húzza ide a fájlt</string>
   <string name="drop_backup_here">Engedje el ide a biztonsági mentést a visszaállításhoz</string>
   <string name="drop_only_one">Ide csak egy fájl engedhető el</string>
   <string name="drop_unreadable">A fájlt nem sikerült beolvasni</string>
@@ -961,6 +963,10 @@
   <string name="shortcuts_title">Billentyűparancsok</string>
   <string name="shortcuts_group_general">Általános</string>
   <string name="shortcut_next_pane">Váltás a lista és a részletek között</string>
+  <string name="zoom_in">Nagyítás</string>
+  <string name="zoom_out">Kicsinyítés</string>
+  <string name="zoom_reset">Nagyítás visszaállítása</string>
+  <string name="picture_show">Kép megjelenítése</string>
   <string name="action_continue">Tovább</string>
   <string name="action_not_now">Most nem</string>
   <string name="local_network_title">Engedélyezed a hozzáférést a helyi hálózathoz?</string>

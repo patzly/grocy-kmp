@@ -732,6 +732,7 @@
   <string name="product_userfield_title">Tytuł</string>
   <string name="product_userfield_link">Link</string>
   <string name="product_userfield_file">Pliki można dodawać w interfejsie webowym Grocy</string>
+  <string name="userfield_choose_file">Wybierz plik</string>
   <string name="product_barcodes">Kody kreskowe</string>
   <string name="product_qu_conversions">Konwersje jednostek specyficzne dla produktu</string>
   <string name="product_picture">Zdjęcie</string>
@@ -925,6 +926,7 @@
   <string name="action_open_in_new_window">Otwórz w nowym oknie</string>
   <string name="drop_picture_here">Upuść, aby ustawić obraz</string>
   <string name="drop_manual_here">Upuść tutaj plik PDF</string>
+  <string name="drop_file_here">Upuść plik tutaj</string>
   <string name="drop_backup_here">Upuść tutaj kopię zapasową, aby ją przywrócić</string>
   <string name="drop_only_one">Tutaj można upuścić tylko jeden plik</string>
   <string name="drop_unreadable">Nie udało się odczytać pliku</string>
@@ -1013,6 +1015,10 @@
   <string name="shortcuts_title">Skróty klawiszowe</string>
   <string name="shortcuts_group_general">Ogólne</string>
   <string name="shortcut_next_pane">Przełącz między listą a szczegółami</string>
+  <string name="zoom_in">Powiększ</string>
+  <string name="zoom_out">Pomniejsz</string>
+  <string name="zoom_reset">Resetuj powiększenie</string>
+  <string name="picture_show">Pokaż zdjęcie</string>
   <string name="action_continue">Dalej</string>
   <string name="action_not_now">Nie teraz</string>
   <string name="local_network_title">Zezwolić na dostęp do sieci lokalnej?</string>

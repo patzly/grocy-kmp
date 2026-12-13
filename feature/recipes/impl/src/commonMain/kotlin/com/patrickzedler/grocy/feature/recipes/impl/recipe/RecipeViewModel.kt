@@ -292,6 +292,13 @@ internal class RecipeViewModel(
     suspend fun picture(fileName: String): ByteArray? =
         ignoringServerErrors { recipes.picture(fileName) }
 
+    /**
+     * The recipe picture at [maxWidth] pixels for the picture viewer, offline the stored one;
+     * null when neither is there.
+     */
+    suspend fun largePicture(fileName: String, maxWidth: Int): ByteArray? =
+        ignoringServerErrors { recipes.largePicture(fileName, maxWidth) }
+
     private fun run(block: suspend () -> RecipeEvent) {
         if (isRunning) return
         dialog = null

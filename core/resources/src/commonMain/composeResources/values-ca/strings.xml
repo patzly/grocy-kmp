@@ -712,6 +712,7 @@
   <string name="product_userfield_title">Títol</string>
   <string name="product_userfield_link">Enllaç</string>
   <string name="product_userfield_file">Els fitxers es poden afegir a la interfície web de Grocy</string>
+  <string name="userfield_choose_file">Tria un fitxer</string>
   <string name="product_barcodes">Codis de barres</string>
   <string name="product_qu_conversions">Conversions QU específiques de producte</string>
   <string name="product_picture">Imatge</string>
@@ -899,6 +900,7 @@
   <string name="action_open_in_new_window">Obre en una finestra nova</string>
   <string name="drop_picture_here">Deixa anar per posar la imatge</string>
   <string name="drop_manual_here">Deixa anar el PDF aquí</string>
+  <string name="drop_file_here">Deixa anar el fitxer aquí</string>
   <string name="drop_backup_here">Deixa anar la còpia de seguretat aquí per restaurar-la</string>
   <string name="drop_only_one">Aquí només es pot deixar anar un fitxer</string>
   <string name="drop_unreadable">No s’ha pogut llegir el fitxer</string>
@@ -987,6 +989,10 @@
   <string name="shortcuts_title">Dreceres de teclat</string>
   <string name="shortcuts_group_general">General</string>
   <string name="shortcut_next_pane">Canvia entre la llista i els detalls</string>
+  <string name="zoom_in">Amplia</string>
+  <string name="zoom_out">Redueix</string>
+  <string name="zoom_reset">Restableix el zoom</string>
+  <string name="picture_show">Mostra la imatge</string>
   <string name="action_continue">Continua</string>
   <string name="action_not_now">Ara no</string>
   <string name="local_network_title">Voleu permetre l'accés a la xarxa local?</string>

@@ -672,6 +672,7 @@
   <string name="product_userfield_title">標題</string>
   <string name="product_userfield_link">連結</string>
   <string name="product_userfield_file">可以在 Grocy 網頁介面新增檔案</string>
+  <string name="userfield_choose_file">選擇檔案</string>
   <string name="product_barcodes">條碼</string>
   <string name="product_qu_conversions">物品專屬的數量單位轉換</string>
   <string name="product_picture">圖片</string>
@@ -846,6 +847,7 @@
   <string name="action_open_in_new_window">在新視窗中開啟</string>
   <string name="drop_picture_here">放開以設定圖片</string>
   <string name="drop_manual_here">將 PDF 拖放到這裡</string>
+  <string name="drop_file_here">將檔案拖放到這裡</string>
   <string name="drop_backup_here">將備份拖放到這裡以還原</string>
   <string name="drop_only_one">這裡只能拖放一個檔案</string>
   <string name="drop_unreadable">無法讀取該檔案</string>
@@ -934,6 +936,10 @@
   <string name="shortcuts_title">鍵盤快速鍵</string>
   <string name="shortcuts_group_general">一般</string>
   <string name="shortcut_next_pane">在清單與詳細資料之間切換</string>
+  <string name="zoom_in">放大</string>
+  <string name="zoom_out">縮小</string>
+  <string name="zoom_reset">重設縮放</string>
+  <string name="picture_show">顯示圖片</string>
   <string name="action_continue">繼續</string>
   <string name="action_not_now">稍後再說</string>
   <string name="local_network_title">要允許存取區域網路嗎？</string>

@@ -732,6 +732,7 @@
   <string name="product_userfield_title">Nadpis</string>
   <string name="product_userfield_link">Odkaz</string>
   <string name="product_userfield_file">Soubory lze přidat ve webovém rozhraní Grocy</string>
+  <string name="userfield_choose_file">Vybrat soubor</string>
   <string name="product_barcodes">Čárové kódy</string>
   <string name="product_qu_conversions">Převody měrných jednotek pro tento produkt</string>
   <string name="product_picture">Obrázek</string>
@@ -925,6 +926,7 @@
   <string name="action_open_in_new_window">Otevřít v novém okně</string>
   <string name="drop_picture_here">Pusťte pro nastavení obrázku</string>
   <string name="drop_manual_here">Pusťte PDF sem</string>
+  <string name="drop_file_here">Přetáhněte soubor sem</string>
   <string name="drop_backup_here">Pusťte zálohu sem a obnovte ji</string>
   <string name="drop_only_one">Sem lze pustit jen jeden soubor</string>
   <string name="drop_unreadable">Soubor nelze přečíst</string>
@@ -1013,6 +1015,10 @@
   <string name="shortcuts_title">Klávesové zkratky</string>
   <string name="shortcuts_group_general">Obecné</string>
   <string name="shortcut_next_pane">Přepnout mezi seznamem a podrobnostmi</string>
+  <string name="zoom_in">Přiblížit</string>
+  <string name="zoom_out">Oddálit</string>
+  <string name="zoom_reset">Obnovit přiblížení</string>
+  <string name="picture_show">Zobrazit obrázek</string>
   <string name="action_continue">Pokračovat</string>
   <string name="action_not_now">Teď ne</string>
   <string name="local_network_title">Povolit přístup k místní síti?</string>

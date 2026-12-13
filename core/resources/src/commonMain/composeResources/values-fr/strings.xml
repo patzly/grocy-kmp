@@ -712,6 +712,7 @@
   <string name="product_userfield_title">Titre</string>
   <string name="product_userfield_link">Lien</string>
   <string name="product_userfield_file">Les fichiers peuvent être ajoutés dans l’interface web de Grocy</string>
+  <string name="userfield_choose_file">Choisir un fichier</string>
   <string name="product_barcodes">Code-barres</string>
   <string name="product_qu_conversions">Conversions UQ spécifiques au produit</string>
   <string name="product_picture">Photo</string>
@@ -899,6 +900,7 @@
   <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
   <string name="drop_picture_here">Déposez pour définir l’image</string>
   <string name="drop_manual_here">Déposez le PDF ici</string>
+  <string name="drop_file_here">Déposez le fichier ici</string>
   <string name="drop_backup_here">Déposez la sauvegarde ici pour la restaurer</string>
   <string name="drop_only_one">Un seul fichier peut être déposé ici</string>
   <string name="drop_unreadable">Le fichier n’a pas pu être lu</string>
@@ -987,6 +989,10 @@
   <string name="shortcuts_title">Raccourcis clavier</string>
   <string name="shortcuts_group_general">Général</string>
   <string name="shortcut_next_pane">Basculer entre la liste et les détails</string>
+  <string name="zoom_in">Zoom avant</string>
+  <string name="zoom_out">Zoom arrière</string>
+  <string name="zoom_reset">Réinitialiser le zoom</string>
+  <string name="picture_show">Afficher la photo</string>
   <string name="action_continue">Continuer</string>
   <string name="action_not_now">Pas maintenant</string>
   <string name="local_network_title">Autoriser l'accès au réseau local ?</string>

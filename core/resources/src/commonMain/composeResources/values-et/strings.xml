@@ -692,6 +692,7 @@
   <string name="product_userfield_title">Pealkiri</string>
   <string name="product_userfield_link">Link</string>
   <string name="product_userfield_file">Faile saab lisada Grocy veebiliideses</string>
+  <string name="userfield_choose_file">Vali fail</string>
   <string name="product_barcodes">Triipkoodid</string>
   <string name="product_qu_conversions">Tootespetsiifilised koguseühiku teisendused</string>
   <string name="product_picture">Pilt</string>
@@ -873,6 +874,7 @@
   <string name="action_open_in_new_window">Ava uues aknas</string>
   <string name="drop_picture_here">Pildi määramiseks lohista siia</string>
   <string name="drop_manual_here">Lohista PDF siia</string>
+  <string name="drop_file_here">Lohista fail siia</string>
   <string name="drop_backup_here">Taastamiseks lohista varukoopia siia</string>
   <string name="drop_only_one">Siia saab lohistada ainult ühe faili</string>
   <string name="drop_unreadable">Faili ei õnnestunud lugeda</string>
@@ -961,6 +963,10 @@
   <string name="shortcuts_title">Klaviatuuri otseteed</string>
   <string name="shortcuts_group_general">Üldine</string>
   <string name="shortcut_next_pane">Vaheta loendi ja üksikasjade vahel</string>
+  <string name="zoom_in">Suurenda</string>
+  <string name="zoom_out">Vähenda</string>
+  <string name="zoom_reset">Lähtesta suurendus</string>
+  <string name="picture_show">Kuva pilt</string>
   <string name="action_continue">Jätka</string>
   <string name="action_not_now">Mitte praegu</string>
   <string name="local_network_title">Kas lubada juurdepääs kohtvõrgule?</string>

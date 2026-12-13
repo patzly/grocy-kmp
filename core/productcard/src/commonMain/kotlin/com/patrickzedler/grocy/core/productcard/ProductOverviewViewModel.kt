@@ -93,8 +93,8 @@ class ProductOverviewViewModel(
      * The product's picture in the dialog's size; offline the smaller list picture, null when
      * neither can be loaded.
      */
-    suspend fun picture(fileName: String): ByteArray? = try {
-        repository.productPictureOrThumbnail(fileName, PICTURE_WIDTH)
+    suspend fun picture(fileName: String, maxWidth: Int): ByteArray? = try {
+        repository.productPictureOrThumbnail(fileName, maxWidth)
     } catch (e: CancellationException) {
         throw e
     } catch (_: GrocyApiException) {
@@ -126,7 +126,7 @@ class ProductOverviewViewModel(
         }
     }
 
-    private companion object {
+    companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L
 
         // The dialog's width on screens of up to 2.5x density, Grocy's web frontend uses 400

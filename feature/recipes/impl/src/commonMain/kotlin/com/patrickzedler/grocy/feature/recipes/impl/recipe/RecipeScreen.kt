@@ -29,8 +29,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -45,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
@@ -66,8 +70,10 @@ import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.PictureViewerDialog
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.rememberPicture
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDecimal
@@ -304,12 +310,26 @@ internal fun LazyListScope.recipeHeader(
     state.recipe.pictureFileName?.let { fileName ->
         // Right below the app bar, as wide as the content and fully rounded
         insetItem(key = "picture") {
+            var showsViewer by rememberSaveable(fileName) { mutableStateOf(false) }
             RecipePicture(
                 fileName = fileName,
                 load = viewModel::picture,
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().aspectRatio(PICTURE_RATIO),
+                onClick = { showsViewer = true },
             )
+            if (showsViewer) {
+                PictureViewerDialog(
+                    description = state.recipe.name,
+                    // Shown right above, it comes from memory
+                    preview = rememberPicture(key = fileName, cacheKey = fileName) {
+                        viewModel.picture(fileName)
+                    },
+                    storedWidth = RecipesRepository.PICTURE_WIDTH,
+                    load = { width -> viewModel.largePicture(fileName, width) },
+                    onDismissRequest = { showsViewer = false },
+                )
+            }
         }
     }
     overviewGroup(state, viewModel, editsServings)

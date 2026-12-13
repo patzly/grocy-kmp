@@ -732,6 +732,7 @@
   <string name="product_userfield_title">Назва</string>
   <string name="product_userfield_link">Посилання</string>
   <string name="product_userfield_file">Файли можна додати у вебінтерфейсі Grocy</string>
+  <string name="userfield_choose_file">Вибрати файл</string>
   <string name="product_barcodes">Штрихкоди</string>
   <string name="product_qu_conversions">Конверсії одиниць виміру для цього продукту</string>
   <string name="product_picture">Зображення</string>
@@ -924,6 +925,7 @@
   <string name="action_open_in_new_window">Відкрити в новому вікні</string>
   <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
   <string name="drop_manual_here">Перетягніть PDF сюди</string>
+  <string name="drop_file_here">Перетягніть файл сюди</string>
   <string name="drop_backup_here">Перетягніть резервну копію сюди, щоб відновити її</string>
   <string name="drop_only_one">Сюди можна перетягнути лише один файл</string>
   <string name="drop_unreadable">Не вдалося прочитати файл</string>
@@ -1012,6 +1014,10 @@
   <string name="shortcuts_title">Комбінації клавіш</string>
   <string name="shortcuts_group_general">Загальні</string>
   <string name="shortcut_next_pane">Перемкнутися між списком і подробицями</string>
+  <string name="zoom_in">Збільшити</string>
+  <string name="zoom_out">Зменшити</string>
+  <string name="zoom_reset">Скинути масштаб</string>
+  <string name="picture_show">Показати зображення</string>
   <string name="action_continue">Продовжити</string>
   <string name="action_not_now">Не зараз</string>
   <string name="local_network_title">Дозволити доступ до локальної мережі?</string>

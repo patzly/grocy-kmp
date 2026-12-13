@@ -65,6 +65,7 @@
   <string name="action_open_in_new_window">Open in new window</string>
   <string name="drop_picture_here">Drop to set the picture</string>
   <string name="drop_manual_here">Drop the PDF here</string>
+  <string name="drop_file_here">Drop the file here</string>
   <string name="drop_backup_here">Drop the backup here to restore it</string>
   <string name="drop_only_one">Only one file can be dropped here</string>
   <string name="drop_unreadable">The file could not be read</string>
@@ -737,6 +738,7 @@
   <string name="product_userfield_title">Title</string>
   <string name="product_userfield_link">Link</string>
   <string name="product_userfield_file">Files can be added in the Grocy web frontend</string>
+  <string name="userfield_choose_file">Choose file</string>
   <string name="product_barcodes">Barcodes</string>
   <string name="product_qu_conversions">Product specific QU conversions</string>
   <string name="product_picture">Picture</string>
@@ -982,6 +984,10 @@
   <string name="shortcuts_title">Keyboard shortcuts</string>
   <string name="shortcuts_group_general">General</string>
   <string name="shortcut_next_pane">Switch between list and details</string>
+  <string name="zoom_in">Zoom in</string>
+  <string name="zoom_out">Zoom out</string>
+  <string name="zoom_reset">Reset zoom</string>
+  <string name="picture_show">Show picture</string>
   <string name="action_continue">Continue</string>
   <string name="action_not_now">Not now</string>
   <string name="local_network_title">Allow access to the local network?</string>

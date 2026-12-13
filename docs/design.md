@@ -55,7 +55,10 @@ for `SegmentedListItem`s, and `AppBarIconButton` for app bar actions.
 - Dialogs, except the plain text dialog (`TextDialog`), are segmented lists too: build them with
   `ScrollableAlertDialog` + `ScrollableAlertDialogContent` from `core:design`, a short
   `bodyMedium`/`onSurfaceVariant` message on top if needed, then groups of segmented items in
-  `surface` with 16.dp between groups, like `FeedbackDialog`.
+  `surface` with 16.dp between groups, like `FeedbackDialog`. On a foldable in tabletop posture
+  `ScrollableAlertDialog` lies in the lower half below the fold, where the hands are
+  (`tabletopDialogTop`, centered there while at least 240.dp are left, else centered as usual).
+  Material's own dialogs (date and time pickers) stay centered, a known gap.
 - Always prefer the project's own components from `core:design` (`ScrollableAlertDialog`,
   `InsetLazyColumn`, `RoundedTextField`, `ConnectedButtonGroup`, `NavigateBackButton`,
   `HapticTooltipBox`, `LeadingContentWrapper`, ...) over raw Material components when they fit.

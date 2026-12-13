@@ -185,6 +185,38 @@ class RecipesRepositoryTest {
     }
 
     @Test
+    fun aLargePictureIsDownloadedAtTheViewersWidth() = runTest {
+        server.respond("/api/files/recipepictures/cGFuY2FrZXMuanBn", body = "large")
+
+        val picture = repository.largePicture("pancakes.jpg", maxWidth = 2400)
+
+        val request = server
+            .requestsTo("/api/files/recipepictures/cGFuY2FrZXMuanBn", HttpMethod.Get)
+            .single()
+        assertEquals("large", picture.decodeToString())
+        assertEquals("2400", request.url.parameters["best_fit_width"])
+    }
+
+    @Test
+    fun anOfflineLargePictureFallsBackToTheStoredOne() = runTest {
+        server.respond("/api/files/recipepictures/cGFuY2FrZXMuanBn", body = "stored")
+        repository.refresh()
+        repository.downloadMissingPictures()
+        server.unreachable = true
+
+        val picture = repository.largePicture("pancakes.jpg", maxWidth = 2400)
+
+        assertEquals("stored", picture.decodeToString())
+    }
+
+    @Test
+    fun aLargePictureNeitherDownloadableNorStoredFails() = runTest {
+        server.unreachable = true
+
+        assertFailsWith<GrocyApiException> { repository.largePicture("pancakes.jpg", 2400) }
+    }
+
+    @Test
     fun mealPlanSectionsComeInTheirOrder() = runTest {
         assertEquals(listOf(-1, 1), repository.mealPlanSections().map { it.id })
     }

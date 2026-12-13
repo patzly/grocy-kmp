@@ -712,6 +712,7 @@
   <string name="product_userfield_title">כותרת</string>
   <string name="product_userfield_link">קישור</string>
   <string name="product_userfield_file">אפשר להוסיף קבצים בממשק האינטרנט של Grocy</string>
+  <string name="userfield_choose_file">בחירת קובץ</string>
   <string name="product_barcodes">ברקודים</string>
   <string name="product_qu_conversions">המרת יחידות כמות נקודתיות למוצר</string>
   <string name="product_picture">צילום</string>
@@ -899,6 +900,7 @@
   <string name="action_open_in_new_window">פתיחה בחלון חדש</string>
   <string name="drop_picture_here">שחררו כדי להגדיר את התמונה</string>
   <string name="drop_manual_here">שחררו את קובץ ה־PDF כאן</string>
+  <string name="drop_file_here">שחררו את הקובץ כאן</string>
   <string name="drop_backup_here">שחררו את הגיבוי כאן כדי לשחזר אותו</string>
   <string name="drop_only_one">ניתן לשחרר כאן קובץ אחד בלבד</string>
   <string name="drop_unreadable">לא ניתן היה לקרוא את הקובץ</string>
@@ -987,6 +989,10 @@
   <string name="shortcuts_title">מקשי קיצור</string>
   <string name="shortcuts_group_general">כללי</string>
   <string name="shortcut_next_pane">מעבר בין הרשימה לפרטים</string>
+  <string name="zoom_in">הגדלה</string>
+  <string name="zoom_out">הקטנה</string>
+  <string name="zoom_reset">איפוס זום</string>
+  <string name="picture_show">הצגת הצילום</string>
   <string name="action_continue">המשך</string>
   <string name="action_not_now">לא עכשיו</string>
   <string name="local_network_title">לאפשר גישה לרשת המקומית?</string>
