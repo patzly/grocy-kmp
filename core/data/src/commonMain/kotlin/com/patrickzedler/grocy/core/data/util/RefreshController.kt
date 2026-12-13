@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.data.util
 
 import com.patrickzedler.grocy.core.network.GrocyApiException
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +24,8 @@ data class RefreshState(
 /**
  * Runs the download of a screen (e.g. on open and on pull to refresh) and reports its state;
  * one download at a time, shown at least [MINIMUM_LOADING_DURATION] so indicators do not flicker.
+ * The first one, when the screen opens, skips what the server did not change
+ * ([ServerChanges.SkipUnchanged]); every later one (pull to refresh, retry) downloads all.
  */
 class RefreshController(
     private val scope: CoroutineScope,
@@ -31,12 +34,15 @@ class RefreshController(
 ) {
 
     private val mutableState = MutableStateFlow(RefreshState())
+    private var opened = false
     val state: StateFlow<RefreshState> = mutableState.asStateFlow()
 
     fun refresh() {
         if (mutableState.value.isRefreshing) return
         mutableState.update { it.copy(isRefreshing = true, error = null) }
-        scope.launch {
+        val context = if (opened) EmptyCoroutineContext else ServerChanges.SkipUnchanged
+        opened = true
+        scope.launch(context) {
             val error = try {
                 withMinimumDuration(MINIMUM_LOADING_DURATION, timeSource) { download() }
                 null

@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
 import com.patrickzedler.grocy.core.data.sync.sendingWhileReachable
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingChoreExecutionEntity
 import com.patrickzedler.grocy.core.database.PendingExecutionUndoEntity
@@ -63,6 +64,8 @@ class ChoresRepository(
     private val connection: suspend () -> ServerConnection?,
     networkAvailable: Flow<Unit> = emptyFlow(),
     firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.choreDao()
@@ -137,7 +140,7 @@ class ChoresRepository(
     suspend fun refresh() {
         val connection = requireConnection()
         mutex.withLock { sendPending(connection) }
-        download(connection)
+        changes.download("chores", connection) { download(connection) }
     }
 
     private suspend fun download(connection: ServerConnection) {
@@ -155,20 +158,24 @@ class ChoresRepository(
 
     /** Downloads the journal since [since] ("YYYY-MM-DD", everything without). */
     suspend fun refreshExecutions(since: String?) {
-        val executions = api.choreExecutions(requireConnection(), since)
-        database.withWriteTransaction {
-            val undone = pendingDao.pendingUndos(KIND).map { it.executionId }.toSet()
-            dao.deleteExecutions(since.orEmpty())
-            dao.insertExecutions(
-                executions.map { it.copy(undone = it.undone || it.id in undone).toEntity() },
-            )
+        changes.download("chore_executions $since", requireConnection()) {
+            val executions = api.choreExecutions(requireConnection(), since)
+            database.withWriteTransaction {
+                val undone = pendingDao.pendingUndos(KIND).map { it.executionId }.toSet()
+                dao.deleteExecutions(since.orEmpty())
+                dao.insertExecutions(
+                    executions.map { it.copy(undone = it.undone || it.id in undone).toEntity() },
+                )
+            }
         }
     }
 
     /** Downloads chore [choreId]'s overview card. */
     suspend fun refreshDetails(choreId: Int) {
-        val details = api.choreDetails(requireConnection(), choreId)
-        dao.upsertDetails(details.toEntity())
+        changes.download("chore_details $choreId", requireConnection()) {
+            val details = api.choreDetails(requireConnection(), choreId)
+            dao.upsertDetails(details.toEntity())
+        }
     }
 
     /**

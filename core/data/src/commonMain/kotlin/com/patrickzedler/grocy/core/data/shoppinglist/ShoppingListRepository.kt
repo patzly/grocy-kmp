@@ -7,6 +7,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
 import com.patrickzedler.grocy.core.data.sync.sendingWhileReachable
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingShoppingListAdditionEntity
 import com.patrickzedler.grocy.core.database.PendingShoppingListDoneEntity
@@ -67,6 +68,8 @@ class ShoppingListRepository(
     private val connection: suspend () -> ServerConnection?,
     networkAvailable: Flow<Unit> = emptyFlow(),
     firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.shoppingListDao()
@@ -162,17 +165,19 @@ class ShoppingListRepository(
     private suspend fun refresh(announces: Boolean): Unit = mutex.withLock {
         val connection = requireConnection()
         sendPending(connection)
-        val (lists, items) = coroutineScope {
-            val lists = async { api.shoppingLists(connection) }
-            val items = async { api.shoppingListItems(connection) }
-            lists.await() to items.await()
+        changes.download("shopping_lists", connection) {
+            val (lists, items) = coroutineScope {
+                val lists = async { api.shoppingLists(connection) }
+                val items = async { api.shoppingListItems(connection) }
+                lists.await() to items.await()
+            }
+            val remote = remoteChanges(items).takeIf { announces }
+            database.withWriteTransaction {
+                storeLists(lists)
+                storeItems(items)
+            }
+            announce(remote)
         }
-        val changes = remoteChanges(items).takeIf { announces }
-        database.withWriteTransaction {
-            storeLists(lists)
-            storeItems(items)
-        }
-        announce(changes)
     }
 
     /**
@@ -183,9 +188,9 @@ class ShoppingListRepository(
         val connection = requireConnection()
         sendPending(connection)
         val items = api.shoppingListItems(connection)
-        val changes = remoteChanges(items)
+        val remote = remoteChanges(items)
         database.withWriteTransaction { storeItems(items) }
-        announce(changes)
+        announce(remote)
     }
 
     /**

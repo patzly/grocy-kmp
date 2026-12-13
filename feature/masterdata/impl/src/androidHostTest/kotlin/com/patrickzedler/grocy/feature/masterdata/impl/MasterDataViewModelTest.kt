@@ -122,6 +122,17 @@ class MasterDataViewModelTest {
     }
 
     @Test
+    fun zeroShowsRightAwayWhenEverythingWasDownloadedBefore() = runTest(dispatcher) {
+        environment.repository.markEverythingDownloaded()
+        environment.server.unreachable = true
+
+        val viewModel = viewModel()
+
+        // Without this visit's download, an earlier one proves that there are none
+        assertEquals(0, viewModel.state.value?.counts?.get(MasterDataCategory.PRODUCTS))
+    }
+
+    @Test
     fun pullToRefreshDownloadsAgain() = runTest(dispatcher) {
         val viewModel = viewModel()
         environment.server.respond("/api/objects/products", body = "[]")

@@ -3,10 +3,12 @@ package com.patrickzedler.grocy.core.data.widget
 import com.patrickzedler.grocy.core.data.calendar.CalendarRepository
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.network.GrocyApi
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /**
  * Keeps what the home screen widgets show current in the background. One small request tells
@@ -43,15 +45,18 @@ class WidgetDataRefresher(
         val refreshesShoppingLists = shoppingListWidgets &&
             masterData.serverConfig.first().shoppingList &&
             (force || masterData.storedServerValue(SHOPPING_LIST_STATE) != changed)
-        if (refreshesCalendar) {
-            calendar.refresh()
-            masterData.storeServerValue(CALENDAR_STATE, calendarState)
-        }
-        if (refreshesShoppingLists) {
-            shoppingLists.refresh()
-            // Names a new item may need, the calendar's download brought them already
-            if (!refreshesCalendar) masterData.refreshShoppingListNames()
-            masterData.storeServerValue(SHOPPING_LIST_STATE, changed)
+        // The downloads need not ask for the change time again
+        withContext(ServerChanges.KnownChangeTime(changed)) {
+            if (refreshesCalendar) {
+                calendar.refresh()
+                masterData.storeServerValue(CALENDAR_STATE, calendarState)
+            }
+            if (refreshesShoppingLists) {
+                shoppingLists.refresh()
+                // Names a new item may need, the calendar's download brought them already
+                if (!refreshesCalendar) masterData.refreshShoppingListNames()
+                masterData.storeServerValue(SHOPPING_LIST_STATE, changed)
+            }
         }
         return refreshesCalendar || refreshesShoppingLists
     }

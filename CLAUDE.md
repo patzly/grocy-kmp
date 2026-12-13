@@ -343,7 +343,9 @@ object. Platform specifics come in through `PlatformDependencies` (`AndroidPlatf
   and error mapping: `docs/architecture/network.md`.
 - Screens read `GrocyDatabase` through repositories; changes are online only and store the
   object as the server returns it. Every schema change needs a new version and a migration.
-  DTOs use `FlexInt`, `FlexDouble`, `FlexBoolean`, `FlexString`. Details:
+  DTOs use `FlexInt`, `FlexDouble`, `FlexBoolean`, `FlexString`. A screen that opens skips
+  downloads of what the server did not change (`ServerChanges` around a repository's download,
+  keyed with its arguments); pull to refresh downloads all. Details:
   `docs/architecture/database.md`.
 - Secrets are encrypted at rest and kept out of `toString` and logs. FOSS and Play differ only
   through nullability (`unlockChecker`), never build flags; closed-source code only enters

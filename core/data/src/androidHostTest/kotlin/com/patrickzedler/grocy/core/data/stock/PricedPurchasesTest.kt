@@ -33,7 +33,8 @@ class PricedPurchasesTest {
     private val repository = StockRepository(
         GrocyApi(createGrocyHttpClient(engine), apiKeyAsQueryParameter = false),
         database,
-    ) { ServerConnection.ApiKey("https://grocy.test", "k") }
+        connection = { ServerConnection.ApiKey("https://grocy.test", "k") },
+    )
 
     @AfterTest
     fun tearDown() {

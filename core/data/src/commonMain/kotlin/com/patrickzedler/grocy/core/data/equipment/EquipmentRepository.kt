@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.data.equipment
 import androidx.room3.withWriteTransaction
 import com.patrickzedler.grocy.core.data.masterdata.PictureChange
 import com.patrickzedler.grocy.core.data.masterdata.cleanFileName
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.toEntity
 import com.patrickzedler.grocy.core.database.toModel
@@ -27,6 +28,8 @@ class EquipmentRepository(
     private val database: GrocyDatabase,
     private val connection: suspend () -> ServerConnection?,
     private val random: Random = Random.Default,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.equipmentDao()
@@ -41,10 +44,12 @@ class EquipmentRepository(
      * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
      */
     suspend fun refresh() {
-        val equipment = api.equipment(requireConnection())
-        database.withWriteTransaction {
-            dao.deleteEquipment()
-            dao.insertEquipment(equipment.map { it.toEntity() })
+        changes.download("equipment", requireConnection()) {
+            val equipment = api.equipment(requireConnection())
+            database.withWriteTransaction {
+                dao.deleteEquipment()
+                dao.insertEquipment(equipment.map { it.toEntity() })
+            }
         }
     }
 

@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingTaskDoneEntity
 import com.patrickzedler.grocy.core.database.ServerValueEntity
@@ -46,6 +47,8 @@ class TasksRepository(
     private val connection: suspend () -> ServerConnection?,
     networkAvailable: Flow<Unit> = emptyFlow(),
     firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.taskDao()
@@ -89,19 +92,21 @@ class TasksRepository(
     suspend fun refresh(): Unit = mutex.withLock {
         val connection = requireConnection()
         sendPending(connection)
-        val (tasks, categories, user) = coroutineScope {
-            val tasks = async { api.tasks(connection) }
-            val categories = async { api.taskCategories(connection) }
-            val user = async { api.currentUser(connection) }
-            Triple(tasks.await(), categories.await(), user.await())
-        }
-        database.withWriteTransaction {
-            val pending = pendingDao.pendingTaskDone().associateBy { it.taskId }
-            dao.deleteTasks()
-            dao.insertTasks(tasks.map { it.withPending(pending[it.id]).toEntity() })
-            masterDataDao.deleteTaskCategories()
-            masterDataDao.insertTaskCategories(categories.map { it.toEntity() })
-            masterDataDao.upsertServerValue(ServerValueEntity(CURRENT_USER, user.id.toString()))
+        changes.download("tasks", connection) {
+            val (tasks, categories, user) = coroutineScope {
+                val tasks = async { api.tasks(connection) }
+                val categories = async { api.taskCategories(connection) }
+                val user = async { api.currentUser(connection) }
+                Triple(tasks.await(), categories.await(), user.await())
+            }
+            database.withWriteTransaction {
+                val pending = pendingDao.pendingTaskDone().associateBy { it.taskId }
+                dao.deleteTasks()
+                dao.insertTasks(tasks.map { it.withPending(pending[it.id]).toEntity() })
+                masterDataDao.deleteTaskCategories()
+                masterDataDao.insertTaskCategories(categories.map { it.toEntity() })
+                masterDataDao.upsertServerValue(ServerValueEntity(CURRENT_USER, user.id.toString()))
+            }
         }
     }
 

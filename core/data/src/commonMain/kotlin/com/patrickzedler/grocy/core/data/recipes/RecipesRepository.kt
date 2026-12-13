@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.data.recipes
 import androidx.room3.withWriteTransaction
 import com.patrickzedler.grocy.core.data.masterdata.PictureChange
 import com.patrickzedler.grocy.core.data.masterdata.cleanFileName
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.RecipePictureEntity
 import com.patrickzedler.grocy.core.database.toEntity
@@ -38,6 +39,8 @@ class RecipesRepository(
     private val database: GrocyDatabase,
     private val connection: suspend () -> ServerConnection?,
     private val random: Random = Random.Default,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.recipeDao()
@@ -75,53 +78,55 @@ class RecipesRepository(
      *   recipes stay as they were.
      */
     suspend fun refresh() {
-        val connection = requireConnection()
-        val download = coroutineScope {
-            val recipes = async { api.recipeObjects(connection) }
-            val fulfillment = async { api.recipesFulfillment(connection) }
-            val ingredients = async { api.recipeIngredients(connection) }
-            val nestings = async { api.recipeNestings(connection) }
-            val resolved = async { api.resolvedRecipeIngredients(connection) }
-            val mealPlanRecipes = async { api.mealPlanRecipes(connection) }
-            Download(
-                recipes = recipes.await(),
-                fulfillment = fulfillment.await(),
-                ingredients = ingredients.await(),
-                nestings = nestings.await(),
-                resolved = resolved.await(),
-                mealPlanRecipes = mealPlanRecipes.await(),
-            )
-        }
-        val fulfillmentById = download.fulfillment.associateBy { it.recipeId }
-        // Meal plan entries are recipes too, only the normal ones are kept
-        val ids = download.recipes.map { it.id }.toSet()
-        database.withWriteTransaction {
-            dao.deleteRecipes()
-            dao.insertRecipes(download.recipes.map { it.toEntity() })
-            dao.deleteFulfillment()
-            dao.insertFulfillment(
-                download.fulfillment.filter { it.recipeId in ids }.map { it.toEntity() },
-            )
-            dao.deleteIngredients()
-            dao.insertIngredients(
-                download.ingredients.filter { it.recipeId in ids }.map { it.toEntity() },
-            )
-            dao.deleteNestings()
-            dao.insertNestings(
-                download.nestings.filter { it.recipeId in ids }.map { it.toEntity() },
-            )
-            dao.deleteResolvedIngredients()
-            dao.insertResolvedIngredients(
-                download.resolved.filter { it.recipeId in ids }.map { it.toEntity() },
-            )
-            dao.deleteUnusedPictures()
-            // The meal plan's costs per entry, day and week
-            mealPlanDao.deleteRecipes()
-            mealPlanDao.insertRecipes(
-                download.mealPlanRecipes.map {
-                    it.copy(fulfillment = fulfillmentById[it.id]).toEntity()
-                },
-            )
+        changes.download("recipes", requireConnection()) {
+            val connection = requireConnection()
+            val download = coroutineScope {
+                val recipes = async { api.recipeObjects(connection) }
+                val fulfillment = async { api.recipesFulfillment(connection) }
+                val ingredients = async { api.recipeIngredients(connection) }
+                val nestings = async { api.recipeNestings(connection) }
+                val resolved = async { api.resolvedRecipeIngredients(connection) }
+                val mealPlanRecipes = async { api.mealPlanRecipes(connection) }
+                Download(
+                    recipes = recipes.await(),
+                    fulfillment = fulfillment.await(),
+                    ingredients = ingredients.await(),
+                    nestings = nestings.await(),
+                    resolved = resolved.await(),
+                    mealPlanRecipes = mealPlanRecipes.await(),
+                )
+            }
+            val fulfillmentById = download.fulfillment.associateBy { it.recipeId }
+            // Meal plan entries are recipes too, only the normal ones are kept
+            val ids = download.recipes.map { it.id }.toSet()
+            database.withWriteTransaction {
+                dao.deleteRecipes()
+                dao.insertRecipes(download.recipes.map { it.toEntity() })
+                dao.deleteFulfillment()
+                dao.insertFulfillment(
+                    download.fulfillment.filter { it.recipeId in ids }.map { it.toEntity() },
+                )
+                dao.deleteIngredients()
+                dao.insertIngredients(
+                    download.ingredients.filter { it.recipeId in ids }.map { it.toEntity() },
+                )
+                dao.deleteNestings()
+                dao.insertNestings(
+                    download.nestings.filter { it.recipeId in ids }.map { it.toEntity() },
+                )
+                dao.deleteResolvedIngredients()
+                dao.insertResolvedIngredients(
+                    download.resolved.filter { it.recipeId in ids }.map { it.toEntity() },
+                )
+                dao.deleteUnusedPictures()
+                // The meal plan's costs per entry, day and week
+                mealPlanDao.deleteRecipes()
+                mealPlanDao.insertRecipes(
+                    download.mealPlanRecipes.map {
+                        it.copy(fulfillment = fulfillmentById[it.id]).toEntity()
+                    },
+                )
+            }
         }
     }
 

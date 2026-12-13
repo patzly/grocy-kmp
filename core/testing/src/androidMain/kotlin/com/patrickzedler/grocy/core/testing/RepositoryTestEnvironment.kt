@@ -10,6 +10,7 @@ import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.data.stock.StockRepository
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
 import kotlinx.coroutines.CoroutineScope
@@ -23,21 +24,27 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
     val server = FakeGrocyServer(requestDispatcher = dispatcher)
     val database = createInMemoryGrocyDatabase(queryContext = dispatcher)
     private val connection = { ServerConnection.ApiKey("https://grocy.test", "key") }
+
+    /** Whether the server changed, one for all repositories like in the app. */
+    val serverChanges = ServerChanges(server.api, database)
     val repository = MasterDataRepository(
         api = server.api,
         database = database,
         connection = connection,
+        changes = serverChanges,
     )
     val stockRepository = StockRepository(
         api = server.api,
         database = database,
         connection = connection,
+        changes = serverChanges,
     )
 
     val recipesRepository = RecipesRepository(
         api = server.api,
         database = database,
         connection = connection,
+        changes = serverChanges,
     )
 
     // What was done offline is sent on the test dispatcher too, so advanceUntilIdle finishes it;
@@ -51,6 +58,7 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         connection = connection,
         recipes = recipesRepository,
         firstRetryDelay = null,
+        changes = serverChanges,
     )
 
     val shoppingListRepository = ShoppingListRepository(
@@ -59,6 +67,7 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         scope = sendingScope,
         connection = connection,
         firstRetryDelay = null,
+        changes = serverChanges,
     )
 
     val choresRepository = ChoresRepository(
@@ -67,6 +76,7 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         scope = sendingScope,
         connection = connection,
         firstRetryDelay = null,
+        changes = serverChanges,
     )
 
     val tasksRepository = TasksRepository(
@@ -75,6 +85,7 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         scope = sendingScope,
         connection = connection,
         firstRetryDelay = null,
+        changes = serverChanges,
     )
 
     val batteriesRepository = BatteriesRepository(
@@ -83,12 +94,14 @@ class RepositoryTestEnvironment(dispatcher: TestDispatcher) {
         scope = sendingScope,
         connection = connection,
         firstRetryDelay = null,
+        changes = serverChanges,
     )
 
     val equipmentRepository = EquipmentRepository(
         api = server.api,
         database = database,
         connection = connection,
+        changes = serverChanges,
     )
 
     val calendarRepository = CalendarRepository(

@@ -50,6 +50,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingRepository
 import com.patrickzedler.grocy.core.data.tasks.TasksRepository
 import com.patrickzedler.grocy.core.data.unlock.UnlockRepository
 import com.patrickzedler.grocy.core.data.update.UpdateRepository
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.data.widget.WidgetDataRefresher
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
@@ -206,11 +207,15 @@ class AppGraph(
         ) { masterDataRepository.clear() }
     }
 
+    /** Whether the server changed since a download, for every repository. */
+    private val serverChanges by lazy { ServerChanges(grocyApi, platform.database) }
+
     private val masterDataRepository by lazy {
         MasterDataRepository(
             api = grocyApi,
             database = platform.database,
             connection = { platform.credentialStore.connection.first() },
+            changes = serverChanges,
         )
     }
 
@@ -219,6 +224,7 @@ class AppGraph(
             api = grocyApi,
             database = platform.database,
             connection = { platform.credentialStore.connection.first() },
+            changes = serverChanges,
         )
     }
 
@@ -230,6 +236,7 @@ class AppGraph(
             scope = appScope,
             connection = { platform.credentialStore.connection.first() },
             networkAvailable = platform.networkAvailable,
+            changes = serverChanges,
         )
     }
 
@@ -239,6 +246,7 @@ class AppGraph(
             api = grocyApi,
             database = platform.database,
             connection = { platform.credentialStore.connection.first() },
+            changes = serverChanges,
         )
     }
 
@@ -251,6 +259,7 @@ class AppGraph(
             connection = { platform.credentialStore.connection.first() },
             recipes = recipesRepository,
             networkAvailable = platform.networkAvailable,
+            changes = serverChanges,
         )
     }
 
@@ -262,6 +271,7 @@ class AppGraph(
             scope = appScope,
             connection = { platform.credentialStore.connection.first() },
             networkAvailable = platform.networkAvailable,
+            changes = serverChanges,
         )
     }
 
@@ -291,6 +301,7 @@ class AppGraph(
             api = grocyApi,
             database = platform.database,
             connection = { platform.credentialStore.connection.first() },
+            changes = serverChanges,
         )
     }
 
@@ -317,6 +328,7 @@ class AppGraph(
             scope = appScope,
             connection = { platform.credentialStore.connection.first() },
             networkAvailable = platform.networkAvailable,
+            changes = serverChanges,
         )
     }
 
@@ -328,6 +340,7 @@ class AppGraph(
             scope = appScope,
             connection = { platform.credentialStore.connection.first() },
             networkAvailable = platform.networkAvailable,
+            changes = serverChanges,
         )
     }
 

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.wear
 
+import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -85,7 +86,10 @@ class WearChoresTest {
         list()
         advanceUntilIdle()
 
-        assertEquals(listOf("/api/chores", "/api/user"), server.requestedPaths.sorted())
+        assertEquals(
+            listOf("/api/chores", FakeGrocyServer.DB_CHANGED_TIME_PATH, "/api/user"),
+            server.requestedPaths.sorted(),
+        )
     }
 
     @Test

@@ -215,11 +215,13 @@ internal class MasterDataViewModel(
         serverConfig.filterNotNull(),
         counts,
         refreshController.state,
-    ) { config, counts, refresh ->
+        repository.isEverythingDownloaded,
+    ) { config, counts, refresh, downloaded ->
         MasterDataUiState(
             categories = availableCategories(config),
-            // An empty database is no proof that the server has no objects
-            counts = counts.filterValues { it > 0 || refresh.loadedOnce },
+            // An empty database is no proof that the server has no objects, unless a download
+            // brought it, also an earlier one: the counts stay from one visit to the next
+            counts = counts.filterValues { it > 0 || refresh.loadedOnce || downloaded },
         )
     }.stateIn(
         viewModelScope,

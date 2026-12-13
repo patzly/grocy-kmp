@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.stock
 
 import androidx.room3.withWriteTransaction
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.toEntity
 import com.patrickzedler.grocy.core.database.toModel
@@ -45,6 +46,8 @@ class StockRepository(
     private val api: GrocyApi,
     private val database: GrocyDatabase,
     private val connection: suspend () -> ServerConnection?,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val stockDao = database.stockDao()
@@ -72,17 +75,19 @@ class StockRepository(
      * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
      */
     suspend fun refreshStockEntries() {
-        val connection = requireConnection()
-        val (entries, amounts) = coroutineScope {
-            val entries = async { api.stockEntries(connection) }
-            val amounts = async { api.stock(connection) }
-            entries.await() to amounts.await()
-        }
-        database.withWriteTransaction {
-            stockDao.deleteStockEntries()
-            stockDao.insertStockEntries(entries.map { it.toEntity() })
-            masterDataDao.deleteStock()
-            masterDataDao.insertStock(amounts.map { it.toEntity() })
+        changes.download("stock_entries", requireConnection()) {
+            val connection = requireConnection()
+            val (entries, amounts) = coroutineScope {
+                val entries = async { api.stockEntries(connection) }
+                val amounts = async { api.stock(connection) }
+                entries.await() to amounts.await()
+            }
+            database.withWriteTransaction {
+                stockDao.deleteStockEntries()
+                stockDao.insertStockEntries(entries.map { it.toEntity() })
+                masterDataDao.deleteStock()
+                masterDataDao.insertStock(amounts.map { it.toEntity() })
+            }
         }
     }
 
@@ -109,34 +114,36 @@ class StockRepository(
      * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
      */
     suspend fun refreshOverview(withShoppingLists: Boolean) {
-        val connection = requireConnection()
-        val download = coroutineScope {
-            val amounts = async { api.stock(connection) }
-            val missing = async { api.missingProducts(connection) }
-            val purchases = async { api.lastPurchases(connection) }
-            val averagePrices = async { api.averagePrices(connection) }
-            val locations = async { api.stockLocations(connection) }
-            val onShoppingLists = async {
-                if (withShoppingLists) api.productsOnShoppingLists(connection) else emptySet()
+        changes.download("stock_overview $withShoppingLists", requireConnection()) {
+            val connection = requireConnection()
+            val download = coroutineScope {
+                val amounts = async { api.stock(connection) }
+                val missing = async { api.missingProducts(connection) }
+                val purchases = async { api.lastPurchases(connection) }
+                val averagePrices = async { api.averagePrices(connection) }
+                val locations = async { api.stockLocations(connection) }
+                val onShoppingLists = async {
+                    if (withShoppingLists) api.productsOnShoppingLists(connection) else emptySet()
+                }
+                OverviewDownload(
+                    amounts = amounts.await(),
+                    info = productStockInfoOf(
+                        missing = missing.await(),
+                        purchases = purchases.await(),
+                        averagePrices = averagePrices.await(),
+                        onShoppingLists = onShoppingLists.await(),
+                    ),
+                    locations = locations.await(),
+                )
             }
-            OverviewDownload(
-                amounts = amounts.await(),
-                info = productStockInfoOf(
-                    missing = missing.await(),
-                    purchases = purchases.await(),
-                    averagePrices = averagePrices.await(),
-                    onShoppingLists = onShoppingLists.await(),
-                ),
-                locations = locations.await(),
-            )
-        }
-        database.withWriteTransaction {
-            masterDataDao.deleteStock()
-            masterDataDao.insertStock(download.amounts.map { it.toEntity() })
-            stockDao.deleteProductStockInfo()
-            stockDao.insertProductStockInfo(download.info.map { it.toEntity() })
-            stockDao.deleteStockLocations()
-            stockDao.insertStockLocations(download.locations.map { it.toEntity() })
+            database.withWriteTransaction {
+                masterDataDao.deleteStock()
+                masterDataDao.insertStock(download.amounts.map { it.toEntity() })
+                stockDao.deleteProductStockInfo()
+                stockDao.insertProductStockInfo(download.info.map { it.toEntity() })
+                stockDao.deleteStockLocations()
+                stockDao.insertStockLocations(download.locations.map { it.toEntity() })
+            }
         }
     }
 
@@ -147,10 +154,12 @@ class StockRepository(
      * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
      */
     suspend fun refreshStockLog(since: String?) {
-        val bookings = api.stockLog(requireConnection(), since)
-        database.withWriteTransaction {
-            stockDao.deleteStockLog(since.orEmpty())
-            stockDao.insertStockLog(bookings.map { it.toEntity() })
+        changes.download("stock_log $since", requireConnection()) {
+            val bookings = api.stockLog(requireConnection(), since)
+            database.withWriteTransaction {
+                stockDao.deleteStockLog(since.orEmpty())
+                stockDao.insertStockLog(bookings.map { it.toEntity() })
+            }
         }
     }
 

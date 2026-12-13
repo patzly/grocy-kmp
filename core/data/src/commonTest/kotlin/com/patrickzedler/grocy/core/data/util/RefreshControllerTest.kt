@@ -6,6 +6,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.testTimeSource
@@ -23,6 +24,21 @@ class RefreshControllerTest {
 
         assertEquals(RefreshState(loadedOnce = true), controller.state.value)
         assertEquals(1, downloads)
+    }
+
+    @Test
+    fun onlyTheDownloadWhenTheScreenOpensSkipsUnchangedData() = runTest {
+        val skips = mutableListOf<Boolean>()
+        val controller = RefreshController(this, testTimeSource) {
+            skips += currentCoroutineContext()[ServerChanges.SkipUnchanged] != null
+        }
+
+        controller.refresh()
+        advanceUntilIdle()
+        controller.refresh()
+        advanceUntilIdle()
+
+        assertEquals(listOf(true, false), skips)
     }
 
     @Test

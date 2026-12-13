@@ -72,6 +72,17 @@ Schema history and the web database driver. Moved from CLAUDE.md.
   type posts or puts, sends changed userfields, then stores the object as the server returns it).
   `refresh()` downloads all master data at once; users need a permission of their own, a 403
   keeps the stored ones instead of failing the refresh.
+- Downloads skip what did not change (`ServerChanges`, one instance from `AppGraph` for all
+  repositories): Grocy moves `/system/db-changed-time` with every change of its database (not
+  with the use of an API key or session). Each refresh asks for it first (downloads that start
+  together, like the calendar's parts, share one request) and stores it with the day and the
+  schema version per download and its arguments (`downloaded_state <key>` in `server_values`).
+  Only the first refresh of a screen (`RefreshController`, `ServerChanges.SkipUnchanged`) skips
+  when nothing changed, so its indicator shows just `MINIMUM_LOADING_DURATION`; pulling to
+  refresh, retries, saving and the background work always download. Another day downloads again
+  (due dates, the calendar), queued offline changes are sent first and so change the time, a
+  server that refuses the request is downloaded as before. The master data download also runs
+  once per app start, for what Grocy keeps outside its database (config.php, its version).
 - `AuthRepository` clears the database before a login and on logout (`clearLocalData`), so no
   screen shows the data of another server. The database file is excluded from backups.
 - Server configuration and user settings live as JSON in `server_values`; only the known feature

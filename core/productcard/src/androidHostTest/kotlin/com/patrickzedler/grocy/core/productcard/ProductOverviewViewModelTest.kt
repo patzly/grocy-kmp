@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.productcard
 
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.data.util.RefreshState
+import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
 import kotlin.test.AfterTest
@@ -135,12 +136,16 @@ class ProductOverviewViewModelTest {
     }
 
     @Test
-    fun everyOpeningDownloadsAgain() = runTest(dispatcher) {
+    fun anOpeningAfterAChangeOnTheServerDownloadsAgain() = runTest(dispatcher) {
         val viewModel = viewModel()
         viewModel.hide()
         environment.server.respond(
             "/api/stock/products/1",
             body = """{"stock_amount":"5"}""",
+        )
+        environment.server.respond(
+            FakeGrocyServer.DB_CHANGED_TIME_PATH,
+            body = FakeGrocyServer.dbChangedTimeJson("2026-11-04 11:00:00"),
         )
 
         viewModel.show(1)

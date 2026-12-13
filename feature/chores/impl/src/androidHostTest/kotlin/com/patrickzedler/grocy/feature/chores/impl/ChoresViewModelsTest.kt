@@ -19,6 +19,7 @@ import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.sync.TrackedExecution
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
+import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -433,17 +434,37 @@ class ChoresViewModelsTest {
     }
 
     @Test
-    fun choreOverviewDownloadsEveryTimeItOpens() = runTest(dispatcher) {
+    fun choreOverviewDownloadsAgainWhenItOpensAfterAChange() = runTest(dispatcher) {
         val viewModel = choreOverview()
-
         viewModel.show(1, "Vacuum")
         advanceUntilIdle()
         viewModel.hide()
+        environment.server.respond(
+            FakeGrocyServer.DB_CHANGED_TIME_PATH,
+            body = FakeGrocyServer.dbChangedTimeJson("2026-11-04 11:00:00"),
+        )
+
         viewModel.show(1, "Vacuum")
         advanceUntilIdle()
 
         assertEquals(
             2,
+            environment.server.requestsTo("/api/chores/1", HttpMethod.Get).size,
+        )
+    }
+
+    @Test
+    fun choreOverviewOpensWithoutDownloadingWhatDidNotChange() = runTest(dispatcher) {
+        val viewModel = choreOverview()
+        viewModel.show(1, "Vacuum")
+        advanceUntilIdle()
+        viewModel.hide()
+
+        viewModel.show(1, "Vacuum")
+        advanceUntilIdle()
+
+        assertEquals(
+            1,
             environment.server.requestsTo("/api/chores/1", HttpMethod.Get).size,
         )
     }

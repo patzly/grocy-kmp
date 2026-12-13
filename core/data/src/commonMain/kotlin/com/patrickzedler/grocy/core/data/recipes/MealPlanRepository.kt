@@ -5,6 +5,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingMealPlanDoneEntity
 import com.patrickzedler.grocy.core.database.toEntity
@@ -47,6 +48,8 @@ class MealPlanRepository(
     private val recipes: RecipesRepository,
     networkAvailable: Flow<Unit> = emptyFlow(),
     firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.mealPlanDao()
@@ -96,19 +99,21 @@ class MealPlanRepository(
     suspend fun refresh(): Unit = mutex.withLock {
         val connection = requireConnection()
         sendPending(connection)
-        val (entries, sections) = coroutineScope {
-            val entries = async { api.mealPlan(connection) }
-            val sections = async { api.mealPlanSections(connection) }
-            entries.await() to sections.await()
-        }
-        database.withWriteTransaction {
-            val pending = pendingDao.pendingMealPlanDone().associate { it.entryId to it.done }
-            dao.deleteEntries()
-            dao.insertEntries(
-                entries.map { it.copy(done = pending[it.id] ?: it.done).toEntity() },
-            )
-            dao.deleteSections()
-            dao.insertSections(sections.map { it.toEntity() })
+        changes.download("meal_plan", connection) {
+            val (entries, sections) = coroutineScope {
+                val entries = async { api.mealPlan(connection) }
+                val sections = async { api.mealPlanSections(connection) }
+                entries.await() to sections.await()
+            }
+            database.withWriteTransaction {
+                val pending = pendingDao.pendingMealPlanDone().associate { it.entryId to it.done }
+                dao.deleteEntries()
+                dao.insertEntries(
+                    entries.map { it.copy(done = pending[it.id] ?: it.done).toEntity() },
+                )
+                dao.deleteSections()
+                dao.insertSections(sections.map { it.toEntity() })
+            }
         }
     }
 

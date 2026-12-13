@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.data.masterdata
 
 import androidx.room3.withWriteTransaction
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.ProductOverviewEntity
 import com.patrickzedler.grocy.core.database.ProductThumbnailEntity
@@ -59,6 +60,8 @@ class MasterDataRepository(
     private val database: GrocyDatabase,
     private val connection: suspend () -> ServerConnection?,
     private val random: Random = Random.Default,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.masterDataDao()
@@ -142,9 +145,11 @@ class MasterDataRepository(
      * @throws GrocyApiException e.g. [GrocyApiException.Unreachable] when offline.
      */
     suspend fun refreshProductOverview(productId: Int, withPriceHistory: Boolean) {
-        val overview = api.productOverview(requireConnection(), productId, withPriceHistory)
-        val json = Json.encodeToString(ProductOverview.serializer(), overview)
-        dao.upsertProductOverview(ProductOverviewEntity(productId, json))
+        changes.download("product_overview $productId $withPriceHistory", requireConnection()) {
+            val overview = api.productOverview(requireConnection(), productId, withPriceHistory)
+            val json = Json.encodeToString(ProductOverview.serializer(), overview)
+            dao.upsertProductOverview(ProductOverviewEntity(productId, json))
+        }
     }
 
     fun userfields(entity: String): Flow<List<Userfield>> =
@@ -157,88 +162,90 @@ class MasterDataRepository(
      *   data stays as it was.
      */
     suspend fun refresh() {
-        val connection = requireConnection()
-        val download = coroutineScope {
-            val products = async { api.products(connection) }
-            val groups = async { api.productGroups(connection) }
-            val locations = async { api.locations(connection) }
-            val units = async { api.quantityUnits(connection) }
-            val stores = async { api.stores(connection) }
-            val barcodes = async { api.productBarcodes(connection) }
-            val conversions = async { api.quantityUnitConversions(connection) }
-            val resolved = async { api.resolvedQuantityUnitConversions(connection) }
-            val shoppingLists = async { api.shoppingLists(connection) }
-            val stock = async { api.stock(connection) }
-            val chores = async { api.chores(connection) }
-            val batteries = async { api.batteries(connection) }
-            val taskCategories = async { api.taskCategories(connection) }
-            val userentities = async { api.userentities(connection) }
-            val userfields = async { api.allUserfields(connection) }
-            // Reading users needs a permission of its own, the rest works without them
-            val users = async { usersOrNull(connection) { userfields.await() } }
-            val config = async { api.serverConfig(connection) }
-            val settings = async { api.userSettings(connection) }
-            val systemInfo = async { api.systemInfo(connection) }
-            Download(
-                products = products.await(),
-                productGroups = groups.await(),
-                locations = locations.await(),
-                quantityUnits = units.await(),
-                stores = stores.await(),
-                barcodes = barcodes.await(),
-                conversions = conversions.await(),
-                resolvedConversions = resolved.await(),
-                shoppingLists = shoppingLists.await(),
-                stock = stock.await(),
-                chores = chores.await(),
-                batteries = batteries.await(),
-                taskCategories = taskCategories.await(),
-                userentities = userentities.await(),
-                users = users.await(),
-                userfields = userfields.await(),
-                config = config.await(),
-                settings = settings.await(),
-                systemInfo = systemInfo.await(),
-            )
-        }
-        database.withWriteTransaction {
-            dao.deleteProducts()
-            dao.insertProducts(download.products.map { it.toEntity() })
-            dao.deleteProductGroups()
-            dao.insertProductGroups(download.productGroups.map { it.toEntity() })
-            dao.deleteLocations()
-            dao.insertLocations(download.locations.map { it.toEntity() })
-            dao.deleteQuantityUnits()
-            dao.insertQuantityUnits(download.quantityUnits.map { it.toEntity() })
-            dao.deleteStores()
-            dao.insertStores(download.stores.map { it.toEntity() })
-            dao.deleteProductBarcodes()
-            dao.insertProductBarcodes(download.barcodes.map { it.toEntity() })
-            dao.deleteQuantityUnitConversions()
-            dao.insertQuantityUnitConversions(download.conversions.map { it.toEntity() })
-            storeResolvedConversions(download.resolvedConversions)
-            dao.deleteShoppingLists()
-            dao.insertShoppingLists(download.shoppingLists.map { it.toEntity() })
-            dao.deleteStock()
-            dao.insertStock(download.stock.map { it.toEntity() })
-            dao.deleteChores()
-            dao.insertChores(download.chores.map { it.toEntity() })
-            dao.deleteBatteries()
-            dao.insertBatteries(download.batteries.map { it.toEntity() })
-            dao.deleteTaskCategories()
-            dao.insertTaskCategories(download.taskCategories.map { it.toEntity() })
-            dao.deleteUserentities()
-            dao.insertUserentities(download.userentities.map { it.toEntity() })
-            // Without the permission the stored users stay, they still name assignments
-            download.users?.let { users ->
-                dao.deleteUsers()
-                dao.insertUsers(users.map { it.toEntity() })
+        changes.download("master_data", requireConnection(), oncePerProcess = true) {
+            val connection = requireConnection()
+            val download = coroutineScope {
+                val products = async { api.products(connection) }
+                val groups = async { api.productGroups(connection) }
+                val locations = async { api.locations(connection) }
+                val units = async { api.quantityUnits(connection) }
+                val stores = async { api.stores(connection) }
+                val barcodes = async { api.productBarcodes(connection) }
+                val conversions = async { api.quantityUnitConversions(connection) }
+                val resolved = async { api.resolvedQuantityUnitConversions(connection) }
+                val shoppingLists = async { api.shoppingLists(connection) }
+                val stock = async { api.stock(connection) }
+                val chores = async { api.chores(connection) }
+                val batteries = async { api.batteries(connection) }
+                val taskCategories = async { api.taskCategories(connection) }
+                val userentities = async { api.userentities(connection) }
+                val userfields = async { api.allUserfields(connection) }
+                // Reading users needs a permission of its own, the rest works without them
+                val users = async { usersOrNull(connection) { userfields.await() } }
+                val config = async { api.serverConfig(connection) }
+                val settings = async { api.userSettings(connection) }
+                val systemInfo = async { api.systemInfo(connection) }
+                Download(
+                    products = products.await(),
+                    productGroups = groups.await(),
+                    locations = locations.await(),
+                    quantityUnits = units.await(),
+                    stores = stores.await(),
+                    barcodes = barcodes.await(),
+                    conversions = conversions.await(),
+                    resolvedConversions = resolved.await(),
+                    shoppingLists = shoppingLists.await(),
+                    stock = stock.await(),
+                    chores = chores.await(),
+                    batteries = batteries.await(),
+                    taskCategories = taskCategories.await(),
+                    userentities = userentities.await(),
+                    users = users.await(),
+                    userfields = userfields.await(),
+                    config = config.await(),
+                    settings = settings.await(),
+                    systemInfo = systemInfo.await(),
+                )
             }
-            dao.deleteUserfields()
-            dao.insertUserfields(download.userfields.map { it.toEntity() })
-            storeConfiguration(download.config, download.settings, download.systemInfo)
-            dao.deleteUnusedThumbnails()
-            dao.deleteUnusedProductOverviews()
+            database.withWriteTransaction {
+                dao.deleteProducts()
+                dao.insertProducts(download.products.map { it.toEntity() })
+                dao.deleteProductGroups()
+                dao.insertProductGroups(download.productGroups.map { it.toEntity() })
+                dao.deleteLocations()
+                dao.insertLocations(download.locations.map { it.toEntity() })
+                dao.deleteQuantityUnits()
+                dao.insertQuantityUnits(download.quantityUnits.map { it.toEntity() })
+                dao.deleteStores()
+                dao.insertStores(download.stores.map { it.toEntity() })
+                dao.deleteProductBarcodes()
+                dao.insertProductBarcodes(download.barcodes.map { it.toEntity() })
+                dao.deleteQuantityUnitConversions()
+                dao.insertQuantityUnitConversions(download.conversions.map { it.toEntity() })
+                storeResolvedConversions(download.resolvedConversions)
+                dao.deleteShoppingLists()
+                dao.insertShoppingLists(download.shoppingLists.map { it.toEntity() })
+                dao.deleteStock()
+                dao.insertStock(download.stock.map { it.toEntity() })
+                dao.deleteChores()
+                dao.insertChores(download.chores.map { it.toEntity() })
+                dao.deleteBatteries()
+                dao.insertBatteries(download.batteries.map { it.toEntity() })
+                dao.deleteTaskCategories()
+                dao.insertTaskCategories(download.taskCategories.map { it.toEntity() })
+                dao.deleteUserentities()
+                dao.insertUserentities(download.userentities.map { it.toEntity() })
+                // Without the permission the stored users stay, they still name assignments
+                download.users?.let { users ->
+                    dao.deleteUsers()
+                    dao.insertUsers(users.map { it.toEntity() })
+                }
+                dao.deleteUserfields()
+                dao.insertUserfields(download.userfields.map { it.toEntity() })
+                storeConfiguration(download.config, download.settings, download.systemInfo)
+                dao.deleteUnusedThumbnails()
+                dao.deleteUnusedProductOverviews()
+            }
         }
     }
 
@@ -364,13 +371,15 @@ class MasterDataRepository(
      *   read users; the stored users stay as they were.
      */
     suspend fun refreshUsers() {
-        val connection = requireConnection()
-        val users = coroutineScope {
-            val users = async { usersOrNull(connection) { api.allUserfields(connection) } }
-            refreshCurrentUser()
-            users.await()
-        } ?: throw GrocyApiException.HttpError(HTTP_FORBIDDEN, null)
-        storeUsers(users)
+        changes.download("users", requireConnection()) {
+            val connection = requireConnection()
+            val users = coroutineScope {
+                val users = async { usersOrNull(connection) { api.allUserfields(connection) } }
+                refreshCurrentUser()
+                users.await()
+            } ?: throw GrocyApiException.HttpError(HTTP_FORBIDDEN, null)
+            storeUsers(users)
+        }
     }
 
     /**
@@ -659,31 +668,34 @@ class MasterDataRepository(
      *   objects stay as they were.
      */
     suspend fun refreshUserobjects(name: String) {
-        val known = userentities.first().firstOrNull { it.name == name }
-        // Opened from a link before the entities were downloaded
-        if (known == null) refresh()
-        val userentity = known ?: userentities.first().firstOrNull { it.name == name } ?: return
-        val connection = requireConnection()
-        val fieldEntity = USERENTITY_PREFIX + name
-        val parallel = Semaphore(MAX_PARALLEL_VALUE_REQUESTS)
-        val objects = coroutineScope {
-            api.userobjects(connection, userentity).map { userobject ->
-                async {
-                    parallel.withPermit {
-                        userobject.copy(
-                            userfields = api.userobjectValues(
-                                connection,
-                                fieldEntity,
-                                userobject.id,
-                            ),
-                        )
+        changes.download("userobjects $name", requireConnection()) {
+            val known = userentities.first().firstOrNull { it.name == name }
+            // Opened from a link before the entities were downloaded
+            if (known == null) refresh()
+            val userentity = known ?: userentities.first().firstOrNull { it.name == name }
+                ?: return@download
+            val connection = requireConnection()
+            val fieldEntity = USERENTITY_PREFIX + name
+            val parallel = Semaphore(MAX_PARALLEL_VALUE_REQUESTS)
+            val objects = coroutineScope {
+                api.userobjects(connection, userentity).map { userobject ->
+                    async {
+                        parallel.withPermit {
+                            userobject.copy(
+                                userfields = api.userobjectValues(
+                                    connection,
+                                    fieldEntity,
+                                    userobject.id,
+                                ),
+                            )
+                        }
                     }
-                }
-            }.awaitAll()
-        }
-        database.withWriteTransaction {
-            dao.deleteUserobjects(userentity.id)
-            dao.insertUserobjects(objects.map { it.toEntity() })
+                }.awaitAll()
+            }
+            database.withWriteTransaction {
+                dao.deleteUserobjects(userentity.id)
+                dao.insertUserobjects(objects.map { it.toEntity() })
+            }
         }
     }
 

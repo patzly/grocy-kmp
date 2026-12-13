@@ -6,6 +6,9 @@ import androidx.room3.Database
 import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
 
+/** The schema's version; downloads that skip unchanged data compare it too. */
+const val GROCY_DATABASE_VERSION = 17
+
 /**
  * The local copy of the Grocy data of the logged in server; screens read from here, downloads
  * write here. Every schema change needs a new version with a migration (schemas/ keeps the
@@ -65,7 +68,7 @@ import androidx.room3.RoomDatabaseConstructor
         PendingExecutionUndoEntity::class,
         DiscardedExecutionEntity::class,
     ],
-    version = 17,
+    version = GROCY_DATABASE_VERSION,
     autoMigrations = [
         // 2 adds product_thumbnails
         AutoMigration(from = 1, to = 2),

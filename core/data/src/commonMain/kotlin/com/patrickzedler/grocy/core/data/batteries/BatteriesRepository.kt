@@ -7,6 +7,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
 import com.patrickzedler.grocy.core.data.sync.sendingWhileReachable
+import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
 import com.patrickzedler.grocy.core.database.PendingChargeCycleEntity
 import com.patrickzedler.grocy.core.database.PendingExecutionUndoEntity
@@ -62,6 +63,8 @@ class BatteriesRepository(
     private val connection: suspend () -> ServerConnection?,
     networkAvailable: Flow<Unit> = emptyFlow(),
     firstRetryDelay: Duration? = PendingRetry.FIRST_DELAY,
+    // One for all repositories, so downloads that start together ask the server once
+    private val changes: ServerChanges = ServerChanges(api, database),
 ) {
 
     private val dao = database.batteryDao()
@@ -134,7 +137,7 @@ class BatteriesRepository(
     suspend fun refresh() {
         val connection = requireConnection()
         mutex.withLock { sendPending(connection) }
-        download(connection)
+        changes.download("batteries", connection) { download(connection) }
     }
 
     private suspend fun download(connection: ServerConnection) {
@@ -153,19 +156,23 @@ class BatteriesRepository(
 
     /** Downloads the journal since [since] ("YYYY-MM-DD", everything without). */
     suspend fun refreshChargeCycles(since: String?) {
-        val cycles = api.batteryChargeCycles(requireConnection(), since)
-        database.withWriteTransaction {
-            val undone = pendingDao.pendingUndos(KIND).map { it.executionId }.toSet()
-            dao.deleteChargeCycles(since.orEmpty())
-            dao.insertChargeCycles(
-                cycles.map { it.copy(undone = it.undone || it.id in undone).toEntity() },
-            )
+        changes.download("charge_cycles $since", requireConnection()) {
+            val cycles = api.batteryChargeCycles(requireConnection(), since)
+            database.withWriteTransaction {
+                val undone = pendingDao.pendingUndos(KIND).map { it.executionId }.toSet()
+                dao.deleteChargeCycles(since.orEmpty())
+                dao.insertChargeCycles(
+                    cycles.map { it.copy(undone = it.undone || it.id in undone).toEntity() },
+                )
+            }
         }
     }
 
     /** Downloads battery [batteryId]'s overview card. */
     suspend fun refreshDetails(batteryId: Int) {
-        dao.upsertDetails(api.batteryDetails(requireConnection(), batteryId).toEntity())
+        changes.download("battery_details $batteryId", requireConnection()) {
+            dao.upsertDetails(api.batteryDetails(requireConnection(), batteryId).toEntity())
+        }
     }
 
     /**
