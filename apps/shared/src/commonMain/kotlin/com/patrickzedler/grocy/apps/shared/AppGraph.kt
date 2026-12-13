@@ -139,6 +139,10 @@ class AppGraph(
         appScope.launch { paneLayoutRepository.saveListPaneWidth(percent) }
     }
 
+    internal fun saveSplitColumnsWidth(percent: Int) {
+        appScope.launch { paneLayoutRepository.saveSplitColumnsWidth(percent) }
+    }
+
     /** The servers' certificates the user trusts, for the Play app, which hands them to a watch. */
     val trustedCertificates: Flow<List<TrustedCertificate>>
         get() = certificateRepository.settings.filterNotNull().map { it.trusted }

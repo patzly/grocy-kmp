@@ -66,16 +66,17 @@ the products in one step) and Backup and restore (below) and "Reset all" (below)
   out of the saved state; logged out nothing opens, like other links. Browsers have no such filter.
   A snackbar tells the outcome. `SettingsBackup` (core:data) writes every setting of `SettingsStore`
   the user chose (appearance, scanner engine and options, due date scanning, the forms that open
-  with the scanner, behavior, network, start screen, the width of lists beside their details, the options of every list and table, the
-  calendar's view) as one JSON section each under `format` `grocy-kmp-settings` and `version` 1, the
-  same file on every platform (the models are `@Serializable` for it). Not in it: logins (credential
-  store), certificates (whom the app trusts; a file must never add that), notifications (they need
-  the permission on the device) and the language (the system's per-app setting). Restoring applies
-  each section it can read through the store's setters, so the app shows it at once, and keeps the
-  others: a file of an older version restores what it has, sections a newer one changed are skipped,
-  a newer `version` is refused with a hint to update. Values the app's own input would never allow
-  (sync interval, proxy host and port, timeout, hue) fall back to their defaults; files over 1 MB
-  are no backup. Restored network settings that need a restart offer "Restart app" below
+  with the scanner, behavior, network, start screen, the width of lists beside their details and of
+  two lists side by side, the options of every list and table, the calendar's view) as one JSON
+  section each under `format` `grocy-kmp-settings` and `version` 1, the same file on every platform
+  (the models are `@Serializable` for it). Not in it: logins (credential store), certificates (whom
+  the app trusts; a file must never add that), notifications (they need the permission on the
+  device) and the language (the system's per-app setting). Restoring applies each section it can
+  read through the store's setters, so the app shows it at once, and keeps the others: a file of an
+  older version restores what it has, sections a newer one changed are skipped, a newer `version` is
+  refused with a hint to update. Values the app's own input would never allow (sync interval, proxy
+  host and port, timeout, hue) fall back to their defaults; files over 1 MB are no backup. Restored
+  network settings that need a restart offer "Restart app" below
   (`NetworkSettingsRepository.restartRequired`). A test decodes a fixed file of version 1
   (`SettingsBackupTest`).
 - Reset all asks first (`QuestionDialog`), then returns this device's settings to what a new

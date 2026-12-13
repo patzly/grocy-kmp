@@ -182,6 +182,12 @@ class FakeSettingsStore(
         listPaneWidth.value = percent
     }
 
+    override val splitColumnsWidth = MutableStateFlow<Int?>(null)
+
+    override suspend fun setSplitColumnsWidth(percent: Int) {
+        splitColumnsWidth.value = percent
+    }
+
     override val notificationSettings = MutableStateFlow(notificationSettings)
 
     override suspend fun setNotificationSettings(settings: NotificationSettings) {

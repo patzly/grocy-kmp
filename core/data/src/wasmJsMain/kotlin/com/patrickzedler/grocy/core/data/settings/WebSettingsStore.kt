@@ -265,6 +265,16 @@ class WebSettingsStore internal constructor(
         listPaneWidthState.value = percent
     }
 
+    private val splitColumnsWidthState =
+        MutableStateFlow(storage.get(SPLIT_COLUMNS_WIDTH)?.toIntOrNull())
+
+    override val splitColumnsWidth: Flow<Int?> = splitColumnsWidthState.asStateFlow()
+
+    override suspend fun setSplitColumnsWidth(percent: Int) {
+        storage.set(SPLIT_COLUMNS_WIDTH, percent.toString())
+        splitColumnsWidthState.value = percent
+    }
+
     private val notificationSettingsState =
         MutableStateFlow(NotificationSettings.of(storage.get(NOTIFICATION_SETTINGS)))
 
@@ -421,6 +431,7 @@ class WebSettingsStore internal constructor(
         const val NOTIFICATION_DELIVERIES = "grocy.notificationDeliveries"
         const val START_LAYOUT = "grocy.startLayout"
         const val LIST_PANE_WIDTH = "grocy.listPaneWidth"
+        const val SPLIT_COLUMNS_WIDTH = "grocy.splitColumnsWidth"
         const val SHOPPING_LIST_NOTIFICATIONS = "grocy.shoppingListNotifications"
         const val SHOPPING_LIST_NOTIFICATION_NAMES = "grocy.shoppingListNotificationNames"
     }

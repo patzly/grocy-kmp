@@ -11,14 +11,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.VerticalDragHandle
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -54,9 +57,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Where the handle between two columns snaps to, as the first column's share of the width: half
- * and half first, like the panes of a list-detail layout.
+ * and half first, like the panes of a list-detail layout, at the edges one column folded away.
  */
-internal val SplitAnchors = listOf(1f / 2, 1f / 3, 2f / 3)
+internal val SplitAnchors = listOf(1f / 2, 1f / 3, 2f / 3, 0f, 1f)
 
 /** The anchors in their order on the screen, from the start edge. */
 private val SplitAnchorsInOrder = SplitAnchors.sorted()
@@ -87,10 +90,30 @@ internal fun settledSplit(fraction: Float, flingDirection: Int): Float {
 /** The first column's share as whole percent, as the screen reader says it. */
 internal fun splitPercent(fraction: Float): Int = (fraction * 100).roundToInt()
 
+/** The anchor of a kept [percent], half and half for one that is none. */
+internal fun splitAnchorOf(percent: Int): Float =
+    SplitAnchors.firstOrNull { splitPercent(it) == percent } ?: SplitAnchors.first()
+
+/**
+ * How wide the first of two columns starts, [firstPercent] of the width (0 folds it away, 100
+ * the second), and where the handle's new width goes, e.g. into the settings.
+ */
+@Immutable
+class SplitLayout(val firstPercent: Int, val onFirstPercentChange: (Int) -> Unit) {
+    companion object {
+        /** Half and half each time, nothing kept. */
+        val Default = SplitLayout(firstPercent = 50, onFirstPercentChange = {})
+    }
+}
+
+/** The [SplitLayout] of every [SplitColumns], provided at the app's root. */
+val LocalSplitLayout = staticCompositionLocalOf { SplitLayout.Default }
+
 /**
  * Two columns side by side with Material's [VerticalDragHandle] in the [SplitSpacing] between
- * them, like the panes of a list-detail layout: half and half first, dragging, the screen
- * reader's actions or the arrow keys move it between the [SplitAnchors], each snap ticks.
+ * them, like the panes of a list-detail layout: as wide as [LocalSplitLayout] kept it, dragging,
+ * the screen reader's actions or the arrow keys move it between the [SplitAnchors] (a column
+ * folded away at the edges), each snap ticks and is kept.
  * [start] and [end] put the given modifier on their outermost layout. A vertical [hinge] (book
  * posture, window coordinates) that divides them fixes the split: one column on each half, no
  * handle.
@@ -110,7 +133,9 @@ internal fun SplitColumns(
     val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val interactionSource = remember { MutableInteractionSource() }
 
-    var anchor by rememberSaveable { mutableFloatStateOf(SplitAnchors.first()) }
+    val splitLayout = LocalSplitLayout.current
+    val onFirstPercentChange by rememberUpdatedState(splitLayout.onFirstPercentChange)
+    var anchor by rememberSaveable { mutableFloatStateOf(splitAnchorOf(splitLayout.firstPercent)) }
     var fraction by remember { mutableFloatStateOf(anchor) }
     // Measured width the columns share, read by drags only
     val available = remember { FloatArray(1) { 1f } }
@@ -120,6 +145,7 @@ internal fun SplitColumns(
         // Not for the initial anchor
         snapshotFlow { anchor }.drop(1).collect {
             haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            onFirstPercentChange(splitPercent(it))
         }
     }
 
@@ -222,14 +248,17 @@ internal fun SplitColumns(
         available[0] = shared.coerceAtLeast(1).toFloat()
         val startWidth = (shared * fraction).roundToInt()
         val endWidth = shared - startWidth
+        // A column folded away is not placed, so neither focus nor screen readers reach it
         val startColumn = measurables[0].measure(Constraints.fixed(startWidth, height))
+            .takeIf { startWidth > 0 }
         val endColumn = measurables[1].measure(Constraints.fixed(endWidth, height))
+            .takeIf { endWidth > 0 }
         // None while a hinge is known, until the columns know where they lie
         val handle = measurables.getOrNull(2)
             ?.measure(Constraints(maxWidth = width, maxHeight = height))
         layout(width, height) {
-            startColumn.placeRelative(0, 0)
-            endColumn.placeRelative(startWidth + spacing, 0)
+            startColumn?.placeRelative(0, 0)
+            endColumn?.placeRelative(startWidth + spacing, 0)
             // Last, so its touch target lies above the columns' edges
             handle?.placeRelative(
                 x = startWidth + (spacing - handle.width) / 2,

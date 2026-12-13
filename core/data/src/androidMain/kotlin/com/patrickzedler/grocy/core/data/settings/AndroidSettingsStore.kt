@@ -247,6 +247,14 @@ class AndroidSettingsStore(
         dataStore.edit { it[LIST_PANE_WIDTH] = percent }
     }
 
+    override val splitColumnsWidth: Flow<Int?> = preferences
+        .map { it[SPLIT_COLUMNS_WIDTH] }
+        .distinctUntilChanged()
+
+    override suspend fun setSplitColumnsWidth(percent: Int) {
+        dataStore.edit { it[SPLIT_COLUMNS_WIDTH] = percent }
+    }
+
     override val notificationSettings: Flow<NotificationSettings> = preferences
         .map { NotificationSettings.of(it[NOTIFICATION_SETTINGS]) }
         .distinctUntilChanged()
@@ -414,6 +422,7 @@ class AndroidSettingsStore(
         val NOTIFICATION_DELIVERIES = stringPreferencesKey("notification_deliveries")
         val START_LAYOUT = stringPreferencesKey("start_layout")
         val LIST_PANE_WIDTH = intPreferencesKey("list_pane_width")
+        val SPLIT_COLUMNS_WIDTH = intPreferencesKey("split_columns_width")
         val SHOPPING_LIST_NOTIFICATIONS = stringPreferencesKey("shopping_list_notifications")
         val SHOPPING_LIST_NOTIFICATION_NAMES =
             stringPreferencesKey("shopping_list_notification_names")

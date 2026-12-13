@@ -53,6 +53,7 @@ class SettingsBackupTest {
     ).apply {
         startLayout.value = "layout"
         listPaneWidth.value = 33
+        splitColumnsWidth.value = 0
     }
 
     @Test
@@ -78,6 +79,7 @@ class SettingsBackupTest {
         assertEquals(changed.networkSettings.value, other.networkSettings.value)
         assertEquals("layout", other.startLayout.value)
         assertEquals(33, other.listPaneWidth.value)
+        assertEquals(0, other.splitColumnsWidth.value)
     }
 
     @Test
@@ -86,6 +88,7 @@ class SettingsBackupTest {
         val fresh = FakeSettingsStore().apply {
             startLayout.value = StartLayout.Default.stored()
             listPaneWidth.value = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH
+            splitColumnsWidth.value = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH
         }
 
         SettingsBackup(changed).reset()

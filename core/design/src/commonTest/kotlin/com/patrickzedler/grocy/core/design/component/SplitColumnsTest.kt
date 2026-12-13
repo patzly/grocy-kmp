@@ -18,9 +18,22 @@ class SplitColumnsTest {
     }
 
     @Test
-    fun arrowKeysStopAtTheEdges() {
-        assertNull(neighbourSplit(2f / 3, towardsEnd = true))
-        assertNull(neighbourSplit(1f / 3, towardsEnd = false))
+    fun arrowKeysFoldAColumnAwayAtTheEdges() {
+        assertEquals(1f, neighbourSplit(2f / 3, towardsEnd = true))
+        assertEquals(0f, neighbourSplit(1f / 3, towardsEnd = false))
+    }
+
+    @Test
+    fun arrowKeysStopOnceAColumnIsFoldedAway() {
+        assertNull(neighbourSplit(1f, towardsEnd = true))
+        assertNull(neighbourSplit(0f, towardsEnd = false))
+    }
+
+    @Test
+    fun aKeptWidthStartsAtItsAnchor() {
+        assertEquals(0f, splitAnchorOf(0))
+        assertEquals(2f / 3, splitAnchorOf(67))
+        assertEquals(0.5f, splitAnchorOf(42))
     }
 
     @Test
@@ -31,6 +44,7 @@ class SplitColumnsTest {
     @Test
     fun aSlowDragSettlesOnTheNearestAnchor() {
         assertEquals(1f / 3, settledSplit(0.4f, flingDirection = 0))
+        assertEquals(0f, settledSplit(0.1f, flingDirection = 0))
         assertEquals(0.5f, settledSplit(0.45f, flingDirection = 0))
     }
 
@@ -42,7 +56,7 @@ class SplitColumnsTest {
 
     @Test
     fun aFlingPastTheLastAnchorSettlesOnIt() {
-        assertEquals(2f / 3, settledSplit(2f / 3, flingDirection = 1))
+        assertEquals(1f, settledSplit(1f, flingDirection = 1))
     }
 
     @Test

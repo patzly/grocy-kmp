@@ -25,8 +25,10 @@ import com.patrickzedler.grocy.core.data.update.UpdateRepository
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.LocalPointerKind
 import com.patrickzedler.grocy.core.design.component.LocalShortcutRegistry
+import com.patrickzedler.grocy.core.design.component.LocalSplitLayout
 import com.patrickzedler.grocy.core.design.component.ShortcutHelpTexts
 import com.patrickzedler.grocy.core.design.component.ShortcutRegistry
+import com.patrickzedler.grocy.core.design.component.SplitLayout
 import com.patrickzedler.grocy.core.design.rememberPointerKindState
 import com.patrickzedler.grocy.core.design.rememberResourcesReady
 import com.patrickzedler.grocy.core.design.trackPointerKind
@@ -264,7 +266,19 @@ private fun GrocyNavigation(
     val paneLayout = remember {
         PaneLayout(listPercent = listPaneWidth, onListPercentChange = graph::saveListPaneWidth)
     }
-    CompositionLocalProvider(LocalAppMenuLinks provides appMenuLinks) {
+    // The current width: every screen with two lists side by side starts at the last one chosen
+    val splitColumnsWidth = graph.paneLayoutRepository.splitColumnsWidth
+        .collectAsStateWithLifecycle().value ?: return
+    val splitLayout = remember(splitColumnsWidth) {
+        SplitLayout(
+            firstPercent = splitColumnsWidth,
+            onFirstPercentChange = graph::saveSplitColumnsWidth,
+        )
+    }
+    CompositionLocalProvider(
+        LocalAppMenuLinks provides appMenuLinks,
+        LocalSplitLayout provides splitLayout,
+    ) {
         GrocyNavDisplay(navigator, paneLayout = paneLayout) {
             loginEntries(graph.loginDependencies, navigator)
             startEntry(graph.startDependencies, navigator)

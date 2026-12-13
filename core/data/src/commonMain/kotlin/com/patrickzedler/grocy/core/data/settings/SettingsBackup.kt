@@ -143,6 +143,13 @@ class SettingsBackup(private val store: SettingsStore) {
             apply = { percent -> if (percent in 0..100) store.setListPaneWidth(percent) },
         ),
         Section(
+            key = "splitColumnsWidth",
+            serializer = Int.serializer(),
+            current = store.splitColumnsWidth,
+            default = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH,
+            apply = { percent -> if (percent in 0..100) store.setSplitColumnsWidth(percent) },
+        ),
+        Section(
             "stockOverview",
             StockOverviewOptions.serializer(),
             store.stockOverviewOptions,

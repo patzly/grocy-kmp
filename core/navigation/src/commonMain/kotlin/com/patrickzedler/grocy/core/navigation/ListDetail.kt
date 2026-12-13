@@ -239,9 +239,9 @@ class PaneLayout(val listPercent: Int, val onListPercentChange: (Int) -> Unit) {
 
 /**
  * Material's list-detail scene with its default pane rules of the current window, its panes
- * split as [PaneLayout] keeps it with Material's drag handle between them, in book posture one on each
- * half of the fold ([PaneSetup]); back from a detail opened from another detail returns to that
- * one.
+ * split as [PaneLayout] keeps it with Material's drag handle between them, in book posture one on
+ * each half of the fold ([PaneSetup]); back from a detail opened from another detail returns to
+ * that one.
  */
 @Composable
 internal fun rememberListDetailStrategy(paneLayout: PaneLayout): SceneStrategy<NavKey> {

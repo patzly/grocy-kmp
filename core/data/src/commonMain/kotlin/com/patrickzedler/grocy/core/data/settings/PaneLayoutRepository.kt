@@ -6,7 +6,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** How the user shares the window between a list and its details, read at app start. */
+/**
+ * How the user shares the window between a list and its details and between two lists side by
+ * side, read at app start.
+ */
 class PaneLayoutRepository(
     private val settingsStore: SettingsStore,
     scope: CoroutineScope,
@@ -21,6 +24,15 @@ class PaneLayoutRepository(
 
     suspend fun saveListPaneWidth(percent: Int) {
         settingsStore.setListPaneWidth(percent)
+    }
+
+    /** The first of two lists side by side, like [listPaneWidth] but kept on its own. */
+    val splitColumnsWidth: StateFlow<Int?> = settingsStore.splitColumnsWidth
+        .map { it ?: DEFAULT_LIST_PANE_WIDTH }
+        .stateIn(scope, SharingStarted.Eagerly, null)
+
+    suspend fun saveSplitColumnsWidth(percent: Int) {
+        settingsStore.setSplitColumnsWidth(percent)
     }
 
     companion object {

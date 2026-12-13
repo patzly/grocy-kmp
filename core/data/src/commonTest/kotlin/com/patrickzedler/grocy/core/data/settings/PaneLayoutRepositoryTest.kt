@@ -34,4 +34,18 @@ class PaneLayoutRepositoryTest {
         assertEquals(0, store.listPaneWidth.value)
         assertEquals(0, repository.listPaneWidth.value)
     }
+
+    @Test
+    fun twoListsSideBySideKeepTheirOwnWidth() = runTest {
+        val store = FakeSettingsStore()
+        val repository = PaneLayoutRepository(
+            store,
+            backgroundScope + UnconfinedTestDispatcher(testScheduler),
+        )
+
+        repository.saveSplitColumnsWidth(100)
+
+        assertEquals(100, repository.splitColumnsWidth.value)
+        assertEquals(50, repository.listPaneWidth.value)
+    }
 }

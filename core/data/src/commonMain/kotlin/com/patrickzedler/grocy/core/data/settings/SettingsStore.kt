@@ -106,6 +106,14 @@ interface SettingsStore {
 
     suspend fun setListPaneWidth(percent: Int)
 
+    /**
+     * How wide the first of two lists side by side is (`SplitColumns`), in percent like
+     * [listPaneWidth]; null for half and half.
+     */
+    val splitColumnsWidth: Flow<Int?>
+
+    suspend fun setSplitColumnsWidth(percent: Int)
+
     /** Which changes of the shopping lists notify the user. */
     val shoppingListNotifications: Flow<ShoppingListNotificationSettings>
 
