@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Egyéni mezők testreszabása</string>
   <string name="products_presets">Új termék alapértelmezett tulajdonságok</string>
   <string name="products_filter_clear">Szűrő törlése</string>
-  <string name="products_filter_product_group">Termékcsoport</string>
   <string name="products_filter_status">Állapot</string>
   <string name="products_filter_in_stock">Készleten lévő termékek</string>
   <string name="products_filter_out_of_stock">Készleten nem lévő termékek</string>

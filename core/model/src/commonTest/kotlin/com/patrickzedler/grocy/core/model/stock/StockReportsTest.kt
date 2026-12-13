@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.model.stock
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import kotlin.test.Test

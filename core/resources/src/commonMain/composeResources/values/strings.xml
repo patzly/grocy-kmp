@@ -574,7 +574,6 @@
   <string name="products_configure_userfields">Configure userfields</string>
   <string name="products_presets">Presets for new products</string>
   <string name="products_filter_clear">Clear filter</string>
-  <string name="products_filter_product_group">Product group</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">In stock products</string>
   <string name="products_filter_out_of_stock">Out of stock products</string>

@@ -51,9 +51,10 @@ import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DateRangePickerHaptics
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
+import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
 import com.patrickzedler.grocy.core.forms.emptyListItem
 import com.patrickzedler.grocy.core.forms.filterGapItem
-import com.patrickzedler.grocy.core.model.stock.ProductGroupFilter
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.stock.SpendingsGrouping
 import com.patrickzedler.grocy.core.model.stock.SpendingsRangePreset
 import com.patrickzedler.grocy.core.model.stock.SpendingsRow
@@ -64,7 +65,6 @@ import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_ok
-import com.patrickzedler.grocy.core.resources.data_all
 import com.patrickzedler.grocy.core.resources.data_product
 import com.patrickzedler.grocy.core.resources.data_product_group
 import com.patrickzedler.grocy.core.resources.data_store
@@ -218,26 +218,10 @@ private fun SpendingsFilterBar(
         )
         // Grocy offers the group only beside the grouping by product
         if (filter.grouping == SpendingsGrouping.PRODUCT) {
-            val all = stringResource(Res.string.data_all)
-            val ungrouped = stringResource(Res.string.shopping_list_ungrouped)
-            DropdownFilterChip(
-                label = stringResource(Res.string.data_product_group),
-                optionGroups = listOf(
-                    listOf(ProductGroupFilter.All),
-                    state.productGroups.map { ProductGroupFilter.Group(it.id) },
-                    listOf(ProductGroupFilter.Ungrouped),
-                ),
+            ProductGroupFilterChip(
+                productGroups = state.productGroups,
                 selected = filter.productGroup,
-                optionLabel = { option ->
-                    when (option) {
-                        ProductGroupFilter.All -> all
-                        ProductGroupFilter.Ungrouped -> ungrouped
-                        is ProductGroupFilter.Group ->
-                            state.productGroups.firstOrNull { it.id == option.id }?.name.orEmpty()
-                    }
-                },
                 onSelect = onProductGroupChange,
-                isDefault = { it == ProductGroupFilter.All },
             )
         }
         if (!state.isDefaultFilter) ClearFilterChip(onClick = onClearClick)

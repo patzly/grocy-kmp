@@ -568,7 +568,6 @@
   <string name="products_configure_userfields">Налаштувати користувацькі поля</string>
   <string name="products_presets">Налаштування для нових продуктів</string>
   <string name="products_filter_clear">Очистити фільтр</string>
-  <string name="products_filter_product_group">Група продуктів</string>
   <string name="products_filter_status">Статус</string>
   <string name="products_filter_in_stock">Продукти в наявності</string>
   <string name="products_filter_out_of_stock">Продукти, яких немає в наявності</string>

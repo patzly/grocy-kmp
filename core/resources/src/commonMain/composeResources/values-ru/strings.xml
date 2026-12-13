@@ -568,7 +568,6 @@
   <string name="products_configure_userfields">Настроить поля пользователя</string>
   <string name="products_presets">Настройки по умолчанию для новых продуктов</string>
   <string name="products_filter_clear">Очистить фильтр</string>
-  <string name="products_filter_product_group">Группа продуктов</string>
   <string name="products_filter_status">Статус</string>
   <string name="products_filter_in_stock">Продукты в запасе</string>
   <string name="products_filter_out_of_stock">Продукты, которых нет в запасе</string>

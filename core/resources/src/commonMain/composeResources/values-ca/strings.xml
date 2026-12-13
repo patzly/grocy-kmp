@@ -548,7 +548,6 @@
   <string name="products_configure_userfields">Configurar camps d’usuari</string>
   <string name="products_presets">Paràmetres per defecte per a nous productes</string>
   <string name="products_filter_clear">Buidar filtre</string>
-  <string name="products_filter_product_group">Grup de productes</string>
   <string name="products_filter_status">Estat</string>
   <string name="products_filter_in_stock">Productes en existència</string>
   <string name="products_filter_out_of_stock">Productes esgotats</string>

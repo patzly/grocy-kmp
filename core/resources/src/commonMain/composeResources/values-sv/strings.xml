@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Konfigurera användarfält</string>
   <string name="products_presets">Förinställningar för nya produkter</string>
   <string name="products_filter_clear">Rensa filter</string>
-  <string name="products_filter_product_group">Produktgrupp</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">Produkter i lager</string>
   <string name="products_filter_out_of_stock">Produkter som är slut i lager</string>

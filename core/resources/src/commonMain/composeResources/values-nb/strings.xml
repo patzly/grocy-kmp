@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Sett opp egendefinerte kolonner</string>
   <string name="products_presets">Forhåndsatt for nye produkter</string>
   <string name="products_filter_clear">Tøm filter</string>
-  <string name="products_filter_product_group">Produktgruppe</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">Produkter i beholdning</string>
   <string name="products_filter_out_of_stock">Produkter ikke i beholdning</string>

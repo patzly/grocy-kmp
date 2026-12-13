@@ -568,7 +568,6 @@
   <string name="products_configure_userfields">Nastaviť používateľské polia</string>
   <string name="products_presets">Predvolené hodnoty pre nové výrobky</string>
   <string name="products_filter_clear">Vyčistiť filter</string>
-  <string name="products_filter_product_group">Skupina výrobkov</string>
   <string name="products_filter_status">Stav</string>
   <string name="products_filter_in_stock">Výrobky v zásobe</string>
   <string name="products_filter_out_of_stock">Výrobky bez zásoby</string>

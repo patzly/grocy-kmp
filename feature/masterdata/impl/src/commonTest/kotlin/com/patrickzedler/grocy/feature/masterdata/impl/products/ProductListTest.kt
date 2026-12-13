@@ -4,6 +4,7 @@ import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import kotlin.test.Test
@@ -57,7 +58,18 @@ class ProductListTest {
 
     @Test
     fun productGroupFilterKeepsOnlyItsProducts() {
-        assertEquals(listOf("Milk"), names(ProductFilter(productGroupId = 1)))
+        assertEquals(
+            listOf("Milk"),
+            names(ProductFilter(productGroup = ProductGroupFilter.Group(1))),
+        )
+    }
+
+    @Test
+    fun ungroupedFilterKeepsTheProductsWithoutGroup() {
+        assertEquals(
+            listOf("bread", "Juice"),
+            names(ProductFilter(productGroup = ProductGroupFilter.Ungrouped)),
+        )
     }
 
     @Test

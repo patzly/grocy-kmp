@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Benutzerfelder konfigurieren</string>
   <string name="products_presets">Vorgaben für neue Produkte</string>
   <string name="products_filter_clear">Filter zurücksetzen</string>
-  <string name="products_filter_product_group">Produktgruppe</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">Vorrätige Produkte</string>
   <string name="products_filter_out_of_stock">Nicht vorrätige Produkte</string>

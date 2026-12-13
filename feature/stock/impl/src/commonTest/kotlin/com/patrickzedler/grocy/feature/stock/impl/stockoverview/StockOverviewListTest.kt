@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
@@ -198,8 +199,16 @@ class StockOverviewListTest {
     fun productGroupFilterKeepsTheGroupsProducts() {
         assertEquals(
             listOf("Cheese", "Milk"),
-            build(StockOverviewFilter(productGroupId = 1)).names(),
+            build(StockOverviewFilter(productGroup = ProductGroupFilter.Group(1))).names(),
         )
+    }
+
+    @Test
+    fun ungroupedFilterKeepsTheProductsWithoutGroup() {
+        val list = build(StockOverviewFilter(productGroup = ProductGroupFilter.Ungrouped))
+
+        assertTrue("Eggs" in list.names())
+        assertEquals(build().names() - setOf("Milk", "Cheese"), list.names())
     }
 
     @Test

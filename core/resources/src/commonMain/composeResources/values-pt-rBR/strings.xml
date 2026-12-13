@@ -548,7 +548,6 @@
   <string name="products_configure_userfields">Configurar campos de usuário</string>
   <string name="products_presets">Configurações para novos produtos</string>
   <string name="products_filter_clear">Limpar filtro</string>
-  <string name="products_filter_product_group">Grupo</string>
   <string name="products_filter_status">Situação</string>
   <string name="products_filter_in_stock">Em estoque</string>
   <string name="products_filter_out_of_stock">Produtos fora de estoque</string>

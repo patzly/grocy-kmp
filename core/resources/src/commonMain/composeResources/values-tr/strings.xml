@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Kullanıcı alanlarını ayarla</string>
   <string name="products_presets">Yeni ürünler için ön tanımlar</string>
   <string name="products_filter_clear">Filtreyi temizle</string>
-  <string name="products_filter_product_group">Ürün grubu</string>
   <string name="products_filter_status">Durum</string>
   <string name="products_filter_in_stock">Stoktaki ürünler</string>
   <string name="products_filter_out_of_stock">Stokta olmayan ürünler</string>

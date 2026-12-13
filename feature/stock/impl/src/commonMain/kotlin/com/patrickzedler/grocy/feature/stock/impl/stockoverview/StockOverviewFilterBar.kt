@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
+import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
 import com.patrickzedler.grocy.core.forms.SortChip
 import com.patrickzedler.grocy.core.model.stock.StockOverviewField
 import com.patrickzedler.grocy.core.model.stock.StockOverviewGrouping
@@ -95,12 +96,10 @@ internal fun StockOverviewFilterBar(
                 onSelect = { id -> onFilterChange { it.copy(locationId = id) } },
             )
         }
-        DropdownFilterChip(
-            label = stringResource(Res.string.data_product_group),
-            options = listOf<Int?>(null) + state.productGroups.map { it.id },
-            selected = filter.productGroupId,
-            optionLabel = { id -> state.productGroups.firstOrNull { it.id == id }?.name ?: all },
-            onSelect = { id -> onFilterChange { it.copy(productGroupId = id) } },
+        ProductGroupFilterChip(
+            productGroups = state.productGroups,
+            selected = filter.productGroup,
+            onSelect = { group -> onFilterChange { it.copy(productGroup = group) } },
         )
         SortChip(
             fields = sortFields(state.fields),

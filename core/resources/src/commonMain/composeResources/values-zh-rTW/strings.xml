@@ -508,7 +508,6 @@
   <string name="products_configure_userfields">設定自定義欄位</string>
   <string name="products_presets">新物品預設設定</string>
   <string name="products_filter_clear">清除過濾條件</string>
-  <string name="products_filter_product_group">物品分類</string>
   <string name="products_filter_status">狀態</string>
   <string name="products_filter_in_stock">有庫存的物品</string>
   <string name="products_filter_out_of_stock">無庫存的物品</string>

@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Configureer gebruikersvelden</string>
   <string name="products_presets">Vooraf ingesteld voor nieuwe producten</string>
   <string name="products_filter_clear">Wis filter</string>
-  <string name="products_filter_product_group">Productcategorie</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">Producten op voorraad</string>
   <string name="products_filter_out_of_stock">Producten niet op voorraad</string>

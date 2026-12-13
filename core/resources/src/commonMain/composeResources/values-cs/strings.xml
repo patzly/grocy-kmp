@@ -568,7 +568,6 @@
   <string name="products_configure_userfields">Upravit sloupce tabulky</string>
   <string name="products_presets">Výchozí hodnoty pro nové produkty</string>
   <string name="products_filter_clear">Smazat filtr</string>
-  <string name="products_filter_product_group">Skupina produktů</string>
   <string name="products_filter_status">Stav</string>
   <string name="products_filter_in_stock">produkty se zásobou</string>
   <string name="products_filter_out_of_stock">Produkty bez zásoby</string>

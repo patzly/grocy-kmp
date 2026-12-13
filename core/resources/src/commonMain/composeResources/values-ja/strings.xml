@@ -508,7 +508,6 @@
   <string name="products_configure_userfields">ユーザーフィールドを設定</string>
   <string name="products_presets">既定の新規物品</string>
   <string name="products_filter_clear">フィルター解除</string>
-  <string name="products_filter_product_group">物品グループ</string>
   <string name="products_filter_status">状態</string>
   <string name="products_filter_in_stock">ストックあり</string>
   <string name="products_filter_out_of_stock">ストックなし</string>

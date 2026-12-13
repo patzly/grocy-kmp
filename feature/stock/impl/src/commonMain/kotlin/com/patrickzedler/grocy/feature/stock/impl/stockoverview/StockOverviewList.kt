@@ -6,6 +6,7 @@ import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
@@ -48,7 +49,7 @@ internal enum class StockStatus {
 internal data class StockOverviewFilter(
     val status: StockStatus? = null,
     val locationId: Int? = null,
-    val productGroupId: Int? = null,
+    val productGroup: ProductGroupFilter = ProductGroupFilter.All,
 ) {
     val isActive: Boolean
         get() = this != StockOverviewFilter()
@@ -266,8 +267,7 @@ internal fun buildStockOverview(
 
     val filtered = rows.filter { row ->
         (filter.status == null || row.item.hasStatus(filter.status)) &&
-            (filter.productGroupId == null ||
-                row.product.productGroupId == filter.productGroupId) &&
+            filter.productGroup.matches(row.product.productGroupId) &&
             (filter.locationId == null ||
                 filter.locationId in locationsByProduct[row.product.id].orEmpty())
     }

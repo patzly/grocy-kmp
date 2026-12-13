@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Kasutajaväljade seaded</string>
   <string name="products_presets">Vaikesätted uutele toodetele</string>
   <string name="products_filter_clear">Puhasta filter</string>
-  <string name="products_filter_product_group">Tootegrupp</string>
   <string name="products_filter_status">Staatus</string>
   <string name="products_filter_in_stock">Varudes olevad tooted</string>
   <string name="products_filter_out_of_stock">Varudest otsas tooted</string>

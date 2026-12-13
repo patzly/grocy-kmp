@@ -528,7 +528,6 @@
   <string name="products_configure_userfields">Διαμόρφωση πεδίων χρήστη</string>
   <string name="products_presets">Προεπιλογές για νέα προϊόντα</string>
   <string name="products_filter_clear">Απόθεμα μονάδας ποσότητας</string>
-  <string name="products_filter_product_group">Ομάδα προϊόντων</string>
   <string name="products_filter_status">Κατάσταση</string>
   <string name="products_filter_in_stock">Προϊόντα σε απόθεμα</string>
   <string name="products_filter_out_of_stock">Προϊόντα εκτός αποθέματος</string>

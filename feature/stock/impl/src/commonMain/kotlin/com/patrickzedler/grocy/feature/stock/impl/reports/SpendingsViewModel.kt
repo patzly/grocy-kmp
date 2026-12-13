@@ -10,8 +10,8 @@ import com.patrickzedler.grocy.core.design.component.CHART_COLOR_COUNT
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.stock.PricedPurchase
-import com.patrickzedler.grocy.core.model.stock.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.stock.SpendingsGrouping
 import com.patrickzedler.grocy.core.model.stock.SpendingsRange
 import com.patrickzedler.grocy.core.model.stock.SpendingsRangePreset

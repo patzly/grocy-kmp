@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
+import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
 import com.patrickzedler.grocy.core.forms.ShowDisabledChip
 import com.patrickzedler.grocy.core.forms.SortChip
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
@@ -13,7 +14,6 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_all
 import com.patrickzedler.grocy.core.resources.products_filter_in_stock
 import com.patrickzedler.grocy.core.resources.products_filter_out_of_stock
-import com.patrickzedler.grocy.core.resources.products_filter_product_group
 import com.patrickzedler.grocy.core.resources.products_filter_status
 import com.patrickzedler.grocy.core.resources.products_sort_location
 import com.patrickzedler.grocy.core.resources.products_sort_min_stock_amount
@@ -25,8 +25,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Grocy's filter row of the product list as chips: product group and stock status as dropdown
- * chips, "Show disabled" as toggle chip, the sort order, and "Clear filter" while anything is
+ * Grocy's filter row of the product list as chips: product group (with Grocy's "Ungrouped" of
+ * its spendings report) and stock status as dropdown chips, "Show disabled" as toggle chip, the sort order, and "Clear filter" while anything is
  * filtered.
  */
 @Composable
@@ -46,12 +46,10 @@ internal fun ProductFilterBar(
     val all = stringResource(Res.string.data_all)
 
     FilterChipRow(modifier = modifier, contentPadding = contentPadding) {
-        DropdownFilterChip(
-            label = stringResource(Res.string.products_filter_product_group),
-            options = listOf<Int?>(null) + productGroups.map { it.id },
-            selected = filter.productGroupId,
-            optionLabel = { id -> productGroups.firstOrNull { it.id == id }?.name ?: all },
-            onSelect = { id -> onFilterChange { it.copy(productGroupId = id) } },
+        ProductGroupFilterChip(
+            productGroups = productGroups,
+            selected = filter.productGroup,
+            onSelect = { group -> onFilterChange { it.copy(productGroup = group) } },
         )
         DropdownFilterChip(
             label = stringResource(Res.string.products_filter_status),

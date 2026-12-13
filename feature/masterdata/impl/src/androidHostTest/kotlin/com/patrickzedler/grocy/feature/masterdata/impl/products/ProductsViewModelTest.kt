@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.feature.masterdata.impl.products
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshots.Snapshot
 import com.patrickzedler.grocy.core.data.util.RefreshError
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -124,7 +125,7 @@ class ProductsViewModelTest {
     @Test
     fun clearFilterResetsFiltersAndSearch() = runTest(dispatcher) {
         val viewModel = viewModel()
-        viewModel.setFilter { it.copy(showDisabled = true, productGroupId = 1) }
+        viewModel.setFilter { it.copy(showDisabled = true, productGroup = ProductGroupFilter.Group(1)) }
         viewModel.showSearch()
         viewModel.searchState.setTextAndPlaceCursorAtEnd("milk")
         Snapshot.sendApplyNotifications()

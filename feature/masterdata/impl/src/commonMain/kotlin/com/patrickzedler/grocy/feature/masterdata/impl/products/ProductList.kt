@@ -5,6 +5,7 @@ import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
@@ -17,7 +18,7 @@ import com.patrickzedler.grocy.core.model.text.normalizedForSearch
 /** The filters of Grocy's product list; the defaults show every active product. */
 @Immutable
 internal data class ProductFilter(
-    val productGroupId: Int? = null,
+    val productGroup: ProductGroupFilter = ProductGroupFilter.All,
     val stockStatus: StockStatusFilter = StockStatusFilter.ALL,
     val showDisabled: Boolean = false,
 ) {
@@ -97,7 +98,7 @@ internal fun buildProductList(
 
     val filtered = data.products.filter { product ->
         (filter.showDisabled || product.active) &&
-            (filter.productGroupId == null || product.productGroupId == filter.productGroupId) &&
+            filter.productGroup.matches(product.productGroupId) &&
             when (filter.stockStatus) {
                 StockStatusFilter.ALL -> true
                 StockStatusFilter.IN_STOCK -> product.active && product.id in inStock

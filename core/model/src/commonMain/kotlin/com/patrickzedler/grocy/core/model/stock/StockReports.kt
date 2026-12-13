@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.model.stock
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.text.addMonths
 import com.patrickzedler.grocy.core.model.text.epochDayOf
@@ -91,15 +92,6 @@ private fun editedOriginAmount(edit: PriceLogRow, byStock: Map<String, List<Pric
 /** What Grocy's "Spendings" groups by. */
 enum class SpendingsGrouping { PRODUCT, PRODUCT_GROUP, STORE }
 
-/** Grocy's product group filter of the spendings by product. */
-sealed interface ProductGroupFilter {
-    data object All : ProductGroupFilter
-
-    data object Ungrouped : ProductGroupFilter
-
-    data class Group(val id: Int) : ProductGroupFilter
-}
-
 /**
  * One row of Grocy's spendings: a product, product group or store with what its purchases cost.
  * [name] is null for the ungrouped products or purchases without a store; [productGroup] is the
@@ -165,12 +157,6 @@ fun spendingsOf(
     return rows.sortedWith(
         compareBy<SpendingsRow> { it.name != null }.thenBy { it.name?.lowercase() },
     )
-}
-
-private fun ProductGroupFilter.matches(groupId: Int?): Boolean = when (this) {
-    ProductGroupFilter.All -> true
-    ProductGroupFilter.Ungrouped -> groupId == null
-    is ProductGroupFilter.Group -> groupId == id
 }
 
 private fun List<PricedPurchase>.total() = sumOf { it.amount * it.price }

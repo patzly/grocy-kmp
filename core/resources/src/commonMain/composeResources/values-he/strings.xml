@@ -548,7 +548,6 @@
   <string name="products_configure_userfields">הגדרת שדות משתמש</string>
   <string name="products_presets">ערכות מוגדרות למוצרים חדשים</string>
   <string name="products_filter_clear">לבטל את הסינון</string>
-  <string name="products_filter_product_group">קבוצת מוצרים</string>
   <string name="products_filter_status">מצב</string>
   <string name="products_filter_in_stock">מוצרים במלאי</string>
   <string name="products_filter_out_of_stock">מוצרים שנגמרו במלאי</string>

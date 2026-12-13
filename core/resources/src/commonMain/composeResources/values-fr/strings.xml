@@ -548,7 +548,6 @@
   <string name="products_configure_userfields">Configurer les attributs personnalisés</string>
   <string name="products_presets">Modèle pour les nouveaux produits</string>
   <string name="products_filter_clear">Enlever le filtre</string>
-  <string name="products_filter_product_group">Groupe de produit</string>
   <string name="products_filter_status">Status</string>
   <string name="products_filter_in_stock">Produits en stock</string>
   <string name="products_filter_out_of_stock">Produits en rupture de stock</string>

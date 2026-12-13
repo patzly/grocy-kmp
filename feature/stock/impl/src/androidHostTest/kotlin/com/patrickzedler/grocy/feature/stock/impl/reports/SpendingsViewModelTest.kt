@@ -1,6 +1,6 @@
 package com.patrickzedler.grocy.feature.stock.impl.reports
 
-import com.patrickzedler.grocy.core.model.stock.ProductGroupFilter
+import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.stock.SpendingsGrouping
 import com.patrickzedler.grocy.core.model.stock.SpendingsRangePreset
 import com.patrickzedler.grocy.core.model.text.epochDayOf

@@ -196,17 +196,19 @@ scene, not the window (`PaneBackgroundScene` provides it).
   once the list scrolled to the top: opened while scrolling, the field took the focus when the list
   passed it and bringing it into view stopped the scrolling short of the top). `ProductFilterBar`
   has outlined Material 3 chips with a `surfaceContainerLow` container (they lie on the background)
-  and no elevation in any state, one per filter: product group and status as dropdown filter chips
-  that are selected and show the value while not "All", "Show disabled" as toggle chip, a sort chip,
-  and "Clear filter" as assist chip with a reset icon at its start while a filter (not the search)
-  is active; chips use the standard overloads with Material's 8.dp rounded rectangle, not the
-  morphing `shapes` overloads whose tokens are full round). Every chip, also the choices of forms
-  (weekdays, checklist userfields), has no elevation in any state (`filterChipElevation`): the web
-  draws the hover elevation of an outlined chip as a dark frame. Back closes an open search first
-  (`NavigationBackHandler`, also the browser's back) and stays on the list and a floating toolbar
-  (Add as FAB, Configure userfields (the product userfields), Presets for new products, Scroll to
-  top, Search last). Filtering, sorting and the fuzzy search are the pure `buildProductList`: in
-  stock means `amount_aggregated > 0` of an active product, like Grocy's `stock_current`.
+  and no elevation in any state, one per filter: product group (`ProductGroupFilterChip`, with
+  "Ungrouped" for products without group like Grocy's spendings report, not its product list) and
+  status as dropdown filter chips that are selected and show the value while not "All", "Show
+  disabled" as toggle chip, a sort chip, and "Clear filter" as assist chip with a reset icon at its
+  start while a filter (not the search) is active; chips use the standard overloads with Material's
+  8.dp rounded rectangle, not the morphing `shapes` overloads whose tokens are full round). Every
+  chip, also the choices of forms (weekdays, checklist userfields), has no elevation in any state
+  (`filterChipElevation`): the web draws the hover elevation of an outlined chip as a dark frame.
+  Back closes an open search first (`NavigationBackHandler`, also the browser's back) and stays on
+  the list and a floating toolbar (Add as FAB, Configure userfields (the product userfields),
+  Presets for new products, Scroll to top, Search last). Filtering, sorting and the fuzzy search are
+  the pure `buildProductList`: in stock means `amount_aggregated > 0` of an active product, like
+  Grocy's `stock_current`.
 - Related objects of forms (`barcode/`, `conversion/`, `related/`): Grocy's popup forms are
   `FormDialog`s (Save with loading indicator, Cancel, the server's error above the groups),
   their state lives in a ViewModel (`ProductBarcodesViewModel`, `ConversionsViewModel`, shown

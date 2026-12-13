@@ -508,7 +508,6 @@
   <string name="products_configure_userfields">配置自定义字段</string>
   <string name="products_presets">新产品预设</string>
   <string name="products_filter_clear">清除筛选</string>
-  <string name="products_filter_product_group">产品组</string>
   <string name="products_filter_status">状态</string>
   <string name="products_filter_in_stock">有库存的产品</string>
   <string name="products_filter_out_of_stock">缺货的产品</string>
