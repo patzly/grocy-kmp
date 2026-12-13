@@ -71,6 +71,7 @@ import com.patrickzedler.grocy.core.ui.LocalAppMenuLinks
 import com.patrickzedler.grocy.core.ui.PdfDocumentView
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
 import com.patrickzedler.grocy.core.ui.SavedFile
+import com.patrickzedler.grocy.core.ui.fileDragSource
 import com.patrickzedler.grocy.core.ui.rememberAppMenu
 import com.patrickzedler.grocy.core.ui.rememberDocumentPrinter
 import com.patrickzedler.grocy.core.ui.rememberFileOpener
@@ -166,7 +167,8 @@ internal fun EquipmentDetailScreen(
                             painter = painterResource(Res.drawable.ic_rounded_download),
                             contentDescription = stringResource(Res.string.equipment_download),
                             onClick = { save(SavedFile(file.fileName, file.bytes)) },
-                            modifier = actionModifier,
+                            // The file itself, e.g. into a mail beside the app
+                            modifier = actionModifier.fileDragSource(file.bytes, file.fileName),
                             interactionSource = interactionSource,
                         )
                     },
