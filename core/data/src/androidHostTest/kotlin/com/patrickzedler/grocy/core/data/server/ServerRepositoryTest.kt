@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.server
 
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
+import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
@@ -13,9 +14,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 
@@ -41,6 +42,7 @@ class ServerRepositoryTest {
         masterDataRepository = masterDataRepository,
         grocyReleases = server.grocyReleases,
         scope = backgroundScope,
+        sessions = credentialStore.sessions,
     )
 
     @Test
@@ -52,6 +54,29 @@ class ServerRepositoryTest {
         val state = repository.server.filterNotNull().filter { it.grocyVersion != null }.first()
         assertEquals(ServerState(apiKey, grocyVersion = "4.7.1"), state)
         assertFalse(state.isDemo)
+    }
+
+    @Test
+    fun serverNamesWhoIsLoggedIn() = runTest {
+        credentialStore.saveSessions(
+            listOf(
+                SavedSession(ServerConnection.Demo(), username = "demo"),
+                SavedSession(apiKey, userId = 1, username = "anna", displayName = "Anna Smith"),
+            ),
+        )
+
+        val state = repository().server.filterNotNull().first { it.user != null }
+
+        assertEquals("Anna Smith", state.user)
+    }
+
+    @Test
+    fun aUserWithoutDisplayNameIsNamedByTheUsername() = runTest {
+        credentialStore.saveSessions(listOf(SavedSession(apiKey, userId = 1, username = "anna")))
+
+        val state = repository().server.filterNotNull().first { it.user != null }
+
+        assertEquals("anna", state.user)
     }
 
     @Test

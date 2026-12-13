@@ -359,6 +359,7 @@
   <string name="settings_server_version_update_title">Grocy güncellemesi mevcut</string>
   <string name="settings_server_version_update_message">Grocy %1$s mevcut, sunucuda %2$s çalışıyor. En son iyileştirmeler için sunucuyu güncelle.</string>
   <string name="settings_server_url">Sunucu URL’si</string>
+  <string name="settings_server_user">Giriş yapan</string>
   <string name="settings_server_version">Grocy sürümü</string>
   <string name="settings_server_version_loading">Yükleniyor…</string>
   <string name="settings_server_version_unknown">Bilinmiyor</string>

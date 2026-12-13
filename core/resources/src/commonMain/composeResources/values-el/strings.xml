@@ -359,6 +359,7 @@
   <string name="settings_server_version_update_title">Διαθέσιμη ενημέρωση του Grocy</string>
   <string name="settings_server_version_update_message">Το Grocy %1$s είναι διαθέσιμο, ο διακομιστής εκτελεί το %2$s. Ενημέρωσε τον διακομιστή για τις πιο πρόσφατες βελτιώσεις.</string>
   <string name="settings_server_url">URL διακομιστή</string>
+  <string name="settings_server_user">Συνδεδεμένος ως</string>
   <string name="settings_server_version">Έκδοση Grocy</string>
   <string name="settings_server_version_loading">Φόρτωση…</string>
   <string name="settings_server_version_unknown">Άγνωστη</string>

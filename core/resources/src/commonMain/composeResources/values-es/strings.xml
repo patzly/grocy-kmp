@@ -368,6 +368,7 @@
   <string name="settings_server_version_update_title">Actualización de Grocy disponible</string>
   <string name="settings_server_version_update_message">Grocy %1$s está disponible y el servidor ejecuta %2$s. Actualiza el servidor para obtener las últimas mejoras.</string>
   <string name="settings_server_url">URL del servidor</string>
+  <string name="settings_server_user">Sesión iniciada como</string>
   <string name="settings_server_version">Versión de Grocy</string>
   <string name="settings_server_version_loading">Cargando…</string>
   <string name="settings_server_version_unknown">Desconocida</string>

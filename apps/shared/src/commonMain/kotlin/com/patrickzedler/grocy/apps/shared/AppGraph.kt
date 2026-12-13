@@ -321,6 +321,7 @@ class AppGraph(
         masterDataRepository = masterDataRepository,
         grocyReleases = GitHubReleases(httpClient, GROCY_GITHUB_REPOSITORY),
         scope = appScope,
+        sessions = platform.credentialStore.sessions,
     )
 
     internal val unlockRepository by lazy {

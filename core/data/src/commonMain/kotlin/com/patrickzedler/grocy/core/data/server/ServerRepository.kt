@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.server
 
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.update.isNewerVersion
+import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.network.GitHubReleases
@@ -20,6 +21,8 @@ data class ServerState(
     val connection: ServerConnection,
     /** Null until the server's version was downloaded once. */
     val grocyVersion: String?,
+    /** Who is logged in, Grocy's display name or the username; null while unknown. */
+    val user: String? = null,
 ) {
     /** Grocy's public demo, where everything entered is visible to everyone. */
     val isDemo: Boolean
@@ -51,18 +54,32 @@ const val GROCY_GITHUB_REPOSITORY = "grocy/grocy"
  *
  * @param connection the stored connection, null when logged out.
  * @param grocyReleases the releases of [GROCY_GITHUB_REPOSITORY].
+ * @param sessions the stored sessions, which know who logged in to [connection].
  */
 class ServerRepository(
     connection: Flow<ServerConnection?>,
     private val masterDataRepository: MasterDataRepository,
     private val grocyReleases: GitHubReleases,
     scope: CoroutineScope,
+    sessions: Flow<List<SavedSession>>,
 ) {
 
     /** Null while logged out and for the moment until the stored login is read. */
     val server: StateFlow<ServerState?> =
-        combine(connection, masterDataRepository.systemInfo) { connection, systemInfo ->
-            connection?.let { ServerState(it, systemInfo?.grocyVersion) }
+        combine(
+            connection,
+            sessions,
+            masterDataRepository.systemInfo,
+        ) { connection, sessions, systemInfo ->
+            connection?.let { current ->
+                val session = sessions.firstOrNull { it.connection == current }
+                ServerState(
+                    connection = current,
+                    grocyVersion = systemInfo?.grocyVersion,
+                    user = (session?.displayName?.ifBlank { null } ?: session?.username)
+                        ?.ifBlank { null },
+                )
+            }
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**

@@ -377,6 +377,7 @@
   <string name="settings_server_version_update_title">Je dostupná aktualizace Grocy</string>
   <string name="settings_server_version_update_message">Je dostupné Grocy %1$s, na serveru běží %2$s. Aktualizuj server, abys získal nejnovější vylepšení.</string>
   <string name="settings_server_url">URL serveru</string>
+  <string name="settings_server_user">Přihlášen jako</string>
   <string name="settings_server_version">Verze Grocy</string>
   <string name="settings_server_version_loading">Načítání…</string>
   <string name="settings_server_version_unknown">Neznámá</string>

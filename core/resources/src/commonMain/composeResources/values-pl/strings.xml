@@ -377,6 +377,7 @@
   <string name="settings_server_version_update_title">Dostępna aktualizacja Grocy</string>
   <string name="settings_server_version_update_message">Dostępne jest Grocy %1$s, na serwerze działa %2$s. Zaktualizuj serwer, aby otrzymać najnowsze ulepszenia.</string>
   <string name="settings_server_url">Adres URL serwera</string>
+  <string name="settings_server_user">Zalogowano jako</string>
   <string name="settings_server_version">Wersja Grocy</string>
   <string name="settings_server_version_loading">Wczytywanie…</string>
   <string name="settings_server_version_unknown">Nieznana</string>

@@ -350,6 +350,7 @@
   <string name="settings_server_version_update_title">Grocyのアップデートがあります</string>
   <string name="settings_server_version_update_message">Grocy %1$sが利用可能です。サーバーでは%2$sが動作しています。最新の改善を利用するにはサーバーを更新してください。</string>
   <string name="settings_server_url">サーバーURL</string>
+  <string name="settings_server_user">ログイン中のユーザー</string>
   <string name="settings_server_version">Grocyのバージョン</string>
   <string name="settings_server_version_loading">読み込み中…</string>
   <string name="settings_server_version_unknown">不明</string>

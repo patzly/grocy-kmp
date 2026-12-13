@@ -400,6 +400,7 @@
   <string name="settings_server_version_update_title">Grocy update available</string>
   <string name="settings_server_version_update_message">Grocy %1$s is available, the server runs %2$s. Update the server to get the latest improvements.</string>
   <string name="settings_server_url">Server URL</string>
+  <string name="settings_server_user">Logged in as</string>
   <string name="settings_server_version">Grocy version</string>
   <string name="settings_server_version_loading">Loading…</string>
   <string name="settings_server_version_unknown">Unknown</string>

@@ -64,6 +64,7 @@ class ServerSettingsViewModelTest {
             masterDataRepository = masterDataRepository,
             grocyReleases = server.grocyReleases,
             scope = backgroundScope + UnconfinedTestDispatcher(testScheduler),
+            sessions = credentialStore.sessions,
         )
         // At app start the database has long answered when the screen opens
         serverRepository.server.first { it != null }

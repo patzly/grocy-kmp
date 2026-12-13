@@ -350,6 +350,7 @@
   <string name="settings_server_version_update_title">Grocy 有可用更新</string>
   <string name="settings_server_version_update_message">Grocy %1$s 已发布，服务器运行的是 %2$s。更新服务器以获得最新改进。</string>
   <string name="settings_server_url">服务器 URL</string>
+  <string name="settings_server_user">当前登录用户</string>
   <string name="settings_server_version">Grocy 版本</string>
   <string name="settings_server_version_loading">正在加载…</string>
   <string name="settings_server_version_unknown">未知</string>

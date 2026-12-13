@@ -63,6 +63,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_build
 import com.patrickzedler.grocy.core.resources.ic_rounded_dns
 import com.patrickzedler.grocy.core.resources.ic_rounded_info
 import com.patrickzedler.grocy.core.resources.ic_rounded_logout
+import com.patrickzedler.grocy.core.resources.ic_rounded_person
 import com.patrickzedler.grocy.core.resources.ic_rounded_refresh
 import com.patrickzedler.grocy.core.resources.ic_rounded_tune
 import com.patrickzedler.grocy.core.resources.settings_certificates
@@ -88,6 +89,7 @@ import com.patrickzedler.grocy.core.resources.settings_server_reload_offline
 import com.patrickzedler.grocy.core.resources.settings_server_restart_message
 import com.patrickzedler.grocy.core.resources.settings_server_restart_title
 import com.patrickzedler.grocy.core.resources.settings_server_url
+import com.patrickzedler.grocy.core.resources.settings_server_user
 import com.patrickzedler.grocy.core.resources.settings_server_version
 import com.patrickzedler.grocy.core.resources.settings_server_version_check_failed
 import com.patrickzedler.grocy.core.resources.settings_server_version_loading
@@ -266,13 +268,16 @@ private fun LazyListScope.serverSettings(
             DemoServerWarning()
         }
     }
+    // Grocy's web frontend names the user in its top bar; the app as soon as the login knows it
+    val user = server.user
+    val serverCount = if (user != null) 3 else 2
     segmentedGroup(key = "server") {
         ValueItem(
             title = stringResource(Res.string.settings_server_url),
             value = server.connection.serverUrl,
             icon = Res.drawable.ic_rounded_dns,
             index = 0,
-            count = 2,
+            count = serverCount,
             // Only a demo can be swapped for another, an own server needs a new login
             onClick = if (server.isDemo) {
                 { if (!isSwitchingDemoServer) onUrlClick() }
@@ -281,12 +286,21 @@ private fun LazyListScope.serverSettings(
             },
             isLoading = isSwitchingDemoServer,
         )
+        if (user != null) {
+            ValueItem(
+                title = stringResource(Res.string.settings_server_user),
+                value = user,
+                icon = Res.drawable.ic_rounded_person,
+                index = 1,
+                count = serverCount,
+            )
+        }
         ActionItem(
             title = stringResource(Res.string.settings_server_logout),
             description = stringResource(Res.string.settings_server_logout_description),
             icon = Res.drawable.ic_rounded_logout,
-            index = 1,
-            count = 2,
+            index = serverCount - 1,
+            count = serverCount,
             onClick = onLogoutClick,
         )
     }
@@ -553,7 +567,11 @@ private fun ServerSettingsDemoPreview() {
             onFeedbackClick = {},
         ) {
             serverSettings(
-                server = ServerState(ServerConnection.Demo(), grocyVersion = "4.7.1"),
+                server = ServerState(
+                             ServerConnection.Demo(),
+                             grocyVersion = "4.7.1",
+                             user = "Demo User",
+                         ),
                 config = ServerConfig(equipment = false),
                 isLoadingVersion = false,
                 isSwitchingDemoServer = false,

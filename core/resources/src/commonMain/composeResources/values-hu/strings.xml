@@ -359,6 +359,7 @@
   <string name="settings_server_version_update_title">Grocy frissítés érhető el</string>
   <string name="settings_server_version_update_message">Elérhető a Grocy %1$s, a szerveren %2$s fut. Frissítsd a szervert a legújabb fejlesztésekért.</string>
   <string name="settings_server_url">Szerver URL</string>
+  <string name="settings_server_user">Bejelentkezve mint</string>
   <string name="settings_server_version">Grocy verzió</string>
   <string name="settings_server_version_loading">Betöltés…</string>
   <string name="settings_server_version_unknown">Ismeretlen</string>

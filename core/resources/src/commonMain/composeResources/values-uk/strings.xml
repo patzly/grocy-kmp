@@ -377,6 +377,7 @@
   <string name="settings_server_version_update_title">Доступне оновлення Grocy</string>
   <string name="settings_server_version_update_message">Доступний Grocy %1$s, на сервері працює %2$s. Оновіть сервер, щоб отримати останні покращення.</string>
   <string name="settings_server_url">URL сервера</string>
+  <string name="settings_server_user">Ви увійшли як</string>
   <string name="settings_server_version">Версія Grocy</string>
   <string name="settings_server_version_loading">Завантаження…</string>
   <string name="settings_server_version_unknown">Невідома</string>

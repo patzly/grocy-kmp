@@ -359,6 +359,7 @@
   <string name="settings_server_version_update_title">Grocy-oppdatering tilgjengelig</string>
   <string name="settings_server_version_update_message">Grocy %1$s er tilgjengelig, serveren kjører %2$s. Oppdater serveren for å få de nyeste forbedringene.</string>
   <string name="settings_server_url">Server-URL</string>
+  <string name="settings_server_user">Logget inn som</string>
   <string name="settings_server_version">Grocy-versjon</string>
   <string name="settings_server_version_loading">Laster inn…</string>
   <string name="settings_server_version_unknown">Ukjent</string>

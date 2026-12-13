@@ -368,6 +368,7 @@
   <string name="settings_server_version_update_title">יש עדכון ל-Grocy</string>
   <string name="settings_server_version_update_message">Grocy %1$s זמין, בשרת פועלת הגרסה %2$s. כדאי לעדכן את השרת כדי לקבל את השיפורים האחרונים.</string>
   <string name="settings_server_url">כתובת השרת</string>
+  <string name="settings_server_user">מחובר בתור</string>
   <string name="settings_server_version">גרסת Grocy</string>
   <string name="settings_server_version_loading">בטעינה…</string>
   <string name="settings_server_version_unknown">לא ידועה</string>

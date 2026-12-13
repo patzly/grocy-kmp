@@ -359,6 +359,7 @@
   <string name="settings_server_version_update_title">Grocy uuendus on saadaval</string>
   <string name="settings_server_version_update_message">Grocy %1$s on saadaval, serveris töötab %2$s. Uuenda serverit, et saada uusimad täiustused.</string>
   <string name="settings_server_url">Serveri URL</string>
+  <string name="settings_server_user">Sisse logitud kasutajana</string>
   <string name="settings_server_version">Grocy versioon</string>
   <string name="settings_server_version_loading">Laadimine…</string>
   <string name="settings_server_version_unknown">Teadmata</string>

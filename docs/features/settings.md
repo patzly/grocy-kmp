@@ -126,23 +126,24 @@ the products in one step) and Backup and restore (below) and "Reset all" (below)
   non-clickable `DemoServerWarning` on the item's surface, icon and title in `error` (an
   `errorContainer` stands out too little from `surfaceContainer`) (warning icon, "Public demo
   server", supporting text that everything entered is public until the demo resets its changes once
-  a day); then server URL and Grocy version, then "Reload configuration" and "Logout". On a demo the
-  URL opens `DemoServerDialog`: all of Grocy's demos (`DemoServers` of `core:model`, the language
-  menu the demos show themselves, e.g. `https://de.demo.grocy.info`; `demoServerFor` maps app tags
-  such as "nb" and "iw"), named like the language dialog. `DemoServerSwitcher` checks the chosen
-  demo (`AuthRepository.verify`, a demo that is down never replaces a working one), logs in to it
-  (clears the data) and downloads its configuration. The version checks Grocy's newest GitHub
-  release (`ServerRepository.checkGrocyVersion`: the server's version downloaded anew, the stored
-  one offline, compared with `releases/latest` of `grocy/grocy`): up to date or a newer version with
-  a link to its release as `TextDialog`, a failed check as snackbar. `ServerRepository`
-  (`core:data`, eager `StateFlow` in the app scope) combines the stored connection with the stored
-  `SystemInfo` (`server_values` key `system_info`, written by every `MasterDataRepository.refresh`);
-  opening the screen downloads the version again quietly (an update of the server changes it).
-  Reloading downloads version, `/system/config` and user settings
-  (`MasterDataRepository.reloadConfiguration`) and then asks whether to restart now
-  (`PlatformDependencies.restartApp`: a new process on Android, a page reload on the web, which
-  keeps the back stack); failures show as snackbar. Logout goes through `AuthRepository.logout`; the
-  screen keeps showing the server while it slides out.
+  a day); then server URL, "Logged in as" with Grocy's display name or the username (once the login
+  knows it, from the stored session, `ServerState.user`) and Grocy version, then "Reload
+  configuration" and "Logout". On a demo the URL opens `DemoServerDialog`: all of Grocy's demos
+  (`DemoServers` of `core:model`, the language menu the demos show themselves, e.g.
+  `https://de.demo.grocy.info`; `demoServerFor` maps app tags such as "nb" and "iw"), named like the
+  language dialog. `DemoServerSwitcher` checks the chosen demo (`AuthRepository.verify`, a demo that
+  is down never replaces a working one), logs in to it (clears the data) and downloads its
+  configuration. The version checks Grocy's newest GitHub release
+  (`ServerRepository.checkGrocyVersion`: the server's version downloaded anew, the stored one
+  offline, compared with `releases/latest` of `grocy/grocy`): up to date or a newer version with a
+  link to its release as `TextDialog`, a failed check as snackbar. `ServerRepository` (`core:data`,
+  eager `StateFlow` in the app scope) combines the stored connection with the stored `SystemInfo`
+  (`server_values` key `system_info`, written by every `MasterDataRepository.refresh`); opening the
+  screen downloads the version again quietly (an update of the server changes it). Reloading
+  downloads version, `/system/config` and user settings (`MasterDataRepository.reloadConfiguration`)
+  and then asks whether to restart now (`PlatformDependencies.restartApp`: a new process on Android,
+  a page reload on the web, which keeps the back stack); failures show as snackbar. Logout goes
+  through `AuthRepository.logout`; the screen keeps showing the server while it slides out.
 
 - Certificates (`CertificateSettingsRoute`, `CertificatesScreen`, also from the manual login,
   since a server demanding a client certificate cannot be reached without): the client certificate
