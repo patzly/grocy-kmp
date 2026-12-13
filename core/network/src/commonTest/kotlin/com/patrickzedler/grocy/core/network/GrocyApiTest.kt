@@ -234,7 +234,16 @@ class GrocyApiTest {
 
         val user = api.currentUser(DEMO)
 
-        assertEquals(User(id = 1, username = "admin", displayName = "Demo User"), user)
+        assertEquals(
+            User(
+                id = 1,
+                username = "admin",
+                displayName = "Demo User",
+                firstName = "Demo",
+                lastName = "User",
+            ),
+            user,
+        )
         assertEquals("/api/user", requests.single().url.encodedPath)
     }
 

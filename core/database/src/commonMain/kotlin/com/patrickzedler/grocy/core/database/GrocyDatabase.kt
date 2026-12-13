@@ -65,7 +65,7 @@ import androidx.room3.RoomDatabaseConstructor
         PendingExecutionUndoEntity::class,
         DiscardedExecutionEntity::class,
     ],
-    version = 16,
+    version = 17,
     autoMigrations = [
         // 2 adds product_thumbnails
         AutoMigration(from = 1, to = 2),
@@ -103,6 +103,8 @@ import androidx.room3.RoomDatabaseConstructor
         AutoMigration(from = 14, to = 15),
         // 16 adds the items put on shopping lists offline and not sent yet
         AutoMigration(from = 15, to = 16),
+        // 17 adds the names, pictures and userfield values of the users, Grocy's users page
+        AutoMigration(from = 16, to = 17),
     ],
 )
 @ConstructedBy(GrocyDatabaseConstructor::class)

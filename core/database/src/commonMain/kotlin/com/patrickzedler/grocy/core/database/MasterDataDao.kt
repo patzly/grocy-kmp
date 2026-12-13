@@ -278,6 +278,9 @@ interface MasterDataDao {
     @Query("DELETE FROM userfields WHERE id = :id")
     suspend fun deleteUserfield(id: Int)
 
+    @Query("DELETE FROM users WHERE id = :id")
+    suspend fun deleteUser(id: Int)
+
     @Query("DELETE FROM product_barcodes WHERE id = :id")
     suspend fun deleteProductBarcode(id: Int)
 

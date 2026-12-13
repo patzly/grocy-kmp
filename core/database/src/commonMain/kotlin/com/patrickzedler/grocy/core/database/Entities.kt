@@ -341,12 +341,16 @@ data class UserentityEntity(
     @ColumnInfo(name = "icon_css_class") val iconCssClass: String?,
 )
 
-/** The server's users, e.g. to assign chores to. */
+/** The server's users, e.g. to assign chores to, as Grocy's users page shows them. */
 @Entity(tableName = "users")
 data class UserEntity(
     @PrimaryKey val id: Int,
     val username: String,
     @ColumnInfo(name = "display_name") val displayName: String,
+    @ColumnInfo(name = "first_name") val firstName: String? = null,
+    @ColumnInfo(name = "last_name") val lastName: String? = null,
+    @ColumnInfo(name = "picture_file_name") val pictureFileName: String? = null,
+    @ColumnInfo(defaultValue = "{}") val userfields: String = "{}",
 )
 
 /** Small values of the server as JSON, e.g. its feature flags and the user settings. */

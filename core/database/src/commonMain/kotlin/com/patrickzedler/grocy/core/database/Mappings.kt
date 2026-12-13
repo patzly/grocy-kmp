@@ -259,9 +259,25 @@ fun Userentity.toEntity() =
 fun UserentityEntity.toModel() =
     Userentity(id, name, caption, description, showInSidebarMenu, iconCssClass)
 
-fun User.toEntity() = UserEntity(id, username, displayName)
+fun User.toEntity() = UserEntity(
+    id = id,
+    username = username,
+    displayName = displayName,
+    firstName = firstName,
+    lastName = lastName,
+    pictureFileName = pictureFileName,
+    userfields = encodeUserfieldValues(userfields),
+)
 
-fun UserEntity.toModel() = User(id, username, displayName)
+fun UserEntity.toModel() = User(
+    id = id,
+    username = username,
+    displayName = displayName,
+    firstName = firstName,
+    lastName = lastName,
+    pictureFileName = pictureFileName,
+    userfields = decodeUserfieldValues(userfields),
+)
 
 fun ProductBarcode.toEntity() = ProductBarcodeEntity(
     id = id,

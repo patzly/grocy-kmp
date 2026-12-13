@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.network
 
+import com.patrickzedler.grocy.core.model.GrocyPermission
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.SystemInfo
 import com.patrickzedler.grocy.core.model.User
@@ -52,26 +53,29 @@ import com.patrickzedler.grocy.core.model.stock.StockLocationAmount
 import com.patrickzedler.grocy.core.model.stock.StockLogEntry
 import com.patrickzedler.grocy.core.model.stock.TransferBooking
 import com.patrickzedler.grocy.core.model.tasks.Task
-import com.patrickzedler.grocy.core.network.dto.CalendarSharingLinkDto
 import com.patrickzedler.grocy.core.network.dto.AveragePriceDto
 import com.patrickzedler.grocy.core.network.dto.BatteryChargeCycleDto
 import com.patrickzedler.grocy.core.network.dto.BatteryDetailsDto
 import com.patrickzedler.grocy.core.network.dto.BatteryDto
+import com.patrickzedler.grocy.core.network.dto.CalendarSharingLinkDto
 import com.patrickzedler.grocy.core.network.dto.ChoreDetailsDto
 import com.patrickzedler.grocy.core.network.dto.ChoreDto
 import com.patrickzedler.grocy.core.network.dto.ChoreLogDto
 import com.patrickzedler.grocy.core.network.dto.CreatedObjectDto
 import com.patrickzedler.grocy.core.network.dto.CurrentBatteryDto
 import com.patrickzedler.grocy.core.network.dto.CurrentChoreDto
+import com.patrickzedler.grocy.core.network.dto.DbChangedTimeDto
 import com.patrickzedler.grocy.core.network.dto.EquipmentDto
 import com.patrickzedler.grocy.core.network.dto.ErrorDto
+import com.patrickzedler.grocy.core.network.dto.ExternalBarcodeLookupDto
 import com.patrickzedler.grocy.core.network.dto.LastPurchaseDto
 import com.patrickzedler.grocy.core.network.dto.LocationDto
 import com.patrickzedler.grocy.core.network.dto.MealPlanEntryDto
 import com.patrickzedler.grocy.core.network.dto.MealPlanSectionDto
 import com.patrickzedler.grocy.core.network.dto.NORMAL_RECIPE_TYPE
+import com.patrickzedler.grocy.core.network.dto.PermissionDto
 import com.patrickzedler.grocy.core.network.dto.PriceHistoryDto
-import com.patrickzedler.grocy.core.network.dto.ExternalBarcodeLookupDto
+import com.patrickzedler.grocy.core.network.dto.PriceLogDto
 import com.patrickzedler.grocy.core.network.dto.ProductBarcodeDto
 import com.patrickzedler.grocy.core.network.dto.ProductDetailsDto
 import com.patrickzedler.grocy.core.network.dto.ProductDto
@@ -92,14 +96,13 @@ import com.patrickzedler.grocy.core.network.dto.ShoppingListItemDto
 import com.patrickzedler.grocy.core.network.dto.StockDto
 import com.patrickzedler.grocy.core.network.dto.StockEntryDto
 import com.patrickzedler.grocy.core.network.dto.StockLocationDto
-import com.patrickzedler.grocy.core.network.dto.PriceLogDto
 import com.patrickzedler.grocy.core.network.dto.StockLogDto
 import com.patrickzedler.grocy.core.network.dto.StoreDto
-import com.patrickzedler.grocy.core.network.dto.DbChangedTimeDto
 import com.patrickzedler.grocy.core.network.dto.SystemInfoDto
 import com.patrickzedler.grocy.core.network.dto.TaskCategoryDto
 import com.patrickzedler.grocy.core.network.dto.TaskDto
 import com.patrickzedler.grocy.core.network.dto.UserDto
+import com.patrickzedler.grocy.core.network.dto.UserPermissionDto
 import com.patrickzedler.grocy.core.network.dto.UserentityDto
 import com.patrickzedler.grocy.core.network.dto.UserfieldDto
 import com.patrickzedler.grocy.core.network.dto.UserobjectDto
@@ -543,6 +546,104 @@ class GrocyApi(
     /** All users; needs Grocy's permission to read users. */
     suspend fun users(connection: ServerConnection): List<User> =
         get<List<UserDto>>(connection, "users").map { it.toModel() }
+
+    /**
+     * Creates [user] (its id is ignored) with [password] or edits it, keeping its password while
+     * [password] is null, and returns its id. Grocy answers a new user without its id, so it is
+     * looked up by the username, which Grocy keeps unique.
+     */
+    suspend fun saveUser(connection: ServerConnection, user: User, password: String?): Int {
+        val json = buildJsonObject {
+            put("username", user.username)
+            // Grocy's edit takes no null names
+            put("first_name", user.firstName.orEmpty())
+            put("last_name", user.lastName.orEmpty())
+            if (password != null) put("password", password)
+            put("picture_file_name", user.pictureFileName)
+        }
+        if (user.id != NEW_OBJECT_ID) {
+            execute(
+                connection,
+                HttpMethod.Put,
+                listOf(USERS, user.id.toString()),
+                body = jsonBody(json),
+            )
+            return user.id
+        }
+        execute(connection, HttpMethod.Post, listOf(USERS), body = jsonBody(json))
+        return users(connection).firstOrNull { it.username == user.username }?.id
+            ?: throw GrocyApiException.NotGrocyServer()
+    }
+
+    suspend fun deleteUser(connection: ServerConnection, id: Int) {
+        execute(connection, HttpMethod.Delete, listOf(USERS, id.toString()))
+    }
+
+    /** Grocy's permission tree, every permission with its parent. */
+    suspend fun permissions(connection: ServerConnection): List<GrocyPermission> =
+        get<List<PermissionDto>>(connection, "objects", PERMISSION_HIERARCHY)
+            .mapNotNull { it.toModel() }
+
+    /** The ids of the permissions granted to user [userId]; needs Grocy's "ADMIN". */
+    suspend fun userPermissions(connection: ServerConnection, userId: Int): Set<Int> =
+        get<List<UserPermissionDto>>(connection, USERS, userId.toString(), "permissions")
+            .mapNotNull { it.permissionId }
+            .toSet()
+
+    /** Grants user [userId] exactly [permissionIds], like Grocy's "Save" of its permissions. */
+    suspend fun setUserPermissions(
+        connection: ServerConnection,
+        userId: Int,
+        permissionIds: Collection<Int>,
+    ) {
+        execute(
+            connection,
+            HttpMethod.Put,
+            listOf(USERS, userId.toString(), "permissions"),
+            body = jsonBody(
+                buildJsonObject {
+                    put("permissions", JsonArray(permissionIds.sorted().map { JsonPrimitive(it) }))
+                },
+            ),
+        )
+    }
+
+    /** The user picture [fileName], scaled by Grocy to at most [maxWidth] pixels. */
+    suspend fun userPicture(
+        connection: ServerConnection,
+        fileName: String,
+        maxWidth: Int,
+    ): ByteArray {
+        val response = execute(
+            connection,
+            HttpMethod.Get,
+            listOf("files", USER_PICTURES, Base64.encode(fileName.encodeToByteArray())),
+            query = listOf("force_serve_as" to "picture", "best_fit_width" to maxWidth.toString()),
+        )
+        return response.bodyAsBytes()
+    }
+
+    /** Uploads a user picture; Grocy never overwrites a file, so [fileName] must be new. */
+    suspend fun uploadUserPicture(
+        connection: ServerConnection,
+        fileName: String,
+        bytes: ByteArray,
+    ) {
+        execute(
+            connection,
+            HttpMethod.Put,
+            listOf("files", USER_PICTURES, Base64.encode(fileName.encodeToByteArray())),
+            body = ByteArrayContent(bytes, ContentType.Application.OctetStream),
+        )
+    }
+
+    suspend fun deleteUserPicture(connection: ServerConnection, fileName: String) {
+        execute(
+            connection,
+            HttpMethod.Delete,
+            listOf("files", USER_PICTURES, Base64.encode(fileName.encodeToByteArray())),
+        )
+    }
 
     suspend fun productBarcodes(connection: ServerConnection): List<ProductBarcode> =
         get<List<ProductBarcodeDto>>(connection, "objects", PRODUCT_BARCODES)
@@ -1675,6 +1776,9 @@ class GrocyApi(
         private const val USERENTITIES = "userentities"
         private const val USEROBJECTS = "userobjects"
         private const val USERFIELDS = "userfields"
+        private const val USERS = "users"
+        private const val USER_PICTURES = "userpictures"
+        private const val PERMISSION_HIERARCHY = "permission_hierarchy"
         private const val PRODUCT_PICTURES = "productpictures"
         private const val RECIPES = "recipes"
         private const val RECIPE_INGREDIENTS = "recipes_pos"

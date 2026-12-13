@@ -7,6 +7,7 @@ import com.patrickzedler.grocy.core.database.ProductThumbnailEntity
 import com.patrickzedler.grocy.core.database.ServerValueEntity
 import com.patrickzedler.grocy.core.database.toEntity
 import com.patrickzedler.grocy.core.database.toModel
+import com.patrickzedler.grocy.core.model.GrocyPermission
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.SystemInfo
 import com.patrickzedler.grocy.core.model.User
@@ -168,9 +169,9 @@ class MasterDataRepository(
             val batteries = async { api.batteries(connection) }
             val taskCategories = async { api.taskCategories(connection) }
             val userentities = async { api.userentities(connection) }
-            // Reading users needs a permission of its own, the rest works without them
-            val users = async { usersOrNull(connection) }
             val userfields = async { api.allUserfields(connection) }
+            // Reading users needs a permission of its own, the rest works without them
+            val users = async { usersOrNull(connection) { userfields.await() } }
             val config = async { api.serverConfig(connection) }
             val settings = async { api.userSettings(connection) }
             val systemInfo = async { api.systemInfo(connection) }
@@ -326,10 +327,103 @@ class MasterDataRepository(
         dao.insertResolvedQuantityUnitConversions(resolved.map { it.toEntity() })
     }
 
-    private suspend fun usersOrNull(connection: ServerConnection): List<User>? = try {
-        api.users(connection)
-    } catch (e: GrocyApiException.HttpError) {
-        if (e.statusCode == HTTP_FORBIDDEN) null else throw e
+    /**
+     * The users, null without Grocy's permission to read them; with [userfields] their values
+     * of the fields Grocy's users have, one request per user, which only those fields are worth.
+     */
+    private suspend fun usersOrNull(
+        connection: ServerConnection,
+        userfields: (suspend () -> List<Userfield>)? = null,
+    ): List<User>? {
+        val users = try {
+            api.users(connection)
+        } catch (e: GrocyApiException.HttpError) {
+            if (e.statusCode == HTTP_FORBIDDEN) return null else throw e
+        }
+        if (userfields == null || userfields().none { it.entity == USERS }) return users
+        val parallel = Semaphore(MAX_PARALLEL_VALUE_REQUESTS)
+        return coroutineScope {
+            users.map { user ->
+                async {
+                    parallel.withPermit {
+                        user.copy(userfields = api.userobjectValues(connection, USERS, user.id))
+                    }
+                }
+            }.awaitAll()
+        }
+    }
+
+    /**
+     * Downloads the users with their userfield values for Grocy's users page.
+     *
+     * @throws GrocyApiException e.g. [GrocyApiException.HttpError] 403 without the permission to
+     *   read users; the stored users stay as they were.
+     */
+    suspend fun refreshUsers() {
+        val connection = requireConnection()
+        val users = usersOrNull(connection) { api.allUserfields(connection) }
+            ?: throw GrocyApiException.HttpError(HTTP_FORBIDDEN, null)
+        storeUsers(users)
+    }
+
+    private suspend fun storeUsers(users: List<User>) {
+        database.withWriteTransaction {
+            dao.deleteUsers()
+            dao.insertUsers(users.map { it.toEntity() })
+        }
+    }
+
+    /**
+     * Creates [user] (id [NEW_OBJECT_ID]) with [password] or edits it like Grocy's user form,
+     * keeping the password while [password] is null, then its changed [userfields] and its
+     * [picture]; stores the users anew. Online only.
+     *
+     * @return the id of the user, new for a created one.
+     * @throws GrocyApiException if the server cannot be reached or rejects the user.
+     */
+    suspend fun saveUser(
+        user: User,
+        password: String?,
+        userfields: Map<String, String?> = emptyMap(),
+        picture: PictureChange = PictureChange.Keep,
+    ): Int {
+        val connection = requireConnection()
+        val oldPicture = user.pictureFileName
+        val newPicture = (picture as? PictureChange.Replace)?.let { pictureFileName(it.fileName) }
+        val saved = when (picture) {
+            PictureChange.Keep -> user
+            PictureChange.Delete -> user.copy(pictureFileName = null)
+            is PictureChange.Replace -> user.copy(pictureFileName = newPicture)
+        }
+        val id = api.saveUser(connection, saved, password)
+        if (userfields.isNotEmpty()) {
+            api.setUserfields(connection, USERS, id, userfields)
+        }
+        if (picture is PictureChange.Replace && newPicture != null) {
+            api.uploadUserPicture(connection, newPicture, picture.bytes)
+        }
+        // Like Grocy's form, which deletes the old file when the picture is removed or replaced
+        if (picture != PictureChange.Keep && oldPicture != null) {
+            runCatchingApi { api.deleteUserPicture(connection, oldPicture) }
+        }
+        usersOrNull(connection) { api.allUserfields(connection) }?.let { storeUsers(it) }
+        return id
+    }
+
+    /** The user picture [fileName] as Grocy scales it for [maxWidth] pixels. */
+    suspend fun userPicture(fileName: String, maxWidth: Int): ByteArray =
+        api.userPicture(requireConnection(), fileName, maxWidth)
+
+    /** Grocy's permission tree; reading it needs no permission. */
+    suspend fun permissions(): List<GrocyPermission> = api.permissions(requireConnection())
+
+    /** The permissions granted to user [userId]; needs Grocy's "ADMIN". */
+    suspend fun userPermissions(userId: Int): Set<Int> =
+        api.userPermissions(requireConnection(), userId)
+
+    /** Grants user [userId] exactly [permissionIds]; needs Grocy's "ADMIN". */
+    suspend fun setUserPermissions(userId: Int, permissionIds: Collection<Int>) {
+        api.setUserPermissions(requireConnection(), userId, permissionIds)
     }
 
     /**
@@ -621,7 +715,12 @@ class MasterDataRepository(
      * removes everything that refers to it there, and its local copy. Online only.
      */
     suspend fun deleteObject(entity: String, id: Int) {
-        api.deleteObject(requireConnection(), entity, id)
+        // Grocy deletes users through a path of their own
+        if (entity == USERS) {
+            api.deleteUser(requireConnection(), id)
+        } else {
+            api.deleteObject(requireConnection(), entity, id)
+        }
         when (entity) {
             PRODUCTS -> {
                 dao.deleteProduct(id)
@@ -639,6 +738,7 @@ class MasterDataRepository(
             USERENTITIES -> dao.deleteUserentity(id)
             USEROBJECTS -> dao.deleteUserobject(id)
             USERFIELDS -> dao.deleteUserfield(id)
+            USERS -> dao.deleteUser(id)
             PRODUCT_BARCODES -> dao.deleteProductBarcode(id)
             QU_CONVERSIONS -> {
                 dao.deleteQuantityUnitConversion(id)
@@ -805,6 +905,7 @@ class MasterDataRepository(
         const val EQUIPMENT = "equipment"
         const val USERENTITIES = "userentities"
         const val USEROBJECTS = "userobjects"
+        const val USERS = "users"
         private const val MAX_PARALLEL_VALUE_REQUESTS = 6
         const val USERFIELDS = "userfields"
         const val PRODUCT_BARCODES = "product_barcodes"
