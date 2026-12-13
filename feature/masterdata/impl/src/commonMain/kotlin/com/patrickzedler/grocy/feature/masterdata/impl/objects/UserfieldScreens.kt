@@ -25,8 +25,8 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
 import com.patrickzedler.grocy.core.resources.objects_configure_fields
 import com.patrickzedler.grocy.core.resources.product_description
 import com.patrickzedler.grocy.core.resources.product_name
-import com.patrickzedler.grocy.core.resources.userentity_create
-import com.patrickzedler.grocy.core.resources.userentity_edit
+import com.patrickzedler.grocy.core.resources.userentity_form_title
+import com.patrickzedler.grocy.core.resources.userentity_form_title_new
 import com.patrickzedler.grocy.core.resources.userentity_icon
 import com.patrickzedler.grocy.core.resources.userentity_icon_hint
 import com.patrickzedler.grocy.core.resources.userentity_show_in_sidebar
@@ -35,12 +35,12 @@ import com.patrickzedler.grocy.core.resources.userfield_caption_hint
 import com.patrickzedler.grocy.core.resources.userfield_caption_required
 import com.patrickzedler.grocy.core.resources.userfield_config
 import com.patrickzedler.grocy.core.resources.userfield_config_hint
-import com.patrickzedler.grocy.core.resources.userfield_create
 import com.patrickzedler.grocy.core.resources.userfield_default_now
 import com.patrickzedler.grocy.core.resources.userfield_default_value
-import com.patrickzedler.grocy.core.resources.userfield_edit
 import com.patrickzedler.grocy.core.resources.userfield_entity
 import com.patrickzedler.grocy.core.resources.userfield_entity_required
+import com.patrickzedler.grocy.core.resources.userfield_form_title
+import com.patrickzedler.grocy.core.resources.userfield_form_title_new
 import com.patrickzedler.grocy.core.resources.userfield_mandatory
 import com.patrickzedler.grocy.core.resources.userfield_mandatory_hint
 import com.patrickzedler.grocy.core.resources.userfield_name_hint
@@ -64,7 +64,7 @@ internal fun UserfieldScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.userfield_create else Res.string.userfield_edit,
+            if (viewModel.isNew) Res.string.userfield_form_title_new else Res.string.userfield_form_title,
         ),
         viewModel = viewModel,
         frame = frame,
@@ -221,7 +221,7 @@ internal fun UserentityScreen(
 ) {
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.userentity_create else Res.string.userentity_edit,
+            if (viewModel.isNew) Res.string.userentity_form_title_new else Res.string.userentity_form_title,
         ),
         viewModel = viewModel,
         frame = frame,

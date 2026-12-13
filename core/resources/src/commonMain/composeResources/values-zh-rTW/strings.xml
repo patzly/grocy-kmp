@@ -250,8 +250,8 @@
   <string name="user_change_password">修改密碼</string>
   <string name="user_passwords_mismatch">密碼不相符</string>
   <string name="user_username_required">帳號為必填項目</string>
-  <string name="user_create">新增使用者</string>
-  <string name="user_edit">編輯使用者</string>
+  <string name="user_form_title">使用者</string>
+  <string name="user_form_title_new">新增使用者</string>
   <string name="permissions_title">權限</string>
   <string name="permissions_configure">設定使用者權限</string>
   <string name="permissions_saved">儲存權限設定</string>
@@ -558,8 +558,9 @@
   <string name="product_overview_offline">載入物品總覽需要連線到伺服器。</string>
 
   <!-- Product form -->
-  <string name="product_create">新增物品</string>
   <string name="product_edit">編輯物品</string>
+  <string name="product_form_title">物品</string>
+  <string name="product_form_title_new">新增物品</string>
   <string name="product_stock_entries">庫存條目</string>
   <string name="product_stock_journal">庫存日誌</string>
   <string name="product_group_location">位置</string>
@@ -716,14 +717,14 @@
   <string name="objects_sort_number_value">排序編號：%1$s</string>
   <string name="objects_configure_fields">設定欄位</string>
   <string name="objects_default_conversions">預設轉換</string>
-  <string name="location_create">新增位置</string>
-  <string name="location_edit">編輯位置</string>
+  <string name="location_form_title">位置</string>
+  <string name="location_form_title_new">新增位置</string>
   <string name="location_is_freezer">冷凍庫</string>
   <string name="location_is_freezer_hint">將物品移出/移入冷凍庫位置時，會根據物品設定自動調整到期日期</string>
-  <string name="store_create">新增店家</string>
-  <string name="store_edit">編輯店家</string>
-  <string name="quantity_unit_create">新增數量單位</string>
-  <string name="quantity_unit_edit">編輯數量單位</string>
+  <string name="store_form_title">店家</string>
+  <string name="store_form_title_new">新增店家</string>
+  <string name="quantity_unit_form_title">數量單位</string>
+  <string name="quantity_unit_form_title_new">新增數量單位</string>
   <string name="quantity_unit_name">單數形式名稱</string>
   <string name="quantity_unit_name_plural">複數形式名稱</string>
   <string name="quantity_unit_plural_forms">複數形式</string>
@@ -732,17 +733,19 @@
   <string name="quantity_unit_plural_testing">數量單位複數形式檢查</string>
   <string name="quantity_unit_plural_result">結果</string>
   <string name="quantity_unit_save_hint">儲存並繼續新增轉換</string>
-  <string name="product_group_create">新增物品分類</string>
-  <string name="product_group_edit">編輯物品分類</string>
-  <string name="battery_create">新增電池</string>
+  <string name="product_group_form_title">物品分類</string>
+  <string name="product_group_form_title_new">新增物品分類</string>
   <string name="battery_edit">編輯電池</string>
+  <string name="battery_form_title">電池</string>
+  <string name="battery_form_title_new">新增電池</string>
   <string name="battery_used_in">使用於</string>
   <string name="battery_charge_interval">充電間隔(天數)</string>
   <string name="battery_charge_interval_hint">0 代表停用下次充電建議</string>
-  <string name="task_category_create">新增任務分類</string>
-  <string name="task_category_edit">編輯任務分類</string>
-  <string name="chore_create">新增家務</string>
+  <string name="task_category_form_title">任務分類</string>
+  <string name="task_category_form_title_new">新增任務分類</string>
   <string name="chore_edit">編輯家務</string>
+  <string name="chore_form_title">家務</string>
+  <string name="chore_form_title_new">新增家務</string>
   <string name="chore_group_schedule">排程</string>
   <string name="chore_group_assignment">分配</string>
   <string name="chore_group_product">消耗物品</string>
@@ -755,6 +758,21 @@
   <string name="chore_period_yearly">每年</string>
   <string name="chore_period_adaptive">自動</string>
   <string name="chore_period_interval">週期間隔</string>
+  <plurals name="chore_every_hours">
+    <item quantity="other">每 %1$d 小時</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="other">每 %1$d 天</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="other">每 %1$d 週</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="other">每 %1$d 個月</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="other">每 %1$d 年</item>
+  </plurals>
   <string name="chore_day_of_month">一個月中的某天</string>
   <string name="chore_weekdays">星期</string>
   <string name="chore_monday">星期一</string>
@@ -803,8 +821,8 @@
   <string name="chore_consume_product">在執行家務時消耗物品</string>
   <string name="chore_product">物品</string>
   <string name="chore_product_amount">數量</string>
-  <string name="userfield_create">新增自定義欄位</string>
-  <string name="userfield_edit">編輯自定義欄位</string>
+  <string name="userfield_form_title">自定義欄位</string>
+  <string name="userfield_form_title_new">新增自定義欄位</string>
   <string name="userfield_entity">實體</string>
   <string name="userfield_entity_required">實體為必填</string>
   <string name="userfield_name_hint">此為內部欄位名稱，例如用於 API</string>
@@ -837,8 +855,8 @@
   <string name="userfield_show_as_column">在表格中顯示為欄</string>
   <string name="userfield_mandatory">必填</string>
   <string name="userfield_mandatory_hint">啟用後，此欄位在目標表單上為必填項目</string>
-  <string name="userentity_create">新增自定義實體</string>
-  <string name="userentity_edit">編輯自定義實體</string>
+  <string name="userentity_form_title">自定義實體</string>
+  <string name="userentity_form_title_new">新增自定義實體</string>
   <string name="userentity_show_in_sidebar">在選單中顯示</string>
   <string name="userentity_icon">圖標 CSS 類</string>
   <string name="userentity_icon_hint">例如 fa-solid fa-smile</string>
@@ -1122,13 +1140,14 @@
   <string name="shopping_list_clear_done">清除已完成項目</string>
   <string name="shopping_list_clear_question">確定要清空購物清單"%1$s"嗎？</string>
   <string name="shopping_list_clear_question_single">確定要清空購物清單嗎？</string>
-  <string name="shopping_list_create">新增購物清單</string>
   <string name="shopping_list_delete">刪除購物清單</string>
   <string name="shopping_list_delete_item">刪除此項目</string>
   <string name="shopping_list_delete_question">確定要刪除購物清單"%1$s"嗎？</string>
   <string name="shopping_list_edit">編輯購物清單</string>
+  <string name="shopping_list_form_title">購物清單</string>
   <string name="shopping_list_edit_item">編輯此項目</string>
-  <string name="shopping_list_item_edit">編輯項目</string>
+  <string name="shopping_list_item_form_title">項目</string>
+  <string name="shopping_list_item_form_title_new">新增項目</string>
   <string name="shopping_list_last_price_total">上次總價</string>
   <string name="shopping_list_last_price_unit">上次單價</string>
   <string name="shopping_list_mark_done">標記此項目為已完成</string>
@@ -1316,8 +1335,9 @@
   <string name="recipe_ingredient_variable_amount">可變數量</string>
   <string name="recipe_ingredient_substitute">上層物品 %1$s 目前沒有庫存，依預設消耗規則（先開封的，再先到期的，再先進先出），%2$s 是目前的下一個子物品</string>
   <string name="recipe_ingredient_done">標記此項目為已完成</string>
-  <string name="recipe_create">新增食譜</string>
   <string name="recipe_edit">編輯食譜</string>
+  <string name="recipe_form_title">食譜</string>
+  <string name="recipe_form_title_new">新增食譜</string>
   <string name="recipe_servings">份數</string>
   <string name="recipe_servings_hint">此處列出的食材數量已採計份數</string>
   <string name="recipe_not_check_shopping_list">向購物清單中加入不足的項目時無須檢查購物清單中的數量</string>
@@ -1440,6 +1460,8 @@
   <string name="objects_delete_task">確定要刪除任務「%1$s」嗎？</string>
   <string name="task_create">新增任務</string>
   <string name="task_edit">編輯任務</string>
+  <string name="task_form_title">任務</string>
+  <string name="task_form_title_new">新增任務</string>
   <string name="task_save_add_another">儲存並新增另一項任務</string>
   <string name="tasks_detail_hint">從清單中選擇任務以在此編輯</string>
   <string name="task_change_failed">無法變更任務</string>
@@ -1504,6 +1526,8 @@
   <string name="equipment_title">設備</string>
   <string name="equipment_create">新增設備</string>
   <string name="equipment_edit">編輯設備</string>
+  <string name="equipment_form_title">設備</string>
+  <string name="equipment_form_title_new">新增設備</string>
   <string name="equipment_notes">備註</string>
   <string name="equipment_manual">說明書</string>
   <string name="equipment_no_manual">所選設備沒有說明書</string>
@@ -1616,8 +1640,6 @@
   <string name="wear_cook">烹飪</string>
   <string name="wear_step">第 %1$d 步，共 %2$d 步</string>
   <string name="wear_area_off">已在伺服器上關閉</string>
-  <string name="userobject_create">建立 %1$s</string>
-  <string name="userobject_edit">編輯 %1$s</string>
   <string name="objects_delete_userobject">確定要刪除此使用者物件嗎？</string>
   <string name="userobject_no_fields">還沒有欄位，請透過「設定欄位」新增。</string>
   <string name="userentity_show_objects">顯示物件</string>

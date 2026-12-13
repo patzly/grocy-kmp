@@ -259,8 +259,8 @@
   <string name="user_change_password">Ändra lösenord</string>
   <string name="user_passwords_mismatch">Lösenorden matchar inte</string>
   <string name="user_username_required">Ett användarnamn krävs</string>
-  <string name="user_create">Skapa användare</string>
-  <string name="user_edit">Redigera användare</string>
+  <string name="user_form_title">Användare</string>
+  <string name="user_form_title_new">Ny användare</string>
   <string name="permissions_title">Behörigheter</string>
   <string name="permissions_configure">Konfigurera användarbehörigheter</string>
   <string name="permissions_saved">Behörigheterna har sparats</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Produktöversikten behöver en anslutning till servern för att laddas.</string>
 
   <!-- Product form -->
-  <string name="product_create">Skapa produkt</string>
   <string name="product_edit">Redigera produkt</string>
+  <string name="product_form_title">Produkt</string>
+  <string name="product_form_title_new">Ny produkt</string>
   <string name="product_stock_entries">Lagerposter</string>
   <string name="product_stock_journal">Lagerlogg</string>
   <string name="product_group_location">Plats</string>
@@ -737,14 +738,14 @@
   <string name="objects_sort_number_value">Sorteringsnummer: %1$s</string>
   <string name="objects_configure_fields">Konfigurera fält</string>
   <string name="objects_default_conversions">Standardomvandlingar</string>
-  <string name="location_create">Skapa plats</string>
-  <string name="location_edit">Redigera plats</string>
+  <string name="location_form_title">Plats</string>
+  <string name="location_form_title_new">Ny plats</string>
   <string name="location_is_freezer">Är en frys</string>
   <string name="location_is_freezer_hint">När produkter flyttas från eller till en frysplats justeras deras förfallodatum automatiskt enligt produktinställningarna</string>
-  <string name="store_create">Skapa affär</string>
-  <string name="store_edit">Redigera affär</string>
-  <string name="quantity_unit_create">Skapa mängdenhet</string>
-  <string name="quantity_unit_edit">Redigera mängdenhet</string>
+  <string name="store_form_title">Affär</string>
+  <string name="store_form_title_new">Ny affär</string>
+  <string name="quantity_unit_form_title">Mängdenhet</string>
+  <string name="quantity_unit_form_title_new">Ny mängdenhet</string>
   <string name="quantity_unit_name">Namn i singular</string>
   <string name="quantity_unit_name_plural">Namn i plural</string>
   <string name="quantity_unit_plural_forms">Pluralformer</string>
@@ -753,17 +754,19 @@
   <string name="quantity_unit_plural_testing">Test för pluralform av mängdenhet</string>
   <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Spara och fortsätt för att lägga till omvandlingar</string>
-  <string name="product_group_create">Skapa produktgrupp</string>
-  <string name="product_group_edit">Redigera produktgrupp</string>
-  <string name="battery_create">Skapa batteri</string>
+  <string name="product_group_form_title">Produktgrupp</string>
+  <string name="product_group_form_title_new">Ny produktgrupp</string>
   <string name="battery_edit">Redigera batteri</string>
+  <string name="battery_form_title">Batteri</string>
+  <string name="battery_form_title_new">Nytt batteri</string>
   <string name="battery_used_in">Används i</string>
   <string name="battery_charge_interval">Laddningscykelintervall (dagar)</string>
   <string name="battery_charge_interval_hint">0 betyder att förslag till nästa laddningscykel är inaktiverade</string>
-  <string name="task_category_create">Skapa uppgiftskategori</string>
-  <string name="task_category_edit">Redigera uppgiftskategori</string>
-  <string name="chore_create">Skapa syssla</string>
+  <string name="task_category_form_title">Uppgiftskategori</string>
+  <string name="task_category_form_title_new">Ny uppgiftskategori</string>
   <string name="chore_edit">Redigera syssla</string>
+  <string name="chore_form_title">Syssla</string>
+  <string name="chore_form_title_new">Ny syssla</string>
   <string name="chore_group_schedule">Schema</string>
   <string name="chore_group_assignment">Tilldelning</string>
   <string name="chore_group_product">Förbruka produkt</string>
@@ -776,6 +779,26 @@
   <string name="chore_period_yearly">Årligen</string>
   <string name="chore_period_adaptive">Adaptiv</string>
   <string name="chore_period_interval">Periodintervall</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Varje timme</item>
+    <item quantity="other">Var %1$d:e timme</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Varje dag</item>
+    <item quantity="other">Var %1$d:e dag</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Varje vecka</item>
+    <item quantity="other">Var %1$d:e vecka</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Varje månad</item>
+    <item quantity="other">Var %1$d:e månad</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Varje år</item>
+    <item quantity="other">Vart %1$d:e år</item>
+  </plurals>
   <string name="chore_day_of_month">Dag i månaden</string>
   <string name="chore_weekdays">Veckodagar</string>
   <string name="chore_monday">Måndag</string>
@@ -829,8 +852,8 @@
   <string name="chore_consume_product">Förbruka produkt när syssla utförs</string>
   <string name="chore_product">Produkt</string>
   <string name="chore_product_amount">Mängd</string>
-  <string name="userfield_create">Skapa användarfält</string>
-  <string name="userfield_edit">Redigera användarfält</string>
+  <string name="userfield_form_title">Användarfält</string>
+  <string name="userfield_form_title_new">Nytt användarfält</string>
   <string name="userfield_entity">Entitet</string>
   <string name="userfield_entity_required">En entitet krävs</string>
   <string name="userfield_name_hint">Detta är det interna fältnamnet, t.ex. för API:et</string>
@@ -863,8 +886,8 @@
   <string name="userfield_show_as_column">Visa som kolumn i tabeller</string>
   <string name="userfield_mandatory">Obligatorisk</string>
   <string name="userfield_mandatory_hint">När detta är aktiverat måste fältet fyllas i på målformuläret</string>
-  <string name="userentity_create">Skapa användarpost</string>
-  <string name="userentity_edit">Redigera användarpost</string>
+  <string name="userentity_form_title">Användarpost</string>
+  <string name="userentity_form_title_new">Ny användarpost</string>
   <string name="userentity_show_in_sidebar">Visa i sidofältet</string>
   <string name="userentity_icon">CSS-klass för ikon</string>
   <string name="userentity_icon_hint">Till exempel fa-solid fa-smile</string>
@@ -1150,13 +1173,14 @@
   <string name="shopping_list_clear_done">Rensa klara poster</string>
   <string name="shopping_list_clear_question">Är du säker på att du vill tömma inköpslistan "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Är du säker på att du vill tömma inköpslistan?</string>
-  <string name="shopping_list_create">Skapa inköpslista</string>
   <string name="shopping_list_delete">Ta bort inköpslista</string>
   <string name="shopping_list_delete_item">Radera den här posten</string>
   <string name="shopping_list_delete_question">Är du säker på att du vill radera inköpslistan "%1$s"?</string>
   <string name="shopping_list_edit">Redigera inköpslista</string>
+  <string name="shopping_list_form_title">Inköpslista</string>
   <string name="shopping_list_edit_item">Redigera den här posten</string>
-  <string name="shopping_list_item_edit">Redigera vara</string>
+  <string name="shopping_list_item_form_title">Vara</string>
+  <string name="shopping_list_item_form_title_new">Ny vara</string>
   <string name="shopping_list_last_price_total">Senaste totalpris</string>
   <string name="shopping_list_last_price_unit">Senaste enhetspris</string>
   <string name="shopping_list_mark_done">Markera den här posten som klar</string>
@@ -1356,8 +1380,9 @@
   <string name="recipe_ingredient_variable_amount">Variabel mängd</string>
   <string name="recipe_ingredient_substitute">Den överordnade produkten %1$s finns inte i lager. %2$s är den underprodukt som står näst på tur enligt standardregeln för förbrukning (öppnade först, sedan tidigast förfallodatum, sedan först in, först ut)</string>
   <string name="recipe_ingredient_done">Markera den här posten som klar</string>
-  <string name="recipe_create">Skapa recept</string>
   <string name="recipe_edit">Redigera recept</string>
+  <string name="recipe_form_title">Recept</string>
+  <string name="recipe_form_title_new">Nytt recept</string>
   <string name="recipe_servings">Portioner</string>
   <string name="recipe_servings_hint">Ingredienserna som anges här ger det här antalet portioner</string>
   <string name="recipe_not_check_shopping_list">Kontrollera inte inköpslistan när du lägger till saknade objekt i den</string>
@@ -1485,6 +1510,8 @@
   <string name="objects_delete_task">Är du säker på att du vill radera uppgiften "%1$s"?</string>
   <string name="task_create">Skapa uppgift</string>
   <string name="task_edit">Redigera uppgiften</string>
+  <string name="task_form_title">Uppgift</string>
+  <string name="task_form_title_new">Ny uppgift</string>
   <string name="task_save_add_another">Spara och lägg till ytterligare en uppgift</string>
   <string name="tasks_detail_hint">Välj en uppgift i listan för att redigera den här</string>
   <string name="task_change_failed">Uppgiften kunde inte ändras</string>
@@ -1555,6 +1582,8 @@
   <string name="equipment_title">Utrustning</string>
   <string name="equipment_create">Skapa utrustning</string>
   <string name="equipment_edit">Redigera utrustning</string>
+  <string name="equipment_form_title">Utrustning</string>
+  <string name="equipment_form_title_new">Ny utrustning</string>
   <string name="equipment_notes">Anteckningar</string>
   <string name="equipment_manual">Bruksanvisning</string>
   <string name="equipment_no_manual">Den valda utrustningen har ingen bruksanvisning</string>
@@ -1676,8 +1705,6 @@
   <string name="wear_cook">Laga mat</string>
   <string name="wear_step">Steg %1$d av %2$d</string>
   <string name="wear_area_off">Avstängt på servern</string>
-  <string name="userobject_create">Skapa %1$s</string>
-  <string name="userobject_edit">Redigera %1$s</string>
   <string name="objects_delete_userobject">Vill du verkligen ta bort det här användarobjektet?</string>
   <string name="userobject_no_fields">Det har inga fält ännu, lägg till dem med ”Konfigurera fält”.</string>
   <string name="userentity_show_objects">Visa objekt</string>

@@ -30,9 +30,9 @@ import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
 import com.patrickzedler.grocy.core.resources.user_change_password
-import com.patrickzedler.grocy.core.resources.user_create
-import com.patrickzedler.grocy.core.resources.user_edit
 import com.patrickzedler.grocy.core.resources.user_first_name
+import com.patrickzedler.grocy.core.resources.user_form_title
+import com.patrickzedler.grocy.core.resources.user_form_title_new
 import com.patrickzedler.grocy.core.resources.user_last_name
 import com.patrickzedler.grocy.core.resources.user_password
 import com.patrickzedler.grocy.core.resources.user_password_confirm
@@ -58,7 +58,7 @@ internal fun UserScreen(
     var showPictureDialog by rememberSaveable { mutableStateOf(false) }
 
     ObjectFormScreen(
-        title = stringResource(if (viewModel.isNew) Res.string.user_create else Res.string.user_edit),
+        title = stringResource(if (viewModel.isNew) Res.string.user_form_title_new else Res.string.user_form_title),
         viewModel = viewModel,
         frame = frame,
         modifier = modifier,

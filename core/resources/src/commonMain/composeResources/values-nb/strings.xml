@@ -259,8 +259,8 @@
   <string name="user_change_password">Endre passord</string>
   <string name="user_passwords_mismatch">Passordene er ikke like</string>
   <string name="user_username_required">Et brukernavn er nødvendig</string>
-  <string name="user_create">Legg til bruker</string>
-  <string name="user_edit">Endre på bruker</string>
+  <string name="user_form_title">Bruker</string>
+  <string name="user_form_title_new">Ny bruker</string>
   <string name="permissions_title">Tillatelser</string>
   <string name="permissions_configure">Konfigurer brukerrettigheter</string>
   <string name="permissions_saved">Tillatelser lagret</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Lasting av produktoversikten krever tilkobling til serveren.</string>
 
   <!-- Product form -->
-  <string name="product_create">Opprett produkt</string>
   <string name="product_edit">Endre produkt</string>
+  <string name="product_form_title">Produkt</string>
+  <string name="product_form_title_new">Nytt produkt</string>
   <string name="product_stock_entries">Beholdningsoppføringer</string>
   <string name="product_stock_journal">Beholdningslogg</string>
   <string name="product_group_location">Lokasjon</string>
@@ -738,14 +739,14 @@
   <string name="objects_sort_number_value">Sorteringsnummer: %1$s</string>
   <string name="objects_configure_fields">Konfigurer felt</string>
   <string name="objects_default_conversions">Standard konvertering</string>
-  <string name="location_create">Opprett lokasjon</string>
-  <string name="location_edit">Endre lokasjon</string>
+  <string name="location_form_title">Lokasjon</string>
+  <string name="location_form_title_new">Ny lokasjon</string>
   <string name="location_is_freezer">Er fryser</string>
   <string name="location_is_freezer_hint">Når du flytter produkter fra / til en fryser, justeres produktets forfallsdato automatisk i henhold til produktinnstillingene</string>
-  <string name="store_create">Opprett butikk</string>
-  <string name="store_edit">Rediger butikk</string>
-  <string name="quantity_unit_create">Opprett forpakning</string>
-  <string name="quantity_unit_edit">Endre forpakning</string>
+  <string name="store_form_title">Butikk</string>
+  <string name="store_form_title_new">Ny butikk</string>
+  <string name="quantity_unit_form_title">Forpakning</string>
+  <string name="quantity_unit_form_title_new">Ny forpakning</string>
   <string name="quantity_unit_name">Navn i entall</string>
   <string name="quantity_unit_name_plural">Navn i flertall</string>
   <string name="quantity_unit_plural_forms">Flertallsformer</string>
@@ -754,17 +755,19 @@
   <string name="quantity_unit_plural_testing">Forpakningstype flertalls testing</string>
   <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Lagre og fortsett å legge til konverteringer</string>
-  <string name="product_group_create">Opprett produktgruppe</string>
-  <string name="product_group_edit">Endre produktgruppe</string>
-  <string name="battery_create">Opprett batteri</string>
+  <string name="product_group_form_title">Produktgruppe</string>
+  <string name="product_group_form_title_new">Ny produktgruppe</string>
   <string name="battery_edit">Endre batteri</string>
+  <string name="battery_form_title">Batteri</string>
+  <string name="battery_form_title_new">Nytt batteri</string>
   <string name="battery_used_in">Brukt</string>
   <string name="battery_charge_interval">Ladesyklusintervall (dager)</string>
   <string name="battery_charge_interval_hint">0 betyr at forslag for neste ladesyklus er avslått</string>
-  <string name="task_category_create">Opprett oppgavekategori</string>
-  <string name="task_category_edit">Endre oppgavekategori</string>
-  <string name="chore_create">Opprett husarbeidsoppgave</string>
+  <string name="task_category_form_title">Oppgavekategori</string>
+  <string name="task_category_form_title_new">Ny oppgavekategori</string>
   <string name="chore_edit">Endre husarbeidsoppgave</string>
+  <string name="chore_form_title">Husarbeidsoppgave</string>
+  <string name="chore_form_title_new">Ny husarbeidsoppgave</string>
   <string name="chore_group_schedule">Planlegging</string>
   <string name="chore_group_assignment">Tildeling</string>
   <string name="chore_group_product">Konsumer produkt</string>
@@ -777,6 +780,26 @@
   <string name="chore_period_yearly">Årlig</string>
   <string name="chore_period_adaptive">Tilpasset</string>
   <string name="chore_period_interval">Periodisk intervall</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Hver time</item>
+    <item quantity="other">Hver %1$d. time</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Hver dag</item>
+    <item quantity="other">Hver %1$d. dag</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Hver uke</item>
+    <item quantity="other">Hver %1$d. uke</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Hver måned</item>
+    <item quantity="other">Hver %1$d. måned</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Hvert år</item>
+    <item quantity="other">Hvert %1$d. år</item>
+  </plurals>
   <string name="chore_day_of_month">Dag i måned</string>
   <string name="chore_weekdays">Ukedager</string>
   <string name="chore_monday">Mandag</string>
@@ -830,8 +853,8 @@
   <string name="chore_consume_product">Konsumer produkt når husarbeid blir utført</string>
   <string name="chore_product">Produkt</string>
   <string name="chore_product_amount">Mengde</string>
-  <string name="userfield_create">Lag egendefinert kolonne</string>
-  <string name="userfield_edit">Endre egendefinert kolonne</string>
+  <string name="userfield_form_title">Egendefinert kolonne</string>
+  <string name="userfield_form_title_new">Ny egendefinert kolonne</string>
   <string name="userfield_entity">Enhet</string>
   <string name="userfield_entity_required">En enhet kreves</string>
   <string name="userfield_name_hint">Dette er det interne feltnavnet, f.eks. for API-et</string>
@@ -864,8 +887,8 @@
   <string name="userfield_show_as_column">Vis som kolonner på alle sider</string>
   <string name="userfield_mandatory">Påkrevd</string>
   <string name="userfield_mandatory_hint">Når dette feltet er aktivert, må dette feltet fylles ut på destinasjonsskjemaet</string>
-  <string name="userentity_create">Opprett egendefinerte linjer</string>
-  <string name="userentity_edit">Endre egendefinerte linjer</string>
+  <string name="userentity_form_title">Egendefinerte linjer</string>
+  <string name="userentity_form_title_new">Nye egendefinerte linjer</string>
   <string name="userentity_show_in_sidebar">Vis i sidemenyen</string>
   <string name="userentity_icon">Ikon CSS-klasse</string>
   <string name="userentity_icon_hint">For eksempel fa-solid fa-smile</string>
@@ -1151,13 +1174,14 @@
   <string name="shopping_list_clear_done">Fjern fullførte elementer</string>
   <string name="shopping_list_clear_question">Er du sikker på at du vil slette den tomme handlelisten"%1$s"?</string>
   <string name="shopping_list_clear_question_single">Er du sikker på at du vil tømme handlelisten?</string>
-  <string name="shopping_list_create">Lag handleliste</string>
   <string name="shopping_list_delete">Slett handleliste</string>
   <string name="shopping_list_delete_item">Slett denne varen</string>
   <string name="shopping_list_delete_question">Er du sikker på at du vil slette handleliste "%1$s"?</string>
   <string name="shopping_list_edit">Endre handleliste</string>
+  <string name="shopping_list_form_title">Handleliste</string>
   <string name="shopping_list_edit_item">Rediger denne oppføringen</string>
-  <string name="shopping_list_item_edit">Rediger produkt</string>
+  <string name="shopping_list_item_form_title">Produkt</string>
+  <string name="shopping_list_item_form_title_new">Nytt produkt</string>
   <string name="shopping_list_last_price_total">Siste pris (Total)</string>
   <string name="shopping_list_last_price_unit">Siste pris (Enhet)</string>
   <string name="shopping_list_mark_done">Marker denne som utført</string>
@@ -1357,8 +1381,9 @@
   <string name="recipe_ingredient_variable_amount">Variabel mengde</string>
   <string name="recipe_ingredient_substitute">Hovedproduktet %1$s er ikke i beholdning. %2$s er neste produkt basert på standard forbruks-regelen (Åpnet først, utgår først, først in - først ut)</string>
   <string name="recipe_ingredient_done">Marker denne som utført</string>
-  <string name="recipe_create">Lag oppskrift</string>
   <string name="recipe_edit">Endre oppskrift</string>
+  <string name="recipe_form_title">Oppskrift</string>
+  <string name="recipe_form_title_new">Ny oppskrift</string>
   <string name="recipe_servings">Porsjoner</string>
   <string name="recipe_servings_hint">Ingrediensene som er lagt til er beregnet for antall porsjoner du oppgir her</string>
   <string name="recipe_not_check_shopping_list">Ikke sjekk handleliste når du legger til manglende produkt</string>
@@ -1486,6 +1511,8 @@
   <string name="objects_delete_task">Er du sikker på at du vil slette oppgave "%1$s"?</string>
   <string name="task_create">Opprett en oppgave</string>
   <string name="task_edit">Endre oppgave</string>
+  <string name="task_form_title">Oppgave</string>
+  <string name="task_form_title_new">Ny oppgave</string>
   <string name="task_save_add_another">Lagre og opprett ny oppgave</string>
   <string name="tasks_detail_hint">Velg en oppgave fra listen for å redigere den her</string>
   <string name="task_change_failed">Oppgaven kunne ikke endres</string>
@@ -1556,6 +1583,8 @@
   <string name="equipment_title">Instruksjonsmanualer</string>
   <string name="equipment_create">Opprett instruksjonmanualer for et utstyr</string>
   <string name="equipment_edit">Endre instruksjonsmanual</string>
+  <string name="equipment_form_title">Instruksjonsmanual</string>
+  <string name="equipment_form_title_new">Ny instruksjonsmanual</string>
   <string name="equipment_notes">Notater</string>
   <string name="equipment_manual">Instruksjonsmanual</string>
   <string name="equipment_no_manual">Merket utstyr har ingen instruksjonsmanual</string>
@@ -1677,8 +1706,6 @@
   <string name="wear_cook">Lag mat</string>
   <string name="wear_step">Trinn %1$d av %2$d</string>
   <string name="wear_area_off">Slått av på serveren</string>
-  <string name="userobject_create">Opprett %1$s</string>
-  <string name="userobject_edit">Rediger %1$s</string>
   <string name="objects_delete_userobject">Er du sikker på at du vil slette dette brukerobjektet?</string>
   <string name="userobject_no_fields">Dette har ingen felt ennå, legg dem til med «Konfigurer felt».</string>
   <string name="userentity_show_objects">Vis objekter</string>

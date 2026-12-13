@@ -71,8 +71,8 @@ import com.patrickzedler.grocy.core.resources.product_picture_none
 import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
-import com.patrickzedler.grocy.core.resources.recipe_create
-import com.patrickzedler.grocy.core.resources.recipe_edit
+import com.patrickzedler.grocy.core.resources.recipe_form_title
+import com.patrickzedler.grocy.core.resources.recipe_form_title_new
 import com.patrickzedler.grocy.core.resources.recipe_import_add_failed
 import com.patrickzedler.grocy.core.resources.recipe_included_recipes
 import com.patrickzedler.grocy.core.resources.recipe_ingredient_delete_question
@@ -146,7 +146,7 @@ internal fun RecipeFormScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.recipe_create else Res.string.recipe_edit,
+            if (viewModel.isNew) Res.string.recipe_form_title_new else Res.string.recipe_form_title,
         ),
         viewModel = viewModel,
         frame = frame,

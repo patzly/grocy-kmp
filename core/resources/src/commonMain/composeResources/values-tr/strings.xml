@@ -259,8 +259,8 @@
   <string name="user_change_password">Parolayı değiştir</string>
   <string name="user_passwords_mismatch">Parolalar uyuşmuyor</string>
   <string name="user_username_required">Bir kullanıcı adı zorunlu</string>
-  <string name="user_create">Kullanıcı oluştur</string>
-  <string name="user_edit">Kullanıcıyı düzenle</string>
+  <string name="user_form_title">Kullanıcı</string>
+  <string name="user_form_title_new">Yeni kullanıcı</string>
   <string name="permissions_title">İzinler</string>
   <string name="permissions_configure">Kullanıcı izinlerini düzenle</string>
   <string name="permissions_saved">İzinler kaydedildi</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Ürün genel bakışını yüklemek için sunucu bağlantısı gerekir.</string>
 
   <!-- Product form -->
-  <string name="product_create">Ürün oluştur</string>
   <string name="product_edit">Ürünü düzenle</string>
+  <string name="product_form_title">Ürün</string>
+  <string name="product_form_title_new">Yeni ürün</string>
   <string name="product_stock_entries">Stok girişleri</string>
   <string name="product_stock_journal">Stok günlüğü</string>
   <string name="product_group_location">Lokasyon</string>
@@ -737,14 +738,14 @@
   <string name="objects_sort_number_value">Sıralama numarası: %1$s</string>
   <string name="objects_configure_fields">Alanları ayarla</string>
   <string name="objects_default_conversions">Varsayılan çevirmeler</string>
-  <string name="location_create">Lokasyon oluştur</string>
-  <string name="location_edit">Lokasyonu düzenle</string>
+  <string name="location_form_title">Lokasyon</string>
+  <string name="location_form_title_new">Yeni lokasyon</string>
   <string name="location_is_freezer">Dondurucu mu</string>
   <string name="location_is_freezer_hint">Ürünlerin dondurucudan/dondurucuya taşınması sırasında ürünlerin son teslim tarihi ürün ayarlarına göre otomatik olarak ayarlanır</string>
-  <string name="store_create">Market oluştur</string>
-  <string name="store_edit">Marketi düzenle</string>
-  <string name="quantity_unit_create">Miktar birimi oluştur</string>
-  <string name="quantity_unit_edit">Miktar birimi düzenle</string>
+  <string name="store_form_title">Market</string>
+  <string name="store_form_title_new">Yeni market</string>
+  <string name="quantity_unit_form_title">Miktar birimi</string>
+  <string name="quantity_unit_form_title_new">Yeni miktar birimi</string>
   <string name="quantity_unit_name">Tekil formda isim</string>
   <string name="quantity_unit_name_plural">Çoğul formda isim</string>
   <string name="quantity_unit_plural_forms">Çoğul formlar</string>
@@ -753,17 +754,19 @@
   <string name="quantity_unit_plural_testing">Miktar birimi çoğul form testi</string>
   <string name="quantity_unit_plural_result">Sonuç</string>
   <string name="quantity_unit_save_hint">Kaydet ve dönüşüm eklemeye devam et</string>
-  <string name="product_group_create">Ürün grubu oluştur</string>
-  <string name="product_group_edit">Ürün grubunu düzenle</string>
-  <string name="battery_create">Pil oluştur</string>
+  <string name="product_group_form_title">Ürün grubu</string>
+  <string name="product_group_form_title_new">Yeni ürün grubu</string>
   <string name="battery_edit">Pil düzenle</string>
+  <string name="battery_form_title">Pil</string>
+  <string name="battery_form_title_new">Yeni pil</string>
   <string name="battery_used_in">Kullanıldığı yer</string>
   <string name="battery_charge_interval">Şarj döngüsü aralığı (gün)</string>
   <string name="battery_charge_interval_hint">0, sonraki şarj döngüsü için önerilerin devre dışı bırakıldığını ifade eder</string>
-  <string name="task_category_create">Görev kategorisi oluştur</string>
-  <string name="task_category_edit">Görev kategorisini düzenle</string>
-  <string name="chore_create">Ev işi oluştur</string>
+  <string name="task_category_form_title">Görev kategorisi</string>
+  <string name="task_category_form_title_new">Yeni görev kategorisi</string>
   <string name="chore_edit">Ev işi düzenle</string>
+  <string name="chore_form_title">Ev işi</string>
+  <string name="chore_form_title_new">Yeni ev işi</string>
   <string name="chore_group_schedule">Zamanlama</string>
   <string name="chore_group_assignment">Atama</string>
   <string name="chore_group_product">Ürün tüket</string>
@@ -776,6 +779,26 @@
   <string name="chore_period_yearly">Her yıl</string>
   <string name="chore_period_adaptive">Uyarlanabilir</string>
   <string name="chore_period_interval">Dönem aralığı</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Her saat</item>
+    <item quantity="other">%1$d saatte bir</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Her gün</item>
+    <item quantity="other">%1$d günde bir</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Her hafta</item>
+    <item quantity="other">%1$d haftada bir</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Her ay</item>
+    <item quantity="other">%1$d ayda bir</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Her yıl</item>
+    <item quantity="other">%1$d yılda bir</item>
+  </plurals>
   <string name="chore_day_of_month">Ayın günü</string>
   <string name="chore_weekdays">Haftanın günleri</string>
   <string name="chore_monday">Pazartesi</string>
@@ -829,8 +852,8 @@
   <string name="chore_consume_product">Ev işi tamamlandığında ürünü tüket</string>
   <string name="chore_product">Ürün</string>
   <string name="chore_product_amount">Miktar</string>
-  <string name="userfield_create">Kullanıcı alanı oluştur</string>
-  <string name="userfield_edit">Kullanıcı alanını düzenle</string>
+  <string name="userfield_form_title">Kullanıcı alanı</string>
+  <string name="userfield_form_title_new">Yeni kullanıcı alanı</string>
   <string name="userfield_entity">Nesne</string>
   <string name="userfield_entity_required">Nesne gerekli</string>
   <string name="userfield_name_hint">Bu dahili alan adıdır, örneğin API için</string>
@@ -863,8 +886,8 @@
   <string name="userfield_show_as_column">Tablolarda sütun olarak göster</string>
   <string name="userfield_mandatory">Zorunlu</string>
   <string name="userfield_mandatory_hint">Etkinleştirildiğinde bu alan hedef formda doldurulmalıdır</string>
-  <string name="userentity_create">Kullanıcı varoluşu oluştur</string>
-  <string name="userentity_edit">Kullanıcı varoluşunu düzenle</string>
+  <string name="userentity_form_title">Kullanıcı varoluşu</string>
+  <string name="userentity_form_title_new">Yeni kullanıcı varoluşu</string>
   <string name="userentity_show_in_sidebar">Yan bar menüsünde göster</string>
   <string name="userentity_icon">İkon CSS sınıfı</string>
   <string name="userentity_icon_hint">Örnek olarak fa-solid fa-smile</string>
@@ -1150,13 +1173,14 @@
   <string name="shopping_list_clear_done">Tamamlanan öğeleri temizle</string>
   <string name="shopping_list_clear_question">"%1$s" alışveriş listesini boşaltmak istediğinizden emin misiniz?</string>
   <string name="shopping_list_clear_question_single">Alışveriş listesini boşaltmak istediğinizden emin misiniz?</string>
-  <string name="shopping_list_create">Alışveriş listesi oluştur</string>
   <string name="shopping_list_delete">Alışveriş listesini sil</string>
   <string name="shopping_list_delete_item">Bu maddeyi sil</string>
   <string name="shopping_list_delete_question">"%1$s" alışveriş listesini silmek istediğinizden emin misiniz?</string>
   <string name="shopping_list_edit">Alışveriş listesini düzenle</string>
+  <string name="shopping_list_form_title">Alışveriş listesi</string>
   <string name="shopping_list_edit_item">Bu maddeyi düzenle</string>
-  <string name="shopping_list_item_edit">Ürünü düzenle</string>
+  <string name="shopping_list_item_form_title">Ürün</string>
+  <string name="shopping_list_item_form_title_new">Yeni ürün</string>
   <string name="shopping_list_last_price_total">Son fiyat (Toplam)</string>
   <string name="shopping_list_last_price_unit">Son fiyat (Birim)</string>
   <string name="shopping_list_mark_done">Bu öğeyi tamamlandı olarak işaretle</string>
@@ -1356,8 +1380,9 @@
   <string name="recipe_ingredient_variable_amount">Değişken miktar</string>
   <string name="recipe_ingredient_substitute">Ana ürün %1$s şu anda stokta yok, %2$s varsayılan tüketim kuralına göre mevcut bir sonraki alt üründür (Önce açılır, sonra ilk vadesi gelir, sonra ilk giren ilk çıkar)</string>
   <string name="recipe_ingredient_done">Bu öğeyi tamamlandı olarak işaretle</string>
-  <string name="recipe_create">Tarif oluştur</string>
   <string name="recipe_edit">Tarifi düzenle</string>
+  <string name="recipe_form_title">Tarif</string>
+  <string name="recipe_form_title_new">Yeni tarif</string>
   <string name="recipe_servings">Porsiyon</string>
   <string name="recipe_servings_hint">Burada listelenen malzemelerle bu kadar porsiyon çıkıyor</string>
   <string name="recipe_not_check_shopping_list">Eksik malzemeleri eklerken alışveriş listesine karşı kontrol etme</string>
@@ -1485,6 +1510,8 @@
   <string name="objects_delete_task">"%1$s" görevini silmek istediğinizden emin misiniz?</string>
   <string name="task_create">Görev oluştur</string>
   <string name="task_edit">Görevi düzenle</string>
+  <string name="task_form_title">Görev</string>
+  <string name="task_form_title_new">Yeni görev</string>
   <string name="task_save_add_another">Kaydet ve başka bir görev ekle</string>
   <string name="tasks_detail_hint">Burada düzenlemek için listeden bir görev seçin</string>
   <string name="task_change_failed">Görev değiştirilemedi</string>
@@ -1555,6 +1582,8 @@
   <string name="equipment_title">Ekipman</string>
   <string name="equipment_create">Ekipman oluştur</string>
   <string name="equipment_edit">Ekipmanı düzenle</string>
+  <string name="equipment_form_title">Ekipman</string>
+  <string name="equipment_form_title_new">Yeni ekipman</string>
   <string name="equipment_notes">Notlar</string>
   <string name="equipment_manual">Kullanım kılavuzu</string>
   <string name="equipment_no_manual">Seçili ekipmanın kullanım kılavuzu yok</string>
@@ -1676,8 +1705,6 @@
   <string name="wear_cook">Pişir</string>
   <string name="wear_step">Adım %1$d / %2$d</string>
   <string name="wear_area_off">Sunucuda kapalı</string>
-  <string name="userobject_create">%1$s oluştur</string>
-  <string name="userobject_edit">%1$s düzenle</string>
   <string name="objects_delete_userobject">Bu kullanıcı nesnesini silmek istediğinizden emin misiniz?</string>
   <string name="userobject_no_fields">Henüz alanı yok, "Alanları yapılandır" ile ekleyin.</string>
   <string name="userentity_show_objects">Nesneleri göster</string>

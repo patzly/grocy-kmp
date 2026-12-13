@@ -20,8 +20,8 @@ import com.patrickzedler.grocy.core.productcard.validate
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.product_name
 import com.patrickzedler.grocy.core.resources.product_name_required
-import com.patrickzedler.grocy.core.resources.shopping_list_create
-import com.patrickzedler.grocy.core.resources.shopping_list_edit
+import com.patrickzedler.grocy.core.resources.shopping_list_form_title
+import com.patrickzedler.grocy.core.resources.shopping_list_new
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
@@ -96,9 +96,9 @@ internal fun ShoppingListFormScreen(
 ) {
     ObjectFormScreen(
         title = if (viewModel.isNew) {
-            stringResource(Res.string.shopping_list_create)
+            stringResource(Res.string.shopping_list_new)
         } else {
-            stringResource(Res.string.shopping_list_edit)
+            stringResource(Res.string.shopping_list_form_title)
         },
         viewModel = viewModel,
         frame = frame,

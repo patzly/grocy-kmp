@@ -116,7 +116,6 @@ import com.patrickzedler.grocy.core.resources.product_auto_reprint_label
 import com.patrickzedler.grocy.core.resources.product_auto_reprint_label_hint
 import com.patrickzedler.grocy.core.resources.product_consume_location
 import com.patrickzedler.grocy.core.resources.product_consume_location_hint
-import com.patrickzedler.grocy.core.resources.product_create
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock_hint
 import com.patrickzedler.grocy.core.resources.product_description
@@ -135,7 +134,6 @@ import com.patrickzedler.grocy.core.resources.product_due_type_best_before_hint
 import com.patrickzedler.grocy.core.resources.product_due_type_expiration
 import com.patrickzedler.grocy.core.resources.product_due_type_expiration_hint
 import com.patrickzedler.grocy.core.resources.product_due_type_hint
-import com.patrickzedler.grocy.core.resources.product_edit
 import com.patrickzedler.grocy.core.resources.product_energy
 import com.patrickzedler.grocy.core.resources.product_energy_hint
 import com.patrickzedler.grocy.core.resources.product_facts_failed
@@ -144,6 +142,8 @@ import com.patrickzedler.grocy.core.resources.product_facts_look_up
 import com.patrickzedler.grocy.core.resources.product_facts_look_up_hint
 import com.patrickzedler.grocy.core.resources.product_facts_looking_up
 import com.patrickzedler.grocy.core.resources.product_facts_not_found
+import com.patrickzedler.grocy.core.resources.product_form_title
+import com.patrickzedler.grocy.core.resources.product_form_title_new
 import com.patrickzedler.grocy.core.resources.product_group_due_date
 import com.patrickzedler.grocy.core.resources.product_group_location
 import com.patrickzedler.grocy.core.resources.product_group_more
@@ -356,7 +356,7 @@ internal fun ProductScreen(
     CompositionLocalProvider(LocalFormFocus provides formFocus) {
         SegmentedListScreen(
             title = stringResource(
-                if (viewModel.isNew) Res.string.product_create else Res.string.product_edit,
+                if (viewModel.isNew) Res.string.product_form_title_new else Res.string.product_form_title,
             ),
             modifier = modifier,
             navigationIcon = {

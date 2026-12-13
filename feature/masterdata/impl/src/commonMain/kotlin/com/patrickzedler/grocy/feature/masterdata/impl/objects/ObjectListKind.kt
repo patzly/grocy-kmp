@@ -9,6 +9,11 @@ import com.patrickzedler.grocy.core.resources.chore_assignment_in_alphabetical_o
 import com.patrickzedler.grocy.core.resources.chore_assignment_none
 import com.patrickzedler.grocy.core.resources.chore_assignment_random
 import com.patrickzedler.grocy.core.resources.chore_assignment_who_least_did_first
+import com.patrickzedler.grocy.core.resources.chore_every_days
+import com.patrickzedler.grocy.core.resources.chore_every_hours
+import com.patrickzedler.grocy.core.resources.chore_every_months
+import com.patrickzedler.grocy.core.resources.chore_every_weeks
+import com.patrickzedler.grocy.core.resources.chore_every_years
 import com.patrickzedler.grocy.core.resources.chore_period_adaptive
 import com.patrickzedler.grocy.core.resources.chore_period_daily
 import com.patrickzedler.grocy.core.resources.chore_period_hourly
@@ -60,6 +65,7 @@ import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.TYPE
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.USED_IN
 import com.patrickzedler.grocy.feature.masterdata.impl.objects.ObjectColumn.USERNAME
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -186,6 +192,33 @@ internal val ChorePeriodType.label: StringResource
         ChorePeriodType.YEARLY -> Res.string.chore_period_yearly
         ChorePeriodType.ADAPTIVE -> Res.string.chore_period_adaptive
     }
+
+/**
+ * The text of a chore's period column: Grocy's period type, and with an interval above 1 that
+ * interval instead, "Every 3 days" says more than "Daily".
+ */
+internal fun chorePeriodText(type: ChorePeriodType, interval: Int): ChorePeriodText {
+    val every = when (type) {
+        ChorePeriodType.HOURLY -> Res.plurals.chore_every_hours
+        ChorePeriodType.DAILY -> Res.plurals.chore_every_days
+        ChorePeriodType.WEEKLY -> Res.plurals.chore_every_weeks
+        ChorePeriodType.MONTHLY -> Res.plurals.chore_every_months
+        ChorePeriodType.YEARLY -> Res.plurals.chore_every_years
+        ChorePeriodType.MANUALLY, ChorePeriodType.ADAPTIVE -> null
+    }
+    return if (every != null && interval > 1) {
+        ChorePeriodText.Every(every, interval)
+    } else {
+        ChorePeriodText.Type(type.label)
+    }
+}
+
+/** See [chorePeriodText]. */
+internal sealed interface ChorePeriodText {
+    data class Type(val label: StringResource) : ChorePeriodText
+
+    data class Every(val plural: PluralStringResource, val interval: Int) : ChorePeriodText
+}
 
 internal val ChoreAssignmentType.label: StringResource
     get() = when (this) {

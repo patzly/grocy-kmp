@@ -56,9 +56,9 @@ import com.patrickzedler.grocy.core.resources.chore_assignment_info_random
 import com.patrickzedler.grocy.core.resources.chore_assignment_info_who_least_did_first
 import com.patrickzedler.grocy.core.resources.chore_assignment_type
 import com.patrickzedler.grocy.core.resources.chore_consume_product
-import com.patrickzedler.grocy.core.resources.chore_create
 import com.patrickzedler.grocy.core.resources.chore_day_of_month
-import com.patrickzedler.grocy.core.resources.chore_edit
+import com.patrickzedler.grocy.core.resources.chore_form_title
+import com.patrickzedler.grocy.core.resources.chore_form_title_new
 import com.patrickzedler.grocy.core.resources.chore_friday
 import com.patrickzedler.grocy.core.resources.chore_group_assignment
 import com.patrickzedler.grocy.core.resources.chore_group_product
@@ -130,7 +130,7 @@ internal fun ChoreScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.chore_create else Res.string.chore_edit,
+            if (viewModel.isNew) Res.string.chore_form_title_new else Res.string.chore_form_title,
         ),
         viewModel = viewModel,
         frame = frame,

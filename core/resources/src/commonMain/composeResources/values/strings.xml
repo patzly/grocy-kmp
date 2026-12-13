@@ -298,8 +298,8 @@
   <string name="user_change_password">Change password</string>
   <string name="user_passwords_mismatch">Passwords do not match</string>
   <string name="user_username_required">A username is required</string>
-  <string name="user_create">Create user</string>
-  <string name="user_edit">Edit user</string>
+  <string name="user_form_title">User</string>
+  <string name="user_form_title_new">New user</string>
   <string name="permissions_title">Permissions</string>
   <string name="permissions_configure">Configure user permissions</string>
   <string name="permissions_saved">Permissions saved</string>
@@ -624,8 +624,9 @@
   <string name="product_overview_offline">Loading the product overview needs a connection to the server.</string>
 
   <!-- Product form -->
-  <string name="product_create">Create product</string>
   <string name="product_edit">Edit product</string>
+  <string name="product_form_title">Product</string>
+  <string name="product_form_title_new">New product</string>
   <string name="product_stock_entries">Stock entries</string>
   <string name="product_stock_journal">Stock journal</string>
   <string name="product_group_location">Location</string>
@@ -803,14 +804,14 @@
   <string name="objects_sort_number_value">Sort number: %1$s</string>
   <string name="objects_configure_fields">Configure fields</string>
   <string name="objects_default_conversions">Default conversions</string>
-  <string name="location_create">Create location</string>
-  <string name="location_edit">Edit location</string>
+  <string name="location_form_title">Location</string>
+  <string name="location_form_title_new">New location</string>
   <string name="location_is_freezer">Is freezer</string>
   <string name="location_is_freezer_hint">When moving products from/to a freezer location, the products due date is automatically adjusted according to the product settings</string>
-  <string name="store_create">Create store</string>
-  <string name="store_edit">Edit store</string>
-  <string name="quantity_unit_create">Create quantity unit</string>
-  <string name="quantity_unit_edit">Edit quantity unit</string>
+  <string name="store_form_title">Store</string>
+  <string name="store_form_title_new">New store</string>
+  <string name="quantity_unit_form_title">Quantity unit</string>
+  <string name="quantity_unit_form_title_new">New quantity unit</string>
   <string name="quantity_unit_name">Name in singular form</string>
   <string name="quantity_unit_name_plural">Name in plural form</string>
   <string name="quantity_unit_plural_forms">Plural forms</string>
@@ -819,17 +820,19 @@
   <string name="quantity_unit_plural_testing">Quantity unit plural form testing</string>
   <string name="quantity_unit_plural_result">Result</string>
   <string name="quantity_unit_save_hint">Save &amp; continue to add conversions</string>
-  <string name="product_group_create">Create product group</string>
-  <string name="product_group_edit">Edit product group</string>
-  <string name="battery_create">Create battery</string>
+  <string name="product_group_form_title">Product group</string>
+  <string name="product_group_form_title_new">New product group</string>
   <string name="battery_edit">Edit battery</string>
+  <string name="battery_form_title">Battery</string>
+  <string name="battery_form_title_new">New battery</string>
   <string name="battery_used_in">Used in</string>
   <string name="battery_charge_interval">Charge cycle interval (days)</string>
   <string name="battery_charge_interval_hint">0 means suggestions for the next charge cycle are disabled</string>
-  <string name="task_category_create">Create task category</string>
-  <string name="task_category_edit">Edit task category</string>
-  <string name="chore_create">Create chore</string>
+  <string name="task_category_form_title">Task category</string>
+  <string name="task_category_form_title_new">New task category</string>
   <string name="chore_edit">Edit chore</string>
+  <string name="chore_form_title">Chore</string>
+  <string name="chore_form_title_new">New chore</string>
   <string name="chore_group_schedule">Schedule</string>
   <string name="chore_group_assignment">Assignment</string>
   <string name="chore_group_product">Consume product</string>
@@ -842,6 +845,26 @@
   <string name="chore_period_yearly">Yearly</string>
   <string name="chore_period_adaptive">Adaptive</string>
   <string name="chore_period_interval">Period interval</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Every hour</item>
+    <item quantity="other">Every %1$d hours</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Every day</item>
+    <item quantity="other">Every %1$d days</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Every week</item>
+    <item quantity="other">Every %1$d weeks</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Every month</item>
+    <item quantity="other">Every %1$d months</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Every year</item>
+    <item quantity="other">Every %1$d years</item>
+  </plurals>
   <string name="chore_day_of_month">Day of month</string>
   <string name="chore_weekdays">Weekdays</string>
   <string name="chore_monday">Monday</string>
@@ -895,8 +918,8 @@
   <string name="chore_consume_product">Consume product on chore execution</string>
   <string name="chore_product">Product</string>
   <string name="chore_product_amount">Amount</string>
-  <string name="userfield_create">Create userfield</string>
-  <string name="userfield_edit">Edit userfield</string>
+  <string name="userfield_form_title">Userfield</string>
+  <string name="userfield_form_title_new">New userfield</string>
   <string name="userfield_entity">Entity</string>
   <string name="userfield_entity_required">An entity is required</string>
   <string name="userfield_name_hint">This is the internal field name, e. g. for the API</string>
@@ -929,8 +952,8 @@
   <string name="userfield_show_as_column">Show as column in tables</string>
   <string name="userfield_mandatory">Mandatory</string>
   <string name="userfield_mandatory_hint">When enabled, then this field must be filled on the destination form</string>
-  <string name="userentity_create">Create userentity</string>
-  <string name="userentity_edit">Edit userentity</string>
+  <string name="userentity_form_title">Userentity</string>
+  <string name="userentity_form_title_new">New userentity</string>
   <string name="userentity_show_in_sidebar">Show in sidebar menu</string>
   <string name="userentity_icon">Icon CSS class</string>
   <string name="userentity_icon_hint">For example fa-solid fa-smile</string>
@@ -1172,13 +1195,14 @@
   <string name="shopping_list_clear_done">Clear done items</string>
   <string name="shopping_list_clear_question">Are you sure you want to empty shopping list "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Are you sure you want to empty the shopping list?</string>
-  <string name="shopping_list_create">Create shopping list</string>
   <string name="shopping_list_delete">Delete shopping list</string>
   <string name="shopping_list_delete_item">Delete this item</string>
   <string name="shopping_list_delete_question">Are you sure you want to delete shopping list "%1$s"?</string>
   <string name="shopping_list_edit">Edit shopping list</string>
+  <string name="shopping_list_form_title">Shopping list</string>
   <string name="shopping_list_edit_item">Edit this item</string>
-  <string name="shopping_list_item_edit">Edit item</string>
+  <string name="shopping_list_item_form_title">Item</string>
+  <string name="shopping_list_item_form_title_new">New item</string>
   <string name="shopping_list_last_price_total">Last price (Total)</string>
   <string name="shopping_list_last_price_unit">Last price (Unit)</string>
   <string name="shopping_list_mark_done">Mark this item as done</string>
@@ -1379,8 +1403,9 @@
   <string name="recipe_ingredient_variable_amount">Variable amount</string>
   <string name="recipe_ingredient_substitute">The parent product %1$s is currently not in stock, %2$s is the current next sub product based on the default consume rule (Opened first, then first due first, then first in first out)</string>
   <string name="recipe_ingredient_done">Mark this item as done</string>
-  <string name="recipe_create">Create recipe</string>
   <string name="recipe_edit">Edit recipe</string>
+  <string name="recipe_form_title">Recipe</string>
+  <string name="recipe_form_title_new">New recipe</string>
   <string name="recipe_servings">Servings</string>
   <string name="recipe_servings_hint">The ingredients listed here result in this amount of servings</string>
   <string name="recipe_not_check_shopping_list">Do not check against the shopping list when adding missing items to it</string>
@@ -1508,6 +1533,8 @@
   <string name="objects_delete_task">Are you sure you want to delete task "%1$s"?</string>
   <string name="task_create">Create task</string>
   <string name="task_edit">Edit task</string>
+  <string name="task_form_title">Task</string>
+  <string name="task_form_title_new">New task</string>
   <string name="task_save_add_another">Save &amp; add another task</string>
   <string name="tasks_detail_hint">Choose a task of the list to edit it here</string>
   <string name="task_change_failed">The task could not be changed</string>
@@ -1599,6 +1626,8 @@
   <string name="equipment_title">Equipment</string>
   <string name="equipment_create">Create equipment</string>
   <string name="equipment_edit">Edit equipment</string>
+  <string name="equipment_form_title">Equipment</string>
+  <string name="equipment_form_title_new">New equipment</string>
   <string name="equipment_notes">Notes</string>
   <string name="equipment_manual">Instruction manual</string>
   <string name="equipment_no_manual">The selected equipment has no instruction manual</string>
@@ -1704,8 +1733,6 @@
   <string name="wear_cook">Cook</string>
   <string name="wear_step">Step %1$d of %2$d</string>
   <string name="wear_area_off">Switched off on the server</string>
-  <string name="userobject_create">Create %1$s</string>
-  <string name="userobject_edit">Edit %1$s</string>
   <string name="objects_delete_userobject">Are you sure you want to delete this userobject?</string>
   <string name="userobject_no_fields">This has no fields yet, add them with "Configure fields".</string>
   <string name="userentity_show_objects">Show objects</string>

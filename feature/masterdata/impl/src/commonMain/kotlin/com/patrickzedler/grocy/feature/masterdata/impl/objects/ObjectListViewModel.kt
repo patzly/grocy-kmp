@@ -180,10 +180,13 @@ internal class ObjectListViewModel(
         ObjectListKind.CHORES -> repository.chores.map { list ->
             list.map { chore ->
                 val row = simpleRow(chore.id, chore.active, chore.name, chore.description)
-                row.copy(
-                    texts = row.texts +
-                        (ObjectColumn.PERIOD_TYPE to texts.string(chore.periodType.label)),
-                )
+                val period = when (
+                    val text = chorePeriodText(chore.periodType, chore.periodInterval)
+                ) {
+                    is ChorePeriodText.Type -> texts.string(text.label)
+                    is ChorePeriodText.Every -> texts.plural(text.plural, text.interval)
+                }
+                row.copy(texts = row.texts + (ObjectColumn.PERIOD_TYPE to period))
             }
         }
 

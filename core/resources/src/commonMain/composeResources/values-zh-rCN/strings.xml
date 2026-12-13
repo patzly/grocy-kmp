@@ -250,8 +250,8 @@
   <string name="user_change_password">修改密码</string>
   <string name="user_passwords_mismatch">密码不匹配</string>
   <string name="user_username_required">请填写用户名</string>
-  <string name="user_create">新建用户</string>
-  <string name="user_edit">编辑用户</string>
+  <string name="user_form_title">用户</string>
+  <string name="user_form_title_new">新建用户</string>
   <string name="permissions_title">权限</string>
   <string name="permissions_configure">配置用户权限</string>
   <string name="permissions_saved">权限已保存</string>
@@ -558,8 +558,9 @@
   <string name="product_overview_offline">加载产品总览需要连接服务器。</string>
 
   <!-- Product form -->
-  <string name="product_create">新建产品</string>
   <string name="product_edit">编辑产品</string>
+  <string name="product_form_title">产品</string>
+  <string name="product_form_title_new">新建产品</string>
   <string name="product_stock_entries">库存条目</string>
   <string name="product_stock_journal">库存日志</string>
   <string name="product_group_location">位置</string>
@@ -716,14 +717,14 @@
   <string name="objects_sort_number_value">排序编号：%1$s</string>
   <string name="objects_configure_fields">配置字段</string>
   <string name="objects_default_conversions">默认的转换</string>
-  <string name="location_create">新建位置</string>
-  <string name="location_edit">编辑位置</string>
+  <string name="location_form_title">位置</string>
+  <string name="location_form_title_new">新建位置</string>
   <string name="location_is_freezer">冷冻设备</string>
   <string name="location_is_freezer_hint">将产品移入/移出冷冻室位置时，产品到期日期会根据产品设置自动调整</string>
-  <string name="store_create">新建商店</string>
-  <string name="store_edit">编辑商店</string>
-  <string name="quantity_unit_create">新建数量单位</string>
-  <string name="quantity_unit_edit">编辑数量单位</string>
+  <string name="store_form_title">商店</string>
+  <string name="store_form_title_new">新建商店</string>
+  <string name="quantity_unit_form_title">数量单位</string>
+  <string name="quantity_unit_form_title_new">新建数量单位</string>
   <string name="quantity_unit_name">单数形式名称</string>
   <string name="quantity_unit_name_plural">复数形式名称</string>
   <string name="quantity_unit_plural_forms">复数形式</string>
@@ -732,17 +733,19 @@
   <string name="quantity_unit_plural_testing">数量单位复数形式测试</string>
   <string name="quantity_unit_plural_result">结果</string>
   <string name="quantity_unit_save_hint">保存并继续添加转换</string>
-  <string name="product_group_create">新建产品组</string>
-  <string name="product_group_edit">编辑产品组</string>
-  <string name="battery_create">新建电池</string>
+  <string name="product_group_form_title">产品组</string>
+  <string name="product_group_form_title_new">新建产品组</string>
   <string name="battery_edit">编辑电池</string>
+  <string name="battery_form_title">电池</string>
+  <string name="battery_form_title_new">新建电池</string>
   <string name="battery_used_in">使用位置</string>
   <string name="battery_charge_interval">充电周期(天)</string>
   <string name="battery_charge_interval_hint">填入0以停用下次充电周期建议</string>
-  <string name="task_category_create">新建任务分类</string>
-  <string name="task_category_edit">编辑任务分类</string>
-  <string name="chore_create">新建家务</string>
+  <string name="task_category_form_title">任务分类</string>
+  <string name="task_category_form_title_new">新建任务分类</string>
   <string name="chore_edit">编辑家务</string>
+  <string name="chore_form_title">家务</string>
+  <string name="chore_form_title_new">新建家务</string>
   <string name="chore_group_schedule">计划</string>
   <string name="chore_group_assignment">分配</string>
   <string name="chore_group_product">消耗产品</string>
@@ -755,6 +758,21 @@
   <string name="chore_period_yearly">每年</string>
   <string name="chore_period_adaptive">自适应</string>
   <string name="chore_period_interval">时间间隔</string>
+  <plurals name="chore_every_hours">
+    <item quantity="other">每 %1$d 小时</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="other">每 %1$d 天</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="other">每 %1$d 周</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="other">每 %1$d 个月</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="other">每 %1$d 年</item>
+  </plurals>
   <string name="chore_day_of_month">每月的第几天</string>
   <string name="chore_weekdays">星期</string>
   <string name="chore_monday">星期一</string>
@@ -803,8 +821,8 @@
   <string name="chore_consume_product">在家务执行时消耗产品</string>
   <string name="chore_product">产品</string>
   <string name="chore_product_amount">数量</string>
-  <string name="userfield_create">创建自定义字段</string>
-  <string name="userfield_edit">编辑自定义字段</string>
+  <string name="userfield_form_title">自定义字段</string>
+  <string name="userfield_form_title_new">新建自定义字段</string>
   <string name="userfield_entity">实体</string>
   <string name="userfield_entity_required">实体为必填项</string>
   <string name="userfield_name_hint">内部字段名称，例如用于API</string>
@@ -837,8 +855,8 @@
   <string name="userfield_show_as_column">在表格中显示此列</string>
   <string name="userfield_mandatory">必填项</string>
   <string name="userfield_mandatory_hint">启用后，必须在目标表单上填写此字段</string>
-  <string name="userentity_create">创建自定义项目</string>
-  <string name="userentity_edit">编辑自定义项目</string>
+  <string name="userentity_form_title">自定义项目</string>
+  <string name="userentity_form_title_new">新建自定义项目</string>
   <string name="userentity_show_in_sidebar">显示在侧边栏菜单中</string>
   <string name="userentity_icon">图标CSS类</string>
   <string name="userentity_icon_hint">例如 fa-solid fa-smile</string>
@@ -1122,13 +1140,14 @@
   <string name="shopping_list_clear_done">清除已购买的</string>
   <string name="shopping_list_clear_question">确定要清空购物清单“%1$s”吗？</string>
   <string name="shopping_list_clear_question_single">确定要清空购物清单吗？</string>
-  <string name="shopping_list_create">新建购物清单</string>
   <string name="shopping_list_delete">删除购物清单</string>
   <string name="shopping_list_delete_item">删除此项</string>
   <string name="shopping_list_delete_question">确定要删除购物清单 “%1$s” 吗？</string>
   <string name="shopping_list_edit">编辑购物清单</string>
+  <string name="shopping_list_form_title">购物清单</string>
   <string name="shopping_list_edit_item">编辑此项</string>
-  <string name="shopping_list_item_edit">编辑产品</string>
+  <string name="shopping_list_item_form_title">产品</string>
+  <string name="shopping_list_item_form_title_new">新建产品</string>
   <string name="shopping_list_last_price_total">最近价格（总计）</string>
   <string name="shopping_list_last_price_unit">最近价格（单位）</string>
   <string name="shopping_list_mark_done">标记为已完成</string>
@@ -1316,8 +1335,9 @@
   <string name="recipe_ingredient_variable_amount">可变数量</string>
   <string name="recipe_ingredient_substitute">父产品%1$s当前没有库存，%2$s是基于默认消耗规则的当前下一个子产品（先开封，然后先到期，然后先进先出）</string>
   <string name="recipe_ingredient_done">标记为已完成</string>
-  <string name="recipe_create">新建菜谱</string>
   <string name="recipe_edit">编辑菜谱</string>
+  <string name="recipe_form_title">菜谱</string>
+  <string name="recipe_form_title_new">新建菜谱</string>
   <string name="recipe_servings">份量</string>
   <string name="recipe_servings_hint">全部食材可以制作的份数</string>
   <string name="recipe_not_check_shopping_list">向购物清单中添加缺少的产品时，不进行核对</string>
@@ -1440,6 +1460,8 @@
   <string name="objects_delete_task">确定要删除任务 “%1$s” 吗？</string>
   <string name="task_create">新建任务</string>
   <string name="task_edit">编辑任务</string>
+  <string name="task_form_title">任务</string>
+  <string name="task_form_title_new">新建任务</string>
   <string name="task_save_add_another">保存并添加另一个任务</string>
   <string name="tasks_detail_hint">从列表中选择任务以在此编辑</string>
   <string name="task_change_failed">无法更改任务</string>
@@ -1504,6 +1526,8 @@
   <string name="equipment_title">设备</string>
   <string name="equipment_create">新建设备</string>
   <string name="equipment_edit">编辑设备</string>
+  <string name="equipment_form_title">设备</string>
+  <string name="equipment_form_title_new">新建设备</string>
   <string name="equipment_notes">备注</string>
   <string name="equipment_manual">使用手册</string>
   <string name="equipment_no_manual">所选设备无使用说明书</string>
@@ -1616,8 +1640,6 @@
   <string name="wear_cook">烹饪</string>
   <string name="wear_step">第 %1$d 步，共 %2$d 步</string>
   <string name="wear_area_off">已在服务器上关闭</string>
-  <string name="userobject_create">创建 %1$s</string>
-  <string name="userobject_edit">编辑 %1$s</string>
   <string name="objects_delete_userobject">确定要删除此用户对象吗？</string>
   <string name="userobject_no_fields">还没有字段，请通过“配置字段”添加。</string>
   <string name="userentity_show_objects">显示对象</string>

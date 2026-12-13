@@ -26,15 +26,17 @@ Grocy's equipment page (`/equipment`) and form (`/equipment/{id}`), `feature:equ
   as well (also in the accessibility actions). Deleting goes through `ObjectActionsViewModel`, the
   same question and errors as every object, and closes the piece shown beside the list.
 - Details (`EquipmentDetailScreen`, `EquipmentDetailViewModel`): Grocy's tabs as connected buttons:
-  "Instruction manual", "Notes", one per file userfield; it opens with the manual, without one with
-  the notes (`firstTabOf`), like Grocy. Notes are HTML, shown as text (`htmlToPlainText`). Files go
-  through `PdfDocumentView` (`docs/ui.md`); only what starts like a PDF is shown, whatever it is
-  called (`isPdf`), everything else and every browser without a viewer says it can be downloaded.
-  The app bar has Grocy's "Download file", "Expand to fullscreen" while beside the list, and the
-  form. On Android the download button also drags the file into another app, e.g. a mail beside the
-  app (`fileDragSource`: right away with a mouse, after a long press on touch); the document keeps
-  its own gestures for scrolling and zooming; on a foldable in book posture whose fold divides
-  it, two pages lie side by side like a book, each in its half (`pagePairs`). Its menu prints a shown PDF as it is ("Print",
+  "Instruction manual", "Notes", one per file userfield; it opens with the notes when the piece has
+  some (quick to read, no download on a phone), else with the manual, without one with the notes
+  again (`firstTabOf`); Grocy always opens the manual. Notes are HTML, shown as text
+  (`htmlToPlainText`). Files go through `PdfDocumentView` (`docs/ui.md`); only what starts like a
+  PDF is shown, whatever it is called (`isPdf`), everything else and every browser without a viewer
+  says it can be downloaded. The app bar has Grocy's "Download file", "Expand to fullscreen" while
+  beside the list, and the form. On Android the download button also drags the file into another
+  app, e.g. a mail beside the app (`fileDragSource`: right away with a mouse, after a long press on
+  touch); the document keeps its own gestures for scrolling and zooming; on a foldable in book
+  posture whose fold divides it, two pages lie side by side like a book, each in its half
+  (`pagePairs`). Its menu prints a shown PDF as it is ("Print",
   `rememberDocumentPrinter().printPdf`) and has "Open with" (`rememberFileOpener`): on Android any
   file of the tab, PDF or not, in the app the user picks from the system's chooser, beside the app
   while it shares the screen; in browsers only a PDF, in a new tab.

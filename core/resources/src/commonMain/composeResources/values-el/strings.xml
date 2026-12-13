@@ -259,8 +259,8 @@
   <string name="user_change_password">Αλλαγή κωδικού πρόσβασης</string>
   <string name="user_passwords_mismatch">Οι κωδικοί πρόσβασης δεν ταιριάζουν</string>
   <string name="user_username_required">Απαιτείται όνομα χρήστη</string>
-  <string name="user_create">Δημιουργία χρήστη</string>
-  <string name="user_edit">Επεξεργασία χρήστη</string>
+  <string name="user_form_title">Χρήστης</string>
+  <string name="user_form_title_new">Νέος χρήστης</string>
   <string name="permissions_title">Δικαιώματα</string>
   <string name="permissions_configure">Ρύθμιση δικαιωμάτων χρήστη</string>
   <string name="permissions_saved">Τα δικαιώματα αποθηκεύτηκαν</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Η φόρτωση της επισκόπησης προϊόντος απαιτεί σύνδεση με τον διακομιστή.</string>
 
   <!-- Product form -->
-  <string name="product_create">Δημιουργία προϊόντος</string>
   <string name="product_edit">Επεξεργασία προϊόντος</string>
+  <string name="product_form_title">Προϊόν</string>
+  <string name="product_form_title_new">Νέο προϊόν</string>
   <string name="product_stock_entries">Καταχωρήσεις αποθεμάτων</string>
   <string name="product_stock_journal">Περιοδικό αποθεμάτων</string>
   <string name="product_group_location">Τοποθεσία</string>
@@ -738,14 +739,14 @@
   <string name="objects_sort_number_value">Αριθμός ταξινόμησης: %1$s</string>
   <string name="objects_configure_fields">Διαμόρφωση πεδίων</string>
   <string name="objects_default_conversions">Προεπιλεγμένες μετατροπές</string>
-  <string name="location_create">Δημιουργία τοποθεσίας</string>
-  <string name="location_edit">Επεξεργασία τοποθεσίας</string>
+  <string name="location_form_title">Τοποθεσία</string>
+  <string name="location_form_title_new">Νέα τοποθεσία</string>
   <string name="location_is_freezer">Είναι καταψύκτης</string>
   <string name="location_is_freezer_hint">Κατά τη μετακίνηση προϊόντων από/προς μια τοποθεσία καταψύκτη, η ημερομηνία λήξης των προϊόντων προσαρμόζεται αυτόματα σύμφωνα με τις ρυθμίσεις του προϊόντος</string>
-  <string name="store_create">Δημιουργία καταστήματος</string>
-  <string name="store_edit">Επεξεργασία καταστήματος</string>
-  <string name="quantity_unit_create">Δημιουργία μονάδας ποσότητας</string>
-  <string name="quantity_unit_edit">Επεξεργασία μονάδας ποσότητας</string>
+  <string name="store_form_title">Κατάστημα</string>
+  <string name="store_form_title_new">Νέο κατάστημα</string>
+  <string name="quantity_unit_form_title">Μονάδα ποσότητας</string>
+  <string name="quantity_unit_form_title_new">Νέα μονάδα ποσότητας</string>
   <string name="quantity_unit_name">Όνομα σε ενικό</string>
   <string name="quantity_unit_name_plural">Όνομα σε πληθυντικό</string>
   <string name="quantity_unit_plural_forms">Πληθυντικές μορφές</string>
@@ -754,17 +755,19 @@
   <string name="quantity_unit_plural_testing">Δοκιμή πληθυντικών μορφών μονάδας ποσότητας</string>
   <string name="quantity_unit_plural_result">Αποτέλεσμα</string>
   <string name="quantity_unit_save_hint">Αποθήκευση και συνέχεια για προσθήκη μετατροπών</string>
-  <string name="product_group_create">Δημιουργία ομάδας προϊόντων</string>
-  <string name="product_group_edit">Επεξεργασία ομάδας προϊόντων</string>
-  <string name="battery_create">Δημιουργία μπαταρίας</string>
+  <string name="product_group_form_title">Ομάδα προϊόντων</string>
+  <string name="product_group_form_title_new">Νέα ομάδα προϊόντων</string>
   <string name="battery_edit">Επεξεργασία μπαταρίας</string>
+  <string name="battery_form_title">Μπαταρία</string>
+  <string name="battery_form_title_new">Νέα μπαταρία</string>
   <string name="battery_used_in">Χρησιμοποιείται σε</string>
   <string name="battery_charge_interval">Διάστημα κύκλου φόρτισης (ημέρες)</string>
   <string name="battery_charge_interval_hint">0 σημαίνει ότι οι προτάσεις για τον επόμενο κύκλο φόρτισης είναι απενεργοποιημένες</string>
-  <string name="task_category_create">Δημιουργία κατηγορίας εργασιών</string>
-  <string name="task_category_edit">Επεξεργασία κατηγορίας εργασιών</string>
-  <string name="chore_create">Δημιουργία μικροδουλειάς</string>
+  <string name="task_category_form_title">Κατηγορία εργασιών</string>
+  <string name="task_category_form_title_new">Νέα κατηγορία εργασιών</string>
   <string name="chore_edit">Επεξεργασία μικροδουλειάς</string>
+  <string name="chore_form_title">Μικροδουλειά</string>
+  <string name="chore_form_title_new">Νέα μικροδουλειά</string>
   <string name="chore_group_schedule">Πρόγραμμα</string>
   <string name="chore_group_assignment">Ανάθεση</string>
   <string name="chore_group_product">Κατανάλωση προϊόντος</string>
@@ -777,6 +780,26 @@
   <string name="chore_period_yearly">Ετήσιο</string>
   <string name="chore_period_adaptive">Προσαρμοστικό</string>
   <string name="chore_period_interval">Διάστημα περιόδου</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Κάθε ώρα</item>
+    <item quantity="other">Κάθε %1$d ώρες</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Κάθε μέρα</item>
+    <item quantity="other">Κάθε %1$d ημέρες</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Κάθε εβδομάδα</item>
+    <item quantity="other">Κάθε %1$d εβδομάδες</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Κάθε μήνα</item>
+    <item quantity="other">Κάθε %1$d μήνες</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Κάθε χρόνο</item>
+    <item quantity="other">Κάθε %1$d χρόνια</item>
+  </plurals>
   <string name="chore_day_of_month">Ημέρα του μήνα</string>
   <string name="chore_weekdays">Ημέρες της εβδομάδας</string>
   <string name="chore_monday">Δευτέρα</string>
@@ -830,8 +853,8 @@
   <string name="chore_consume_product">Καταναλώστε το προϊόν κατά την εκτέλεση της δουλειάς</string>
   <string name="chore_product">Προϊόν</string>
   <string name="chore_product_amount">Ποσό</string>
-  <string name="userfield_create">Δημιουργία πεδίου χρήστη</string>
-  <string name="userfield_edit">Επεξεργασία πεδίου χρήστη</string>
+  <string name="userfield_form_title">Πεδίο χρήστη</string>
+  <string name="userfield_form_title_new">Νέο πεδίο χρήστη</string>
   <string name="userfield_entity">Οντότητα</string>
   <string name="userfield_entity_required">Απαιτείται οντότητα</string>
   <string name="userfield_name_hint">Αυτό είναι το εσωτερικό όνομα του πεδίου, π.χ. για το API</string>
@@ -864,8 +887,8 @@
   <string name="userfield_show_as_column">Εμφάνιση ως στήλη σε πίνακες</string>
   <string name="userfield_mandatory">Υποχρεωτικό</string>
   <string name="userfield_mandatory_hint">Όταν είναι ενεργοποιημένο, αυτό το πεδίο πρέπει να συμπληρωθεί στη φόρμα προορισμού</string>
-  <string name="userentity_create">Δημιουργία οντότητας χρήστη</string>
-  <string name="userentity_edit">Επεξεργασία οντότητας χρήστη</string>
+  <string name="userentity_form_title">Οντότητα χρήστη</string>
+  <string name="userentity_form_title_new">Νέα οντότητα χρήστη</string>
   <string name="userentity_show_in_sidebar">Εμφάνιση στο μενού πλευρικής γραμμής</string>
   <string name="userentity_icon">Κλάση CSS εικονιδίου</string>
   <string name="userentity_icon_hint">Για παράδειγμα fa-solid fa-smile</string>
@@ -1151,13 +1174,14 @@
   <string name="shopping_list_clear_done">Διαγραφή ολοκληρωμένων στοιχείων</string>
   <string name="shopping_list_clear_question">Είστε βέβαιοι ότι θέλετε να αδειάσετε τη λίστα αγορών "%1$s";</string>
   <string name="shopping_list_clear_question_single">Είστε βέβαιοι ότι θέλετε να αδειάσετε τη λίστα αγορών;</string>
-  <string name="shopping_list_create">Δημιουργία λίστας αγορών</string>
   <string name="shopping_list_delete">Διαγραφή λίστας αγορών</string>
   <string name="shopping_list_delete_item">Διαγραφή αυτού του αντικειμένου</string>
   <string name="shopping_list_delete_question">Είστε βέβαιοι ότι θέλετε να διαγράψετε τη λίστα αγορών "%1$s";</string>
   <string name="shopping_list_edit">Επεξεργασία λίστας αγορών</string>
+  <string name="shopping_list_form_title">Λίστα αγορών</string>
   <string name="shopping_list_edit_item">Επεξεργαστείτε αυτό το αντικείμενο</string>
-  <string name="shopping_list_item_edit">Επεξεργασία είδους</string>
+  <string name="shopping_list_item_form_title">Είδος</string>
+  <string name="shopping_list_item_form_title_new">Νέο είδος</string>
   <string name="shopping_list_last_price_total">Τελευταία τιμή (Σύνολο)</string>
   <string name="shopping_list_last_price_unit">Τελευταία τιμή (Μονάδα)</string>
   <string name="shopping_list_mark_done">Επισημάνετε αυτό το στοιχείο ως ολοκληρωμένο</string>
@@ -1357,8 +1381,9 @@
   <string name="recipe_ingredient_variable_amount">Μεταβλητό ποσό</string>
   <string name="recipe_ingredient_substitute">Το γονικό προϊόν %1$s δεν υπάρχει αυτή τη στιγμή σε απόθεμα, το %2$s είναι το επόμενο υποπροϊόν σύμφωνα με τον προεπιλεγμένο κανόνα κατανάλωσης (πρώτα τα ανοιγμένα, μετά όσα λήγουν πρώτα, μετά όσα μπήκαν πρώτα)</string>
   <string name="recipe_ingredient_done">Επισημάνετε αυτό το στοιχείο ως ολοκληρωμένο</string>
-  <string name="recipe_create">Δημιουργήστε συνταγή</string>
   <string name="recipe_edit">Επεξεργασία συνταγής</string>
+  <string name="recipe_form_title">Συνταγή</string>
+  <string name="recipe_form_title_new">Νέα συνταγή</string>
   <string name="recipe_servings">Μερίδες</string>
   <string name="recipe_servings_hint">Τα συστατικά που αναφέρονται εδώ οδηγούν σε αυτό το ποσό μερίδων</string>
   <string name="recipe_not_check_shopping_list">ΠρομήθειαΜην ελέγχετε τη λίστα αγορών κατά την προσθήκη λείπουν αντικειμένων σε αυτήν</string>
@@ -1486,6 +1511,8 @@
   <string name="objects_delete_task">Θέλετε σίγουρα να διαγράψετε την εργασία "%1$s";</string>
   <string name="task_create">Δημιουργήστε εργασία</string>
   <string name="task_edit">Επεξεργασία εργασίας</string>
+  <string name="task_form_title">Εργασία</string>
+  <string name="task_form_title_new">Νέα εργασία</string>
   <string name="task_save_add_another">Αποθήκευση &amp; προσθήκη άλλης εργασίας</string>
   <string name="tasks_detail_hint">Επιλέξτε μια εργασία από τη λίστα για να την επεξεργαστείτε εδώ</string>
   <string name="task_change_failed">Δεν ήταν δυνατή η αλλαγή της εργασίας</string>
@@ -1556,6 +1583,8 @@
   <string name="equipment_title">Εξοπλισμός</string>
   <string name="equipment_create">Δημιουργήστε εξοπλισμό</string>
   <string name="equipment_edit">Επεξεργασία εξοπλισμού</string>
+  <string name="equipment_form_title">Εξοπλισμός</string>
+  <string name="equipment_form_title_new">Νέος εξοπλισμός</string>
   <string name="equipment_notes">Σημειώσεις</string>
   <string name="equipment_manual">Εγχειρίδιο οδηγιών</string>
   <string name="equipment_no_manual">Ο επιλεγμένος εξοπλισμός δεν έχει εγχειρίδιο οδηγιών</string>
@@ -1677,8 +1706,6 @@
   <string name="wear_cook">Μαγείρεμα</string>
   <string name="wear_step">Βήμα %1$d από %2$d</string>
   <string name="wear_area_off">Απενεργοποιημένο στον διακομιστή</string>
-  <string name="userobject_create">Δημιουργία %1$s</string>
-  <string name="userobject_edit">Επεξεργασία %1$s</string>
   <string name="objects_delete_userobject">Θέλετε σίγουρα να διαγράψετε αυτό το αντικείμενο χρήστη;</string>
   <string name="userobject_no_fields">Δεν έχει ακόμη πεδία, προσθέστε τα με τη «Ρύθμιση πεδίων».</string>
   <string name="userentity_show_objects">Εμφάνιση αντικειμένων</string>

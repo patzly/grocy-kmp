@@ -259,8 +259,8 @@
   <string name="user_change_password">Wachtwoord wijzigen</string>
   <string name="user_passwords_mismatch">Wachtwoorden komen niet overeen</string>
   <string name="user_username_required">Een gebruikersnaam is verplicht</string>
-  <string name="user_create">Maak gebruiker</string>
-  <string name="user_edit">Bewerk gebruiker</string>
+  <string name="user_form_title">Gebruiker</string>
+  <string name="user_form_title_new">Nieuwe gebruiker</string>
   <string name="permissions_title">Rechten</string>
   <string name="permissions_configure">Configureer gebruikerspermissies</string>
   <string name="permissions_saved">Rechten opgeslagen</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Voor het laden van het productoverzicht is een verbinding met de server nodig.</string>
 
   <!-- Product form -->
-  <string name="product_create">Maak een product</string>
   <string name="product_edit">Bewerk product</string>
+  <string name="product_form_title">Product</string>
+  <string name="product_form_title_new">Nieuw product</string>
   <string name="product_stock_entries">Voorraad items</string>
   <string name="product_stock_journal">Voorraad dagboek</string>
   <string name="product_group_location">Locatie</string>
@@ -738,14 +739,14 @@
   <string name="objects_sort_number_value">Sorteer nummer: %1$s</string>
   <string name="objects_configure_fields">Velden configureren</string>
   <string name="objects_default_conversions">Standaardconversies</string>
-  <string name="location_create">Maak een locatie</string>
-  <string name="location_edit">Wijzig locatie</string>
+  <string name="location_form_title">Locatie</string>
+  <string name="location_form_title_new">Nieuwe locatie</string>
   <string name="location_is_freezer">Is diepvries</string>
   <string name="location_is_freezer_hint">Bij het verplaatsen van producten van/naar een diepvriezerlocatie wordt de THT-datum automatisch aangepast op basis van de productinstellingen</string>
-  <string name="store_create">Maak winkel</string>
-  <string name="store_edit">Bewerk winkel</string>
-  <string name="quantity_unit_create">Maak hoeveelheidseenheid</string>
-  <string name="quantity_unit_edit">Bewerk hoeveelheidseenheid</string>
+  <string name="store_form_title">Winkel</string>
+  <string name="store_form_title_new">Nieuwe winkel</string>
+  <string name="quantity_unit_form_title">Hoeveelheidseenheid</string>
+  <string name="quantity_unit_form_title_new">Nieuwe hoeveelheidseenheid</string>
   <string name="quantity_unit_name">Naam in enkelvoud</string>
   <string name="quantity_unit_name_plural">Naam in meervoud</string>
   <string name="quantity_unit_plural_forms">Meervoudsvormen</string>
@@ -754,17 +755,19 @@
   <string name="quantity_unit_plural_testing">Hoeveelheidseenheid meervoudsvorm testen</string>
   <string name="quantity_unit_plural_result">Resultaat</string>
   <string name="quantity_unit_save_hint">Opslaan en ga door met het toevoegen van conversies</string>
-  <string name="product_group_create">Maak productcategorie</string>
-  <string name="product_group_edit">Bewerk productcategorie</string>
-  <string name="battery_create">Maak een batterij</string>
+  <string name="product_group_form_title">Productcategorie</string>
+  <string name="product_group_form_title_new">Nieuwe productcategorie</string>
   <string name="battery_edit">Bewerk batterij</string>
+  <string name="battery_form_title">Batterij</string>
+  <string name="battery_form_title_new">Nieuwe batterij</string>
   <string name="battery_used_in">Gebruikt in</string>
   <string name="battery_charge_interval">Laadcyclusinterval (dagen)</string>
   <string name="battery_charge_interval_hint">0 betekent dat suggesties voor de volgende laadcyclus zijn uitgeschakeld</string>
-  <string name="task_category_create">Maak taakcategorie</string>
-  <string name="task_category_edit">Bewerk taakcategorie</string>
-  <string name="chore_create">Maak klusje</string>
+  <string name="task_category_form_title">Taakcategorie</string>
+  <string name="task_category_form_title_new">Nieuwe taakcategorie</string>
   <string name="chore_edit">Bewerk klusje</string>
+  <string name="chore_form_title">Klusje</string>
+  <string name="chore_form_title_new">Nieuw klusje</string>
   <string name="chore_group_schedule">Planning</string>
   <string name="chore_group_assignment">Toewijzing</string>
   <string name="chore_group_product">Product verbruiken</string>
@@ -777,6 +780,26 @@
   <string name="chore_period_yearly">Jaarlijks</string>
   <string name="chore_period_adaptive">Adaptief</string>
   <string name="chore_period_interval">Interval voor periode</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Elk uur</item>
+    <item quantity="other">Om de %1$d uur</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Elke dag</item>
+    <item quantity="other">Om de %1$d dagen</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Elke week</item>
+    <item quantity="other">Om de %1$d weken</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Elke maand</item>
+    <item quantity="other">Om de %1$d maanden</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Elk jaar</item>
+    <item quantity="other">Om de %1$d jaar</item>
+  </plurals>
   <string name="chore_day_of_month">Dag van de maand</string>
   <string name="chore_weekdays">Weekdagen</string>
   <string name="chore_monday">Maandag</string>
@@ -830,8 +853,8 @@
   <string name="chore_consume_product">Verbruik product bij uitvoeren klusje</string>
   <string name="chore_product">Product</string>
   <string name="chore_product_amount">Hoeveelheid</string>
-  <string name="userfield_create">Maak gebruikersveld aan</string>
-  <string name="userfield_edit">Wijzig gebruikersveld</string>
+  <string name="userfield_form_title">Gebruikersveld</string>
+  <string name="userfield_form_title_new">Nieuw gebruikersveld</string>
   <string name="userfield_entity">Entiteit</string>
   <string name="userfield_entity_required">Een entiteit is vereist</string>
   <string name="userfield_name_hint">Dit is de interne veldnaam, bijvoorbeeld voor de API</string>
@@ -864,8 +887,8 @@
   <string name="userfield_show_as_column">Laat als kolom zien in tabellen</string>
   <string name="userfield_mandatory">Verplicht</string>
   <string name="userfield_mandatory_hint">Indien ingeschakeld, moet dit veld worden ingevuld op het bestemmingsformulier</string>
-  <string name="userentity_create">Maak gebruikersentiteit</string>
-  <string name="userentity_edit">Wijzig gebruikersentiteit</string>
+  <string name="userentity_form_title">Gebruikersentiteit</string>
+  <string name="userentity_form_title_new">Nieuwe gebruikersentiteit</string>
   <string name="userentity_show_in_sidebar">Weergeven in zijbalkmenu</string>
   <string name="userentity_icon">Icon CSS class</string>
   <string name="userentity_icon_hint">Bijvoorbeeld fa-solid fa-smile</string>
@@ -1151,13 +1174,14 @@
   <string name="shopping_list_clear_done">Wis voltooide items</string>
   <string name="shopping_list_clear_question">Ben je zeker dat je de boodschappenlijst "%1$s" leeg wilt maken?</string>
   <string name="shopping_list_clear_question_single">Ben je zeker dat je de boodschappenlijst leeg wilt maken?</string>
-  <string name="shopping_list_create">Maak boodschappenlijst</string>
   <string name="shopping_list_delete">Verwijder boodschappenlijst</string>
   <string name="shopping_list_delete_item">Verwijder dit item</string>
   <string name="shopping_list_delete_question">Weet je zeker dat je boodschappenlijst "%1$s" wilt verwijderen?</string>
   <string name="shopping_list_edit">Wijzig boodschappenlijst</string>
+  <string name="shopping_list_form_title">Boodschappenlijst</string>
   <string name="shopping_list_edit_item">Wijzig dit item</string>
-  <string name="shopping_list_item_edit">Item bewerken</string>
+  <string name="shopping_list_item_form_title">Item</string>
+  <string name="shopping_list_item_form_title_new">Nieuw item</string>
   <string name="shopping_list_last_price_total">Laatste prijs (totaal)</string>
   <string name="shopping_list_last_price_unit">Laatste prijs (eenheid)</string>
   <string name="shopping_list_mark_done">Markeer dit item als gedaan</string>
@@ -1357,8 +1381,9 @@
   <string name="recipe_ingredient_variable_amount">Variabele hoeveelheid</string>
   <string name="recipe_ingredient_substitute">Het bovenliggende product %1$s is momenteel niet op voorraad, %2$s is het huidige volgende subproduct op basis van de standaard verbruiksregel (eerst geopend, dan eerst vervallen, dan eerst binnen, eerst uit)</string>
   <string name="recipe_ingredient_done">Markeer dit item als gedaan</string>
-  <string name="recipe_create">Maak een recept</string>
   <string name="recipe_edit">Bewerk recept</string>
+  <string name="recipe_form_title">Recept</string>
+  <string name="recipe_form_title_new">Nieuw recept</string>
   <string name="recipe_servings">Porties</string>
   <string name="recipe_servings_hint">De ingrediënten die hier worden vermeld, resulteren in dit aantal porties</string>
   <string name="recipe_not_check_shopping_list">Controleer niet op de boodschappenlijst wanneer u ontbrekende items eraan toevoegt</string>
@@ -1486,6 +1511,8 @@
   <string name="objects_delete_task">Weet je zeker dat taak "%1$s" verwijderd mag worden?</string>
   <string name="task_create">Maak taak</string>
   <string name="task_edit">Bewerk taak</string>
+  <string name="task_form_title">Taak</string>
+  <string name="task_form_title_new">Nieuwe taak</string>
   <string name="task_save_add_another">Opslaan &amp; voeg andere taak toe</string>
   <string name="tasks_detail_hint">Kies een taak uit de lijst om deze hier te bewerken</string>
   <string name="task_change_failed">De taak kon niet worden gewijzigd</string>
@@ -1556,6 +1583,8 @@
   <string name="equipment_title">Apparaten</string>
   <string name="equipment_create">Maak apparaat</string>
   <string name="equipment_edit">Bewerk apparaat</string>
+  <string name="equipment_form_title">Apparaat</string>
+  <string name="equipment_form_title_new">Nieuw apparaat</string>
   <string name="equipment_notes">Notities</string>
   <string name="equipment_manual">Gebruikershandleiding</string>
   <string name="equipment_no_manual">Het geselecteerde apparaat heeft geen gebruikershandleiding</string>
@@ -1677,8 +1706,6 @@
   <string name="wear_cook">Koken</string>
   <string name="wear_step">Stap %1$d van %2$d</string>
   <string name="wear_area_off">Uitgeschakeld op de server</string>
-  <string name="userobject_create">%1$s maken</string>
-  <string name="userobject_edit">%1$s bewerken</string>
   <string name="objects_delete_userobject">Weet je zeker dat je dit gebruikersobject wilt verwijderen?</string>
   <string name="userobject_no_fields">Dit heeft nog geen velden, voeg ze toe met 'Velden configureren'.</string>
   <string name="userentity_show_objects">Objecten tonen</string>

@@ -38,8 +38,8 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
 import com.patrickzedler.grocy.core.resources.drop_manual_here
 import com.patrickzedler.grocy.core.resources.equipment_choose_file
-import com.patrickzedler.grocy.core.resources.equipment_create
-import com.patrickzedler.grocy.core.resources.equipment_edit
+import com.patrickzedler.grocy.core.resources.equipment_form_title
+import com.patrickzedler.grocy.core.resources.equipment_form_title_new
 import com.patrickzedler.grocy.core.resources.equipment_manual
 import com.patrickzedler.grocy.core.resources.equipment_manual_none
 import com.patrickzedler.grocy.core.resources.equipment_manual_will_delete
@@ -73,7 +73,7 @@ internal fun EquipmentFormScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.equipment_create else Res.string.equipment_edit,
+            if (viewModel.isNew) Res.string.equipment_form_title_new else Res.string.equipment_form_title,
         ),
         viewModel = viewModel,
         frame = frame,

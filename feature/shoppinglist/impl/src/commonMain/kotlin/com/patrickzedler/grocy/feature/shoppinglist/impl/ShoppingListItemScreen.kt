@@ -34,8 +34,8 @@ import com.patrickzedler.grocy.core.resources.booking_not_in_stock
 import com.patrickzedler.grocy.core.resources.data_load_failed
 import com.patrickzedler.grocy.core.resources.data_product
 import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
-import com.patrickzedler.grocy.core.resources.shopping_list_add_item
-import com.patrickzedler.grocy.core.resources.shopping_list_item_edit
+import com.patrickzedler.grocy.core.resources.shopping_list_item_form_title
+import com.patrickzedler.grocy.core.resources.shopping_list_item_form_title_new
 import com.patrickzedler.grocy.core.resources.shopping_list_product_or_note_required
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
 import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
@@ -71,9 +71,9 @@ internal fun ShoppingListItemScreen(
     }
     ObjectFormScreen(
         title = if (viewModel.isNew) {
-            stringResource(Res.string.shopping_list_add_item)
+            stringResource(Res.string.shopping_list_item_form_title_new)
         } else {
-            stringResource(Res.string.shopping_list_item_edit)
+            stringResource(Res.string.shopping_list_item_form_title)
         },
         viewModel = viewModel,
         frame = frame,

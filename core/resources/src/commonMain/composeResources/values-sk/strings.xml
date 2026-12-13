@@ -277,8 +277,8 @@
   <string name="user_change_password">Zmeniť heslo</string>
   <string name="user_passwords_mismatch">Heslá sa nezhodujú</string>
   <string name="user_username_required">Je vyžadované prihlasovacie meno</string>
-  <string name="user_create">Vytvoriť používateľa</string>
-  <string name="user_edit">Upraviť používateľa</string>
+  <string name="user_form_title">Používateľ</string>
+  <string name="user_form_title_new">Nový používateľ</string>
   <string name="permissions_title">Oprávnenia</string>
   <string name="permissions_configure">Nastaviť oprávenia používateľov</string>
   <string name="permissions_saved">Oprávnania boli uložené</string>
@@ -618,8 +618,9 @@
   <string name="product_overview_offline">Načítanie prehľadu výrobku vyžaduje pripojenie k serveru.</string>
 
   <!-- Product form -->
-  <string name="product_create">Vytvoriť výrobok</string>
   <string name="product_edit">Upraviť výrobok</string>
+  <string name="product_form_title">Výrobok</string>
+  <string name="product_form_title_new">Nový výrobok</string>
   <string name="product_stock_entries">Položky zásoby</string>
   <string name="product_stock_journal">Denník zásob</string>
   <string name="product_group_location">Umiestnenie</string>
@@ -780,14 +781,14 @@
   <string name="objects_sort_number_value">Číslo triedenia: %1$s</string>
   <string name="objects_configure_fields">Nastavenia polí</string>
   <string name="objects_default_conversions">Predvolené prevody</string>
-  <string name="location_create">Vytvoriť umiestnenie</string>
-  <string name="location_edit">Upraviť umiestnenie</string>
+  <string name="location_form_title">Umiestnenie</string>
+  <string name="location_form_title_new">Nové umiestnenie</string>
   <string name="location_is_freezer">Je mraznička</string>
   <string name="location_is_freezer_hint">Pri presune výrobkov z/do umiestnenia mrazničky sa dátum spotreby výrobkov automaticky upraví podľa nastavení výrobku</string>
-  <string name="store_create">Vytvoriť obchod</string>
-  <string name="store_edit">Upraviť obchod</string>
-  <string name="quantity_unit_create">Vytvoriť jednotku množstva</string>
-  <string name="quantity_unit_edit">Upraviť jednotku množstva</string>
+  <string name="store_form_title">Obchod</string>
+  <string name="store_form_title_new">Nový obchod</string>
+  <string name="quantity_unit_form_title">Jednotka množstva</string>
+  <string name="quantity_unit_form_title_new">Nová jednotka množstva</string>
   <string name="quantity_unit_name">Názov v jednotnom čísle</string>
   <string name="quantity_unit_name_plural">Názov v množnom čísle</string>
   <string name="quantity_unit_plural_forms">Formy plurálu</string>
@@ -796,17 +797,19 @@
   <string name="quantity_unit_plural_testing">Testovanie plurálu množstevnej jednotky</string>
   <string name="quantity_unit_plural_result">Výsledok</string>
   <string name="quantity_unit_save_hint">Uložiť a pokračovať na pridanie prevodov</string>
-  <string name="product_group_create">Vytvoriť skupinu výrobkov</string>
-  <string name="product_group_edit">Upraviť skupinu výrobkov</string>
-  <string name="battery_create">Vytvoriť batériu</string>
+  <string name="product_group_form_title">Skupina výrobkov</string>
+  <string name="product_group_form_title_new">Nová skupina výrobkov</string>
   <string name="battery_edit">Upraviť batériu</string>
+  <string name="battery_form_title">Batéria</string>
+  <string name="battery_form_title_new">Nová batéria</string>
   <string name="battery_used_in">Použité v</string>
   <string name="battery_charge_interval">Interval nabíjania batérie (dni)</string>
   <string name="battery_charge_interval_hint">Pre vypnutie návrhu na najbližšie nabíjanie batérie zadajte 0</string>
-  <string name="task_category_create">Vytvoriť kategóriu úloh</string>
-  <string name="task_category_edit">Upraviť kategóriu úlohy</string>
-  <string name="chore_create">Vytvoriť povinnosť</string>
+  <string name="task_category_form_title">Kategória úlohy</string>
+  <string name="task_category_form_title_new">Nová kategória úlohy</string>
   <string name="chore_edit">Upraviť povinnosť</string>
+  <string name="chore_form_title">Povinnosť</string>
+  <string name="chore_form_title_new">Nová povinnosť</string>
   <string name="chore_group_schedule">Plánovanie</string>
   <string name="chore_group_assignment">Priradenie</string>
   <string name="chore_group_product">Spotrebovať výrobok</string>
@@ -819,6 +822,36 @@
   <string name="chore_period_yearly">Ročne</string>
   <string name="chore_period_adaptive">Prispôsobene</string>
   <string name="chore_period_interval">Interval opakovania</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Každú hodinu</item>
+    <item quantity="few">Každé %1$d hodiny</item>
+    <item quantity="many">Každých %1$d hodiny</item>
+    <item quantity="other">Každých %1$d hodín</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Každý deň</item>
+    <item quantity="few">Každé %1$d dni</item>
+    <item quantity="many">Každých %1$d dňa</item>
+    <item quantity="other">Každých %1$d dní</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Každý týždeň</item>
+    <item quantity="few">Každé %1$d týždne</item>
+    <item quantity="many">Každých %1$d týždňa</item>
+    <item quantity="other">Každých %1$d týždňov</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Každý mesiac</item>
+    <item quantity="few">Každé %1$d mesiace</item>
+    <item quantity="many">Každých %1$d mesiaca</item>
+    <item quantity="other">Každých %1$d mesiacov</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Každý rok</item>
+    <item quantity="few">Každé %1$d roky</item>
+    <item quantity="many">Každých %1$d roka</item>
+    <item quantity="other">Každých %1$d rokov</item>
+  </plurals>
   <string name="chore_day_of_month">Deň v mesiaci</string>
   <string name="chore_weekdays">Dni v týždni</string>
   <string name="chore_monday">Pondelok</string>
@@ -882,8 +915,8 @@
   <string name="chore_consume_product">Spotrebovať výrobok pri vykonaní povinnosti</string>
   <string name="chore_product">Výrobok</string>
   <string name="chore_product_amount">Množstvo</string>
-  <string name="userfield_create">Vytvoriť používateľské pole</string>
-  <string name="userfield_edit">Upraviť používateľské pole</string>
+  <string name="userfield_form_title">Používateľské pole</string>
+  <string name="userfield_form_title_new">Nové používateľské pole</string>
   <string name="userfield_entity">Entita</string>
   <string name="userfield_entity_required">Vyžaduje sa entita</string>
   <string name="userfield_name_hint">Toto je interný názov poľa, napr. pre API</string>
@@ -916,8 +949,8 @@
   <string name="userfield_show_as_column">Zobraziť ako stĺpec v tabuľkách</string>
   <string name="userfield_mandatory">Povinné</string>
   <string name="userfield_mandatory_hint">Ak je zapnuté, toto pole musí byť vyplnené v cieľovom formulári</string>
-  <string name="userentity_create">Vytvoriť používateľskú entitu</string>
-  <string name="userentity_edit">Upraviť používateľskú entitu</string>
+  <string name="userentity_form_title">Používateľská entita</string>
+  <string name="userentity_form_title_new">Nová používateľská entita</string>
   <string name="userentity_show_in_sidebar">Zobraziť v bočnej ponuke</string>
   <string name="userentity_icon">CSS trieda ikony</string>
   <string name="userentity_icon_hint">Napríklad fa-solid fa-smile</string>
@@ -1207,13 +1240,14 @@
   <string name="shopping_list_clear_done">Vymazať dokončené položky</string>
   <string name="shopping_list_clear_question">Naozaj chcete vyprázdniť nákupný zoznam "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Naozaj chcete vyprázdniť nákupný zoznam?</string>
-  <string name="shopping_list_create">Vytvoriť nákupný zoznam</string>
   <string name="shopping_list_delete">Odstrániť nákupný zoznam</string>
   <string name="shopping_list_delete_item">Odstrániť túto položku</string>
   <string name="shopping_list_delete_question">Naozaj chcete odstrániť nákupný zoznam "%1$s"?</string>
   <string name="shopping_list_edit">Upraviť nákupný zoznam</string>
+  <string name="shopping_list_form_title">Nákupný zoznam</string>
   <string name="shopping_list_edit_item">Upraviť túto položku</string>
-  <string name="shopping_list_item_edit">Upraviť položku</string>
+  <string name="shopping_list_item_form_title">Položka</string>
+  <string name="shopping_list_item_form_title_new">Nová položka</string>
   <string name="shopping_list_last_price_total">Posledná cena (celkom)</string>
   <string name="shopping_list_last_price_unit">Posledná cena (jednotka)</string>
   <string name="shopping_list_mark_done">Označiť túto položku ako dokončenú</string>
@@ -1437,8 +1471,9 @@
   <string name="recipe_ingredient_variable_amount">Premenlivé množstvo</string>
   <string name="recipe_ingredient_substitute">Nadradený výrobok %1$s momentálne nie je na sklade, %2$s je ďalší podradený výrobok podľa predvoleného pravidla spotreby (najprv otvorené, potom s najbližším dátumom, potom prvé dnu, prvé von)</string>
   <string name="recipe_ingredient_done">Označiť túto položku ako dokončenú</string>
-  <string name="recipe_create">Vytvoriť recept</string>
   <string name="recipe_edit">Upraviť recept</string>
+  <string name="recipe_form_title">Recept</string>
+  <string name="recipe_form_title_new">Nový recept</string>
   <string name="recipe_servings">Porcie</string>
   <string name="recipe_servings_hint">Zobrazené suroviny zodpovedajú takémuto množstvu porcií</string>
   <string name="recipe_not_check_shopping_list">Nekontrolovať nákupný zoznam pri pridávaní chýbajúcich položiek</string>
@@ -1576,6 +1611,8 @@
   <string name="objects_delete_task">Naozaj chcete odstrániť úlohu "%1$s"?</string>
   <string name="task_create">Vytvoriť úlohu</string>
   <string name="task_edit">Upraviť úlohu</string>
+  <string name="task_form_title">Úloha</string>
+  <string name="task_form_title_new">Nová úloha</string>
   <string name="task_save_add_another">Uložiť a pridať ďalšiu úlohu</string>
   <string name="tasks_detail_hint">Vyberte úlohu zo zoznamu a upravte ju tu</string>
   <string name="task_change_failed">Úlohu sa nepodarilo zmeniť</string>
@@ -1658,6 +1695,8 @@
   <string name="equipment_title">Vybavenie</string>
   <string name="equipment_create">Vytvoriť vybavenie</string>
   <string name="equipment_edit">Upraviť vybavenie</string>
+  <string name="equipment_form_title">Vybavenie</string>
+  <string name="equipment_form_title_new">Nové vybavenie</string>
   <string name="equipment_notes">Poznámky</string>
   <string name="equipment_manual">Návod na použitie</string>
   <string name="equipment_no_manual">Vybrané vybavenie nemá návod na použitie</string>
@@ -1797,8 +1836,6 @@
   <string name="wear_cook">Variť</string>
   <string name="wear_step">Krok %1$d z %2$d</string>
   <string name="wear_area_off">Na serveri vypnuté</string>
-  <string name="userobject_create">Vytvoriť %1$s</string>
-  <string name="userobject_edit">Upraviť %1$s</string>
   <string name="objects_delete_userobject">Naozaj chcete odstrániť tento používateľský objekt?</string>
   <string name="userobject_no_fields">Zatiaľ nemá žiadne polia, pridajte ich cez „Nastaviť polia“.</string>
   <string name="userentity_show_objects">Zobraziť objekty</string>

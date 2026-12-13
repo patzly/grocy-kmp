@@ -23,35 +23,35 @@ import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.battery_charge_interval
 import com.patrickzedler.grocy.core.resources.battery_charge_interval_hint
-import com.patrickzedler.grocy.core.resources.battery_create
-import com.patrickzedler.grocy.core.resources.battery_edit
+import com.patrickzedler.grocy.core.resources.battery_form_title
+import com.patrickzedler.grocy.core.resources.battery_form_title_new
 import com.patrickzedler.grocy.core.resources.battery_used_in
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
 import com.patrickzedler.grocy.core.resources.ic_rounded_science
-import com.patrickzedler.grocy.core.resources.location_create
-import com.patrickzedler.grocy.core.resources.location_edit
+import com.patrickzedler.grocy.core.resources.location_form_title
+import com.patrickzedler.grocy.core.resources.location_form_title_new
 import com.patrickzedler.grocy.core.resources.location_is_freezer
 import com.patrickzedler.grocy.core.resources.location_is_freezer_hint
 import com.patrickzedler.grocy.core.resources.objects_default_conversions
 import com.patrickzedler.grocy.core.resources.product_active
 import com.patrickzedler.grocy.core.resources.product_description
-import com.patrickzedler.grocy.core.resources.product_group_create
-import com.patrickzedler.grocy.core.resources.product_group_edit
+import com.patrickzedler.grocy.core.resources.product_group_form_title
+import com.patrickzedler.grocy.core.resources.product_group_form_title_new
 import com.patrickzedler.grocy.core.resources.product_name
 import com.patrickzedler.grocy.core.resources.product_name_required
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
-import com.patrickzedler.grocy.core.resources.quantity_unit_create
-import com.patrickzedler.grocy.core.resources.quantity_unit_edit
+import com.patrickzedler.grocy.core.resources.quantity_unit_form_title
+import com.patrickzedler.grocy.core.resources.quantity_unit_form_title_new
 import com.patrickzedler.grocy.core.resources.quantity_unit_name
 import com.patrickzedler.grocy.core.resources.quantity_unit_name_plural
 import com.patrickzedler.grocy.core.resources.quantity_unit_plural_forms
 import com.patrickzedler.grocy.core.resources.quantity_unit_plural_forms_hint
 import com.patrickzedler.grocy.core.resources.quantity_unit_save_hint
 import com.patrickzedler.grocy.core.resources.quantity_unit_test_plural_forms
-import com.patrickzedler.grocy.core.resources.store_create
-import com.patrickzedler.grocy.core.resources.store_edit
-import com.patrickzedler.grocy.core.resources.task_category_create
-import com.patrickzedler.grocy.core.resources.task_category_edit
+import com.patrickzedler.grocy.core.resources.store_form_title
+import com.patrickzedler.grocy.core.resources.store_form_title_new
+import com.patrickzedler.grocy.core.resources.task_category_form_title
+import com.patrickzedler.grocy.core.resources.task_category_form_title_new
 import com.patrickzedler.grocy.feature.masterdata.impl.conversion.ConversionDialog
 import com.patrickzedler.grocy.feature.masterdata.impl.conversion.ConversionOwner
 import com.patrickzedler.grocy.feature.masterdata.impl.conversion.ConversionsViewModel
@@ -257,14 +257,17 @@ internal fun SimpleObjectScreen(
 /** Titles of the form when it creates and when it edits an object of this kind. */
 private val ObjectListKind.formTitles: Pair<StringResource, StringResource>
     get() = when (this) {
-        ObjectListKind.LOCATIONS -> Res.string.location_create to Res.string.location_edit
-        ObjectListKind.STORES -> Res.string.store_create to Res.string.store_edit
+        ObjectListKind.LOCATIONS ->
+            Res.string.location_form_title_new to Res.string.location_form_title
+        ObjectListKind.STORES ->
+            Res.string.store_form_title_new to Res.string.store_form_title
         ObjectListKind.QUANTITY_UNITS ->
-            Res.string.quantity_unit_create to Res.string.quantity_unit_edit
+            Res.string.quantity_unit_form_title_new to Res.string.quantity_unit_form_title
         ObjectListKind.PRODUCT_GROUPS ->
-            Res.string.product_group_create to Res.string.product_group_edit
-        ObjectListKind.BATTERIES -> Res.string.battery_create to Res.string.battery_edit
+            Res.string.product_group_form_title_new to Res.string.product_group_form_title
+        ObjectListKind.BATTERIES ->
+            Res.string.battery_form_title_new to Res.string.battery_form_title
         ObjectListKind.TASK_CATEGORIES ->
-            Res.string.task_category_create to Res.string.task_category_edit
+            Res.string.task_category_form_title_new to Res.string.task_category_form_title
         else -> error("$this has a form of its own")
     }

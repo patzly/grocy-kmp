@@ -48,6 +48,7 @@ import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.withTabularNumbers
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.DateRangePickerHaptics
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.emptyListItem
@@ -453,6 +454,7 @@ private fun RangePickerDialog(
             }
         },
     ) {
+        DateRangePickerHaptics(pickerState)
         DateRangePicker(
             state = pickerState,
             modifier = Modifier.weight(1f),

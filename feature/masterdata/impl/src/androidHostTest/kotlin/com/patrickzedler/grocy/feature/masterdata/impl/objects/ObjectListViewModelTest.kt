@@ -58,7 +58,7 @@ class ObjectListViewModelTest {
         val viewModel = viewModel(ObjectListKind.CHORES)
 
         assertEquals(listOf(1), viewModel.rows.map { it.id })
-        assertEquals("chore_period_weekly", viewModel.rows.single().texts[ObjectColumn.PERIOD_TYPE])
+        assertEquals("chore_every_weeks 2", viewModel.rows.single().texts[ObjectColumn.PERIOD_TYPE])
         assertTrue(requireNotNull(viewModel.state.value).hasObjects)
     }
 

@@ -250,8 +250,8 @@
   <string name="user_change_password">パスワード変更</string>
   <string name="user_passwords_mismatch">パスワードが一致していません</string>
   <string name="user_username_required">ユーザー名は必須項目です</string>
-  <string name="user_create">ユーザーを作成</string>
-  <string name="user_edit">ユーザー編集</string>
+  <string name="user_form_title">ユーザー</string>
+  <string name="user_form_title_new">新規ユーザー</string>
   <string name="permissions_title">権限</string>
   <string name="permissions_configure">ユーザー権限設定</string>
   <string name="permissions_saved">権限を保存しました</string>
@@ -558,8 +558,9 @@
   <string name="product_overview_offline">物品の概要を読み込むにはサーバーへの接続が必要です。</string>
 
   <!-- Product form -->
-  <string name="product_create">新規作成/物品</string>
   <string name="product_edit">物品を編集</string>
+  <string name="product_form_title">物品</string>
+  <string name="product_form_title_new">新規物品</string>
   <string name="product_stock_entries">ストック追加履歴</string>
   <string name="product_stock_journal">ストック履歴</string>
   <string name="product_group_location">保管場所</string>
@@ -717,14 +718,14 @@
   <string name="objects_sort_number_value">整列番号: %1$s</string>
   <string name="objects_configure_fields">フィールド設定</string>
   <string name="objects_default_conversions">既定の変換</string>
-  <string name="location_create">新規作成/保管場所</string>
-  <string name="location_edit">保管場所を編集</string>
+  <string name="location_form_title">保管場所</string>
+  <string name="location_form_title_new">新規保管場所</string>
   <string name="location_is_freezer">冷凍庫</string>
   <string name="location_is_freezer_hint">冷凍庫へ/冷凍庫から物品を移動する場合、各物品での指定に応じて期限が自動的に変更されます</string>
-  <string name="store_create">新規作成/購入店</string>
-  <string name="store_edit">購入店を編集</string>
-  <string name="quantity_unit_create">新規作成/単位</string>
-  <string name="quantity_unit_edit">単位を編集</string>
+  <string name="store_form_title">購入店</string>
+  <string name="store_form_title_new">新規購入店</string>
+  <string name="quantity_unit_form_title">単位</string>
+  <string name="quantity_unit_form_title_new">新規単位</string>
   <string name="quantity_unit_name">名前(単数形)</string>
   <string name="quantity_unit_name_plural">名前(複数形)</string>
   <string name="quantity_unit_plural_forms">複数形</string>
@@ -733,17 +734,19 @@
   <string name="quantity_unit_plural_testing">単位の複数形テスト</string>
   <string name="quantity_unit_plural_result">結果</string>
   <string name="quantity_unit_save_hint">保存して単位変換の追加を続けます</string>
-  <string name="product_group_create">新規作成/物品グループ</string>
-  <string name="product_group_edit">物品グループを編集</string>
-  <string name="battery_create">新規作成/電池</string>
+  <string name="product_group_form_title">物品グループ</string>
+  <string name="product_group_form_title_new">新規物品グループ</string>
   <string name="battery_edit">電池を編集</string>
+  <string name="battery_form_title">電池</string>
+  <string name="battery_form_title_new">新規電池</string>
   <string name="battery_used_in">使用保管場所</string>
   <string name="battery_charge_interval">電池交換周期(日)</string>
   <string name="battery_charge_interval_hint">0に設定すると次回の電池交換提案を無効化します</string>
-  <string name="task_category_create">新規作成/タスク分類</string>
-  <string name="task_category_edit">タスク分類を編集</string>
-  <string name="chore_create">新規作成/家事</string>
+  <string name="task_category_form_title">タスク分類</string>
+  <string name="task_category_form_title_new">新規タスク分類</string>
   <string name="chore_edit">家事を編集</string>
+  <string name="chore_form_title">家事</string>
+  <string name="chore_form_title_new">新規家事</string>
   <string name="chore_group_schedule">スケジュール</string>
   <string name="chore_group_assignment">担当</string>
   <string name="chore_group_product">物品を消費</string>
@@ -756,6 +759,21 @@
   <string name="chore_period_yearly">周期(年)</string>
   <string name="chore_period_adaptive">自動調整</string>
   <string name="chore_period_interval">周期</string>
+  <plurals name="chore_every_hours">
+    <item quantity="other">%1$d 時間ごと</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="other">%1$d 日ごと</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="other">%1$d 週間ごと</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="other">%1$d か月ごと</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="other">%1$d 年ごと</item>
+  </plurals>
   <string name="chore_day_of_month">日付</string>
   <string name="chore_weekdays">曜日</string>
   <string name="chore_monday">月曜日</string>
@@ -804,8 +822,8 @@
   <string name="chore_consume_product">家事の実行時に物品を消費</string>
   <string name="chore_product">物品</string>
   <string name="chore_product_amount">数量</string>
-  <string name="userfield_create">新規作成/ユーザーフィールド</string>
-  <string name="userfield_edit">ユーザーフィールド編集</string>
+  <string name="userfield_form_title">ユーザーフィールド</string>
+  <string name="userfield_form_title_new">新規ユーザーフィールド</string>
   <string name="userfield_entity">エンティティ</string>
   <string name="userfield_entity_required">エンティティは必須項目です</string>
   <string name="userfield_name_hint">APIなどで使用する内部フィールド名です</string>
@@ -838,8 +856,8 @@
   <string name="userfield_show_as_column">カラムをテーブルに表示する</string>
   <string name="userfield_mandatory">必須</string>
   <string name="userfield_mandatory_hint">チェックを入れると、このフィールドは宛先フォームに入力する必要があります</string>
-  <string name="userentity_create">新規作成/ユーザーエンティティ</string>
-  <string name="userentity_edit">ユーザーエンティティを編集</string>
+  <string name="userentity_form_title">ユーザーエンティティ</string>
+  <string name="userentity_form_title_new">新規ユーザーエンティティ</string>
   <string name="userentity_show_in_sidebar">サイドバーメニューに表示</string>
   <string name="userentity_icon">アイコンCSSクラス</string>
   <string name="userentity_icon_hint">例 fa-solid fa-smile</string>
@@ -1123,13 +1141,14 @@
   <string name="shopping_list_clear_done">完了した項目を消去</string>
   <string name="shopping_list_clear_question">買い物リスト「%1$s」を空にしてもよろしいですか？</string>
   <string name="shopping_list_clear_question_single">買い物リストを空にしてもよろしいですか？</string>
-  <string name="shopping_list_create">新規作成/買い物リスト</string>
   <string name="shopping_list_delete">買い物リストを削除</string>
   <string name="shopping_list_delete_item">項目を削除</string>
   <string name="shopping_list_delete_question">買い物リスト「%1$s」を削除してもよろしいですか？</string>
   <string name="shopping_list_edit">買い物リストを編集</string>
+  <string name="shopping_list_form_title">買い物リスト</string>
   <string name="shopping_list_edit_item">項目を編集</string>
-  <string name="shopping_list_item_edit">項目を編集</string>
+  <string name="shopping_list_item_form_title">項目</string>
+  <string name="shopping_list_item_form_title_new">新規項目</string>
   <string name="shopping_list_last_price_total">直近の価格(合計)</string>
   <string name="shopping_list_last_price_unit">直近の価格(単価)</string>
   <string name="shopping_list_mark_done">この項目を完了としてマーク</string>
@@ -1317,8 +1336,9 @@
   <string name="recipe_ingredient_variable_amount">不定の数量</string>
   <string name="recipe_ingredient_substitute">上位物品%1$sのストックがありません。%2$sは既定消費ルール(開封済み、期限切れ、ストック追加が古い物品の順に優先して消費)に基づいて選ばれている下位物品です</string>
   <string name="recipe_ingredient_done">この項目を完了としてマーク</string>
-  <string name="recipe_create">新規作成/レシピ</string>
   <string name="recipe_edit">レシピを編集</string>
+  <string name="recipe_form_title">レシピ</string>
+  <string name="recipe_form_title_new">新規レシピ</string>
   <string name="recipe_servings">分量</string>
   <string name="recipe_servings_hint">記載した材料で完成する分量の値です</string>
   <string name="recipe_not_check_shopping_list">不足ストックを買い物リストに追加する際に既存リストと照合しない</string>
@@ -1441,6 +1461,8 @@
   <string name="objects_delete_task">タスク「%1$s」を削除してもよろしいですか？</string>
   <string name="task_create">新規作成/タスク</string>
   <string name="task_edit">タスクを編集</string>
+  <string name="task_form_title">タスク</string>
+  <string name="task_form_title_new">新規タスク</string>
   <string name="task_save_add_another">保存して別のタスクを追加</string>
   <string name="tasks_detail_hint">リストからタスクを選択するとここで編集できます</string>
   <string name="task_change_failed">タスクを変更できませんでした</string>
@@ -1505,6 +1527,8 @@
   <string name="equipment_title">機器一覧</string>
   <string name="equipment_create">新規作成/機器</string>
   <string name="equipment_edit">機器を編集</string>
+  <string name="equipment_form_title">機器</string>
+  <string name="equipment_form_title_new">新規機器</string>
   <string name="equipment_notes">メモ</string>
   <string name="equipment_manual">取扱説明書</string>
   <string name="equipment_no_manual">選択した機器に取扱説明書はありません</string>
@@ -1617,8 +1641,6 @@
   <string name="wear_cook">調理</string>
   <string name="wear_step">ステップ %1$d/%2$d</string>
   <string name="wear_area_off">サーバーでオフになっています</string>
-  <string name="userobject_create">%1$s を作成</string>
-  <string name="userobject_edit">%1$s を編集</string>
   <string name="objects_delete_userobject">このユーザーオブジェクトを削除しますか？</string>
   <string name="userobject_no_fields">まだフィールドがありません。「フィールドを設定」で追加してください。</string>
   <string name="userentity_show_objects">オブジェクトを表示</string>

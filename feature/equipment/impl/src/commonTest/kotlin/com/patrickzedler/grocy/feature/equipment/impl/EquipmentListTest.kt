@@ -148,7 +148,7 @@ class EquipmentListTest {
     }
 
     @Test
-    fun theTabsAreGrocysAndOpenWithTheManualIfThereIsOne() {
+    fun theTabsAreGrocysAndOpenWithTheManualIfThereIsOneButNoNotes() {
         assertEquals(
             listOf(
                 EquipmentTab.Manual,
@@ -162,6 +162,30 @@ class EquipmentListTest {
             firstTabOf(Equipment(1, "Drill", instructionManualFileName = "a.pdf")),
         )
         assertEquals(EquipmentTab.Notes, firstTabOf(Equipment(2, "Ladder")))
+    }
+
+    @Test
+    fun aPieceWithNotesOpensWithThemBeforeItsManual() {
+        val lowboard = Equipment(
+            1,
+            "Lowboard",
+            description = "<p>Bought at the furniture store</p>",
+            instructionManualFileName = "a.pdf",
+        )
+
+        assertEquals(EquipmentTab.Notes, firstTabOf(lowboard))
+    }
+
+    @Test
+    fun notesWithoutTextDoNotCountAsNotes() {
+        val drill = Equipment(
+            1,
+            "Drill",
+            description = "<p><br></p>",
+            instructionManualFileName = "a.pdf",
+        )
+
+        assertEquals(EquipmentTab.Manual, firstTabOf(drill))
     }
 
     @Test

@@ -242,7 +242,7 @@ private fun ProductOverviewContent(
                 else -> refresh.error?.let { ErrorItem(error = it, onRetryClick = onRetryClick) }
             }
             state.pictureFileName?.let {
-                PictureItem(fileName = it, description = state.name ?: name, load = loadPicture)
+                PictureItem(fileName = it, description = state.name, load = loadPicture)
             }
             if (state.showPrices && details != null) {
                 PriceHistoryGroup(state, details.priceHistory)

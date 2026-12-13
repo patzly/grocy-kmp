@@ -40,9 +40,15 @@ internal fun equipmentTabsOf(userfields: List<Userfield>): List<EquipmentTab> =
         userfields.filter { it.type == UserfieldType.FILE }
             .map { EquipmentTab.File(it.name, it.caption) }
 
-/** What Grocy opens first: the manual, the notes for a piece without one. */
-internal fun firstTabOf(equipment: Equipment): EquipmentTab =
-    if (equipment.instructionManualFileName != null) EquipmentTab.Manual else EquipmentTab.Notes
+/**
+ * What opens first: the notes of a piece with notes, quick to read and costing no download, unlike
+ * Grocy, which opens the manual; then the manual, the notes again for a piece without either.
+ */
+internal fun firstTabOf(equipment: Equipment): EquipmentTab = when {
+    !equipment.description?.let(::htmlToPlainText).isNullOrBlank() -> EquipmentTab.Notes
+    equipment.instructionManualFileName != null -> EquipmentTab.Manual
+    else -> EquipmentTab.Notes
+}
 
 /** What a tab with a file shows. */
 internal sealed interface FileState {

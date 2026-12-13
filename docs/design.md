@@ -22,6 +22,9 @@ for `SegmentedListItem`s, and `AppBarIconButton` for app bar actions.
   start and the collapsed one centered. Compose aligns both rows alike, so `SegmentedListScreen`
   centers them and lets the expanded row's title fill its width (text at its start), which puts
   it exactly where a start aligned title would be; the row is told apart by its text style.
+  Titles keep one line, which the bar's fixed height leaves no room to wrap: one too long for it
+  stands still for 2 s, then runs through like a marquee TextView, three times, then stays
+  (`AppBarTitle`, `basicMarquee`), so e.g. "Living room: Lowboard" is readable.
 - Top app bar: `surfaceContainer` while not scrolled, `surfaceContainerHighest` when scrolled
   (`TopAppBarDefaults.topAppBarColors(containerColor = surfaceContainer,
   scrolledContainerColor = surfaceContainerHighest)` plus a scroll behavior connected via
@@ -36,22 +39,22 @@ for `SegmentedListItem`s, and `AppBarIconButton` for app bar actions.
   on the `surfaceContainer` bar (`surfaceContainerHigh` was a single tone step above it, too
   faint) and becomes one with the scrolled bar.
 - Nothing except group titles sits directly on the `surfaceContainer` background. Exceptions: the
-  header of `LoginChoiceScreen` (logo, welcome title, subtitle, centered above the choices) and
-  the primary action button that ends a form (`LoginManualScreen`'s Connect, full list width in
-  an `insetItem`). A heading or explanation that belongs to one control goes inside its item as
-  `SegmentedTexts` (list item headline/supporting styles), not as group title. All other
-  content (text, values, text fields, buttons, switches, data, ...) lives inside Material 3
-  Expressive segmented list items, logically grouped:
-  - `InsetLazyColumn` with `insetItem` per group, `consumeWindowInsets(padding)` and content
-    padding of the scaffold padding + 16.dp top and bottom; 16.dp between groups. Screens with
-    text input also need the keyboard handling of `SegmentedListScreen`.
-  - A group is a `Column` with `Arrangement.spacedBy(ListItemDefaults.SegmentedGap)`.
-  - Items use `SegmentedListItem` (clickable) or `ListItem` with the content-lambda overload
-    and `shapes` (non-clickable), shapes from `ListItemDefaults.segmentedShapes(index, count)`, colors from
-    `SegmentedListDefaults.colors()`, which is Material's default `segmentedColors()` with the
-    `surface` container (`SegmentedListDefaults.containerColor` for custom items).
-  - Leading icons go in `LeadingContentWrapper`.
-  - Group titles: `titleSmall`, color `secondary`, `semantics { heading() }`, 8.dp below.
+  header of `LoginChoiceScreen` (logo, welcome title, subtitle, centered above the choices) and the
+  primary action button that ends a form (`LoginManualScreen`'s Connect, full list width in an
+  `insetItem`). A heading or explanation that belongs to one control goes inside its item as
+  `SegmentedTexts` (list item headline/supporting styles), not as group title. All other content
+  (text, values, text fields, buttons, switches, data, ...) lives inside Material 3 Expressive
+  segmented list items, logically grouped: - `InsetLazyColumn` with `insetItem` per group,
+  `consumeWindowInsets(padding)` and content padding of the scaffold padding + 16.dp top and bottom;
+  16.dp between groups. Screens with text input also need the keyboard handling of
+  `SegmentedListScreen`. - A group is a `Column` with
+  `Arrangement.spacedBy(ListItemDefaults.SegmentedGap)`. - Items use `SegmentedListItem` (clickable)
+  or `ListItem` with the content-lambda overload and `shapes` (non-clickable), shapes from
+  `ListItemDefaults.segmentedShapes(index, count)`, colors from `SegmentedListDefaults.colors()`,
+  which is Material's default `segmentedColors()` with the `surface` container
+  (`SegmentedListDefaults.containerColor` for custom items). - Leading icons go in
+  `LeadingContentWrapper`. - Group titles: `titleSmall`, color `secondary`, `semantics { heading()
+  }`, 8.dp below.
 - Dialogs, except the plain text dialog (`TextDialog`), are segmented lists too: build them with
   `ScrollableAlertDialog` + `ScrollableAlertDialogContent` from `core:design`, a short
   `bodyMedium`/`onSurfaceVariant` message on top if needed, then groups of segmented items in

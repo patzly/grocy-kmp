@@ -21,8 +21,6 @@ import com.patrickzedler.grocy.core.model.masterdata.Userentity
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
 import com.patrickzedler.grocy.core.resources.objects_configure_fields
-import com.patrickzedler.grocy.core.resources.userobject_create
-import com.patrickzedler.grocy.core.resources.userobject_edit
 import com.patrickzedler.grocy.core.resources.userobject_no_fields
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
@@ -92,10 +90,9 @@ internal fun UserobjectScreen(
 ) {
     val caption = viewModel.userentity?.caption.orEmpty()
     ObjectFormScreen(
-        title = stringResource(
-            if (viewModel.isNew) Res.string.userobject_create else Res.string.userobject_edit,
-            caption,
-        ),
+        // The userentity's caption alone, like every form's title names its kind, which has no
+        // grammatical gender in a template "New %s" could follow
+        title = caption,
         viewModel = viewModel,
         frame = frame,
         modifier = modifier,

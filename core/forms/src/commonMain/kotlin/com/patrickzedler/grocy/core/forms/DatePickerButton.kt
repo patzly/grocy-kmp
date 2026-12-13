@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.forms
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
@@ -337,6 +338,7 @@ private fun PickDateDialog(
             }
         },
     ) {
+        DatePickerHaptics(pickerState)
         DatePicker(state = pickerState)
     }
 }
@@ -370,8 +372,10 @@ fun PickTimeDialog(
             Modifier
         },
         title = {
+            // Material's own title keeps 20.dp to the time below it
             Text(
                 text = stringResource(Res.string.time_picker_title),
+                modifier = Modifier.padding(bottom = 20.dp),
                 style = MaterialTheme.typography.labelMedium,
             )
         },
@@ -423,6 +427,7 @@ fun PickTimeDialog(
             }
         },
     ) {
+        TimePickerHaptics(pickerState, isInput = showInput)
         if (showInput) {
             // Material's dialog is as wide as its content and gives its buttons no more room:
             // beside the narrow input, longer labels like "Abbrechen" wrapped the OK button

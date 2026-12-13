@@ -259,8 +259,8 @@
   <string name="user_change_password">Jelszó módosítása</string>
   <string name="user_passwords_mismatch">Jelszavak nem egyeznek</string>
   <string name="user_username_required">A felhasználóinév megadása kötelező</string>
-  <string name="user_create">Felhasználó létrehozása</string>
-  <string name="user_edit">Felhasználó szerkesztése</string>
+  <string name="user_form_title">Felhasználó</string>
+  <string name="user_form_title_new">Új felhasználó</string>
   <string name="permissions_title">Jogosultságok</string>
   <string name="permissions_configure">Felhasználói jogosultságok kezelése</string>
   <string name="permissions_saved">Jogosultságok mentve</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">A termék áttekintésének betöltéséhez kapcsolat szükséges a szerverrel.</string>
 
   <!-- Product form -->
-  <string name="product_create">Termék létrehozása</string>
   <string name="product_edit">Termék szerkesztése</string>
+  <string name="product_form_title">Termék</string>
+  <string name="product_form_title_new">Új termék</string>
   <string name="product_stock_entries">Készlet bejegyzések</string>
   <string name="product_stock_journal">Készlet napló</string>
   <string name="product_group_location">Hely</string>
@@ -738,14 +739,14 @@
   <string name="objects_sort_number_value">Rendezési sorrend: %1$s</string>
   <string name="objects_configure_fields">Mezők testreszabása</string>
   <string name="objects_default_conversions">Alapértelmezett átváltások</string>
-  <string name="location_create">Hely létrehozása</string>
-  <string name="location_edit">Hely szerkesztése</string>
+  <string name="location_form_title">Hely</string>
+  <string name="location_form_title_new">Új hely</string>
   <string name="location_is_freezer">Fagyasztószekrény</string>
   <string name="location_is_freezer_hint">A termékek fagyasztóba/fagyasztóból mozgatása során a lejárati idő a termék beállításainak megfelelően módosul</string>
-  <string name="store_create">Áruház hozzáadása</string>
-  <string name="store_edit">Áruház szerkesztése</string>
-  <string name="quantity_unit_create">Mennyiségi egység létrehozása</string>
-  <string name="quantity_unit_edit">Mennyiségi egység szerkesztése</string>
+  <string name="store_form_title">Áruház</string>
+  <string name="store_form_title_new">Új áruház</string>
+  <string name="quantity_unit_form_title">Mennyiségi egység</string>
+  <string name="quantity_unit_form_title_new">Új mennyiségi egység</string>
   <string name="quantity_unit_name">Név egyes számban</string>
   <string name="quantity_unit_name_plural">Név többesszámban</string>
   <string name="quantity_unit_plural_forms">Többesszámok</string>
@@ -754,17 +755,19 @@
   <string name="quantity_unit_plural_testing">Mennyiségi egység többesszám tesztelés</string>
   <string name="quantity_unit_plural_result">Eredmény</string>
   <string name="quantity_unit_save_hint">Mentsd és folytasd az átváltások hozzáadásához</string>
-  <string name="product_group_create">Termékcsoport létrehozása</string>
-  <string name="product_group_edit">Termékcsoport szerkesztése</string>
-  <string name="battery_create">Elem létrehozása</string>
+  <string name="product_group_form_title">Termékcsoport</string>
+  <string name="product_group_form_title_new">Új termékcsoport</string>
   <string name="battery_edit">Elem szerkesztése</string>
+  <string name="battery_form_title">Elem</string>
+  <string name="battery_form_title_new">Új elem</string>
   <string name="battery_used_in">Itt használva</string>
   <string name="battery_charge_interval">Töltési ciklus intervallum (napok)</string>
   <string name="battery_charge_interval_hint">0 azt jelenti, hogy javaslatok a következő töltési ciklusra nincsenek bekapcsolva</string>
-  <string name="task_category_create">Feladat kategória létrehozása</string>
-  <string name="task_category_edit">Feladat kategória szerkesztése</string>
-  <string name="chore_create">Házimunka létrehozása</string>
+  <string name="task_category_form_title">Feladat kategória</string>
+  <string name="task_category_form_title_new">Új feladat kategória</string>
   <string name="chore_edit">Házimunka szerkesztése</string>
+  <string name="chore_form_title">Házimunka</string>
+  <string name="chore_form_title_new">Új házimunka</string>
   <string name="chore_group_schedule">Ütemezés</string>
   <string name="chore_group_assignment">Hozzárendelés</string>
   <string name="chore_group_product">Termék elhasználása</string>
@@ -777,6 +780,26 @@
   <string name="chore_period_yearly">Évente</string>
   <string name="chore_period_adaptive">Adaptív</string>
   <string name="chore_period_interval">Ciklus intervallum</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Óránként</item>
+    <item quantity="other">%1$d óránként</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Naponta</item>
+    <item quantity="other">%1$d naponta</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Hetente</item>
+    <item quantity="other">%1$d hetente</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Havonta</item>
+    <item quantity="other">%1$d havonta</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Évente</item>
+    <item quantity="other">%1$d évente</item>
+  </plurals>
   <string name="chore_day_of_month">Hónap napja</string>
   <string name="chore_weekdays">A hét napjai</string>
   <string name="chore_monday">Hétfő</string>
@@ -830,8 +853,8 @@
   <string name="chore_consume_product">Házimunka elvégzésekor terméket használ el</string>
   <string name="chore_product">Termék</string>
   <string name="chore_product_amount">Mennyiség</string>
-  <string name="userfield_create">Egyéni mező létrehozása</string>
-  <string name="userfield_edit">Egyéni mező szerkesztése</string>
+  <string name="userfield_form_title">Egyéni mező</string>
+  <string name="userfield_form_title_new">Új egyéni mező</string>
   <string name="userfield_entity">Objektum</string>
   <string name="userfield_entity_required">Az objektum megadása kötelező</string>
   <string name="userfield_name_hint">Ez a mező belső neve, pl: API-hoz</string>
@@ -864,8 +887,8 @@
   <string name="userfield_show_as_column">Megjelenítés oszlopként a táblázatokban</string>
   <string name="userfield_mandatory">Kötelező</string>
   <string name="userfield_mandatory_hint">Kötelezővé teszi ennek a mezőnek a kitöltését a kiválasztott objektumon</string>
-  <string name="userentity_create">Egyéni objektum létrehozása</string>
-  <string name="userentity_edit">Egyéni objektum szerkesztése</string>
+  <string name="userentity_form_title">Egyéni objektum</string>
+  <string name="userentity_form_title_new">Új egyéni objektum</string>
   <string name="userentity_show_in_sidebar">Megjelenítés oldalsávon</string>
   <string name="userentity_icon">Ikon CSS osztály</string>
   <string name="userentity_icon_hint">Például fa-solid fa-smile</string>
@@ -1151,13 +1174,14 @@
   <string name="shopping_list_clear_done">Elkészült elemek törlése</string>
   <string name="shopping_list_clear_question">Biztosan ki szeretnéd üríteni a következő bevásárlólistát: "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Biztosan ki szeretnéd üríteni a bevásárlólistát?</string>
-  <string name="shopping_list_create">Bevásárlólista létrehozása</string>
   <string name="shopping_list_delete">Bevásárló lista törlése</string>
   <string name="shopping_list_delete_item">Tétel törlése</string>
   <string name="shopping_list_delete_question">Biztosan törölni szeretnéd a következő bevásárlólistát: "%1$s"?</string>
   <string name="shopping_list_edit">Bevásárlólista szerkesztése</string>
+  <string name="shopping_list_form_title">Bevásárlólista</string>
   <string name="shopping_list_edit_item">Tétel szerkesztése</string>
-  <string name="shopping_list_item_edit">Tétel szerkesztése</string>
+  <string name="shopping_list_item_form_title">Tétel</string>
+  <string name="shopping_list_item_form_title_new">Új tétel</string>
   <string name="shopping_list_last_price_total">Utolsó ár (Teljes)</string>
   <string name="shopping_list_last_price_unit">Utolsó ár (Egység)</string>
   <string name="shopping_list_mark_done">Tétel megjelölése elvégzettként</string>
@@ -1357,8 +1381,9 @@
   <string name="recipe_ingredient_variable_amount">Változó mennyiség</string>
   <string name="recipe_ingredient_substitute">A szülő termék %1$s nincs készleten, %2$s a következő al-termék az alapértelmezett felhasználási szabály szerint (ami "nyitott tétel, majd legkorábban lejáró, majd a legkorábban leltározott/FIFO")</string>
   <string name="recipe_ingredient_done">Tétel megjelölése elvégzettként</string>
-  <string name="recipe_create">Recept létrehozása</string>
   <string name="recipe_edit">Recept szerkesztése</string>
+  <string name="recipe_form_title">Recept</string>
+  <string name="recipe_form_title_new">Új recept</string>
   <string name="recipe_servings">Adagok</string>
   <string name="recipe_servings_hint">A megadott alapanyagokból ennyi adag jön ki</string>
   <string name="recipe_not_check_shopping_list">Ne ellenőrizze előre a bevásárlólistát amikor hiányzó termékeket ad hozzá</string>
@@ -1486,6 +1511,8 @@
   <string name="objects_delete_task">Biztosan törölni szeretnéd a(z) "%1$s" feladatot?</string>
   <string name="task_create">Feladat létrehozása</string>
   <string name="task_edit">Feladat szerkesztése</string>
+  <string name="task_form_title">Feladat</string>
+  <string name="task_form_title_new">Új feladat</string>
   <string name="task_save_add_another">Mentés és újabb feladat hozzáadása</string>
   <string name="tasks_detail_hint">Válassz egy feladatot a listából, hogy itt szerkeszd</string>
   <string name="task_change_failed">A feladatot nem sikerült módosítani</string>
@@ -1556,6 +1583,8 @@
   <string name="equipment_title">Eszközök</string>
   <string name="equipment_create">Eszköz létrehozása</string>
   <string name="equipment_edit">Eszköz szerkesztése</string>
+  <string name="equipment_form_title">Eszköz</string>
+  <string name="equipment_form_title_new">Új eszköz</string>
   <string name="equipment_notes">Jegyzetek</string>
   <string name="equipment_manual">Használati útmutató</string>
   <string name="equipment_no_manual">A kiválasztott eszköznek nincs használati útmutatója</string>
@@ -1677,8 +1706,6 @@
   <string name="wear_cook">Főzés</string>
   <string name="wear_step">%1$d./%2$d lépés</string>
   <string name="wear_area_off">A szerveren kikapcsolva</string>
-  <string name="userobject_create">%1$s létrehozása</string>
-  <string name="userobject_edit">%1$s szerkesztése</string>
   <string name="objects_delete_userobject">Biztosan törli ezt a felhasználói objektumot?</string>
   <string name="userobject_no_fields">Még nincsenek mezői, adja hozzá őket a „Mezők beállítása” használatával.</string>
   <string name="userentity_show_objects">Objektumok megjelenítése</string>

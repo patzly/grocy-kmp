@@ -268,8 +268,8 @@
   <string name="user_change_password">Alterar senha</string>
   <string name="user_passwords_mismatch">As senhas não conferem</string>
   <string name="user_username_required">O nome de usuário é obrigatório</string>
-  <string name="user_create">Criar usuário</string>
-  <string name="user_edit">Editar usuário</string>
+  <string name="user_form_title">Usuário</string>
+  <string name="user_form_title_new">Novo usuário</string>
   <string name="permissions_title">Permissões</string>
   <string name="permissions_configure">Configurar permissões de usuário</string>
   <string name="permissions_saved">Permissões salvas</string>
@@ -598,8 +598,9 @@
   <string name="product_overview_offline">Carregar os detalhes do produto requer conexão com o servidor.</string>
 
   <!-- Product form -->
-  <string name="product_create">Criar produto</string>
   <string name="product_edit">Editar produto</string>
+  <string name="product_form_title">Produto</string>
+  <string name="product_form_title_new">Novo produto</string>
   <string name="product_stock_entries">Itens em estoque</string>
   <string name="product_stock_journal">Diário</string>
   <string name="product_group_location">Localização</string>
@@ -759,14 +760,14 @@
   <string name="objects_sort_number_value">Ordem: %1$s</string>
   <string name="objects_configure_fields">Configurar campos</string>
   <string name="objects_default_conversions">Conversões pré-definidas</string>
-  <string name="location_create">Criar localização</string>
-  <string name="location_edit">Editar localização</string>
+  <string name="location_form_title">Localização</string>
+  <string name="location_form_title_new">Nova localização</string>
   <string name="location_is_freezer">Congelador</string>
   <string name="location_is_freezer_hint">Quando mover os produtos do/para um local de congelamento, a validade dos produtos será ajustada automaticamente de acordo com as configurações do produto</string>
-  <string name="store_create">Novo estabelecimento</string>
-  <string name="store_edit">Editar estabelecimento</string>
-  <string name="quantity_unit_create">Criar unidade de medida</string>
-  <string name="quantity_unit_edit">Editar unidade de medida</string>
+  <string name="store_form_title">Estabelecimento</string>
+  <string name="store_form_title_new">Novo estabelecimento</string>
+  <string name="quantity_unit_form_title">Unidade de medida</string>
+  <string name="quantity_unit_form_title_new">Nova unidade de medida</string>
   <string name="quantity_unit_name">Nome no singular</string>
   <string name="quantity_unit_name_plural">Nome no plural</string>
   <string name="quantity_unit_plural_forms">Formas de plural</string>
@@ -775,17 +776,19 @@
   <string name="quantity_unit_plural_testing">Teste de forma de plural de unidade de quantidade</string>
   <string name="quantity_unit_plural_result">Resultado</string>
   <string name="quantity_unit_save_hint">Salvar e continuar adicionando conversões</string>
-  <string name="product_group_create">Criar grupo</string>
-  <string name="product_group_edit">Editar grupo</string>
-  <string name="battery_create">Criar bateria</string>
+  <string name="product_group_form_title">Grupo</string>
+  <string name="product_group_form_title_new">Novo grupo</string>
   <string name="battery_edit">Editar bateria</string>
+  <string name="battery_form_title">Bateria</string>
+  <string name="battery_form_title_new">Nova bateria</string>
   <string name="battery_used_in">Usado em</string>
   <string name="battery_charge_interval">Intervalo de ciclo de carga (dias)</string>
   <string name="battery_charge_interval_hint">0 (zero) significa que as sugestões para o próximo ciclo de carga estão desabilitadas</string>
-  <string name="task_category_create">Criar categoria de atividade</string>
-  <string name="task_category_edit">Editar categoria de atividade</string>
-  <string name="chore_create">Criar tarefa doméstica</string>
+  <string name="task_category_form_title">Categoria de atividade</string>
+  <string name="task_category_form_title_new">Nova categoria de atividade</string>
   <string name="chore_edit">Editar tarefa doméstica</string>
+  <string name="chore_form_title">Tarefa doméstica</string>
+  <string name="chore_form_title_new">Nova tarefa doméstica</string>
   <string name="chore_group_schedule">Agendamento</string>
   <string name="chore_group_assignment">Atribuição</string>
   <string name="chore_group_product">Consumir produto</string>
@@ -798,6 +801,31 @@
   <string name="chore_period_yearly">Anualmente</string>
   <string name="chore_period_adaptive">Personalizado</string>
   <string name="chore_period_interval">Intervalo do período</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">A cada hora</item>
+    <item quantity="many">A cada %1$d horas</item>
+    <item quantity="other">A cada %1$d horas</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Todos os dias</item>
+    <item quantity="many">A cada %1$d dias</item>
+    <item quantity="other">A cada %1$d dias</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Toda semana</item>
+    <item quantity="many">A cada %1$d semanas</item>
+    <item quantity="other">A cada %1$d semanas</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Todo mês</item>
+    <item quantity="many">A cada %1$d meses</item>
+    <item quantity="other">A cada %1$d meses</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Todo ano</item>
+    <item quantity="many">A cada %1$d anos</item>
+    <item quantity="other">A cada %1$d anos</item>
+  </plurals>
   <string name="chore_day_of_month">Dia do mês</string>
   <string name="chore_weekdays">Dias da semana</string>
   <string name="chore_monday">Segunda-feira</string>
@@ -856,8 +884,8 @@
   <string name="chore_consume_product">Consumir produto na execução de tarefa doméstica</string>
   <string name="chore_product">Produto</string>
   <string name="chore_product_amount">Quantidade</string>
-  <string name="userfield_create">Criar campo do usuário</string>
-  <string name="userfield_edit">Editar campo do usuário</string>
+  <string name="userfield_form_title">Campo do usuário</string>
+  <string name="userfield_form_title_new">Novo campo do usuário</string>
   <string name="userfield_entity">Entidade</string>
   <string name="userfield_entity_required">A entidade é obrigatória</string>
   <string name="userfield_name_hint">Este é o nome do campo interno, por exemplo para a API</string>
@@ -890,8 +918,8 @@
   <string name="userfield_show_as_column">Exibir como coluna em tabelas</string>
   <string name="userfield_mandatory">Obrigatório</string>
   <string name="userfield_mandatory_hint">Quando habilitado, este campo deve ser preenchido no formulário de destino</string>
-  <string name="userentity_create">Criar entidade de usuário</string>
-  <string name="userentity_edit">Editar entidade de usuário</string>
+  <string name="userentity_form_title">Entidade de usuário</string>
+  <string name="userentity_form_title_new">Nova entidade de usuário</string>
   <string name="userentity_show_in_sidebar">Exibir no menu lateral</string>
   <string name="userentity_icon">Classe CSS do ícone</string>
   <string name="userentity_icon_hint">Por exemplo fa-solid fa-smile</string>
@@ -1179,13 +1207,14 @@
   <string name="shopping_list_clear_done">Excluir itens selecionados</string>
   <string name="shopping_list_clear_question">Você tem certeza que deseja esvaziar a lista de compra "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Você tem certeza que deseja esvaziar a lista de compras?</string>
-  <string name="shopping_list_create">Criar lista de compras</string>
   <string name="shopping_list_delete">Excluir lista de compras</string>
   <string name="shopping_list_delete_item">Remover item</string>
   <string name="shopping_list_delete_question">Você tem certeza que deseja excluir a lista de compra "%1$s"?</string>
   <string name="shopping_list_edit">Editar lista de compras</string>
+  <string name="shopping_list_form_title">Lista de compras</string>
   <string name="shopping_list_edit_item">Editar item</string>
-  <string name="shopping_list_item_edit">Editar item</string>
+  <string name="shopping_list_item_form_title">Item</string>
+  <string name="shopping_list_item_form_title_new">Novo item</string>
   <string name="shopping_list_last_price_total">Último preço (Total)</string>
   <string name="shopping_list_last_price_unit">Último preço (Unidade)</string>
   <string name="shopping_list_mark_done">Selecionar item</string>
@@ -1397,8 +1426,9 @@
   <string name="recipe_ingredient_variable_amount">Quantidade variável</string>
   <string name="recipe_ingredient_substitute">O produto-pai %1$s está esgotado atualmente no estoque. %2$s é o próximo subproduto atual com base na regra de consumo padrão ((aberto primeiro, próximo a vencer, primeiro a entrar é o primeiro a sair)</string>
   <string name="recipe_ingredient_done">Selecionar item</string>
-  <string name="recipe_create">Criar receita</string>
   <string name="recipe_edit">Editar receita</string>
+  <string name="recipe_form_title">Receita</string>
+  <string name="recipe_form_title_new">Nova receita</string>
   <string name="recipe_servings">Porções</string>
   <string name="recipe_servings_hint">Os ingredientes listados aqui resultam nesta quantidade de porções</string>
   <string name="recipe_not_check_shopping_list">Não verificar na Lista de Compras quando adicionar itens em falta</string>
@@ -1531,6 +1561,8 @@
   <string name="objects_delete_task">Tem certeza que deseja remover a atividade "%1$s"?</string>
   <string name="task_create">Criar atividade</string>
   <string name="task_edit">Editar atividade</string>
+  <string name="task_form_title">Atividade</string>
+  <string name="task_form_title_new">Nova atividade</string>
   <string name="task_save_add_another">Salvar e adicionar outra atividade</string>
   <string name="tasks_detail_hint">Escolha uma atividade da lista para editá-la aqui</string>
   <string name="task_change_failed">Não foi possível alterar a atividade</string>
@@ -1607,6 +1639,8 @@
   <string name="equipment_title">Eletrodomésticos</string>
   <string name="equipment_create">Criar eletrodoméstico</string>
   <string name="equipment_edit">Editar eletrodoméstico</string>
+  <string name="equipment_form_title">Eletrodoméstico</string>
+  <string name="equipment_form_title_new">Novo eletrodoméstico</string>
   <string name="equipment_notes">Nota</string>
   <string name="equipment_manual">Manual de instrução</string>
   <string name="equipment_no_manual">O aparelho selecionado não tem manual de instrução</string>
@@ -1737,8 +1771,6 @@
   <string name="wear_cook">Cozinhar</string>
   <string name="wear_step">Passo %1$d de %2$d</string>
   <string name="wear_area_off">Desativado no servidor</string>
-  <string name="userobject_create">Criar %1$s</string>
-  <string name="userobject_edit">Editar %1$s</string>
   <string name="objects_delete_userobject">Tem certeza de que deseja excluir este objeto de usuário?</string>
   <string name="userobject_no_fields">Ainda não há campos, adicione-os em "Configurar campos".</string>
   <string name="userentity_show_objects">Mostrar objetos</string>

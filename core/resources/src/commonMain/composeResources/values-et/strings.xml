@@ -259,8 +259,8 @@
   <string name="user_change_password">Muuda parooli</string>
   <string name="user_passwords_mismatch">Paroolid ei ühti</string>
   <string name="user_username_required">Kasutajanimi on nõutud</string>
-  <string name="user_create">Loo kasutaja</string>
-  <string name="user_edit">Muuda kasutajat</string>
+  <string name="user_form_title">Kasutaja</string>
+  <string name="user_form_title_new">Uus kasutaja</string>
   <string name="permissions_title">Õigused</string>
   <string name="permissions_configure">Kasutaja õiguste seadistamine</string>
   <string name="permissions_saved">Õigused salvestatud</string>
@@ -578,8 +578,9 @@
   <string name="product_overview_offline">Toote ülevaate laadimiseks on vaja ühendust serveriga.</string>
 
   <!-- Product form -->
-  <string name="product_create">Loo toode</string>
   <string name="product_edit">Muuda toodet</string>
+  <string name="product_form_title">Toode</string>
+  <string name="product_form_title_new">Uus toode</string>
   <string name="product_stock_entries">Tooted</string>
   <string name="product_stock_journal">Varude päevik</string>
   <string name="product_group_location">Asukoht</string>
@@ -738,14 +739,14 @@
   <string name="objects_sort_number_value">Sorteerimisnumber: %1$s</string>
   <string name="objects_configure_fields">Seadista välju</string>
   <string name="objects_default_conversions">Vaikimisi teisendused</string>
-  <string name="location_create">Loo asukoht</string>
-  <string name="location_edit">Muuda asukohta</string>
+  <string name="location_form_title">Asukoht</string>
+  <string name="location_form_title_new">Uus asukoht</string>
   <string name="location_is_freezer">On sügavkülmik</string>
   <string name="location_is_freezer_hint">Toodete teisaldamisel sügavkülmiku asukohast/sügavkülmikusse reguleeritakse toodete tähtaeg automaatselt vastavalt toote seadetele</string>
-  <string name="store_create">Loo pood</string>
-  <string name="store_edit">Muuda poodi</string>
-  <string name="quantity_unit_create">Loo koguseühik</string>
-  <string name="quantity_unit_edit">Muuda koguseühikut</string>
+  <string name="store_form_title">Pood</string>
+  <string name="store_form_title_new">Uus pood</string>
+  <string name="quantity_unit_form_title">Koguseühik</string>
+  <string name="quantity_unit_form_title_new">Uus koguseühik</string>
   <string name="quantity_unit_name">Nimi üksikvormis</string>
   <string name="quantity_unit_name_plural">Nimi mitmuse vormis</string>
   <string name="quantity_unit_plural_forms">Mitmuse vormid</string>
@@ -754,17 +755,19 @@
   <string name="quantity_unit_plural_testing">Kogusühiku mitmuse vormide testimine</string>
   <string name="quantity_unit_plural_result">Tulemus</string>
   <string name="quantity_unit_save_hint">Salvesta &amp; jätka teisenduste lisamisega</string>
-  <string name="product_group_create">Loo tootegrupp</string>
-  <string name="product_group_edit">Muuda tootegruppi</string>
-  <string name="battery_create">Loo patarei</string>
+  <string name="product_group_form_title">Tootegrupp</string>
+  <string name="product_group_form_title_new">Uus tootegrupp</string>
   <string name="battery_edit">Muuda patareid</string>
+  <string name="battery_form_title">Patarei</string>
+  <string name="battery_form_title_new">Uus patarei</string>
   <string name="battery_used_in">Kasutatud</string>
   <string name="battery_charge_interval">Laadimistsükli intervall (päevad)</string>
   <string name="battery_charge_interval_hint">0 tähendab, et soovitused järgmise laadimistsükli jaoks on keelatud</string>
-  <string name="task_category_create">Loo ülesande kategooria</string>
-  <string name="task_category_edit">Muuda ülesande kategooriat</string>
-  <string name="chore_create">Loo majapidamistöö</string>
+  <string name="task_category_form_title">Ülesande kategooria</string>
+  <string name="task_category_form_title_new">Uus ülesande kategooria</string>
   <string name="chore_edit">Muuda majapidamistööd</string>
+  <string name="chore_form_title">Majapidamistöö</string>
+  <string name="chore_form_title_new">Uus majapidamistöö</string>
   <string name="chore_group_schedule">Ajakava</string>
   <string name="chore_group_assignment">Määramine</string>
   <string name="chore_group_product">Tarbi toode</string>
@@ -777,6 +780,26 @@
   <string name="chore_period_yearly">Aastane</string>
   <string name="chore_period_adaptive">Muutlik</string>
   <string name="chore_period_interval">Perioodi intervall</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Iga tund</item>
+    <item quantity="other">Iga %1$d tunni järel</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Iga päev</item>
+    <item quantity="other">Iga %1$d päeva järel</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Iga nädal</item>
+    <item quantity="other">Iga %1$d nädala järel</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Iga kuu</item>
+    <item quantity="other">Iga %1$d kuu järel</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Iga aasta</item>
+    <item quantity="other">Iga %1$d aasta järel</item>
+  </plurals>
   <string name="chore_day_of_month">Kuupäev kuus</string>
   <string name="chore_weekdays">Nädalapäevad</string>
   <string name="chore_monday">Esmaspäev</string>
@@ -830,8 +853,8 @@
   <string name="chore_consume_product">Tarbi toode majapidamistöö tegemisel</string>
   <string name="chore_product">Toode</string>
   <string name="chore_product_amount">Kogus</string>
-  <string name="userfield_create">Loo kasutajaväli</string>
-  <string name="userfield_edit">Muuda kasutajavälja</string>
+  <string name="userfield_form_title">Kasutajaväli</string>
+  <string name="userfield_form_title_new">Uus kasutajaväli</string>
   <string name="userfield_entity">Üksus</string>
   <string name="userfield_entity_required">Üksus on nõutud</string>
   <string name="userfield_name_hint">See on sisene välja nimi, nt API jaoks</string>
@@ -864,8 +887,8 @@
   <string name="userfield_show_as_column">Kuva tabelites veergudena</string>
   <string name="userfield_mandatory">Kohustuslik</string>
   <string name="userfield_mandatory_hint">Kui lubatud, siis peab see väli olema sihtvormil täidetud</string>
-  <string name="userentity_create">Loo kasutajaolem</string>
-  <string name="userentity_edit">Muuda kasutajaolemit</string>
+  <string name="userentity_form_title">Kasutajaolem</string>
+  <string name="userentity_form_title_new">Uus kasutajaolem</string>
   <string name="userentity_show_in_sidebar">Näita külgriba menüüs</string>
   <string name="userentity_icon">Ikooni CSS klass</string>
   <string name="userentity_icon_hint">Näiteks fa-solid fa-smile</string>
@@ -1151,13 +1174,14 @@
   <string name="shopping_list_clear_done">Tühjendage tehtud üksused</string>
   <string name="shopping_list_clear_question">Kas soovite kindlasti tühjendada ostunimekirja "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Kas soovite kindlasti ostunimekirja tühjendada?</string>
-  <string name="shopping_list_create">Loo ostunimekiri</string>
   <string name="shopping_list_delete">Kustuta ostunimekiri</string>
   <string name="shopping_list_delete_item">Kustuta see ese</string>
   <string name="shopping_list_delete_question">Kas soovite kindlasti kustutada ostunimekirja "%1$s"?</string>
   <string name="shopping_list_edit">Muuda ostunimekirja</string>
+  <string name="shopping_list_form_title">Ostunimekiri</string>
   <string name="shopping_list_edit_item">Muuda eset</string>
-  <string name="shopping_list_item_edit">Muuda toodet</string>
+  <string name="shopping_list_item_form_title">Toode</string>
+  <string name="shopping_list_item_form_title_new">Uus toode</string>
   <string name="shopping_list_last_price_total">Viimane hind (Kokku)</string>
   <string name="shopping_list_last_price_unit">Viimane hind (Üksus)</string>
   <string name="shopping_list_mark_done">Märgi see ese tehtuks</string>
@@ -1357,8 +1381,9 @@
   <string name="recipe_ingredient_variable_amount">Muutuja kogus</string>
   <string name="recipe_ingredient_substitute">Põhitoode %1$s on hetkel otsas, %2$s on praegune järgmine alamtoode, mis põhineb vaikimisi tarbimise reeglil (avatatud kõigepealt, seejärel esimene tähtaeg, siis esimene sisse esimene välja)</string>
   <string name="recipe_ingredient_done">Märgi see ese tehtuks</string>
-  <string name="recipe_create">Loo retsept</string>
   <string name="recipe_edit">Muuda retsepti</string>
+  <string name="recipe_form_title">Retsept</string>
+  <string name="recipe_form_title_new">Uus retsept</string>
   <string name="recipe_servings">Serveeringut</string>
   <string name="recipe_servings_hint">Siin loetletud koostisosad annavad sellise koguse portsjoneid</string>
   <string name="recipe_not_check_shopping_list">Ära kontrolli puuduvate toodete lisamisel ostunimekirjas olevate toodete vastu</string>
@@ -1486,6 +1511,8 @@
   <string name="objects_delete_task">Kas oled kindel, et soovid kustutada ülesande "%1$s"?</string>
   <string name="task_create">Loo ülesanne</string>
   <string name="task_edit">Muuda ülesannet</string>
+  <string name="task_form_title">Ülesanne</string>
+  <string name="task_form_title_new">Uus ülesanne</string>
   <string name="task_save_add_another">Salvesta &amp; lisa teine ülesanne</string>
   <string name="tasks_detail_hint">Vali loendist ülesanne, et seda siin muuta</string>
   <string name="task_change_failed">Ülesannet ei õnnestunud muuta</string>
@@ -1556,6 +1583,8 @@
   <string name="equipment_title">Tehnika</string>
   <string name="equipment_create">Loo tehnika</string>
   <string name="equipment_edit">Muuda tehnikat</string>
+  <string name="equipment_form_title">Tehnika</string>
+  <string name="equipment_form_title_new">Uus tehnika</string>
   <string name="equipment_notes">Märkmed</string>
   <string name="equipment_manual">Juhend</string>
   <string name="equipment_no_manual">Valitud tehnikal pole juhendit</string>
@@ -1677,8 +1706,6 @@
   <string name="wear_cook">Valmista</string>
   <string name="wear_step">Samm %1$d/%2$d</string>
   <string name="wear_area_off">Serveris välja lülitatud</string>
-  <string name="userobject_create">Loo %1$s</string>
-  <string name="userobject_edit">Muuda: %1$s</string>
   <string name="objects_delete_userobject">Kas soovid selle kasutajaobjekti kindlasti kustutada?</string>
   <string name="userobject_no_fields">Sellel pole veel välju, lisa need valikuga „Seadista väljad“.</string>
   <string name="userentity_show_objects">Näita objekte</string>

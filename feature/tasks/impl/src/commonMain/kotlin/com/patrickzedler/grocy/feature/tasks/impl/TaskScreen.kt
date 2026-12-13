@@ -27,9 +27,9 @@ import com.patrickzedler.grocy.core.resources.product_name
 import com.patrickzedler.grocy.core.resources.product_name_required
 import com.patrickzedler.grocy.core.resources.products_configure_userfields
 import com.patrickzedler.grocy.core.resources.task_category
-import com.patrickzedler.grocy.core.resources.task_create
 import com.patrickzedler.grocy.core.resources.task_due
-import com.patrickzedler.grocy.core.resources.task_edit
+import com.patrickzedler.grocy.core.resources.task_form_title
+import com.patrickzedler.grocy.core.resources.task_form_title_new
 import com.patrickzedler.grocy.core.resources.task_save_add_another
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -50,7 +50,7 @@ internal fun TaskScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.task_create else Res.string.task_edit,
+            if (viewModel.isNew) Res.string.task_form_title_new else Res.string.task_form_title,
         ),
         viewModel = viewModel,
         frame = frame,

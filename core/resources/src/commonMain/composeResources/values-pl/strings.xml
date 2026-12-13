@@ -277,8 +277,8 @@
   <string name="user_change_password">Zmień hasło</string>
   <string name="user_passwords_mismatch">Hasła nie są identyczne</string>
   <string name="user_username_required">Nazwa użytkownika jest wymagana</string>
-  <string name="user_create">Utwórz użytkownika</string>
-  <string name="user_edit">Edytuj użytkownika</string>
+  <string name="user_form_title">Użytkownik</string>
+  <string name="user_form_title_new">Nowy użytkownik</string>
   <string name="permissions_title">Uprawnienia</string>
   <string name="permissions_configure">Skonfiguruj pozwolenia użytkownika</string>
   <string name="permissions_saved">Uprawnienia zapisane</string>
@@ -618,8 +618,9 @@
   <string name="product_overview_offline">Wczytanie przeglądu produktu wymaga połączenia z serwerem.</string>
 
   <!-- Product form -->
-  <string name="product_create">Dodaj produkt</string>
   <string name="product_edit">Edytuj produkt</string>
+  <string name="product_form_title">Produkt</string>
+  <string name="product_form_title_new">Nowy produkt</string>
   <string name="product_stock_entries">Pozycje zapasu</string>
   <string name="product_stock_journal">Dziennik zapasów</string>
   <string name="product_group_location">Miejsce</string>
@@ -780,14 +781,14 @@
   <string name="objects_sort_number_value">Liczba sortowania: %1$s</string>
   <string name="objects_configure_fields">Konfiguruj pola</string>
   <string name="objects_default_conversions">Domyślne konwersje</string>
-  <string name="location_create">Dodaj miejsce</string>
-  <string name="location_edit">Edytuj miejsce</string>
+  <string name="location_form_title">Miejsce</string>
+  <string name="location_form_title_new">Nowe miejsce</string>
   <string name="location_is_freezer">Jest zamrażalnikiem</string>
   <string name="location_is_freezer_hint">Przy przenoszeniu produktów z/do lokalizacji zamrażarki termin ważności produktów jest automatycznie dostosowywany zgodnie z ustawieniami produktu</string>
-  <string name="store_create">Dodaj sklep</string>
-  <string name="store_edit">Edytuj sklep</string>
-  <string name="quantity_unit_create">Dodaj jednostkę ilości</string>
-  <string name="quantity_unit_edit">Edytuj jednostkę ilości</string>
+  <string name="store_form_title">Sklep</string>
+  <string name="store_form_title_new">Nowy sklep</string>
+  <string name="quantity_unit_form_title">Jednostka ilości</string>
+  <string name="quantity_unit_form_title_new">Nowa jednostka ilości</string>
   <string name="quantity_unit_name">Nazwa w liczbie pojedynczej</string>
   <string name="quantity_unit_name_plural">Nazwa w liczbie mnogiej</string>
   <string name="quantity_unit_plural_forms">Formy liczby mnogiej</string>
@@ -796,17 +797,19 @@
   <string name="quantity_unit_plural_testing">Testowa jednostka ilości w liczbie mnogiej</string>
   <string name="quantity_unit_plural_result">Wynik</string>
   <string name="quantity_unit_save_hint">Zapisz i kontynuuj dodawanie konwersji</string>
-  <string name="product_group_create">Dodaj grupę produktów</string>
-  <string name="product_group_edit">Edytuj grupę produktów</string>
-  <string name="battery_create">Dodaj baterię</string>
+  <string name="product_group_form_title">Grupa produktów</string>
+  <string name="product_group_form_title_new">Nowa grupa produktów</string>
   <string name="battery_edit">Edytuj baterię</string>
+  <string name="battery_form_title">Bateria</string>
+  <string name="battery_form_title_new">Nowa bateria</string>
   <string name="battery_used_in">Użyte w</string>
   <string name="battery_charge_interval">Interwał cyklu ładowania (dni)</string>
   <string name="battery_charge_interval_hint">0 oznacza, że sugestie odnośnie następnego cyklu ładowania są wyłączone</string>
-  <string name="task_category_create">Dodaj kategorię zadania</string>
-  <string name="task_category_edit">Edytuj kategorię zadania</string>
-  <string name="chore_create">Dodaj obowiązek</string>
+  <string name="task_category_form_title">Kategoria zadania</string>
+  <string name="task_category_form_title_new">Nowa kategoria zadania</string>
   <string name="chore_edit">Edytuj obowiązek</string>
+  <string name="chore_form_title">Obowiązek</string>
+  <string name="chore_form_title_new">Nowy obowiązek</string>
   <string name="chore_group_schedule">Harmonogram</string>
   <string name="chore_group_assignment">Przypisanie</string>
   <string name="chore_group_product">Zużyj produkt</string>
@@ -819,6 +822,36 @@
   <string name="chore_period_yearly">Corocznie</string>
   <string name="chore_period_adaptive">Adaptacyjnie</string>
   <string name="chore_period_interval">Częstotliwość</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Co godzinę</item>
+    <item quantity="few">Co %1$d godziny</item>
+    <item quantity="many">Co %1$d godzin</item>
+    <item quantity="other">Co %1$d godziny</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Codziennie</item>
+    <item quantity="few">Co %1$d dni</item>
+    <item quantity="many">Co %1$d dni</item>
+    <item quantity="other">Co %1$d dnia</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Co tydzień</item>
+    <item quantity="few">Co %1$d tygodnie</item>
+    <item quantity="many">Co %1$d tygodni</item>
+    <item quantity="other">Co %1$d tygodnia</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Co miesiąc</item>
+    <item quantity="few">Co %1$d miesiące</item>
+    <item quantity="many">Co %1$d miesięcy</item>
+    <item quantity="other">Co %1$d miesiąca</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Co rok</item>
+    <item quantity="few">Co %1$d lata</item>
+    <item quantity="many">Co %1$d lat</item>
+    <item quantity="other">Co %1$d roku</item>
+  </plurals>
   <string name="chore_day_of_month">Dzień miesiąca</string>
   <string name="chore_weekdays">Dni tygodnia</string>
   <string name="chore_monday">Poniedziałek</string>
@@ -882,8 +915,8 @@
   <string name="chore_consume_product">Zużyj produkt po wykonaniu obowiązku</string>
   <string name="chore_product">Produkt</string>
   <string name="chore_product_amount">Ilość</string>
-  <string name="userfield_create">Dodaj pole użytkownika</string>
-  <string name="userfield_edit">Edytuj pole użytkownika</string>
+  <string name="userfield_form_title">Pole użytkownika</string>
+  <string name="userfield_form_title_new">Nowe pole użytkownika</string>
   <string name="userfield_entity">Obiekt</string>
   <string name="userfield_entity_required">Obiekt jest wymagany</string>
   <string name="userfield_name_hint">To jest wewnętrzna nazwa pola, np. dla API</string>
@@ -916,8 +949,8 @@
   <string name="userfield_show_as_column">Pokaż jako kolumnę w tabelach</string>
   <string name="userfield_mandatory">Obowiązkowy</string>
   <string name="userfield_mandatory_hint">Gdy włączone, to pole musi zostać uzupełnione na formularzu docelowym</string>
-  <string name="userentity_create">Utwórz podmiot użytkownika</string>
-  <string name="userentity_edit">Edytuj podmiot użytkownika</string>
+  <string name="userentity_form_title">Podmiot użytkownika</string>
+  <string name="userentity_form_title_new">Nowy podmiot użytkownika</string>
   <string name="userentity_show_in_sidebar">Pokaż w menu bocznym</string>
   <string name="userentity_icon">Klasa CSS ikonki</string>
   <string name="userentity_icon_hint">Na przykład fa-solid fa-smile</string>
@@ -1207,13 +1240,14 @@
   <string name="shopping_list_clear_done">Usuń wykonane pozycje</string>
   <string name="shopping_list_clear_question">Czy na pewno chcesz wyczyścić listę zakupów "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Czy na pewno chcesz wyczyścić listę zakupów?</string>
-  <string name="shopping_list_create">Dodaj listę zakupów</string>
   <string name="shopping_list_delete">Usuń listę zakupów</string>
   <string name="shopping_list_delete_item">Usuń tą pozycję</string>
   <string name="shopping_list_delete_question">Czy jesteś pewien, że chcesz usunąć listę zakupów "%1$s"?</string>
   <string name="shopping_list_edit">Edytuj listę zakupów</string>
+  <string name="shopping_list_form_title">Lista zakupów</string>
   <string name="shopping_list_edit_item">Edytuj tą pozycję</string>
-  <string name="shopping_list_item_edit">Edytuj pozycję</string>
+  <string name="shopping_list_item_form_title">Pozycja</string>
+  <string name="shopping_list_item_form_title_new">Nowa pozycja</string>
   <string name="shopping_list_last_price_total">Ostatnia cena (Suma)</string>
   <string name="shopping_list_last_price_unit">Ostatnia cena (Jednostka)</string>
   <string name="shopping_list_mark_done">Oznacz tę pozycję jako ukończoną</string>
@@ -1437,8 +1471,9 @@
   <string name="recipe_ingredient_variable_amount">Nadpisz ilość</string>
   <string name="recipe_ingredient_substitute">Brak produktu nadrzędnego %1$s na stanie, %2$s jest obecnie kolejnym produktem podrzędnym według domyślnej reguły zużycia (Otwarte najpierw, następnie najszybciej przeterminowane, następnie pierwsze weszło, pierwsze wyszło)</string>
   <string name="recipe_ingredient_done">Oznacz tę pozycję jako ukończoną</string>
-  <string name="recipe_create">Utwórz przepis</string>
   <string name="recipe_edit">Edytuj przepis</string>
+  <string name="recipe_form_title">Przepis</string>
+  <string name="recipe_form_title_new">Nowy przepis</string>
   <string name="recipe_servings">Porcje</string>
   <string name="recipe_servings_hint">Wymienione składniki dają taką ilość porcji.</string>
   <string name="recipe_not_check_shopping_list">Nie sprawdzaj listy zakupów, dodając do niej brakujące pozycje</string>
@@ -1576,6 +1611,8 @@
   <string name="objects_delete_task">Czy jesteś pewien, że chcesz usunąć zadanie "%1$s"?</string>
   <string name="task_create">Dodaj zadanie</string>
   <string name="task_edit">Edytuj zadanie</string>
+  <string name="task_form_title">Zadanie</string>
+  <string name="task_form_title_new">Nowe zadanie</string>
   <string name="task_save_add_another">Zapisz i dodaj kolejne zadanie</string>
   <string name="tasks_detail_hint">Wybierz zadanie z listy, aby edytować je tutaj</string>
   <string name="task_change_failed">Nie udało się zmienić zadania</string>
@@ -1658,6 +1695,8 @@
   <string name="equipment_title">Wyposażenie</string>
   <string name="equipment_create">Dodaj wyposażenie</string>
   <string name="equipment_edit">Edytuj wyposażenie</string>
+  <string name="equipment_form_title">Wyposażenie</string>
+  <string name="equipment_form_title_new">Nowe wyposażenie</string>
   <string name="equipment_notes">Notatki</string>
   <string name="equipment_manual">Instrukcja obsługi</string>
   <string name="equipment_no_manual">Wybrany element wyposażenia nie ma instrukcji obsługi</string>
@@ -1797,8 +1836,6 @@
   <string name="wear_cook">Gotuj</string>
   <string name="wear_step">Krok %1$d z %2$d</string>
   <string name="wear_area_off">Wyłączone na serwerze</string>
-  <string name="userobject_create">Utwórz %1$s</string>
-  <string name="userobject_edit">Edytuj %1$s</string>
   <string name="objects_delete_userobject">Czy na pewno chcesz usunąć ten obiekt użytkownika?</string>
   <string name="userobject_no_fields">Nie ma jeszcze pól, dodaj je przez „Konfiguruj pola”.</string>
   <string name="userentity_show_objects">Pokaż obiekty</string>

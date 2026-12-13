@@ -97,7 +97,11 @@ scene, not the window (`PaneBackgroundScene` provides it).
   works. Material's time picker dialog fills the window's height beside its dial (landscape
   layout, e.g. desktop browsers), so it is capped at the specified 384.dp; it is as wide as its
   content and gives its buttons no more room, so the narrow text input gets Material's minimum
-  dialog width of 280.dp (else "Abbrechen" wrapped the OK button). The product's due
+  dialog width of 280.dp (else "Abbrechen" wrapped the OK button). Its title keeps Material's
+  20.dp to the time. Material's pickers vibrate for nothing, so `PickerHaptics` (`core:forms`)
+  does: a chosen day, switching between calendar and input, hour and minute or AM and PM confirm,
+  another month ticks, the dial ticks for every hour or minute it passes; typing stays silent.
+  The spendings' date range picker uses it too. The product's due
   days fields have one too (`DueDaysPickerButton`): a date from today
   on becomes the days until it (`dueDaysUntil`), e.g. the date printed on the first purchase.
   The default due days field also scans that date (`DueDaysScanButton`, `rememberDueDaysScan`,
@@ -119,8 +123,9 @@ scene, not the window (`PaneBackgroundScene` provides it).
   userfields, "Show disabled" where objects can be disabled, the entity of "Configure userfields"),
   `ObjectListViewModel` turns the database into `ObjectRow`s (shown texts and numeric sort values
   per `ObjectColumn`, enum labels through `ListTexts`, product count of groups, charge cycle of
-  batteries) and the pure `buildObjectList` filters, sorts (empty values last, ties by name) and
-  searches every column. Userfields filter by entity (Grocy's entity list: OpenAPI's exposed
+  batteries, a chore's period type as its interval above 1, "Every 3 days" instead of "Daily",
+  `chorePeriodText`) and the pure `buildObjectList` filters, sorts (empty values last, ties by name)
+  and searches every column. Userfields filter by entity (Grocy's entity list: OpenAPI's exposed
   entities, `userentity-<name>`, users; `UserfieldsRoute(entity)` from every "Configure
   userfields"), userentities link to their fields (narrow icon button and the item's menu as a
   standard `ButtonGroup`, 12.dp apart, see "Button groups" in `docs/ui.md`). The filter chips
@@ -144,7 +149,10 @@ scene, not the window (`PaneBackgroundScene` provides it).
   period fields set like Grocy's JS, assignment only with `choresAssignments`, consumed product with
   stock; saving lets Grocy calculate the next assignment), `UserfieldViewModel` (entity and type
   start empty, options for preset types, "Now / today" for dates) and `UserentityViewModel`. Saved
-  objects close the form, created ones become their edit form.
+  objects close the form, created ones become their edit form. Forms are titled with their kind
+  alone, "New chore" while creating and "Chore" while editing (`<kind>_form_title(_new)`), not
+  Grocy's "Create chore" / "Edit chore", which the app bar cut off; a userobject's form with its
+  userentity's caption.
 - List pictures are stored for offline use: `MasterDataRepository.productThumbnail` keeps them
   in `product_thumbnails` (Grocy gives every new picture a new file name, so they never get
   outdated), the product list downloads the missing ones after each refresh

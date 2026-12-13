@@ -277,8 +277,8 @@
   <string name="user_change_password">Змінити пароль</string>
   <string name="user_passwords_mismatch">Паролі не співпадають</string>
   <string name="user_username_required">Ім\'я користувача є обов\'язковим</string>
-  <string name="user_create">Створити користувача</string>
-  <string name="user_edit">Редагувати користувача</string>
+  <string name="user_form_title">Користувач</string>
+  <string name="user_form_title_new">Новий користувач</string>
   <string name="permissions_title">Права</string>
   <string name="permissions_configure">Налаштувати права користувачів</string>
   <string name="permissions_saved">Права збережено</string>
@@ -618,8 +618,9 @@
   <string name="product_overview_offline">Для завантаження огляду продукту потрібне з’єднання з сервером.</string>
 
   <!-- Product form -->
-  <string name="product_create">Створити продукт</string>
   <string name="product_edit">Редагувати продукт</string>
+  <string name="product_form_title">Продукт</string>
+  <string name="product_form_title_new">Новий продукт</string>
   <string name="product_stock_entries">Інвертарні записи</string>
   <string name="product_stock_journal">Журнал продуктів</string>
   <string name="product_group_location">Місце</string>
@@ -779,14 +780,14 @@
   <string name="objects_sort_number_value">Порядковий номер: %1$s</string>
   <string name="objects_configure_fields">Налаштувати поля</string>
   <string name="objects_default_conversions">Конверсія одиниць виміру за замовчуванням</string>
-  <string name="location_create">Створити місце</string>
-  <string name="location_edit">Редагувати місце</string>
+  <string name="location_form_title">Місце</string>
+  <string name="location_form_title_new">Нове місце</string>
   <string name="location_is_freezer">Є морозильною камерою</string>
   <string name="location_is_freezer_hint">Під час переміщення продуктів до морозильної камери або з неї термін придатності продуктів автоматично коригується відповідно до налаштувань продукту</string>
-  <string name="store_create">Створити магазин</string>
-  <string name="store_edit">Редагувати магазин</string>
-  <string name="quantity_unit_create">Створити одиницю вимірювання</string>
-  <string name="quantity_unit_edit">Редагувати одиницю вимірювання</string>
+  <string name="store_form_title">Магазин</string>
+  <string name="store_form_title_new">Новий магазин</string>
+  <string name="quantity_unit_form_title">Одиниця вимірювання</string>
+  <string name="quantity_unit_form_title_new">Нова одиниця вимірювання</string>
   <string name="quantity_unit_name">Назва в однині</string>
   <string name="quantity_unit_name_plural">Назва у формі множини</string>
   <string name="quantity_unit_plural_forms">Множинна форма</string>
@@ -795,17 +796,19 @@
   <string name="quantity_unit_plural_testing">Перевірка форм множини одиниці виміру</string>
   <string name="quantity_unit_plural_result">Результат</string>
   <string name="quantity_unit_save_hint">Зберегти та продовжити додавати конверсії</string>
-  <string name="product_group_create">Створити групу продуктів</string>
-  <string name="product_group_edit">Редагувати групу продуктів</string>
-  <string name="battery_create">Створити батарею</string>
+  <string name="product_group_form_title">Група продуктів</string>
+  <string name="product_group_form_title_new">Нова група продуктів</string>
   <string name="battery_edit">Редагувати батарею</string>
+  <string name="battery_form_title">Батарея</string>
+  <string name="battery_form_title_new">Нова батарея</string>
   <string name="battery_used_in">Використовується у</string>
   <string name="battery_charge_interval">Період зарядки (дні)</string>
   <string name="battery_charge_interval_hint">0 означає, що пропозиції про наступну зарядку будуть вимкнені</string>
-  <string name="task_category_create">Створити категорію завдань</string>
-  <string name="task_category_edit">Змінити категорію завдання</string>
-  <string name="chore_create">Створити роботу</string>
+  <string name="task_category_form_title">Категорія завдання</string>
+  <string name="task_category_form_title_new">Нова категорія завдання</string>
   <string name="chore_edit">Редагувати роботу</string>
+  <string name="chore_form_title">Робота</string>
+  <string name="chore_form_title_new">Нова робота</string>
   <string name="chore_group_schedule">Розклад</string>
   <string name="chore_group_assignment">Призначення</string>
   <string name="chore_group_product">Вжити продукт</string>
@@ -818,6 +821,36 @@
   <string name="chore_period_yearly">Щорічно</string>
   <string name="chore_period_adaptive">Адаптивно</string>
   <string name="chore_period_interval">Інтервал повторення</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">Кожну %1$d годину</item>
+    <item quantity="few">Кожні %1$d години</item>
+    <item quantity="many">Кожні %1$d годин</item>
+    <item quantity="other">Кожні %1$d години</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">Кожен %1$d день</item>
+    <item quantity="few">Кожні %1$d дні</item>
+    <item quantity="many">Кожні %1$d днів</item>
+    <item quantity="other">Кожні %1$d дня</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">Кожен %1$d тиждень</item>
+    <item quantity="few">Кожні %1$d тижні</item>
+    <item quantity="many">Кожні %1$d тижнів</item>
+    <item quantity="other">Кожні %1$d тижня</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">Кожен %1$d місяць</item>
+    <item quantity="few">Кожні %1$d місяці</item>
+    <item quantity="many">Кожні %1$d місяців</item>
+    <item quantity="other">Кожні %1$d місяця</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">Кожен %1$d рік</item>
+    <item quantity="few">Кожні %1$d роки</item>
+    <item quantity="many">Кожні %1$d років</item>
+    <item quantity="other">Кожні %1$d року</item>
+  </plurals>
   <string name="chore_day_of_month">День місяця</string>
   <string name="chore_weekdays">Дні тижня</string>
   <string name="chore_monday">Понеділок</string>
@@ -881,8 +914,8 @@
   <string name="chore_consume_product">Вжити продукт при виконанні цієї роботи</string>
   <string name="chore_product">Продукт</string>
   <string name="chore_product_amount">Кількість</string>
-  <string name="userfield_create">Створити поле</string>
-  <string name="userfield_edit">Редагувати поле</string>
+  <string name="userfield_form_title">Поле</string>
+  <string name="userfield_form_title_new">Нове поле</string>
   <string name="userfield_entity">Сутність</string>
   <string name="userfield_entity_required">Потрібно вказати сутність</string>
   <string name="userfield_name_hint">Це внутрішня назва поля. Наприклад, для API</string>
@@ -915,8 +948,8 @@
   <string name="userfield_show_as_column">Показати як стовпчик в таблиці</string>
   <string name="userfield_mandatory">Обов’язково</string>
   <string name="userfield_mandatory_hint">Коли увімкнено, це поле потрібно заповнити у цільовій формі</string>
-  <string name="userentity_create">Створити користувацьку сутність</string>
-  <string name="userentity_edit">Редагувати користувацьку сутність</string>
+  <string name="userentity_form_title">Користувацька сутність</string>
+  <string name="userentity_form_title_new">Нова користувацька сутність</string>
   <string name="userentity_show_in_sidebar">Показувати в бічному меню</string>
   <string name="userentity_icon">CSS-клас значка</string>
   <string name="userentity_icon_hint">Наприклад fa-solid fa-smile</string>
@@ -1206,13 +1239,14 @@
   <string name="shopping_list_clear_done">Очистити виконані елементи</string>
   <string name="shopping_list_clear_question">Ви впевнені, що хочете очистити список покупок "%1$s"?</string>
   <string name="shopping_list_clear_question_single">Ви впевнені, що хочете очистити список покупок?</string>
-  <string name="shopping_list_create">Створити список покупок</string>
   <string name="shopping_list_delete">Видалити список покупок</string>
   <string name="shopping_list_delete_item">Видалити цей пункт</string>
   <string name="shopping_list_delete_question">Ви впевнені, що хочете видалити список покупок "%1$s"?</string>
   <string name="shopping_list_edit">Перейменувати список покупок</string>
+  <string name="shopping_list_form_title">Список покупок</string>
   <string name="shopping_list_edit_item">Редагувати цей пункт</string>
-  <string name="shopping_list_item_edit">Редагувати елемент</string>
+  <string name="shopping_list_item_form_title">Елемент</string>
+  <string name="shopping_list_item_form_title_new">Новий елемент</string>
   <string name="shopping_list_last_price_total">Остання ціна (загалом)</string>
   <string name="shopping_list_last_price_unit">Остання ціна (за одиницю)</string>
   <string name="shopping_list_mark_done">Відмітити як готове</string>
@@ -1436,8 +1470,9 @@
   <string name="recipe_ingredient_variable_amount">Змінна кількість</string>
   <string name="recipe_ingredient_substitute">Базовий продукт %1$s наразі відсутній в наявності, %2$s є наступним похідним продуктом, основуючись на правилі вживання за замовчуванням (спочатку відкритий, потім той, що швидше зіпсується, далі в такому порядку, у якому і купувалось)</string>
   <string name="recipe_ingredient_done">Відмітити як готове</string>
-  <string name="recipe_create">Створити рецепт</string>
   <string name="recipe_edit">Редагувати рецепт</string>
+  <string name="recipe_form_title">Рецепт</string>
+  <string name="recipe_form_title_new">Новий рецепт</string>
   <string name="recipe_servings">Порції</string>
   <string name="recipe_servings_hint">Ці інгрідієнти мають скласти таку кількість порцій</string>
   <string name="recipe_not_check_shopping_list">Не звірятись із списком покупок, додаючи туди продукти</string>
@@ -1575,6 +1610,8 @@
   <string name="objects_delete_task">Ви впевнені, що хочете видалити завдання "%1$s"?</string>
   <string name="task_create">Створити завдання</string>
   <string name="task_edit">Редагувати завдання</string>
+  <string name="task_form_title">Завдання</string>
+  <string name="task_form_title_new">Нове завдання</string>
   <string name="task_save_add_another">Зберегти та додати ще одне завдання</string>
   <string name="tasks_detail_hint">Виберіть завдання зі списку, щоб редагувати його тут</string>
   <string name="task_change_failed">Не вдалося змінити завдання</string>
@@ -1657,6 +1694,8 @@
   <string name="equipment_title">Обладнання</string>
   <string name="equipment_create">Створити обладнання</string>
   <string name="equipment_edit">Редагувати обладнання</string>
+  <string name="equipment_form_title">Обладнання</string>
+  <string name="equipment_form_title_new">Нове обладнання</string>
   <string name="equipment_notes">Нотатки</string>
   <string name="equipment_manual">Інструкція</string>
   <string name="equipment_no_manual">Обране обладнання не має інструкції</string>
@@ -1796,8 +1835,6 @@
   <string name="wear_cook">Готувати</string>
   <string name="wear_step">Крок %1$d з %2$d</string>
   <string name="wear_area_off">Вимкнено на сервері</string>
-  <string name="userobject_create">Створити %1$s</string>
-  <string name="userobject_edit">Змінити %1$s</string>
   <string name="objects_delete_userobject">Видалити цей об'єкт користувача?</string>
   <string name="userobject_no_fields">Полів поки немає, додайте їх через «Налаштувати поля».</string>
   <string name="userentity_show_objects">Показати об'єкти</string>

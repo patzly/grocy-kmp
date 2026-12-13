@@ -110,16 +110,16 @@ class EquipmentViewModelsTest {
     }
 
     @Test
-    fun aPieceOpensWithItsManualAndKeepsItWhileSwitchingTabs() = runTest(dispatcher) {
+    fun aPieceWithNotesOpensWithThemAndKeepsItsManualWhileSwitchingTabs() = runTest(dispatcher) {
         environment.server.respond(manualPath("abcdrill.pdf"), body = "%PDF-1.7")
         val viewModel = detailViewModel()
         advanceUntilIdle()
         val state = viewModel.state.value!!
 
         assertEquals("Keep dry", state.notes)
-        val tab = viewModel.tabOf(state)
-        assertEquals(EquipmentTab.Manual, tab)
-        viewModel.load(tab, state.equipment)
+        assertEquals(EquipmentTab.Notes, viewModel.tabOf(state))
+        viewModel.chooseTab(EquipmentTab.Manual)
+        viewModel.load(EquipmentTab.Manual, state.equipment)
         advanceUntilIdle()
 
         val loaded = assertIs<FileState.Loaded>(viewModel.fileState)
@@ -172,6 +172,7 @@ class EquipmentViewModelsTest {
             status = HttpStatusCode.InternalServerError,
         )
 
+        viewModel.chooseTab(EquipmentTab.Manual)
         viewModel.load(EquipmentTab.Manual, state.equipment)
         advanceUntilIdle()
         assertEquals(FileState.Failed(isOffline = false), viewModel.fileState)

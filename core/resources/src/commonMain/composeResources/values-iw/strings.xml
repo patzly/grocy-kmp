@@ -268,8 +268,8 @@
   <string name="user_change_password">החלפת ססמה</string>
   <string name="user_passwords_mismatch">הססמאות אינן תואמות</string>
   <string name="user_username_required">נדרש שם משתמש</string>
-  <string name="user_create">יצירת משתמש</string>
-  <string name="user_edit">עריכת משתמש</string>
+  <string name="user_form_title">משתמש</string>
+  <string name="user_form_title_new">משתמש חדש</string>
   <string name="permissions_title">הרשאות</string>
   <string name="permissions_configure">להגדיר הרשאות משתמשים</string>
   <string name="permissions_saved">ההרשאות נשמרו</string>
@@ -598,8 +598,9 @@
   <string name="product_overview_offline">טעינת סקירת המוצר דורשת חיבור לשרת.</string>
 
   <!-- Product form -->
-  <string name="product_create">יצירת מוצר</string>
   <string name="product_edit">עריכת מוצר</string>
+  <string name="product_form_title">מוצר</string>
+  <string name="product_form_title_new">מוצר חדש</string>
   <string name="product_stock_entries">רשומות מלאי</string>
   <string name="product_stock_journal">יומן מלאי</string>
   <string name="product_group_location">מיקום</string>
@@ -759,14 +760,14 @@
   <string name="objects_sort_number_value">מספר סדר: %1$s</string>
   <string name="objects_configure_fields">הגדרת שדות</string>
   <string name="objects_default_conversions">המרות בררת מחדל</string>
-  <string name="location_create">יצירת מיקום</string>
-  <string name="location_edit">עריכת מיקום</string>
+  <string name="location_form_title">מיקום</string>
+  <string name="location_form_title_new">מיקום חדש</string>
   <string name="location_is_freezer">הקפאה</string>
   <string name="location_is_freezer_hint">כאשר מוצר מועבר לתוך או מחוץ למקפיא, מועד התוקף של המוצרים מכוון בהתאם להגדרות המוצר</string>
-  <string name="store_create">יצירת חנות</string>
-  <string name="store_edit">עריכת חנות</string>
-  <string name="quantity_unit_create">יצירת יחידת כמות</string>
-  <string name="quantity_unit_edit">עריכת יחידת כמות</string>
+  <string name="store_form_title">חנות</string>
+  <string name="store_form_title_new">חנות חדשה</string>
+  <string name="quantity_unit_form_title">יחידת כמות</string>
+  <string name="quantity_unit_form_title_new">יחידת כמות חדשה</string>
   <string name="quantity_unit_name">שם בצורת יחיד</string>
   <string name="quantity_unit_name_plural">שם בצורת ריבוי</string>
   <string name="quantity_unit_plural_forms">צורות ריבוי</string>
@@ -775,17 +776,19 @@
   <string name="quantity_unit_plural_testing">בדיקת צורות ריבוי של יחידת הכמות</string>
   <string name="quantity_unit_plural_result">תוצאה</string>
   <string name="quantity_unit_save_hint">לשמור ולהמשיך להוספת המרה</string>
-  <string name="product_group_create">יצירת קבוצת מוצרים</string>
-  <string name="product_group_edit">עריכת קבוצת מוצרים</string>
-  <string name="battery_create">יצירת סוללה</string>
+  <string name="product_group_form_title">קבוצת מוצרים</string>
+  <string name="product_group_form_title_new">קבוצת מוצרים חדשה</string>
   <string name="battery_edit">עריכת סוללה</string>
+  <string name="battery_form_title">סוללה</string>
+  <string name="battery_form_title_new">סוללה חדשה</string>
   <string name="battery_used_in">בתוך</string>
   <string name="battery_charge_interval">הפרש מחזור טעינה (ימים)</string>
   <string name="battery_charge_interval_hint">0 אומר שההצעות למחזור הטעינה הבא מושבתות</string>
-  <string name="task_category_create">יצירת קטגוריית משימות</string>
-  <string name="task_category_edit">עריכת קטגוריית משימות</string>
-  <string name="chore_create">יצירת מטלה</string>
+  <string name="task_category_form_title">קטגוריית משימות</string>
+  <string name="task_category_form_title_new">קטגוריית משימות חדשה</string>
   <string name="chore_edit">עריכת מטלה</string>
+  <string name="chore_form_title">מטלה</string>
+  <string name="chore_form_title_new">מטלה חדשה</string>
   <string name="chore_group_schedule">תזמון</string>
   <string name="chore_group_assignment">הקצאה</string>
   <string name="chore_group_product">צריכת מוצר</string>
@@ -798,6 +801,31 @@
   <string name="chore_period_yearly">שנתי</string>
   <string name="chore_period_adaptive">מסתגל</string>
   <string name="chore_period_interval">תקופת הפרש</string>
+  <plurals name="chore_every_hours">
+    <item quantity="one">כל שעה</item>
+    <item quantity="two">כל שעתיים</item>
+    <item quantity="other">כל %1$d שעות</item>
+  </plurals>
+  <plurals name="chore_every_days">
+    <item quantity="one">כל יום</item>
+    <item quantity="two">כל יומיים</item>
+    <item quantity="other">כל %1$d ימים</item>
+  </plurals>
+  <plurals name="chore_every_weeks">
+    <item quantity="one">כל שבוע</item>
+    <item quantity="two">כל שבועיים</item>
+    <item quantity="other">כל %1$d שבועות</item>
+  </plurals>
+  <plurals name="chore_every_months">
+    <item quantity="one">כל חודש</item>
+    <item quantity="two">כל חודשיים</item>
+    <item quantity="other">כל %1$d חודשים</item>
+  </plurals>
+  <plurals name="chore_every_years">
+    <item quantity="one">כל שנה</item>
+    <item quantity="two">כל שנתיים</item>
+    <item quantity="other">כל %1$d שנים</item>
+  </plurals>
   <string name="chore_day_of_month">יום בחודש</string>
   <string name="chore_weekdays">ימי השבוע</string>
   <string name="chore_monday">יום שני</string>
@@ -856,8 +884,8 @@
   <string name="chore_consume_product">לצרוך מוצרים עם הוצאת מטלה לפועל</string>
   <string name="chore_product">מוצר</string>
   <string name="chore_product_amount">כמות</string>
-  <string name="userfield_create">יצירת שדה משתמש</string>
-  <string name="userfield_edit">עריכת שדה משתמש</string>
+  <string name="userfield_form_title">שדה משתמש</string>
+  <string name="userfield_form_title_new">שדה משתמש חדש</string>
   <string name="userfield_entity">יישות</string>
   <string name="userfield_entity_required">נדרשת יישות</string>
   <string name="userfield_name_hint">זה השם הפנימי של השדה, למשל עבור ה־API</string>
@@ -890,8 +918,8 @@
   <string name="userfield_show_as_column">הצגת עמודה כטבלה</string>
   <string name="userfield_mandatory">חובה</string>
   <string name="userfield_mandatory_hint">כאשר פעיל, חובה למלא את השדה הזה בטופס היעד</string>
-  <string name="userentity_create">יצירת יישות משתמש</string>
-  <string name="userentity_edit">עריכת יישות משתמש</string>
+  <string name="userentity_form_title">יישות משתמש</string>
+  <string name="userentity_form_title_new">יישות משתמש חדשה</string>
   <string name="userentity_show_in_sidebar">הצגה בסרגל הצד</string>
   <string name="userentity_icon">class ה־CSS של הסמל</string>
   <string name="userentity_icon_hint">לדוגמה fa-solid fa-smile</string>
@@ -1179,13 +1207,14 @@
   <string name="shopping_list_clear_done">פינוי פריטים שהושלמו</string>
   <string name="shopping_list_clear_question">לרוקן את רשימת הקניות „%1$s”?</string>
   <string name="shopping_list_clear_question_single">לרוקן את רשימת הקניות?</string>
-  <string name="shopping_list_create">יצירת רשימת קניות</string>
   <string name="shopping_list_delete">מחיקת רשימת קניות</string>
   <string name="shopping_list_delete_item">מחיקת פריט זה</string>
   <string name="shopping_list_delete_question">למחוק את רשימת הקניות „%1$s”?</string>
   <string name="shopping_list_edit">עריכת רשימת הקניות</string>
+  <string name="shopping_list_form_title">רשימת קניות</string>
   <string name="shopping_list_edit_item">עריכת פריט זה</string>
-  <string name="shopping_list_item_edit">עריכת פריט</string>
+  <string name="shopping_list_item_form_title">פריט</string>
+  <string name="shopping_list_item_form_title_new">פריט חדש</string>
   <string name="shopping_list_last_price_total">מחיר אחרון (סך הכול)</string>
   <string name="shopping_list_last_price_unit">מחיר אחרון (יחידה)</string>
   <string name="shopping_list_mark_done">סימון פריט זה כבוצע</string>
@@ -1397,8 +1426,9 @@
   <string name="recipe_ingredient_variable_amount">כמות משתנה</string>
   <string name="recipe_ingredient_substitute">מוצר ההורה %1$s אינו במלאי, %2$s הוא תת־המוצר הנוכחי המבוסס על כלל הצריכה כברירת מחדל (נפתח תחילה, לאחר מכן סיום תוקף תחילה ולאחר מכן הראשון שנכנס הוא הראשון שיוצא)</string>
   <string name="recipe_ingredient_done">סימון פריט זה כבוצע</string>
-  <string name="recipe_create">יצירת מתכון</string>
   <string name="recipe_edit">עריכת מתכון</string>
+  <string name="recipe_form_title">מתכון</string>
+  <string name="recipe_form_title_new">מתכון חדש</string>
   <string name="recipe_servings">מנות</string>
   <string name="recipe_servings_hint">הרכיבים שמופיעים כאן מספקים כמות כזאת של מנות</string>
   <string name="recipe_not_check_shopping_list">לא לבדוק מול רשימת הקניות בעת הוספת פריטים חסרים אליה</string>
@@ -1531,6 +1561,8 @@
   <string name="objects_delete_task">למחוק את המשימה „%1$s”?</string>
   <string name="task_create">יצירת משימה</string>
   <string name="task_edit">עריכת משימה</string>
+  <string name="task_form_title">משימה</string>
+  <string name="task_form_title_new">משימה חדשה</string>
   <string name="task_save_add_another">לשמור ולהוסיף משימה נוספת</string>
   <string name="tasks_detail_hint">יש לבחור משימה מהרשימה כדי לערוך אותה כאן</string>
   <string name="task_change_failed">לא ניתן היה לשנות את המשימה</string>
@@ -1607,6 +1639,8 @@
   <string name="equipment_title">ציוד</string>
   <string name="equipment_create">יצירת ציוד</string>
   <string name="equipment_edit">עריכת ציוד</string>
+  <string name="equipment_form_title">ציוד</string>
+  <string name="equipment_form_title_new">ציוד חדש</string>
   <string name="equipment_notes">הערות</string>
   <string name="equipment_manual">הוראות הפעלה</string>
   <string name="equipment_no_manual">לציוד הנבחר אין הוראות הפעלה</string>
@@ -1737,8 +1771,6 @@
   <string name="wear_cook">בישול</string>
   <string name="wear_step">שלב %1$d מתוך %2$d</string>
   <string name="wear_area_off">כבוי בשרת</string>
-  <string name="userobject_create">יצירת %1$s</string>
-  <string name="userobject_edit">עריכת %1$s</string>
   <string name="objects_delete_userobject">למחוק את אובייקט המשתמש הזה?</string>
   <string name="userobject_no_fields">עדיין אין שדות, אפשר להוסיף אותם דרך „הגדרת שדות”.</string>
   <string name="userentity_show_objects">הצגת אובייקטים</string>

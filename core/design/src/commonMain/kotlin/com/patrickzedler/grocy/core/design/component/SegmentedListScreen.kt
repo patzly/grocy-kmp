@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.design.component
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -235,13 +236,7 @@ fun SegmentedListScreen(
                 },
             ),
         topBar = {
-            val titleContent: @Composable () -> Unit = {
-                Text(
-                    text = title,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            val titleContent: @Composable () -> Unit = { AppBarTitle(title) }
             // Material 3 Expressive: the expanded title starts at the edge, the collapsed one is
             // centered. Compose aligns both rows alike, so the bar centers its titles and the
             // expanded row's title fills its width with the text at its start, which places it
@@ -249,11 +244,9 @@ fun SegmentedListScreen(
             val collapsedTitleStyle = MaterialTheme.typography.titleLarge
             val largeTitleContent: @Composable () -> Unit = {
                 val isExpandedRow = LocalTextStyle.current.fontSize != collapsedTitleStyle.fontSize
-                Text(
+                AppBarTitle(
                     text = title,
                     modifier = if (isExpandedRow) Modifier.fillMaxWidth() else Modifier,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
             // The subtitle lines up with its title the same way
@@ -743,3 +736,24 @@ private val ExpandedWidth = 840.dp
  */
 fun showsSecondColumn(width: Dp, fold: WindowFold = WindowFold.None): Boolean =
     width >= ExpandedWidth || fold.verticalHinge != null || fold.horizontalHinge != null
+
+/**
+ * A title in one line, which a bar's height leaves no room to wrap: one too long for it stands
+ * still for a moment, then runs through to its end and around to its start a few times, like a
+ * marquee TextView's, so the whole title is readable without moving forever.
+ */
+@Composable
+private fun AppBarTitle(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier.basicMarquee(
+            iterations = TITLE_MARQUEE_ITERATIONS,
+            repeatDelayMillis = TITLE_MARQUEE_DELAY_MILLIS,
+            initialDelayMillis = TITLE_MARQUEE_DELAY_MILLIS,
+        ),
+        maxLines = 1,
+    )
+}
+
+private const val TITLE_MARQUEE_ITERATIONS = 3
+private const val TITLE_MARQUEE_DELAY_MILLIS = 2_000

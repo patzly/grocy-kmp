@@ -11,8 +11,8 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   preset product with the amount (`ScannerFieldState`, `docs/focus.md`); both forms close after
   creating (`ObjectFormViewModel.closesWhenCreated`), a new item without list goes to Grocy's first
   list by name, a list created in its form becomes the shown one
-  (`ShoppingListRepository.selectedListId`, kept for the process). The item form is titled "Add
-  item" / "Edit item", Grocy's titles do not fit the app bar.
+  (`ShoppingListRepository.selectedListId`, kept for the process). The item form is titled "New
+  item" / "Item" like every form (`master-data.md`).
 - The app bar's title is always "Shopping list" with the total value as subtitle; the floating
   toolbar starts with the shopping mode (`storefront`), then the stock, notes and search actions
   and "Add item" as FAB.
