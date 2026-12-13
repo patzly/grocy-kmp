@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.LocalPointerKind
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
@@ -69,6 +70,7 @@ import com.patrickzedler.grocy.core.resources.shopping_list_mark_done
 import com.patrickzedler.grocy.core.resources.shopping_list_mark_undone
 import com.patrickzedler.grocy.core.resources.stock_entry_price
 import com.patrickzedler.grocy.core.resources.stock_overview_below_min_stock
+import com.patrickzedler.grocy.core.ui.textDragSource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -98,7 +100,8 @@ internal class ShoppingListRowStyle(
  * shown fields as chips below, blue amount below the min. stock amount like Grocy's row. A tap
  * edits the item. Swiping towards the end checks it off, towards the start adds it to the
  * stock, like Grocy's first and last button; both are also in the menu and the accessibility
- * actions. A check off the server has not taken yet ([sync]) shows an icon after the title.
+ * actions. A check off the server has not taken yet ([sync]) shows an icon after the title. A
+ * long press by touch or stylus drags it as text ([dragText]) into another app or a field.
  *
  * @param selected beside the item's form: whether this one is shown there, null otherwise.
  */
@@ -114,6 +117,7 @@ internal fun ShoppingListRowItem(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
+    val usesMouse = LocalPointerKind.current.usesMouse
     val contextMenu = rememberContextMenuState()
     val doneText = stringResource(
         if (row.done) Res.string.shopping_list_mark_undone else Res.string.shopping_list_mark_done,
@@ -146,6 +150,9 @@ internal fun ShoppingListRowItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .contextMenu(contextMenu)
+                // A long press drags the item as text into another app or a field; a mouse
+                // would start it at once and could no longer swipe
+                .then(if (usesMouse) Modifier else Modifier.textDragSource(row.dragText))
                 .semantics {
                     customActions = listOfNotNull(
                         CustomAccessibilityAction(doneText) {

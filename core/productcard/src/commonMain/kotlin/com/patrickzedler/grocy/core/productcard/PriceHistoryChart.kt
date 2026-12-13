@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,7 +42,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -54,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.ChartMarker
 import com.patrickzedler.grocy.core.design.component.chartMarkerOf
 import com.patrickzedler.grocy.core.design.component.rememberChartColors
+import com.patrickzedler.grocy.core.design.hovers
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.resources.Res
@@ -141,6 +144,7 @@ private fun PlotArea(
     val tooltipColor = MaterialTheme.colorScheme.inverseSurface
 
     var selected by rememberSaveable(history) { mutableStateOf<Int?>(null) }
+    val interactionSource = remember { MutableInteractionSource() }
     val holder = remember { GeometryHolder() }
     fun select(index: Int?) {
         if (index != null && index != selected) {
@@ -171,7 +175,17 @@ private fun PlotArea(
                 select(result.index)
                 true
             }
-            .focusable()
+            // Material's focus ring shows the keyboard where it is before an arrow selects a price
+            .indication(
+                interactionSource = interactionSource,
+                indication = ripple(
+                    focusRingShape = MaterialTheme.shapes.small,
+                    enablePressIndication = false,
+                    enableHoverIndication = false,
+                    enableDragIndication = false,
+                ),
+            )
+            .focusable(interactionSource = interactionSource)
             .pointerInput(points) {
                 detectTapGestures { offset ->
                     select(holder.geometry?.nearest(points, offset, TouchRadius.toPx()))
@@ -185,21 +199,21 @@ private fun PlotArea(
                     select(holder.geometry?.nearestByDay(points, change.position.x))
                 }
             }
-            // A mouse shows the price below it without clicking
+            // A mouse or a hovering stylus shows the price below it without clicking
             .pointerInput(points) {
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent()
                         when (event.type) {
                             PointerEventType.Move -> event.changes
-                                .firstOrNull { it.type == PointerType.Mouse }
+                                .firstOrNull { it.type.hovers() }
                                 ?.let {
                                     selected =
                                         holder.geometry?.nearestByDay(points, it.position.x)
                                 }
 
                             PointerEventType.Exit -> if (
-                                event.changes.any { it.type == PointerType.Mouse }
+                                event.changes.any { it.type.hovers() }
                             ) {
                                 selected = null
                             }

@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalDensity
@@ -49,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.GrocyLogo
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.swipes
 import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.sessions_open
@@ -81,7 +81,7 @@ internal fun profileFadeMillis(appearing: Boolean): Int =
  * The logo of the start screen, which turns into the profile circle of [session] while pressed,
  * hovered with a mouse and while its dialog is open ([isDialogOpen]). A tap opens the dialog
  * ([onClick]) once the circle is there. Like the account particle of Google's apps a swipe down
- * by touch moves the circle away and brings the one of [next] from above ([onSwipeTo]).
+ * by touch or stylus moves the circle away and brings the one of [next] from above ([onSwipeTo]).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -166,8 +166,8 @@ internal fun SessionLogoButton(
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
-                    // A mouse hovers and clicks, only fingers swipe
-                    if (down.type != PointerType.Touch) return@awaitEachGesture
+                    // A mouse hovers and clicks, fingers and a stylus swipe
+                    if (!down.type.swipes()) return@awaitEachGesture
                     var dragged = 0f
                     val start = awaitVerticalTouchSlopOrCancellation(down.id) { change, over ->
                         change.consume()

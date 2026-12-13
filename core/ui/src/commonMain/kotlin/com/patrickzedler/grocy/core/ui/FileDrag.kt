@@ -27,3 +27,10 @@ internal fun dragFileName(fileName: String, fallback: String = DEFAULT_DRAG_FILE
 
 private const val REFUSED_CHARACTERS = ":*?\"<>|"
 private const val DEFAULT_DRAG_FILE_NAME = "picture.jpg"
+
+/**
+ * Lets the user drag [text] out of the element into another app or a field, e.g. a shopping
+ * list item into a note, with a long press on touch or right away with a mouse. Nothing in
+ * browsers, which take nothing out of a canvas.
+ */
+expect fun Modifier.textDragSource(text: String): Modifier

@@ -59,3 +59,9 @@ internal fun usesMouse(type: PointerType): Boolean? = when (type) {
 /** True when the device's main pointer is a mouse or trackpad. */
 @Composable
 internal expect fun prefersMouse(): Boolean
+
+/** True for the pointers that hover above the screen: a mouse and a stylus (Android 14+). */
+fun PointerType.hovers(): Boolean = this == PointerType.Mouse || this == PointerType.Stylus
+
+/** True for the pointers that swipe like a finger: touch and a stylus, not a mouse. */
+fun PointerType.swipes(): Boolean = this == PointerType.Touch || this == PointerType.Stylus

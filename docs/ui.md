@@ -2,12 +2,12 @@
 
 Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Moved from CLAUDE.md.
 
-- `GrocyLogo` (`core:design`, 30.dp by default, 100.dp above the login choices; `AppBarLogo` in
-  the start screen's app bar, in the place of
-  the navigation button the first screen has none of, the title stays centered) stacks the logo's layers (`ic_logo_*`, one color each) and
-  tints them like the API 34 splash screen with the theme's roles instead of the system's
-  (`onSurface` outlines, `primaryContainer` basket, `onPrimaryContainer` letter at 80 %), the
-  fruits' fixed colors harmonized with primary (`grocyLogoColors`).
+- `GrocyLogo` (`core:design`, 30.dp by default, 100.dp above the login choices; `AppBarLogo` in the
+  start screen's app bar, in the place of the navigation button the first screen has none of, the
+  title stays centered) stacks the logo's layers (`ic_logo_*`, one color each) and tints them like
+  the API 34 splash screen with the theme's roles instead of the system's (`onSurface` outlines,
+  `primaryContainer` basket, `onPrimaryContainer` letter at 80 %), the fruits' fixed colors
+  harmonized with primary (`grocyLogoColors`).
 - Every vertically scrolling list, form, dialog and menu shows Material's
   `nonInteractiveScrollbar` through `Modifier.verticalScrollbar` (`core:design`): no track, a
   4.dp fully round thumb in Material's default `outline` at 70 % while scrolling, 3.dp from the
@@ -53,7 +53,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
 - Everything clickable shows hover, press and focus: no `indication = null` on what the user
   sees as a button (`ripple(focusRingShape)` for clipped shapes, `docs/design.md`); own drawings
   show what the mouse is over (the price chart's point, the spendings donut's slice, `sliceAt`),
-  the start layout's drag handle has Material's hover layer.
+  the start layout's drag handle has Material's hover layer. Focusable own drawings show
+  Material's focus ring through `indication(source, ripple(focusRingShape = ...,
+  enablePressIndication = false, ...))` on the `focusable(interactionSource = source)`, which
+  draws it only for focus (price chart, spendings donut).
 - Texts to read are selectable, so a mouse or keyboard copies them (double and triple click,
   Ctrl+A and C, the text's context menu): `SelectionContainer` around `FormattedText` (its link
   buttons excluded with `DisableSelection`), a recipe's preparation, the product description of
@@ -105,16 +108,28 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
 - Handles that move a border sideways (the panes' drag handle, `SplitColumns`) show
   `Modifier.resizeCursor()` instead of `clickCursor`: Android's double arrow, the hand in
   browsers, whose arrows Compose cannot show.
+- Zoom (`core:design`): `rememberZoomState()` and `Modifier.zoomable(state, panWithOneFinger)`
+  before the content's `graphicsLayer` (scale and offset from the state). Two fingers and a
+  trackpad's pinch zoom and move, Ctrl and the wheel zoom around the mouse, a double tap zooms
+  to 2x at the tap or back, Ctrl+Plus, Ctrl+Minus and Ctrl+0 (`ShortcutAction.ZoomIn`,
+  `ZoomOut`, `ZoomReset`, in the list of shortcuts while a zoomable view is shown, also `=` and
+  the number pad's keys); 1x to 4x, the point under fingers or mouse stays where it is, zoomed
+  in a mouse drags the content under the grab cursor; saved across rotations and kept within
+  the window when it changes size. The PDF and the picture viewer use it.
+- `PictureViewerDialog` (`core:forms`): a picture over the whole window, uncropped and
+  zoomable (one finger moves it once zoomed), a close button and Esc or back close it. It shows
+  the picture the screen has in its first frame and downloads a sharper one where the window is
+  wider than the stored picture (`viewerPictureWidth`, at most 2400 px), only for as long as it
+  is open; offline it keeps the stored one. A tap on a recipe's picture on its card and on a
+  product's picture in its overview opens it ("Show picture").
 - `PdfDocumentView` (`core:ui`): a PDF in a bounded height that scrolls on its own. Android renders
-  its pages with `PdfRenderer` (two fingers zoom, one scrolls; with a mouse Ctrl+wheel zooms,
-  zoomed in a drag moves the pages under Android's grab cursor; Ctrl+Plus/Minus/0 once Tab
-  reached them; temp file gone once opened; zoom and offset saved in `PdfZoomState`, kept within
-  the window when it changes size), browsers
-  use their viewer in an `iframe` on a blob that is always of the type PDF (it shares the app's
-  origin, so it must never run as a page) that lies above all of Compose: `isCovered` hides it while a
-  menu, dialog or snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`,
-  `AppMenu.isDialogOpen`); without a viewer (`navigator.pdfViewerEnabled`) `onFailed`
-  lets the screen offer the download. `rememberFilePicker(mimeType)` chooses any file.
+  its pages with `PdfRenderer` (`zoomable`, one finger scrolls; temp file gone once opened; two
+  pages side by side where a book posture's fold divides it, `pagePairs`), browsers use their viewer
+  in an `iframe` on a blob that is always of the type PDF (it shares the app's origin, so it must
+  never run as a page) that lies above all of Compose: `isCovered` hides it while a menu, dialog or
+  snackbar is open (`SegmentedListScreen(onMenuExpandedChange)`, `AppMenu.isDialogOpen`); without a
+  viewer (`navigator.pdfViewerEnabled`) `onFailed` lets the screen offer the download.
+  `rememberFilePicker(mimeType)` chooses any file.
 - Drag and drop (`core:ui`): `fileDropTarget(mimeType)` and `imageDropTarget` take one file
   dragged onto an element from another app (Android, with the permission the dragging app grants,
   `requestDragAndDropPermissions`, given back once read) or the desktop (browsers), wherever a
@@ -126,8 +141,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   Pictures are prepared like chosen ones. `fileDragSource` drags a file out into other apps on
   Android (written ahead to `cache/shared/`, only the latest kept, shared through the
   `FileProvider` of `apps/shared` with `DRAG_FLAG_GLOBAL_URI_READ`); browsers take no files out
-  of a canvas, so it does nothing there. Not dragged on purpose: shopping list rows, whose swipe
-  and mouse gestures would collide with it, and manuals, which their page downloads.
+  of a canvas, so it does nothing there (the picture of a product's overview and of its picture
+  dialog, the manual's download button). `textDragSource(text)` drags plain text
+  (`DRAG_FLAG_GLOBAL`): a shopping list row as "amount unit product – note" after a long press
+  by touch or stylus, not with a mouse, whose drag swipes the row.
 - Pictures (`ProductThumbnail`, `RecipePicture`) go through `rememberPicture` (`core:forms`): it
   keeps decoded pictures by file name in an LRU cache of 64 MB for the whole app, so a screen
   opened again shows them in its first frame (Grocy gives every upload a new name, a name never
@@ -138,8 +155,9 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
 - `KeepScreenOn(enabled)` (`core:ui`): the window's `keepScreenOn` on Android, a screen wake lock
   in browsers that offer one (requested again whenever the page becomes visible).
 - Font is Google Sans Flex from Compose Resources. On web fonts load async;
-  `rememberResourcesReady()` (also every string and icon: browsers load them asynchronously, so a new screen would fill in its texts while sliding in) gates `onContentReady`, which removes the Android splash / the HTML
-  `#loading` element.
+  `rememberResourcesReady()` (also every string and icon: browsers load them asynchronously, so a
+  new screen would fill in its texts while sliding in) gates `onContentReady`, which removes the
+  Android splash / the HTML `#loading` element.
 - `LocalPointerKind` (`core:design`, provided and tracked by `GrocyApp` with
   `trackPointerKind`): whether the user works with a mouse or trackpad right now. It starts with
   the device (`(pointer: fine)` in browsers, `FEATURE_PC` on Android) and follows the pointer of
@@ -162,14 +180,14 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   system's light or dark mode. Never add `theme_color` back.
 - Keyboard: `WindowInsets.keyboard` (`core:design`) is `WindowInsets.ime` on Android (edge-to-edge
   plus `adjustResize`, animated frame by frame). On the web `observeBrowserKeyboard` (called in
-  `main()`) measures it from the visual viewport, without animation: Chromium and Firefox
-  shrink the page above the keyboard themselves (`interactive-widget=resizes-content`), so
-  nothing is covered and the app lays out anew; Safari only shrinks the visual viewport, the
-  covered part applies at once. Browsers expose no keyboard animation; an own one (the old
-  VirtualKeyboard API with `overlaysContent`) never matched it and let the page background
-  flash above the keyboard, so never add one back. `SegmentedListScreen` pads the list by the keyboard and puts only
-  the uncovered part of the navigation bar below the content (`ScreenContentPadding`, read
-  during layout, so animations relayout without recomposing).
+  `main()`) measures it from the visual viewport, without animation: Chromium and Firefox shrink the
+  page above the keyboard themselves (`interactive-widget=resizes-content`), so nothing is covered
+  and the app lays out anew; Safari only shrinks the visual viewport, the covered part applies at
+  once. Browsers expose no keyboard animation; an own one (the old VirtualKeyboard API with
+  `overlaysContent`) never matched it and let the page background flash above the keyboard, so never
+  add one back. `SegmentedListScreen` pads the list by the keyboard and puts only the uncovered part
+  of the navigation bar below the content (`ScreenContentPadding`, read during layout, so animations
+  relayout without recomposing).
 - Hardware keyboards: plugging one in or out does not recreate an activity
   (`configChanges="keyboard|keyboardHidden|navigation"` on every activity in
   `apps/shared/src/androidMain/AndroidManifest.xml`, checked by `KeyboardConfigChangesTest`), so
@@ -213,71 +231,70 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   radii per corner; a null side is no edge of the item, e.g. text below a picture). Never a
   fixed `MaterialTheme.shapes` there.
 - Reuse components from `core:design` (`SegmentedListScreen`, `segmentedGroup`,
-  `SegmentedContainer`, `AppBarIconButton`, `InsetLazyColumn` + `insetItem` with max width
-  640.dp, `RoundedTextField`, `ConnectedButtonGroup`, `NavigateBackButton`, `HapticTooltipBox`,
+  `SegmentedContainer`, `AppBarIconButton`, `InsetLazyColumn` + `insetItem` with max width 640.dp,
+  `RoundedTextField`, `ConnectedButtonGroup`, `NavigateBackButton`, `HapticTooltipBox`,
   `TextDialog`, `FormattedText`, `FloatingToolbarWithFab` + `FloatingToolbarIconButton` for the
   floatingToolbar slot of `SegmentedListScreen`, or `FloatingToolbarWithFabMenu` whose FAB opens
-  Material's FAB menu (`ToggleFloatingActionButton`, the items in a popup above it, their end at
-  the FAB's end, `fabMenuPosition`; the popup stays composed so the items animate, focusable
-  only while open: back, Escape and a tap outside close it; Material's tertiary set,
-  `fabMenuColors`, whose closed FAB is the vibrant toolbar's). Either lies in that slot with its
-  bar 16 dp above the bottom (and the last
-  item 16 dp above the bar: Material lays a toolbar with FAB out 80 dp high and centers the 64 dp
-  bar in it, so the layout lies 8 dp lower; it hides
-  while scrolling down only in windows of compact height below 480 dp, a phone in landscape,
-  `hidesToolbarOnScroll`; snackbars never cover it: they lie 16 dp above it (a snackbar brings 12 dp margin; a pane's toolbar lies the
-  margin higher, `snackbarSpace`) and follow it while it
-  slides out and back in, `snackbarLift`; `ScreenSnackbar` spans one of two panes up to that margin, elsewhere it has
-  Material's limit of 624 dp, which Material's own composable always applies (`snackbarMaxWidth`); `secondContent` adds a second list beside the first
-  from 840 dp width, `showsSecondColumn`, laid out like list and details: each on its own pane
-  surface, Material's `VerticalDragHandle` in the 24 dp between them, `SplitColumns` with the
-  anchors and key, screen reader and haptic behaviour of the list-detail panes; a vertical fold
-  of book posture fixes the split, one column per half without the handle, a horizontal one of
-  tabletop posture puts the second list on the upper half and the first on the lower one,
-  `SplitRows`; `WindowFold`, `currentWindowFold`, `hingeSplit`), `SegmentedSwitchItem`,
-  `SupportingLines` for every multi-line supporting content in lazy lists (Material sizes items
-  by the slot's baselines, a reused column kept those of its former line count, so items stayed
-  too high), `SupportingBulletList` for a text with a bulleted list in that slot (wrapping
-  lines; `FormattedText`'s lists bring paragraph spacing a list item does not want), `SearchableDropdownField` for every choice of objects, a combobox like Grocy's pickers: the
-  text is the value (a text naming an option chooses it, an empty one chooses nothing, other
-  text shows "Choose an entry from the list" once no suggestion is open, except in product pickers
-  (`submitsTextOnLeave`), which ask what it means, and is reported through
-  `onUnmatchedChange`, so forms refuse to save); the menu only suggests (fuzzy, no check marks,
-  optional fields offer "None"), typed text survives rotating, folding and new window sizes
-  (`DropdownTextState`, saved with the text), opens through its arrow or while typing and closes on a choice
-  or once the text names an option completely;
-  a tap on the field or its trailing action (scan) only focuses, the arrow never does (choosing
-  needs no keyboard); its menu is one expressive menu group in a `DropdownMenuPopup`, not
-  `ExposedDropdownMenu`, whose old menu padding sits outside the scrolling and cuts the items
-  off, and no `ExposedDropdownMenuBox` either: it focuses the field whenever its menu opens), units of text fields go in the
-  `suffix` slot of `RoundedTextField`. `SegmentedSwitchItem` is Material's checkable segmented item: while on it takes the selected
-  shape and color (`secondaryContainer`) of the segmented defaults. Clicks trigger `haptic.confirm()`. `HapticTooltipBox`
-  puts its modifier on an outer `Box`, because Material's `TooltipBox` loses parent data such as `align`.
-  Tooltips show on long press, mouse hover and keyboard focus, never after a plain tap or click:
-  Compose on the web focuses a clicked button, so `TooltipPressTracker` tells a pointer focus
-  (`TooltipTrigger.PointerFocus`) from keyboard focus and long press. Focus counts as keyboard
-  focus only while the keyboard is in use (`rememberKeyboardInput`: Android's input mode, on the
-  web the last of `keydown` and `pointerdown`), because a screen opened by a click focuses its
-  first button (the back button) by itself.
-- Grocy's question marks (`data-toggle="tooltip"` next to a label, the `hint` of its number,
-  date and object pickers) are `HelpButton`s (`core:design`): an icon button (`ic_rounded_help`,
+  Material's FAB menu (`ToggleFloatingActionButton`, the items in a popup above it, their end at the
+  FAB's end, `fabMenuPosition`; the popup stays composed so the items animate, focusable only while
+  open: back, Escape and a tap outside close it; Material's tertiary set, `fabMenuColors`, whose
+  closed FAB is the vibrant toolbar's). Either lies in that slot with its bar 16 dp above the bottom
+  (and the last item 16 dp above the bar: Material lays a toolbar with FAB out 80 dp high and
+  centers the 64 dp bar in it, so the layout lies 8 dp lower; it hides while scrolling down only in
+  windows of compact height below 480 dp, a phone in landscape, `hidesToolbarOnScroll`; snackbars
+  never cover it: they lie 16 dp above it (a snackbar brings 12 dp margin; a pane's toolbar lies the
+  margin higher, `snackbarSpace`) and follow it while it slides out and back in, `snackbarLift`;
+  `ScreenSnackbar` spans one of two panes up to that margin, elsewhere it has Material's limit of
+  624 dp, which Material's own composable always applies (`snackbarMaxWidth`); `secondContent` adds
+  a second list beside the first from 840 dp width, `showsSecondColumn`, laid out like list and
+  details: each on its own pane surface, Material's `VerticalDragHandle` in the 24 dp between them,
+  `SplitColumns` with the anchors and key, screen reader and haptic behaviour of the list-detail
+  panes; a vertical fold of book posture fixes the split, one column per half without the handle, a
+  horizontal one of tabletop posture puts the second list on the upper half and the first on the
+  lower one, `SplitRows`; `WindowFold`, `currentWindowFold`, `hingeSplit`), `SegmentedSwitchItem`,
+  `SupportingLines` for every multi-line supporting content in lazy lists (Material sizes items by
+  the slot's baselines, a reused column kept those of its former line count, so items stayed too
+  high), `SupportingBulletList` for a text with a bulleted list in that slot (wrapping lines;
+  `FormattedText`'s lists bring paragraph spacing a list item does not want),
+  `SearchableDropdownField` for every choice of objects, a combobox like Grocy's pickers: the text
+  is the value (a text naming an option chooses it, an empty one chooses nothing, other text shows
+  "Choose an entry from the list" once no suggestion is open, except in product pickers
+  (`submitsTextOnLeave`), which ask what it means, and is reported through `onUnmatchedChange`, so
+  forms refuse to save); the menu only suggests (fuzzy, no check marks, optional fields offer
+  "None"), typed text survives rotating, folding and new window sizes (`DropdownTextState`, saved
+  with the text), opens through its arrow or while typing and closes on a choice or once the text
+  names an option completely; a tap on the field or its trailing action (scan) only focuses, the
+  arrow never does (choosing needs no keyboard); its menu is one expressive menu group in a
+  `DropdownMenuPopup`, not `ExposedDropdownMenu`, whose old menu padding sits outside the scrolling
+  and cuts the items off, and no `ExposedDropdownMenuBox` either: it focuses the field whenever its
+  menu opens), units of text fields go in the `suffix` slot of `RoundedTextField`.
+  `SegmentedSwitchItem` is Material's checkable segmented item: while on it takes the selected shape
+  and color (`secondaryContainer`) of the segmented defaults. Clicks trigger `haptic.confirm()`.
+  `HapticTooltipBox` puts its modifier on an outer `Box`, because Material's `TooltipBox` loses
+  parent data such as `align`. Tooltips show on long press, mouse hover and keyboard focus, never
+  after a plain tap or click: Compose on the web focuses a clicked button, so `TooltipPressTracker`
+  tells a pointer focus (`TooltipTrigger.PointerFocus`) from keyboard focus and long press. Focus
+  counts as keyboard focus only while the keyboard is in use (`rememberKeyboardInput`: Android's
+  input mode, on the web the last of `keydown` and `pointerdown`), because a screen opened by a
+  click focuses its first button (the back button) by itself.
+- Grocy's question marks (`data-toggle="tooltip"` next to a label, the `hint` of its number, date
+  and object pickers) are `HelpButton`s (`core:design`): an icon button (`ic_rounded_help`,
   `onSurfaceVariant`) with Material's `RichTooltip` (the field's label as title), a container
-  without caret like Material 3 Expressive's rich tooltips, at least 16.dp from the window's
-  sides (`HelpTooltipPosition`; Material's placement let it touch them). Items take them as
-  `help`: `TextItem`, `DateTextItem`, `DropdownItem` (`SearchableDropdownField`), `ChoiceItem`,
+  without caret like Material 3 Expressive's rich tooltips, at least 16.dp from the window's sides
+  (`HelpTooltipPosition`; Material's placement let it touch them). Items take them as `help`:
+  `TextItem`, `DateTextItem`, `DropdownItem` (`SearchableDropdownField`), `ChoiceItem`,
   `SegmentedSwitchItem` and the number picker of Grocy's settings. Where it sits: in fields the
   first of the actions at the end (nested action rows join its row), in switch items before the
   switch, in `ChoiceItem` at the end of the headline without making it higher (`lineHeight`); it
   costs no height anywhere. Its size: always a narrow small button, like the actions of fields
-  beside it (an extra small one looked odd beside them and on its own). A field that is
-  a button (dates) keeps its click away from the help (`fieldEndOf`), its calendar icon after it
-  opens the picker itself. A tap or click opens the tooltip until a tap beside it or on the
-  button again, mouse hover shows it while hovering (a click keeps it), keyboard focus shows it
-  while focused, Escape closes it (`HelpTooltipToggle`); screen readers hear it open, Material's
-  tooltip is a live region.
-  `help` is for Grocy's help texts and other explanations of what a field does; `hint` stays
-  for what the user must see without asking: what an entered value means (conversions, the
-  schedule), why a field is off, warnings, input formats while typing. The app's own settings
+  beside it (an extra small one looked odd beside them and on its own). A field that is a button
+  (dates) keeps its click away from the help (`fieldEndOf`), its calendar icon after it opens the
+  picker itself. A tap or click opens the tooltip until a tap beside it or on the button again,
+  mouse or stylus hover shows it while hovering (a click keeps it), keyboard focus shows it while
+  focused, Escape closes it (`HelpTooltipToggle`); screen readers hear it open, Material's tooltip
+  is a live region. `help` is for Grocy's help texts and other explanations of what a field does;
+  `hint` stays for what the user must see without asking: what an entered value means (conversions,
+  the schedule), why a field is off, warnings, input formats while typing. The app's own settings
   keep their descriptions as supporting text like Android's settings, Grocy's settings pages use
   help buttons like Grocy.
 
@@ -295,5 +312,6 @@ Only one snackbar shows at a time and the newest replaces it at once, as Materia
 own snackbars do. `SnackbarHostState.showSnackbar` would wait in line, so screens call
 `showNewestSnackbar` (`core:design`) and event loops use `collectLatest`, whose next event also ends
 the wait for an "Undo" result. What belongs together is one message, e.g. a booking with Grocy's
-warning about it (`BookingNote`) below its "Undo". `ScreenSnackbar` can be swiped away to either side
+warning about it (`BookingNote`) below its "Undo". `ScreenSnackbar` can be swiped away to either
+side
 (Material's `SwipeToDismissBox`), screen readers get the host's dismiss action.

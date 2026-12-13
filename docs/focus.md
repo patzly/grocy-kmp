@@ -174,6 +174,12 @@ a window in Chrome).
   themselves.
 - Secrets use `RoundedSecureTextField` with `ContentType.Password` for password managers; a
   new password `PasswordItem` with `ContentType.NewPassword`, so they offer to generate one.
+- Writing with a stylus (Android 14+) works in every Compose text field without code of ours.
+  To keep it: input always goes through `RoundedTextField`/`RoundedSecureTextField`;
+  `readOnly` only for fields that are buttons (dates, dropdowns); `KeyboardType.Password` and the
+  secure field only for secrets, which the system leaves out of handwriting on purpose. An area
+  that looks like a field and opens a real one (a search bar) gets
+  `Modifier.handwritingDetector`, the field it opens `Modifier.handwritingHandler()`.
 
 ## Checklist for a new screen or dialog
 
@@ -185,4 +191,5 @@ a window in Chrome).
 4. Can its first field be scanned? `ScannerFieldState`.
 5. Does a chosen value have an obvious next field? Move the focus there.
 6. Do the errors reach `isError`?
-7. Test the logic that decides this (`ScannerFieldStateTest`, `keyboardEndField`).
+7. Can a stylus write into every field (see "Choosing the keyboard")?
+8. Test the logic that decides this (`ScannerFieldStateTest`, `keyboardEndField`).

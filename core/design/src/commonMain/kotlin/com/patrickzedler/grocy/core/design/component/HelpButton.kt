@@ -31,7 +31,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -43,15 +42,16 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupPositionProvider
+import com.patrickzedler.grocy.core.design.hovers
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.field_help
 import com.patrickzedler.grocy.core.resources.ic_rounded_help
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The question mark of Grocy's forms: an icon button whose rich tooltip explains a field, with
@@ -121,7 +121,7 @@ fun HelpButton(
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent()
-                        if (event.changes.firstOrNull()?.type != PointerType.Mouse) continue
+                        if (event.changes.firstOrNull()?.type?.hovers() != true) continue
                         when (event.type) {
                             PointerEventType.Enter -> show()
                             PointerEventType.Exit -> if (toggle.onHoverExit()) state.dismiss()

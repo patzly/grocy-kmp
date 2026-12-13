@@ -38,6 +38,13 @@ actual fun Modifier.fileDragSource(bytes: ByteArray?, fileName: String): Modifie
     }
 }
 
+actual fun Modifier.textDragSource(text: String): Modifier = dragAndDropSource { _ ->
+    DragAndDropTransferData(
+        clipData = ClipData.newPlainText(text, text),
+        flags = View.DRAG_FLAG_GLOBAL,
+    )
+}
+
 /** Keeps only the latest dragged file, so the cache does not fill up with old ones. */
 private fun sharedUri(context: Context, bytes: ByteArray, fileName: String): Uri? = try {
     val directory = File(context.cacheDir, SHARED_DIRECTORY)

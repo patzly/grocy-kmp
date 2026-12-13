@@ -86,6 +86,16 @@ internal data class ShoppingListRow(
     val purchase: ShoppingListPurchase?,
 )
 
+/**
+ * The row as text for dragging it into another app or a field: amount with unit, product and
+ * note, like "1.5 Packs Milk – Low fat"; an item without product is its amount and note.
+ */
+internal val ShoppingListRow.dragText: String
+    get() = buildString {
+        append(listOf(amount, title).filter { it.isNotBlank() }.joinToString(" "))
+        note?.takeIf { it.isNotBlank() }?.let { append(" – ").append(it) }
+    }
+
 @Immutable
 internal data class ShoppingListGroup(
     val title: ShoppingListGroupTitle?,

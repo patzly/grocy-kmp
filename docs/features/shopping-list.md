@@ -19,7 +19,9 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
 - Rows: a checkbox checks off (in `LeadingTrailingContentWrapper`, so it keeps its distance from the
   top edge of items aligned to the top; done items struck through), a tap opens the item form, swipe
   towards the end checks off, towards the start "Add this item to stock"; the menu has Product
-  overview, done/edit, add to stock and delete (no question, like Grocy). The amount chip is blue
+  overview, done/edit, add to stock and delete (no question, like Grocy). A long press by touch or
+  stylus drags the row as text ("1.5 Packs Milk – Low fat", `dragText`) into another app or a
+  field (Android). The amount chip is blue
   below the min. stock amount. Chips: the list ("Name (count)", with several lists), status with
   counts, the sort (`SortChip`: the name or a shown column, the userfield columns included, like a
   click on Grocy's column headers; within the groups, rows without a value last in both directions,

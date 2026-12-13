@@ -181,6 +181,15 @@ class ShoppingListListTest {
     }
 
     @Test
+    fun aDraggedItemIsItsAmountProductAndNote() {
+        val rows = build().rows().associateBy { it.id }
+
+        assertEquals("1.5 Packs Milk – Low fat", rows.getValue(5).dragText)
+        assertEquals("1 Piece bread", rows.getValue(7).dragText)
+        assertEquals("2 Batteries", rows.getValue(6).dragText)
+    }
+
+    @Test
     fun roundingUpOnlyChangesWhatIsShown() {
         val rows = build(settings = UserSettings(shoppingListRoundUp = true)).rows()
             .associateBy { it.id }
