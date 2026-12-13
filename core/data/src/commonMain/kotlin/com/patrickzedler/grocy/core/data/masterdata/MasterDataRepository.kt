@@ -830,6 +830,19 @@ class MasterDataRepository(
         dao.thumbnail(fileName) ?: throw e
     }
 
+    /**
+     * Uploads the file of a file or picture userfield under the new [fileName], online only;
+     * see `encodeUserfieldFile` for the value that refers to it.
+     */
+    suspend fun uploadUserfile(fileName: String, bytes: ByteArray) {
+        api.uploadUserfile(requireConnection(), fileName, bytes)
+    }
+
+    /** Removes a userfield's file nothing refers to anymore; a failure leaves it on the server. */
+    suspend fun deleteUserfile(fileName: String) {
+        runCatchingApi { api.deleteUserfile(requireConnection(), fileName) }
+    }
+
     /** The picture [fileName] of a product, scaled by the server to [maxWidth] pixels. */
     suspend fun productPicture(fileName: String, maxWidth: Int): ByteArray =
         api.productPicture(requireConnection(), fileName, maxWidth)
@@ -971,7 +984,7 @@ sealed interface PictureChange {
 }
 
 /** File name without spaces and characters other than ASCII, as Grocy's web frontend does it. */
-internal fun cleanFileName(name: String): String = name.lowercase()
+fun cleanFileName(name: String): String = name.lowercase()
     .replace("ä", "ae")
     .replace("ö", "oe")
     .replace("ü", "ue")

@@ -184,9 +184,13 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
         val values = id?.let { userfieldValues(it) }
         val userfields = userfieldEntity?.let { repository.userfields(it).first() }.orEmpty()
             .map { field ->
-                UserfieldInput(field, if (values != null) values[field.name] else {
-                    defaultUserfieldValue(field)
-                })
+                UserfieldInput(
+                    userfield = field,
+                    initial = if (values != null) values[field.name] else {
+                        defaultUserfieldValue(field)
+                    },
+                    filesEditable = true,
+                )
             }
         savedValues = form.values()
         savedUserfields = userfields.associate { it.userfield.name to it.value }
@@ -214,7 +218,9 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
         viewModelScope.launch {
             val event = try {
                 val wasNew = isNew
-                val id = save(objectId, ready.form, changedUserfields)
+                val id = ready.userfields.savingFiles(repository) {
+                    save(objectId, ready.form, changedUserfields)
+                }
                 objectId = id
                 savedValues = ready.form.values()
                 savedUserfields = ready.userfields.associate { it.userfield.name to it.value }

@@ -13,6 +13,7 @@ import com.patrickzedler.grocy.core.forms.UserfieldError
 import com.patrickzedler.grocy.core.forms.UserfieldInput
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
+import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.userfieldInputs
 import com.patrickzedler.grocy.core.forms.validationErrors
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
@@ -226,7 +227,7 @@ internal class ConversionsViewModel(
                     .filter { it.active || it.id in chosen }
                     .sortedBy { it.name.lowercase() },
                 decimals = decimals,
-                userfields = userfieldInputs(fields, original?.userfields),
+                userfields = userfieldInputs(fields, original?.userfields, filesEditable = true),
             )
         }
     }
@@ -255,7 +256,12 @@ internal class ConversionsViewModel(
         form.error = null
         viewModelScope.launch {
             val error = changeErrorOf {
-                repository.saveQuantityUnitConversion(conversion, form.userfields.changedValues())
+                form.userfields.savingFiles(repository) {
+                    repository.saveQuantityUnitConversion(
+                        conversion,
+                        form.userfields.changedValues(),
+                    )
+                }
             }
             form.isSaving = false
             if (error == null) {

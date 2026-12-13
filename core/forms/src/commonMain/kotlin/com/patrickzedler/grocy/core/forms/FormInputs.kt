@@ -66,13 +66,18 @@ fun List<UserfieldInput>.changedValues(): Map<String, String?> =
 
 /**
  * Inputs of the [fields] of an object: its stored [values], or the fields' defaults for a new
- * object without them.
+ * object without them. [filesEditable] where the form saves online through [savingFiles].
  */
 fun userfieldInputs(
     fields: List<Userfield>,
     values: Map<String, String?>?,
+    filesEditable: Boolean = false,
 ): List<UserfieldInput> = fields.map { field ->
-    UserfieldInput(field, if (values != null) values[field.name] else defaultUserfieldValue(field))
+    UserfieldInput(
+        userfield = field,
+        initial = if (values != null) values[field.name] else defaultUserfieldValue(field),
+        filesEditable = filesEditable,
+    )
 }
 
 /**

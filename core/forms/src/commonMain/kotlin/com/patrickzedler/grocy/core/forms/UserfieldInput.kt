@@ -8,9 +8,16 @@ import androidx.compose.runtime.setValue
 import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 
-/** Input of one userfield; [value] is what Grocy stores for it. */
+/**
+ * Input of one userfield; [value] is what Grocy stores for it. Files and pictures are chosen
+ * where [filesEditable] (forms that save online, through [savingFiles]), else shown only.
+ */
 @Stable
-class UserfieldInput(val userfield: Userfield, private val initial: String?) {
+class UserfieldInput(
+    val userfield: Userfield,
+    private val initial: String?,
+    val filesEditable: Boolean = false,
+) {
     val text = TextFieldState(
         if (userfield.type == UserfieldType.LINK_WITH_TITLE) "" else initial.orEmpty(),
     )
@@ -23,6 +30,27 @@ class UserfieldInput(val userfield: Userfield, private val initial: String?) {
     /** True while the text of a preset list names none of its options. */
     var isUnmatched by mutableStateOf(false)
 
+    /** The value of a file or picture as it is on the server, until a save changes it. */
+    var savedValue by mutableStateOf(initial)
+        private set
+
+    /** The file or picture chosen or deleted since, null to keep [savedValue]. */
+    var fileChange by mutableStateOf<UserfieldFileChange?>(null)
+
+    /** The file or picture that is shown: the chosen one, none once deleted, else the saved. */
+    val file: UserfieldFile?
+        get() = when (val change = fileChange) {
+            is UserfieldFileChange.Replace -> change.file
+            UserfieldFileChange.Delete -> null
+            null -> decodeUserfieldFile(savedValue)
+        }
+
+    /** After [savingFiles] saved the change: it is what the server has now. */
+    internal fun fileSaved() {
+        savedValue = value
+        fileChange = null
+    }
+
     val value: String?
         get() = when (userfield.type) {
             UserfieldType.CHECKBOX -> if (checked) "1" else "0"
@@ -34,12 +62,20 @@ class UserfieldInput(val userfield: Userfield, private val initial: String?) {
             UserfieldType.NUMBER_CURRENCY ->
                 text.text.toString().takeIf { it.isNotBlank() }
                     ?.let { normalizeUserfieldNumber(userfield.type, it) }
-            UserfieldType.FILE, UserfieldType.IMAGE -> initial
+            UserfieldType.FILE, UserfieldType.IMAGE -> when (val change = fileChange) {
+                is UserfieldFileChange.Replace -> encodeUserfieldFile(change.file)
+                UserfieldFileChange.Delete -> ""
+                null -> savedValue
+            }
             else -> text.text.toString()
         }
 
     /** Only touched values are sent, like Grocy sends only changed userfields. */
     val isChanged: Boolean
-        get() = userfield.type.isEditable && !sameUserfieldValue(value, initial) &&
-            !(userfield.type == UserfieldType.CHECKBOX && initial == null && !checked)
+        get() = if (userfield.type.isEditable) {
+            !sameUserfieldValue(value, initial) &&
+                !(userfield.type == UserfieldType.CHECKBOX && initial == null && !checked)
+        } else {
+            fileChange != null
+        }
 }

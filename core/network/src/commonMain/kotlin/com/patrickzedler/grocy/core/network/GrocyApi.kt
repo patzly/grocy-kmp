@@ -1616,6 +1616,27 @@ class GrocyApi(
         )
     }
 
+    /**
+     * Uploads the file of a file or picture userfield; Grocy never overwrites a file, so
+     * [fileName] must be new.
+     */
+    suspend fun uploadUserfile(connection: ServerConnection, fileName: String, bytes: ByteArray) {
+        execute(
+            connection,
+            HttpMethod.Put,
+            listOf("files", USER_FILES, Base64.encode(fileName.encodeToByteArray())),
+            body = ByteArrayContent(bytes, ContentType.Application.OctetStream),
+        )
+    }
+
+    suspend fun deleteUserfile(connection: ServerConnection, fileName: String) {
+        execute(
+            connection,
+            HttpMethod.Delete,
+            listOf("files", USER_FILES, Base64.encode(fileName.encodeToByteArray())),
+        )
+    }
+
     private suspend inline fun <reified T> get(
         connection: ServerConnection,
         vararg path: String,

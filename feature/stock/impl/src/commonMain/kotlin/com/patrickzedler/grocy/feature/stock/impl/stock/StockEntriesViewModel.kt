@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.forms.UserfieldError
 import com.patrickzedler.grocy.core.forms.UserfieldInput
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
+import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.userfieldInputs
 import com.patrickzedler.grocy.core.forms.validationErrors
 import com.patrickzedler.grocy.core.model.masterdata.Location
@@ -274,7 +275,7 @@ internal class StockEntriesViewModel(
                 config = config,
                 decimals = decimals,
                 priceDecimals = priceDecimals,
-                userfields = userfieldInputs(fields, entry.userfields),
+                userfields = userfieldInputs(fields, entry.userfields, filesEditable = true),
             )
         }
     }
@@ -300,7 +301,9 @@ internal class StockEntriesViewModel(
         viewModelScope.launch {
             var booking: Int? = null
             val error = changeErrorOf {
-                booking = stock.edit(entry, form.userfields.changedValues())
+                booking = form.userfields.savingFiles(masterData) {
+                    stock.edit(entry, form.userfields.changedValues())
+                }
                 if (form.reprintLabel && form.canPrintLabel) {
                     stock.printStockEntryLabel(entry.id)
                 }

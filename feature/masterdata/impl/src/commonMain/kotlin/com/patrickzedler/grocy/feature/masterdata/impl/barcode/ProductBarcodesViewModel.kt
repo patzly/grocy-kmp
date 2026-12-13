@@ -19,6 +19,7 @@ import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
 import com.patrickzedler.grocy.core.forms.fieldState
 import com.patrickzedler.grocy.core.forms.productAmountUnits
+import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.userfieldInputs
 import com.patrickzedler.grocy.core.forms.validationErrors
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -209,7 +210,7 @@ internal class ProductBarcodesViewModel(
                 stores = stores,
                 showsStore = config.stockPriceTracking,
                 decimals = decimals,
-                userfields = userfieldInputs(fields, original?.userfields),
+                userfields = userfieldInputs(fields, original?.userfields, filesEditable = true),
                 scanner = scannerForms?.fieldState(ScannerForm.BARCODE, hasValue = original != null)
                     ?: ScannerFieldState(hasValue = original != null),
             )
@@ -237,7 +238,9 @@ internal class ProductBarcodesViewModel(
         form.error = null
         viewModelScope.launch {
             val error = changeErrorOf {
-                repository.saveProductBarcode(barcode, form.userfields.changedValues())
+                form.userfields.savingFiles(repository) {
+                    repository.saveProductBarcode(barcode, form.userfields.changedValues())
+                }
             }
             form.isSaving = false
             if (error == null) {

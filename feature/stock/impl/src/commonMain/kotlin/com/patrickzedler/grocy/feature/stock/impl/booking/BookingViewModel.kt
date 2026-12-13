@@ -18,6 +18,7 @@ import com.patrickzedler.grocy.core.forms.UnknownProductFlow
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
 import com.patrickzedler.grocy.core.forms.productAmountUnits
+import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.userfieldInputs
 import com.patrickzedler.grocy.core.forms.validationErrors
 import com.patrickzedler.grocy.core.model.masterdata.Location
@@ -218,7 +219,8 @@ internal class BookingViewModel(
         }
         viewModelScope.launch {
             val options = options.filterNotNull().first()
-            form.userfields = userfieldInputs(options.userfields, values = null)
+            form.userfields =
+                userfieldInputs(options.userfields, values = null, filesEditable = true)
             if (kind == BookingKind.CONSUME && options.config.recipes) loadRecipes()
             preset.productId?.let { id ->
                 options.products.firstOrNull { it.id == id }?.let { product ->
@@ -704,11 +706,13 @@ internal class BookingViewModel(
             val error = changeErrorOf {
                 result = when {
                     open -> stock.open(product.id, openBooking(amount))
-                    kind == BookingKind.PURCHASE -> stock.purchase(
-                        product.id,
-                        purchaseBooking(options, amount, displayAmount),
-                        form.userfields.changedValues(),
-                    )
+                    kind == BookingKind.PURCHASE -> form.userfields.savingFiles(masterData) {
+                        stock.purchase(
+                            product.id,
+                            purchaseBooking(options, amount, displayAmount),
+                            form.userfields.changedValues(),
+                        )
+                    }
                     kind == BookingKind.CONSUME -> stock.consume(product.id, consumeBooking(amount))
                     kind == BookingKind.TRANSFER ->
                         stock.transfer(product.id, transferBooking(amount))
@@ -872,7 +876,11 @@ internal class BookingViewModel(
                 form.storeId = null
                 form.labelType = 0
                 if (kind == BookingKind.PURCHASE) form.locationId = null
-                form.userfields = userfieldInputs(options?.userfields.orEmpty(), values = null)
+                form.userfields = userfieldInputs(
+                    options?.userfields.orEmpty(),
+                    values = null,
+                    filesEditable = true,
+                )
             }
             BookingKind.CONSUME -> form.recipeId = null
             BookingKind.TRANSFER -> form.toLocationId = null

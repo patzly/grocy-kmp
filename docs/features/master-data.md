@@ -29,18 +29,21 @@ Master data (`feature:masterdata`), built after Grocy's web frontend:
   for the keyboard (`Modifier.paneFocus` in `SegmentedListScreen`, `PaneFocus` of the two pane
   scene): F6 or Shift+F6 moves the focus into the other pane, and coming back into a pane focuses
   what had the focus there last (`focusRestorer`). Both panes start half and half with Material's
-  `VerticalDragHandle` between them (`PaneAnchors` 1/2, 1/3, 2/3: drag, the screen reader's action
-  or the arrow keys, a tick per snap; `PaneBackgroundScene` measures the scene at least 48.dp wide,
-  Material's scaffold throws when it clamps the handle into a window narrower than its margins, e.g.
-  the one pixel window of headless browsers' screenshots). In book posture (a half opened foldable
-  whose vertical fold divides the window, `currentWindowFold`) the scene shows two panes from the
-  medium width on (`calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth`) and one on each half
-  of the fold, without the handle (`PaneSetup.splitsAtHinge`): Material lays panes beside the hinge
-  only while the pane expansion is unspecified, so that scene gets an expansion state of its own
-  that is never dragged; opened flat the anchors and the handle return. The scene never moves the
-  focus into its destination pane (`withoutAutoFocus`): browsers let items take the focus without
-  keyboard, so after a reload the first item of the list showed the focus state layer (grey) until
-  the first click. Both panes are `SegmentedListScreen(pane = ScreenPane.List / Detail)`: on a
+  `VerticalDragHandle` between them (`PaneAnchors` 1/2, 1/3, 2/3 and the edges 0 and 1, which fold
+  the list or the details away until the handle brings them back: drag, the screen reader's action
+  or the arrow keys, a tick per snap; the chosen width is kept for every list-detail scene and the
+  next start, `PaneLayoutRepository` read at app start into `PaneLayout` of `GrocyNavDisplay`;
+  `PaneBackgroundScene` measures the scene at least 48.dp wide, Material's scaffold throws when it
+  clamps the handle into a window narrower than its margins, e.g. the one pixel window of headless
+  browsers' screenshots). In book posture (a half opened foldable whose vertical fold divides the
+  window, `currentWindowFold`) the scene shows two panes from the medium width on
+  (`calculatePaneScaffoldDirectiveWithTwoPanesOnMediumWidth`) and one on each half of the fold,
+  without the handle (`PaneSetup.splitsAtHinge`): Material lays panes beside the hinge only while
+  the pane expansion is unspecified, so that scene gets an expansion state of its own that is never
+  dragged; opened flat the anchors and the handle return. The scene never moves the focus into its
+  destination pane (`withoutAutoFocus`): browsers let items take the focus without keyboard, so
+  after a reload the first item of the list showed the focus state layer (grey) until the first
+  click. Both panes are `SegmentedListScreen(pane = ScreenPane.List / Detail)`: on a
   `surfaceContainerHighest` background like the scrolled app bars (`PaneBackgroundDecorator`, a
   `SceneDecoratorStrategy` of `GrocyNavDisplay` for two-pane scenes of lists, so it also fills the
   space between the panes) with 16.dp margin at the screen's start, end and bottom edges, each with
@@ -218,7 +221,11 @@ scene, not the window (`PaneBackgroundScene` provides it).
   unchanged description keeps its HTML), `newProductValues` (presets), `linkedQuantityUnit`
   (the other units follow the stock unit). Saving is online only: an edited product closes the
   form like "Save & return", a created one turns the form into its edit form. Userfields are
-  edited by type (`UserfieldInput`, only changed ones are sent; files and images read only),
+  edited by type (`UserfieldInput`, only changed ones are sent; files and images in every form
+  that saves online: chosen with the file or photo picker or dropped onto the item, stored in
+  Grocy's `userfiles` under a random name with the value `btoa(stored)_btoa(name)` like Grocy's
+  frontend, `savingFiles` uploads them before the save and deletes the replaced file after it,
+  so no value refers to a missing file; forms queued offline keep them read only),
   the picture through `PictureDialog` (`core:forms`, shared with the recipe form;
   `rememberImagePicker` of `core:ui`, which turns the picture upright after its EXIF
   orientation, scales it to at most 2048 pixels and encodes it again as JPEG, PNG when

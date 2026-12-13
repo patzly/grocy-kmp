@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.forms.UserfieldError
 import com.patrickzedler.grocy.core.forms.UserfieldInput
 import com.patrickzedler.grocy.core.forms.defaultUserfieldValue
 import com.patrickzedler.grocy.core.forms.ignoringServerErrors
+import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.validateUserfield
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
@@ -229,7 +230,7 @@ internal class ProductViewModel(
             } else {
                 defaultUserfieldValue(field)
             }
-            UserfieldInput(field, value)
+            UserfieldInput(field, value, filesEditable = true)
         }
         savedValues = values
         savedUserfields = userfields.associate { it.userfield.name to it.value }
@@ -346,7 +347,9 @@ internal class ProductViewModel(
         viewModelScope.launch {
             val event = try {
                 val wasNew = isNew
-                val id = repository.saveProduct(product, changedUserfields, pictureChange)
+                val id = state.userfields.savingFiles(repository) {
+                    repository.saveProduct(product, changedUserfields, pictureChange)
+                }
                 val saved = repository.product(id).first()
                 if (wasNew && saved != null) {
                     productId = id

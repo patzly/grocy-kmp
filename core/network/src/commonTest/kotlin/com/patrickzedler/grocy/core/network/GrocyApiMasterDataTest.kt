@@ -337,6 +337,23 @@ class GrocyApiMasterDataTest {
     }
 
     @Test
+    fun filesOfUserfieldsGoIntoGrocysUserfiles() = runTest {
+        val api = api { json("", HttpStatusCode.NoContent) }
+
+        api.uploadUserfile(CONNECTION, "x7.pdf", byteArrayOf(4))
+        api.deleteUserfile(CONNECTION, "x6.pdf")
+
+        assertEquals(
+            listOf(HttpMethod.Put, HttpMethod.Delete),
+            requests.map { it.method },
+        )
+        assertEquals(
+            listOf("/api/files/userfiles/eDcucGRm", "/api/files/userfiles/eDYucGRm"),
+            requests.map { it.url.encodedPath },
+        )
+    }
+
+    @Test
     fun stockFallsBackToTheOwnAmount() = runTest {
         val api = api { json("""[{"product_id":"5","amount":"2"}]""") }
 

@@ -33,7 +33,7 @@ fun validateUserfield(field: Userfield, value: String?): UserfieldError? {
     }
 }
 
-/** Files and images are uploaded in Grocy's web frontend, the app shows them read only. */
+/** Files and images are no text, their inputs choose files ([UserfieldInput.fileChange]). */
 val UserfieldType.isEditable: Boolean
     get() = this != UserfieldType.FILE && this != UserfieldType.IMAGE
 
