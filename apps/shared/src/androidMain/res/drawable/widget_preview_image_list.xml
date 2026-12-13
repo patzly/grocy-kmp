@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The calendar list in the widget picker of Android 7 to 11. Written by a script from the preview layout's
+     structure, bars instead of text, so no language needs its own image -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp"
+    android:height="180dp"
+    android:viewportWidth="110"
+    android:viewportHeight="180">
+  <path
+      android:fillColor="@color/widget_preview_background"
+      android:pathData="M24,0h62a24,24 0,0 1,24,24v132a24,24 0,0 1,-24,24h-62a24,24 0,0 1,-24,-24v-132a24,24 0,0 1,24,-24z" />
+  <group
+      android:scaleX="0.02500"
+      android:scaleY="0.02500"
+      android:translateX="12"
+      android:translateY="16">
+    <group android:translateY="960">
+    <path
+        android:fillColor="@color/widget_preview_text_variant"
+        android:pathData="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z" />
+    </group>
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_primary"
+      android:pathData="M64,10h20a18,18 0,0 1,18,18v0a18,18 0,0 1,-18,18h-20a18,18 0,0 1,-18,-18v0a18,18 0,0 1,18,-18z" />
+  <group
+      android:scaleX="0.02500"
+      android:scaleY="0.02500"
+      android:translateX="62"
+      android:translateY="16">
+    <path
+        android:fillColor="@color/widget_preview_on_primary"
+        android:pathData="M440,520H240q-17,0,-28.5,-11.5T200,480q0,-17,11.5,-28.5T240,440h200v-200q0,-17,11.5,-28.5T480,200q17,0,28.5,11.5T520,240v200h200q17,0,28.5,11.5T760,480q0,17,-11.5,28.5T720,520H520v200q0,17,-11.5,28.5T480,760q-17,0,-28.5,-11.5T440,720v-200Z" />
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_event_3"
+      android:pathData="M27,56h56a15,15 0,0 1,15,15v0a15,15 0,0 1,-15,15h-56a15,15 0,0 1,-15,-15v-0a15,15 0,0 1,15,-15z" />
+  <group
+      android:scaleX="0.01875"
+      android:scaleY="0.01875"
+      android:translateX="22"
+      android:translateY="62">
+    <path
+        android:fillColor="@color/widget_preview_on_event_3"
+        android:pathData="M200,920q-33,0,-56.5,-23.5T120,840v-200q0,-83,58.5,-141.5T320,440h40v-320q0,-33,23.5,-56.5T440,40h80q33,0,56.5,23.5T600,120v320h40q83,0,141.5,58.5T840,640v200q0,33,-23.5,56.5T760,920H200Zm0,-80h80v-120q0,-17,11.5,-28.5T320,680q17,0,28.5,11.5T360,720v120h80v-120q0,-17,11.5,-28.5T480,680q17,0,28.5,11.5T520,720v120h80v-120q0,-17,11.5,-28.5T640,680q17,0,28.5,11.5T680,720v120h80v-200q0,-50,-35,-85t-85,-35H320q-50,0,-85,35t-35,85v200Zm320,-400v-320h-80v320h80Zm0,0h-80h80Z" />
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_on_event_3"
+      android:fillAlpha="0.72"
+      android:pathData="M52,67h12a4,4 0,0 1,4,4v0a4,4 0,0 1,-4,4h-12a4,4 0,0 1,-4,-4v0a4,4 0,0 1,4,-4z" />
+  <path
+      android:fillColor="@color/widget_preview_event_1"
+      android:pathData="M27,90h56a15,15 0,0 1,15,15v0a15,15 0,0 1,-15,15h-56a15,15 0,0 1,-15,-15v-0a15,15 0,0 1,15,-15z" />
+  <group
+      android:scaleX="0.01875"
+      android:scaleY="0.01875"
+      android:translateX="22"
+      android:translateY="96">
+    <group android:translateY="960">
+    <path
+        android:fillColor="@color/widget_preview_on_event_1"
+        android:pathData="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z" />
+    </group>
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_on_event_1"
+      android:fillAlpha="0.72"
+      android:pathData="M52,101h16a4,4 0,0 1,4,4v0a4,4 0,0 1,-4,4h-16a4,4 0,0 1,-4,-4v0a4,4 0,0 1,4,-4z" />
+  <path
+      android:fillColor="@color/widget_preview_event_2"
+      android:pathData="M27,124h56a15,15 0,0 1,15,15v0a15,15 0,0 1,-15,15h-56a15,15 0,0 1,-15,-15v-0a15,15 0,0 1,15,-15z" />
+  <group
+      android:scaleX="0.01875"
+      android:scaleY="0.01875"
+      android:translateX="22"
+      android:translateY="130">
+    <path
+        android:fillColor="@color/widget_preview_on_event_2"
+        android:pathData="M221,647l142,-142q12,-12,28,-11.5t28,12.5q11,12,11,28t-11,28L250,732q-12,12,-28,12t-28,-12l-86,-86q-11,-11,-11,-28t11,-28q11,-11,28,-11t28,11l57,57Zm0,-320l142,-142q12,-12,28,-11.5t28,12.5q11,12,11,28t-11,28L250,412q-12,12,-28,12t-28,-12l-86,-86q-11,-11,-11,-28t11,-28q11,-11,28,-11t28,11l57,57Zm339,353q-17,0,-28.5,-11.5T520,640q0,-17,11.5,-28.5T560,600h280q17,0,28.5,11.5T880,640q0,17,-11.5,28.5T840,680H560Zm0,-320q-17,0,-28.5,-11.5T520,320q0,-17,11.5,-28.5T560,280h280q17,0,28.5,11.5T880,320q0,17,-11.5,28.5T840,360H560Z" />
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_on_event_2"
+      android:fillAlpha="0.72"
+      android:pathData="M52,135h22a4,4 0,0 1,4,4v0a4,4 0,0 1,-4,4h-22a4,4 0,0 1,-4,-4v0a4,4 0,0 1,4,-4z" />
+</vector>

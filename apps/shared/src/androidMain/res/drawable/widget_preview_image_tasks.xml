@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The task list in the widget picker of Android 7 to 11. Written by a script from the preview layout's
+     structure, bars instead of text, so no language needs its own image -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+  <path
+      android:fillColor="@color/widget_preview_background"
+      android:pathData="M24,0h132a24,24 0,0 1,24,24v132a24,24 0,0 1,-24,24h-132a24,24 0,0 1,-24,-24v-132a24,24 0,0 1,24,-24z" />
+  <group
+      android:scaleX="0.02500"
+      android:scaleY="0.02500"
+      android:translateX="12"
+      android:translateY="16">
+    <path
+        android:fillColor="@color/widget_preview_text_variant"
+        android:pathData="M221,647l142,-142q12,-12,28,-11.5t28,12.5q11,12,11,28t-11,28L250,732q-12,12,-28,12t-28,-12l-86,-86q-11,-11,-11,-28t11,-28q11,-11,28,-11t28,11l57,57Zm0,-320l142,-142q12,-12,28,-11.5t28,12.5q11,12,11,28t-11,28L250,412q-12,12,-28,12t-28,-12l-86,-86q-11,-11,-11,-28t11,-28q11,-11,28,-11t28,11l57,57Zm339,353q-17,0,-28.5,-11.5T520,640q0,-17,11.5,-28.5T560,600h280q17,0,28.5,11.5T880,640q0,17,-11.5,28.5T840,680H560Zm0,-320q-17,0,-28.5,-11.5T520,320q0,-17,11.5,-28.5T560,280h280q17,0,28.5,11.5T880,320q0,17,-11.5,28.5T840,360H560Z" />
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_text"
+      android:fillAlpha="0.72"
+      android:pathData="M50,22h32.8a6,6 0,0 1,6,6v0a6,6 0,0 1,-6,6h-32.8a6,6 0,0 1,-6,-6v0a6,6 0,0 1,6,-6z" />
+  <path
+      android:fillColor="@color/widget_preview_primary"
+      android:pathData="M134,10h20a18,18 0,0 1,18,18v0a18,18 0,0 1,-18,18h-20a18,18 0,0 1,-18,-18v0a18,18 0,0 1,18,-18z" />
+  <group
+      android:scaleX="0.02500"
+      android:scaleY="0.02500"
+      android:translateX="132"
+      android:translateY="16">
+    <path
+        android:fillColor="@color/widget_preview_on_primary"
+        android:pathData="M440,520H240q-17,0,-28.5,-11.5T200,480q0,-17,11.5,-28.5T240,440h200v-200q0,-17,11.5,-28.5T480,200q17,0,28.5,11.5T520,240v200h200q17,0,28.5,11.5T760,480q0,17,-11.5,28.5T720,520H520v200q0,17,-11.5,28.5T480,760q-17,0,-28.5,-11.5T440,720v-200Z" />
+  </group>
+  <path
+      android:fillColor="@color/widget_preview_text"
+      android:fillAlpha="0.32"
+      android:pathData="M27,72h74.32a5,5 0,0 1,5,5v0a5,5 0,0 1,-5,5h-74.32a5,5 0,0 1,-5,-5v0a5,5 0,0 1,5,-5z" />
+  <path
+      android:fillColor="@color/widget_preview_text"
+      android:fillAlpha="0.32"
+      android:pathData="M27,114h55.28a5,5 0,0 1,5,5v0a5,5 0,0 1,-5,5h-55.28a5,5 0,0 1,-5,-5v0a5,5 0,0 1,5,-5z" />
+  <path
+      android:fillColor="@color/widget_preview_text"
+      android:fillAlpha="0.32"
+      android:pathData="M27,156h85.2a5,5 0,0 1,5,5v0a5,5 0,0 1,-5,5h-85.2a5,5 0,0 1,-5,-5v0a5,5 0,0 1,5,-5z" />
+</vector>

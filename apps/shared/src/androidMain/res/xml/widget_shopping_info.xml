@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Drawn by Glance; updatePeriodMillis is 0 because WidgetUpdates keeps it current. No maximum
      size: a bigger widget shows more of the list or month, never only empty space -->
+<!-- previewImage shows in the pickers of Android 7 to 11, previewLayout from 12 on -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
   android:configure="com.patrickzedler.grocy.apps.shared.widget.ShoppingListWidgetConfigureActivity"
   android:description="@string/widget_shopping_description"
@@ -9,6 +10,7 @@
   android:minHeight="180dp"
   android:minResizeWidth="110dp"
   android:minResizeHeight="40dp"
+  android:previewImage="@drawable/widget_preview_image_shopping"
   android:previewLayout="@layout/widget_preview_shopping"
   android:resizeMode="horizontal|vertical"
   android:targetCellWidth="3"

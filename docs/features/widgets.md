@@ -42,7 +42,10 @@ widgets, whose look the project owner chose, with Grocy's data and the app's col
   Grocy's colors, the names translated Android resources (`widget_sample_*`), in the app's colors
   and language. `WidgetUpdates` publishes them at start when the app's version, language or
   appearance changed since (the system limits how often). Android 12 to 14 show the layouts
-  `widget_preview_*` instead: the same with those names in the wallpaper's colors.
+  `widget_preview_*` instead: the same with those names in the wallpaper's colors. Android 7 to
+  11 show the vector drawables `widget_preview_image_*` (`previewImage`): the layouts' structure
+  in the app's colors, light or dark, with bars instead of text, so no language needs its own
+  image; a script wrote them from the layouts' sizes and icons.
 - Title row (`WidgetHeader`): the widget's icon always (tasks `widget_ic_checklist`, calendar
   `widget_ic_calendar_month`, shopping list `widget_ic_shopping_cart`), then the title where it
   has room, its icon buttons (48 dp touch targets) and Google's "+" (`headerLayoutOf`): narrower
