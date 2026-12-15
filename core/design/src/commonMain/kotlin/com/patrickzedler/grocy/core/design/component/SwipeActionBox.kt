@@ -66,8 +66,10 @@ class SwipeAction(
  * Swipes [content] sideways to run an action, like Gmail's list: a rounded primary surface
  * opens beside the item and uncovers the action's icon, which rests near the screen's edge
  * until the surface's middle reaches it and then stays in the middle. Passing the threshold
- * ticks. Unlike Gmail the item is not swiped away: letting it go beyond the threshold runs the
- * action and the item springs back, below the threshold it springs back without one.
+ * ticks, moving back below it while still dragging ticks again; letting go is silent, so the
+ * tick is not followed by a second one that feels like an error. Unlike Gmail the item is not
+ * swiped away: letting it go beyond the threshold runs the action and the item springs back,
+ * below the threshold it springs back without one.
  *
  * @param startAction opened at the start edge, swiping towards the end.
  * @param endAction opened at the end edge, swiping towards the start.
@@ -97,16 +99,11 @@ fun SwipeActionBox(
     var wasArmed by remember { mutableStateOf(false) }
 
     LaunchedEffect(isArmed) {
-        // Only while dragging: the item passes the threshold again while it springs back
-        if (isArmed != wasArmed && returnJob?.isActive != true) {
-            haptic.performHapticFeedback(
-                if (isArmed) {
-                    HapticFeedbackType.GestureThresholdActivate
-                } else {
-                    HapticFeedbackType.SegmentTick
-                },
-            )
-        }
+        swipeThresholdHaptic(
+            isArmed = isArmed,
+            wasArmed = wasArmed,
+            springsBack = returnJob?.isActive == true,
+        )?.let(haptic::performHapticFeedback)
         wasArmed = isArmed
     }
 
@@ -131,10 +128,8 @@ fun SwipeActionBox(
                 onDragStopped = {
                     if (abs(offset) >= threshold) {
                         val action = if (offset > 0f) currentStart else currentEnd
-                        action?.let {
-                            haptic.confirm()
-                            it.onSwipe()
-                        }
+                        // Silent: passing the threshold ticked already
+                        action?.onSwipe()
                     }
                     returnJob = scope.launch {
                         animate(offset, 0f, animationSpec = returnSpec) { value, _ ->
@@ -227,6 +222,21 @@ internal fun swipeOffset(
     val max = if (canSwipeTowardsEnd) width else 0f
     val min = if (canSwipeTowardsStart) -width else 0f
     return (current + delta).coerceIn(min, max)
+}
+
+/**
+ * The tick when the dragged item passes the threshold: forwards when it becomes [isArmed], back
+ * when the user drags it below again. None while it [springsBack] after letting go, which passes
+ * the threshold too.
+ */
+internal fun swipeThresholdHaptic(
+    isArmed: Boolean,
+    wasArmed: Boolean,
+    springsBack: Boolean,
+): HapticFeedbackType? = when {
+    isArmed == wasArmed || springsBack -> null
+    isArmed -> HapticFeedbackType.GestureThresholdActivate
+    else -> HapticFeedbackType.SegmentTick
 }
 
 /** How far the item must move to run an action: [preferred], but at most 40 % of [width]. */

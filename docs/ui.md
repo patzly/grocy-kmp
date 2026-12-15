@@ -218,7 +218,8 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   (calendar, `customStatusColorOf`) keeps its harmonized hue and at most primary's chroma, so a
   calm choice stays calm, and takes the filled `color` and `onColor` roles. Gestures on list items
   use `SwipeActionBox` (Gmail's look, the action runs on letting go beyond the threshold, the
-  item springs back); every swipe action must also be in the item's menu and its accessibility
+  item springs back; passing the threshold ticks, also dragging back below it, letting go is
+  silent); every swipe action must also be in the item's menu and its accessibility
   actions.
 - Warnings that must not be overlooked: `WarningItem(title, text, onClick)`, a group of its own,
   icon and title in `error` on the item's surface (`DemoServerWarning` is one).
