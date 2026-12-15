@@ -1,0 +1,1 @@
+Self-hosted groceries and household management with your Grocy server

@@ -1,0 +1,34 @@
+Grocy is a client for <a href="https://grocy.info">Grocy</a>, the self-hosted groceries and household management server. It is the successor of Grocy Android, rebuilt from the ground up.
+
+<b>This app requires a running Grocy server (4.0.0 or newer).</b> It is a companion app and cannot run standalone. You can try it with the demo server on the login screen.
+
+Its pages, forms and lists match Grocy's web frontend, so you find your way immediately, with a native interface, fast barcode scanning and as few taps as possible.
+
+<b>Features</b>
+• Start screen with everything at a glance, in the order you choose
+• Stock overview with its reports, stock entries and stock journal
+• Purchase, consume, transfer and inventory
+• Shopping lists with a shopping mode for the store
+• Recipes and the meal plan, imported from most recipe sites by link or the share menu
+• Chores, tasks, batteries, equipment and the calendar
+• Editing of all master data, including userfields, and of the users and their permissions
+• Fast barcode scanning in every form, also of Grocycodes and with the built-in scanners of devices like Zebra and Honeywell
+• Open Food Facts and its sister databases fill in new products
+• Works offline: check off the shopping list, add to it, complete tasks, track chores and batteries and mark meal plan entries done without a connection, sent when you are back online without overwriting what others changed
+• Daily notifications about what is due
+• Home screen widgets for the shopping list, tasks and the calendar
+• NFC tags and QR codes with grocy:// links, e.g. to open Consume for a product or track a chore
+• Printing of shopping lists, recipes, the meal plan and manuals
+• Several accounts and servers, switched with a swipe
+• Layouts for phones, foldables, tablets and desktops, with several windows, keyboard shortcuts and drag and drop
+• Material 3 Expressive design with dark mode and dynamic colors
+• Accessible with screen readers, keyboard and mouse
+• No ads or analytics
+
+<b>Connections</b>
+• Servers with certificates of a public authority, self-signed certificates from the Android user store and client certificates
+• HTTP and SOCKS5 proxies and Tor
+• Home Assistant ingress of the Grocy add-on
+• Authentication proxies through extra headers or a login in the browser (Authelia, Authentik and others)
+
+This version needs no Google services. A Wear OS app and a web app with the same features are available too, see the website.

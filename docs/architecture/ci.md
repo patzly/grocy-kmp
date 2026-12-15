@@ -36,6 +36,11 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   gzip, manifest type, missing source maps.
 - Signing reads `RELEASE_*` / `NIGHTLY_*` env vars (`KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
   `KEY_ALIAS`, `KEY_PASSWORD`); without them builds are unsigned, never debug-signed.
+- F-Droid and IzzyOnDroid read the store texts from `fastlane/metadata/android/<locale>/`
+  (`en-US`, `de-DE`): title, short description (at most 80 characters), full description (at
+  most 4000, F-Droid's few HTML tags), `changelogs/<versionCode>.txt` (at most 500). Every
+  release adds the changelog of its `grocy.versionCode`; the texts describe the FOSS app, so no
+  Play-only features. Screenshots and icon go to `images/` later.
 - Reproducible FOSS builds matter (F-Droid/IzzyOnDroid): `vcsInfo` and the dependency info block
   are disabled. Do not add build inputs that vary per machine, path or time.
 - Actions are pinned by commit SHA; Dependabot updates them weekly.

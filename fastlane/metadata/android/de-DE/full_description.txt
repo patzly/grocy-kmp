@@ -1,0 +1,34 @@
+Grocy ist ein Client für <a href="https://grocy.info">Grocy</a>, den selbst gehosteten Server zur Verwaltung von Lebensmitteln und Haushalt. Die App ist der Nachfolger von Grocy Android und wurde von Grund auf neu entwickelt.
+
+<b>Die App benötigt einen laufenden Grocy-Server (4.0.0 oder neuer).</b> Sie ist eine Begleit-App und funktioniert nicht allein. Mit dem Demo-Server auf dem Anmeldebildschirm kannst du sie ausprobieren.
+
+Seiten, Formulare und Listen entsprechen Grocys Weboberfläche, damit du dich sofort zurechtfindest, mit einer nativen Oberfläche, schnellem Barcode-Scannen und so wenigen Fingertipps wie möglich.
+
+<b>Funktionen</b>
+• Startseite mit allem auf einen Blick, in der Reihenfolge deiner Wahl
+• Bestandsübersicht mit ihren Berichten, Bestandseinträgen und Bestandsjournal
+• Einkauf, Verbrauch, Umlagerung und Inventur
+• Einkaufslisten mit einem Einkaufsmodus für den Laden
+• Rezepte und Essensplan, importiert von den meisten Rezeptseiten über den Link oder das Teilen-Menü
+• Hausarbeiten, Aufgaben, Batterien, Geräte und Kalender
+• Bearbeiten aller Stammdaten, auch der Benutzerfelder, sowie der Benutzer und ihrer Berechtigungen
+• Schnelles Barcode-Scannen in jedem Formular, auch von Grocycodes und mit den eingebauten Scannern von Geräten wie Zebra und Honeywell
+• Open Food Facts und seine Schwesterdatenbanken füllen neue Produkte aus
+• Funktioniert offline: Einkaufsliste abhaken und ergänzen, Aufgaben erledigen, Hausarbeiten und Batterien erfassen und Einträge im Essensplan als erledigt markieren, ohne Verbindung; gesendet, sobald du wieder online bist, ohne zu überschreiben, was andere geändert haben
+• Tägliche Benachrichtigungen über Fälliges
+• Widgets für den Startbildschirm: Einkaufsliste, Aufgaben und Kalender
+• NFC-Tags und QR-Codes mit grocy://-Links, z. B. um den Verbrauch eines Produkts zu öffnen oder eine Hausarbeit zu erfassen
+• Drucken von Einkaufslisten, Rezepten, Essensplan und Handbüchern
+• Mehrere Konten und Server, mit einem Wischen gewechselt
+• Layouts für Smartphones, Foldables, Tablets und Desktops, mit mehreren Fenstern, Tastenkürzeln und Drag and Drop
+• Design in Material 3 Expressive mit dunklem Modus und dynamischen Farben
+• Bedienbar mit Screenreader, Tastatur und Maus
+• Keine Werbung und kein Tracking
+
+<b>Verbindungen</b>
+• Server mit Zertifikaten einer öffentlichen Stelle, selbst signierten Zertifikaten aus dem Android-Nutzerspeicher und Client-Zertifikaten
+• HTTP- und SOCKS5-Proxys und Tor
+• Home-Assistant-Ingress des Grocy-Add-ons
+• Authentifizierungs-Proxys über zusätzliche Header oder eine Anmeldung im Browser (Authelia, Authentik und andere)
+
+Diese Version benötigt keine Google-Dienste. Eine Wear-OS-App und eine Web-App mit denselben Funktionen gibt es ebenfalls, siehe Website.

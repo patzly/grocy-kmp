@@ -1,0 +1,3 @@
+Grocy wurde von Grund auf neu entwickelt. Dies ist die erste Version der neuen App, des Nachfolgers von Grocy Android.
+
+Sie hat einen anderen Paketnamen und aktualisiert die bisherige App daher nicht. Melde dich einmal mit Serveradresse und API-Schlüssel an; wenn alles funktioniert, kannst du die bisherige App deinstallieren.
