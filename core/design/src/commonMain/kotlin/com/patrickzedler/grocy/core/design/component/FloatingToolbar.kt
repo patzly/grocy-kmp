@@ -19,6 +19,7 @@ import androidx.compose.material3.ToggleFloatingActionButtonDefaults
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -154,18 +155,23 @@ fun FloatingToolbarWithFabMenu(
                             finalColor = menuColors.openFabContainer,
                         ),
                     ) {
-                        val checked = checkedProgress > 0.5f
-                        Icon(
-                            painter = if (checked) closePainter else fabPainter,
-                            contentDescription = null,
-                            modifier = Modifier.animateIcon(
-                                checkedProgress = { checkedProgress },
-                                color = ToggleFloatingActionButtonDefaults.iconColor(
-                                    initialColor = menuColors.fabContent,
-                                    finalColor = menuColors.openFabContent,
+                        val painter = if (checkedProgress > 0.5f) closePainter else fabPainter
+                        // animateIcon records the icon once into a layer: a vector that loads
+                        // after the first frame (browsers load resources asynchronously) fills
+                        // the same painter, which would stay blank without a new node
+                        key(painter, painter.intrinsicSize) {
+                            Icon(
+                                painter = painter,
+                                contentDescription = null,
+                                modifier = Modifier.animateIcon(
+                                    checkedProgress = { checkedProgress },
+                                    color = ToggleFloatingActionButtonDefaults.iconColor(
+                                        initialColor = menuColors.fabContent,
+                                        finalColor = menuColors.openFabContent,
+                                    ),
                                 ),
-                            ),
-                        )
+                            )
+                        }
                     }
                 }
                 // Always there, so the items animate in and out; it only takes input when open
