@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.feature.masterdata.impl.objects
 
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +26,7 @@ import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
 import com.patrickzedler.grocy.core.model.text.localNowMillis
+import com.patrickzedler.grocy.core.model.text.normalizedDate
 import com.patrickzedler.grocy.core.model.text.normalizedDateTime
 import com.patrickzedler.grocy.core.model.text.numberInputPlaces
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
@@ -181,10 +183,39 @@ internal class ChoreFormState(initial: ChoreValues) : ObjectFormState<ChoreValue
     var assignmentType by mutableStateOf(initial.assignmentType)
     var assignedUserIds by mutableStateOf(initial.assignedUserIds)
     var trackDateOnly by mutableStateOf(initial.trackDateOnly)
+        private set
+
     var rollover by mutableStateOf(initial.rollover)
     var consumeProduct by mutableStateOf(initial.consumeProduct)
     var productId by mutableStateOf(initial.productId)
     val productAmount = TextFieldState(initial.productAmount)
+
+    // The time taken off the start date while only dates are tracked: switching back shows it
+    // again and saving keeps it, as Grocy's form always sends the start with its time
+    private var removedTime = ""
+
+    init {
+        if (trackDateOnly) hideStartTime()
+    }
+
+    private fun hideStartTime() {
+        val text = startDate.text.toString().trim()
+        if (text.length > DATE_LENGTH && normalizedDateTime(text) != null) {
+            removedTime = text.drop(DATE_LENGTH)
+            startDate.setTextAndPlaceCursorAtEnd(text.take(DATE_LENGTH))
+        }
+    }
+
+    /** Shows the start date without its time while only dates are tracked, and gives it back. */
+    fun changeTrackDateOnly(dateOnly: Boolean) {
+        trackDateOnly = dateOnly
+        if (dateOnly) {
+            hideStartTime()
+        } else if (removedTime.isNotEmpty() && normalizedDate(startDate.text.toString()) != null) {
+            startDate.setTextAndPlaceCursorAtEnd(startDate.text.toString().trim() + removedTime)
+            removedTime = ""
+        }
+    }
 
     var unmatchedChoices by mutableStateOf(emptySet<ChoreChoice>())
         private set
@@ -204,7 +235,9 @@ internal class ChoreFormState(initial: ChoreValues) : ObjectFormState<ChoreValue
         periodDays = periodDays.text.toString(),
         periodInterval = periodInterval.text.toString(),
         weekdays = weekdays,
-        startDate = startDate.text.toString(),
+        startDate = startDate.text.toString().let { text ->
+            if (trackDateOnly && normalizedDate(text) != null) text.trim() + removedTime else text
+        },
         assignmentType = assignmentType,
         assignedUserIds = assignedUserIds,
         trackDateOnly = trackDateOnly,
@@ -293,3 +326,5 @@ internal class ChoreViewModel(
 }
 
 private const val MAX_DAY_OF_MONTH = 31
+
+private const val DATE_LENGTH = 10

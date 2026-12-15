@@ -266,7 +266,7 @@ internal fun ChoreScreen(
                         headline = stringResource(Res.string.chore_track_date_only),
                         help = stringResource(Res.string.chore_track_date_only_hint),
                         checked = form.trackDateOnly,
-                        onCheckedChange = { form.trackDateOnly = it },
+                        onCheckedChange = form::changeTrackDateOnly,
                         index = index,
                         count = count,
                     )
