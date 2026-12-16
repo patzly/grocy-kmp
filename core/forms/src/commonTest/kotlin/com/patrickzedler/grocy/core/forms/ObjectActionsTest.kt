@@ -28,10 +28,18 @@ class ObjectActionsTest {
     }
 
     @Test
-    fun choresCanBeMergedAndDeleted() {
+    fun choresCanBeCopiedMergedAndDeleted() {
         assertEquals(
-            listOf(ObjectAction.MERGE, ObjectAction.DELETE),
+            listOf(ObjectAction.COPY, ObjectAction.MERGE, ObjectAction.DELETE),
             objectActionsOf(MasterDataRepository.CHORES),
+        )
+    }
+
+    @Test
+    fun batteriesCanBeCopiedAndDeleted() {
+        assertEquals(
+            listOf(ObjectAction.COPY, ObjectAction.DELETE),
+            objectActionsOf(MasterDataRepository.BATTERIES),
         )
     }
 

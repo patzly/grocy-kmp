@@ -84,7 +84,10 @@ scene, not the window (`PaneBackgroundScene` provides it).
 - Overflow menus act on objects like Grocy's buttons and table menus (`ObjectActionsViewModel`,
   one per list and per form, `objectActionsOf`): every object can be deleted (Grocy's question,
   with its warning for products), products copied (`stock/products/{id}/copy`, the copy opens)
-  and merged, chores merged (Grocy's merge dialog, the object preset as the one to keep, a
+  and merged, chores copied and merged, batteries copied (Grocy has no copy endpoint for these:
+  `ObjectActionEvent.CopyRequested` opens the form filled in from the original via the route's
+  `copyOf`, like tasks; a new object, unsaved until saved, userfields without files and pictures),
+  merges in Grocy's merge dialog (the object preset as the one to keep, a
   refresh afterwards). Every list item has the narrow three dots button (`ListItemOverflowMenu`
   of `core:design`, also as context menu on a right click or the menu key, `docs/ui.md`), products
   with "Product overview" as first group; forms put the actions as a

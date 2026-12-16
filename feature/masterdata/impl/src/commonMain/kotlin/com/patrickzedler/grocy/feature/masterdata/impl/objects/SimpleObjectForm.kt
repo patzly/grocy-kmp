@@ -173,7 +173,8 @@ internal class SimpleObjectViewModel(
     id: Int?,
     repository: MasterDataRepository,
     private val language: String = "en",
-) : ObjectFormViewModel<SimpleObjectValues, SimpleObjectFormState>(id, repository) {
+    copyOf: Int? = null,
+) : ObjectFormViewModel<SimpleObjectValues, SimpleObjectFormState>(id, repository, copyOf) {
 
     /** Plural forms of the language; Grocy asks for a unit's plural forms from three on. */
     val pluralFormCount: Int = grocyPluralFormCount(language)

@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.server.UserSettingValue
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
@@ -37,6 +38,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -49,6 +51,7 @@ internal data class PurchaseProgress(val position: Int, val count: Int, val queu
 
 /** What failed, for Grocy's messages. */
 internal enum class ShoppingListAction {
+    COPY_LIST,
     DELETE_ITEM,
     CLEAR,
     ADD_PRODUCTS,
@@ -238,6 +241,19 @@ internal class ShoppingListViewModel(
         val listId = state.value?.list?.id ?: return
         change(ShoppingListAction.ADD_PRODUCTS) {
             shoppingLists.addOverdueAndExpiredProducts(listId)
+        }
+    }
+
+    /** Whether the server copies lists, which Grocy does after 4.7.1. */
+    val canCopyList: StateFlow<Boolean> = masterData.systemInfo
+        .map { GrocyVersions.isAtLeast(it?.grocyVersion, GrocyVersions.SHOPPING_LIST_COPY) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** Grocy's "Copy" of the shown list with its items, which then shows the copy like Grocy. */
+    fun copyList() {
+        val listId = state.value?.list?.id ?: return
+        change(ShoppingListAction.COPY_LIST) {
+            shoppingLists.selectList(shoppingLists.copyList(listId))
         }
     }
 

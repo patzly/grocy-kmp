@@ -22,6 +22,12 @@ object GrocyVersions {
     /** `POST /stock/products/{productId}/copy`. */
     const val PRODUCT_COPY = "4.7.1"
 
+    /**
+     * `POST /stock/shoppinglist/copy`: not released yet, in Grocy's changelog of the version after
+     * 4.7.1, whatever it is called.
+     */
+    const val SHOPPING_LIST_COPY = "4.7.2"
+
     const val NEWEST_KNOWN_MAJOR = 4
 
     /** Where [version] stands; an unreadable one is taken as supported, the API decides then. */

@@ -37,4 +37,11 @@ class GrocyVersionsTest {
         // Not downloaded yet: offered, the server answers
         assertTrue(GrocyVersions.isAtLeast(null, GrocyVersions.PRODUCT_COPY))
     }
+
+    @Test
+    fun shoppingListsAreCopiedOnlyByTheGrocyVersionAfter471() {
+        assertFalse(GrocyVersions.isAtLeast("4.7.1", GrocyVersions.SHOPPING_LIST_COPY))
+        assertTrue(GrocyVersions.isAtLeast("4.7.2", GrocyVersions.SHOPPING_LIST_COPY))
+        assertTrue(GrocyVersions.isAtLeast("4.8.0", GrocyVersions.SHOPPING_LIST_COPY))
+    }
 }

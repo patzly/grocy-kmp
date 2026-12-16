@@ -261,7 +261,8 @@ internal class ChoreViewModel(
     repository: MasterDataRepository,
     private val now: () -> String = { grocyDateTimeOf(localNowMillis()) },
     private val decimalSeparator: Char = platformDecimalSeparator(),
-) : ObjectFormViewModel<ChoreValues, ChoreFormState>(id, repository) {
+    copyOf: Int? = null,
+) : ObjectFormViewModel<ChoreValues, ChoreFormState>(id, repository, copyOf) {
 
     var features by mutableStateOf(ChoreFormFeatures(assignments = true, stock = true))
         private set

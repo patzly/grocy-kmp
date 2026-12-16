@@ -134,6 +134,19 @@ class ObjectActionsViewModelTest {
     }
 
     @Test
+    fun copyOfAChoreOpensAPrefilledFormWithoutAskingTheServer() = runTest(dispatcher) {
+        val viewModel = viewModel(MasterDataRepository.CHORES)
+
+        viewModel.events.test {
+            viewModel.request(ObjectAction.COPY, 1)
+            advanceUntilIdle()
+
+            assertEquals(ObjectActionEvent.CopyRequested(1), awaitItem())
+        }
+        assertEquals(0, environment.server.requestsTo("/api/objects/chores", HttpMethod.Post).size)
+    }
+
+    @Test
     fun mergeStartsWithTheObjectToKeep() = runTest(dispatcher) {
         val viewModel = viewModel(MasterDataRepository.CHORES)
 

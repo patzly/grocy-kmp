@@ -614,6 +614,18 @@ class ShoppingListRepository(
         failedLists.clear(listId)
     }
 
+    /**
+     * Grocy's "Copy" of list [listId] with its items, after what this device still has to send,
+     * which belongs into the copy; returns the copy's id once it is downloaded.
+     */
+    suspend fun copyList(listId: Int): Int {
+        val connection = requireConnection()
+        mutex.withLock { sendPending(connection) }
+        val copyId = api.copyShoppingList(connection, listId)
+        ignoringServerErrors { refresh(announces = false) }
+        return copyId
+    }
+
     /** Prints the list on the server's thermal printer. */
     suspend fun print(listId: Int, printHeader: Boolean) {
         api.printShoppingList(requireConnection(), listId, printHeader)

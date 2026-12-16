@@ -148,7 +148,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
                     navigator.navigate(StockSettingsRoute())
                 }
             },
-            onActionDone = listActionDone(navigator, ::ProductRoute) {
+            onActionDone = listActionDone(navigator, ::ProductRoute, copy = null) {
                 (it as? ProductRoute)?.productId
             },
         )
@@ -228,6 +228,8 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
         detailId = BatteryRoute::id,
         repository = repository,
         navigator = navigator,
+        copy = { BatteryRoute(copyOf = it) },
+        copyOf = BatteryRoute::copyOf,
     )
     simpleObjectEntries<TaskCategoriesRoute, TaskCategoryRoute>(
         kind = ObjectListKind.TASK_CATEGORIES,
@@ -239,17 +241,22 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
 
     objectListEntry<ChoresRoute, ChoreRoute>(
         kind = ObjectListKind.CHORES,
-        detail = ::ChoreRoute,
+        detail = { ChoreRoute(it) },
         detailId = ChoreRoute::id,
         repository = repository,
         navigator = navigator,
+        copy = { ChoreRoute(copyOf = it) },
     )
     entry<ChoreRoute>(metadata = detailPaneMetadata(ObjectListKind.CHORES)) { route ->
         ChoreScreen(
-            viewModel = viewModel { ChoreViewModel(route.id, repository) },
-            frame = formFrame(navigator, route, MasterDataRepository.CHORES, repository) {
-                ChoreRoute(it)
-            },
+            viewModel = viewModel { ChoreViewModel(route.id, repository, copyOf = route.copyOf) },
+            frame = formFrame(
+                navigator = navigator,
+                route = route,
+                entity = MasterDataRepository.CHORES,
+                repository = repository,
+                copy = { ChoreRoute(copyOf = it) },
+            ) { ChoreRoute(it) },
             onConfigureUserfieldsClick = openUserfields,
         )
     }
@@ -275,7 +282,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
             onAddClick = { navigator.openDetail(UserfieldRoute(entity = route.entity)) },
             onConfigureUserfieldsClick = openUserfields,
             onShowUserobjectsClick = { navigator.navigate(UserobjectsRoute(it)) },
-            onActionDone = listActionDone(navigator, { UserfieldRoute(it) }) {
+            onActionDone = listActionDone(navigator, { UserfieldRoute(it) }, copy = null) {
                 (it as? UserfieldRoute)?.id
             },
         )
@@ -319,6 +326,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
             onActionDone = listActionDone(
                 navigator,
                 detail = { UserobjectRoute(route.entity, it) },
+                copy = null,
             ) { (it as? UserobjectRoute)?.id },
         )
     }
@@ -379,16 +387,24 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
     noinline detailId: (D) -> Int?,
     repository: MasterDataRepository,
     navigator: Navigator,
+    noinline copy: ((copyOf: Int) -> D)? = null,
+    noinline copyOf: (D) -> Int? = { null },
 ) {
-    objectListEntry<L, D>(kind, detail, detailId, repository, navigator)
+    objectListEntry<L, D>(kind, detail, detailId, repository, navigator, copy = copy)
     entry<D>(metadata = detailPaneMetadata(kind)) { route ->
         // Grocy asks for a unit's plural forms in languages with more than two
         val language = appLanguage()
         SimpleObjectScreen(
             viewModel = viewModel {
-                SimpleObjectViewModel(kind, detailId(route), repository, language)
+                SimpleObjectViewModel(
+                    kind,
+                    detailId(route),
+                    repository,
+                    language,
+                    copyOf = copyOf(route),
+                )
             },
-            frame = formFrame(navigator, route, kind.entity, repository, detail = detail),
+            frame = formFrame(navigator, route, kind.entity, repository, copy, detail = detail),
             onConfigureUserfieldsClick = { navigator.navigate(UserfieldsRoute(it)) },
             // A quantity unit's form has its default conversions
             conversions = if (kind == ObjectListKind.QUANTITY_UNITS) {
@@ -416,6 +432,7 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
     repository: MasterDataRepository,
     navigator: Navigator,
     noinline onPermissionsClick: (userId: Int) -> Unit = {},
+    noinline copy: ((copyOf: Int) -> D)? = null,
 ) {
     entry<L>(metadata = listPaneMetadata(kind) { SelectHint(kind.icon) }) { route ->
         ObjectListScreen(
@@ -429,7 +446,9 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
             onAddClick = { navigator.openDetail(detail(null)) },
             onConfigureUserfieldsClick = { navigator.navigate(UserfieldsRoute(it)) },
             onShowUserobjectsClick = { navigator.navigate(UserobjectsRoute(it)) },
-            onActionDone = listActionDone(navigator, detail) { (it as? D)?.let(detailId) },
+            onActionDone = listActionDone(navigator, detail, copy) {
+                (it as? D)?.let(detailId)
+            },
             onPermissionsClick = onPermissionsClick,
         )
     }
@@ -437,13 +456,14 @@ private inline fun <reified L : Route, reified D : DetailRoute> EntryProviderSco
 
 /**
  * After an action in a list item's menu: closes the details of an object that is gone (deleted,
- * or merged into another), opens a copy like Grocy.
+ * or merged into another), opens a copy like Grocy, or the form of a copy to save as [copy].
  *
  * @param shownId the object of the route shown on top, null for other routes.
  */
 private fun listActionDone(
     navigator: Navigator,
     detail: (id: Int) -> DetailRoute,
+    copy: ((copyOf: Int) -> DetailRoute)?,
     shownId: (NavKey) -> Int?,
 ): (ObjectActionEvent) -> Unit = { event ->
     val shown = shownId(navigator.currentRoute)
@@ -451,6 +471,7 @@ private fun listActionDone(
         is ObjectActionEvent.Deleted -> if (shown == event.id) navigator.goBack()
         is ObjectActionEvent.Merged -> if (shown == event.removeId) navigator.goBack()
         is ObjectActionEvent.Copied -> navigator.openDetail(detail(event.id))
+        is ObjectActionEvent.CopyRequested -> copy?.let { navigator.openDetail(it(event.id)) }
         else -> Unit
     }
 }

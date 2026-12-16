@@ -9,7 +9,7 @@ class ObjectActionsTest {
 
     @Test
     fun everyOtherListCanOnlyDelete() {
-        val others = ObjectListKind.entries.filter { it != ObjectListKind.CHORES }
+        val others = ObjectListKind.entries - setOf(ObjectListKind.CHORES, ObjectListKind.BATTERIES)
 
         for (kind in others) {
             assertEquals(listOf(ObjectAction.DELETE), objectActionsOf(kind.entity), kind.name)

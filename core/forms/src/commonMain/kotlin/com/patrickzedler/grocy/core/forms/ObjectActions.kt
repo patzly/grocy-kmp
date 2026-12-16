@@ -24,7 +24,8 @@ enum class ObjectAction { COPY, MERGE, DELETE }
 
 /**
  * The actions Grocy offers on objects of [entity]: every object can be deleted, products
- * copied (from the [grocyVersion] whose API copies them), products and chores merged. Grocy's
+ * copied (from the [grocyVersion] whose API copies them), products and chores merged. Chores and
+ * batteries are copied too, which Grocy's web frontend cannot: their form opens filled in. Grocy's
  * forms of shopping lists and their items have none, the shopping list page acts on them,
  * neither has its recipe form, its recipe pages do.
  */
@@ -34,7 +35,9 @@ fun objectActionsOf(entity: String, grocyVersion: String? = null): List<ObjectAc
             it != ObjectAction.COPY ||
                 GrocyVersions.isAtLeast(grocyVersion, GrocyVersions.PRODUCT_COPY)
         }
-        MasterDataRepository.CHORES -> listOf(ObjectAction.MERGE, ObjectAction.DELETE)
+        MasterDataRepository.CHORES ->
+            listOf(ObjectAction.COPY, ObjectAction.MERGE, ObjectAction.DELETE)
+        MasterDataRepository.BATTERIES -> listOf(ObjectAction.COPY, ObjectAction.DELETE)
         MasterDataRepository.SHOPPING_LIST,
         ShoppingListRepository.SHOPPING_LISTS,
         RecipesRepository.RECIPES,
@@ -68,6 +71,9 @@ sealed interface ObjectActionEvent {
 
     /** The copy of a product, which opens like Grocy does. */
     data class Copied(val id: Int) : ObjectActionEvent
+
+    /** Opens the form of a new object filled in from [id], which saving creates. */
+    data class CopyRequested(val id: Int) : ObjectActionEvent
 
     data class Merged(val keepId: Int, val removeId: Int) : ObjectActionEvent
 
@@ -119,8 +125,11 @@ class ObjectActionsViewModel(
     fun request(action: ObjectAction, id: Int) {
         if (isRunning) return
         when (action) {
-            ObjectAction.COPY -> run(action) {
-                ObjectActionEvent.Copied(repository.copyProduct(id))
+            // Grocy copies products itself; other objects are copied by saving their form
+            ObjectAction.COPY -> if (entity == MasterDataRepository.PRODUCTS) {
+                run(action) { ObjectActionEvent.Copied(repository.copyProduct(id)) }
+            } else {
+                eventChannel.trySend(ObjectActionEvent.CopyRequested(id))
             }
             ObjectAction.MERGE -> dialog = ObjectActionDialog.Merge(keepId = id)
             ObjectAction.DELETE -> viewModelScope.launch {

@@ -66,6 +66,25 @@ class ObjectFormViewModelTest {
     }
 
     @Test
+    fun batteryCopyIsANewBatteryFilledInFromTheOriginal() = runTest(dispatcher) {
+        refreshed()
+
+        val viewModel = SimpleObjectViewModel(
+            ObjectListKind.BATTERIES,
+            null,
+            environment.repository,
+            copyOf = 1,
+        )
+        advanceUntilIdle()
+
+        assertTrue(viewModel.isNew)
+        assertEquals("Remote", viewModel.form.name.text.toString())
+        assertEquals("30", viewModel.form.chargeIntervalDays.text.toString())
+        // Not saved yet, so leaving asks first
+        assertTrue(viewModel.hasUnsavedChanges)
+    }
+
+    @Test
     fun pluralTestFollowsTheFormsAsTypedWithoutSaving() = runTest(dispatcher) {
         refreshed()
         val viewModel = SimpleObjectViewModel(
@@ -211,6 +230,19 @@ class ObjectFormViewModelTest {
 
         room.text.setTextAndPlaceCursorAtEnd("Hall")
 
+        assertTrue(viewModel.hasUnsavedChanges)
+    }
+
+    @Test
+    fun choreCopyIsANewChoreWithTheOriginalsUserfields() = runTest(dispatcher) {
+        refreshed()
+
+        val viewModel = ChoreViewModel(null, environment.repository, now = { NOW }, copyOf = 1)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.isNew)
+        val ready = assertIs<ObjectFormLoad.Ready<ChoreFormState>>(viewModel.load)
+        assertEquals("Living room", ready.userfields.single().text.text.toString())
         assertTrue(viewModel.hasUnsavedChanges)
     }
 

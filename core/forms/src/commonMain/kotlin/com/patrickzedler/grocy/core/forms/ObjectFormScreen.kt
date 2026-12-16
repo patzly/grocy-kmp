@@ -91,7 +91,7 @@ class FormFrame(
 /**
  * The frame of the form of [route] (an object of [entity]): the app menu without the settings
  * and About, whose place the actions on the object take, and the list beside it. A copy opens
- * as [detail] in its place.
+ * as [detail] in its place, the form of a copy to save as [copy].
  */
 @Composable
 fun formFrame(
@@ -99,6 +99,7 @@ fun formFrame(
     route: DetailRoute,
     entity: String,
     repository: MasterDataRepository,
+    copy: ((copyOf: Int) -> DetailRoute)? = null,
     detail: (id: Int) -> DetailRoute,
 ): FormFrame {
     val menu = rememberAppMenu()
@@ -112,7 +113,12 @@ fun formFrame(
         objectActions = viewModel { ObjectActionsViewModel(entity, repository) },
         onBackClick = navigator::goBack,
         onActionDone = { event ->
-            if (event is ObjectActionEvent.Copied) navigator.openDetail(detail(event.id))
+            when (event) {
+                is ObjectActionEvent.Copied -> navigator.openDetail(detail(event.id))
+                is ObjectActionEvent.CopyRequested ->
+                    copy?.let { navigator.openDetail(it(event.id)) }
+                else -> Unit
+            }
         },
     )
 }

@@ -72,17 +72,19 @@ data class ProductGroupRoute(val id: Int? = null) : DetailRoute
 @SerialName("masterdata/chores")
 data object ChoresRoute : Route
 
+/** The form of chore [id], of a new chore without one, filled in from chore [copyOf] if given. */
 @Serializable
 @SerialName("masterdata/chore")
-data class ChoreRoute(val id: Int? = null) : DetailRoute
+data class ChoreRoute(val id: Int? = null, val copyOf: Int? = null) : DetailRoute
 
 @Serializable
 @SerialName("masterdata/batteries")
 data object BatteriesRoute : Route
 
+/** The form of battery [id], of a new one without, filled in from battery [copyOf] if given. */
 @Serializable
 @SerialName("masterdata/battery")
-data class BatteryRoute(val id: Int? = null) : DetailRoute
+data class BatteryRoute(val id: Int? = null, val copyOf: Int? = null) : DetailRoute
 
 @Serializable
 @SerialName("masterdata/taskcategories")

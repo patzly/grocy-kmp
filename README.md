@@ -76,7 +76,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Purchase, consume, transfer and inventory
 * Shopping lists with in-store shopping mode
 * Recipes with their cards and the meal plan, imported from Chefkoch, Allrecipes and most other recipe sites (Android)
-* Chores, tasks, batteries, equipment and calendar; tasks can be copied, which Grocy's web frontend cannot
+* Chores, tasks, batteries, equipment and calendar; tasks, chores and batteries can be copied, which Grocy's web frontend cannot
 * Editing of all master data, including userfields and userentities, and of the users and their permissions
 * Fast barcode scanning, also of Grocycodes and with the built-in scanners of Zebra, Honeywell and other devices
 * Amount fields that calculate, e.g. `6*250`

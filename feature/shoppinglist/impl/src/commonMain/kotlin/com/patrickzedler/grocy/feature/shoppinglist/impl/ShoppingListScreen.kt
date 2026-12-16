@@ -58,6 +58,7 @@ import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_copy
 import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.data_save_failed
 import com.patrickzedler.grocy.core.resources.ic_rounded_add
@@ -282,6 +283,7 @@ private fun ShoppingListEvents(
                             ShoppingListAction.DELETE_ITEM,
                             ShoppingListAction.DELETE_LIST,
                             -> Res.string.objects_delete_failed
+                            ShoppingListAction.COPY_LIST,
                             ShoppingListAction.CLEAR,
                             ShoppingListAction.ADD_PRODUCTS,
                             -> Res.string.data_save_failed
@@ -305,7 +307,8 @@ private fun subtitle(state: ShoppingListUiState): String? =
 
 /**
  * The list in a new window (e.g. beside a recipe) where the device has windows, Grocy's "List
- * actions", the list's clearing, its "Stock actions" and printing.
+ * actions" (with "Copy" where the server copies lists), the list's clearing, its "Stock actions"
+ * and printing.
  */
 @Composable
 private fun actionMenuGroups(
@@ -313,6 +316,7 @@ private fun actionMenuGroups(
     viewModel: ShoppingListViewModel,
     links: ShoppingListLinks,
 ): List<List<AppBarMenuItem>> {
+    val canCopyList by viewModel.canCopyList.collectAsStateWithLifecycle()
     val list = state.list
     val config = state.config
     val hasItems = state.itemCount > 0 && !viewModel.isChanging
@@ -327,6 +331,13 @@ private fun actionMenuGroups(
                     AppBarMenuItem(stringResource(Res.string.shopping_list_edit)) {
                         links.onEditListClick(it.id)
                     }
+                },
+                list?.takeIf { canCopyList }?.let {
+                    AppBarMenuItem(
+                        stringResource(Res.string.action_copy),
+                        enabled = !viewModel.isChanging,
+                        onClick = viewModel::copyList,
+                    )
                 },
                 // Grocy's first list cannot be deleted
                 AppBarMenuItem(

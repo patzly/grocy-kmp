@@ -10,6 +10,7 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
+import com.patrickzedler.grocy.core.testing.MasterDataJson
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -219,6 +220,36 @@ class ShoppingListViewModelTest {
             environment.server.requestsTo("/api/objects/shopping_lists/2", HttpMethod.Delete).size,
         )
         assertEquals(1, viewModel.state.value?.list?.id)
+    }
+
+    @Test
+    fun copiedListIsShownOnceGrocyCreatedIt() = runTest(dispatcher) {
+        val viewModel = viewModel(listId = 2)
+        environment.server.respond(
+            "/api/stock/shoppinglist/copy",
+            body = """{"created_object_id":3}""",
+            method = HttpMethod.Post,
+        )
+        environment.server.respond(
+            "/api/objects/shopping_lists",
+            body = MasterDataJson.SHOPPING_LISTS.dropLast(1) +
+                """,{"id":3,"name":"Copy of Hardware store","description":null}]""",
+        )
+
+        viewModel.copyList()
+        advanceUntilIdle()
+
+        val copies = environment.server.requestsTo("/api/stock/shoppinglist/copy", HttpMethod.Post)
+        assertEquals("""{"list_id":2}""", (copies.single().body as TextContent).text)
+        assertEquals("Copy of Hardware store", viewModel.state.value?.list?.name)
+    }
+
+    @Test
+    fun copyingListsNeedsTheGrocyVersionAfter471() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        // The fake server is Grocy 4.7.1, whose API cannot copy lists yet
+        assertFalse(viewModel.canCopyList.value)
     }
 
     @Test

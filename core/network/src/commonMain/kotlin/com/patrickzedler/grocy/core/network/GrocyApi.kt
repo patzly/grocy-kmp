@@ -797,6 +797,21 @@ class GrocyApi(
         )
     }
 
+    /**
+     * Copies list [listId] with its items like Grocy's "Copy" (named "Copy of ...") and returns
+     * the copy's id.
+     */
+    suspend fun copyShoppingList(connection: ServerConnection, listId: Int): Int {
+        val response = execute(
+            connection,
+            HttpMethod.Post,
+            listOf("stock", "shoppinglist", "copy"),
+            body = jsonBody(buildJsonObject { put("list_id", listId) }),
+        )
+        return decode<CreatedObjectDto>(response).createdObjectId
+            ?: throw GrocyApiException.NotGrocyServer()
+    }
+
     /** Removes the items of list [listId], only the done ones with [doneOnly]. */
     suspend fun clearShoppingList(connection: ServerConnection, listId: Int, doneOnly: Boolean) {
         execute(
