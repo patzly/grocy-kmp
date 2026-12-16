@@ -213,7 +213,7 @@ class TasksViewModelsTest {
     }
 
     @Test
-    fun aDuplicateIsANewTaskFilledInFromTheOriginal() = runTest(dispatcher) {
+    fun aCopyIsANewTaskFilledInFromTheOriginal() = runTest(dispatcher) {
         val viewModel = form(copyOf = 1)
 
         assertTrue(viewModel.isNew)
@@ -226,7 +226,7 @@ class TasksViewModelsTest {
     }
 
     @Test
-    fun savingADuplicateCreatesATaskWithTheUserfieldsButNotTheFiles() = runTest(dispatcher) {
+    fun savingACopyCreatesATaskWithTheUserfieldsButNotTheFiles() = runTest(dispatcher) {
         environment.server.respond(
             "/api/objects/userfields",
             body = """[{"id":1,"entity":"tasks","name":"area","caption":"Area",""" +
@@ -259,7 +259,7 @@ class TasksViewModelsTest {
     }
 
     @Test
-    fun aDuplicateStartsOverEmptyAfterSaveAndAddAnother() = runTest(dispatcher) {
+    fun aCopyStartsOverEmptyAfterSaveAndAddAnother() = runTest(dispatcher) {
         val viewModel = form(copyOf = 1)
 
         viewModel.events.test {

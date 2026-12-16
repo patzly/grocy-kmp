@@ -894,7 +894,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopyala</string>
-  <string name="action_duplicate">Çoğalt</string>
   <string name="action_open_in_new_window">Yeni pencerede aç</string>
   <string name="drop_picture_here">Resmi ayarlamak için bırakın</string>
   <string name="drop_manual_here">PDF’yi buraya bırakın</string>

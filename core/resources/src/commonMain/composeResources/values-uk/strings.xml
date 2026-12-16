@@ -956,7 +956,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Копіювати</string>
-  <string name="action_duplicate">Дублювати</string>
   <string name="action_open_in_new_window">Відкрити в новому вікні</string>
   <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
   <string name="drop_manual_here">Перетягніть PDF сюди</string>

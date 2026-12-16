@@ -957,7 +957,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopírovat</string>
-  <string name="action_duplicate">Duplikovat</string>
   <string name="action_open_in_new_window">Otevřít v novém okně</string>
   <string name="drop_picture_here">Pusťte pro nastavení obrázku</string>
   <string name="drop_manual_here">Pusťte PDF sem</string>

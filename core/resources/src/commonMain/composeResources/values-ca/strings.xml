@@ -926,7 +926,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Copiar</string>
-  <string name="action_duplicate">Duplicar</string>
   <string name="action_open_in_new_window">Obre en una finestra nova</string>
   <string name="drop_picture_here">Deixa anar per posar la imatge</string>
   <string name="drop_manual_here">Deixa anar el PDF aquí</string>

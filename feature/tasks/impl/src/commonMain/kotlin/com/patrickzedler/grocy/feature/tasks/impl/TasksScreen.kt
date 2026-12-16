@@ -95,7 +95,7 @@ internal class TasksLinks(
     val onCreateClick: () -> Unit,
     val onTaskClick: (id: Int) -> Unit,
     /** Opens the form of a new task filled in from the task with the id. */
-    val onDuplicateClick: (id: Int) -> Unit,
+    val onCopyClick: (id: Int) -> Unit,
     val onCategoriesClick: () -> Unit,
     val onSettingsClick: () -> Unit,
     val onTaskDeleted: (id: Int) -> Unit,
@@ -209,7 +209,7 @@ internal fun TasksScreen(
             isSearching = viewModel.searchState.text.isNotBlank(),
             rowActions = TaskRowActions(
                 onClick = { links.onTaskClick(it.id) },
-                onDuplicate = { links.onDuplicateClick(it.id) },
+                onCopy = { links.onCopyClick(it.id) },
                 onComplete = viewModel.actions::complete,
                 onUndo = { viewModel.actions.undo(it.id) },
                 onDelete = { objectActions.request(ObjectAction.DELETE, it.id) },

@@ -37,10 +37,11 @@ of `core:data`. Task categories stay in `feature:masterdata`, the tasks settings
   today, yellow soon; done tasks keep them like Grocy's rows), category ("Uncategorized" like
   Grocy), assigned to, userfields. A tap opens the form. Grocy's "Mark task as completed" or
   "Undo task" stays on the row; swiping towards the end does the same, towards the start asks to
-  delete; both are also in the menu or accessibility actions. "Duplicate" in the menu, which
-  Grocy's web frontend lacks, opens the form of a new task filled in from it (`TaskRoute(copyOf)`,
-  `ObjectFormViewModel(copyOf)`): the focus in the name, the userfields copied except files and
-  pictures, which belong to the original on the server; it counts as unsaved until saved.
+  delete; both are also in the menu or accessibility actions. "Copy" in the menu (Grocy's word
+  for copying products and recipes), which Grocy's web frontend lacks for tasks, opens the form of
+  a new task filled in from it (`TaskRoute(copyOf)`, `ObjectFormViewModel(copyOf)`): the focus in
+  the name, the userfields copied except files and pictures, which belong to the original on the
+  server; it counts as unsaved until saved.
 - Actions (`TaskActions`, `TaskActionsHost`): Grocy's message "Marked task %s as completed on %s"
   carries "Undo", where Grocy has none: a swipe is easily done by mistake. Failures say so in a
   snackbar, where Grocy only logs them.

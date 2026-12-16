@@ -926,7 +926,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">העתקה</string>
-  <string name="action_duplicate">שכפול</string>
   <string name="action_open_in_new_window">פתיחה בחלון חדש</string>
   <string name="drop_picture_here">שחררו כדי להגדיר את התמונה</string>
   <string name="drop_manual_here">שחררו את קובץ ה־PDF כאן</string>

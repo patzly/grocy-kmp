@@ -895,7 +895,6 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Másolás</string>
-  <string name="action_duplicate">Duplikálás</string>
   <string name="action_open_in_new_window">Megnyitás új ablakban</string>
   <string name="drop_picture_here">Engedje el a kép beállításához</string>
   <string name="drop_manual_here">Engedje el ide a PDF-et</string>
