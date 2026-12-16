@@ -894,6 +894,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Αντιγραφή</string>
+  <string name="action_duplicate">Δημιουργία αντιγράφου</string>
   <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
   <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
   <string name="drop_manual_here">Αφήστε το PDF εδώ</string>

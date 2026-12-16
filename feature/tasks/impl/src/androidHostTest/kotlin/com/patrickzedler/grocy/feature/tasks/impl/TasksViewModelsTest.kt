@@ -76,10 +76,15 @@ class TasksViewModelsTest {
         return viewModel
     }
 
-    private suspend fun TestScope.form(id: Int? = null): TaskFormViewModel {
+    private suspend fun TestScope.form(id: Int? = null, copyOf: Int? = null): TaskFormViewModel {
         environment.repository.refresh()
         environment.tasksRepository.refresh()
-        val viewModel = TaskFormViewModel(id, environment.repository, environment.tasksRepository)
+        val viewModel = TaskFormViewModel(
+            id,
+            environment.repository,
+            environment.tasksRepository,
+            copyOf,
+        )
         advanceUntilIdle()
         return viewModel
     }
@@ -205,6 +210,67 @@ class TasksViewModelsTest {
         assertEquals("2026-11-01", form.dueDate.text.toString())
         assertEquals(1, form.categoryId)
         assertEquals(1, form.assignedUserId)
+    }
+
+    @Test
+    fun aDuplicateIsANewTaskFilledInFromTheOriginal() = runTest(dispatcher) {
+        val viewModel = form(copyOf = 1)
+
+        assertTrue(viewModel.isNew)
+        val form = viewModel.form()
+        assertEquals("Mow the lawn", form.name.text.toString())
+        assertEquals("Mind the roses", form.description.text.toString())
+        assertEquals("2026-11-01", form.dueDate.text.toString())
+        assertEquals(1, form.categoryId)
+        assertTrue(viewModel.hasUnsavedChanges)
+    }
+
+    @Test
+    fun savingADuplicateCreatesATaskWithTheUserfieldsButNotTheFiles() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/objects/userfields",
+            body = """[{"id":1,"entity":"tasks","name":"area","caption":"Area",""" +
+                """"type":"text-single-line"},{"id":2,"entity":"tasks","name":"plan",""" +
+                """"caption":"Plan","type":"file"}]""",
+        )
+        environment.server.respond(
+            "/api/objects/tasks",
+            body = """[{"id":1,"name":"Mow the lawn","done":0,""" +
+                """"userfields":{"area":"Back","plan":"cGxhbi5wZGY=_plan.pdf"}}]""",
+        )
+        val viewModel = form(copyOf = 1)
+        viewModel.form().name.setTextAndPlaceCursorAtEnd("Mow the front lawn")
+
+        viewModel.events.test {
+            assertTrue(viewModel.save())
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Saved, awaitItem())
+        }
+        val posted = environment.server.requestsTo("/api/objects/tasks", HttpMethod.Post).single()
+        val body = Json.parseToJsonElement((posted.body as TextContent).text).jsonObject
+        assertEquals("Mow the front lawn", body.getValue("name").jsonPrimitive.content)
+        assertTrue(environment.server.requestsTo("/api/objects/tasks/1", HttpMethod.Put).isEmpty())
+        val userfields = environment.server.requests
+            .single { it.method == HttpMethod.Put && "/api/userfields/tasks/" in it.url.encodedPath }
+        val sent = (userfields.body as TextContent).text
+        assertTrue(""""area":"Back"""" in sent, sent)
+        assertFalse("plan" in sent, sent)
+    }
+
+    @Test
+    fun aDuplicateStartsOverEmptyAfterSaveAndAddAnother() = runTest(dispatcher) {
+        val viewModel = form(copyOf = 1)
+
+        viewModel.events.test {
+            viewModel.saveAndAddAnother { viewModel.save() }
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Created, awaitItem())
+        }
+
+        assertEquals("", viewModel.form().name.text.toString())
+        assertFalse(viewModel.hasUnsavedChanges)
     }
 
     @Test

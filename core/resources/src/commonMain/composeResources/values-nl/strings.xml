@@ -894,6 +894,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopieer</string>
+  <string name="action_duplicate">Dupliceren</string>
   <string name="action_open_in_new_window">Openen in nieuw venster</string>
   <string name="drop_picture_here">Loslaten om de afbeelding in te stellen</string>
   <string name="drop_manual_here">Laat de pdf hier los</string>

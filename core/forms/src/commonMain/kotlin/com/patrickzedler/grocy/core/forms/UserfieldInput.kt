@@ -10,13 +10,15 @@ import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 
 /**
  * Input of one userfield; [value] is what Grocy stores for it. Files and pictures are chosen
- * where [filesEditable] (forms that save online, through [savingFiles]), else shown only.
+ * where [filesEditable] (forms that save online, through [savingFiles]), else shown only. A value
+ * differing from [stored], the server's (by default the [initial] one), is sent.
  */
 @Stable
 class UserfieldInput(
     val userfield: Userfield,
     private val initial: String?,
     val filesEditable: Boolean = false,
+    private val stored: String? = initial,
 ) {
     val text = TextFieldState(
         if (userfield.type == UserfieldType.LINK_WITH_TITLE) "" else initial.orEmpty(),
@@ -73,8 +75,8 @@ class UserfieldInput(
     /** Only touched values are sent, like Grocy sends only changed userfields. */
     val isChanged: Boolean
         get() = if (userfield.type.isEditable) {
-            !sameUserfieldValue(value, initial) &&
-                !(userfield.type == UserfieldType.CHECKBOX && initial == null && !checked)
+            !sameUserfieldValue(value, stored) &&
+                !(userfield.type == UserfieldType.CHECKBOX && stored == null && !checked)
         } else {
             fileChange != null
         }

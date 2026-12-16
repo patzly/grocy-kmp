@@ -44,6 +44,7 @@ import com.patrickzedler.grocy.core.model.tasks.TasksOverviewField
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
+import com.patrickzedler.grocy.core.resources.action_duplicate
 import com.patrickzedler.grocy.core.resources.chores_assigned_to
 import com.patrickzedler.grocy.core.resources.ic_rounded_category
 import com.patrickzedler.grocy.core.resources.ic_rounded_check
@@ -66,6 +67,8 @@ import org.jetbrains.compose.resources.stringResource
 internal class TaskRowActions(
     /** Opens the task's form. */
     val onClick: (Task) -> Unit,
+    /** Opens the form of a new task filled in from it, which Grocy's web frontend lacks. */
+    val onDuplicate: (Task) -> Unit,
     val onComplete: (Task) -> Unit,
     val onUndo: (Task) -> Unit,
     val onDelete: (Task) -> Unit,
@@ -142,6 +145,9 @@ internal fun TaskListItem(
                         listOf(
                             AppBarMenuItem(stringResource(Res.string.task_edit)) {
                                 actions.onClick(task)
+                            },
+                            AppBarMenuItem(stringResource(Res.string.action_duplicate)) {
+                                actions.onDuplicate(task)
                             },
                             AppBarMenuItem(deleteText) { actions.onDelete(task) },
                         ),

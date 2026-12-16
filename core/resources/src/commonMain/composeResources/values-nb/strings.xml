@@ -894,6 +894,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopier</string>
+  <string name="action_duplicate">Dupliser</string>
   <string name="action_open_in_new_window">Åpne i nytt vindu</string>
   <string name="drop_picture_here">Slipp for å angi bildet</string>
   <string name="drop_manual_here">Slipp PDF-en her</string>

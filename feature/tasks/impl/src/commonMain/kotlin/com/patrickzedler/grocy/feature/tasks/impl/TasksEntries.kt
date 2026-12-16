@@ -54,6 +54,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(
             links = TasksLinks(
                 onCreateClick = { navigator.openDetail(TaskRoute()) },
                 onTaskClick = { navigator.openDetail(TaskRoute(it)) },
+                onDuplicateClick = { navigator.openDetail(TaskRoute(copyOf = it)) },
                 // Categories and settings live in scenes of their own
                 onCategoriesClick = { navigator.navigate(TaskCategoriesRoute) },
                 onSettingsClick = {
@@ -73,7 +74,9 @@ fun EntryProviderScope<NavKey>.tasksEntries(
 
     entry<TaskRoute>(metadata = detailPaneMetadata(TASKS_SCENE)) { route ->
         TaskScreen(
-            viewModel = viewModel { TaskFormViewModel(route.id, masterData, tasks) },
+            viewModel = viewModel {
+                TaskFormViewModel(route.id, masterData, tasks, route.copyOf)
+            },
             frame = formFrame(
                 navigator = navigator,
                 route = route,

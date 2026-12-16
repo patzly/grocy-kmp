@@ -96,14 +96,16 @@ internal data class TaskFormOptions(
 )
 
 /**
- * Grocy's task form: edits task [id] or creates one, assigned to the logged in user. A created
- * task closes the form like Grocy's "Save & close", [saveAndAddAnother] starts over instead.
+ * Grocy's task form: edits task [id] or creates one, assigned to the logged in user or filled in
+ * from task [copyOf]. A created task closes the form like Grocy's "Save & close",
+ * [saveAndAddAnother] starts over instead.
  */
 internal class TaskFormViewModel(
     id: Int?,
     repository: MasterDataRepository,
     private val tasks: TasksRepository,
-) : ObjectFormViewModel<TaskValues, TaskFormState>(id, repository) {
+    copyOf: Int? = null,
+) : ObjectFormViewModel<TaskValues, TaskFormState>(id, repository, copyOf) {
 
     val options: StateFlow<TaskFormOptions> = combine(
         repository.taskCategories,

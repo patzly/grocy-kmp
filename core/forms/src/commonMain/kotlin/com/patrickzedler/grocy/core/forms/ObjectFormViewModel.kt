@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.network.GrocyApiException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.channels.Channel
@@ -70,14 +71,19 @@ sealed interface ObjectFormEvent {
 }
 
 /**
- * Grocy's form of one master data object: edits the object with [id] or creates one. Reads the
- * database, saving is online only and stores what the server saved. Subclasses call [start] at
- * the end of their initialization.
+ * Grocy's form of one master data object: edits the object with [id] or creates one, filled in
+ * from the object [copyOf] if given (without its files). Reads the database, saving is online
+ * only and stores what the server saved. Subclasses call [start] at the end of their
+ * initialization.
  */
 abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
     id: Int?,
     protected val repository: MasterDataRepository,
+    copyOf: Int? = null,
 ) : ViewModel() {
+
+    // The object a new one starts as a copy of, only until the form starts over
+    private var copyOf: Int? = copyOf.takeIf { id == null }
 
     /** The edited object's id, [MasterDataRepository.NEW_OBJECT_ID] until it is created. */
     var objectId by mutableStateOf(id ?: MasterDataRepository.NEW_OBJECT_ID)
@@ -120,10 +126,13 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
                 }
         }
 
-    /** The form of the object [id], or of a new object without one; null if it is unknown. */
+    /**
+     * The form of the object [id], or of a new object without one; null if it is unknown. A copy
+     * gets the form of the copied object.
+     */
     protected abstract suspend fun createForm(id: Int?): F?
 
-    /** Userfield values of the object [id] by name; never called for new objects. */
+    /** Userfield values of the object [id] by name, also of a copy's original. */
     protected open suspend fun userfieldValues(id: Int): Map<String, String?> = emptyMap()
 
     /** Grocy's entity of the object's userfields, null for objects without. */
@@ -157,6 +166,7 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
     /** Starts over with the form of a new object, e.g. after Grocy's "Save & add another". */
     protected fun startNew() {
         objectId = MasterDataRepository.NEW_OBJECT_ID
+        copyOf = null
         errors = emptyMap()
         userfieldErrors = emptyMap()
         load = ObjectFormLoad.Loading
@@ -164,9 +174,11 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
     }
 
     private suspend fun load() {
+        val copied = copyOf.takeIf { isNew }
         val id = objectId.takeUnless { isNew }
-        var form = createForm(id)
-        if (id != null && form == null) {
+        val source = id ?: copied
+        var form = createForm(source)
+        if (source != null && form == null) {
             // Opened from a link before the objects were downloaded
             try {
                 refreshForUnknownObject()
@@ -175,25 +187,38 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
             } catch (_: GrocyApiException) {
                 // Not found either way
             }
-            form = createForm(id)
+            form = createForm(source)
         }
         if (form == null) {
             load = ObjectFormLoad.NotFound
             return
         }
-        val values = id?.let { userfieldValues(it) }
-        val userfields = userfieldEntity?.let { repository.userfields(it).first() }.orEmpty()
-            .map { field ->
-                UserfieldInput(
-                    userfield = field,
-                    initial = if (values != null) values[field.name] else {
-                        defaultUserfieldValue(field)
-                    },
-                    filesEditable = true,
-                )
+        val values = source?.let { userfieldValues(it) }
+        val fields = userfieldEntity?.let { repository.userfields(it).first() }.orEmpty()
+        val userfields = fields.map { field ->
+            val default = defaultUserfieldValue(field)
+            val initial = when {
+                values == null -> default
+                // A copy gets no files: they belong to the copied object on the server
+                copied != null && field.type in FILE_TYPES -> default
+                else -> values[field.name]
             }
-        savedValues = form.values()
-        savedUserfields = userfields.associate { it.userfield.name to it.value }
+            UserfieldInput(
+                userfield = field,
+                initial = initial,
+                filesEditable = true,
+                // The server has none of a copy's values yet, so they are sent like typed ones
+                stored = if (copied != null) default else initial,
+            )
+        }
+        if (copied != null) {
+            // A copy is unsaved and sends every copied value, like a new object typed in
+            savedValues = createForm(null)?.values()
+            savedUserfields = fields.associate { it.name to defaultUserfieldValue(it) }
+        } else {
+            savedValues = form.values()
+            savedUserfields = userfields.associate { it.userfield.name to it.value }
+        }
         load = ObjectFormLoad.Ready(form, userfields)
     }
 
@@ -245,3 +270,5 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
         return true
     }
 }
+
+private val FILE_TYPES = setOf(UserfieldType.FILE, UserfieldType.IMAGE)

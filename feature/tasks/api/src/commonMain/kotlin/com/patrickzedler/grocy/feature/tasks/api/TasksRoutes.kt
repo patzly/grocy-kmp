@@ -14,12 +14,13 @@ import kotlinx.serialization.modules.polymorphic
 data object TasksRoute : Route
 
 /**
- * Grocy's form of task [id], of a new task without one.
+ * Grocy's form of task [id], of a new task without one, filled in from task [copyOf] if given.
  */
 @Serializable
 @SerialName("task")
 data class TaskRoute(
     val id: Int? = null,
+    val copyOf: Int? = null,
 ) : DetailRoute
 
 val tasksRouteSerializers = SerializersModule {

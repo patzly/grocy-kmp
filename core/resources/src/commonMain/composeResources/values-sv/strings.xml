@@ -893,6 +893,7 @@
 
   <!-- Actions on objects, date and time pickers -->
   <string name="action_copy">Kopiera</string>
+  <string name="action_duplicate">Duplicera</string>
   <string name="action_open_in_new_window">Öppna i nytt fönster</string>
   <string name="drop_picture_here">Släpp för att ange bilden</string>
   <string name="drop_manual_here">Släpp PDF-filen här</string>
