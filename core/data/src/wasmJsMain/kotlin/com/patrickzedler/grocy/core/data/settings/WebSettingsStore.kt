@@ -83,6 +83,7 @@ class WebSettingsStore internal constructor(
             hue = storage.get(HUE)?.toFloatOrNull(),
             contrast = storage.get(CONTRAST),
             style = storage.get(STYLE),
+            dateFormat = storage.get(DATE_FORMAT),
         ),
     )
 
@@ -94,6 +95,7 @@ class WebSettingsStore internal constructor(
         storage.set(HUE, appearance.hue.toString())
         storage.set(CONTRAST, appearance.contrast.name)
         storage.set(STYLE, appearance.style.name)
+        storage.set(DATE_FORMAT, appearance.dateFormat.name)
         appearanceState.value = appearance
     }
 
@@ -394,6 +396,7 @@ class WebSettingsStore internal constructor(
         const val COLOR = "grocy.color"
         const val HUE = "grocy.hue"
         const val CONTRAST = "grocy.contrast"
+        const val DATE_FORMAT = "grocy.date_format"
         const val STYLE = "grocy.style"
         const val STOCK_OVERVIEW_FIELDS = "grocy.stockOverviewFields"
         const val STOCK_OVERVIEW_GROUPING = "grocy.stockOverviewGrouping"

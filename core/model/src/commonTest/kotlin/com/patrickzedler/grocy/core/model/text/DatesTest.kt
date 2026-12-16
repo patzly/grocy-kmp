@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.model.text
 
+import com.patrickzedler.grocy.core.model.AppDateFormat
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -66,6 +67,35 @@ class DatesTest {
     @Test
     fun datesAreWrittenWithTheirYear() {
         assertTrue("2026" in formatDate(20_750), formatDate(20_750))
+    }
+
+    @Test
+    fun numericDateFormatsWriteEveryPartWithItsZeros() {
+        val day = epochDayOf("2026-03-05")!!
+
+        assertEquals("05.03.2026", formatDate(day, AppDateFormat.DAY_MONTH_YEAR_DOTS))
+        assertEquals("05/03/2026", formatDate(day, AppDateFormat.DAY_MONTH_YEAR_SLASHES))
+        assertEquals("03/05/2026", formatDate(day, AppDateFormat.MONTH_DAY_YEAR))
+        assertEquals("2026-03-05", formatDate(day, AppDateFormat.ISO))
+    }
+
+    @Test
+    fun theSystemFormatIsTheLanguages() {
+        assertEquals(formatLanguageDate(20_750), formatDate(20_750, AppDateFormat.SYSTEM))
+    }
+
+    @Test
+    fun datesAndRangesFollowTheChosenFormat() {
+        val chosen = appDateFormat
+        try {
+            appDateFormat = AppDateFormat.DAY_MONTH_YEAR_DOTS
+
+            assertEquals("24.10.2026", formatDate(20_750))
+            assertEquals("24.10.2026 – 30.10.2026", formatDateRange(20_750, 20_756))
+            assertEquals(DateFieldOrder.DAY_MONTH_YEAR, languageDateOrder())
+        } finally {
+            appDateFormat = chosen
+        }
     }
 
     @Test

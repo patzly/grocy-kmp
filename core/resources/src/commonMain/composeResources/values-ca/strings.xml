@@ -383,6 +383,7 @@
   <string name="settings_server_logout_description">Torna a la pantalla d’inici de sessió</string>
   <string name="settings_language">Idioma</string>
   <string name="settings_language_system">Per defecte del sistema</string>
+  <string name="settings_date_format">Format de data</string>
   <string name="settings_language_system_description">L’idioma del teu dispositiu</string>
   <string name="settings_language_info">Les traduccions es fan amb IA i les revisen voluntaris. Si alguna cosa sona malament o hi falta el teu idioma, pots ajudar.</string>
   <string name="settings_theme">Tema</string>

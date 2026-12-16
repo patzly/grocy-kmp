@@ -1,8 +1,10 @@
 package com.patrickzedler.grocy.core.data.settings
 
 import com.patrickzedler.grocy.core.model.AppContrast
+import com.patrickzedler.grocy.core.model.AppDateFormat
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.text.appDateFormat
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -37,5 +39,19 @@ class AppearanceRepositoryTest {
             AppearanceSettings(theme = AppTheme.DARK, hue = 42f, contrast = AppContrast.HIGH)
         assertEquals(expected, settingsStore.appearance.value)
         assertEquals(expected, repository.appearance.value)
+    }
+
+    @Test
+    fun theChosenDateFormatFormatsEveryDate() = runTest {
+        val chosen = appDateFormat
+        try {
+            val repository = repository()
+
+            repository.update { it.copy(dateFormat = AppDateFormat.ISO) }
+
+            assertEquals(AppDateFormat.ISO, appDateFormat)
+        } finally {
+            appDateFormat = chosen
+        }
     }
 }

@@ -392,6 +392,7 @@
   <string name="settings_server_logout_description">Zpět na přihlašovací obrazovku</string>
   <string name="settings_language">Jazyk</string>
   <string name="settings_language_system">Výchozí nastavení systému</string>
+  <string name="settings_date_format">Formát data</string>
   <string name="settings_language_system_description">Jazyk vašeho zařízení</string>
   <string name="settings_language_info">Překlady vznikají pomocí AI a kontrolují je dobrovolníci. Pokud něco zní špatně nebo váš jazyk chybí, můžete pomoci.</string>
   <string name="settings_theme">Motiv</string>

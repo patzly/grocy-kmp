@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.core.data.settings
 
 import com.patrickzedler.grocy.core.model.AppColor
+import com.patrickzedler.grocy.core.model.AppDateFormat
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.BehaviorSettings
@@ -118,7 +119,9 @@ class SettingsBackupTest {
               "format": "grocy-kmp-settings",
               "version": 1,
               "settings": {
-                "appearance": {"theme": "DARK", "hue": 200.0},
+                "appearance": {
+                  "theme": "DARK", "hue": 200.0, "dateFormat": "DAY_MONTH_YEAR_DOTS"
+                },
                 "scannerEngine": "ML_KIT",
                 "stockOverview": {"fields": ["VALUE", "AMOUNT"], "ascending": false},
                 "shoppingMode": {"autoSync": false, "syncIntervalSeconds": 60},
@@ -131,7 +134,14 @@ class SettingsBackupTest {
 
         backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
 
-        assertEquals(AppearanceSettings(theme = AppTheme.DARK, hue = 200f), store.appearance.value)
+        assertEquals(
+            AppearanceSettings(
+                theme = AppTheme.DARK,
+                hue = 200f,
+                dateFormat = AppDateFormat.DAY_MONTH_YEAR_DOTS,
+            ),
+            store.appearance.value,
+        )
         assertEquals(ScannerEngine.ML_KIT, store.scannerEngine.value)
         assertEquals(
             StockOverviewOptions(

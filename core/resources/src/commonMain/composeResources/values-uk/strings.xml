@@ -392,6 +392,7 @@
   <string name="settings_server_logout_description">Повернутися до екрана входу</string>
   <string name="settings_language">Мова</string>
   <string name="settings_language_system">Як у системі</string>
+  <string name="settings_date_format">Формат дати</string>
   <string name="settings_language_system_description">Мова вашого пристрою</string>
   <string name="settings_language_info">Переклади створюються за допомогою ШІ та перевіряються волонтерами. Якщо щось звучить неправильно або вашої мови немає, ви можете допомогти.</string>
   <string name="settings_theme">Тема</string>

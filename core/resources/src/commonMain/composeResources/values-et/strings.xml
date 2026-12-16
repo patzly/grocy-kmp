@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Tagasi sisselogimisvaatesse</string>
   <string name="settings_language">Keel</string>
   <string name="settings_language_system">Süsteemi vaikimisi</string>
+  <string name="settings_date_format">Kuupäeva vorming</string>
   <string name="settings_language_system_description">Sinu seadme keel</string>
   <string name="settings_language_info">Tõlked tehakse tehisintellekti abil ja vabatahtlikud kontrollivad neid. Kui miski kõlab valesti või sinu keel puudub, saad aidata.</string>
   <string name="settings_theme">Teema</string>

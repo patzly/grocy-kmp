@@ -1,9 +1,11 @@
 package com.patrickzedler.grocy.core.data.settings
 
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.text.appDateFormat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 /**
@@ -15,9 +17,13 @@ class AppearanceRepository(
     scope: CoroutineScope,
 ) {
 
-    /** Null only for the moment at app start until the stored appearance is read. */
-    val appearance: StateFlow<AppearanceSettings?> =
-        settingsStore.appearance.stateIn(scope, SharingStarted.Eagerly, null)
+    /**
+     * Null only for the moment at app start until the stored appearance is read. Its date format
+     * goes to [appDateFormat], which every date the app formats follows.
+     */
+    val appearance: StateFlow<AppearanceSettings?> = settingsStore.appearance
+        .onEach { appDateFormat = it.dateFormat }
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     /** Changes the current appearance; nothing happens before it is read. */
     suspend fun update(transform: (AppearanceSettings) -> AppearanceSettings) {

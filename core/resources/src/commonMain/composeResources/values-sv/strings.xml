@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Tillbaka till inloggningsskärmen</string>
   <string name="settings_language">Språk</string>
   <string name="settings_language_system">Systemstandard</string>
+  <string name="settings_date_format">Datumformat</string>
   <string name="settings_language_system_description">Språket på din enhet</string>
   <string name="settings_language_info">Översättningarna görs med AI och granskas av frivilliga. Om något låter fel eller ditt språk saknas kan du hjälpa till.</string>
   <string name="settings_theme">Tema</string>

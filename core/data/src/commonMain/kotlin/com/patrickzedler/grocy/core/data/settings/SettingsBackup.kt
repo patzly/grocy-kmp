@@ -68,7 +68,14 @@ class SettingsBackup(private val store: SettingsStore) {
             AppearanceSettings(),
             store::setAppearance,
         ) {
-            appearanceOf(it.theme.name, it.color.name, it.hue, it.contrast.name, it.style.name)
+            appearanceOf(
+                it.theme.name,
+                it.color.name,
+                it.hue,
+                it.contrast.name,
+                it.style.name,
+                it.dateFormat.name,
+            )
         },
         Section(
             "scannerEngine",

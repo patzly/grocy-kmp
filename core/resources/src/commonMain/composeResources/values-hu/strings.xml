@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Vissza a bejelentkezési képernyőre</string>
   <string name="settings_language">Nyelv</string>
   <string name="settings_language_system">Rendszer alapértelmezése</string>
+  <string name="settings_date_format">Dátumformátum</string>
   <string name="settings_language_system_description">Az eszközöd nyelve</string>
   <string name="settings_language_info">A fordítások MI segítségével készülnek, és önkéntesek ellenőrzik őket. Ha valami rosszul hangzik, vagy hiányzik a nyelved, segíthetsz.</string>
   <string name="settings_theme">Téma</string>

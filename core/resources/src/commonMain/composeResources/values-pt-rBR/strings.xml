@@ -383,6 +383,7 @@
   <string name="settings_server_logout_description">Voltar para a tela de login</string>
   <string name="settings_language">Idioma</string>
   <string name="settings_language_system">Padrão do sistema</string>
+  <string name="settings_date_format">Formato de data</string>
   <string name="settings_language_system_description">O idioma do seu dispositivo</string>
   <string name="settings_language_info">As traduções são feitas com IA e revisadas por voluntários. Se algo parecer errado ou seu idioma estiver faltando, você pode ajudar.</string>
   <string name="settings_theme">Tema</string>

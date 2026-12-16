@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.core.model.text
 
+import com.patrickzedler.grocy.core.model.AppDateFormat
+import kotlin.concurrent.Volatile
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -164,8 +166,37 @@ fun grocyDateTimeOf(localMillis: Long): String {
         "${two(secondOfDay / 60 % 60)}:${two(secondOfDay % 60)}"
 }
 
+/**
+ * The date format chosen in the settings; the app's appearance repository sets it when the
+ * settings are read at app start and on every change.
+ */
+@Volatile
+var appDateFormat: AppDateFormat = AppDateFormat.SYSTEM
+
+/** [epochDay] in the chosen [appDateFormat], by default the app language's medium date. */
+fun formatDate(epochDay: Long): String = formatDate(epochDay, appDateFormat)
+
+/** [epochDay] in [format], e.g. as example of a choice in the settings. */
+fun formatDate(epochDay: Long, format: AppDateFormat): String =
+    numericDate(epochDay, format) ?: formatLanguageDate(epochDay)
+
+/** [epochDay] in the numeric [format], null for [AppDateFormat.SYSTEM]. */
+internal fun numericDate(epochDay: Long, format: AppDateFormat): String? {
+    val (year, month, day) = civilFromDays(epochDay)
+    val y = year.toString().padStart(4, '0')
+    val m = month.toString().padStart(2, '0')
+    val d = day.toString().padStart(2, '0')
+    return when (format) {
+        AppDateFormat.SYSTEM -> null
+        AppDateFormat.DAY_MONTH_YEAR_DOTS -> "$d.$m.$y"
+        AppDateFormat.DAY_MONTH_YEAR_SLASHES -> "$d/$m/$y"
+        AppDateFormat.MONTH_DAY_YEAR -> "$m/$d/$y"
+        AppDateFormat.ISO -> "$y-$m-$d"
+    }
+}
+
 /** [epochDay] as medium date of the app language, e.g. "Oct 24, 2026". */
-expect fun formatDate(epochDay: Long): String
+expect fun formatLanguageDate(epochDay: Long): String
 
 /** The weekday of [epochDay] in the app language, e.g. "Monday". */
 expect fun formatWeekday(epochDay: Long): String
@@ -188,8 +219,16 @@ expect fun formatMonthRange(start: Long, end: Long): String
 /** [epochDay] without year in the app language, e.g. "November 2". */
 expect fun formatDayAndMonth(epochDay: Long): String
 
+/** The days [start] to [end] in the chosen [appDateFormat], e.g. "Nov 2 – 8, 2026". */
+fun formatDateRange(start: Long, end: Long): String =
+    if (appDateFormat == AppDateFormat.SYSTEM) {
+        formatLanguageDateRange(start, end)
+    } else {
+        "${formatDate(start)} – ${formatDate(end)}"
+    }
+
 /** The days [start] to [end] as medium dates of the app language, e.g. "Nov 2 – 8, 2026". */
-expect fun formatDateRange(start: Long, end: Long): String
+expect fun formatLanguageDateRange(start: Long, end: Long): String
 
 /** The first day of the week in the app language's region, 0 for Sunday, 1 for Monday. */
 expect fun localeFirstDayOfWeek(): Int

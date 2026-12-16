@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.data.settings
 
+import com.patrickzedler.grocy.core.model.AppDateFormat
 import com.patrickzedler.grocy.core.model.AppPaletteStyle
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
@@ -31,6 +32,18 @@ class SettingValuesTest {
         assertEquals(
             AppearanceSettings(theme = AppTheme.DARK),
             appearanceOf(theme = "DARK", color = "RAINBOW", hue = 400f, contrast = "EXTREME"),
+        )
+    }
+
+    @Test
+    fun storedDateFormatIsReadAndAnUnknownOneIsTheSystems() {
+        assertEquals(
+            AppDateFormat.ISO,
+            appearanceOf(null, null, null, null, dateFormat = "ISO").dateFormat,
+        )
+        assertEquals(
+            AppDateFormat.SYSTEM,
+            appearanceOf(null, null, null, null, dateFormat = "JULIAN").dateFormat,
         )
     }
 

@@ -82,7 +82,9 @@ class AndroidSettingsStore(
     }
 
     override val appearance: Flow<AppearanceSettings> = preferences
-        .map { appearanceOf(it[THEME], it[COLOR], it[HUE], it[CONTRAST], it[STYLE]) }
+        .map {
+            appearanceOf(it[THEME], it[COLOR], it[HUE], it[CONTRAST], it[STYLE], it[DATE_FORMAT])
+        }
         .distinctUntilChanged()
 
     override suspend fun setAppearance(appearance: AppearanceSettings) {
@@ -92,6 +94,7 @@ class AndroidSettingsStore(
             it[HUE] = appearance.hue
             it[CONTRAST] = appearance.contrast.name
             it[STYLE] = appearance.style.name
+            it[DATE_FORMAT] = appearance.dateFormat.name
         }
     }
 
@@ -376,6 +379,7 @@ class AndroidSettingsStore(
         val COLOR = stringPreferencesKey("color")
         val HUE = floatPreferencesKey("hue")
         val CONTRAST = stringPreferencesKey("contrast")
+        val DATE_FORMAT = stringPreferencesKey("date_format")
         val STYLE = stringPreferencesKey("style")
         val STOCK_OVERVIEW_FIELDS = stringPreferencesKey("stock_overview_fields")
         val STOCK_OVERVIEW_GROUPING = stringPreferencesKey("stock_overview_grouping")

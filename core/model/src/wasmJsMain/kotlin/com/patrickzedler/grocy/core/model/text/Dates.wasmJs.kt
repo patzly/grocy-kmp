@@ -10,7 +10,7 @@ actual fun todayEpochDay(): Long = localTodayEpochDay().toLong()
 
 actual fun localNowMillis(): Long = localNowInBrowser().toLong()
 
-actual fun formatDate(epochDay: Long): String =
+actual fun formatLanguageDate(epochDay: Long): String =
     formatDateInBrowser(epochDay.toDouble() * MILLIS_PER_DAY)
 
 actual fun formatWeekday(epochDay: Long): String =
@@ -31,7 +31,7 @@ actual fun formatDayRange(start: Long, end: Long): String =
 actual fun formatDayAndMonth(epochDay: Long): String =
     formatDayAndMonthInBrowser(epochDay.toDouble() * MILLIS_PER_DAY)
 
-actual fun formatDateRange(start: Long, end: Long): String =
+actual fun formatLanguageDateRange(start: Long, end: Long): String =
     formatDateRangeInBrowser(start.toDouble() * MILLIS_PER_DAY, end.toDouble() * MILLIS_PER_DAY)
 
 actual fun formatMonthRange(start: Long, end: Long): String =

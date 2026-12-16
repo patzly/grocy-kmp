@@ -392,6 +392,7 @@
   <string name="settings_server_logout_description">Powrót do ekranu logowania</string>
   <string name="settings_language">Język</string>
   <string name="settings_language_system">Domyślny systemowy</string>
+  <string name="settings_date_format">Format daty</string>
   <string name="settings_language_system_description">Język Twojego urządzenia</string>
   <string name="settings_language_info">Tłumaczenia powstają z pomocą AI i są sprawdzane przez wolontariuszy. Jeśli coś brzmi źle lub brakuje Twojego języka, możesz pomóc.</string>
   <string name="settings_theme">Motyw</string>

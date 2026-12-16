@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Tilbake til innloggingsskjermen</string>
   <string name="settings_language">Språk</string>
   <string name="settings_language_system">Systemstandard</string>
+  <string name="settings_date_format">Datoformat</string>
   <string name="settings_language_system_description">Språket på enheten din</string>
   <string name="settings_language_info">Oversettelsene lages med KI og kontrolleres av frivillige. Hvis noe høres feil ut eller språket ditt mangler, kan du hjelpe til.</string>
   <string name="settings_theme">Tema</string>

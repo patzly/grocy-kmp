@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.settings
 
 import com.patrickzedler.grocy.core.model.AppColor
 import com.patrickzedler.grocy.core.model.AppContrast
+import com.patrickzedler.grocy.core.model.AppDateFormat
 import com.patrickzedler.grocy.core.model.AppPaletteStyle
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
@@ -24,6 +25,7 @@ internal fun appearanceOf(
     hue: Float?,
     contrast: String?,
     style: String? = null,
+    dateFormat: String? = null,
 ): AppearanceSettings {
     val default = AppearanceSettings()
     return AppearanceSettings(
@@ -32,6 +34,8 @@ internal fun appearanceOf(
         hue = hue?.takeIf { it in 0f..360f } ?: default.hue,
         style = AppPaletteStyle.entries.firstOrNull { it.name == style } ?: default.style,
         contrast = AppContrast.entries.firstOrNull { it.name == contrast } ?: default.contrast,
+        dateFormat = AppDateFormat.entries.firstOrNull { it.name == dateFormat }
+            ?: default.dateFormat,
     )
 }
 

@@ -12,6 +12,7 @@ data class AppearanceSettings(
     /** Variant of the color scheme for [AppColor.STATIC]. */
     val style: AppPaletteStyle = AppPaletteStyle.TONAL_SPOT,
     val contrast: AppContrast = AppContrast.STANDARD,
+    val dateFormat: AppDateFormat = AppDateFormat.SYSTEM,
 ) {
     companion object {
         /** Grocy green. */

@@ -365,6 +365,7 @@
   <string name="settings_server_logout_description">返回登录页面</string>
   <string name="settings_language">语言</string>
   <string name="settings_language_system">系统默认</string>
+  <string name="settings_date_format">日期格式</string>
   <string name="settings_language_system_description">您设备的语言</string>
   <string name="settings_language_info">翻译由 AI 生成，并由志愿者检查。如果有内容听起来不对，或者缺少您的语言，欢迎提供帮助。</string>
   <string name="settings_theme">主题</string>

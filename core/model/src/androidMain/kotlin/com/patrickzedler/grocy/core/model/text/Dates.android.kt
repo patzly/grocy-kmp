@@ -27,7 +27,7 @@ actual fun localNowMillis(): Long {
     return now + TimeZone.getDefault().getOffset(now)
 }
 
-actual fun formatDate(epochDay: Long): String =
+actual fun formatLanguageDate(epochDay: Long): String =
     DateFormat.getDateInstance(DateFormat.MEDIUM, regionalDateLocale())
         // The day itself, not its midnight in another time zone
         .apply { timeZone = TimeZone.getTimeZone("UTC") }
@@ -54,7 +54,7 @@ actual fun formatDayRange(start: Long, end: Long): String {
 actual fun formatDayAndMonth(epochDay: Long): String =
     skeletonFormat("MMMMd").format(utcDate(epochDay))
 
-actual fun formatDateRange(start: Long, end: Long): String {
+actual fun formatLanguageDateRange(start: Long, end: Long): String {
     // The format follows the device's time zone, noon keeps every day itself
     val interval = DateInterval(localNoonMillis(start), localNoonMillis(end))
     return DateIntervalFormat.getInstance("yMMMd", dateLocale())

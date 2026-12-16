@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Giriş ekranına dön</string>
   <string name="settings_language">Dil</string>
   <string name="settings_language_system">Sistem varsayılanı</string>
+  <string name="settings_date_format">Tarih biçimi</string>
   <string name="settings_language_system_description">Cihazınızın dili</string>
   <string name="settings_language_info">Çeviriler yapay zekâ ile yapılır ve gönüllüler tarafından kontrol edilir. Bir şey yanlış geliyorsa veya diliniz eksikse yardımcı olabilirsiniz.</string>
   <string name="settings_theme">Tema</string>

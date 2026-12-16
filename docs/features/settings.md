@@ -2,14 +2,14 @@
 
 The settings categories and pages, appearance and language. Moved from CLAUDE.md.
 
-Settings plan: the overview lists the categories General (language, theme, contrast), Server (server
+Settings plan: the overview lists the categories General (language, theme, contrast, date format), Server (server
 URL and logout; a group "Grocy" with the version and Grocy's settings, loaded from the server, its
 "Settings" menu; the server configuration, a dialog, and reloading it; on Android a group
 "Certificates"), Network (loading timeout, Tor with Orbot, HTTP or SOCKS5 proxy), Behavior
 (navigation, date and keyboard settings, Open Food Facts / Open Beauty Facts), Scanner (engine,
 front camera, 2D formats, barcode formats, external scanners), Notifications (per feature) and
 Shopping list (`shopping_cart`) as one group (`SettingsCategory`), then "Backup and restore" and
-"Reset all" as a second group. Built so far: the overview, General (language, theme, contrast),
+"Reset all" as a second group. Built so far: the overview, General (language, theme, contrast, date format),
 Server, Network (the loading timeout everywhere, the proxy on Android only, see below), Behavior
 (`BehaviorSettingsRoute`: `BehaviorSettings`, kept on the device in `SettingsStore`, DataStore keys
 `behavior_*`, `grocy.behavior*` on the web, read at app start by `BehaviorSettingsRepository`; first
@@ -184,13 +184,20 @@ the products in one step) and Backup and restore (below) and "Reset all" (below)
   (`MM-dd HH:mm:ss.SSS E ...`), the newest 300 lines in `sessionStorage` (survives a reload, not
   closing the tab or app). `redactSecrets` removes API keys (the web sends them in the URL),
   access tokens, Bearer tokens and ingress sessions before anything is stored.
-- Appearance (`AppearanceSettings`: theme, static/dynamic color, hue, palette style, contrast) lives
-  in `SettingsStore` (DataStore keys `theme`, `color`, `hue`, `style`, `contrast`; `grocy.theme`
+- Appearance (`AppearanceSettings`: theme, static/dynamic color, hue, palette style, contrast,
+  date format) lives in `SettingsStore` (DataStore keys `theme`, `color`, `hue`, `style`,
+  `contrast`, `date_format`; `grocy.theme`
   etc. on the web), read once at app start by `AppearanceRepository` (eager `StateFlow` in the app
   scope of `AppGraph`), which `GrocyApp` passes to `GrocyTheme(appearance)` and the General screen
   shows; nothing is drawn until it is read, so no default flashes up. Dynamic color shows only where
   `isDynamicColorAvailable` (Android 12+); its contrast follows the system from Android 14 on
   (`dynamicColorFollowsSystemContrast`), so the contrast buttons are disabled with dynamic color.
+  The date format (`AppDateFormat`, own group of General): as the language writes dates (with the
+  device's region) or "31.12.2026", "31/12/2026", "12/31/2026", "2026-12-31", each shown with
+  today's date; Android has no regional setting for it. `AppearanceRepository` puts it into
+  `appDateFormat` of `core:model`, which `formatDate` and `formatDateRange` follow, and with them
+  the typed date order "Like the language"; dates without year or with month names stay the
+  language's. Pages open after a change show it, the open ones once they format again.
   `HueSlider` (`core:design`) is the rainbow slider, colored with the same chroma and tone as the
   theme's seed; it vibrates exactly once per step (`SliderStepTracker`: drags report a step on every
   move) and ignores the stored hue while it is dragged or pressed (the value arrives late and would

@@ -392,6 +392,7 @@
   <string name="settings_server_logout_description">Вернуться к экрану входа</string>
   <string name="settings_language">Язык</string>
   <string name="settings_language_system">Как в системе</string>
+  <string name="settings_date_format">Формат даты</string>
   <string name="settings_language_system_description">Язык вашего устройства</string>
   <string name="settings_language_info">Переводы создаются с помощью ИИ и проверяются добровольцами. Если что-то звучит неправильно или вашего языка нет, вы можете помочь.</string>
   <string name="settings_theme">Тема</string>

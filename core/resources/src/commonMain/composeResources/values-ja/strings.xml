@@ -365,6 +365,7 @@
   <string name="settings_server_logout_description">ログイン画面に戻る</string>
   <string name="settings_language">言語</string>
   <string name="settings_language_system">システムの既定</string>
+  <string name="settings_date_format">日付の形式</string>
   <string name="settings_language_system_description">デバイスの言語</string>
   <string name="settings_language_info">翻訳はAIで作成され、ボランティアが確認しています。おかしな表現がある場合や、お使いの言語がない場合は、ぜひご協力ください。</string>
   <string name="settings_theme">テーマ</string>

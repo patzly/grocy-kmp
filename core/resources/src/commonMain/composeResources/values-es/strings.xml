@@ -383,6 +383,7 @@
   <string name="settings_server_logout_description">Volver a la pantalla de inicio de sesión</string>
   <string name="settings_language">Idioma</string>
   <string name="settings_language_system">Predeterminado del sistema</string>
+  <string name="settings_date_format">Formato de fecha</string>
   <string name="settings_language_system_description">El idioma de su dispositivo</string>
   <string name="settings_language_info">Las traducciones se hacen con IA y las revisan voluntarios. Si algo suena mal o falta su idioma, puede ayudar.</string>
   <string name="settings_theme">Tema</string>

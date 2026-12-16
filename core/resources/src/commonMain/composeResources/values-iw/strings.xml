@@ -383,6 +383,7 @@
   <string name="settings_server_logout_description">חזרה למסך הכניסה</string>
   <string name="settings_language">שפה</string>
   <string name="settings_language_system">בררת המחדל של המערכת</string>
+  <string name="settings_date_format">תבנית תאריך</string>
   <string name="settings_language_system_description">השפה של המכשיר שלך</string>
   <string name="settings_language_info">התרגומים נוצרים בעזרת בינה מלאכותית ונבדקים על ידי מתנדבים. אם משהו נשמע לא נכון או שהשפה שלך חסרה, אפשר לעזור.</string>
   <string name="settings_theme">ערכת נושא</string>

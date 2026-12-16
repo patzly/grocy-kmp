@@ -365,6 +365,7 @@
   <string name="settings_server_logout_description">返回登入畫面</string>
   <string name="settings_language">語言</string>
   <string name="settings_language_system">系統預設</string>
+  <string name="settings_date_format">日期格式</string>
   <string name="settings_language_system_description">您裝置的語言</string>
   <string name="settings_language_info">翻譯由 AI 產生，並由志工檢查。如果內容聽起來不對，或缺少您的語言，歡迎協助改進。</string>
   <string name="settings_theme">主題</string>

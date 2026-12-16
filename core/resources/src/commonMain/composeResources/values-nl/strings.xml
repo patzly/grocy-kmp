@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Terug naar het aanmeldscherm</string>
   <string name="settings_language">Taal</string>
   <string name="settings_language_system">Systeemstandaard</string>
+  <string name="settings_date_format">Datumnotatie</string>
   <string name="settings_language_system_description">De taal van je apparaat</string>
   <string name="settings_language_info">Vertalingen worden met AI gemaakt en door vrijwilligers gecontroleerd. Klinkt iets niet goed of ontbreekt je taal, dan kun je helpen.</string>
   <string name="settings_theme">Thema</string>

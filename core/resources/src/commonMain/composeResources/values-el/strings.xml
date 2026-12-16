@@ -374,6 +374,7 @@
   <string name="settings_server_logout_description">Επιστροφή στην οθόνη σύνδεσης</string>
   <string name="settings_language">Γλώσσα</string>
   <string name="settings_language_system">Προεπιλογή συστήματος</string>
+  <string name="settings_date_format">Μορφή ημερομηνίας</string>
   <string name="settings_language_system_description">Η γλώσσα της συσκευής σας</string>
   <string name="settings_language_info">Οι μεταφράσεις γίνονται με τεχνητή νοημοσύνη και ελέγχονται από εθελοντές. Αν κάτι ακούγεται λάθος ή λείπει η γλώσσα σας, μπορείτε να βοηθήσετε.</string>
   <string name="settings_theme">Θέμα</string>
