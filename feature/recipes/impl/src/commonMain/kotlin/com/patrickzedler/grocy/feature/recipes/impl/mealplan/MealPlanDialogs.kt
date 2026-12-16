@@ -160,6 +160,7 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
     { index, count ->
         DropdownItem(
             label = stringResource(Res.string.recipe_nesting_recipe),
+            searchable = true,
             autoFocus = state.isNew,
             options = state.choices.recipes.map { DropdownOption(it.id, it.name) },
             selectedId = state.recipeId,

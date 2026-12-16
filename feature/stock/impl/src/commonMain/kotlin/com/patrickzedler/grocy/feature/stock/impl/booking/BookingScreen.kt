@@ -682,6 +682,7 @@ private fun recipeItem(viewModel: BookingViewModel, options: BookingOptions): Gr
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.booking_recipe),
+            searchable = true,
             options = viewModel.recipes.entries
                 .sortedBy { it.value.lowercase() }
                 .map { DropdownOption(it.key, it.value) },

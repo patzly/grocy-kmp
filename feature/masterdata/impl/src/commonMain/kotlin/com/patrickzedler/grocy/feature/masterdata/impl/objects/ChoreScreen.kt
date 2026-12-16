@@ -351,6 +351,7 @@ internal fun ChoreScreen(
                     { index, count ->
                         DropdownItem(
                             label = stringResource(Res.string.chore_product),
+                            searchable = true,
                             // Active products; a disabled one stays visible while chosen
                             options = options.products
                                 .filter { it.active || it.id == form.productId }

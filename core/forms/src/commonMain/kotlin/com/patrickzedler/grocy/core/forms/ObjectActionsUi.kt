@@ -322,6 +322,7 @@ private fun MergeDialog(
             Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                 DropdownItem(
                     label = stringResource(texts.keep),
+                    searchable = true,
                     options = options,
                     selectedId = keepId,
                     onSelectedIdChange = { keepId = it },
@@ -333,6 +334,7 @@ private fun MergeDialog(
                 )
                 DropdownItem(
                     label = stringResource(texts.remove),
+                    searchable = true,
                     options = options,
                     selectedId = removeId,
                     onSelectedIdChange = { removeId = it },

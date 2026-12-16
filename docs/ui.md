@@ -267,7 +267,11 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   "None"), typed text survives rotating, folding and new window sizes (`DropdownTextState`, saved
   with the text), opens through its arrow or while typing and closes on a choice or once the text
   names an option completely; a tap on the field or its trailing action (scan) only focuses, the
-  arrow never does (choosing needs no keyboard); its menu is one expressive menu group in a
+  arrow never does (choosing needs no keyboard). Typing is only for `searchable` pickers, like
+  Grocy's comboboxes: products, recipes, the chore and battery to track and every picker taking
+  codes (`onSubmitText`); the others are Grocy's selects (users, locations, units, categories,
+  ...): read only, no cursor or keyboard, a tap anywhere on the field except its buttons opens all
+  options, the choice keeps the focus there. Its menu is one expressive menu group in a
   `DropdownMenuPopup`, not `ExposedDropdownMenu`, whose old menu padding sits outside the scrolling
   and cuts the items off, and no `ExposedDropdownMenuBox` either: it focuses the field whenever its
   menu opens), units of text fields go in the `suffix` slot of `RoundedTextField`.

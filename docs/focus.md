@@ -75,7 +75,8 @@ A new form with a scanner adds a `ScannerForm` entry, gets its state from
 - A picker (`SearchableDropdownField`): the keyboard's action takes the best suggestion for typed
   text and goes on. Without typed text it changes nothing. A tapped suggestion goes on as well
   while the field has the focus; a choice from the arrow leaves the keyboard closed, the arrow
-  exists to choose without it.
+  exists to choose without it. A picker that is no `searchable` one has no keyboard at all: a tap
+  on it opens its options, a choice stays in the field, arrow down opens them from the keyboard.
 - Rows a user adds (the login's headers for a proxy) focus their first field when added; the API
   key goes on to them with `Next`, the last row's value submits with `Done`.
 - The browser of a login on a proxy (`BrowserLoginDialog`) leaves the focus to the login page;

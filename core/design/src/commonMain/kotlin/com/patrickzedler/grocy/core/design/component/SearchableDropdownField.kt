@@ -1,9 +1,11 @@
 package com.patrickzedler.grocy.core.design.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -37,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.InputMode
@@ -50,6 +53,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
@@ -87,7 +91,9 @@ data class DropdownOption(
  * arrow shows all of them, and choosing one or typing one completely closes it. Tapping the
  * field itself only focuses it for typing; the arrow opens the menu without focusing it, so
  * choosing needs no keyboard. The keyboard's action takes the best suggestion for typed text and
- * goes on to the next field, the last field of a form submits it instead.
+ * goes on to the next field, the last field of a form submits it instead. Without [searchable]
+ * it is a plain choice like Grocy's selects: no cursor or keyboard, a tap anywhere on the field
+ * opens all options.
  *
  * @param noneLabel makes the choice optional: offered as first suggestion, it clears the field.
  * @param help explains the field in the tooltip of a [HelpButton], the first of its actions.
@@ -104,6 +110,8 @@ data class DropdownOption(
  *   only takes the focus after a choice.
  * @param onFocusChange whether the field has the focus.
  * @param onUnmatchedTextChange the typed text naming no option, empty without such text.
+ * @param searchable whether text can be typed, like Grocy's comboboxes of products and recipes;
+ *   always for fields taking codes ([onSubmitText]).
  */
 @Composable
 fun SearchableDropdownField(
@@ -128,6 +136,7 @@ fun SearchableDropdownField(
     onKeyboardNext: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     onUnmatchedTextChange: (String) -> Unit = {},
+    searchable: Boolean = onSubmitText != null,
 ) {
     val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
@@ -251,7 +260,8 @@ fun SearchableDropdownField(
     // A suggestion tapped while typing goes on to the next field, the keyboard stays open for it
     fun chooseFromMenu(id: Int?) {
         choose(id)
-        if (!isFocused || inputModeManager.inputMode != InputMode.Touch) return
+        // A plain choice keeps the focus: going on would open the keyboard of the next field
+        if (!searchable || !isFocused || inputModeManager.inputMode != InputMode.Touch) return
         if (isLastField) focusManager.clearFocus() else goOn()
     }
 
@@ -272,12 +282,21 @@ fun SearchableDropdownField(
     // Material's ExposedDropdownMenuBox focuses the field whenever its menu opens, which opened
     // the keyboard for a tap on the arrow, and the menu jumped up once it was there
     var fieldWidth by remember { mutableIntStateOf(0) }
+    var trailingWidth by remember { mutableIntStateOf(0) }
+    val ownFocusRequester = remember { FocusRequester() }
+    fun toggleMenu() {
+        haptic.confirm()
+        // A tap on the field of an open menu closes it on touch down already (outside the
+        // menu); that tap must not open it again
+        val justClosed = lastClose?.elapsedNow()?.let { it < ReopenDelay }
+        expanded = !expanded && justClosed != true
+    }
     Box(modifier = modifier) {
         RoundedTextField(
             state = textState,
             modifier = Modifier
                 .fillMaxWidth()
-                .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
+                .focusRequester(focusRequester ?: ownFocusRequester)
                 .onSizeChanged { fieldWidth = it.width }
                 // A combobox: the arrows move through the suggestions, the focus stays here
                 .onPreviewKeyEvent { event ->
@@ -349,29 +368,27 @@ fun SearchableDropdownField(
                     isFocused = focus.isFocused
                 },
             enabled = enabled,
+            readOnly = !searchable,
             label = { Text(label) },
             trailingIcon = {
                 val arrow = @Composable {
                     DropdownArrow(
                         expanded = isMenuShown,
                         enabled = enabled,
-                        onClick = {
-                            haptic.confirm()
-                            // A tap on the arrow of an open menu closes it on touch down already
-                            // (outside the menu); that tap must not open it again
-                            val justClosed = lastClose?.elapsedNow()?.let { it < ReopenDelay }
-                            expanded = !expanded && justClosed != true
-                        },
+                        onClick = ::toggleMenu,
                     )
                 }
-                if (help != null || trailingAction != null) {
-                    TextFieldActions {
-                        if (help != null) HelpButton(title = label, text = help)
-                        trailingAction?.invoke()
+                // Measured, so the tap area of a plain choice leaves the buttons to themselves
+                Box(Modifier.onSizeChanged { trailingWidth = it.width }) {
+                    if (help != null || trailingAction != null) {
+                        TextFieldActions {
+                            if (help != null) HelpButton(title = label, text = help)
+                            trailingAction?.invoke()
+                            arrow()
+                        }
+                    } else {
                         arrow()
                     }
-                } else {
-                    arrow()
                 }
             },
             supportingText = (if (showUnmatched) unmatchedText else supportingText)
@@ -396,6 +413,22 @@ fun SearchableDropdownField(
                 } == true
             },
         )
+        if (!searchable && enabled) {
+            // The whole field opens the choices; the field takes the focus without a keyboard,
+            // so one being typed into elsewhere closes. Screen readers use the field's actions.
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .padding(end = with(LocalDensity.current) { trailingWidth.toDp() })
+                    .focusProperties { canFocus = false }
+                    .clearAndSetSemantics {}
+                    .clickCursor()
+                    .clickable(interactionSource = null, indication = null) {
+                        (focusRequester ?: ownFocusRequester).requestFocus()
+                        toggleMenu()
+                    },
+            )
+        }
         // An expressive menu group instead of ExposedDropdownMenu: that one wraps its items in
         // the padding of the old menus outside the scrolling, which cuts them off and breaks
         // the group's concentric corners. Not focusable, so the keyboard stays for typing; a tap

@@ -431,7 +431,8 @@ private fun HintText(hint: String?) {
  * A choice of objects as segmented item [index] of [count], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
  * option, so the form can refuse to save; [focusRequester] focuses the field for typing. [help]
- * is like [TextItem]'s. The other focus parameters are [SearchableDropdownField]'s.
+ * is like [TextItem]'s. The other focus parameters and [searchable] are
+ * [SearchableDropdownField]'s.
  */
 @Composable
 fun DropdownItem(
@@ -459,6 +460,7 @@ fun DropdownItem(
     onKeyboardNext: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     onUnmatchedTextChange: (String) -> Unit = {},
+    searchable: Boolean = onSubmitText != null,
 ) {
     SegmentedContainer(index = index, count = count, modifier = modifier) {
         SearchableDropdownField(
@@ -482,6 +484,7 @@ fun DropdownItem(
             onKeyboardNext = onKeyboardNext,
             onFocusChange = onFocusChange,
             onUnmatchedTextChange = onUnmatchedTextChange,
+            searchable = searchable,
         )
         HintText(hint)
         // Belongs to the field, e.g. the scanner of its scan action

@@ -917,6 +917,7 @@ private fun GeneralItems(
         { index, count ->
             DropdownItem(
                 label = stringResource(Res.string.product_parent),
+                searchable = true,
                 options = candidates.toOptions(form.parentProductId) { it.id to it.name },
                 selectedId = form.parentProductId,
                 onSelectedIdChange = { form.parentProductId = it },

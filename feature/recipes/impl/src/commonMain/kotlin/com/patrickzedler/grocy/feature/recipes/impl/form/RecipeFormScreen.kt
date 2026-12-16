@@ -238,6 +238,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                 { index, count ->
                     DropdownItem(
                         label = stringResource(Res.string.recipe_produces_product),
+                        searchable = true,
                         options = form.products.map { DropdownOption(it.id, it.name) },
                         selectedId = form.productId,
                         onSelectedIdChange = { form.productId = it },
