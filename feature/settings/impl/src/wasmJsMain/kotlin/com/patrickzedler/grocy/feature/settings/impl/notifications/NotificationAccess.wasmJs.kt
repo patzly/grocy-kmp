@@ -26,6 +26,7 @@ internal actual fun rememberNotificationAccess(): NotificationAccess {
             override val exactAlarmsBlocked = false
             override val batteryOptimized = false
             override val onlyWhileOpen = true
+            override val hasCategoryIcons = false
 
             override fun request() {
                 scope.launch {

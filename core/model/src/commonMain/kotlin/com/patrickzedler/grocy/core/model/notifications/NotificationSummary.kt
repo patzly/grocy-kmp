@@ -29,14 +29,65 @@ data class NotificationSection(
 
 /**
  * The content of a notification. [isStale] when the server could not be reached and it shows the
- * last known state; [dueSoonDays] are the user's days of "due soon" for this kind.
+ * last known state; [dueSoonDays] are the user's days of "due soon" for this kind. [isExample]
+ * when "Show now" had nothing to tell: the sections' names come from [exampleNamesOf] then.
  */
 data class NotificationSummary(
     val kind: NotificationKind,
     val sections: List<NotificationSection>,
     val dueSoonDays: Int = 0,
     val isStale: Boolean = false,
+    val isExample: Boolean = false,
 )
+
+/**
+ * What "Show now" shows when there is nothing to tell right now, so the user sees what the
+ * notification of [kind] looks like: a section per topic it tells about with [config], every one
+ * when none is chosen. The names are the platform's to fill in ([exampleNamesOf]), in its language.
+ */
+fun exampleNotificationSummary(
+    kind: NotificationKind,
+    settings: NotificationKindSettings,
+    config: ServerConfig,
+    dueSoonDays: Int,
+): NotificationSummary {
+    val available = kind.topics.filter { it.isAvailable(config) }
+    val topics = available.filter { it in settings.topics }.ifEmpty { available }
+    return NotificationSummary(
+        kind = kind,
+        sections = topics.map { NotificationSection(it, emptyList()) },
+        dueSoonDays = dueSoonDays,
+        isExample = true,
+    )
+}
+
+/**
+ * The example names of [topic], taken from [names], the example names of its kind (seven
+ * products, four chores, three tasks, batteries or meals): overlapping like real ones, what is
+ * due today is due soon as well.
+ */
+fun exampleNamesOf(topic: NotificationTopic, names: List<String>): List<String> {
+    val range = when (topic) {
+        NotificationTopic.STOCK_DUE_SOON -> 0..2
+        NotificationTopic.STOCK_OVERDUE -> 3..3
+        NotificationTopic.STOCK_EXPIRED -> 4..4
+        NotificationTopic.STOCK_BELOW_MIN -> 5..6
+        NotificationTopic.CHORES_OVERDUE -> 0..0
+        NotificationTopic.CHORES_DUE_TODAY -> 1..2
+        NotificationTopic.CHORES_DUE_SOON -> 1..3
+        NotificationTopic.TASKS_OVERDUE,
+        NotificationTopic.BATTERIES_OVERDUE,
+        -> 0..0
+        NotificationTopic.TASKS_DUE_TODAY,
+        NotificationTopic.BATTERIES_DUE_TODAY,
+        -> 1..1
+        NotificationTopic.TASKS_DUE_SOON,
+        NotificationTopic.BATTERIES_DUE_SOON,
+        -> 1..2
+        NotificationTopic.MEAL_PLAN_TODAY -> 0..2
+    }
+    return names.slice(range.first..minOf(range.last, names.lastIndex))
+}
 
 private fun sectionsOf(
     settings: NotificationKindSettings,

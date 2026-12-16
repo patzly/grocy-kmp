@@ -4,7 +4,6 @@ import com.patrickzedler.grocy.core.data.notifications.NotificationAlarm
 import com.patrickzedler.grocy.core.data.notifications.NotificationDataSource
 import com.patrickzedler.grocy.core.data.notifications.NotificationRepository
 import com.patrickzedler.grocy.core.data.notifications.Notifier
-import com.patrickzedler.grocy.core.data.notifications.ShowNowResult
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.notifications.NotificationKindSettings
@@ -23,7 +22,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -46,7 +44,11 @@ class NotificationSettingsViewModelTest {
 
     private val notifier = object : Notifier {
         val cancelled = mutableListOf<NotificationKind>()
-        override suspend fun show(summary: NotificationSummary, silently: Boolean) = true
+        val shown = mutableListOf<NotificationSummary>()
+        override suspend fun show(summary: NotificationSummary, silently: Boolean): Boolean {
+            shown += summary
+            return true
+        }
         override suspend fun cancel(kind: NotificationKind) {
             cancelled += kind
         }
@@ -159,12 +161,24 @@ class NotificationSettingsViewModelTest {
     }
 
     @Test
-    fun nothingToShowIsReported() = runTest(dispatcher) {
+    fun nothingToShowShowsAnExampleInstead() = runTest(dispatcher) {
         val viewModel = viewModel(this)
 
         viewModel.showNow(NotificationKind.STOCK)
+        advanceUntilIdle()
 
-        assertEquals(ShowNowResult.NOTHING_TO_TELL, viewModel.showNowProblems.first())
+        assertTrue(notifier.shown.single().isExample)
+        assertNull(viewModel.showingNow)
+    }
+
+    @Test
+    fun categoryIconsCanBeTurnedOff() = runTest(dispatcher) {
+        val viewModel = viewModel(this)
+
+        viewModel.setCategoryIcons(false)
+        advanceUntilIdle()
+
+        assertFalse(store.notificationSettings.value.categoryIcons)
     }
 
     @Test

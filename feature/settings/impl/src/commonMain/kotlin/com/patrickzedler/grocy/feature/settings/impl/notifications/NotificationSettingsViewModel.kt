@@ -38,7 +38,7 @@ internal class NotificationSettingsViewModel(
 
     private val showNowProblemChannel = Channel<ShowNowResult>(Channel.BUFFERED)
 
-    /** "Show now" had nothing to tell about or could not show it; success speaks for itself. */
+    /** "Show now" could not show it; success speaks for itself. */
     val showNowProblems: Flow<ShowNowResult> = showNowProblemChannel.receiveAsFlow()
 
     /** Whose "Show now" is downloading the current state, which can take a moment. */
@@ -47,6 +47,10 @@ internal class NotificationSettingsViewModel(
 
     fun setShoppingList(type: ShoppingListNotificationType, enabled: Boolean) {
         viewModelScope.launch { enableShoppingList(type, enabled) }
+    }
+
+    fun setCategoryIcons(enabled: Boolean) {
+        viewModelScope.launch { repository.update { it.copy(categoryIcons = enabled) } }
     }
 
     fun setEnabled(kind: NotificationKind, enabled: Boolean) =

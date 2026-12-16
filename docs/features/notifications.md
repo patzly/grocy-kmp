@@ -27,9 +27,18 @@ sentences), each opens the feature's page.
   (`deliveriesAfterChange`). After a logout everything counts as delivered today.
 - "Show now" removes the kind's notification first, because platforms replace one with the same
   tag or id without a sound or popup, which would look as if nothing happened. The item shows a
-  loading indicator while it downloads. It says so when there is nothing to tell
-  (`ShowNowResult.NOTHING_TO_TELL`) or the platform did not take it (`FAILED`, `Notifier.show`
-  returns false).
+  loading indicator while it downloads. When there is nothing to tell it shows an example instead
+  (`exampleNotificationSummary`, `NotificationSummary.isExample`), so the user sees what the
+  notification looks like: a sentence per chosen topic (every available one when none is chosen)
+  with made up names of the app's language (string arrays `notifications_example_*`, sliced per
+  topic by `exampleNamesOf`, what is due today also due soon), marked "Example" where the last
+  known state's note goes. It says so when the platform did not take it (`FAILED`,
+  `Notifier.show` returns false).
+- Category icons (group General, on by default, `NotificationSettings.categoryIcons`, stored as
+  `ICONS=0|1` after the kinds): every notification's small icon is the one of its feature's start
+  screen section (`ic_notification_<kind>` of `apps/shared`, the shopping list's cart for its
+  changes); off, all show Grocy's `ic_notification`. Android only (`hasCategoryIcons`): browsers
+  show their own small icon and the site's icon.
 - Current state: every notification downloads first (`RepositoryNotificationDataSource`, at most
   20 seconds, per kind on its own). If the server cannot be reached it does not wait: it shows what
   is stored, computed for today and marked as last known state, and tries again every 15 minutes,

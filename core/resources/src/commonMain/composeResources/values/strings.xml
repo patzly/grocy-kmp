@@ -1566,10 +1566,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Only what is assigned to me</string>
   <string name="notifications_show_now">Show now</string>
-  <string name="notifications_show_now_hint">Shows what the notification says right now</string>
-  <string name="notifications_nothing">Nothing to tell about right now</string>
+  <string name="notifications_show_now_hint">Shows what the notification says right now, or an example when there is nothing to tell</string>
   <string name="notifications_show_failed">The notification could not be shown. Check that notifications are allowed.</string>
   <string name="notifications_stale">Last known state, the server could not be reached</string>
+  <string name="notifications_example">Example, there is nothing to tell right now</string>
+  <string-array name="notifications_example_products">
+    <item>Milk</item>
+    <item>Yogurt</item>
+    <item>Eggs</item>
+    <item>Cream cheese</item>
+    <item>Minced meat</item>
+    <item>Coffee</item>
+    <item>Butter</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Clean the bathroom</item>
+    <item>Water the plants</item>
+    <item>Vacuum</item>
+    <item>Take out the trash</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Pay the electricity bill</item>
+    <item>Call the plumber</item>
+    <item>Return the library books</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Smoke detector</item>
+    <item>TV remote</item>
+    <item>Bike light</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pancakes</item>
+    <item>Spaghetti bolognese</item>
+    <item>Vegetable soup</item>
+  </string-array>
+  <string name="notifications_category_icons">Icons of the features</string>
+  <string name="notifications_category_icons_hint">Every notification shows the icon of its feature, such as the one of the tasks. Otherwise Grocy's icon.</string>
   <string name="notifications_blocked">Notifications are blocked</string>
   <string name="notifications_blocked_settings">Tap to allow them in the system settings.</string>
   <string name="notifications_blocked_browser">Allow them in the site settings of your browser.</string>

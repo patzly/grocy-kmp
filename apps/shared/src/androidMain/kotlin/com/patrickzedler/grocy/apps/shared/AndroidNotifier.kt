@@ -32,7 +32,7 @@ internal class AndroidNotifier(
         createChannel(summary.kind)
         val text = notificationTextOf(summary)
         val notification = NotificationCompat.Builder(context, summary.kind.channelId)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(smallIcon(summary.kind.iconRes))
             .setColor(appPrimaryColor(context, settingsStore.appearance.first()).toArgb())
             .setContentTitle(text.title)
             .setContentText(text.text)
@@ -74,7 +74,7 @@ internal class AndroidNotifier(
         }
         val lines = shoppingListNotificationLines(names)
         val notification = NotificationCompat.Builder(context, SHOPPING_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(smallIcon(R.drawable.ic_notification_shopping_list))
             .setColor(appPrimaryColor(context, settingsStore.appearance.first()).toArgb())
             .setContentTitle(title)
             .setContentText(lines.joinToString(" "))
@@ -91,6 +91,14 @@ internal class AndroidNotifier(
             false
         }
     }
+
+    // Grocy's icon for everything, unless the user wants to tell them apart at a glance
+    private suspend fun smallIcon(categoryIcon: Int): Int =
+        if (settingsStore.readNotificationSettings().categoryIcons) {
+            categoryIcon
+        } else {
+            R.drawable.ic_notification
+        }
 
     override suspend fun cancelShoppingListChanges() {
         manager.cancel(SHOPPING_NOTIFICATION_ID)
@@ -148,6 +156,16 @@ internal class AndroidNotifier(
         }
     }
 }
+
+/** The icon of the kind's feature, the one of the start screen's section. */
+private val NotificationKind.iconRes: Int
+    get() = when (this) {
+        NotificationKind.STOCK -> R.drawable.ic_notification_stock
+        NotificationKind.CHORES -> R.drawable.ic_notification_chores
+        NotificationKind.TASKS -> R.drawable.ic_notification_tasks
+        NotificationKind.BATTERIES -> R.drawable.ic_notification_batteries
+        NotificationKind.MEAL_PLAN -> R.drawable.ic_notification_meal_plan
+    }
 
 private val NotificationKind.channelId: String
     get() = "daily_${name.lowercase()}"

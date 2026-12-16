@@ -1653,10 +1653,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Только назначенное мне</string>
   <string name="notifications_show_now">Показать сейчас</string>
-  <string name="notifications_show_now_hint">Показывает, что сообщает уведомление прямо сейчас</string>
-  <string name="notifications_nothing">Сейчас сообщать не о чем</string>
+  <string name="notifications_show_now_hint">Показывает, что уведомление сообщает сейчас, или пример, если сообщать не о чем</string>
   <string name="notifications_show_failed">Не удалось показать уведомление. Проверьте, разрешены ли уведомления.</string>
   <string name="notifications_stale">Последнее известное состояние, сервер был недоступен</string>
+  <string name="notifications_example">Пример, сейчас сообщать не о чем</string>
+  <string-array name="notifications_example_products">
+    <item>Молоко</item>
+    <item>Йогурт</item>
+    <item>Яйца</item>
+    <item>Сливочный сыр</item>
+    <item>Фарш</item>
+    <item>Кофе</item>
+    <item>Сливочное масло</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Убрать ванную</item>
+    <item>Полить растения</item>
+    <item>Пропылесосить</item>
+    <item>Вынести мусор</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Оплатить счёт за электричество</item>
+    <item>Позвонить сантехнику</item>
+    <item>Вернуть книги в библиотеку</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Датчик дыма</item>
+    <item>Пульт от телевизора</item>
+    <item>Велосипедный фонарь</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Блины</item>
+    <item>Спагетти болоньезе</item>
+    <item>Овощной суп</item>
+  </string-array>
+  <string name="notifications_category_icons">Значки разделов</string>
+  <string name="notifications_category_icons_hint">Каждое уведомление показывает значок своего раздела, например задач. Иначе значок Grocy.</string>
   <string name="notifications_blocked">Уведомления заблокированы</string>
   <string name="notifications_blocked_settings">Нажмите, чтобы разрешить их в настройках системы.</string>
   <string name="notifications_blocked_browser">Разрешите их в настройках сайта в браузере.</string>

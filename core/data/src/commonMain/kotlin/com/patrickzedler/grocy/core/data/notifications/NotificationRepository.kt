@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.notifications.NotificationSettings
 import com.patrickzedler.grocy.core.model.notifications.deliveriesAfterChange
 import com.patrickzedler.grocy.core.model.notifications.dueNotificationKinds
+import com.patrickzedler.grocy.core.model.notifications.exampleNotificationSummary
 import com.patrickzedler.grocy.core.model.notifications.nextNotificationCheck
 import com.patrickzedler.grocy.core.model.notifications.notificationDayOf
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -26,7 +27,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** What [NotificationRepository.showNow] did. */
-enum class ShowNowResult { SHOWN, NOTHING_TO_TELL, FAILED }
+enum class ShowNowResult { SHOWN, FAILED }
 
 /**
  * The daily notifications: when to show them, what they say and that each comes once a day.
@@ -224,7 +225,8 @@ class NotificationRepository(
     }
 
     /**
-     * Shows what the notification of [kind] would say right now, whatever its time is. The one
+     * Shows what the notification of [kind] would say right now, whatever its time is, or an
+     * example of it when there is nothing to tell, so the user sees what it looks like. The one
      * already there goes first: platforms replace it without a sound or a popup, which for a tap
      * on "Show now" would look as if nothing happened.
      */
@@ -232,13 +234,22 @@ class NotificationRepository(
         val fresh = dataSource.refresh(setOf(kind))
         val settings = settingsStore.readNotificationSettings()
         return try {
-            val summary = dataSource.summary(kind, settings[kind], now())
+            val current = dataSource.summary(kind, settings[kind], now())
+            val summary = if (current.sections.isEmpty()) {
+                exampleNotificationSummary(
+                    kind = kind,
+                    settings = settings[kind],
+                    config = serverConfig.first(),
+                    dueSoonDays = current.dueSoonDays,
+                )
+            } else {
+                current.copy(isStale = kind !in fresh)
+            }
             notifier.cancel(kind)
-            when {
-                summary.sections.isEmpty() -> ShowNowResult.NOTHING_TO_TELL
-                notifier.show(summary.copy(isStale = kind !in fresh), silently = false) ->
-                    ShowNowResult.SHOWN
-                else -> ShowNowResult.FAILED
+            if (notifier.show(summary, silently = false)) {
+                ShowNowResult.SHOWN
+            } else {
+                ShowNowResult.FAILED
             }
         } catch (e: CancellationException) {
             throw e

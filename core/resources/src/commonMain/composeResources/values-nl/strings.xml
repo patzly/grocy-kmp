@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Alleen wat aan mij is toegewezen</string>
   <string name="notifications_show_now">Nu tonen</string>
-  <string name="notifications_show_now_hint">Toont wat de melding op dit moment zegt</string>
-  <string name="notifications_nothing">Er is op dit moment niets te melden</string>
+  <string name="notifications_show_now_hint">Toont wat de melding nu zegt, of een voorbeeld als er niets te melden is</string>
   <string name="notifications_show_failed">De melding kon niet worden weergegeven. Controleer of meldingen zijn toegestaan.</string>
   <string name="notifications_stale">Laatst bekende stand, de server was niet bereikbaar</string>
+  <string name="notifications_example">Voorbeeld, er is op dit moment niets te melden</string>
+  <string-array name="notifications_example_products">
+    <item>Melk</item>
+    <item>Yoghurt</item>
+    <item>Eieren</item>
+    <item>Roomkaas</item>
+    <item>Gehakt</item>
+    <item>Koffie</item>
+    <item>Boter</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Badkamer schoonmaken</item>
+    <item>Planten water geven</item>
+    <item>Stofzuigen</item>
+    <item>Vuilnis buitenzetten</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Energierekening betalen</item>
+    <item>Loodgieter bellen</item>
+    <item>Boeken terugbrengen naar de bibliotheek</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Rookmelder</item>
+    <item>Afstandsbediening tv</item>
+    <item>Fietslamp</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pannenkoeken</item>
+    <item>Spaghetti bolognese</item>
+    <item>Groentesoep</item>
+  </string-array>
+  <string name="notifications_category_icons">Pictogrammen van de onderdelen</string>
+  <string name="notifications_category_icons_hint">Elke melding toont het pictogram van zijn onderdeel, zoals dat van de taken. Anders het pictogram van Grocy.</string>
   <string name="notifications_blocked">Meldingen zijn geblokkeerd</string>
   <string name="notifications_blocked_settings">Tik om ze toe te staan in de systeeminstellingen.</string>
   <string name="notifications_blocked_browser">Sta ze toe in de site-instellingen van je browser.</string>

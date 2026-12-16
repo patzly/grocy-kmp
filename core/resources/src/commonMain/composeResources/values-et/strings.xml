@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Ainult mulle määratud</string>
   <string name="notifications_show_now">Kuva kohe</string>
-  <string name="notifications_show_now_hint">Näitab, mida teavitus praegu ütleks</string>
-  <string name="notifications_nothing">Praegu pole millestki teatada</string>
+  <string name="notifications_show_now_hint">Näitab, mida teavitus praegu ütleb, või näidet, kui pole midagi teatada</string>
   <string name="notifications_show_failed">Teavitust ei saanud kuvada. Kontrolli, kas teavitused on lubatud.</string>
   <string name="notifications_stale">Viimane teadaolev seis, serveriga ei saadud ühendust</string>
+  <string name="notifications_example">Näide, praegu pole midagi teatada</string>
+  <string-array name="notifications_example_products">
+    <item>Piim</item>
+    <item>Jogurt</item>
+    <item>Munad</item>
+    <item>Toorjuust</item>
+    <item>Hakkliha</item>
+    <item>Kohv</item>
+    <item>Või</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Vannituba koristada</item>
+    <item>Taimi kasta</item>
+    <item>Tolmu imeda</item>
+    <item>Prügi välja viia</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Elektriarve maksta</item>
+    <item>Torumehele helistada</item>
+    <item>Raamatud raamatukokku viia</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Suitsuandur</item>
+    <item>Teleri pult</item>
+    <item>Rattatuli</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pannkoogid</item>
+    <item>Spagetid bolognese</item>
+    <item>Köögiviljasupp</item>
+  </string-array>
+  <string name="notifications_category_icons">Valdkondade ikoonid</string>
+  <string name="notifications_category_icons_hint">Iga teavitus näitab oma valdkonna ikooni, näiteks ülesannete oma. Muidu Grocy ikooni.</string>
   <string name="notifications_blocked">Teavitused on blokeeritud</string>
   <string name="notifications_blocked_settings">Puuduta, et lubada need süsteemi seadetes.</string>
   <string name="notifications_blocked_browser">Luba need oma brauseri saidiseadetes.</string>

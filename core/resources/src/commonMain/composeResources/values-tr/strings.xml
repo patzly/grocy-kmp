@@ -1542,10 +1542,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Yalnızca bana atananlar</string>
   <string name="notifications_show_now">Şimdi göster</string>
-  <string name="notifications_show_now_hint">Bildirimin şu anda ne söylediğini gösterir</string>
-  <string name="notifications_nothing">Şu anda bildirilecek bir şey yok</string>
+  <string name="notifications_show_now_hint">Bildirimin şu anda ne söylediğini ya da bildirilecek bir şey yoksa bir örneği gösterir</string>
   <string name="notifications_show_failed">Bildirim gösterilemedi. Bildirimlere izin verildiğini kontrol edin.</string>
   <string name="notifications_stale">Bilinen son durum, sunucuya ulaşılamadı</string>
+  <string name="notifications_example">Örnek, şu anda bildirilecek bir şey yok</string>
+  <string-array name="notifications_example_products">
+    <item>Süt</item>
+    <item>Yoğurt</item>
+    <item>Yumurta</item>
+    <item>Krem peynir</item>
+    <item>Kıyma</item>
+    <item>Kahve</item>
+    <item>Tereyağı</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Banyoyu temizle</item>
+    <item>Bitkileri sula</item>
+    <item>Süpürge çek</item>
+    <item>Çöpü çıkar</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Elektrik faturasını öde</item>
+    <item>Tesisatçıyı ara</item>
+    <item>Kitapları kütüphaneye iade et</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Duman dedektörü</item>
+    <item>TV kumandası</item>
+    <item>Bisiklet lambası</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pankek</item>
+    <item>Bolonez soslu spagetti</item>
+    <item>Sebze çorbası</item>
+  </string-array>
+  <string name="notifications_category_icons">Bölümlerin simgeleri</string>
+  <string name="notifications_category_icons_hint">Her bildirim kendi bölümünün simgesini gösterir, örneğin görevlerinkini. Aksi halde Grocy simgesini.</string>
   <string name="notifications_blocked">Bildirimler engellendi</string>
   <string name="notifications_blocked_settings">Sistem ayarlarında izin vermek için dokunun.</string>
   <string name="notifications_blocked_browser">Tarayıcınızın site ayarlarında izin verin.</string>

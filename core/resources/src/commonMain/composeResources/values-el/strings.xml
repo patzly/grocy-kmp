@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Μόνο όσα έχουν ανατεθεί σε εμένα</string>
   <string name="notifications_show_now">Εμφάνιση τώρα</string>
-  <string name="notifications_show_now_hint">Δείχνει τι λέει η ειδοποίηση αυτή τη στιγμή</string>
-  <string name="notifications_nothing">Δεν υπάρχει τίποτα να αναφερθεί αυτή τη στιγμή</string>
+  <string name="notifications_show_now_hint">Δείχνει τι λέει η ειδοποίηση αυτή τη στιγμή ή ένα παράδειγμα, όταν δεν υπάρχει κάτι να αναφερθεί</string>
   <string name="notifications_show_failed">Δεν ήταν δυνατή η εμφάνιση της ειδοποίησης. Ελέγξτε ότι οι ειδοποιήσεις επιτρέπονται.</string>
   <string name="notifications_stale">Τελευταία γνωστή κατάσταση, ο διακομιστής δεν ήταν προσβάσιμος</string>
+  <string name="notifications_example">Παράδειγμα, αυτή τη στιγμή δεν υπάρχει κάτι να αναφερθεί</string>
+  <string-array name="notifications_example_products">
+    <item>Γάλα</item>
+    <item>Γιαούρτι</item>
+    <item>Αυγά</item>
+    <item>Τυρί κρέμα</item>
+    <item>Κιμάς</item>
+    <item>Καφές</item>
+    <item>Βούτυρο</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Καθάρισμα μπάνιου</item>
+    <item>Πότισμα φυτών</item>
+    <item>Σκούπισμα</item>
+    <item>Βγάλσιμο σκουπιδιών</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Πληρωμή λογαριασμού ρεύματος</item>
+    <item>Τηλεφώνημα στον υδραυλικό</item>
+    <item>Επιστροφή βιβλίων στη βιβλιοθήκη</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Ανιχνευτής καπνού</item>
+    <item>Τηλεχειριστήριο TV</item>
+    <item>Φανάρι ποδηλάτου</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Τηγανίτες</item>
+    <item>Μακαρόνια μπολονέζ</item>
+    <item>Χορτόσουπα</item>
+  </string-array>
+  <string name="notifications_category_icons">Εικονίδια των ενοτήτων</string>
+  <string name="notifications_category_icons_hint">Κάθε ειδοποίηση δείχνει το εικονίδιο της ενότητάς της, όπως αυτό των εργασιών. Αλλιώς το εικονίδιο του Grocy.</string>
   <string name="notifications_blocked">Οι ειδοποιήσεις είναι αποκλεισμένες</string>
   <string name="notifications_blocked_settings">Πατήστε για να τις επιτρέψετε στις ρυθμίσεις συστήματος.</string>
   <string name="notifications_blocked_browser">Επιτρέψτε τις στις ρυθμίσεις ιστότοπου του προγράμματος περιήγησης.</string>

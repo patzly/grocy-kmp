@@ -61,22 +61,29 @@ data class NotificationKindSettings(
     val onlyMine: Boolean = false,
 )
 
-/** The settings of every [NotificationKind], kept on the device. */
+/**
+ * The settings of every [NotificationKind], kept on the device. [categoryIcons]: every
+ * notification shows the icon of its feature, otherwise Grocy's.
+ */
 data class NotificationSettings(
     private val kinds: Map<NotificationKind, NotificationKindSettings> =
         NotificationKind.entries.associateWith(::defaultsOf),
+    val categoryIcons: Boolean = true,
 ) {
     operator fun get(kind: NotificationKind): NotificationKindSettings = kinds.getValue(kind)
 
     fun with(kind: NotificationKind, settings: NotificationKindSettings) =
-        NotificationSettings(kinds + (kind to settings))
+        copy(kinds = kinds + (kind to settings))
 
     /** The kinds that are turned on, whether their feature is available or not. */
     val enabledKinds: Set<NotificationKind>
         get() = NotificationKind.entries.filterTo(mutableSetOf()) { this[it].enabled }
 
-    /** What [of] reads back: "KIND=enabled;minute;TOPIC,TOPIC;1;mine", joined with "|". */
-    fun stored(): String = NotificationKind.entries.joinToString(KIND_SEPARATOR) { kind ->
+    /**
+     * What [of] reads back: "KIND=enabled;minute;TOPIC,TOPIC;1;mine" per kind, then
+     * "ICONS=categoryIcons", joined with "|".
+     */
+    fun stored(): String = NotificationKind.entries.map { kind ->
         val settings = this[kind]
         listOf(
             settings.enabled.stored(),
@@ -86,18 +93,24 @@ data class NotificationSettings(
             TRUE,
             settings.onlyMine.stored(),
         ).joinToString(PART_SEPARATOR, prefix = "${kind.name}=")
-    }
+    }.plus("$ICONS_KEY=${categoryIcons.stored()}").joinToString(KIND_SEPARATOR)
 
     companion object {
         /** Reads [stored]; what a newer version wrote falls back to the defaults. */
         fun of(stored: String?): NotificationSettings {
-            val kinds = stored.orEmpty().split(KIND_SEPARATOR).mapNotNull { part ->
+            val parts = stored.orEmpty().split(KIND_SEPARATOR)
+            val kinds = parts.mapNotNull { part ->
                 val kind = NotificationKind.entries
                     .firstOrNull { it.name == part.substringBefore('=') }
                     ?: return@mapNotNull null
                 kind to kindSettingsOf(kind, part.substringAfter('='))
             }
-            return NotificationSettings(NotificationSettings().kinds + kinds)
+            val icons = parts.firstOrNull { it.substringBefore('=') == ICONS_KEY }
+            return NotificationSettings(
+                kinds = NotificationSettings().kinds + kinds,
+                // On until turned off, also for what was stored before there was a choice
+                categoryIcons = icons?.substringAfter('=') != FALSE,
+            )
         }
 
         private fun kindSettingsOf(kind: NotificationKind, text: String): NotificationKindSettings {
@@ -128,6 +141,7 @@ private fun Boolean.stored() = if (this) TRUE else FALSE
 internal const val MINUTES_PER_HOUR = 60
 internal const val MINUTES_PER_DAY = 24 * MINUTES_PER_HOUR
 private const val KIND_SEPARATOR = "|"
+private const val ICONS_KEY = "ICONS"
 private const val PART_SEPARATOR = ";"
 private const val TOPIC_SEPARATOR = ","
 private const val TRUE = "1"

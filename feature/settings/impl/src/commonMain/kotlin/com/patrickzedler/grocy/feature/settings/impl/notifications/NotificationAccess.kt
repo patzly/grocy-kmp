@@ -29,6 +29,9 @@ internal interface NotificationAccess {
     /** A browser only runs the app while it is open. */
     val onlyWhileOpen: Boolean
 
+    /** Android shows a small icon of the app's choice; browsers show their own or the site's. */
+    val hasCategoryIcons: Boolean
+
     fun request()
 
     fun openSettings()

@@ -5,10 +5,17 @@ import com.patrickzedler.grocy.core.model.notifications.NotificationSection
 import com.patrickzedler.grocy.core.model.notifications.NotificationSummary
 import com.patrickzedler.grocy.core.model.notifications.NotificationTopic
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListChangeNames
+import com.patrickzedler.grocy.core.model.notifications.exampleNamesOf
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.masterdata_batteries
 import com.patrickzedler.grocy.core.resources.masterdata_chores
 import com.patrickzedler.grocy.core.resources.meal_plan_title
+import com.patrickzedler.grocy.core.resources.notifications_example
+import com.patrickzedler.grocy.core.resources.notifications_example_batteries
+import com.patrickzedler.grocy.core.resources.notifications_example_chores
+import com.patrickzedler.grocy.core.resources.notifications_example_meals
+import com.patrickzedler.grocy.core.resources.notifications_example_products
+import com.patrickzedler.grocy.core.resources.notifications_example_tasks
 import com.patrickzedler.grocy.core.resources.notifications_meal_plan_today
 import com.patrickzedler.grocy.core.resources.notifications_names_and
 import com.patrickzedler.grocy.core.resources.notifications_names_more
@@ -34,8 +41,10 @@ import com.patrickzedler.grocy.core.resources.start_tasks_due_soon
 import com.patrickzedler.grocy.core.resources.start_tasks_due_today
 import com.patrickzedler.grocy.core.resources.start_tasks_overdue
 import com.patrickzedler.grocy.core.resources.tasks_title
+import org.jetbrains.compose.resources.StringArrayResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.getStringArray
 
 /**
  * A notification in words: [text] for one line, [details] each topic on a line of its own when
@@ -76,15 +85,36 @@ internal suspend fun shoppingListNotificationLines(names: ShoppingListChangeName
 
 /** Says [summary] with the sentences of the start screen, Grocy's messages above its tables. */
 internal suspend fun notificationTextOf(summary: NotificationSummary): NotificationText {
-    val sentences = summary.sections.map { section ->
+    val sections = if (summary.isExample) {
+        val names = getStringArray(exampleNamesResourceOf(summary.kind))
+        summary.sections
+            .map { it.copy(names = exampleNamesOf(it.topic, names)) }
+            .filter { it.names.isNotEmpty() }
+    } else {
+        summary.sections
+    }
+    val sentences = sections.map { section ->
         sentenceWithNames(sentenceOf(section, summary.dueSoonDays), namesOf(section.names))
     }
     return NotificationText(
         title = notificationTitleOf(summary.kind),
         text = sentences.joinToString(" "),
         details = sentences.joinToString("\n"),
-        note = if (summary.isStale) getString(Res.string.notifications_stale) else null,
+        note = when {
+            summary.isExample -> getString(Res.string.notifications_example)
+            summary.isStale -> getString(Res.string.notifications_stale)
+            else -> null
+        },
     )
+}
+
+/** Made up names for the example of [kind], in the app's language. */
+private fun exampleNamesResourceOf(kind: NotificationKind): StringArrayResource = when (kind) {
+    NotificationKind.STOCK -> Res.array.notifications_example_products
+    NotificationKind.CHORES -> Res.array.notifications_example_chores
+    NotificationKind.TASKS -> Res.array.notifications_example_tasks
+    NotificationKind.BATTERIES -> Res.array.notifications_example_batteries
+    NotificationKind.MEAL_PLAN -> Res.array.notifications_example_meals
 }
 
 /** A sentence of the start screen continued with [names], ended by the template's punctuation. */

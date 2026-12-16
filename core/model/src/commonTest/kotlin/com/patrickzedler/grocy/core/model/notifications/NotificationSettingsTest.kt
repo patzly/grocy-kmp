@@ -75,6 +75,25 @@ class NotificationSettingsTest {
     }
 
     @Test
+    fun categoryIconsAreOnUntilTurnedOff() {
+        assertTrue(NotificationSettings.of(null).categoryIcons)
+        // Stored before there was a choice
+        assertTrue(NotificationSettings.of("STOCK=1;450;STOCK_OVERDUE;1;0").categoryIcons)
+        assertFalse(NotificationSettings.of("STOCK=1;450;STOCK_OVERDUE;1;0|ICONS=0").categoryIcons)
+    }
+
+    @Test
+    fun turnedOffCategoryIconsAreStoredWithTheKinds() {
+        val settings = NotificationSettings(categoryIcons = false)
+            .with(NotificationKind.TASKS, NotificationSettings()[NotificationKind.TASKS])
+
+        val read = NotificationSettings.of(settings.stored())
+
+        assertFalse(read.categoryIcons)
+        assertEquals(settings, read)
+    }
+
+    @Test
     fun whatANewerVersionWroteFallsBack() {
         val settings = NotificationSettings.of("STOCK=1;99999;NEW_TOPIC|NEW_KIND=1;5;A;1;1")
 

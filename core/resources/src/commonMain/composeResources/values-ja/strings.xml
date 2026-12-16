@@ -1488,10 +1488,42 @@
   <string name="notifications_sentence_names">%1$s：%2$s。</string>
   <string name="notifications_only_mine">自分に割り当てられたものだけ</string>
   <string name="notifications_show_now">今すぐ表示</string>
-  <string name="notifications_show_now_hint">現時点の通知内容を表示します</string>
-  <string name="notifications_nothing">現在お知らせすることはありません</string>
+  <string name="notifications_show_now_hint">現時点の通知内容を表示します。お知らせすることがない場合は例を表示します</string>
   <string name="notifications_show_failed">通知を表示できませんでした。通知が許可されているか確認してください。</string>
   <string name="notifications_stale">最後に確認した状態です。サーバーに接続できませんでした</string>
+  <string name="notifications_example">例です。現在お知らせすることはありません</string>
+  <string-array name="notifications_example_products">
+    <item>牛乳</item>
+    <item>ヨーグルト</item>
+    <item>卵</item>
+    <item>クリームチーズ</item>
+    <item>ひき肉</item>
+    <item>コーヒー</item>
+    <item>バター</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>浴室の掃除</item>
+    <item>植物の水やり</item>
+    <item>掃除機がけ</item>
+    <item>ゴミ出し</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>電気代の支払い</item>
+    <item>水道屋さんに電話</item>
+    <item>図書館に本を返す</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>煙感知器</item>
+    <item>テレビのリモコン</item>
+    <item>自転車のライト</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>パンケーキ</item>
+    <item>スパゲッティ・ボロネーゼ</item>
+    <item>野菜スープ</item>
+  </string-array>
+  <string name="notifications_category_icons">機能ごとのアイコン</string>
+  <string name="notifications_category_icons_hint">各通知にその機能のアイコン（タスクのアイコンなど）を表示します。オフにすると Grocy のアイコンになります。</string>
   <string name="notifications_blocked">通知がブロックされています</string>
   <string name="notifications_blocked_settings">タップしてシステム設定で許可してください。</string>
   <string name="notifications_blocked_browser">ブラウザのサイト設定で許可してください。</string>

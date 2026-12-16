@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Nur was mir zugewiesen ist</string>
   <string name="notifications_show_now">Jetzt anzeigen</string>
-  <string name="notifications_show_now_hint">Zeigt, was die Benachrichtigung gerade sagt</string>
-  <string name="notifications_nothing">Gerade gibt es nichts zu melden</string>
+  <string name="notifications_show_now_hint">Zeigt, was die Benachrichtigung gerade sagt, oder ein Beispiel, wenn es nichts zu melden gibt</string>
   <string name="notifications_show_failed">Die Benachrichtigung konnte nicht angezeigt werden. Prüfe, ob Benachrichtigungen erlaubt sind.</string>
   <string name="notifications_stale">Letzter bekannter Stand, der Server war nicht erreichbar</string>
+  <string name="notifications_example">Beispiel, gerade gibt es nichts zu melden</string>
+  <string-array name="notifications_example_products">
+    <item>Milch</item>
+    <item>Joghurt</item>
+    <item>Eier</item>
+    <item>Frischkäse</item>
+    <item>Hackfleisch</item>
+    <item>Kaffee</item>
+    <item>Butter</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Bad putzen</item>
+    <item>Pflanzen gießen</item>
+    <item>Staubsaugen</item>
+    <item>Müll rausbringen</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Stromrechnung bezahlen</item>
+    <item>Klempner anrufen</item>
+    <item>Bücher in die Bibliothek zurückbringen</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Rauchmelder</item>
+    <item>TV-Fernbedienung</item>
+    <item>Fahrradlicht</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pfannkuchen</item>
+    <item>Spaghetti Bolognese</item>
+    <item>Gemüsesuppe</item>
+  </string-array>
+  <string name="notifications_category_icons">Symbole der Bereiche</string>
+  <string name="notifications_category_icons_hint">Jede Benachrichtigung zeigt das Symbol ihres Bereichs, etwa das der Aufgaben. Sonst das Symbol von Grocy.</string>
   <string name="notifications_blocked">Benachrichtigungen sind blockiert</string>
   <string name="notifications_blocked_settings">Tippe, um sie in den Systemeinstellungen zu erlauben.</string>
   <string name="notifications_blocked_browser">Erlaube sie in den Website-Einstellungen deines Browsers.</string>

@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Bare det som er tildelt meg</string>
   <string name="notifications_show_now">Vis nå</string>
-  <string name="notifications_show_now_hint">Viser hva varselet sier akkurat nå</string>
-  <string name="notifications_nothing">Ingenting å melde akkurat nå</string>
+  <string name="notifications_show_now_hint">Viser hva varselet sier akkurat nå, eller et eksempel når det ikke er noe å melde</string>
   <string name="notifications_show_failed">Varselet kunne ikke vises. Sjekk at varsler er tillatt.</string>
   <string name="notifications_stale">Siste kjente status, serveren kunne ikke nås</string>
+  <string name="notifications_example">Eksempel, det er ingenting å melde akkurat nå</string>
+  <string-array name="notifications_example_products">
+    <item>Melk</item>
+    <item>Yoghurt</item>
+    <item>Egg</item>
+    <item>Kremost</item>
+    <item>Kjøttdeig</item>
+    <item>Kaffe</item>
+    <item>Smør</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Vaske badet</item>
+    <item>Vanne plantene</item>
+    <item>Støvsuge</item>
+    <item>Ta ut søpla</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Betale strømregningen</item>
+    <item>Ringe rørleggeren</item>
+    <item>Levere bøkene på biblioteket</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Røykvarsler</item>
+    <item>TV-fjernkontroll</item>
+    <item>Sykkellykt</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pannekaker</item>
+    <item>Spaghetti bolognese</item>
+    <item>Grønnsakssuppe</item>
+  </string-array>
+  <string name="notifications_category_icons">Ikoner for områdene</string>
+  <string name="notifications_category_icons_hint">Hvert varsel viser ikonet til sitt område, for eksempel oppgavenes. Ellers Grocys ikon.</string>
   <string name="notifications_blocked">Varsler er blokkert</string>
   <string name="notifications_blocked_settings">Trykk for å tillate dem i systeminnstillingene.</string>
   <string name="notifications_blocked_browser">Tillat dem i nettstedsinnstillingene i nettleseren.</string>

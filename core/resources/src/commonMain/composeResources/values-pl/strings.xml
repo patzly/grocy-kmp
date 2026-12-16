@@ -1653,10 +1653,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Tylko to, co przypisano do mnie</string>
   <string name="notifications_show_now">Pokaż teraz</string>
-  <string name="notifications_show_now_hint">Pokazuje, co powiadomienie mówi w tej chwili</string>
-  <string name="notifications_nothing">W tej chwili nie ma o czym informować</string>
+  <string name="notifications_show_now_hint">Pokazuje, co powiadomienie mówi w tej chwili, lub przykład, gdy nie ma nic do zgłoszenia</string>
   <string name="notifications_show_failed">Nie udało się wyświetlić powiadomienia. Sprawdź, czy powiadomienia są dozwolone.</string>
   <string name="notifications_stale">Ostatni znany stan, nie można połączyć się z serwerem</string>
+  <string name="notifications_example">Przykład, w tej chwili nie ma nic do zgłoszenia</string>
+  <string-array name="notifications_example_products">
+    <item>Mleko</item>
+    <item>Jogurt</item>
+    <item>Jajka</item>
+    <item>Serek śmietankowy</item>
+    <item>Mięso mielone</item>
+    <item>Kawa</item>
+    <item>Masło</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Posprzątać łazienkę</item>
+    <item>Podlać rośliny</item>
+    <item>Odkurzyć</item>
+    <item>Wynieść śmieci</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Zapłacić rachunek za prąd</item>
+    <item>Zadzwonić do hydraulika</item>
+    <item>Oddać książki do biblioteki</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Czujnik dymu</item>
+    <item>Pilot do telewizora</item>
+    <item>Lampka rowerowa</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Naleśniki</item>
+    <item>Spaghetti bolognese</item>
+    <item>Zupa jarzynowa</item>
+  </string-array>
+  <string name="notifications_category_icons">Ikony obszarów</string>
+  <string name="notifications_category_icons_hint">Każde powiadomienie pokazuje ikonę swojego obszaru, na przykład zadań. W przeciwnym razie ikonę Grocy.</string>
   <string name="notifications_blocked">Powiadomienia są zablokowane</string>
   <string name="notifications_blocked_settings">Dotknij, aby zezwolić na nie w ustawieniach systemu.</string>
   <string name="notifications_blocked_browser">Zezwól na nie w ustawieniach witryny w przeglądarce.</string>

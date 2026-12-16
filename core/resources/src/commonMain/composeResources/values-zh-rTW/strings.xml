@@ -1487,10 +1487,42 @@
   <string name="notifications_sentence_names">%1$s：%2$s。</string>
   <string name="notifications_only_mine">僅指派給我的</string>
   <string name="notifications_show_now">立即顯示</string>
-  <string name="notifications_show_now_hint">顯示通知目前的內容</string>
-  <string name="notifications_nothing">目前沒有需要通知的內容</string>
+  <string name="notifications_show_now_hint">顯示通知此刻的內容；沒有需要通知的內容時顯示一個範例</string>
   <string name="notifications_show_failed">無法顯示通知。請檢查是否已允許通知。</string>
   <string name="notifications_stale">最後已知狀態,無法連線到伺服器</string>
+  <string name="notifications_example">範例，目前沒有需要通知的內容</string>
+  <string-array name="notifications_example_products">
+    <item>牛奶</item>
+    <item>優格</item>
+    <item>雞蛋</item>
+    <item>奶油乳酪</item>
+    <item>絞肉</item>
+    <item>咖啡</item>
+    <item>奶油</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>打掃浴室</item>
+    <item>幫植物澆水</item>
+    <item>吸地</item>
+    <item>倒垃圾</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>繳電費</item>
+    <item>打電話給水電工</item>
+    <item>去圖書館還書</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>煙霧偵測器</item>
+    <item>電視遙控器</item>
+    <item>腳踏車燈</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>鬆餅</item>
+    <item>義式肉醬麵</item>
+    <item>蔬菜湯</item>
+  </string-array>
+  <string name="notifications_category_icons">各功能的圖示</string>
+  <string name="notifications_category_icons_hint">每則通知會顯示所屬功能的圖示，例如任務的圖示。關閉後顯示 Grocy 的圖示。</string>
   <string name="notifications_blocked">通知已被封鎖</string>
   <string name="notifications_blocked_settings">輕觸以在系統設定中允許。</string>
   <string name="notifications_blocked_browser">請在瀏覽器的網站設定中允許。</string>

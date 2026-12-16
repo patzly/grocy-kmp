@@ -1653,10 +1653,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Len to, čo je priradené mne</string>
   <string name="notifications_show_now">Zobraziť teraz</string>
-  <string name="notifications_show_now_hint">Zobrazí, čo by oznámenie hovorilo práve teraz</string>
-  <string name="notifications_nothing">Momentálne nie je čo oznamovať</string>
+  <string name="notifications_show_now_hint">Ukáže, čo oznámenie hovorí práve teraz, alebo príklad, keď nie je čo hlásiť</string>
   <string name="notifications_show_failed">Oznámenie sa nepodarilo zobraziť. Skontrolujte, či sú oznámenia povolené.</string>
   <string name="notifications_stale">Posledný známy stav, server nebol dostupný</string>
+  <string name="notifications_example">Príklad, práve teraz nie je čo hlásiť</string>
+  <string-array name="notifications_example_products">
+    <item>Mlieko</item>
+    <item>Jogurt</item>
+    <item>Vajcia</item>
+    <item>Smotanový syr</item>
+    <item>Mleté mäso</item>
+    <item>Káva</item>
+    <item>Maslo</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Upratať kúpeľňu</item>
+    <item>Poliať kvety</item>
+    <item>Povysávať</item>
+    <item>Vyniesť smeti</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Zaplatiť účet za elektrinu</item>
+    <item>Zavolať inštalatérovi</item>
+    <item>Vrátiť knihy do knižnice</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Detektor dymu</item>
+    <item>Diaľkový ovládač TV</item>
+    <item>Svetlo na bicykel</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Palacinky</item>
+    <item>Špagety bolonské</item>
+    <item>Zeleninová polievka</item>
+  </string-array>
+  <string name="notifications_category_icons">Ikony oblastí</string>
+  <string name="notifications_category_icons_hint">Každé oznámenie ukazuje ikonu svojej oblasti, napríklad úloh. Inak ikonu Grocy.</string>
   <string name="notifications_blocked">Oznámenia sú blokované</string>
   <string name="notifications_blocked_settings">Klepnutím ich povolíte v nastaveniach systému.</string>
   <string name="notifications_blocked_browser">Povoľte ich v nastaveniach stránky vo svojom prehliadači.</string>

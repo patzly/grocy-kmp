@@ -432,17 +432,25 @@ class NotificationRepositoryTest {
     }
 
     @Test
-    fun showNowTellsWhetherThereIsAnythingAndLeavesTheDailyOneAlone() = runTest {
+    fun showNowShowsTheCurrentStateAndLeavesTheDailyOneAlone() = runTest {
         val environment = Environment(this).apply { time = at(8) }
 
         assertEquals(ShowNowResult.SHOWN, environment.repository.showNow(NotificationKind.STOCK))
-        environment.source.names = emptyList()
-        assertEquals(
-            ShowNowResult.NOTHING_TO_TELL,
-            environment.repository.showNow(NotificationKind.STOCK),
-        )
 
+        assertFalse(environment.notifier.shown.single().first.isExample)
         assertEquals(NotificationDeliveries(), environment.store.readNotificationDeliveries())
+    }
+
+    @Test
+    fun showNowWithNothingToTellShowsAnExample() = runTest {
+        val environment = Environment(this).apply { time = at(8) }
+        environment.source.names = emptyList()
+
+        assertEquals(ShowNowResult.SHOWN, environment.repository.showNow(NotificationKind.STOCK))
+
+        val summary = environment.notifier.shown.single().first
+        assertTrue(summary.isExample)
+        assertEquals(NotificationKind.STOCK.topics, summary.sections.map { it.topic })
     }
 
     @Test

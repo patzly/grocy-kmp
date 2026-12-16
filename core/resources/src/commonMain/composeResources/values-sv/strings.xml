@@ -1542,10 +1542,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Bara det som är tilldelat mig</string>
   <string name="notifications_show_now">Visa nu</string>
-  <string name="notifications_show_now_hint">Visar vad aviseringen säger just nu</string>
-  <string name="notifications_nothing">Inget att rapportera just nu</string>
+  <string name="notifications_show_now_hint">Visar vad aviseringen säger just nu, eller ett exempel när det inte finns något att meddela</string>
   <string name="notifications_show_failed">Aviseringen kunde inte visas. Kontrollera att aviseringar är tillåtna.</string>
   <string name="notifications_stale">Senast kända läge, servern kunde inte nås</string>
+  <string name="notifications_example">Exempel, det finns inget att meddela just nu</string>
+  <string-array name="notifications_example_products">
+    <item>Mjölk</item>
+    <item>Yoghurt</item>
+    <item>Ägg</item>
+    <item>Färskost</item>
+    <item>Köttfärs</item>
+    <item>Kaffe</item>
+    <item>Smör</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Städa badrummet</item>
+    <item>Vattna växterna</item>
+    <item>Dammsuga</item>
+    <item>Ta ut soporna</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Betala elräkningen</item>
+    <item>Ringa rörmokaren</item>
+    <item>Lämna tillbaka biblioteksböckerna</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Brandvarnare</item>
+    <item>TV-fjärrkontroll</item>
+    <item>Cykellampa</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pannkakor</item>
+    <item>Spaghetti bolognese</item>
+    <item>Grönsakssoppa</item>
+  </string-array>
+  <string name="notifications_category_icons">Ikoner för områdena</string>
+  <string name="notifications_category_icons_hint">Varje avisering visar ikonen för sitt område, till exempel uppgifternas. Annars Grocys ikon.</string>
   <string name="notifications_blocked">Aviseringar är blockerade</string>
   <string name="notifications_blocked_settings">Tryck för att tillåta dem i systeminställningarna.</string>
   <string name="notifications_blocked_browser">Tillåt dem i webbplatsinställningarna i din webbläsare.</string>

@@ -1598,10 +1598,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Solo ciò che è assegnato a me</string>
   <string name="notifications_show_now">Mostra ora</string>
-  <string name="notifications_show_now_hint">Mostra cosa dice la notifica in questo momento</string>
-  <string name="notifications_nothing">Niente da segnalare al momento</string>
+  <string name="notifications_show_now_hint">Mostra cosa dice la notifica in questo momento, o un esempio quando non c'è nulla da segnalare</string>
   <string name="notifications_show_failed">Impossibile mostrare la notifica. Verifica che le notifiche siano consentite.</string>
   <string name="notifications_stale">Ultimo stato noto, il server non era raggiungibile</string>
+  <string name="notifications_example">Esempio, al momento non c'è nulla da segnalare</string>
+  <string-array name="notifications_example_products">
+    <item>Latte</item>
+    <item>Yogurt</item>
+    <item>Uova</item>
+    <item>Formaggio spalmabile</item>
+    <item>Carne macinata</item>
+    <item>Caffè</item>
+    <item>Burro</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Pulire il bagno</item>
+    <item>Annaffiare le piante</item>
+    <item>Passare l'aspirapolvere</item>
+    <item>Portare fuori la spazzatura</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Pagare la bolletta della luce</item>
+    <item>Chiamare l'idraulico</item>
+    <item>Restituire i libri in biblioteca</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Rilevatore di fumo</item>
+    <item>Telecomando della TV</item>
+    <item>Luce della bici</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Pancake</item>
+    <item>Spaghetti alla bolognese</item>
+    <item>Minestrone</item>
+  </string-array>
+  <string name="notifications_category_icons">Icone delle sezioni</string>
+  <string name="notifications_category_icons_hint">Ogni notifica mostra l'icona della sua sezione, ad esempio quella delle attività. Altrimenti l'icona di Grocy.</string>
   <string name="notifications_blocked">Le notifiche sono bloccate</string>
   <string name="notifications_blocked_settings">Tocca per consentirle nelle impostazioni di sistema.</string>
   <string name="notifications_blocked_browser">Consentile nelle impostazioni del sito del tuo browser.</string>

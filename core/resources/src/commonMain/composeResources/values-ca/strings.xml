@@ -1598,10 +1598,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Només el que tinc assignat</string>
   <string name="notifications_show_now">Mostra ara</string>
-  <string name="notifications_show_now_hint">Mostra el que diu la notificació ara mateix</string>
-  <string name="notifications_nothing">Ara mateix no hi ha res a dir</string>
+  <string name="notifications_show_now_hint">Mostra el que diu la notificació ara mateix, o un exemple quan no hi ha res a dir</string>
   <string name="notifications_show_failed">No s'ha pogut mostrar la notificació. Comprova que les notificacions estan permeses.</string>
   <string name="notifications_stale">Últim estat conegut, no s'ha pogut contactar amb el servidor</string>
+  <string name="notifications_example">Exemple, ara mateix no hi ha res a dir</string>
+  <string-array name="notifications_example_products">
+    <item>Llet</item>
+    <item>Iogurt</item>
+    <item>Ous</item>
+    <item>Formatge fresc</item>
+    <item>Carn picada</item>
+    <item>Cafè</item>
+    <item>Mantega</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Netejar el bany</item>
+    <item>Regar les plantes</item>
+    <item>Passar l'aspiradora</item>
+    <item>Treure les escombraries</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Pagar la factura de la llum</item>
+    <item>Trucar al lampista</item>
+    <item>Tornar els llibres a la biblioteca</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Detector de fum</item>
+    <item>Comandament de la tele</item>
+    <item>Llum de la bicicleta</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Creps</item>
+    <item>Espaguetis a la bolonyesa</item>
+    <item>Sopa de verdures</item>
+  </string-array>
+  <string name="notifications_category_icons">Icones de les seccions</string>
+  <string name="notifications_category_icons_hint">Cada notificació mostra la icona de la seva secció, com la de les tasques. Si no, la icona de Grocy.</string>
   <string name="notifications_blocked">Les notificacions estan bloquejades</string>
   <string name="notifications_blocked_settings">Toca per permetre-les a la configuració del sistema.</string>
   <string name="notifications_blocked_browser">Permet-les a la configuració del lloc del navegador.</string>

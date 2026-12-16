@@ -1598,10 +1598,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">רק מה שהוקצה לי</string>
   <string name="notifications_show_now">הצגה כעת</string>
-  <string name="notifications_show_now_hint">מציג מה ההתראה אומרת כרגע</string>
-  <string name="notifications_nothing">אין על מה לדווח כרגע</string>
+  <string name="notifications_show_now_hint">מציג מה ההתראה אומרת כרגע, או דוגמה כשאין על מה להודיע</string>
   <string name="notifications_show_failed">לא ניתן היה להציג את ההתראה. יש לוודא שההתראות מותרות.</string>
   <string name="notifications_stale">המצב הידוע האחרון, לא ניתן היה להתחבר לשרת</string>
+  <string name="notifications_example">דוגמה, כרגע אין על מה להודיע</string>
+  <string-array name="notifications_example_products">
+    <item>חלב</item>
+    <item>יוגורט</item>
+    <item>ביצים</item>
+    <item>גבינת שמנת</item>
+    <item>בשר טחון</item>
+    <item>קפה</item>
+    <item>חמאה</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>לנקות את חדר הרחצה</item>
+    <item>להשקות את הצמחים</item>
+    <item>לשאוב אבק</item>
+    <item>להוציא את הזבל</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>לשלם את חשבון החשמל</item>
+    <item>להתקשר לאינסטלטור</item>
+    <item>להחזיר את הספרים לספרייה</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>גלאי עשן</item>
+    <item>שלט הטלוויזיה</item>
+    <item>פנס האופניים</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>פנקייק</item>
+    <item>ספגטי בולונז</item>
+    <item>מרק ירקות</item>
+  </string-array>
+  <string name="notifications_category_icons">סמלי התחומים</string>
+  <string name="notifications_category_icons_hint">כל התראה מציגה את הסמל של התחום שלה, למשל של המשימות. אחרת את הסמל של Grocy.</string>
   <string name="notifications_blocked">ההתראות חסומות</string>
   <string name="notifications_blocked_settings">יש להקיש כדי לאפשר אותן בהגדרות המערכת.</string>
   <string name="notifications_blocked_browser">יש לאפשר אותן בהגדרות האתר בדפדפן.</string>

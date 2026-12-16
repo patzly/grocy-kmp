@@ -1657,10 +1657,42 @@ Po zaškrtnutí nebude brán zřetel na množství produktu v nákupním seznamu
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Jen to, co je přiřazeno mně</string>
   <string name="notifications_show_now">Zobrazit nyní</string>
-  <string name="notifications_show_now_hint">Zobrazí, co by oznámení říkalo právě teď</string>
-  <string name="notifications_nothing">Momentálně není co oznamovat</string>
+  <string name="notifications_show_now_hint">Ukáže, co oznámení říká právě teď, nebo příklad, když není co hlásit</string>
   <string name="notifications_show_failed">Oznámení se nepodařilo zobrazit. Zkontrolujte, zda jsou oznámení povolena.</string>
   <string name="notifications_stale">Poslední známý stav, server nebyl dostupný</string>
+  <string name="notifications_example">Příklad, právě teď není co hlásit</string>
+  <string-array name="notifications_example_products">
+    <item>Mléko</item>
+    <item>Jogurt</item>
+    <item>Vejce</item>
+    <item>Smetanový sýr</item>
+    <item>Mleté maso</item>
+    <item>Káva</item>
+    <item>Máslo</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Uklidit koupelnu</item>
+    <item>Zalít květiny</item>
+    <item>Vysát</item>
+    <item>Vynést odpadky</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Zaplatit účet za elektřinu</item>
+    <item>Zavolat instalatérovi</item>
+    <item>Vrátit knihy do knihovny</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Detektor kouře</item>
+    <item>Dálkový ovladač TV</item>
+    <item>Světlo na kolo</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Palačinky</item>
+    <item>Špagety boloňské</item>
+    <item>Zeleninová polévka</item>
+  </string-array>
+  <string name="notifications_category_icons">Ikony oblastí</string>
+  <string name="notifications_category_icons_hint">Každé oznámení ukazuje ikonu své oblasti, například úkolů. Jinak ikonu Grocy.</string>
   <string name="notifications_blocked">Oznámení jsou blokována</string>
   <string name="notifications_blocked_settings">Klepnutím je povolíte v nastavení systému.</string>
   <string name="notifications_blocked_browser">Povolte je v nastavení webu ve svém prohlížeči.</string>

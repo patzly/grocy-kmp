@@ -1543,10 +1543,42 @@
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
   <string name="notifications_only_mine">Csak ami hozzám van rendelve</string>
   <string name="notifications_show_now">Megjelenítés most</string>
-  <string name="notifications_show_now_hint">Megmutatja, mit mond az értesítés most</string>
-  <string name="notifications_nothing">Jelenleg nincs miről értesíteni</string>
+  <string name="notifications_show_now_hint">Megmutatja, mit mond most az értesítés, vagy egy példát, ha nincs mit jelenteni</string>
   <string name="notifications_show_failed">Az értesítést nem sikerült megjeleníteni. Ellenőrizd, hogy engedélyezve vannak-e az értesítések.</string>
   <string name="notifications_stale">Utolsó ismert állapot, a szerver nem volt elérhető</string>
+  <string name="notifications_example">Példa, most nincs mit jelenteni</string>
+  <string-array name="notifications_example_products">
+    <item>Tej</item>
+    <item>Joghurt</item>
+    <item>Tojás</item>
+    <item>Krémsajt</item>
+    <item>Darált hús</item>
+    <item>Kávé</item>
+    <item>Vaj</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Fürdőszoba takarítása</item>
+    <item>Növények locsolása</item>
+    <item>Porszívózás</item>
+    <item>Szemét kivitele</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Villanyszámla befizetése</item>
+    <item>Vízvezeték-szerelő hívása</item>
+    <item>Könyvek visszavitele a könyvtárba</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Füstjelző</item>
+    <item>TV-távirányító</item>
+    <item>Kerékpárlámpa</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Palacsinta</item>
+    <item>Bolognai spagetti</item>
+    <item>Zöldségleves</item>
+  </string-array>
+  <string name="notifications_category_icons">A területek ikonjai</string>
+  <string name="notifications_category_icons_hint">Minden értesítés a saját területének ikonját mutatja, például a feladatokét. Különben a Grocy ikonját.</string>
   <string name="notifications_blocked">Az értesítések le vannak tiltva</string>
   <string name="notifications_blocked_settings">Koppints az engedélyezésükhöz a rendszerbeállításokban.</string>
   <string name="notifications_blocked_browser">Engedélyezd őket a böngésződ webhelybeállításaiban.</string>

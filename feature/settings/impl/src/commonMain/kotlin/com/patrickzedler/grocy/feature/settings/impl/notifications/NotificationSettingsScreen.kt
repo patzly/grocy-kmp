@@ -62,10 +62,11 @@ import com.patrickzedler.grocy.core.resources.notifications_blocked_request
 import com.patrickzedler.grocy.core.resources.notifications_blocked_settings
 import com.patrickzedler.grocy.core.resources.notifications_browser
 import com.patrickzedler.grocy.core.resources.notifications_browser_hint
+import com.patrickzedler.grocy.core.resources.notifications_category_icons
+import com.patrickzedler.grocy.core.resources.notifications_category_icons_hint
 import com.patrickzedler.grocy.core.resources.notifications_daily
 import com.patrickzedler.grocy.core.resources.notifications_exact
 import com.patrickzedler.grocy.core.resources.notifications_exact_hint
-import com.patrickzedler.grocy.core.resources.notifications_nothing
 import com.patrickzedler.grocy.core.resources.notifications_only_mine
 import com.patrickzedler.grocy.core.resources.notifications_shopping_hint
 import com.patrickzedler.grocy.core.resources.notifications_shopping_when_added
@@ -75,6 +76,7 @@ import com.patrickzedler.grocy.core.resources.notifications_show_now
 import com.patrickzedler.grocy.core.resources.notifications_show_now_hint
 import com.patrickzedler.grocy.core.resources.notifications_time
 import com.patrickzedler.grocy.core.resources.product_group_stock
+import com.patrickzedler.grocy.core.resources.settings_general
 import com.patrickzedler.grocy.core.resources.settings_notifications
 import com.patrickzedler.grocy.core.resources.shopping_list_list
 import com.patrickzedler.grocy.core.resources.stock_entry_due_soon
@@ -129,15 +131,11 @@ internal fun NotificationSettingsScreen(
     }
     LaunchedEffect(viewModel) {
         viewModel.showNowProblems.collectLatest { problem ->
-            snackbarHostState.showNewestSnackbar(
-                getString(
-                    if (problem == ShowNowResult.FAILED) {
-                        Res.string.notifications_show_failed
-                    } else {
-                        Res.string.notifications_nothing
-                    },
-                ),
-            )
+            if (problem == ShowNowResult.FAILED) {
+                snackbarHostState.showNewestSnackbar(
+                    getString(Res.string.notifications_show_failed),
+                )
+            }
         }
     }
 
@@ -205,6 +203,18 @@ internal fun NotificationSettingsScreen(
                                 requestAccess()
                             }
                         },
+                    )
+                }
+            }
+            if (access.hasCategoryIcons) {
+                segmentedGroup(key = "icons", title = Res.string.settings_general) {
+                    SegmentedSwitchItem(
+                        headline = stringResource(Res.string.notifications_category_icons),
+                        supporting = stringResource(Res.string.notifications_category_icons_hint),
+                        checked = current.categoryIcons,
+                        onCheckedChange = viewModel::setCategoryIcons,
+                        index = 0,
+                        count = 1,
                     )
                 }
             }

@@ -55,6 +55,7 @@ internal actual fun rememberNotificationAccess(): NotificationAccess {
             override val exactAlarmsBlocked get() = exactAlarmsBlocked
             override val batteryOptimized get() = batteryOptimized
             override val onlyWhileOpen = false
+            override val hasCategoryIcons = true
 
             override fun request() {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
