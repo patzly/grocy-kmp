@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Liste des tâches</string>
   <string name="widget_tasks_description">Vos tâches à faire par échéance, celles en retard mises en évidence</string>
   <string name="widget_error">Impossible de charger ce widget</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Le mois avec ce qui arrive à échéance chaque jour</string>
   <string name="widget_schedule_label">Liste du calendrier</string>
   <string name="widget_schedule_description">Ce qui arrive à échéance à partir d\'aujourd\'hui</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Tondre la pelouse</string>
   <string name="widget_sample_buy_seeds">Acheter des graines</string>
   <string name="widget_sample_water_plants">Arroser les plantes</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Pain</string>
   <string name="widget_sample_eggs">Œufs</string>
   <string name="widget_sample_apples">Pommes</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Importer la recette</string>
 </resources>
