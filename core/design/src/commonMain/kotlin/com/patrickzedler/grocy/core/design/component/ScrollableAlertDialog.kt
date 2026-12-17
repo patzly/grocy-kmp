@@ -152,6 +152,11 @@ fun ScrollableAlertDialog(
     }
 }
 
+/**
+ * The content of a [ScrollableAlertDialog]: [confirmButton] at the end, [dismissButton] beside it
+ * or [extraButton] at the start. A dialog has at most two buttons, tapping outside cancels it
+ * (`docs/design.md`).
+ */
 @Composable
 fun ScrollableAlertDialogContent(
     confirmButton: @Composable () -> Unit,
@@ -172,6 +177,9 @@ fun ScrollableAlertDialogContent(
     ),
     content: @Composable (() -> Unit)? = null,
 ) {
+    require(dismissButton == null || extraButton == null) {
+        "A dialog has at most two buttons, tapping outside cancels it"
+    }
     Surface(
         shape = AlertDialogDefaults.shape,
         color = AlertDialogDefaults.containerColor,

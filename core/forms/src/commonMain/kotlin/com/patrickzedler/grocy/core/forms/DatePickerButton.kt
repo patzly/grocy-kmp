@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -311,30 +310,21 @@ private fun PickDateDialog(
                 Text(stringResource(Res.string.action_ok))
             }
         },
+        // "Clear" takes the place of "Cancel", tapping outside closes (docs/design.md)
         dismissButton = {
-            Row {
-                if (onClear != null) {
-                    TextButton(
-                        onClick = {
-                            haptic.confirm()
-                            onClear()
-                        },
-                        modifier = Modifier.clickCursor(),
-                        shapes = ButtonDefaults.shapes(),
-                    ) {
-                        Text(stringResource(Res.string.action_clear))
-                    }
-                }
-                TextButton(
-                    onClick = {
-                        haptic.confirm()
-                        onDismissRequest()
-                    },
-                    modifier = Modifier.clickCursor(),
-                    shapes = ButtonDefaults.shapes(),
-                ) {
-                    Text(stringResource(Res.string.action_cancel))
-                }
+            TextButton(
+                onClick = {
+                    haptic.confirm()
+                    if (onClear != null) onClear() else onDismissRequest()
+                },
+                modifier = Modifier.clickCursor(),
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(
+                    stringResource(
+                        if (onClear != null) Res.string.action_clear else Res.string.action_cancel,
+                    ),
+                )
             }
         },
     ) {

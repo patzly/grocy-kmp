@@ -62,6 +62,10 @@ for `SegmentedListItem`s, and `AppBarIconButton` for app bar actions.
   `ScrollableAlertDialog` lies in the lower half below the fold, where the hands are
   (`tabletopDialogTop`, centered there while at least 240.dp are left, else centered as usual).
   Material's own dialogs (date and time pickers) stay centered, a known gap.
+- A dialog has at most two buttons: when it has two actions (Save and Discard, OK and Clear,
+  Print and Thermal printer), the second takes the place of Cancel, and tapping outside or Back
+  cancels. Three buttons make the choice hard. `ScrollableAlertDialogContent` refuses a
+  `dismissButton` together with an `extraButton`, `DialogButtonsTest` checks every dialog.
 - Always prefer the project's own components from `core:design` (`ScrollableAlertDialog`,
   `InsetLazyColumn`, `RoundedTextField`, `ConnectedButtonGroup`, `NavigateBackButton`,
   `HapticTooltipBox`, `LeadingContentWrapper`, ...) over raw Material components when they fit.

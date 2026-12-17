@@ -15,14 +15,16 @@ import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogConten
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_discard
 import com.patrickzedler.grocy.core.resources.action_save
 import com.patrickzedler.grocy.core.resources.msg_unsaved_changes
 import com.patrickzedler.grocy.core.resources.msg_unsaved_changes_description
 import org.jetbrains.compose.resources.stringResource
 
-/** Asks before leaving a form with changes: save them, discard them, or keep editing. */
+/**
+ * Asks before leaving a form with changes: save or discard them. Two buttons are enough, tapping
+ * outside keeps editing (`docs/design.md`).
+ */
 @Composable
 fun UnsavedChangesDialog(
     onSave: () -> Unit,
@@ -47,10 +49,6 @@ fun UnsavedChangesDialog(
                 onDismissRequest()
                 onDiscard()
             },
-            onCancelClick = {
-                haptic.confirm()
-                onDismissRequest()
-            },
         )
     }
 }
@@ -61,7 +59,6 @@ private fun UnsavedChangesDialogContent(
     modifier: Modifier = Modifier,
     onSaveClick: () -> Unit = {},
     onDiscardClick: () -> Unit = {},
-    onCancelClick: () -> Unit = {},
 ) {
     ScrollableAlertDialogContent(
         modifier = modifier,
@@ -82,15 +79,6 @@ private fun UnsavedChangesDialogContent(
                 shapes = ButtonDefaults.shapes(),
             ) {
                 Text(stringResource(Res.string.action_discard))
-            }
-        },
-        extraButton = {
-            TextButton(
-                onClick = onCancelClick,
-                modifier = Modifier.clickCursor(),
-                shapes = ButtonDefaults.shapes(),
-            ) {
-                Text(stringResource(Res.string.action_cancel))
             }
         },
     ) {
