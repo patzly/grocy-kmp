@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">O aplikácii</string>
   <string name="title_feedback">Spätná väzba</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Znížiť</string>
   <string name="action_increase">Zvýšiť</string>
   <string name="action_cancel">Zrušiť</string>
+  <string name="action_discard">Zahodiť</string>
   <string name="action_close">Zatvoriť</string>
   <string name="action_update">Aktualizovať</string>
   <string name="action_later">Neskôr</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Zobraziť protokol</string>
   <string name="action_reload">Znova načítať</string>
   <string name="action_copy_to_clipboard">Kopírovať</string>
+  <string name="action_copy">Skopírovať</string>
+  <string name="action_open_in_new_window">Otvoriť v novom okne</string>
+  <string name="drop_picture_here">Pustite na nastavenie obrázka</string>
+  <string name="drop_manual_here">Pustite PDF sem</string>
+  <string name="drop_file_here">Presuňte súbor sem</string>
+  <string name="drop_backup_here">Pustite zálohu sem a obnovte ju</string>
+  <string name="drop_only_one">Sem možno pustiť len jeden súbor</string>
+  <string name="drop_unreadable">Súbor sa nepodarilo prečítať</string>
+  <string name="action_merge">Zlúčiť</string>
+  <string name="action_delete">Odstrániť</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Vyberte čas</string>
+  <string name="time_picker_dial">Prepnúť na ciferník</string>
+  <string name="time_picker_input">Prepnúť na zadávanie textu</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Vyberte položku zo zoznamu</string>
+  <string name="msg_unsaved_changes">Neuložené zmeny</string>
+  <string name="msg_unsaved_changes_description">Uložiť zmeny pred odchodom, alebo ich zahodiť?</string>
   <string name="msg_recommend">Grocy spravuje potraviny a domácnosť na vašom vlastnom serveri Grocy: %1$s</string>
   <string name="msg_feedback">Máte priania, otázky alebo ste narazili na chybu? Ozvite sa mi, rád pomôžem!\nInak ma veľmi poteší pekné hodnotenie v Play Store.</string>
   <string name="msg_unlock">Podporiť vývoj</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Vitajte v Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Vlastný server</string>
   <string name="login_choice_demo_server">Demo server</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Každé prihlásenie zostane uložené v tomto zariadení. Ak chcete pridať ďalšie, zvoľte „Odhlásiť“ a prihláste sa iným účtom alebo k inému serveru, prvé prihlásenie zostane zachované. Na úvodnej obrazovke klepnite hore na logo, uvidíte všetky relácie a prepnete jedným klepnutím. Na dotykovej obrazovke potiahnutie nadol po logu prepne rovno na ďalšiu. Pri prihlásení ich nájdete aj pod „Uložené relácie“.</string>
   <string name="help_problems">Kde môžem nahlásiť problém?</string>
   <string name="help_problems_answer">V časti O aplikácii môžete založiť nové issue na GitHube a nahlásiť chyby alebo navrhnúť funkcie, alebo vývojára kontaktovať e-mailom.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Je dostupná aktualizácia</string>
@@ -399,6 +414,11 @@
   <string name="settings_theme_description">Farby a jas aplikácie</string>
   <string name="settings_theme_dynamic">Dynamický</string>
   <string name="settings_theme_static">Statický</string>
+  <string name="settings_style_tonal_spot">Tónový</string>
+  <string name="settings_style_neutral">Neutrálny</string>
+  <string name="settings_style_vibrant">Živý</string>
+  <string name="settings_style_rainbow">Dúha</string>
+  <string name="settings_style_monochrome">Monochromatický</string>
   <string name="settings_theme_hue">Farebný odtieň</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Svetlý</string>
@@ -749,20 +769,39 @@
   <string name="product_save_hint">Uložte, aby ste mohli pridať čiarové kódy a prevody množstevných jednotiek</string>
   <string name="log_empty">Neboli zaznamenané žiadne chyby</string>
   <string name="log_report_crash">Ak aplikácia spadla alebo sa niečo pokazilo, skopírujte log a pošlite ho so spätnou väzbou, aby sa chyba dala opraviť.</string>
-  <string name="action_discard">Zahodiť</string>
-  <string name="msg_choose_from_list">Vyberte položku zo zoznamu</string>
-  <string name="msg_unsaved_changes">Neuložené zmeny</string>
-  <string name="msg_unsaved_changes_description">Uložiť zmeny pred odchodom, alebo ich zahodiť?</string>
-  <string name="settings_style_tonal_spot">Tónový</string>
-  <string name="settings_style_neutral">Neutrálny</string>
-  <string name="settings_style_vibrant">Živý</string>
-  <string name="settings_style_rainbow">Dúha</string>
-  <string name="settings_style_monochrome">Monochromatický</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Zatiaľ žiadne záznamy</string>
   <string name="objects_empty_filtered">Filtru nezodpovedajú žiadne záznamy</string>
   <string name="objects_select_hint">Vyberte záznam zo zoznamu a upravte ho tu</string>
+  <string name="objects_action_offline">Toto vyžaduje pripojenie k serveru.</string>
+  <string name="objects_delete_failed">Chyba pri odstraňovaní</string>
+  <string name="objects_merge_failed">Chyba pri zlučovaní</string>
+  <string name="objects_delete_product">Odstrániť výrobok „%1$s“?</string>
+  <string name="objects_delete_product_hint">Týmto sa odstráni aj množstvo zásoby, denník a všetky ďalšie odkazy na tento výrobok - ak to chcete zachovať a výrobok iba skryť, zvážte radšej jeho vypnutie.</string>
+  <string name="objects_delete_location">Odstrániť umiestnenie „%1$s“?</string>
+  <string name="objects_delete_store">Odstrániť obchod „%1$s“?</string>
+  <string name="objects_delete_quantity_unit">Odstrániť množstevnú jednotku „%1$s“?</string>
+  <string name="objects_delete_product_group">Odstrániť skupinu výrobkov „%1$s“?</string>
+  <string name="objects_delete_chore">Odstrániť povinnosť „%1$s“?</string>
+  <string name="objects_delete_battery">Odstrániť batériu „%1$s“?</string>
+  <string name="objects_delete_task_category">Odstrániť kategóriu úloh „%1$s“?</string>
+  <string name="objects_delete_userfield">Odstrániť používateľské pole „%1$s“?</string>
+  <string name="objects_delete_user">Odstrániť používateľa „%1$s“?</string>
+  <string name="objects_delete_userentity">Odstrániť používateľskú entitu „%1$s“?</string>
+  <string name="merge_products_title">Zlúčiť výrobky</string>
+  <string name="merge_product_keep">Výrobok, ktorý bude ponechaný</string>
+  <string name="merge_product_keep_hint">Po zlúčení bude tento výrobok ponechaný</string>
+  <string name="merge_product_remove">Výrobok, ktorý bude odstránený</string>
+  <string name="merge_product_remove_hint">Po zlúčení budú všetky výskyty tohto výrobku nahradené ponechaným výrobkom (tento výrobok potom už nebude existovať)</string>
+  <string name="merge_product_required">Vyžaduje sa výrobok</string>
+  <string name="merge_chores_title">Zlúčiť povinnosti</string>
+  <string name="merge_chore_keep">Povinnosť, ktorá bude ponechaná</string>
+  <string name="merge_chore_keep_hint">Po zlúčení bude táto povinnosť ponechaná</string>
+  <string name="merge_chore_remove">Povinnosť, ktorá bude odstránená</string>
+  <string name="merge_chore_remove_hint">Po zlúčení budú všetky výskyty tejto povinnosti nahradené ponechanou povinnosťou (táto povinnosť potom už nebude existovať)</string>
+  <string name="merge_chore_required">Vyžaduje sa povinnosť</string>
+  <string name="merge_same">Hodnota sa nemôže rovnať %1$s</string>
   <string name="objects_column_description">Popis</string>
   <string name="objects_column_product_count">Počet výrobkov</string>
   <string name="objects_column_period_type">Typ opakovania</string>
@@ -954,50 +993,6 @@
   <string name="userentity_show_in_sidebar">Zobraziť v bočnej ponuke</string>
   <string name="userentity_icon">CSS trieda ikony</string>
   <string name="userentity_icon_hint">Napríklad fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Skopírovať</string>
-  <string name="action_open_in_new_window">Otvoriť v novom okne</string>
-  <string name="drop_picture_here">Pustite na nastavenie obrázka</string>
-  <string name="drop_manual_here">Pustite PDF sem</string>
-  <string name="drop_file_here">Presuňte súbor sem</string>
-  <string name="drop_backup_here">Pustite zálohu sem a obnovte ju</string>
-  <string name="drop_only_one">Sem možno pustiť len jeden súbor</string>
-  <string name="drop_unreadable">Súbor sa nepodarilo prečítať</string>
-  <string name="action_merge">Zlúčiť</string>
-  <string name="action_delete">Odstrániť</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Vyberte čas</string>
-  <string name="time_picker_dial">Prepnúť na ciferník</string>
-  <string name="time_picker_input">Prepnúť na zadávanie textu</string>
-  <string name="objects_action_offline">Toto vyžaduje pripojenie k serveru.</string>
-  <string name="objects_delete_failed">Chyba pri odstraňovaní</string>
-  <string name="objects_merge_failed">Chyba pri zlučovaní</string>
-  <string name="objects_delete_product">Odstrániť výrobok „%1$s“?</string>
-  <string name="objects_delete_product_hint">Týmto sa odstráni aj množstvo zásoby, denník a všetky ďalšie odkazy na tento výrobok - ak to chcete zachovať a výrobok iba skryť, zvážte radšej jeho vypnutie.</string>
-  <string name="objects_delete_location">Odstrániť umiestnenie „%1$s“?</string>
-  <string name="objects_delete_store">Odstrániť obchod „%1$s“?</string>
-  <string name="objects_delete_quantity_unit">Odstrániť množstevnú jednotku „%1$s“?</string>
-  <string name="objects_delete_product_group">Odstrániť skupinu výrobkov „%1$s“?</string>
-  <string name="objects_delete_chore">Odstrániť povinnosť „%1$s“?</string>
-  <string name="objects_delete_battery">Odstrániť batériu „%1$s“?</string>
-  <string name="objects_delete_task_category">Odstrániť kategóriu úloh „%1$s“?</string>
-  <string name="objects_delete_userfield">Odstrániť používateľské pole „%1$s“?</string>
-  <string name="objects_delete_user">Odstrániť používateľa „%1$s“?</string>
-  <string name="objects_delete_userentity">Odstrániť používateľskú entitu „%1$s“?</string>
-  <string name="merge_products_title">Zlúčiť výrobky</string>
-  <string name="merge_product_keep">Výrobok, ktorý bude ponechaný</string>
-  <string name="merge_product_keep_hint">Po zlúčení bude tento výrobok ponechaný</string>
-  <string name="merge_product_remove">Výrobok, ktorý bude odstránený</string>
-  <string name="merge_product_remove_hint">Po zlúčení budú všetky výskyty tohto výrobku nahradené ponechaným výrobkom (tento výrobok potom už nebude existovať)</string>
-  <string name="merge_product_required">Vyžaduje sa výrobok</string>
-  <string name="merge_chores_title">Zlúčiť povinnosti</string>
-  <string name="merge_chore_keep">Povinnosť, ktorá bude ponechaná</string>
-  <string name="merge_chore_keep_hint">Po zlúčení bude táto povinnosť ponechaná</string>
-  <string name="merge_chore_remove">Povinnosť, ktorá bude odstránená</string>
-  <string name="merge_chore_remove_hint">Po zlúčení budú všetky výskyty tejto povinnosti nahradené ponechanou povinnosťou (táto povinnosť potom už nebude existovať)</string>
-  <string name="merge_chore_required">Vyžaduje sa povinnosť</string>
-  <string name="merge_same">Hodnota sa nemôže rovnať %1$s</string>
   <string name="barcode_barcode">Čiarový kód</string>
   <string name="barcode_create">Vytvoriť čiarový kód</string>
   <string name="barcode_edit">Upraviť čiarový kód</string>
@@ -1099,6 +1094,18 @@
   <string name="transaction_stock_edit_old">Úprava položky zásoby (staré hodnoty)</string>
   <string name="transaction_transfer_from">Presun z</string>
   <string name="transaction_transfer_to">Presun do</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d mesiac</item>
+    <item quantity="few">%1$d mesiace</item>
+    <item quantity="many">%1$d mesiaca</item>
+    <item quantity="other">%1$d mesiacov</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d rok</item>
+    <item quantity="few">%1$d roky</item>
+    <item quantity="many">%1$d roka</item>
+    <item quantity="other">%1$d rokov</item>
+  </plurals>
   <string name="settings_stock">Nastavenia zásob</string>
   <string name="data_product_group">Skupina výrobkov</string>
   <string name="stock_settings_default_due_days">Predvolený počet dní na spotrebu</string>
@@ -1122,18 +1129,6 @@
   <string name="stock_settings_auto_decimal_separator">Automaticky pridať desatinný oddeľovač pri zadávaní cien</string>
   <string name="stock_settings_auto_decimal_separator_hint">Ak je to zapnuté, hodnotu musíte zadať vždy aj s desatinnými miestami, desatinný oddeľovač sa pridá automaticky podľa povoleného počtu desatinných miest</string>
   <string name="data_number_range_invalid">Musí byť číslo od %1$s do %2$s s max. %3$s desatinnými miestami</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d mesiac</item>
-    <item quantity="few">%1$d mesiace</item>
-    <item quantity="many">%1$d mesiaca</item>
-    <item quantity="other">%1$d mesiacov</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d rok</item>
-    <item quantity="few">%1$d roky</item>
-    <item quantity="many">%1$d roka</item>
-    <item quantity="other">%1$d rokov</item>
-  </plurals>
   <string name="settings_grocy">Nastavenia Grocy</string>
   <string name="settings_shopping_list">Nastavenia nákupného zoznamu</string>
   <string name="settings_recipes">Nastavenia receptov</string>
@@ -1641,6 +1636,7 @@
     <item quantity="many">%1$d úloh má byť splnených %2$s.</item>
     <item quantity="other">%1$d úloh má byť splnených %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Denné oznámenie</string>
   <string name="notifications_time">Čas</string>
   <string name="notifications_names_and">%1$s a %2$s</string>
@@ -1705,6 +1701,8 @@
     <item quantity="many">Na dnes je naplánovaných %1$d položky.</item>
     <item quantity="other">Na dnes je naplánovaných %1$d položiek.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Prehľad batérií</string>
   <string name="battery_tracking_title">Zaznamenať nabíjací cyklus</string>
   <string name="batteries_journal_title">Denník batérií</string>
@@ -1718,39 +1716,16 @@
   <string name="batteries_status_due_soon">Čoskoro</string>
   <string name="batteries_tracked">Nabíjací cyklus batérie %1$s zaznamenaný %2$s</string>
   <string name="batteries_undone">Nabíjací cyklus vrátený</string>
+  <string name="batteries_track_failed">Nabíjací cyklus sa nepodarilo zaznamenať</string>
+  <string name="batteries_detail_hint">Zaznamenajte nabíjací cyklus alebo otvorte denník a uvidíte ho tu</string>
   <string name="battery_field">Batéria</string>
   <string name="battery_required">Musíte vybrať batériu</string>
   <string name="battery_charge_cycles_count">Počet nabíjacích cyklov</string>
   <string name="battery_undo">Vrátiť nabíjací cyklus</string>
-  <string name="grocycode_battery">Batéria</string>
-  <string name="data_not_before_now">Toto môže byť iba v minulosti</string>
-  <string name="equipment_title">Vybavenie</string>
-  <string name="equipment_create">Vytvoriť vybavenie</string>
-  <string name="equipment_edit">Upraviť vybavenie</string>
-  <string name="equipment_form_title">Vybavenie</string>
-  <string name="equipment_form_title_new">Nové vybavenie</string>
-  <string name="equipment_notes">Poznámky</string>
-  <string name="equipment_manual">Návod na použitie</string>
-  <string name="equipment_no_manual">Vybrané vybavenie nemá návod na použitie</string>
-  <string name="equipment_no_file">Nie je vybraný žiadny súbor</string>
-  <string name="equipment_download">Stiahnuť súbor</string>
-  <string name="equipment_open_with">Otvoriť v aplikácii</string>
-  <string name="equipment_open_failed">Tento súbor nedokáže otvoriť žiadna aplikácia</string>
-  <string name="equipment_fullscreen">Celá obrazovka</string>
-  <string name="equipment_fullscreen_exit">Ukončiť celú obrazovku</string>
-  <string name="equipment_manual_none">Nie je vybraný žiadny súbor</string>
-  <string name="equipment_manual_will_delete">Aktuálny súbor sa pri uložení odstráni</string>
-  <string name="objects_delete_equipment">Odstrániť vybavenie „%1$s“?</string>
-  <string name="batteries_track_failed">Nabíjací cyklus sa nepodarilo zaznamenať</string>
-  <string name="batteries_detail_hint">Zaznamenajte nabíjací cyklus alebo otvorte denník a uvidíte ho tu</string>
   <string name="battery_undo_failed">Nabíjací cyklus sa nepodarilo vrátiť späť</string>
   <string name="battery_code_unknown">Pre tento kód sa nenašla žiadna batéria</string>
-  <string name="equipment_no_notes">Vybrané vybavenie nemá poznámky</string>
-  <string name="equipment_no_preview">Tento súbor sa tu nedá zobraziť, ale môžete si ho stiahnuť.</string>
-  <string name="equipment_save_failed">Súbor sa nepodarilo uložiť</string>
-  <string name="equipment_choose_file">Vybrať súbor PDF</string>
-  <string name="equipment_detail_hint">Vyberte vybavenie zo zoznamu a uvidíte ho tu</string>
-  <string name="pdf_page">Strana %1$d z %2$d</string>
+  <string name="grocycode_battery">Batéria</string>
+  <string name="data_not_before_now">Toto môže byť iba v minulosti</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d batéria už mala byť nabitá.</item>
     <item quantity="few">%1$d batérie už mali byť nabité.</item>
@@ -1769,6 +1744,31 @@
     <item quantity="many">%1$d batérií by malo byť nabitých %2$s.</item>
     <item quantity="other">%1$d batérií by malo byť nabitých %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Vybavenie</string>
+  <string name="equipment_create">Vytvoriť vybavenie</string>
+  <string name="equipment_edit">Upraviť vybavenie</string>
+  <string name="equipment_form_title">Vybavenie</string>
+  <string name="equipment_form_title_new">Nové vybavenie</string>
+  <string name="equipment_notes">Poznámky</string>
+  <string name="equipment_manual">Návod na použitie</string>
+  <string name="equipment_no_manual">Vybrané vybavenie nemá návod na použitie</string>
+  <string name="equipment_no_notes">Vybrané vybavenie nemá poznámky</string>
+  <string name="equipment_no_file">Nie je vybraný žiadny súbor</string>
+  <string name="equipment_no_preview">Tento súbor sa tu nedá zobraziť, ale môžete si ho stiahnuť.</string>
+  <string name="equipment_download">Stiahnuť súbor</string>
+  <string name="equipment_open_with">Otvoriť v aplikácii</string>
+  <string name="equipment_open_failed">Tento súbor nedokáže otvoriť žiadna aplikácia</string>
+  <string name="equipment_save_failed">Súbor sa nepodarilo uložiť</string>
+  <string name="equipment_fullscreen">Celá obrazovka</string>
+  <string name="equipment_fullscreen_exit">Ukončiť celú obrazovku</string>
+  <string name="equipment_choose_file">Vybrať súbor PDF</string>
+  <string name="equipment_manual_none">Nie je vybraný žiadny súbor</string>
+  <string name="equipment_manual_will_delete">Aktuálny súbor sa pri uložení odstráni</string>
+  <string name="equipment_detail_hint">Vyberte vybavenie zo zoznamu a uvidíte ho tu</string>
+  <string name="objects_delete_equipment">Odstrániť vybavenie „%1$s“?</string>
+  <string name="pdf_page">Strana %1$d z %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d kus vybavenia</item>
     <item quantity="few">%1$d kusy vybavenia</item>
