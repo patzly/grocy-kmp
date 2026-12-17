@@ -12,9 +12,9 @@ log="$(mktemp)"
 trap 'rm -rf "$site" "$log"' EXIT
 
 # Only the pages, never this script or the worker; the paths are the public ones, so the worker
-# passes them on unchanged, and the project's own root sends old links there
+# passes them on unchanged
 mkdir -p "$site/privacy/de"
-cp "$source/_headers" "$source/_redirects" "$site/"
+cp "$source/_headers" "$site/"
 cp "$source/index.html" "$source/privacy.css" "$site/privacy/"
 cp "$source/de/index.html" "$site/privacy/de/"
 
