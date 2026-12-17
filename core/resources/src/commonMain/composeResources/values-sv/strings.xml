@@ -102,7 +102,7 @@
   <string name="login_browser">Logga in med webbläsare</string>
   <string name="login_browser_description">För en inloggningssida för proxyn, t.ex. Authelia eller Authentik</string>
   <string name="login_browser_done">Inloggad med webbläsare</string>
-  <string name="login_browser_done_description">Dess kakor skickas med varje begäran. Tryck för att logga in igen</string>
+  <string name="login_browser_done_description">Kakorna skickas med varje begäran. Tryck för att logga in igen</string>
   <string name="login_browser_remove">Ta bort webbläsarinloggning</string>
   <string name="login_browser_proxy_unsupported">Den här enhetens WebView kan inte använda proxyn från nätverksinställningarna, så inloggningssidan kan inte öppnas.</string>
   <string name="proxy_login_expired">Proxyn framför Grocy begär en ny inloggning, t.ex. för att den senaste har gått ut. Logga in med webbläsaren igen så att appen når Grocy.</string>
@@ -121,7 +121,7 @@
   <string name="login_error_unknown">Något gick fel. Försök igen.</string>
   <string name="login_error_not_login_code">Det här är ingen inloggningskod för Grocy. Skanna QR-koden för en API-nyckel.</string>
   <string name="login_error_calendar_code">Det här är koden för en kalenderlänk. Skanna QR-koden för en API-nyckel i stället.</string>
-  <string name="login_error_ha_token_rejected">Home Assistant avvisade din long-lived access token.</string>
+  <string name="login_error_ha_token_rejected">Home Assistant avvisade din åtkomsttoken.</string>
   <string name="login_error_addon_not_found">Grocy-tillägget hittades inte i Home Assistant. Kontrollera tilläggets slug.</string>
   <string name="login_error_not_home_assistant">Den här adressen tillhör ingen Home Assistant-server.</string>
   <string name="login_error_redirected_to">Servern omdirigerar till %1$s. Ange den här adressen i stället.</string>
@@ -264,7 +264,7 @@
   <string name="permissions_title">Behörigheter</string>
   <string name="permissions_configure">Konfigurera användarbehörigheter</string>
   <string name="permissions_saved">Behörigheterna har sparats</string>
-  <string name="permissions_remove_own_admin">Är du säker på att du vill ta bort alla dina egna behörigheter?</string>
+  <string name="permissions_remove_own_admin">Vill du verkligen ta bort alla dina egna behörigheter?</string>
   <string name="permission_admin">Alla behörigheter</string>
   <string name="permission_users_create">Skapa användare</string>
   <string name="permission_users_edit">Redigera användare (inklusive lösenord)</string>
@@ -410,9 +410,9 @@
   <string name="data_save_failed">Ett fel uppstod när posten sparades, den finns förmodligen redan</string>
   <string name="data_save_failed_details">Meddelande från servern: %1$s</string>
   <string name="data_saved">Sparat</string>
-  <string name="data_number_invalid">Detta får inte vara mindre än %1$s och måste vara ett giltigt tal med högst %2$s decimaler</string>
+  <string name="data_number_invalid">Måste vara ett tal från %1$s med högst %2$s decimaler</string>
   <string name="calculation_invalid">Ogiltig beräkning</string>
-  <string name="data_date_invalid">Ange ett datum som YYYY-MM-DD</string>
+  <string name="data_date_invalid">Ange ett datum som ÅÅÅÅ-MM-DD</string>
   <string name="data_datetime_invalid">Ange datum och tid som YYYY-MM-DD HH:MM:SS</string>
 
   <!-- Master data -->
@@ -426,7 +426,7 @@
   <string name="masterdata_batteries">Batterier</string>
   <string name="masterdata_task_categories">Uppgiftskategorier</string>
   <string name="masterdata_userfields">Användarfält</string>
-  <string name="masterdata_userentities">Användarposter</string>
+  <string name="masterdata_userentities">Användarentiteter</string>
   <plurals name="masterdata_products_count">
     <item quantity="one">%1$d produkt</item>
     <item quantity="other">%1$d produkter</item>
@@ -474,7 +474,7 @@
     <item quantity="one">%1$d produkt</item>
     <item quantity="other">%1$d produkter</item>
   </plurals>
-  <string name="stock_overview_total_value">%1$s totalt värde</string>
+  <string name="stock_overview_total_value">Totalt värde: %1$s</string>
   <string name="stock_overview_journal">Logg</string>
   <string name="stock_overview_reports">Rapporter</string>
   <string name="stock_report_location_content_sheet">Innehållsförteckning per plats</string>
@@ -522,7 +522,7 @@
   <string name="stock_overview_open">Markera %1$s som öppnad</string>
   <string name="stock_overview_consume_all">Förbruka allt</string>
   <string name="stock_overview_consume_spoiled">Förbruka %1$s som förstörd</string>
-  <string name="stock_overview_search_recipes">Sök efter recept som innehåller denna produkt</string>
+  <string name="stock_overview_search_recipes">Sök recept med den här produkten</string>
   <string name="stock_overview_empty">Inga produkter i lager</string>
 
   <!-- Products -->
@@ -603,21 +603,21 @@
   <string name="product_consume_location">Standardplats för förbrukning</string>
   <string name="product_consume_location_hint">Lagerposter på denna plats kommer att förbrukas först</string>
   <string name="product_move_on_open">Flytta vid öppning</string>
-  <string name="product_move_on_open_hint">När detta är aktiverat flyttas motsvarande mängd till standardplatsen för förbrukning när produkten markeras som öppnad</string>
+  <string name="product_move_on_open_hint">När det är på flyttas motsvarande mängd till standardplatsen för förbrukning när produkten markeras som öppnad</string>
   <string name="product_store">Standardaffär</string>
   <string name="product_min_stock_amount">Minsta lagersaldo</string>
   <string name="product_cumulate_min_stock">Räkna in underprodukternas minsta lagersaldo</string>
   <string name="product_cumulate_min_stock_hint">Om detta aktiveras räknas underprodukternas minsta lagersaldo in i den här produkten. Det innebär att underprodukten aldrig räknas som saknad, utan endast den här produkten</string>
-  <string name="product_treat_opened_as_out_of_stock">Behandla öppnade poster som slut i lager</string>
-  <string name="product_treat_opened_as_out_of_stock_hint">När detta är aktiverat räknas öppnade poster som saknade när det beräknas om produkten understiger sitt minsta lagersaldo</string>
+  <string name="product_treat_opened_as_out_of_stock">Räkna öppnade som slut i lager</string>
+  <string name="product_treat_opened_as_out_of_stock_hint">När det är på räknas öppnade poster som saknade när det beräknas om produkten understiger sitt minsta lagersaldo</string>
   <string name="product_due_type">Typ av datummärkning</string>
   <string name="product_due_type_hint">Markeringen på lageröversikten varierar beroende på vald typ</string>
   <string name="product_due_type_best_before">Bäst före-datum</string>
   <string name="product_due_type_best_before_hint">Betyder att produkten kan vara säker att äta efter bäst-före-datumet</string>
   <string name="product_due_type_expiration">Sista förbrukningsdag</string>
   <string name="product_due_type_expiration_hint">Betyder att produkten inte är säker att äta efter sista förbrukningsdag</string>
-  <string name="product_due_days">Standardantal dagar till förfallodatum</string>
-  <string name="product_due_days_hint">Vid inköp läggs detta antal dagar till dagens datum för att föreslå ett förfallodatum (-1 betyder att denna produkt aldrig löper ut)</string>
+  <string name="product_due_days">Standarddagar till förfallodatum</string>
+  <string name="product_due_days_hint">Vid inköp läggs så många dagar till dagens datum som förslag på förfallodatum (-1 = går aldrig ut)</string>
   <string name="product_due_days_pick">Räkna dagarna fram till ett datum</string>
   <string name="scanner_due_dates">Förfallodatum</string>
   <string name="scanner_scan_due_dates">Skanna förfallodatum</string>
@@ -643,14 +643,14 @@
   <string name="product_due_days_scan">Räkna dagarna till ett skannat datum</string>
   <string name="product_due_days_scan_invalid_title">Inget datum i framtiden</string>
   <string name="product_due_days_scan_invalid">Det skannade datumet %1$s ligger inte efter i dag, så inga dagar kan räknas fram till det.</string>
-  <string name="product_due_days_after_open">Standardantal dagar till förfallodatum efter öppning</string>
-  <string name="product_due_days_after_open_hint">När produkten markeras som öppnad ersätts förfallodatumet med dagens datum + detta antal dagar, men endast om det nya datumet inte infaller efter det ursprungliga förfallodatumet (värdet 0 inaktiverar detta)</string>
-  <string name="product_due_days_after_freezing">Standardantal dagar till förfallodatum efter infrysning</string>
-  <string name="product_due_days_after_freezing_hint">När produkten flyttas till en frysplats (det vill säga när den fryses in) ersätts förfallodatumet med dagens datum + detta antal dagar (-1 betyder att denna produkt aldrig löper ut)</string>
-  <string name="product_due_days_after_thawing">Standardantal dagar till förfallodatum efter upptining</string>
-  <string name="product_due_days_after_thawing_hint">När produkten flyttas från en frysplats (det vill säga när den tinas) ersätts förfallodatumet med dagens datum + detta antal dagar</string>
+  <string name="product_due_days_after_open">Standarddagar till förfallodatum efter öppning</string>
+  <string name="product_due_days_after_open_hint">När produkten markeras som öppnad ersätts förfallodatumet med dagens datum + så många dagar, men bara om det inte blir senare än det ursprungliga (0 stänger av detta)</string>
+  <string name="product_due_days_after_freezing">Standarddagar till förfallodatum efter infrysning</string>
+  <string name="product_due_days_after_freezing_hint">När produkten flyttas till en frysplats ersätts förfallodatumet med dagens datum + så många dagar (-1 = går aldrig ut)</string>
+  <string name="product_due_days_after_thawing">Standarddagar till förfallodatum efter upptining</string>
+  <string name="product_due_days_after_thawing_hint">När produkten flyttas från en frysplats ersätts förfallodatumet med dagens datum + så många dagar</string>
   <string name="product_should_not_be_frozen">Bör inte frysas</string>
-  <string name="product_should_not_be_frozen_hint">När detta är aktiverat visas en varning om produkten flyttas till en frysplats (det vill säga när den fryses in)</string>
+  <string name="product_should_not_be_frozen_hint">När det är på visas en varning om produkten flyttas till en frysplats (det vill säga när den fryses in)</string>
   <string name="product_product_group">Produktgrupp</string>
   <string name="product_qu_stock">Lagrets mängdenhet</string>
   <string name="product_qu_stock_hint">När produkten väl har funnits i lager och den önskade mängdenheten inte kan väljas här måste du först skapa en motsvarande omvandling mellan mängdenheter</string>
@@ -678,7 +678,7 @@
   <string name="product_stock_label_single">En etikett</string>
   <string name="product_stock_label_per_unit">Etikett per enhet</string>
   <string name="product_auto_reprint_label">Skriv automatiskt ut etiketten för lagerposten igen</string>
-  <string name="product_auto_reprint_label_hint">När detta är aktiverat skrivs etiketten ut igen om lagerpostens förfallodatum ändras automatiskt (vid öppning, infrysning eller upptining och när motsvarande standardantal dagar till förfallodatum har angetts)</string>
+  <string name="product_auto_reprint_label_hint">När det är på skrivs etiketten ut igen om lagerpostens förfallodatum ändras automatiskt (vid öppning, infrysning eller upptining och när motsvarande standardantal dagar till förfallodatum har angetts)</string>
   <string name="product_price_type">Standardpristyp för inköp</string>
   <string name="product_price_type_hint">Detta används som förvald pristyp vid inköp</string>
   <string name="product_price_type_unspecified">Ospecificerad</string>
@@ -688,7 +688,7 @@
   <string name="product_hide_on_stock_overview">Visa aldrig i lageröversikten</string>
   <string name="product_hide_on_stock_overview_hint">Lageröversikten visar alla produkter som finns i lager eller understiger sitt minsta lagersaldo. Aktivera detta för att alltid dölja den här produkten där</string>
   <string name="product_no_own_stock">Inaktivera eget lagersaldo</string>
-  <string name="product_no_own_stock_hint">När detta är aktiverat kan produkten inte ha ett eget lagersaldo, vilket innebär att den inte kan väljas vid inköp (användbart för överordnade produkter som endast används som sammanfattning eller totalvy av underprodukterna)</string>
+  <string name="product_no_own_stock_hint">När det är på kan produkten inte ha ett eget lagersaldo, vilket innebär att den inte kan väljas vid inköp (användbart för överordnade produkter som endast används som sammanfattning eller totalvy av underprodukterna)</string>
   <string name="product_userfields">Användarfält</string>
   <string name="product_userfield_required">Obligatoriskt användarfält</string>
   <string name="product_userfield_title">Titel</string>
@@ -709,7 +709,7 @@
   <string name="product_save_hint">Spara för att lägga till streckkoder och omvandlingar mellan mängdenheter</string>
   <string name="log_empty">Inga fel loggade</string>
   <string name="log_report_crash">Om appen kraschade eller något gick fel kan du kopiera loggen och skicka den med din feedback, så att felet kan åtgärdas.</string>
-  <string name="action_discard">Ignorera</string>
+  <string name="action_discard">Släng</string>
   <string name="msg_choose_from_list">Välj en post i listan</string>
   <string name="msg_unsaved_changes">Osparade ändringar</string>
   <string name="msg_unsaved_changes_description">Vill du spara ändringarna innan du lämnar, eller ignorera dem?</string>
@@ -733,7 +733,7 @@
   <string name="objects_column_sort_number">Sorteringsnummer</string>
   <plurals name="objects_charge_interval_value">
     <item quantity="one">Laddningscykel varje dag</item>
-    <item quantity="other">Laddningscykel med %1$d dagars mellanrum</item>
+    <item quantity="other">Laddningscykel var %1$d:e dag</item>
   </plurals>
   <string name="objects_sort_number_value">Sorteringsnummer: %1$s</string>
   <string name="objects_configure_fields">Konfigurera fält</string>
@@ -751,7 +751,7 @@
   <string name="quantity_unit_plural_forms">Pluralformer</string>
   <string name="quantity_unit_plural_forms_hint">En pluralform per rad. Det aktuella språket kräver %1$d</string>
   <string name="quantity_unit_test_plural_forms">Testa pluralformer</string>
-  <string name="quantity_unit_plural_testing">Test för pluralform av mängdenhet</string>
+  <string name="quantity_unit_plural_testing">Testa pluralformer</string>
   <string name="quantity_unit_plural_result">Resultat</string>
   <string name="quantity_unit_save_hint">Spara och fortsätt för att lägga till omvandlingar</string>
   <string name="product_group_form_title">Produktgrupp</string>
@@ -810,26 +810,26 @@
   <string name="chore_sunday">Söndag</string>
   <string name="chore_schedule_manually">Det innebär att nästa utförande av denna syssla inte schemaläggs</string>
   <plurals name="chore_schedule_hourly">
-    <item quantity="one">Detta innebär att nästa utförande av denna syssla schemaläggs %1$d timme efter det senaste utförandet</item>
-    <item quantity="other">Detta innebär att nästa utförande av denna syssla schemaläggs %1$d timmar efter det senaste utförandet</item>
+    <item quantity="one">Det innebär att nästa utförande av denna syssla schemaläggs %1$d timme efter det senaste utförandet</item>
+    <item quantity="other">Det innebär att nästa utförande av denna syssla schemaläggs %1$d timmar efter det senaste utförandet</item>
   </plurals>
   <plurals name="chore_schedule_daily">
-    <item quantity="one">Detta innebär att nästa utförande av denna syssla schemaläggs på samma tid (baserat på startdatumet) varje dag</item>
-    <item quantity="other">Detta innebär att nästa utförande av denna syssla schemaläggs på samma tid (baserat på startdatumet) med %1$d dagars mellanrum</item>
+    <item quantity="one">Det innebär att nästa utförande av denna syssla schemaläggs på samma tid (baserat på startdatumet) varje dag</item>
+    <item quantity="other">Det innebär att nästa utförande av denna syssla schemaläggs på samma tid (baserat på startdatumet) med %1$d dagars mellanrum</item>
   </plurals>
   <plurals name="chore_schedule_weekly">
-    <item quantity="one">Detta innebär att nästa utförande av denna syssla schemaläggs på valda veckodagar varje vecka</item>
-    <item quantity="other">Detta innebär att nästa utförande av denna syssla schemaläggs på valda veckodagar med %1$d veckors mellanrum</item>
+    <item quantity="one">Det innebär att nästa utförande av denna syssla schemaläggs på valda veckodagar varje vecka</item>
+    <item quantity="other">Det innebär att nästa utförande av denna syssla schemaläggs på valda veckodagar med %1$d veckors mellanrum</item>
   </plurals>
   <plurals name="chore_schedule_monthly">
-    <item quantity="one">Detta innebär att nästa utförande av denna syssla schemaläggs på vald dag varje månad</item>
-    <item quantity="other">Detta innebär att nästa utförande av denna syssla schemaläggs på vald dag med %1$d månaders mellanrum</item>
+    <item quantity="one">Det innebär att nästa utförande av denna syssla schemaläggs på vald dag varje månad</item>
+    <item quantity="other">Det innebär att nästa utförande av denna syssla schemaläggs på vald dag med %1$d månaders mellanrum</item>
   </plurals>
   <plurals name="chore_schedule_yearly">
-    <item quantity="one">Detta innebär att nästa utförande av sysslan schemaläggs varje år på samma dag (baserat på startdatumet)</item>
-    <item quantity="other">Detta innebär att nästa utförande av sysslan schemaläggs med %1$d års mellanrum på samma dag (baserat på startdatumet)</item>
+    <item quantity="one">Det innebär att nästa utförande av sysslan schemaläggs varje år på samma dag (baserat på startdatumet)</item>
+    <item quantity="other">Det innebär att nästa utförande av sysslan schemaläggs med %1$d års mellanrum på samma dag (baserat på startdatumet)</item>
   </plurals>
-  <string name="chore_schedule_adaptive">Detta innebär att nästa utförande av sysslan schemaläggs dynamiskt utifrån den tidigare genomsnittliga utförandefrekvensen</string>
+  <string name="chore_schedule_adaptive">Det innebär att nästa utförande av sysslan schemaläggs dynamiskt utifrån den tidigare genomsnittliga utförandefrekvensen</string>
   <string name="chore_start_date">Startdatum</string>
   <string name="chore_start_date_hint">Startdatumet kan inte ändras när sysslan har registrerats en gång</string>
   <string name="chore_start_date_required">Ett startdatum krävs</string>
@@ -846,9 +846,9 @@
   <string name="chore_assign_to_required">Denna tilldelningstyp kräver att minst en person tilldelas</string>
   <string name="chore_users_unavailable">Din användare får inte läsa serverns användare</string>
   <string name="chore_track_date_only">Registrera endast datum</string>
-  <string name="chore_track_date_only_hint">När detta är aktiverat registreras endast datumet för ett utförande, inte klockslaget</string>
+  <string name="chore_track_date_only_hint">När det är på registreras endast datumet för ett utförande, inte klockslaget</string>
   <string name="chore_rollover">Framflyttning av förfallodatum</string>
-  <string name="chore_rollover_hint">När detta är aktiverat kan sysslan aldrig bli försenad, förfallodatumet flyttas framåt varje dag när det förfaller</string>
+  <string name="chore_rollover_hint">När det är på kan sysslan aldrig bli försenad, förfallodatumet flyttas framåt varje dag när det förfaller</string>
   <string name="chore_consume_product">Förbruka produkt när syssla utförs</string>
   <string name="chore_product">Produkt</string>
   <string name="chore_product_amount">Mängd</string>
@@ -885,7 +885,7 @@
   <string name="userfield_default_now">Nu / idag</string>
   <string name="userfield_show_as_column">Visa som kolumn i tabeller</string>
   <string name="userfield_mandatory">Obligatorisk</string>
-  <string name="userfield_mandatory_hint">När detta är aktiverat måste fältet fyllas i på målformuläret</string>
+  <string name="userfield_mandatory_hint">När det är på måste fältet fyllas i på målformuläret</string>
   <string name="userentity_form_title">Användarpost</string>
   <string name="userentity_form_title_new">Ny användarpost</string>
   <string name="userentity_show_in_sidebar">Visa i sidofältet</string>
@@ -910,18 +910,18 @@
   <string name="objects_action_offline">Det här kräver en anslutning till servern.</string>
   <string name="objects_delete_failed">Fel vid radering</string>
   <string name="objects_merge_failed">Fel vid sammanslagning</string>
-  <string name="objects_delete_product">Är du säker på att du vill radera produkten "%1$s"?</string>
+  <string name="objects_delete_product">Vill du verkligen radera produkten ”%1$s”?</string>
   <string name="objects_delete_product_hint">Detta tar även bort hela lagersaldot, loggen och alla andra referenser till produkten. Överväg att inaktivera den i stället om du vill behålla detta och bara dölja produkten.</string>
-  <string name="objects_delete_location">Är du säker på att du vill radera platsen "%1$s"?</string>
-  <string name="objects_delete_store">Är du säker på att du vill radera affären "%1$s"?</string>
-  <string name="objects_delete_quantity_unit">Är du säker på att du vill radera mängdenheten "%1$s"?</string>
-  <string name="objects_delete_product_group">Är du säker på att du vill radera produktgruppen "%1$s"?</string>
-  <string name="objects_delete_chore">Är du säker på att du vill radera sysslan "%1$s"?</string>
-  <string name="objects_delete_battery">Är du säker på att du vill radera batteri "%1$s"?</string>
-  <string name="objects_delete_task_category">Är du säker på att du vill radera uppgiftskategorin "%1$s"?</string>
-  <string name="objects_delete_userfield">Är du säker på att du vill radera användarfältet "%1$s"?</string>
-  <string name="objects_delete_user">Är du säker på att du vill radera användaren \"%1$s\"?</string>
-  <string name="objects_delete_userentity">Är du säker på att du vill radera användarposten "%1$s"?</string>
+  <string name="objects_delete_location">Vill du verkligen radera platsen ”%1$s”?</string>
+  <string name="objects_delete_store">Vill du verkligen radera affären ”%1$s”?</string>
+  <string name="objects_delete_quantity_unit">Vill du verkligen radera mängdenheten ”%1$s”?</string>
+  <string name="objects_delete_product_group">Vill du verkligen radera produktgruppen ”%1$s”?</string>
+  <string name="objects_delete_chore">Vill du verkligen radera sysslan ”%1$s”?</string>
+  <string name="objects_delete_battery">Vill du verkligen radera batteri ”%1$s”?</string>
+  <string name="objects_delete_task_category">Vill du verkligen radera uppgiftskategorin ”%1$s”?</string>
+  <string name="objects_delete_userfield">Vill du verkligen radera användarfältet ”%1$s”?</string>
+  <string name="objects_delete_user">Vill du verkligen radera användaren ”%1$s”?</string>
+  <string name="objects_delete_userentity">Vill du verkligen radera användarposten ”%1$s”?</string>
   <string name="merge_products_title">Sammanfoga produkter</string>
   <string name="merge_product_keep">Produkt att behålla</string>
   <string name="merge_product_keep_hint">Den här produkten behålls efter sammanslagningen</string>
@@ -959,8 +959,8 @@
   <string name="conversion_show_resolved">Visa härledda omvandlingar</string>
   <string name="conversion_show_resolved_hint">Detta visar alla mängdenheter som är direkt eller indirekt relaterade till produkten samt deras härledda omvandlingsfaktorer</string>
   <string name="conversion_resolved_none">Inga omvandlingar ännu</string>
-  <string name="objects_delete_barcode">Är du säker på att du vill ta bort den här streckkoden?</string>
-  <string name="objects_delete_conversion">Är du säker på att du vill ta bort den här omvandlingen?</string>
+  <string name="objects_delete_barcode">Vill du verkligen ta bort den här streckkoden?</string>
+  <string name="objects_delete_conversion">Vill du verkligen ta bort den här omvandlingen?</string>
   <string name="barcode_last_price">Senaste priset: %1$s</string>
   <string name="grocycode_title">Grocykod</string>
   <string name="grocycode_description">Grocykod är en unik identifierare för %1$s i din Grocy-instans. Skriv ut koden på en etikett och skanna den som vilken annan streckkod som helst</string>
@@ -973,7 +973,7 @@
   <string name="grocycode_stock_entry">Lagerpost</string>
   <string name="shopping_list_list">Inköpslista</string>
   <string name="shopping_list_required">En inköpslista krävs</string>
-  <string name="shopping_list_added">Lade till %1$s av %2$s på inköpslistan "%3$s"</string>
+  <string name="shopping_list_added">Lade till %1$s av %2$s på inköpslistan ”%3$s”</string>
   <string name="data_product">Produkt</string>
   <string name="data_location">Plats</string>
   <string name="data_store">Affär</string>
@@ -1015,7 +1015,7 @@
   <string name="stock_entry_reprint_label">Skriv ut etiketten för lagerposten igen</string>
   <string name="stock_booking_undone">Bokningen har ångrats</string>
   <string name="stock_booking_failed">Transaktionen kunde inte utföras</string>
-  <string name="product_stock_journal_summary">Lagerloggssammanfattning</string>
+  <string name="product_stock_journal_summary">Sammanfattning av lagerloggen</string>
   <string name="grocycode_download_of">Ladda ner Grocykod för %1$s</string>
   <string name="grocycode_print_of">Skriv ut Grocykod för %1$s på etikettskrivare</string>
   <string name="stock_entry_due_required">Förfallodatum krävs</string>
@@ -1027,23 +1027,23 @@
   <string name="journal_undone_on">Ångrad den %1$s</string>
   <string name="journal_done_by">Gjord av: %1$s</string>
   <string name="journal_transaction_time">Transaktionstid: %1$s</string>
-  <string name="transaction_consume">förbrukning</string>
-  <string name="transaction_inventory_correction">lagerkorrigering</string>
-  <string name="transaction_product_opened">öppnad-produkt</string>
-  <string name="transaction_purchase">köp</string>
-  <string name="transaction_self_production">egentillverkning</string>
-  <string name="transaction_stock_edit_new">lagerredigering-nytt-värde</string>
-  <string name="transaction_stock_edit_old">lagerredigering-gammalt-värde</string>
-  <string name="transaction_transfer_from">överföring_från</string>
-  <string name="transaction_transfer_to">överföring_till</string>
+  <string name="transaction_consume">Förbrukning</string>
+  <string name="transaction_inventory_correction">Lagerkorrigering</string>
+  <string name="transaction_product_opened">Produkt öppnad</string>
+  <string name="transaction_purchase">Inköp</string>
+  <string name="transaction_self_production">Egentillverkning</string>
+  <string name="transaction_stock_edit_new">Lagerpost ändrad (nya värden)</string>
+  <string name="transaction_stock_edit_old">Lagerpost ändrad (gamla värden)</string>
+  <string name="transaction_transfer_from">Överföring från</string>
+  <string name="transaction_transfer_to">Överföring till</string>
   <string name="settings_stock">Lagerinställningar</string>
   <string name="data_product_group">Produktgrupp</string>
-  <string name="stock_settings_default_due_days">Standardantal dagar till förfallodatum</string>
+  <string name="stock_settings_default_due_days">Standarddagar till förfallodatum</string>
   <string name="stock_settings_overview">Lageröversikt</string>
-  <string name="stock_settings_due_soon_days">Gräns för "förfaller snart" (dagar)</string>
+  <string name="stock_settings_due_soon_days">Gräns för ”förfaller snart” (dagar)</string>
   <string name="stock_settings_show_icon">Visa en ikon om produkten redan finns på inköpslistan</string>
   <string name="stock_settings_show_all_out_of_stock">Visa alla produkter som är slut i lager</string>
-  <string name="stock_settings_show_all_out_of_stock_hint">Som standard visar lageröversikten alla produkter som finns i lager eller understiger sitt minsta lagersaldo. När detta är aktiverat visas alltid alla aktiva produkter</string>
+  <string name="stock_settings_show_all_out_of_stock_hint">Som standard visar lageröversikten alla produkter som finns i lager eller understiger sitt minsta lagersaldo. När det är på visas alltid alla aktiva produkter</string>
   <string name="stock_settings_purchase">Inköp</string>
   <string name="stock_settings_purchase_amount">Standardmängd för inköp</string>
   <string name="stock_settings_show_purchased_date">Visa inköpsdatum på inköps- och inventeringssidan</string>
@@ -1051,13 +1051,13 @@
   <string name="stock_settings_due_date_warning">Visa en varning när den inköpta produktens förfallodatum är tidigare än nästa förfallodatum i lager</string>
   <string name="stock_settings_consume">Förbruka</string>
   <string name="stock_settings_consume_amount">Standardmängd för förbrukning</string>
-  <string name="stock_settings_use_quick_consume">Använd produktens "Snabbförbrukningsmängd"</string>
+  <string name="stock_settings_use_quick_consume">Använd produktens ”Snabbförbrukningsmängd”</string>
   <string name="stock_settings_common">Allmänt</string>
   <string name="stock_settings_decimals_amounts">Tillåtet antal decimaler för mängder</string>
   <string name="stock_settings_decimals_prices_input">Tillåtet antal decimaler för priser (inmatning)</string>
   <string name="stock_settings_decimals_prices_display">Tillåtet antal decimaler för priser (visning)</string>
   <string name="stock_settings_auto_decimal_separator">Lägg till decimaltecken automatiskt vid inmatning av priser</string>
-  <string name="stock_settings_auto_decimal_separator_hint">När detta är aktiverat måste du alltid ange värdet inklusive decimaler. Decimaltecknet läggs till automatiskt utifrån antalet tillåtna decimaler</string>
+  <string name="stock_settings_auto_decimal_separator_hint">När det är på måste du alltid ange värdet inklusive decimaler. Decimaltecknet läggs till automatiskt utifrån antalet tillåtna decimaler</string>
   <string name="data_number_range_invalid">Detta får inte vara mindre än %1$s eller större än %2$s och måste vara ett giltigt tal med högst %3$s decimaler</string>
   <plurals name="journal_months">
     <item quantity="one">%1$d månad</item>
@@ -1077,14 +1077,14 @@
   <string name="shopping_list_settings_round_up">Avrunda mängder uppåt till närmaste heltal</string>
   <string name="shopping_list_settings_auto_add">Lägg automatiskt till produkter som understiger sitt angivna minsta lagersaldo på inköpslistan</string>
   <string name="shopping_list_settings_workflow">Arbetsflöde för inköpslista till lager</string>
-  <string name="shopping_list_settings_auto_submit">Bokför automatiskt med det senaste priset och mängden för posten på inköpslistan om produkten har "Standardantal dagar till förfallodatum" angivet</string>
+  <string name="shopping_list_settings_auto_submit">Bokför automatiskt med postens senaste pris och mängd om produkten har ”Standarddagar till förfallodatum” angivet</string>
   <string name="recipes_settings_side_by_side">Visa receptlistan och valt recept bredvid varandra</string>
   <string name="recipes_settings_ingredient_checkbox">Visa en liten kryssruta bredvid varje ingrediens för att kunna bocka av dem vid tillagning av recept</string>
   <string name="recipes_settings_ingredient_checkbox_hint">Ingrediensen stryks över när du klickar på den. Statusen sparas inte utan återställs när sidan läses in på nytt</string>
   <string name="recipes_settings_card">Receptkort</string>
   <string name="recipes_settings_group_ingredients">Gruppera ingredienser efter produktgrupp</string>
   <string name="chores_settings_overview">Översikt över sysslor</string>
-  <string name="chores_settings_swap_buttons">Byt plats på knapparna "Registrera nästa schemalagda utförande" och "Registrera sysslan som utförd nu"</string>
+  <string name="chores_settings_swap_buttons">Byt plats på knapparna ”Registrera nästa schemalagda utförande” och ”Registrera sysslan som utförd nu”</string>
   <string name="batteries_settings_overview">Översikt över batterier</string>
   <string name="settings_due_soon_days_hint">Ange 0 för att dölja filter och markering för sådant som snart förfaller</string>
   <string name="grocy_language_default">Standard</string>
@@ -1098,7 +1098,7 @@
   <string name="booking_product_required">Du måste välja en produkt</string>
   <string name="booking_not_in_stock">Denna produkt finns inte i lager</string>
   <string name="booking_unknown_code_title">Skapa eller tilldela produkt</string>
-  <string name="booking_unknown_code_message">"%1$s" kunde inte hittas som produkt, hur vill du fortsätta?</string>
+  <string name="booking_unknown_code_message">”%1$s” kunde inte hittas som produkt, hur vill du fortsätta?</string>
   <string name="booking_add_as_new_product">Lägg till som ny produkt</string>
   <string name="booking_add_as_barcode">Lägg till som streckkod till befintlig produkt</string>
   <string name="booking_add_as_new_product_with_barcode">Lägg till som ny produkt och fyll i streckkod</string>
@@ -1144,7 +1144,7 @@
   <string name="booking_thawed">Tinad</string>
   <string name="booking_should_not_be_frozen">Den här produkten bör inte frysas</string>
   <string name="booking_scan_mode">Skanningsläge</string>
-  <string name="booking_scan_mode_hint">När detta är aktiverat skickas transaktionen automatiskt efter att en produkt har ändrats eller skannats, förutsatt att alla fält kunde fyllas i automatiskt (med produktens och/eller streckkodens standardvärden)</string>
+  <string name="booking_scan_mode_hint">När det är på skickas transaktionen automatiskt efter att en produkt har ändrats eller skannats, förutsatt att alla fält kunde fyllas i automatiskt (med produktens och/eller streckkodens standardvärden)</string>
   <string name="booking_scan_mode_incomplete">Skanningsläge är aktiverat men alla obligatoriska fält kunde inte fyllas i automatiskt</string>
   <string name="booking_amount_not_equal">Detta får inte vara mindre än %1$s eller lika med %2$s och måste vara ett giltigt tal med högst %3$s decimaler</string>
   <string name="booking_entry_required">Välj en lagerpost</string>
@@ -1171,11 +1171,11 @@
   <string name="shopping_list_add_to_stock">Lägg till den här varan i lagret</string>
   <string name="shopping_list_clear">Töm lista</string>
   <string name="shopping_list_clear_done">Rensa klara poster</string>
-  <string name="shopping_list_clear_question">Är du säker på att du vill tömma inköpslistan "%1$s"?</string>
-  <string name="shopping_list_clear_question_single">Är du säker på att du vill tömma inköpslistan?</string>
+  <string name="shopping_list_clear_question">Vill du verkligen tömma inköpslistan ”%1$s”?</string>
+  <string name="shopping_list_clear_question_single">Vill du verkligen tömma inköpslistan?</string>
   <string name="shopping_list_delete">Ta bort inköpslista</string>
   <string name="shopping_list_delete_item">Radera den här posten</string>
-  <string name="shopping_list_delete_question">Är du säker på att du vill radera inköpslistan "%1$s"?</string>
+  <string name="shopping_list_delete_question">Vill du verkligen radera inköpslistan ”%1$s”?</string>
   <string name="shopping_list_edit">Redigera inköpslista</string>
   <string name="shopping_list_form_title">Inköpslista</string>
   <string name="shopping_list_edit_item">Redigera den här posten</string>
@@ -1184,11 +1184,11 @@
   <string name="shopping_list_last_price_total">Senaste totalpris</string>
   <string name="shopping_list_last_price_unit">Senaste enhetspris</string>
   <string name="shopping_list_mark_done">Markera den här posten som klar</string>
-  <string name="shopping_list_mark_undone">Markera den här posten som ogjord</string>
+  <string name="shopping_list_mark_undone">Markera den här posten som ej klar</string>
   <string name="shopping_list_new">Ny inköpslista</string>
   <string name="shopping_list_notes">Anteckningar</string>
   <string name="shopping_list_only_done">Endast klara poster</string>
-  <string name="shopping_list_only_undone">Endast ångrade poster</string>
+  <string name="shopping_list_only_undone">Endast ej klara poster</string>
   <string name="shopping_list_print">Skriv ut</string>
   <string name="action_print">Skriv ut</string>
   <string name="shopping_list_print_failed">Kan inte skriva ut</string>
@@ -1287,8 +1287,8 @@
   <string name="recipes_status_on_list_count">Inte tillräckligt i lager, men finns redan på inköpslistan (%1$d)</string>
   <string name="recipes_status_not_enough_count">Inte tillräckligt i lager (%1$d)</string>
   <plurals name="recipes_missing_on_list">
-    <item quantity="one">Inte tillräckligt mycket i lager, %1$d ingrediens saknas men finns redan på inköpslistan</item>
-    <item quantity="other">Inte tillräckligt mycket i lager, %1$d ingredienser saknas men finns redan på inköpslistan</item>
+    <item quantity="one">Inte tillräckligt i lager, %1$d ingrediens saknas men finns på inköpslistan</item>
+    <item quantity="other">Inte tillräckligt i lager, %1$d ingredienser saknas men finns på inköpslistan</item>
   </plurals>
   <plurals name="recipes_missing">
     <item quantity="one">Inte tillräckligt i lager, %1$d ingrediens saknas</item>
@@ -1310,7 +1310,7 @@
   <string name="recipes_empty_filtered">Inga recept matchar filtret</string>
   <string name="recipes_select_hint">Välj ett recept för att visa det här</string>
   <string name="recipes_add_to_meal_plan">Lägg till i måltidsplanen</string>
-  <string name="recipes_delete_question">Är du säker på att du vill radera receptet "%1$s"?</string>
+  <string name="recipes_delete_question">Vill du verkligen radera receptet ”%1$s”?</string>
   <string name="grocycode_recipe">Recept</string>
   <string name="meal_plan_add_entry">Lägg till måltidsplanspost</string>
   <string name="meal_plan_day">Dag</string>
@@ -1331,14 +1331,14 @@
   <string name="meal_plan_day_copied">Alla poster för dagen har kopierats</string>
   <string name="meal_plan_edit_entry">Redigera måltidsplanspost</string>
   <string name="meal_plan_mark_done">Markera den här posten som klar</string>
-  <string name="meal_plan_mark_undone">Markera den här posten som ogjord</string>
+  <string name="meal_plan_mark_undone">Markera den här posten som ej klar</string>
   <string name="meal_plan_done">Klar</string>
   <string name="meal_plan_deleted">Måltidsplansposten har raderats</string>
   <string name="meal_plan_nothing_planned">Inget planerat</string>
   <string name="meal_plan_week_costs">Veckokostnader</string>
   <string name="meal_plan_week_costs_value">Veckokostnader: %1$s</string>
   <string name="meal_plan_consume_week">Förbruka alla ingredienser som behövs för veckans recept eller produkter</string>
-  <string name="meal_plan_consume_week_question">Är du säker på att du vill förbruka alla ingredienser som behövs för veckans recept eller produkter (ingredienser markerade med "kontrollera bara om någon mängd finns i lager" ignoreras)?</string>
+  <string name="meal_plan_consume_week_question">Vill du verkligen förbruka alla ingredienser som behövs för veckans recept eller produkter (ingredienser markerade med ”kontrollera bara om någon mängd finns i lager” ignoreras)?</string>
   <string name="meal_plan_week_consumed">Alla ingredienser i lager som behövs för veckans recept eller produkter har tagits bort från lagret</string>
   <string name="meal_plan_energy_per_day">%1$s %2$s per dag</string>
   <string name="meal_plan_consume_product">Förbruka %1$s av %2$s</string>
@@ -1349,17 +1349,17 @@
   <string name="meal_plan_section_edit">Redigera avsnitt för måltidsplan</string>
   <string name="meal_plan_section_sort_hint">Avsnitten sorteras efter detta nummer i måltidsplanen</string>
   <string name="meal_plan_section_time">Tid</string>
-  <string name="meal_plan_section_delete_question">Är du säker på att du vill radera måltidsplansavsnittet "%1$s"?</string>
+  <string name="meal_plan_section_delete_question">Vill du verkligen radera måltidsplansavsnittet ”%1$s”?</string>
   <string name="start_meal_plan_today">Idag</string>
   <string name="start_meal_plan_nothing">Inget är planerat för idag</string>
   <string name="recipe_consume">Förbruka alla ingredienser som behövs för detta recept</string>
-  <string name="recipe_consume_question">Vill du förbruka alla ingredienser som behövs för receptet "%1$s" (ingredienser märkta med "kontrollera endast om något finns i lager" kommer att ignoreras)?</string>
-  <string name="recipe_consume_hint">För de ingredienser som endast delvis finns i lager kommer det tillgängliga lagersaldot att förbrukas.</string>
+  <string name="recipe_consume_question">Vill du förbruka alla ingredienser som behövs för receptet ”%1$s” (ingredienser märkta med ”kontrollera endast om något finns i lager” ignoreras)?</string>
+  <string name="recipe_consume_hint">Av ingredienser som bara delvis finns i lager förbrukas det som finns.</string>
   <string name="recipe_consume_confirm">Förbruka</string>
-  <string name="recipe_consumed">Tog bort alla lagerförda ingredienser som behövs för receptet "%1$s" från lagret</string>
+  <string name="recipe_consumed">Tog bort alla lagerförda ingredienser som behövs för receptet ”%1$s” från lagret</string>
   <string name="recipe_consume_failed">Ingredienserna kunde inte förbrukas</string>
   <string name="recipe_add_missing">Lägg saknade produkter på inköpslistan</string>
-  <string name="recipe_add_missing_question">Vill du lägga till alla saknade ingredienser för receptet "%1$s" på inköpslistan?</string>
+  <string name="recipe_add_missing_question">Vill du lägga till alla saknade ingredienser för receptet ”%1$s” på inköpslistan?</string>
   <string name="recipe_add_missing_hint">Avmarkera ingredienser för att inte lägga dem på inköpslistan</string>
   <string name="recipe_add_missing_confirm">Lägg på inköpslistan</string>
   <string name="recipe_missing_added">De saknade ingredienserna finns på inköpslistan</string>
@@ -1376,7 +1376,7 @@
   <string name="recipe_servings_failed">De önskade portionerna kunde inte sparas</string>
   <string name="recipe_servings_saving">Ingredienserna räknas om till de önskade portionerna</string>
   <string name="recipe_ingredient_enough">Tillräckligt i lager (%1$s)</string>
-  <string name="recipe_ingredient_missing">Inte tillräckligt mycket i lager, %1$s saknas, %2$s finns redan på inköpslistan</string>
+  <string name="recipe_ingredient_missing">Inte tillräckligt i lager, %1$s saknas, %2$s redan på inköpslistan</string>
   <string name="recipe_ingredient_variable_amount">Variabel mängd</string>
   <string name="recipe_ingredient_substitute">Den överordnade produkten %1$s finns inte i lager. %2$s är den underprodukt som står näst på tur enligt standardregeln för förbrukning (öppnade först, sedan tidigast förfallodatum, sedan först in, först ut)</string>
   <string name="recipe_ingredient_done">Markera den här posten som klar</string>
@@ -1386,7 +1386,7 @@
   <string name="recipe_servings">Portioner</string>
   <string name="recipe_servings_hint">Ingredienserna som anges här ger det här antalet portioner</string>
   <string name="recipe_not_check_shopping_list">Kontrollera inte inköpslistan när du lägger till saknade objekt i den</string>
-  <string name="recipe_not_check_shopping_list_hint">Som standard är mängden som ska läggas till i inköpslistan "nödvändig mängd - lagermängd - mängd på inköpslistan" - när det här är aktiverat kontrolleras det endast mot lagermängden, inte mot det som redan finns på inköpslistan</string>
+  <string name="recipe_not_check_shopping_list_hint">Som standard läggs ”behövd mängd − lagersaldo − mängd på inköpslistan” till. När det är på räknas bara lagersaldot, inte det som redan finns på inköpslistan</string>
   <string name="recipe_produces_product">Producerar produkt</string>
   <string name="recipe_produces_product_hint">När en produkt har valts läggs en enhet per portion, uttryckt i lagrets mängdenhet, till i lagret när receptet förbrukas</string>
   <string name="recipe_save_hint">Spara receptet för att lägga till ingredienser och inkluderade recept</string>
@@ -1423,23 +1423,23 @@
   <string name="recipe_ingredient_of">Recept %1$s</string>
   <string name="recipe_ingredient_only_check_single_unit">Kontrollera endast om något finns i lager</string>
   <string name="recipe_ingredient_only_check_single_unit_hint">En annan mängd eller enhet kan då användas nedan. Vid kontroll av lagertillgång räcker det att någon mängd av produkten finns i lager</string>
-  <string name="recipe_ingredient_variable_amount_hint">När detta inte är tomt kommer det att visas istället för det angivna värdet, medan mängden ovan fortfarande används för kontroll av lagertillgång</string>
+  <string name="recipe_ingredient_variable_amount_hint">Visas i stället för mängden ovan, som fortfarande används för kontroll av lagertillgång</string>
   <string name="recipe_ingredient_not_check_stock_fulfillment">Inaktivera kontroll av lagertillgång för den här ingrediensen</string>
   <string name="recipe_ingredient_group">Grupp</string>
   <string name="recipe_ingredient_group_hint">Detta används som rubrik för att gruppera ingredienser</string>
   <string name="recipe_ingredient_price_factor">Prisfaktor</string>
-  <string name="recipe_ingredient_price_factor_hint">Priset för denna ingrediens kommer att multipliceras med denna faktor</string>
-  <string name="recipe_ingredient_delete_question">Är du säker på att du vill radera receptingrediensen "%1$s"?</string>
+  <string name="recipe_ingredient_price_factor_hint">Ingrediensens pris multipliceras med den här faktorn</string>
+  <string name="recipe_ingredient_delete_question">Vill du verkligen radera receptingrediensen ”%1$s”?</string>
   <string name="recipe_nesting_add">Lägg till inkluderat recept</string>
   <string name="recipe_nesting_edit">Redigera inkluderat recept</string>
   <string name="recipe_nesting_recipe">Recept</string>
   <string name="recipe_nesting_recipe_required">Ett recept krävs</string>
-  <string name="recipe_nesting_delete_question">Är du säker på att du vill ta bort det inkluderade receptet "%1$s"?</string>
+  <string name="recipe_nesting_delete_question">Vill du verkligen ta bort det inkluderade receptet ”%1$s”?</string>
   <string name="chores_overview_title">Översikt över sysslor</string>
   <string name="chore_tracking_title">Registrera sysslor</string>
   <string name="chores_journal_title">Sysslologg</string>
   <string name="chore_journal">Sysslologg</string>
-  <string name="chore_overview">Sysselöversikt</string>
+  <string name="chore_overview">Sysslöversikt</string>
   <string name="chores_track_next">Registrera nästa schemalagda utförande</string>
   <string name="chores_track_now">Registrera sysslan som utförd nu</string>
   <string name="chores_skip_next">Hoppa över nästa schemalagda utförande</string>
@@ -1496,8 +1496,8 @@
     <item quantity="other">%1$d sysslor ska utföras %2$s.</item>
   </plurals>
   <plurals name="start_chores_assigned_to_me">
-    <item quantity="one">%1$d syssla har tilldelats mig.</item>
-    <item quantity="other">%1$d sysslor har tilldelats mig.</item>
+    <item quantity="one">%1$d syssla är tilldelad mig.</item>
+    <item quantity="other">%1$d sysslor är tilldelade mig.</item>
   </plurals>
   <string name="tasks_title">Uppgifter</string>
   <string name="task_due">Förfaller</string>
@@ -1507,7 +1507,7 @@
   <string name="task_complete">Markera uppgift som slutförd</string>
   <string name="task_undo">Ångra uppgift</string>
   <string name="task_completed">Markerade uppgiften %1$s som slutförd den %2$s</string>
-  <string name="objects_delete_task">Är du säker på att du vill radera uppgiften "%1$s"?</string>
+  <string name="objects_delete_task">Vill du verkligen radera uppgiften ”%1$s”?</string>
   <string name="task_create">Skapa uppgift</string>
   <string name="task_edit">Redigera uppgiften</string>
   <string name="task_form_title">Uppgift</string>
@@ -1623,11 +1623,11 @@
   <string name="equipment_download">Ladda ner fil</string>
   <string name="equipment_open_with">Öppna med</string>
   <string name="equipment_open_failed">Ingen app kan öppna den här filen</string>
-  <string name="equipment_fullscreen">Expandera till fullskärm</string>
+  <string name="equipment_fullscreen">Expandera till helskärm</string>
   <string name="equipment_fullscreen_exit">Avsluta helskärm</string>
   <string name="equipment_manual_none">Ingen fil vald</string>
   <string name="equipment_manual_will_delete">Den aktuella filen raderas när du sparar</string>
-  <string name="objects_delete_equipment">Är du säker på att du vill radera utrustningen "%1$s"?</string>
+  <string name="objects_delete_equipment">Vill du verkligen radera utrustningen ”%1$s”?</string>
   <string name="batteries_track_failed">Laddningscykeln kunde inte registreras</string>
   <string name="batteries_detail_hint">Registrera en laddningscykel eller öppna journalen för att se den här</string>
   <string name="battery_undo_failed">Laddningscykeln kunde inte ångras</string>
@@ -1754,7 +1754,7 @@
   <string name="calendar_product_due">Produkt förfaller</string>
   <string name="calendar_task_due">Uppgift ska utföras</string>
   <string name="calendar_chore_due">Syssla ska utföras</string>
-  <string name="calendar_battery_due">Batteriladdningscykel förfaller</string>
+  <string name="calendar_battery_due">Batteri ska laddas</string>
   <string name="calendar_meal_plan_recipe">Måltidsplansrecept</string>
   <string name="calendar_meal_plan_note">Måltidsplansanteckning</string>
   <string name="calendar_meal_plan_product">Måltidsplansprodukt</string>

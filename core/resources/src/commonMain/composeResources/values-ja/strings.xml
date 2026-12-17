@@ -121,7 +121,7 @@
   <string name="login_error_unknown">問題が発生しました。もう一度お試しください。</string>
   <string name="login_error_not_login_code">これはGrocyのログインコードではありません。APIキーのQRコードをスキャンしてください。</string>
   <string name="login_error_calendar_code">これはカレンダーリンクのコードです。代わりにAPIキーのQRコードをスキャンしてください。</string>
-  <string name="login_error_ha_token_rejected">Home AssistantがLong-lived access tokenを拒否しました。</string>
+  <string name="login_error_ha_token_rejected">Home Assistantが長期アクセストークンを拒否しました。</string>
   <string name="login_error_addon_not_found">Home AssistantでGrocyアドオンが見つかりませんでした。アドオンのスラッグを確認してください。</string>
   <string name="login_error_not_home_assistant">このアドレスはHome Assistantサーバーのものではありません。</string>
   <string name="login_error_redirected_to">サーバーは %1$s にリダイレクトしています。代わりにこのアドレスを入力してください。</string>
@@ -183,7 +183,7 @@
   <string name="help_features">一部の機能がないのはなぜですか？</string>
   <string name="help_features_answer">アプリはGrocyサーバーで有効になっている機能を表示します。たとえば家事や電池がGrocyの設定で無効になっていると、ここでも非表示になります。有効な機能は 設定 › サーバー › サーバー設定 で確認できます。</string>
   <string name="help_scanning">バーコードはどうスキャンしますか？</string>
-  <string name="help_scanning_answer">購入や消費などのフォームにバーコードスキャナーがあります。Grocyがまだ知らないバーコードは、製品に割り当てるか新しい製品を作成できます。Open Food Factsなどのオープンな製品データベースが名前や画像などを入力してくれます。</string>
+  <string name="help_scanning_answer">購入や消費などのフォームにバーコードスキャナーがあります。Grocyがまだ知らないバーコードは、物品に割り当てるか新しい物品を作成できます。Open Food Factsなどのオープンな物品データベースが名前や画像などを入力してくれます。</string>
   <string name="help_household">家族みんなでGrocyを使えますか？</string>
   <string name="help_household_answer">はい、全員が同じGrocyサーバーに接続します。できればそれぞれ自分のGrocyユーザーとAPIキーを使ってください。そうすれば在庫、買い物リスト、家事は全員で共通になります。</string>
   <string name="help_sessions">アカウントやサーバーを切り替えるには？</string>
@@ -206,10 +206,10 @@
   <string name="settings_select_hint">カテゴリを選択すると、ここに設定が表示されます</string>
   <string name="start_select_hint">セクションを選択すると、ここに表示されます</string>
   <plurals name="start_stock_in_stock">
-    <item quantity="other">在庫に %1$d 件の物品があります</item>
+    <item quantity="other">ストックに %1$d 件の物品があります</item>
   </plurals>
   <plurals name="start_stock_in_stock_value">
-    <item quantity="other">在庫に %1$d 件の物品があり、合計価格は %2$s です</item>
+    <item quantity="other">ストックに %1$d 件の物品があり、合計価格は %2$s です</item>
   </plurals>
   <string name="start_summary_intro_list">%1$s：</string>
   <string name="start_list_join">%1$s、%2$s</string>
@@ -234,7 +234,7 @@
   <string name="start_stock_one_on_list">買い物リストにあります。</string>
   <string name="start_stock_all_on_lists">すべて買い物リストにあります。</string>
   <plurals name="start_shopping_list_undone">
-    <item quantity="other">購入するアイテム %1$d 件</item>
+    <item quantity="other">購入する項目 %1$d 件</item>
   </plurals>
   <string name="start_shopping_list_nothing">購入するものはありません</string>
   <string name="settings_server">サーバー</string>
@@ -255,14 +255,14 @@
   <string name="permissions_title">権限</string>
   <string name="permissions_configure">ユーザー権限設定</string>
   <string name="permissions_saved">権限を保存しました</string>
-  <string name="permissions_remove_own_admin">自分自身の完全な権限を削除してもよろしいですか？</string>
+  <string name="permissions_remove_own_admin">自分自身の完全な権限を削除しますか？</string>
   <string name="permission_admin">管理者</string>
   <string name="permission_users_create">ユーザー作成</string>
   <string name="permission_users_edit">ユーザー編集（パスワードを含む）</string>
   <string name="permission_users_read">ユーザー表示</string>
   <string name="permission_users_edit_self">ユーザーデータ編集</string>
-  <string name="permission_batteries_undo_charge_cycle">電池交換の実行を取消</string>
-  <string name="permission_batteries_track_charge_cycle">電池交換を実行</string>
+  <string name="permission_batteries_undo_charge_cycle">充電サイクルの取消</string>
+  <string name="permission_batteries_track_charge_cycle">充電サイクルの記録</string>
   <string name="permission_chore_track_execution">実行</string>
   <string name="permission_chore_undo_execution">実行を取消</string>
   <string name="permission_master_data_edit">マスターデータ編集</string>
@@ -339,7 +339,7 @@
   <string name="settings_server_demo_servers">デモサーバー</string>
   <string name="settings_server_demo_servers_info">Grocyの公開デモはそれぞれ1つの言語で設定され、独自のデータを持っています。</string>
   <string name="settings_server_demo_switch_title">デモサーバーを切り替えますか？</string>
-  <string name="settings_server_demo_switch_message">Grocyの公開デモは%1$sでも利用できます。製品やロケーションなどもすべてこの言語になるよう、切り替えますか？</string>
+  <string name="settings_server_demo_switch_message">Grocyの公開デモは%1$sでも利用できます。物品や保管場所などもすべてこの言語になるよう、切り替えますか？</string>
   <string name="settings_server_demo_switch">切り替える</string>
   <string name="settings_server_demo_keep">現在のまま</string>
   <string name="settings_server_demo_switch_failed">デモサーバーに接続できませんでした。何も変更されていません。</string>
@@ -454,7 +454,7 @@
   <plurals name="stock_overview_products">
     <item quantity="other">%1$d 件の物品</item>
   </plurals>
-  <string name="stock_overview_total_value">合計価格 %1$s</string>
+  <string name="stock_overview_total_value">合計価格: %1$s</string>
   <string name="stock_overview_journal">履歴</string>
   <string name="stock_overview_reports">レポート</string>
   <string name="stock_report_location_content_sheet">保管場所別ストック一覧</string>
@@ -532,7 +532,7 @@
   <string name="product_overview">物品の概要</string>
   <string name="product_overview_show">物品の概要を表示</string>
   <string name="product_overview_add_to_shopping_list">買い物リストに追加</string>
-  <string name="product_overview_product_name">製品名</string>
+  <string name="product_overview_product_name">物品名</string>
   <string name="product_overview_stock_amount">ストック数量</string>
   <string name="product_overview_opened">開封済み %1$s</string>
   <string name="product_overview_with_sub_products">サブ物品を含む: %1$s</string>
@@ -707,13 +707,13 @@
   <string name="objects_column_product_count">物品数</string>
   <string name="objects_column_period_type">期限タイプ</string>
   <string name="objects_column_used_in">使用保管場所</string>
-  <string name="objects_column_charge_interval">電池交換周期(日)</string>
+  <string name="objects_column_charge_interval">充電サイクル間隔(日)</string>
   <string name="objects_column_entity">エンティティ</string>
   <string name="objects_column_caption">キャプション</string>
   <string name="objects_column_type">タイプ</string>
   <string name="objects_column_sort_number">整列番号</string>
   <plurals name="objects_charge_interval_value">
-    <item quantity="other">%1$d 日ごとに電池交換</item>
+    <item quantity="other">%1$d 日ごとに充電</item>
   </plurals>
   <string name="objects_sort_number_value">整列番号: %1$s</string>
   <string name="objects_configure_fields">フィールド設定</string>
@@ -740,8 +740,8 @@
   <string name="battery_form_title">電池</string>
   <string name="battery_form_title_new">新規電池</string>
   <string name="battery_used_in">使用保管場所</string>
-  <string name="battery_charge_interval">電池交換周期(日)</string>
-  <string name="battery_charge_interval_hint">0に設定すると次回の電池交換提案を無効化します</string>
+  <string name="battery_charge_interval">充電サイクル間隔(日)</string>
+  <string name="battery_charge_interval_hint">0にすると次回の充電の提案を無効にします</string>
   <string name="task_category_form_title">タスク分類</string>
   <string name="task_category_form_title_new">新規タスク分類</string>
   <string name="chore_edit">家事を編集</string>
@@ -842,7 +842,7 @@
   <string name="userfield_type_number_decimal">数値(小数)</string>
   <string name="userfield_type_number_currency">数値(桁区切り)</string>
   <string name="userfield_type_file">ファイル</string>
-  <string name="userfield_type_image">イメージ</string>
+  <string name="userfield_type_image">画像</string>
   <string name="userfield_type_link">リンク</string>
   <string name="userfield_type_link_with_title">リンク(タイトル付き)</string>
   <string name="userfield_type_preset_checklist">既定のチェックリスト</string>
@@ -855,7 +855,7 @@
   <string name="userfield_default_now">現在/今日</string>
   <string name="userfield_show_as_column">カラムをテーブルに表示する</string>
   <string name="userfield_mandatory">必須</string>
-  <string name="userfield_mandatory_hint">チェックを入れると、このフィールドは宛先フォームに入力する必要があります</string>
+  <string name="userfield_mandatory_hint">チェックを入れると、このフィールドの入力が必須になります</string>
   <string name="userentity_form_title">ユーザーエンティティ</string>
   <string name="userentity_form_title_new">新規ユーザーエンティティ</string>
   <string name="userentity_show_in_sidebar">サイドバーメニューに表示</string>
@@ -880,18 +880,18 @@
   <string name="objects_action_offline">この操作にはサーバーへの接続が必要です。</string>
   <string name="objects_delete_failed">削除中にエラーが発生しました</string>
   <string name="objects_merge_failed">統合中にエラーが発生しました</string>
-  <string name="objects_delete_product">物品「%1$s」を削除してもよろしいですか？</string>
+  <string name="objects_delete_product">物品「%1$s」を削除しますか？</string>
   <string name="objects_delete_product_hint">この操作によって物品のストック量、履歴、その他すべての参照が削除されます。データを保持する場合は、非表示化してください。</string>
-  <string name="objects_delete_location">保管場所「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_store">購入店「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_quantity_unit">単位「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_product_group">物品グループ「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_chore">家事「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_battery">電池「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_task_category">タスク分類「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_userfield">ユーザーフィールド「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_user">ユーザー「%1$s」を削除してもよろしいですか？</string>
-  <string name="objects_delete_userentity">ユーザーエンティティ「%1$s」を削除してもよろしいですか？</string>
+  <string name="objects_delete_location">保管場所「%1$s」を削除しますか？</string>
+  <string name="objects_delete_store">購入店「%1$s」を削除しますか？</string>
+  <string name="objects_delete_quantity_unit">単位「%1$s」を削除しますか？</string>
+  <string name="objects_delete_product_group">物品グループ「%1$s」を削除しますか？</string>
+  <string name="objects_delete_chore">家事「%1$s」を削除しますか？</string>
+  <string name="objects_delete_battery">電池「%1$s」を削除しますか？</string>
+  <string name="objects_delete_task_category">タスク分類「%1$s」を削除しますか？</string>
+  <string name="objects_delete_userfield">ユーザーフィールド「%1$s」を削除しますか？</string>
+  <string name="objects_delete_user">ユーザー「%1$s」を削除しますか？</string>
+  <string name="objects_delete_userentity">ユーザーエンティティ「%1$s」を削除しますか？</string>
   <string name="merge_products_title">物品を統合</string>
   <string name="merge_product_keep">保持する物品</string>
   <string name="merge_product_keep_hint">統合後、この物品が保持されます</string>
@@ -929,8 +929,8 @@
   <string name="conversion_show_resolved">関連する単位変換を表示</string>
   <string name="conversion_show_resolved_hint">この物品と直接的または間接的に関連するすべての単位と変換係数を表示します</string>
   <string name="conversion_resolved_none">まだ換算がありません</string>
-  <string name="objects_delete_barcode">このバーコードを削除してもよろしいですか？</string>
-  <string name="objects_delete_conversion">この変換を削除してもよろしいですか？</string>
+  <string name="objects_delete_barcode">このバーコードを削除しますか？</string>
+  <string name="objects_delete_conversion">この変換を削除しますか？</string>
   <string name="barcode_last_price">直近の価格: %1$s</string>
   <string name="grocycode_title">Grocycode</string>
   <string name="grocycode_description">Grocycodeは、Grocyインスタンス内のこの%1$sへの一意の参照元です。ラベルに印刷して、バーコードと同じようにスキャンできます</string>
@@ -978,16 +978,16 @@
   <string name="stock_entry_open">このストックを開封</string>
   <string name="stock_entry_edit">ストックを編集</string>
   <string name="stock_entry_consumed">ストックから %2$s の %1$s を削除しました</string>
-  <string name="stock_entry_spoiled">廃棄</string>
+  <string name="stock_entry_spoiled">傷んだ</string>
   <string name="stock_entry_opened_message">%2$s の %1$s を開封済みとしてマークしました</string>
   <string name="stock_entry_moved">%1$sへ移動</string>
   <string name="stock_entry_updated">ストック追加を更新しました</string>
   <string name="stock_entry_reprint_label">ストックラベルを再印刷</string>
-  <string name="stock_booking_undone">予約を元に戻しました</string>
-  <string name="stock_booking_failed">記帳できませんでした</string>
+  <string name="stock_booking_undone">処理を元に戻しました</string>
+  <string name="stock_booking_failed">処理できませんでした</string>
   <string name="product_stock_journal_summary">ストック履歴概要</string>
   <string name="grocycode_download_of">%1$sのGrocycodeをダウンロード</string>
-  <string name="grocycode_print_of">ラベルプリンターで%1$sGrocycodeを印刷</string>
+  <string name="grocycode_print_of">ラベルプリンターで%1$sのGrocycodeを印刷</string>
   <string name="stock_entry_due_required">期限は必須項目です</string>
   <string name="stock_entry_purchased_required">購入日は必須項目です</string>
   <string name="journal_transaction_type">処理タイプ</string>
@@ -998,12 +998,12 @@
   <string name="journal_done_by">実行者: %1$s</string>
   <string name="journal_transaction_time">処理時刻: %1$s</string>
   <string name="transaction_consume">消費</string>
-  <string name="transaction_inventory_correction">ストック増減</string>
-  <string name="transaction_product_opened">開封済</string>
+  <string name="transaction_inventory_correction">棚卸し修正</string>
+  <string name="transaction_product_opened">開封</string>
   <string name="transaction_purchase">購入</string>
   <string name="transaction_self_production">自家製</string>
-  <string name="transaction_stock_edit_new">編集後</string>
-  <string name="transaction_stock_edit_old">編集前</string>
+  <string name="transaction_stock_edit_new">ストック編集(変更後)</string>
+  <string name="transaction_stock_edit_old">ストック編集(変更前)</string>
   <string name="transaction_transfer_from">移動元</string>
   <string name="transaction_transfer_to">移動先</string>
   <string name="settings_stock">ストック設定</string>
@@ -1052,7 +1052,7 @@
   <string name="recipes_settings_card">レシピカード</string>
   <string name="recipes_settings_group_ingredients">物品グループごとに材料をグループ化</string>
   <string name="chores_settings_overview">家事一覧</string>
-  <string name="chores_settings_swap_buttons">次回予定の実行/今すぐ実行ボタン切替</string>
+  <string name="chores_settings_swap_buttons">「次回予定の実行を記録」と「今すぐ実行を記録」ボタンを入れ替え</string>
   <string name="batteries_settings_overview">電池一覧</string>
   <string name="settings_due_soon_days_hint">0を入力すると、「まもなく期限」のフィルター/ハイライトを非表示にします</string>
   <string name="grocy_language_default">既定</string>
@@ -1114,8 +1114,8 @@
   <string name="booking_scan_mode">スキャン モード</string>
   <string name="booking_scan_mode_hint">チェックを入れると、物品を変更/スキャンしてすべてのフィールドが(物品やバーコードの既定設定によって)自動入力された場合、自動的に処理が実行されます</string>
   <string name="booking_scan_mode_incomplete">スキャンモードが有効ですが、必須フィールドの一部が自動入力されませんでした</string>
-  <string name="booking_amount_not_equal">%1$s未満の値と%2$sは入力できません。小数点以下%3$s桁までの値が有効です</string>
-  <string name="booking_entry_required">在庫エントリーを選択してください</string>
+  <string name="booking_amount_not_equal">%1$s未満または%2$sと同じ値は入力できません。小数点以下%3$s桁までの値が有効です</string>
+  <string name="booking_entry_required">ストック項目を選択してください</string>
   <string name="booking_add_barcode_hint">%1$s 送信時に選択した物品のバーコードリストに追加されます</string>
   <string name="shopping_list_add_all_to_stock">リスト内の全項目をストックに追加</string>
   <string name="shopping_list_adding_item">買い物リストの項目 %2$s の %1$s を追加しています</string>
@@ -1123,8 +1123,8 @@
   <string name="shopping_list_group_done">完了</string>
   <string name="booking_shopping_list_hint">内容を確認して購入を確定してください。その後、項目は買い物リストから削除されます。</string>
   <string name="shopping_mode">買い物モード</string>
-  <string name="shopping_list_unknown_as_note">不明な商品をメモとして保存</string>
-  <string name="shopping_list_unknown_as_note_hint">入力内容がどの商品にも一致しない場合、そのテキストをメモとして項目を保存します。入力して保存するだけです</string>
+  <string name="shopping_list_unknown_as_note">不明な物品をメモとして保存</string>
+  <string name="shopping_list_unknown_as_note_hint">入力内容がどの物品にも一致しない場合、そのテキストをメモとして項目を保存します。入力して保存するだけです</string>
   <string name="shopping_mode_settings">買い物モードの設定</string>
   <string name="shopping_mode_auto_sync">自動同期</string>
   <string name="shopping_mode_auto_sync_hint">リストを定期的に再読み込みし、一緒に買い物をしている全員が他の人のチェックを確認できるようにします</string>
@@ -1139,11 +1139,11 @@
   <string name="shopping_list_add_to_stock">この項目をストックに追加</string>
   <string name="shopping_list_clear">リスト内の全項目を消去</string>
   <string name="shopping_list_clear_done">完了した項目を消去</string>
-  <string name="shopping_list_clear_question">買い物リスト「%1$s」を空にしてもよろしいですか？</string>
-  <string name="shopping_list_clear_question_single">買い物リストを空にしてもよろしいですか？</string>
+  <string name="shopping_list_clear_question">買い物リスト「%1$s」を空にしますか？</string>
+  <string name="shopping_list_clear_question_single">買い物リストを空にしますか？</string>
   <string name="shopping_list_delete">買い物リストを削除</string>
   <string name="shopping_list_delete_item">項目を削除</string>
-  <string name="shopping_list_delete_question">買い物リスト「%1$s」を削除してもよろしいですか？</string>
+  <string name="shopping_list_delete_question">買い物リスト「%1$s」を削除しますか？</string>
   <string name="shopping_list_edit">買い物リストを編集</string>
   <string name="shopping_list_form_title">買い物リスト</string>
   <string name="shopping_list_edit_item">項目を編集</string>
@@ -1171,8 +1171,8 @@
   <string name="shopping_list_skip">スキップ</string>
   <string name="shopping_list_thermal_printer">感熱紙プリンター</string>
   <string name="shopping_list_ungrouped">グループなし</string>
-  <string name="shopping_list_empty">このリストにはアイテムがありません</string>
-  <string name="shopping_list_empty_filtered">フィルターに一致するアイテムはありません</string>
+  <string name="shopping_list_empty">このリストには項目がありません</string>
+  <string name="shopping_list_empty_filtered">フィルターに一致する項目はありません</string>
   <string name="shopping_list_notes_empty">まだメモがありません</string>
   <string name="shopping_list_status_done">完了 %1$d</string>
   <string name="shopping_list_status_undone">未完了 %1$d</string>
@@ -1266,7 +1266,7 @@
   <string name="recipes_empty_filtered">フィルターに一致するレシピはありません</string>
   <string name="recipes_select_hint">レシピを選択すると、ここに表示されます</string>
   <string name="recipes_add_to_meal_plan">献立に追加</string>
-  <string name="recipes_delete_question">レシピ「%1$s」を削除してもよろしいですか？</string>
+  <string name="recipes_delete_question">レシピ「%1$s」を削除しますか？</string>
   <string name="grocycode_recipe">レシピ</string>
   <string name="meal_plan_add_entry">献立に追加</string>
   <string name="meal_plan_day">日</string>
@@ -1294,8 +1294,8 @@
   <string name="meal_plan_week_costs">一週間の費用</string>
   <string name="meal_plan_week_costs_value">一週間の費用: %1$s</string>
   <string name="meal_plan_consume_week">今週のレシピの全材料を消費</string>
-  <string name="meal_plan_consume_week_question">今週のレシピまたは物品に必要な全材料を消費してもよろしいですか？(「ストック確認のみ」にチェックを入れた物品は無視されます)</string>
-  <string name="meal_plan_week_consumed">今週のレシピまたは物品に必要な在庫中の全材料をストックから消費しました</string>
+  <string name="meal_plan_consume_week_question">今週のレシピまたは物品に必要な全材料を消費しますか？(「ストック確認のみ」にチェックを入れた物品は無視されます)</string>
+  <string name="meal_plan_week_consumed">今週のレシピまたは物品に必要な全材料をストックから消費しました</string>
   <string name="meal_plan_energy_per_day">%1$s %2$s(1日あたり)</string>
   <string name="meal_plan_consume_product">%2$s の %1$s を消費</string>
   <string name="meal_plan_configure_sections">区分設定</string>
@@ -1305,17 +1305,17 @@
   <string name="meal_plan_section_edit">献立区分を編集</string>
   <string name="meal_plan_section_sort_hint">各区分は1日の献立プラン内で番号順に並びます</string>
   <string name="meal_plan_section_time">時刻</string>
-  <string name="meal_plan_section_delete_question">献立区分「%1$s」を削除してもよろしいですか？</string>
+  <string name="meal_plan_section_delete_question">献立区分「%1$s」を削除しますか？</string>
   <string name="start_meal_plan_today">今日</string>
   <string name="start_meal_plan_nothing">今日の予定はありません</string>
   <string name="recipe_consume">このレシピの全材料を消費</string>
-  <string name="recipe_consume_question">レシピ「%1$s」の全材料を消費してもよろしいですか？(「ストック確認のみ」にチェックを入れた物品は無視されます)</string>
+  <string name="recipe_consume_question">レシピ「%1$s」の全材料を消費しますか？(「ストック確認のみ」にチェックを入れた物品は無視されます)</string>
   <string name="recipe_consume_hint">ストック不足の材料はストック分のみ消費されます。</string>
   <string name="recipe_consume_confirm">消費</string>
   <string name="recipe_consumed">レシピ「%1$s」の全材料をストックから消費しました</string>
   <string name="recipe_consume_failed">材料を消費できませんでした</string>
   <string name="recipe_add_missing">不足物品を買い物リストに追加</string>
-  <string name="recipe_add_missing_question">レシピ「%1$s」の不足材料をすべて買い物リストに追加してもよろしいですか？</string>
+  <string name="recipe_add_missing_question">レシピ「%1$s」の不足材料をすべて買い物リストに追加しますか？</string>
   <string name="recipe_add_missing_hint">買い物リストに追加しない材料はチェックを外してください</string>
   <string name="recipe_add_missing_confirm">買い物リストに追加</string>
   <string name="recipe_missing_added">不足している材料を買い物リストに追加しました</string>
@@ -1355,8 +1355,8 @@
   <string name="recipe_import_unreachable">%1$s に接続できません</string>
   <string name="recipe_import_no_recipe">%1$s には Grocy が読めるレシピがありません</string>
   <string name="recipe_import_ingredients">レシピページの材料</string>
-  <string name="recipe_import_ingredients_hint">製品を選ぶと、それぞれが材料になります。元の表記は作り方に残ります。</string>
-  <string name="recipe_import_no_product">一致する製品がありません。タップして選択してください</string>
+  <string name="recipe_import_ingredients_hint">物品を選ぶと、それぞれが材料になります。元の表記は作り方に残ります。</string>
+  <string name="recipe_import_no_product">一致する物品がありません。タップして選択してください</string>
   <string name="recipe_import_leave_out">除外</string>
   <string name="recipe_import_add_ready">提案をすべて追加 (%1$d)</string>
   <string name="recipe_import_add_failed">一部の材料を追加できませんでした</string>
@@ -1385,19 +1385,19 @@
   <string name="recipe_ingredient_group_hint">材料をグループ化する際の見出しです</string>
   <string name="recipe_ingredient_price_factor">価格係数</string>
   <string name="recipe_ingredient_price_factor_hint">この材料の価格にこの係数を乗算します</string>
-  <string name="recipe_ingredient_delete_question">レシピの材料「%1$s」を削除してもよろしいですか？</string>
+  <string name="recipe_ingredient_delete_question">レシピの材料「%1$s」を削除しますか？</string>
   <string name="recipe_nesting_add">使用レシピを追加</string>
   <string name="recipe_nesting_edit">使用レシピを編集</string>
   <string name="recipe_nesting_recipe">レシピ</string>
   <string name="recipe_nesting_recipe_required">レシピは必須項目です</string>
-  <string name="recipe_nesting_delete_question">含まれているレシピ「%1$s」を削除してもよろしいですか？</string>
+  <string name="recipe_nesting_delete_question">含まれているレシピ「%1$s」を削除しますか？</string>
   <string name="chores_overview_title">家事一覧</string>
-  <string name="chore_tracking_title">家事の実行</string>
+  <string name="chore_tracking_title">家事の実行を記録</string>
   <string name="chores_journal_title">家事履歴</string>
   <string name="chore_journal">家事履歴</string>
   <string name="chore_overview">家事一覧</string>
-  <string name="chores_track_next">次回予定を実行</string>
-  <string name="chores_track_now">家事を今すぐ実行</string>
+  <string name="chores_track_next">次回予定の実行を記録</string>
+  <string name="chores_track_now">今すぐ実行を記録</string>
   <string name="chores_skip_next">次回予定までスキップ</string>
   <string name="chores_reschedule">次回予定を変更</string>
   <string name="chores_next_tracking">次回予定</string>
@@ -1407,9 +1407,9 @@
   <string name="chores_rescheduled">予定変更</string>
   <string name="chores_reassigned">再割り当て</string>
   <string name="chores_status_overdue">期限超過</string>
-  <string name="chores_status_due_today">本日期限</string>
-  <string name="chores_status_due_soon">まもなく期限</string>
-  <string name="chores_tracked">実行した家事: %2$s %1$s</string>
+  <string name="chores_status_due_today">本日</string>
+  <string name="chores_status_due_soon">まもなく</string>
+  <string name="chores_tracked">家事 %1$s の実行を記録しました: %2$s</string>
   <string name="chores_undone">家事の実行を元に戻しました</string>
   <string name="chore_field">家事</string>
   <string name="chore_name">家事名</string>
@@ -1431,7 +1431,7 @@
   <string name="grocycode_chore">家事</string>
   <string name="chores_assigned_to_me">自分に割り当て済み</string>
   <string name="chores_track_failed">家事の実行を記録できませんでした</string>
-  <string name="chores_detail_hint">家事を記録するかジャーナルを開くとここに表示されます</string>
+  <string name="chores_detail_hint">家事を記録するか履歴を開くと、ここに表示されます</string>
   <string name="chore_undo_failed">家事の実行を取り消せませんでした</string>
   <string name="chore_tracked_late">予定より後に記録</string>
   <string name="chore_code_unknown">このコードの家事は見つかりませんでした</string>
@@ -1439,16 +1439,16 @@
     <item quantity="other">%1$d 時間</item>
   </plurals>
   <plurals name="start_chores_overdue">
-    <item quantity="other">期限超過 %1$d 件。</item>
+    <item quantity="other">%1$d 件の家事が期限超過です。</item>
   </plurals>
   <plurals name="start_chores_due_today">
-    <item quantity="other">本日期限 %1$d 件。</item>
+    <item quantity="other">%1$d 件の家事が本日期限です。</item>
   </plurals>
   <plurals name="start_chores_due_soon">
-    <item quantity="other">まもなく期限 %1$d 件 %2$s。</item>
+    <item quantity="other">%1$d 件の家事が%2$s期限を迎えます。</item>
   </plurals>
   <plurals name="start_chores_assigned_to_me">
-    <item quantity="other">あなたの担当 %1$d 件。</item>
+    <item quantity="other">%1$d 件の家事が自分の担当です。</item>
   </plurals>
   <string name="tasks_title">タスク一覧</string>
   <string name="task_due">期限</string>
@@ -1458,7 +1458,7 @@
   <string name="task_complete">タスクを完了としてマーク</string>
   <string name="task_undo">タスクの状態を元に戻す</string>
   <string name="task_completed">タスク「%1$s」を%2$sに完了としてマーク</string>
-  <string name="objects_delete_task">タスク「%1$s」を削除してもよろしいですか？</string>
+  <string name="objects_delete_task">タスク「%1$s」を削除しますか？</string>
   <string name="task_create">新規作成/タスク</string>
   <string name="task_edit">タスクを編集</string>
   <string name="task_form_title">タスク</string>
@@ -1471,13 +1471,13 @@
     <item quantity="other">%1$d 件のタスク</item>
   </plurals>
   <plurals name="start_tasks_overdue">
-    <item quantity="other">期限超過 %1$d 件。</item>
+    <item quantity="other">%1$d 件のタスクが期限超過です。</item>
   </plurals>
   <plurals name="start_tasks_due_today">
-    <item quantity="other">本日期限 %1$d 件。</item>
+    <item quantity="other">%1$d 件のタスクが本日期限です。</item>
   </plurals>
   <plurals name="start_tasks_due_soon">
-    <item quantity="other">まもなく期限 %1$d 件 %2$s。</item>
+    <item quantity="other">%1$d 件のタスクが%2$s期限を迎えます。</item>
   </plurals>
   <string name="notifications_daily">毎日の通知</string>
   <string name="notifications_time">時刻</string>
@@ -1538,21 +1538,21 @@
     <item quantity="other">本日の予定は %1$d 件です。</item>
   </plurals>
   <string name="batteries_overview_title">電池一覧</string>
-  <string name="battery_tracking_title">電池交換の実行</string>
+  <string name="battery_tracking_title">充電サイクルの記録</string>
   <string name="batteries_journal_title">電池履歴</string>
   <string name="battery_journal">電池履歴</string>
   <string name="battery_overview">電池一覧</string>
-  <string name="batteries_track">電池交換を実行</string>
-  <string name="batteries_last_charged">直近の実行</string>
-  <string name="batteries_next_charge">次回予定</string>
+  <string name="batteries_track">充電サイクルを記録</string>
+  <string name="batteries_last_charged">直近の充電</string>
+  <string name="batteries_next_charge">次回の充電予定</string>
   <string name="batteries_status_overdue">期限超過</string>
-  <string name="batteries_status_due_today">本日期限</string>
-  <string name="batteries_status_due_soon">まもなく期限</string>
-  <string name="batteries_tracked">実行した電池交換: %2$s %1$s</string>
+  <string name="batteries_status_due_today">本日</string>
+  <string name="batteries_status_due_soon">まもなく</string>
+  <string name="batteries_tracked">電池 %1$s の充電サイクルを記録しました: %2$s</string>
   <string name="batteries_undone">充電サイクルを元に戻しました</string>
   <string name="battery_field">電池</string>
   <string name="battery_required">電池を選択する必要があります</string>
-  <string name="battery_charge_cycles_count">電池交換回数</string>
+  <string name="battery_charge_cycles_count">充電サイクル数</string>
   <string name="battery_undo">充電サイクルを元に戻す</string>
   <string name="grocycode_battery">電池</string>
   <string name="data_not_before_now">過去しか指定できません</string>
@@ -1572,52 +1572,52 @@
   <string name="equipment_fullscreen_exit">フルスクリーンを終了</string>
   <string name="equipment_manual_none">ファイルが選択されていません</string>
   <string name="equipment_manual_will_delete">現在のファイルは保存時に削除されます</string>
-  <string name="objects_delete_equipment">機器「%1$s」を削除してもよろしいですか？</string>
+  <string name="objects_delete_equipment">機器「%1$s」を削除しますか？</string>
   <string name="batteries_track_failed">充電サイクルを記録できませんでした</string>
   <string name="batteries_detail_hint">充電サイクルを記録するか履歴を開くと、ここに表示されます</string>
   <string name="battery_undo_failed">充電サイクルを取り消せませんでした</string>
   <string name="battery_code_unknown">このコードの電池は見つかりませんでした</string>
-  <string name="equipment_no_notes">選択した設備にメモはありません</string>
+  <string name="equipment_no_notes">選択した機器にメモはありません</string>
   <string name="equipment_no_preview">このファイルはここに表示できませんが、ダウンロードできます。</string>
   <string name="equipment_save_failed">ファイルを保存できませんでした</string>
   <string name="equipment_choose_file">PDF ファイルを選択</string>
-  <string name="equipment_detail_hint">一覧から設備を選択すると、ここに表示されます</string>
+  <string name="equipment_detail_hint">一覧から機器を選択すると、ここに表示されます</string>
   <string name="pdf_page">%1$d / %2$d ページ</string>
   <plurals name="start_batteries_overdue">
-    <item quantity="other">期限超過 %1$d 件。</item>
+    <item quantity="other">%1$d 件の電池の充電期限が過ぎています。</item>
   </plurals>
   <plurals name="start_batteries_due_today">
-    <item quantity="other">本日期限 %1$d 件。</item>
+    <item quantity="other">%1$d 件の電池が本日充電期限です。</item>
   </plurals>
   <plurals name="start_batteries_due_soon">
-    <item quantity="other">まもなく期限 %1$d 件 %2$s。</item>
+    <item quantity="other">%1$d 件の電池が%2$s充電期限を迎えます。</item>
   </plurals>
   <plurals name="equipment_count">
-    <item quantity="other">%1$d 件の設備</item>
+    <item quantity="other">%1$d 件の機器</item>
   </plurals>
   <string name="date_typed_invalid">日付を %1$s の形式で入力してください</string>
-  <string name="behavior_product_databases">商品データベース</string>
-  <string name="behavior_product_databases_hint">不明なバーコードの商品を追加すると、ここで有効にしたデータベースにバーコードが送信され、名前、画像、エネルギー、説明などがフォームに入力されます。データは ODbL、画像は CC BY-SA でライセンスされています。</string>
+  <string name="behavior_product_databases">物品データベース</string>
+  <string name="behavior_product_databases_hint">不明なバーコードの物品を追加すると、ここで有効にしたデータベースにバーコードが送信され、名前、画像、エネルギー、説明などがフォームに入力されます。データは ODbL、画像は CC BY-SA でライセンスされています。</string>
   <string name="behavior_source_food">食品と飲料</string>
   <string name="behavior_source_beauty">化粧品とパーソナルケア</string>
   <string name="behavior_source_pet_food">ペットフード</string>
-  <string name="behavior_source_products">日用品などのその他の商品</string>
+  <string name="behavior_source_products">日用品などのその他の物品</string>
   <string name="behavior_input">入力</string>
   <string name="behavior_date_keyboard">日付をキーボードで入力</string>
   <string name="behavior_date_keyboard_hint">日付ピッカーの代わりに</string>
   <string name="behavior_date_order">入力する日付の順序</string>
   <string name="behavior_date_order_automatic">言語に合わせる (%1$s)</string>
   <string name="behavior_barcode_amount">バーコード作成に数量を使用</string>
-  <string name="behavior_barcode_amount_hint">購入の途中で商品を作成するときに、入力した数量をバーコード作成に使用します</string>
-  <string name="behavior_brand_in_name">製品名にブランドを含める</string>
-  <string name="behavior_brand_in_name_hint">データベースから入力された製品の名前の前にブランドを付けます（例：「Barilla Spaghetti」）</string>
+  <string name="behavior_barcode_amount_hint">購入の途中で物品を作成するときに、入力した数量をバーコード作成に使用します</string>
+  <string name="behavior_brand_in_name">物品名にブランドを含める</string>
+  <string name="behavior_brand_in_name_hint">データベースから入力された物品の名前の前にブランドを付けます（例：「Barilla Spaghetti」）</string>
   <string name="product_facts_look_up">バーコードを検索</string>
   <string name="product_facts_look_up_action">検索</string>
-  <string name="product_facts_look_up_hint">商品データベースからフォームに入力します</string>
+  <string name="product_facts_look_up_hint">物品データベースからフォームに入力します</string>
   <string name="product_facts_looking_up">%1$s を検索中…</string>
   <string name="product_facts_filled">%1$s から入力しました。値を確認してください</string>
   <string name="product_facts_not_found">有効なデータベースにバーコード %1$s はありません</string>
-  <string name="product_facts_failed">商品データベースに接続できませんでした</string>
+  <string name="product_facts_failed">物品データベースに接続できませんでした</string>
   <string name="product_facts_barcode_invalid">バーコードの数字を入力してください</string>
   <string name="product_facts_per">%1$s あたり</string>
   <string name="product_facts_fat">脂質</string>
@@ -1660,9 +1660,9 @@
   <string name="wear_undo_failed">取り消せませんでした</string>
   <string name="wear_no_due_date">期限なし</string>
   <string name="wear_show_details">詳細を表示</string>
-  <string name="wear_add_input">製品またはメモ</string>
+  <string name="wear_add_input">物品またはメモ</string>
   <string name="wear_add_as_note">メモとして追加</string>
-  <string name="wear_in_stock">在庫 %1$s</string>
+  <string name="wear_in_stock">ストック %1$s</string>
   <string name="wear_added">追加しました</string>
   <string name="wear_add_failed">追加されませんでした</string>
   <string name="wear_offline">接続なし</string>
@@ -1689,7 +1689,7 @@
   <string name="calendar_product_due">物品の期限</string>
   <string name="calendar_task_due">タスクの期限</string>
   <string name="calendar_chore_due">家事の期限</string>
-  <string name="calendar_battery_due">電池交換の期限</string>
+  <string name="calendar_battery_due">電池の充電期限</string>
   <string name="calendar_meal_plan_recipe">献立レシピ</string>
   <string name="calendar_meal_plan_note">献立メモ</string>
   <string name="calendar_meal_plan_product">献立物品</string>
@@ -1717,7 +1717,7 @@
   <string name="sessions_saved">保存済みセッション</string>
   <string name="sessions_saved_description">再度ログインせずに続行</string>
   <string name="sessions_remove">セッションを削除</string>
-  <string name="sessions_remove_title">セッションを削除しますか?</string>
+  <string name="sessions_remove_title">セッションを削除しますか？</string>
   <string name="sessions_remove_message">%2$s の %1$s のログイン情報をこのデバイスから削除します。再度使用するには、サーバーのアドレスと API キーが必要です。</string>
   <string name="sessions_open">セッションを表示</string>
   <string name="sessions_profile">%1$s としてログイン中</string>
@@ -1733,8 +1733,8 @@
   <string name="settings_server_feature_price_tracking">価格の追跡</string>
   <string name="settings_server_feature_location_tracking">場所の追跡</string>
   <string name="settings_server_feature_due_date_tracking">期限の追跡</string>
-  <string name="settings_server_feature_opened_tracking">開封済み商品の追跡</string>
-  <string name="settings_server_feature_freezing">商品の冷凍</string>
+  <string name="settings_server_feature_opened_tracking">開封済み物品の追跡</string>
+  <string name="settings_server_feature_freezing">物品の冷凍</string>
   <string name="settings_server_feature_camera_scanning">カメラでのバーコードスキャン</string>
   <string name="settings_server_feature_multiple_lists">複数の買い物リスト</string>
   <string name="settings_server_feature_chore_assignments">家事の割り当て</string>
@@ -1754,7 +1754,7 @@
   <string name="certificates_check_ok">サーバーの証明書は信頼されています</string>
   <string name="certificates_check_failed">サーバーを確認できませんでした</string>
   <string name="certificates_login_description">クライアント証明書と自己署名サーバー</string>
-  <string name="certificates_trust_title">この証明書を信頼しますか?</string>
+  <string name="certificates_trust_title">この証明書を信頼しますか？</string>
   <string name="certificates_trust_message">%1$s はこのデバイスが信頼していない証明書を使用しています。フィンガープリントがご自身のサーバーのものである場合のみ続行してください。</string>
   <string name="certificates_trust_subject">発行先: %1$s</string>
   <string name="certificates_trust_issuer">発行者: %1$s</string>
@@ -1773,7 +1773,7 @@
   <string name="start_layout_move_up">上へ移動</string>
   <string name="start_layout_move_down">下へ移動</string>
   <string name="start_layout_remove">削除</string>
-  <string name="start_layout_reset">デフォルトに戻す</string>
+  <string name="start_layout_reset">既定に戻す</string>
   <string name="notifications_shopping_when_added">項目が追加されたとき</string>
   <string name="notifications_shopping_when_checked_off">項目にチェックが付いたとき</string>
   <string name="notifications_shopping_hint">Grocy からアプリには通知できないため、アプリが定期的に変更を確認します。通知まで数分かかることがあります。</string>

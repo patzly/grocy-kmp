@@ -51,10 +51,10 @@
   <string name="action_copy_to_clipboard">复制到剪贴板</string>
 
   <!-- Messages -->
-  <string name="msg_recommend">Grocy 在您自己的 Grocy 服务器上管理食品和家务：%1$s</string>
-  <string name="msg_feedback">您有任何愿望、问题或遇到错误吗？请联系我，我很乐意帮忙！\n如果没有，我非常期待您在 Play Store 留下好评。</string>
+  <string name="msg_recommend">Grocy 在你自己的 Grocy 服务器上管理食品和家务：%1$s</string>
+  <string name="msg_feedback">你有任何愿望、问题或遇到错误吗？请联系我，我很乐意帮忙！\n如果没有，我非常期待你在 Play Store 留下好评。</string>
   <string name="msg_unlock">支持开发</string>
-  <string name="msg_unlock_description">解锁应用是 Google Play 上的一笔小额购买，用于支持 Grocy 的开发。安装后，您还可以切换到 ML Kit 条码扫描器。 它还能扫描包装上印刷的保质期，您无需再费力辨认。</string>
+  <string name="msg_unlock_description">解锁应用是 Google Play 上的一笔小额购买，用于支持 Grocy 的开发。安装后，你还可以切换到 ML Kit 条码扫描器。 它还能扫描包装上印刷的保质期，你无需再费力辨认。</string>
 
   <!-- Login: choice -->
   <string name="login_choice_title">欢迎使用 Grocy</string>
@@ -88,9 +88,9 @@
   <string name="login_manual_addon_slug">加载项 Slug</string>
   <string name="login_manual_addon_slug_hint">社区加载项仓库中的 Grocy 加载项为 a0d7b954_grocy</string>
   <string name="login_manual_create_key_description">在 Grocy 中打开“管理 API 密钥”</string>
-  <string name="login_manual_ha_create_token_description">在 Home Assistant 中打开您的个人资料</string>
+  <string name="login_manual_ha_create_token_description">在 Home Assistant 中打开你的个人资料</string>
   <string name="login_manual_server_type">服务器类型</string>
-  <string name="login_manual_server_type_description">“Grocy”直接连接到您的 Grocy 服务器，“Home Assistant”则通过其 Grocy 加载项连接。</string>
+  <string name="login_manual_server_type_description">“Grocy”直接连接到你的 Grocy 服务器，“Home Assistant”则通过其 Grocy 加载项连接。</string>
   <string name="login_manual_group_grocy">Grocy 服务器</string>
   <string name="login_manual_group_addon">Grocy 加载项</string>
   <string name="login_manual_group_headers">代理身份验证</string>
@@ -115,13 +115,13 @@
   <string name="login_manual_connect">连接</string>
 
   <!-- Login: errors -->
-  <string name="login_error_unreachable">无法连接到服务器。请检查您的网络连接和服务器地址。</string>
+  <string name="login_error_unreachable">无法连接到服务器。请检查你的网络连接和服务器地址。</string>
   <string name="login_error_unauthorized">API 密钥被拒绝。</string>
   <string name="login_error_not_grocy">此地址不属于 Grocy 服务器。</string>
   <string name="login_error_unknown">出了点问题，请重试。</string>
   <string name="login_error_not_login_code">这不是 Grocy 登录码。请扫描 API 密钥的 QR 码。</string>
   <string name="login_error_calendar_code">这是日历链接的 QR 码。请改为扫描 API 密钥的 QR 码。</string>
-  <string name="login_error_ha_token_rejected">Home Assistant 拒绝了 Long-lived access token。</string>
+  <string name="login_error_ha_token_rejected">Home Assistant 拒绝了长期访问令牌。</string>
   <string name="login_error_addon_not_found">在 Home Assistant 中未找到 Grocy 加载项。请检查加载项 Slug。</string>
   <string name="login_error_not_home_assistant">此地址不属于 Home Assistant 服务器。</string>
   <string name="login_error_redirected_to">服务器重定向到 %1$s。请改为输入此地址。</string>
@@ -132,8 +132,8 @@
   <string name="scanner_viewfinder">用于扫码的相机画面</string>
   <string name="scanner_permission_message">允许访问相机以扫码</string>
   <string name="scanner_permission_allow">允许使用相机</string>
-  <string name="scanner_permission_denied">相机访问已关闭。您可以在应用设置中允许访问。</string>
-  <string name="scanner_permission_denied_browser">相机访问已被阻止。您可以在浏览器的网站设置中允许访问。</string>
+  <string name="scanner_permission_denied">相机访问已关闭。你可以在应用设置中允许访问。</string>
+  <string name="scanner_permission_denied_browser">相机访问已被阻止。你可以在浏览器的网站设置中允许访问。</string>
   <string name="scanner_open_settings">打开设置</string>
   <string name="scanner_no_camera">未找到相机</string>
   <string name="scanner_camera_in_use">另一个应用正在使用相机。相机空闲后将继续扫描。</string>
@@ -163,7 +163,7 @@
   <string name="about_github_description">源代码</string>
   <string name="about_translation_description">帮助翻译 Grocy</string>
   <string name="about_privacy">隐私政策</string>
-  <string name="about_privacy_description">您的数据如何被处理</string>
+  <string name="about_privacy_description">你的数据如何被处理</string>
 
   <!-- Help -->
   <string name="help_grocy">Grocy 是什么？</string>
@@ -199,7 +199,7 @@
   <string name="update_none">已是最新版本</string>
   <string name="update_none_description">Grocy %1$s 是最新版本。</string>
   <string name="update_failed">检查更新失败</string>
-  <string name="update_failed_description">无法检查更新。请检查您的网络连接，然后重试。</string>
+  <string name="update_failed_description">无法检查更新。请检查你的网络连接，然后重试。</string>
 
   <!-- Settings -->
   <string name="settings_general">常规</string>
@@ -209,7 +209,7 @@
     <item quantity="other">库存中有 %1$d 个产品</item>
   </plurals>
   <plurals name="start_stock_in_stock_value">
-    <item quantity="other">库存中有 %1$d 个产品，总价值%2$s</item>
+    <item quantity="other">库存中有 %1$d 个产品，总价值 %2$s</item>
   </plurals>
   <string name="start_summary_intro_list">%1$s：</string>
   <string name="start_list_join">%1$s、%2$s</string>
@@ -255,24 +255,24 @@
   <string name="permissions_title">权限</string>
   <string name="permissions_configure">配置用户权限</string>
   <string name="permissions_saved">权限已保存</string>
-  <string name="permissions_remove_own_admin">您确定要删除自己账号的全部权限吗?</string>
+  <string name="permissions_remove_own_admin">要删除你自己账号的全部权限吗？</string>
   <string name="permission_admin">所有权限</string>
   <string name="permission_users_create">创建用户</string>
   <string name="permission_users_edit">编辑用户</string>
   <string name="permission_users_read">显示所有用户</string>
   <string name="permission_users_edit_self">编辑自己的用户数据</string>
   <string name="permission_batteries_undo_charge_cycle">撤销充电周期</string>
-  <string name="permission_batteries_track_charge_cycle">跟踪充电周期</string>
-  <string name="permission_chore_track_execution">跟踪执行情况</string>
+  <string name="permission_batteries_track_charge_cycle">记录充电周期</string>
+  <string name="permission_chore_track_execution">记录执行</string>
   <string name="permission_chore_undo_execution">撤销执行</string>
   <string name="permission_master_data_edit">编辑主数据</string>
   <string name="permission_tasks_undo_execution">撤销执行</string>
   <string name="permission_tasks_mark_completed">标记完成</string>
   <string name="permission_stock_edit">编辑库存条目</string>
-  <string name="permission_stock_transfer">库存迁移</string>
-  <string name="permission_stock_inventory">存货清单</string>
+  <string name="permission_stock_transfer">转移库存</string>
+  <string name="permission_stock_inventory">盘点</string>
   <string name="permission_stock_consume">消耗库存</string>
-  <string name="permission_stock_open">打开产品</string>
+  <string name="permission_stock_open">开封产品</string>
   <string name="permission_stock_purchase">采购</string>
   <string name="permission_shoppinglist_items_add">添加项目</string>
   <string name="permission_shoppinglist_items_delete">删除项目</string>
@@ -366,8 +366,8 @@
   <string name="settings_language">语言</string>
   <string name="settings_language_system">系统默认</string>
   <string name="settings_date_format">日期格式</string>
-  <string name="settings_language_system_description">您设备的语言</string>
-  <string name="settings_language_info">翻译由 AI 生成，并由志愿者检查。如果有内容听起来不对，或者缺少您的语言，欢迎提供帮助。</string>
+  <string name="settings_language_system_description">你设备的语言</string>
+  <string name="settings_language_info">翻译由 AI 生成，并由志愿者检查。如果有内容听起来不对，或者缺少你的语言，欢迎提供帮助。</string>
   <string name="settings_theme">主题</string>
   <string name="settings_theme_description">应用的颜色和亮度</string>
   <string name="settings_theme_dynamic">动态</string>
@@ -454,7 +454,7 @@
   <plurals name="stock_overview_products">
     <item quantity="other">%1$d 个产品</item>
   </plurals>
-  <string name="stock_overview_total_value">总价值%1$s</string>
+  <string name="stock_overview_total_value">总价值：%1$s</string>
   <string name="stock_overview_journal">日志</string>
   <string name="stock_overview_reports">报表</string>
   <string name="stock_report_location_content_sheet">位置内容表</string>
@@ -629,8 +629,8 @@
   <string name="product_due_days_after_freezing_hint">本产品放入冷冻室时（即冷冻时），到期日期替换为冷冻日期加上此天数 (-1表示此产品永不到期)</string>
   <string name="product_due_days_after_thawing">解冻后默认到期天数</string>
   <string name="product_due_days_after_thawing_hint">本产品从冷冻室取出时（即解冻时），到期日期替换为解冻日期加上此天数</string>
-  <string name="product_should_not_be_frozen">‎不应冷冻‎</string>
-  <string name="product_should_not_be_frozen_hint">‎启用后，将本‎‎产品‎‎移至冷冻室位置（冷冻时），将显示警告‎</string>
+  <string name="product_should_not_be_frozen">不应冷冻</string>
+  <string name="product_should_not_be_frozen_hint">启用后，将此产品移至冷冻室（冷冻）时会显示警告</string>
   <string name="product_product_group">产品组</string>
   <string name="product_qu_stock">库存数量单位</string>
   <string name="product_qu_stock_hint">此产品曾经入库后，如果此处无法选择所需的数量单位，请先创建相应的单位转换</string>
@@ -670,7 +670,7 @@
   <string name="product_no_own_stock">禁用自有库存</string>
   <string name="product_no_own_stock_hint">启用后，此产品不进行库存管理，在采购页面不可选（适用于仅用作子产品摘要视图/汇总视图的父产品）</string>
   <string name="product_userfields">自定义字段</string>
-  <string name="product_userfield_required">‎必填自定义字段‎</string>
+  <string name="product_userfield_required">必填自定义字段</string>
   <string name="product_userfield_title">标题</string>
   <string name="product_userfield_link">链接</string>
   <string name="product_userfield_file">可以在 Grocy 网页端添加文件</string>
@@ -800,7 +800,7 @@
   </plurals>
   <string name="chore_schedule_adaptive">此家务下次执行时间是根据过去的平均执行频率动态调整的</string>
   <string name="chore_start_date">开始日期</string>
-  <string name="chore_start_date_hint">家务一旦被跟踪过，开始日期就无法再更改</string>
+  <string name="chore_start_date_hint">家务一旦被记录过，开始日期就无法再更改</string>
   <string name="chore_start_date_required">开始日期为必填项</string>
   <string name="chore_assignment_type">分配类型</string>
   <string name="chore_assignment_in_alphabetical_order">按字母顺序</string>
@@ -813,9 +813,9 @@
   <string name="chore_assignment_info_who_least_did_first">此家务下次执行分配给执行次数最少的执行者</string>
   <string name="chore_assign_to">分配给</string>
   <string name="chore_assign_to_required">此分配类型要求至少分配一人</string>
-  <string name="chore_users_unavailable">您的用户无权读取服务器的用户</string>
-  <string name="chore_track_date_only">只跟踪日期</string>
-  <string name="chore_track_date_only_hint">当启用时，只跟踪执行的日期，而不是时间</string>
+  <string name="chore_users_unavailable">你的用户无权读取服务器的用户</string>
+  <string name="chore_track_date_only">只记录日期</string>
+  <string name="chore_track_date_only_hint">当启用时，只记录执行的日期，而不是时间</string>
   <string name="chore_rollover">到期后延期</string>
   <string name="chore_rollover_hint">启用后，家务永远不会逾期，到期后到期日期每天推迟一天</string>
   <string name="chore_consume_product">在家务执行时消耗产品</string>
@@ -879,18 +879,18 @@
   <string name="objects_action_offline">此操作需要连接到服务器。</string>
   <string name="objects_delete_failed">删除时发生错误</string>
   <string name="objects_merge_failed">合并时发生错误</string>
-  <string name="objects_delete_product">确定要删除产品%1$s？</string>
-  <string name="objects_delete_product_hint">这会删除此产品全部库存，日志及其他所有资料 - 如果您想保留并隐藏此产品，请考虑禁用它</string>
-  <string name="objects_delete_location">确定要删除位置“%1$s”？</string>
-  <string name="objects_delete_store">确定要删除商店%1$s</string>
-  <string name="objects_delete_quantity_unit">确定要删除数量单位%1$s？</string>
-  <string name="objects_delete_product_group">确定要删除产品组"%1$s"吗?</string>
-  <string name="objects_delete_chore">确定要删除家务%1$s？</string>
-  <string name="objects_delete_battery">确定要删除电池%1$s吗？</string>
-  <string name="objects_delete_task_category">确定要删除任务分类"%1$s"吗？</string>
-  <string name="objects_delete_userfield">您确定要删除自定义字段"%1$s"吗?</string>
-  <string name="objects_delete_user">确定要删除用户 “%1$s” 吗？</string>
-  <string name="objects_delete_userentity">确定要删除自定义项目"%1$s"吗?</string>
+  <string name="objects_delete_product">要删除产品“%1$s”吗？</string>
+  <string name="objects_delete_product_hint">这会删除此产品的全部库存、日志及其他所有引用。如果想保留数据，请改为禁用该产品。</string>
+  <string name="objects_delete_location">要删除位置“%1$s”吗？</string>
+  <string name="objects_delete_store">要删除商店“%1$s”吗？</string>
+  <string name="objects_delete_quantity_unit">要删除数量单位“%1$s”吗？</string>
+  <string name="objects_delete_product_group">要删除产品组“%1$s”吗？</string>
+  <string name="objects_delete_chore">要删除家务“%1$s”吗？</string>
+  <string name="objects_delete_battery">要删除电池“%1$s”吗？</string>
+  <string name="objects_delete_task_category">要删除任务分类“%1$s”吗？</string>
+  <string name="objects_delete_userfield">要删除自定义字段“%1$s”吗？</string>
+  <string name="objects_delete_user">要删除用户“%1$s”吗？</string>
+  <string name="objects_delete_userentity">要删除自定义项目“%1$s”吗？</string>
   <string name="merge_products_title">合并产品</string>
   <string name="merge_product_keep">要保留的产品</string>
   <string name="merge_product_keep_hint">合并后，此产品将保留</string>
@@ -928,8 +928,8 @@
   <string name="conversion_show_resolved">显示转换过的单位</string>
   <string name="conversion_show_resolved_hint">这里会显示出与此产品直接或间接相关的数量单位及其衍生的转换系数</string>
   <string name="conversion_resolved_none">暂无换算</string>
-  <string name="objects_delete_barcode">确定要删除此条码吗？</string>
-  <string name="objects_delete_conversion">您确定要删除此转换吗?</string>
+  <string name="objects_delete_barcode">要删除此条码吗？</string>
+  <string name="objects_delete_conversion">要删除此转换吗？</string>
   <string name="barcode_last_price">最近价格: %1$s</string>
   <string name="grocycode_title">Grocycode</string>
   <string name="grocycode_description">Grocycode是Grocy实例中此%1$s的唯一引用，可以像其他条码一样打印和扫描。</string>
@@ -939,7 +939,7 @@
   <string name="grocycode_print_failed">无法打印标签</string>
   <string name="grocycode_save_failed">无法保存文件</string>
   <string name="grocycode_product">产品</string>
-  <string name="grocycode_stock_entry">‎库存‎‎条目</string>
+  <string name="grocycode_stock_entry">库存条目</string>
   <string name="shopping_list_list">购物清单</string>
   <string name="shopping_list_required">请选择购物清单</string>
   <string name="shopping_list_added">%1$s%2$s已加入购物清单“%3$s”</string>
@@ -971,7 +971,7 @@
   <string name="stock_entry_due">到期日期: %1$s</string>
   <string name="stock_entry_purchased">采购日期: %1$s</string>
   <string name="stock_entry_price">%1$s每%2$s</string>
-  <string name="stock_entry_timestamp">‎时间戳‎: %1$s</string>
+  <string name="stock_entry_timestamp">时间戳：%1$s</string>
   <string name="stock_entry_consume">消耗此库存条目</string>
   <string name="stock_entry_consume_spoiled">消耗变质的库存</string>
   <string name="stock_entry_open">标记此库存条目为开封</string>
@@ -980,29 +980,29 @@
   <string name="stock_entry_spoiled">已变质</string>
   <string name="stock_entry_opened_message">标记%1$s%2$s已开封</string>
   <string name="stock_entry_moved">移动到%1$s</string>
-  <string name="stock_entry_updated">库存条目更新成功</string>
+  <string name="stock_entry_updated">库存条目已更新</string>
   <string name="stock_entry_reprint_label">重新打印库存条目的标签</string>
-  <string name="stock_booking_undone">交易撤消成功</string>
+  <string name="stock_booking_undone">操作已撤销</string>
   <string name="stock_booking_failed">无法执行操作</string>
   <string name="product_stock_journal_summary">库存汇总</string>
   <string name="grocycode_download_of">下载此%1$s的Grocycode</string>
   <string name="grocycode_print_of">打印此%1$s的Grocycode</string>
   <string name="stock_entry_due_required">请填写到期日期</string>
   <string name="stock_entry_purchased_required">请填写采购日期</string>
-  <string name="journal_transaction_type">交易类型</string>
+  <string name="journal_transaction_type">操作类型</string>
   <string name="journal_user">用户</string>
   <string name="journal_date_range">日期范围</string>
-  <string name="journal_undo">撤消交易</string>
-  <string name="journal_undone_on">撤消 %1$s</string>
+  <string name="journal_undo">撤销操作</string>
+  <string name="journal_undone_on">撤销 %1$s</string>
   <string name="journal_done_by">完成者: %1$s</string>
-  <string name="journal_transaction_time">交易时间: %1$s</string>
+  <string name="journal_transaction_time">操作时间: %1$s</string>
   <string name="transaction_consume">消耗</string>
-  <string name="transaction_inventory_correction">库存更正</string>
+  <string name="transaction_inventory_correction">盘点更正</string>
   <string name="transaction_product_opened">开封</string>
   <string name="transaction_purchase">采购</string>
-  <string name="transaction_self_production">自制产品</string>
-  <string name="transaction_stock_edit_new">新库存修改</string>
-  <string name="transaction_stock_edit_old">旧库存修改</string>
+  <string name="transaction_self_production">自制</string>
+  <string name="transaction_stock_edit_new">库存条目已编辑（新值）</string>
+  <string name="transaction_stock_edit_old">库存条目已编辑（旧值）</string>
   <string name="transaction_transfer_from">转移自</string>
   <string name="transaction_transfer_to">转移到</string>
   <string name="settings_stock">库存设置</string>
@@ -1011,8 +1011,8 @@
   <string name="stock_settings_overview">库存总览</string>
   <string name="stock_settings_due_soon_days">即将到期</string>
   <string name="stock_settings_show_icon">如果产品已经在购物清单上，则显示一个图标</string>
-  <string name="stock_settings_show_all_out_of_stock">显示所有缺货的物品</string>
-  <string name="stock_settings_show_all_out_of_stock_hint">默认情况下，库存总览列出所有有库存或低于最低库存量的物品；启用后将始终显示所有（启用的）物品</string>
+  <string name="stock_settings_show_all_out_of_stock">显示所有缺货的产品</string>
+  <string name="stock_settings_show_all_out_of_stock_hint">默认情况下，库存总览列出所有有库存或低于安全库存的产品；启用后将始终显示所有（启用的）产品</string>
   <string name="stock_settings_purchase">采购</string>
   <string name="stock_settings_purchase_amount">默认采购数量</string>
   <string name="stock_settings_show_purchased_date">在采购页面和库存页面显示采购日期</string>
@@ -1026,7 +1026,7 @@
   <string name="stock_settings_decimals_prices_input">价格允许的小数位数（输入时）</string>
   <string name="stock_settings_decimals_prices_display">价格允许的小数位数（显示时）</string>
   <string name="stock_settings_auto_decimal_separator">输入价格时自动添加小数点</string>
-  <string name="stock_settings_auto_decimal_separator_hint">启用后，您必须始终输入包含小数位在内的数值，小数点将根据设定的小数位数自动添加</string>
+  <string name="stock_settings_auto_decimal_separator_hint">启用后，你必须始终输入包含小数位在内的数值，小数点将根据设定的小数位数自动添加</string>
   <string name="data_number_range_invalid">此数值不能小于%1$s或大于%2$s，并且最多%3$s位小数位</string>
   <plurals name="journal_months">
     <item quantity="other">%1$d 个月</item>
@@ -1044,14 +1044,14 @@
   <string name="shopping_list_settings_round_up">将数量向上取整为最接近的整数</string>
   <string name="shopping_list_settings_auto_add">低于安全库存的产品自动添加到购物清单中</string>
   <string name="shopping_list_settings_workflow">购物清单到库存的工作流程</string>
-  <string name="shopping_list_settings_auto_submit">如果产品设置了“默认到期日”，则使用最新价格和购物清单项目的数量自动进行预订</string>
+  <string name="shopping_list_settings_auto_submit">如果产品设置了“默认到期天数”，则按最近价格和购物清单数量自动入库</string>
   <string name="recipes_settings_side_by_side">并排显示菜谱和菜谱清单</string>
   <string name="recipes_settings_ingredient_checkbox">在每个食材旁边显示复选框，可将其标记为完成状态</string>
   <string name="recipes_settings_ingredient_checkbox_hint">点击复选框为食材添加删除线，此状态不会保存，页面重载时失效</string>
   <string name="recipes_settings_card">菜谱卡片</string>
   <string name="recipes_settings_group_ingredients">按产品组对食材进行分组</string>
   <string name="chores_settings_overview">家务总览</string>
-  <string name="chores_settings_swap_buttons">交换“记录下次计划执行”/“立即记录”按钮</string>
+  <string name="chores_settings_swap_buttons">交换“记录下次计划执行”和“立即记录执行”按钮</string>
   <string name="batteries_settings_overview">电池总览</string>
   <string name="settings_due_soon_days_hint">设为0则隐藏即将到期的筛选功能和高亮显示</string>
   <string name="grocy_language_default">默认</string>
@@ -1065,7 +1065,7 @@
   <string name="booking_product_required">请选择一个产品</string>
   <string name="booking_not_in_stock">这个产品不在库存中</string>
   <string name="booking_unknown_code_title">添加或者指定产品</string>
-  <string name="booking_unknown_code_message">没有找到对应的产品“%1$s”，您想要执行哪一项操作？</string>
+  <string name="booking_unknown_code_message">没有找到对应的产品“%1$s”，你想要执行哪一项操作？</string>
   <string name="booking_add_as_new_product">添加为新产品</string>
   <string name="booking_add_as_barcode">作为条码添加到现有产品</string>
   <string name="booking_add_as_new_product_with_barcode">作为新产品添加并录入条码</string>
@@ -1077,7 +1077,7 @@
   <string name="booking_tare_info">已启用去皮功能--请称重整个容器，提交数量后将自动计算净重</string>
   <string name="booking_purchased_date_required">请填写采购日期</string>
   <string name="booking_due_date_required">请填写到期日期</string>
-  <string name="booking_date_before_today">填写的日期早于今天，您确定吗？</string>
+  <string name="booking_date_before_today">填写的日期早于今天，你确定吗？</string>
   <string name="booking_unit_price">单价</string>
   <string name="booking_total_price">总价</string>
   <string name="booking_price_means">每%2$s%1$s</string>
@@ -1085,7 +1085,7 @@
   <string name="booking_location_required">请填写位置</string>
   <string name="booking_exact_amount">消耗的精确数量</string>
   <string name="booking_use_specific_entry">使用指定的库存条目</string>
-  <string name="booking_use_specific_entry_hint">‎根据默认消耗规则（先开封，然后先到期，最后先进先出）‎选择此列表的首条库存条目进行消耗</string>
+  <string name="booking_use_specific_entry_hint">根据默认消耗规则（先开封，然后先到期，最后先进先出）选择此列表的首条库存条目进行消耗</string>
   <string name="booking_recipe">菜谱</string>
   <string name="booking_recipe_hint">仅作统计用途</string>
   <string name="booking_mark_as_opened">标记为已开封</string>
@@ -1093,7 +1093,7 @@
   <string name="booking_not_opened">未开封</string>
   <string name="booking_from_location">原始位置</string>
   <string name="booking_to_location">现在位置</string>
-  <string name="booking_no_stock_at_location">这个地方没有可用的单元</string>
+  <string name="booking_no_stock_at_location">此位置没有库存</string>
   <string name="booking_new_amount">更新库存</string>
   <string name="booking_applies_to_added">用于新增产品</string>
   <string name="booking_inventory_adds">新增%1$s库存</string>
@@ -1105,11 +1105,11 @@
   <string name="booking_transferred">将%1$s%2$s从%3$s转移到%4$s</string>
   <string name="booking_inventoried">当前 %1$s 在库存中的数量是 %2$s</string>
   <string name="booking_stock_amount">库存数量：%1$s</string>
-  <string name="booking_undone">交易成功撤消</string>
-  <string name="booking_due_earlier">这是由于早于已有库存的物品</string>
+  <string name="booking_undone">操作已撤销</string>
+  <string name="booking_due_earlier">到期日期早于库存中同一产品的到期日期</string>
   <string name="booking_frozen">冷冻</string>
   <string name="booking_thawed">解冻</string>
-  <string name="booking_should_not_be_frozen">‎本‎‎产品‎‎不应冷冻‎</string>
+  <string name="booking_should_not_be_frozen">此产品不应冷冻</string>
   <string name="booking_scan_mode">扫描模式</string>
   <string name="booking_scan_mode_hint">启用后，在扫描或更改产品时，如果所有字段均可自动填充（按产品和/或条码默认值），则自动提交表单</string>
   <string name="booking_scan_mode_incomplete">扫描模式已启用，但并非所有必填字段都可以自动填充</string>
@@ -1122,8 +1122,8 @@
   <string name="shopping_list_group_done">已完成</string>
   <string name="booking_shopping_list_hint">请检查信息并确认购买。之后该产品将从购物清单中移除。</string>
   <string name="shopping_mode">购物模式</string>
-  <string name="shopping_list_unknown_as_note">将未知商品保存为备注</string>
-  <string name="shopping_list_unknown_as_note_hint">如果输入的内容与任何商品都不匹配，条目会以该文字作为备注保存，只需输入并保存即可</string>
+  <string name="shopping_list_unknown_as_note">将未知产品保存为备注</string>
+  <string name="shopping_list_unknown_as_note_hint">如果输入的内容与任何产品都不匹配，条目会以该文字作为备注保存，只需输入并保存即可</string>
   <string name="shopping_mode_settings">购物模式设置</string>
   <string name="shopping_mode_auto_sync">自动同步</string>
   <string name="shopping_mode_auto_sync_hint">定期重新加载清单，让一起购物的每个人都能看到其他人勾选了什么</string>
@@ -1138,11 +1138,11 @@
   <string name="shopping_list_add_to_stock">加入库存</string>
   <string name="shopping_list_clear">清空列表</string>
   <string name="shopping_list_clear_done">清除已购买的</string>
-  <string name="shopping_list_clear_question">确定要清空购物清单“%1$s”吗？</string>
-  <string name="shopping_list_clear_question_single">确定要清空购物清单吗？</string>
+  <string name="shopping_list_clear_question">要清空购物清单“%1$s”吗？</string>
+  <string name="shopping_list_clear_question_single">要清空购物清单吗？</string>
   <string name="shopping_list_delete">删除购物清单</string>
   <string name="shopping_list_delete_item">删除此项</string>
-  <string name="shopping_list_delete_question">确定要删除购物清单 “%1$s” 吗？</string>
+  <string name="shopping_list_delete_question">要删除购物清单“%1$s”吗？</string>
   <string name="shopping_list_edit">编辑购物清单</string>
   <string name="shopping_list_form_title">购物清单</string>
   <string name="shopping_list_edit_item">编辑此项</string>
@@ -1151,10 +1151,10 @@
   <string name="shopping_list_last_price_total">最近价格（总计）</string>
   <string name="shopping_list_last_price_unit">最近价格（单位）</string>
   <string name="shopping_list_mark_done">标记为已完成</string>
-  <string name="shopping_list_mark_undone">标记为未完成‎</string>
+  <string name="shopping_list_mark_undone">标记为未完成</string>
   <string name="shopping_list_new">新建购物清单</string>
   <string name="shopping_list_notes">备注</string>
-  <string name="shopping_list_only_done">‎仅完成项目‎</string>
+  <string name="shopping_list_only_done">仅已完成的项目</string>
   <string name="shopping_list_only_undone">仅未完成的项目</string>
   <string name="shopping_list_print">打印</string>
   <string name="action_print">打印</string>
@@ -1265,13 +1265,13 @@
   <string name="recipes_empty_filtered">没有符合筛选条件的菜谱</string>
   <string name="recipes_select_hint">选择一个菜谱以在此显示</string>
   <string name="recipes_add_to_meal_plan">添加到饮食计划</string>
-  <string name="recipes_delete_question">确定要删除菜谱“%1$s”吗？</string>
+  <string name="recipes_delete_question">要删除菜谱“%1$s”吗？</string>
   <string name="grocycode_recipe">菜谱</string>
   <string name="meal_plan_add_entry">添加饮食计划</string>
   <string name="meal_plan_day">日期</string>
   <string name="meal_plan_day_required">请填写日期</string>
   <string name="meal_plan_servings">份量</string>
-  <string name="meal_plan_section">‎时段</string>
+  <string name="meal_plan_section">时段</string>
   <string name="meal_plan_added">已将菜谱添加到饮食计划</string>
   <string name="meal_plan_title">饮食计划</string>
   <string name="meal_plan_previous_week">上一周</string>
@@ -1304,7 +1304,7 @@
   <string name="meal_plan_section_edit">编辑饮食计划时段</string>
   <string name="meal_plan_section_sort_hint">饮食计划的时段按照此编号进行排序</string>
   <string name="meal_plan_section_time">时间</string>
-  <string name="meal_plan_section_delete_question">确定要删除饮食计划时段“%1$s”吗？</string>
+  <string name="meal_plan_section_delete_question">要删除饮食计划时段“%1$s”吗？</string>
   <string name="start_meal_plan_today">今天</string>
   <string name="start_meal_plan_nothing">今天没有计划</string>
   <string name="recipe_consume">消耗此菜谱所需的全部食材</string>
@@ -1384,23 +1384,23 @@
   <string name="recipe_ingredient_group_hint">作为食材分组标题和分组依据</string>
   <string name="recipe_ingredient_price_factor">价格系数</string>
   <string name="recipe_ingredient_price_factor_hint">此食材的的最终价格将乘以此系数</string>
-  <string name="recipe_ingredient_delete_question">确定要删除食材“%1$s”吗?</string>
+  <string name="recipe_ingredient_delete_question">要删除食材“%1$s”吗？</string>
   <string name="recipe_nesting_add">添加关联菜谱</string>
   <string name="recipe_nesting_edit">编辑关联菜谱</string>
   <string name="recipe_nesting_recipe">菜谱</string>
   <string name="recipe_nesting_recipe_required">请填写菜谱</string>
-  <string name="recipe_nesting_delete_question">您确定要删除关联菜谱“%1$s”吗？</string>
+  <string name="recipe_nesting_delete_question">要删除关联菜谱“%1$s”吗？</string>
   <string name="chores_overview_title">家务总览</string>
-  <string name="chore_tracking_title">家务追踪</string>
+  <string name="chore_tracking_title">记录家务执行</string>
   <string name="chores_journal_title">家务日志</string>
   <string name="chore_journal">家务日志</string>
   <string name="chore_overview">家务总览</string>
-  <string name="chores_track_next">追踪下次家务计划</string>
-  <string name="chores_track_now">立即追踪家务执行</string>
+  <string name="chores_track_next">记录下次计划执行</string>
+  <string name="chores_track_now">立即记录执行</string>
   <string name="chores_skip_next">跳过下个家务计划</string>
   <string name="chores_reschedule">重新安排下次执行</string>
-  <string name="chores_next_tracking">预计下次追踪</string>
-  <string name="chores_last_tracked">上次追踪</string>
+  <string name="chores_next_tracking">下次计划执行</string>
+  <string name="chores_last_tracked">上次执行</string>
   <string name="chores_assigned_to">分配给</string>
   <string name="chores_assignment">分配</string>
   <string name="chores_rescheduled">重新安排</string>
@@ -1408,22 +1408,22 @@
   <string name="chores_status_overdue">逾期</string>
   <string name="chores_status_due_today">今天到期</string>
   <string name="chores_status_due_soon">即将到期</string>
-  <string name="chores_tracked">执行家务%1$s%2$s</string>
-  <string name="chores_undone">家务执行撤消成功</string>
+  <string name="chores_tracked">已记录家务 %1$s 于 %2$s 的执行</string>
+  <string name="chores_undone">家务执行已撤销</string>
   <string name="chore_field">家务</string>
   <string name="chore_name">家务名称</string>
   <string name="chore_required">请选择一个家务</string>
-  <string name="chore_tracked_time">记录时间</string>
+  <string name="chore_tracked_time">执行时间</string>
   <string name="chore_date_required">请填写日期</string>
   <string name="chore_done_by">完成者</string>
   <string name="chore_skip">跳过</string>
-  <string name="chore_tracked_count">记录数量</string>
+  <string name="chore_tracked_count">执行次数</string>
   <string name="chore_average_frequency">平均执行频率</string>
   <string name="chore_last_done_by">最后完成者</string>
   <string name="chore_never">永不</string>
   <string name="chore_unknown">未知</string>
   <string name="chore_reset">重置</string>
-  <string name="chore_scheduled_time">计划跟踪时间</string>
+  <string name="chore_scheduled_time">计划执行时间</string>
   <string name="chore_time_of_tracking">记录时间</string>
   <string name="chore_skipped">跳过</string>
   <string name="chore_undo">取消家务执行</string>
@@ -1438,16 +1438,16 @@
     <item quantity="other">%1$d 小时</item>
   </plurals>
   <plurals name="start_chores_overdue">
-    <item quantity="other">%1$d件家务逾期。</item>
+    <item quantity="other">%1$d 项家务已逾期。</item>
   </plurals>
   <plurals name="start_chores_due_today">
-    <item quantity="other">%1$d件家务今天到期。</item>
+    <item quantity="other">%1$d 项家务今天到期。</item>
   </plurals>
   <plurals name="start_chores_due_soon">
-    <item quantity="other">%1$d件家务即将到期 %2$s。</item>
+    <item quantity="other">%1$d 项家务将在%2$s到期。</item>
   </plurals>
   <plurals name="start_chores_assigned_to_me">
-    <item quantity="other">%1$d件家务分配给我。</item>
+    <item quantity="other">%1$d 项家务分配给了我。</item>
   </plurals>
   <string name="tasks_title">任务</string>
   <string name="task_due">到期</string>
@@ -1457,7 +1457,7 @@
   <string name="task_complete">将任务标记为已完成</string>
   <string name="task_undo">撤销任务</string>
   <string name="task_completed">将任务%1$s标记为已完成%2$s</string>
-  <string name="objects_delete_task">确定要删除任务 “%1$s” 吗？</string>
+  <string name="objects_delete_task">要删除任务“%1$s”吗？</string>
   <string name="task_create">新建任务</string>
   <string name="task_edit">编辑任务</string>
   <string name="task_form_title">任务</string>
@@ -1470,13 +1470,13 @@
     <item quantity="other">%1$d 个任务</item>
   </plurals>
   <plurals name="start_tasks_overdue">
-    <item quantity="other">%1$d件任务逾期未做。</item>
+    <item quantity="other">%1$d 个任务已逾期。</item>
   </plurals>
   <plurals name="start_tasks_due_today">
-    <item quantity="other">%1$d项任务应在今天完成。</item>
+    <item quantity="other">%1$d 个任务今天到期。</item>
   </plurals>
   <plurals name="start_tasks_due_soon">
-    <item quantity="other">%1$d件任务要去完成 %2$s。</item>
+    <item quantity="other">%1$d 个任务将在%2$s到期。</item>
   </plurals>
   <string name="notifications_daily">每日通知</string>
   <string name="notifications_time">时间</string>
@@ -1537,18 +1537,18 @@
     <item quantity="other">今天计划了 %1$d 个条目。</item>
   </plurals>
   <string name="batteries_overview_title">电池总览</string>
-  <string name="battery_tracking_title">电量追踪</string>
+  <string name="battery_tracking_title">记录充电周期</string>
   <string name="batteries_journal_title">电池日志</string>
   <string name="battery_journal">电池日志</string>
   <string name="battery_overview">电池总览</string>
-  <string name="batteries_track">跟踪充电周期</string>
+  <string name="batteries_track">记录充电周期</string>
   <string name="batteries_last_charged">上次充电时间</string>
   <string name="batteries_next_charge">计划下次充电时间</string>
   <string name="batteries_status_overdue">逾期</string>
   <string name="batteries_status_due_today">今天到期</string>
   <string name="batteries_status_due_soon">即将到期</string>
-  <string name="batteries_tracked">跟踪电池%1$s在%2$s的充电周期</string>
-  <string name="batteries_undone">充电周期取消成功</string>
+  <string name="batteries_tracked">已记录电池 %1$s 于 %2$s 的充电周期</string>
+  <string name="batteries_undone">充电周期已撤销</string>
   <string name="battery_field">电池</string>
   <string name="battery_required">请选择一个电池</string>
   <string name="battery_charge_cycles_count">充电周期次数</string>
@@ -1571,7 +1571,7 @@
   <string name="equipment_fullscreen_exit">退出全屏</string>
   <string name="equipment_manual_none">未选择文件</string>
   <string name="equipment_manual_will_delete">当前文件将在保存时被删除</string>
-  <string name="objects_delete_equipment">您确定要删除设备"%1$s"吗?</string>
+  <string name="objects_delete_equipment">要删除设备“%1$s”吗？</string>
   <string name="batteries_track_failed">无法记录充电周期</string>
   <string name="batteries_detail_hint">记录充电周期或打开日志后会显示在这里</string>
   <string name="battery_undo_failed">无法撤销充电周期</string>
@@ -1583,41 +1583,41 @@
   <string name="equipment_detail_hint">从列表中选择设备后会显示在这里</string>
   <string name="pdf_page">第 %1$d 页,共 %2$d 页</string>
   <plurals name="start_batteries_overdue">
-    <item quantity="other">%1$d块电池逾期未充电。</item>
+    <item quantity="other">%1$d 个电池已逾期未充电。</item>
   </plurals>
   <plurals name="start_batteries_due_today">
-    <item quantity="other">%1$d块电池应在今天充电。</item>
+    <item quantity="other">%1$d 个电池今天需要充电。</item>
   </plurals>
   <plurals name="start_batteries_due_soon">
-    <item quantity="other">%1$d块电池需要充电 %2$s。</item>
+    <item quantity="other">%1$d 个电池将在%2$s需要充电。</item>
   </plurals>
   <plurals name="equipment_count">
-    <item quantity="other">%1$d 件设备</item>
+    <item quantity="other">%1$d 台设备</item>
   </plurals>
   <string name="date_typed_invalid">请按 %1$s 格式输入日期</string>
-  <string name="behavior_product_databases">商品数据库</string>
-  <string name="behavior_product_databases_hint">添加条形码未知的商品时，条形码会发送到此处启用的数据库，其信息会填入表单：名称、图片、能量、描述等。其数据采用 ODbL 许可，图片采用 CC BY-SA 许可。</string>
+  <string name="behavior_product_databases">产品数据库</string>
+  <string name="behavior_product_databases_hint">添加条码未知的产品时，条码会发送到此处启用的数据库，其信息会填入表单：名称、图片、能量、描述等。其数据采用 ODbL 许可，图片采用 CC BY-SA 许可。</string>
   <string name="behavior_source_food">食品和饮料</string>
   <string name="behavior_source_beauty">化妆品和个人护理</string>
   <string name="behavior_source_pet_food">宠物食品</string>
-  <string name="behavior_source_products">其他商品，例如家居用品</string>
+  <string name="behavior_source_products">其他产品，例如家居用品</string>
   <string name="behavior_input">输入</string>
   <string name="behavior_date_keyboard">使用键盘输入日期</string>
   <string name="behavior_date_keyboard_hint">代替日期选择器</string>
   <string name="behavior_date_order">输入日期的顺序</string>
   <string name="behavior_date_order_automatic">跟随语言 (%1$s)</string>
-  <string name="behavior_barcode_amount">生成条形码时使用数量</string>
-  <string name="behavior_barcode_amount_hint">在购买过程中创建商品时，输入的数量将用于生成条形码</string>
+  <string name="behavior_barcode_amount">生成条码时使用数量</string>
+  <string name="behavior_barcode_amount_hint">在购买过程中创建产品时，输入的数量将用于生成条码</string>
   <string name="behavior_brand_in_name">在产品名称中加入品牌</string>
   <string name="behavior_brand_in_name_hint">在从数据库填写的产品名称前加上品牌，例如“Barilla Spaghetti”</string>
-  <string name="product_facts_look_up">查询条形码</string>
+  <string name="product_facts_look_up">查询条码</string>
   <string name="product_facts_look_up_action">查询</string>
-  <string name="product_facts_look_up_hint">从商品数据库填写表单</string>
+  <string name="product_facts_look_up_hint">从产品数据库填写表单</string>
   <string name="product_facts_looking_up">正在查询 %1$s…</string>
   <string name="product_facts_filled">已从 %1$s 填写，请检查数值</string>
-  <string name="product_facts_not_found">已启用的数据库不知道条形码 %1$s</string>
-  <string name="product_facts_failed">无法连接到商品数据库</string>
-  <string name="product_facts_barcode_invalid">请输入条形码的数字</string>
+  <string name="product_facts_not_found">已启用的数据库不知道条码 %1$s</string>
+  <string name="product_facts_failed">无法连接到产品数据库</string>
+  <string name="product_facts_barcode_invalid">请输入条码的数字</string>
   <string name="product_facts_per">每 %1$s</string>
   <string name="product_facts_fat">脂肪</string>
   <string name="product_facts_saturated_fat">饱和脂肪</string>
@@ -1672,7 +1672,7 @@
   <string name="wear_cook">烹饪</string>
   <string name="wear_step">第 %1$d 步，共 %2$d 步</string>
   <string name="wear_area_off">已在服务器上关闭</string>
-  <string name="objects_delete_userobject">确定要删除此用户对象吗？</string>
+  <string name="objects_delete_userobject">要删除此用户对象吗？</string>
   <string name="userobject_no_fields">还没有字段，请通过“配置字段”添加。</string>
   <string name="userentity_show_objects">显示对象</string>
   <string name="calendar_title">日历</string>
@@ -1688,7 +1688,7 @@
   <string name="calendar_product_due">产品到期</string>
   <string name="calendar_task_due">任务到期</string>
   <string name="calendar_chore_due">家务到期</string>
-  <string name="calendar_battery_due">电池充电周期到期</string>
+  <string name="calendar_battery_due">电池充电到期</string>
   <string name="calendar_meal_plan_recipe">饮食计划菜谱</string>
   <string name="calendar_meal_plan_note">饮食计划备注</string>
   <string name="calendar_meal_plan_product">饮食计划产品</string>
@@ -1716,7 +1716,7 @@
   <string name="sessions_saved">已保存的会话</string>
   <string name="sessions_saved_description">无需重新登录即可继续</string>
   <string name="sessions_remove">移除会话</string>
-  <string name="sessions_remove_title">要移除会话吗?</string>
+  <string name="sessions_remove_title">要移除会话吗？</string>
   <string name="sessions_remove_message">%2$s 上 %1$s 的登录信息将从此设备中删除。如需再次使用,需要服务器地址和 API 密钥。</string>
   <string name="sessions_open">显示会话</string>
   <string name="sessions_profile">已登录为 %1$s</string>
@@ -1726,15 +1726,15 @@
   <string name="settings_server_config_enabled">已启用</string>
   <string name="settings_server_config_disabled">已禁用</string>
   <string name="settings_server_config_values">值</string>
-  <string name="settings_server_config_currency">货币:%1$s</string>
-  <string name="settings_server_config_energy_unit">能量单位:%1$s</string>
-  <string name="settings_server_config_barcode_plugin">条形码查询插件:%1$s</string>
+  <string name="settings_server_config_currency">货币：%1$s</string>
+  <string name="settings_server_config_energy_unit">能量单位：%1$s</string>
+  <string name="settings_server_config_barcode_plugin">条码查询插件：%1$s</string>
   <string name="settings_server_feature_price_tracking">价格跟踪</string>
   <string name="settings_server_feature_location_tracking">位置跟踪</string>
-  <string name="settings_server_feature_due_date_tracking">保质期跟踪</string>
-  <string name="settings_server_feature_opened_tracking">已开封产品跟踪</string>
+  <string name="settings_server_feature_due_date_tracking">到期日期跟踪</string>
+  <string name="settings_server_feature_opened_tracking">开封跟踪</string>
   <string name="settings_server_feature_freezing">产品冷冻</string>
-  <string name="settings_server_feature_camera_scanning">相机扫描条形码</string>
+  <string name="settings_server_feature_camera_scanning">相机扫描条码</string>
   <string name="settings_server_feature_multiple_lists">多个购物清单</string>
   <string name="settings_server_feature_chore_assignments">家务分配</string>
   <string name="settings_server_feature_label_printer">标签打印机</string>
@@ -1753,10 +1753,10 @@
   <string name="certificates_check_ok">服务器的证书受信任</string>
   <string name="certificates_check_failed">无法检查服务器</string>
   <string name="certificates_login_description">客户端证书和自签名服务器</string>
-  <string name="certificates_trust_title">要信任此证书吗?</string>
-  <string name="certificates_trust_message">%1$s 使用的证书不受此设备信任。仅当指纹与您的服务器一致时才继续。</string>
-  <string name="certificates_trust_subject">颁发给:%1$s</string>
-  <string name="certificates_trust_issuer">颁发者:%1$s</string>
+  <string name="certificates_trust_title">要信任此证书吗？</string>
+  <string name="certificates_trust_message">%1$s 使用的证书不受此设备信任。仅当指纹与你的服务器一致时才继续。</string>
+  <string name="certificates_trust_subject">颁发给：%1$s</string>
+  <string name="certificates_trust_issuer">颁发者：%1$s</string>
   <string name="certificates_trust_action">信任</string>
   <string name="login_error_certificate">服务器的证书不受信任。</string>
   <string name="widget_shopping_choose">选择购物清单</string>
@@ -1773,8 +1773,8 @@
   <string name="start_layout_move_down">下移</string>
   <string name="start_layout_remove">移除</string>
   <string name="start_layout_reset">恢复默认</string>
-  <string name="notifications_shopping_when_added">添加物品时</string>
-  <string name="notifications_shopping_when_checked_off">勾选物品时</string>
+  <string name="notifications_shopping_when_added">添加项目时</string>
+  <string name="notifications_shopping_when_checked_off">勾选项目时</string>
   <string name="notifications_shopping_hint">Grocy 无法主动通知应用，因此应用会定期检查更改。通知可能需要几分钟。</string>
   <string name="notifications_shopping_added">已添加：%1$s</string>
   <string name="notifications_shopping_checked_off">已勾选：%1$s</string>
