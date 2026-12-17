@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Про застосунок</string>
   <string name="title_feedback">Відгук</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Зменшити</string>
   <string name="action_increase">Збільшити</string>
   <string name="action_cancel">Скасувати</string>
+  <string name="action_discard">Скасувати</string>
   <string name="action_close">Закрити</string>
   <string name="action_update">Оновити</string>
   <string name="action_later">Пізніше</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Показати журнал</string>
   <string name="action_reload">Перезавантажити</string>
   <string name="action_copy_to_clipboard">Копіювати</string>
+  <string name="action_copy">Копіювати</string>
+  <string name="action_open_in_new_window">Відкрити в новому вікні</string>
+  <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
+  <string name="drop_manual_here">Перетягніть PDF сюди</string>
+  <string name="drop_file_here">Перетягніть файл сюди</string>
+  <string name="drop_backup_here">Перетягніть резервну копію сюди, щоб відновити її</string>
+  <string name="drop_only_one">Сюди можна перетягнути лише один файл</string>
+  <string name="drop_unreadable">Не вдалося прочитати файл</string>
+  <string name="action_merge">Об\'єднати</string>
+  <string name="action_delete">Видалити</string>
+  <string name="action_ok">Готово</string>
+  <string name="time_picker_title">Виберіть час</string>
+  <string name="time_picker_dial">Перейти до циферблата</string>
+  <string name="time_picker_input">Перейти до введення тексту</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Виберіть запис зі списку</string>
+  <string name="msg_unsaved_changes">Незбережені зміни</string>
+  <string name="msg_unsaved_changes_description">Зберегти зміни перед виходом чи скасувати їх?</string>
   <string name="msg_recommend">Grocy веде облік продуктів і домашнього господарства на вашому власному сервері Grocy: %1$s</string>
   <string name="msg_feedback">Маєте побажання, запитання чи знайшли помилку? Напишіть мені, я радо допоможу!\nА якщо все добре, буду дуже радий гарному відгуку в Play Store.</string>
   <string name="msg_unlock">Підтримати розробку</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Ласкаво просимо до Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Власний сервер</string>
   <string name="login_choice_demo_server">Демо-сервер</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Кожен вхід зберігається на цьому пристрої. Щоб додати ще один, виберіть «Вийти» і увійдіть з іншим обліковим записом або на інший сервер; перший вхід збережеться. На початковому екрані торкніться логотипа вгорі, щоб побачити всі сеанси й перемкнутися одним дотиком. На сенсорному екрані проведення вниз по логотипу одразу перемикає на наступний. Під час входу вони також є в розділі «Збережені сеанси».</string>
   <string name="help_problems">Де повідомити про проблему?</string>
   <string name="help_problems_answer">У розділі «Про застосунок» можна створити issue на GitHub, щоб повідомити про помилку чи запропонувати функцію, або написати розробнику електронною поштою.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Доступне оновлення</string>
@@ -399,6 +414,11 @@
   <string name="settings_theme_description">Кольори та яскравість застосунку</string>
   <string name="settings_theme_dynamic">Динамічна</string>
   <string name="settings_theme_static">Статична</string>
+  <string name="settings_style_tonal_spot">Тональний</string>
+  <string name="settings_style_neutral">Нейтральний</string>
+  <string name="settings_style_vibrant">Яскравий</string>
+  <string name="settings_style_rainbow">Веселка</string>
+  <string name="settings_style_monochrome">Монохромний</string>
   <string name="settings_theme_hue">Відтінок</string>
   <string name="settings_theme_auto">Авто</string>
   <string name="settings_theme_light">Світла</string>
@@ -749,19 +769,39 @@
   <string name="product_save_hint">Збережіть, щоб додати штрихкоди та конверсії одиниць виміру</string>
   <string name="log_empty">Помилок не зареєстровано</string>
   <string name="log_report_crash">Якщо застосунок аварійно завершив роботу або щось пішло не так, скопіюйте журнал і надішліть його разом із відгуком, щоб помилку можна було виправити.</string>
-  <string name="action_discard">Скасувати</string>
-  <string name="msg_choose_from_list">Виберіть запис зі списку</string>
-  <string name="msg_unsaved_changes">Незбережені зміни</string>
-  <string name="msg_unsaved_changes_description">Зберегти зміни перед виходом чи скасувати їх?</string>
-  <string name="settings_style_tonal_spot">Тональний</string>
-  <string name="settings_style_neutral">Нейтральний</string>
-  <string name="settings_style_vibrant">Яскравий</string>
-  <string name="settings_style_rainbow">Веселка</string>
-  <string name="settings_style_monochrome">Монохромний</string>
+
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Записів ще немає</string>
   <string name="objects_empty_filtered">Немає записів, що відповідають фільтру</string>
   <string name="objects_select_hint">Оберіть запис у списку, щоб редагувати його тут</string>
+  <string name="objects_action_offline">Для цього потрібне з’єднання з сервером.</string>
+  <string name="objects_delete_failed">Помилка при видаленні</string>
+  <string name="objects_merge_failed">Помилка при об\'єднанні</string>
+  <string name="objects_delete_product">Видалити продукт «%1$s»?</string>
+  <string name="objects_delete_product_hint">Це також видалить увесь запас, журнал і всі інші посилання на цей продукт. Якщо ви хочете все це зберегти й лише приховати продукт, краще вимкніть його.</string>
+  <string name="objects_delete_location">Видалити місце «%1$s»?</string>
+  <string name="objects_delete_store">Видалити магазин «%1$s»?</string>
+  <string name="objects_delete_quantity_unit">Видалити одиницю виміру «%1$s»?</string>
+  <string name="objects_delete_product_group">Видалити групу продуктів «%1$s»?</string>
+  <string name="objects_delete_chore">Видалити хатню справу «%1$s»?</string>
+  <string name="objects_delete_battery">Видалити батарею «%1$s»?</string>
+  <string name="objects_delete_task_category">Видалити категорію завдань «%1$s»?</string>
+  <string name="objects_delete_userfield">Видалити користувацьке поле «%1$s»?</string>
+  <string name="objects_delete_user">Видалити користувача «%1$s»?</string>
+  <string name="objects_delete_userentity">Видалити користувацьку сутність «%1$s»?</string>
+  <string name="merge_products_title">Об\'єднати продукти</string>
+  <string name="merge_product_keep">Продукт, який буде збережено</string>
+  <string name="merge_product_keep_hint">Після об\'єднання, цей продукт лишиться</string>
+  <string name="merge_product_remove">Продукт, який буде видалено</string>
+  <string name="merge_product_remove_hint">Після об\'єднання всі випадки використання цього продукту буде замінено збереженим продуктом (тобто цього продукту більше не існуватиме)</string>
+  <string name="merge_product_required">Продукт є обов’язковим</string>
+  <string name="merge_chores_title">Об’єднати хатні справи</string>
+  <string name="merge_chore_keep">Хатня справа, яка залишиться</string>
+  <string name="merge_chore_keep_hint">Після об’єднання ця хатня справа залишиться</string>
+  <string name="merge_chore_remove">Хатня справа, яку буде видалено</string>
+  <string name="merge_chore_remove_hint">Після об’єднання ця хатня справа всюди замінюється тією, що залишилася (і видаляється)</string>
+  <string name="merge_chore_required">Потрібна хатня справа</string>
+  <string name="merge_same">Це не може дорівнювати %1$s</string>
   <string name="objects_column_description">Опис</string>
   <string name="objects_column_product_count">Кількість продуктів</string>
   <string name="objects_column_period_type">Тип періоду</string>
@@ -953,50 +993,6 @@
   <string name="userentity_show_in_sidebar">Показувати в бічному меню</string>
   <string name="userentity_icon">CSS-клас значка</string>
   <string name="userentity_icon_hint">Наприклад fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Копіювати</string>
-  <string name="action_open_in_new_window">Відкрити в новому вікні</string>
-  <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
-  <string name="drop_manual_here">Перетягніть PDF сюди</string>
-  <string name="drop_file_here">Перетягніть файл сюди</string>
-  <string name="drop_backup_here">Перетягніть резервну копію сюди, щоб відновити її</string>
-  <string name="drop_only_one">Сюди можна перетягнути лише один файл</string>
-  <string name="drop_unreadable">Не вдалося прочитати файл</string>
-  <string name="action_merge">Об\'єднати</string>
-  <string name="action_delete">Видалити</string>
-  <string name="action_ok">Готово</string>
-  <string name="time_picker_title">Виберіть час</string>
-  <string name="time_picker_dial">Перейти до циферблата</string>
-  <string name="time_picker_input">Перейти до введення тексту</string>
-  <string name="objects_action_offline">Для цього потрібне з’єднання з сервером.</string>
-  <string name="objects_delete_failed">Помилка при видаленні</string>
-  <string name="objects_merge_failed">Помилка при об\'єднанні</string>
-  <string name="objects_delete_product">Видалити продукт «%1$s»?</string>
-  <string name="objects_delete_product_hint">Це також видалить увесь запас, журнал і всі інші посилання на цей продукт. Якщо ви хочете все це зберегти й лише приховати продукт, краще вимкніть його.</string>
-  <string name="objects_delete_location">Видалити місце «%1$s»?</string>
-  <string name="objects_delete_store">Видалити магазин «%1$s»?</string>
-  <string name="objects_delete_quantity_unit">Видалити одиницю виміру «%1$s»?</string>
-  <string name="objects_delete_product_group">Видалити групу продуктів «%1$s»?</string>
-  <string name="objects_delete_chore">Видалити хатню справу «%1$s»?</string>
-  <string name="objects_delete_battery">Видалити батарею «%1$s»?</string>
-  <string name="objects_delete_task_category">Видалити категорію завдань «%1$s»?</string>
-  <string name="objects_delete_userfield">Видалити користувацьке поле «%1$s»?</string>
-  <string name="objects_delete_user">Видалити користувача «%1$s»?</string>
-  <string name="objects_delete_userentity">Видалити користувацьку сутність «%1$s»?</string>
-  <string name="merge_products_title">Об\'єднати продукти</string>
-  <string name="merge_product_keep">Продукт, який буде збережено</string>
-  <string name="merge_product_keep_hint">Після об\'єднання, цей продукт лишиться</string>
-  <string name="merge_product_remove">Продукт, який буде видалено</string>
-  <string name="merge_product_remove_hint">Після об\'єднання всі випадки використання цього продукту буде замінено збереженим продуктом (тобто цього продукту більше не існуватиме)</string>
-  <string name="merge_product_required">Продукт є обов’язковим</string>
-  <string name="merge_chores_title">Об’єднати хатні справи</string>
-  <string name="merge_chore_keep">Хатня справа, яка залишиться</string>
-  <string name="merge_chore_keep_hint">Після об’єднання ця хатня справа залишиться</string>
-  <string name="merge_chore_remove">Хатня справа, яку буде видалено</string>
-  <string name="merge_chore_remove_hint">Після об’єднання ця хатня справа всюди замінюється тією, що залишилася (і видаляється)</string>
-  <string name="merge_chore_required">Потрібна хатня справа</string>
-  <string name="merge_same">Це не може дорівнювати %1$s</string>
   <string name="barcode_barcode">Штрихкод</string>
   <string name="barcode_create">Створити штрихкод</string>
   <string name="barcode_edit">Редагувати штрихкод</string>
@@ -1098,6 +1094,18 @@
   <string name="transaction_stock_edit_old">Запис запасу змінено (старі значення)</string>
   <string name="transaction_transfer_from">Переміщення з</string>
   <string name="transaction_transfer_to">Переміщення в</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d місяць</item>
+    <item quantity="few">%1$d місяці</item>
+    <item quantity="many">%1$d місяців</item>
+    <item quantity="other">%1$d місяця</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d рік</item>
+    <item quantity="few">%1$d роки</item>
+    <item quantity="many">%1$d років</item>
+    <item quantity="other">%1$d року</item>
+  </plurals>
   <string name="settings_stock">Налаштування інвентаря</string>
   <string name="data_product_group">Група продуктів</string>
   <string name="stock_settings_default_due_days">Термін придатності за замовчуванням</string>
@@ -1121,18 +1129,6 @@
   <string name="stock_settings_auto_decimal_separator">Автоматично додавати десятковий роздільник у полях цін</string>
   <string name="stock_settings_auto_decimal_separator_hint">Якщо ввімкнено, значення завжди треба вводити разом із дробовими знаками, а десятковий роздільник додається автоматично відповідно до дозволеної кількості знаків</string>
   <string name="data_number_range_invalid">Від %1$s до %2$s, не більше %3$s знаків після коми</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d місяць</item>
-    <item quantity="few">%1$d місяці</item>
-    <item quantity="many">%1$d місяців</item>
-    <item quantity="other">%1$d місяця</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d рік</item>
-    <item quantity="few">%1$d роки</item>
-    <item quantity="many">%1$d років</item>
-    <item quantity="other">%1$d року</item>
-  </plurals>
   <string name="settings_grocy">Налаштування Grocy</string>
   <string name="settings_shopping_list">Налаштування списку покупок</string>
   <string name="settings_recipes">Налаштування рецептів</string>
@@ -1640,6 +1636,7 @@
     <item quantity="many">%1$d завдань треба виконати %2$s.</item>
     <item quantity="other">%1$d завдання треба виконати %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Щоденне сповіщення</string>
   <string name="notifications_time">Час</string>
   <string name="notifications_names_and">%1$s і %2$s</string>
@@ -1704,6 +1701,8 @@
     <item quantity="many">На сьогодні заплановано %1$d записів.</item>
     <item quantity="other">На сьогодні заплановано %1$d запису.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Огляд батарей</string>
   <string name="battery_tracking_title">Відмітити цикл зарядки</string>
   <string name="batteries_journal_title">Журнал батарей</string>
@@ -1717,39 +1716,16 @@
   <string name="batteries_status_due_soon">Скоро</string>
   <string name="batteries_tracked">Цикл зарядки батареї %1$s відмічено %2$s</string>
   <string name="batteries_undone">Цикл зарядки скасовано</string>
+  <string name="batteries_track_failed">Не вдалося відмітити цикл зарядки</string>
+  <string name="batteries_detail_hint">Відмітьте цикл зарядки або відкрийте журнал, щоб побачити його тут</string>
   <string name="battery_field">Батарея</string>
   <string name="battery_required">Виберіть батарею</string>
   <string name="battery_charge_cycles_count">Кількість циклів зарядки</string>
   <string name="battery_undo">Скасувати цикл зарядки</string>
-  <string name="grocycode_battery">Батарея</string>
-  <string name="data_not_before_now">Це може бути лише у минулому</string>
-  <string name="equipment_title">Обладнання</string>
-  <string name="equipment_create">Створити обладнання</string>
-  <string name="equipment_edit">Редагувати обладнання</string>
-  <string name="equipment_form_title">Обладнання</string>
-  <string name="equipment_form_title_new">Нове обладнання</string>
-  <string name="equipment_notes">Нотатки</string>
-  <string name="equipment_manual">Інструкція</string>
-  <string name="equipment_no_manual">Обране обладнання не має інструкції</string>
-  <string name="equipment_no_file">Файл не обрано</string>
-  <string name="equipment_download">Завантажити файл</string>
-  <string name="equipment_open_with">Відкрити за допомогою</string>
-  <string name="equipment_open_failed">Жоден застосунок не може відкрити цей файл</string>
-  <string name="equipment_fullscreen">На весь екран</string>
-  <string name="equipment_fullscreen_exit">Вийти з повноекранного режиму</string>
-  <string name="equipment_manual_none">Файл не обрано</string>
-  <string name="equipment_manual_will_delete">Поточний файл буде видалено при збереженні</string>
-  <string name="objects_delete_equipment">Ви дійсно хочете видалити обладнання «%1$s»?</string>
-  <string name="batteries_track_failed">Не вдалося відмітити цикл зарядки</string>
-  <string name="batteries_detail_hint">Відмітьте цикл зарядки або відкрийте журнал, щоб побачити його тут</string>
   <string name="battery_undo_failed">Не вдалося скасувати цикл зарядки</string>
   <string name="battery_code_unknown">Для цього коду батарею не знайдено</string>
-  <string name="equipment_no_notes">Вибране обладнання не має нотаток</string>
-  <string name="equipment_no_preview">Цей файл не можна показати тут, але його можна завантажити.</string>
-  <string name="equipment_save_failed">Не вдалося зберегти файл</string>
-  <string name="equipment_choose_file">Вибрати файл PDF</string>
-  <string name="equipment_detail_hint">Виберіть обладнання зі списку, щоб побачити його тут</string>
-  <string name="pdf_page">Сторінка %1$d з %2$d</string>
+  <string name="grocycode_battery">Батарея</string>
+  <string name="data_not_before_now">Це може бути лише у минулому</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d батарею вже давно треба зарядити.</item>
     <item quantity="few">%1$d батареї вже давно треба зарядити.</item>
@@ -1768,6 +1744,31 @@
     <item quantity="many">%1$d батарей треба зарядити %2$s.</item>
     <item quantity="other">%1$d батареї треба зарядити %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Обладнання</string>
+  <string name="equipment_create">Створити обладнання</string>
+  <string name="equipment_edit">Редагувати обладнання</string>
+  <string name="equipment_form_title">Обладнання</string>
+  <string name="equipment_form_title_new">Нове обладнання</string>
+  <string name="equipment_notes">Нотатки</string>
+  <string name="equipment_manual">Інструкція</string>
+  <string name="equipment_no_manual">Обране обладнання не має інструкції</string>
+  <string name="equipment_no_notes">Вибране обладнання не має нотаток</string>
+  <string name="equipment_no_file">Файл не обрано</string>
+  <string name="equipment_no_preview">Цей файл не можна показати тут, але його можна завантажити.</string>
+  <string name="equipment_download">Завантажити файл</string>
+  <string name="equipment_open_with">Відкрити за допомогою</string>
+  <string name="equipment_open_failed">Жоден застосунок не може відкрити цей файл</string>
+  <string name="equipment_save_failed">Не вдалося зберегти файл</string>
+  <string name="equipment_fullscreen">На весь екран</string>
+  <string name="equipment_fullscreen_exit">Вийти з повноекранного режиму</string>
+  <string name="equipment_choose_file">Вибрати файл PDF</string>
+  <string name="equipment_manual_none">Файл не обрано</string>
+  <string name="equipment_manual_will_delete">Поточний файл буде видалено при збереженні</string>
+  <string name="equipment_detail_hint">Виберіть обладнання зі списку, щоб побачити його тут</string>
+  <string name="objects_delete_equipment">Ви дійсно хочете видалити обладнання «%1$s»?</string>
+  <string name="pdf_page">Сторінка %1$d з %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d одиниця обладнання</item>
     <item quantity="few">%1$d одиниці обладнання</item>
