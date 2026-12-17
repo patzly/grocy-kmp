@@ -74,6 +74,8 @@ self.addEventListener('fetch', (event) => {
     if (url.origin !== self.location.origin) return;
     // The update check must always reach the server
     if (url.pathname.endsWith('/precache.json') || url.pathname.endsWith('/sw.js')) return;
+    // The privacy policy next to the app is a site of its own (privacy/worker), not a page of it
+    if (url.pathname.startsWith(new URL('privacy', self.registration.scope).pathname)) return;
 
     event.respondWith((async () => {
         const cache = await caches.open(cacheName);

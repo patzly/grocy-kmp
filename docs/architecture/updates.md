@@ -25,7 +25,8 @@ How every platform checks for and installs updates. Moved from CLAUDE.md.
   `-Pgrocy.webVersionSuffix`), compiled into `BuildInfo.kt` and written with the file list into
   `precache.json` by `wasmJsBrowserDistribution`. The app registers `sw.js?build=<id>`; that
   worker caches exactly the files of its build (refusing to install if the server has another
-  one), serves them cache first (also offline) and deletes older caches when it activates. A
+  one), serves them cache first (also offline), leaves `privacy/` of its scope to the network (the
+  privacy policy, `docs/architecture/ci.md`) and deletes older caches when it activates. A
   check fetches `precache.json` with `no-store`; for a new build it registers that build's worker,
   which downloads the version in the background, and offers the update once installed. Updating
   sends `skipWaiting` and reloads on `controllerchange`. Requests to other origins (Grocy

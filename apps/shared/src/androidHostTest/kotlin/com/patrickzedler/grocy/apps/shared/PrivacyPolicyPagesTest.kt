@@ -27,6 +27,15 @@ class PrivacyPolicyPagesTest {
     }
 
     @Test
+    fun everyLinkWithinTheSiteStaysUnderTheWorkersPath() {
+        listOf(english, german).forEach { page ->
+            val paths = Regex("""(?:href|src)="(/[^"]*)"""").findAll(page).map { it.groupValues[1] }
+
+            assertEquals(emptyList(), paths.filterNot { it.startsWith("/privacy/") }.toList())
+        }
+    }
+
+    @Test
     fun everyPageNamesItsLanguage() {
         assertTrue("""<html lang="en">""" in english)
         assertTrue("""<html lang="de">""" in german)
