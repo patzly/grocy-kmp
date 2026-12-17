@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">アプリについて</string>
   <string name="title_feedback">フィードバック</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">減らす</string>
   <string name="action_increase">増やす</string>
   <string name="action_cancel">キャンセル</string>
+  <string name="action_discard">破棄</string>
   <string name="action_close">閉じる</string>
   <string name="action_update">アップデート</string>
   <string name="action_later">後で</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">ログを表示</string>
   <string name="action_reload">再読み込み</string>
   <string name="action_copy_to_clipboard">クリップボードにコピー</string>
+  <string name="action_copy">コピー</string>
+  <string name="action_open_in_new_window">新しいウィンドウで開く</string>
+  <string name="drop_picture_here">ドロップして画像を設定</string>
+  <string name="drop_manual_here">ここにPDFをドロップ</string>
+  <string name="drop_file_here">ここにファイルをドロップ</string>
+  <string name="drop_backup_here">ここにバックアップをドロップして復元</string>
+  <string name="drop_only_one">ここにドロップできるファイルは1つだけです</string>
+  <string name="drop_unreadable">ファイルを読み込めませんでした</string>
+  <string name="action_merge">統合</string>
+  <string name="action_delete">削除</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">時刻を選択</string>
+  <string name="time_picker_dial">時計で入力に切り替え</string>
+  <string name="time_picker_input">テキスト入力に切り替え</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">リストから項目を選択してください</string>
+  <string name="msg_unsaved_changes">保存されていない変更</string>
+  <string name="msg_unsaved_changes_description">移動する前に変更を保存しますか？それとも破棄しますか？</string>
   <string name="msg_recommend">Grocyなら、ご自身のGrocyサーバーで食料品と家庭を管理できます：%1$s</string>
   <string name="msg_feedback">ご要望やご質問、不具合はありませんか？お気軽にご連絡ください。喜んでお手伝いします！\nそうでなければ、Play Storeで高評価をいただけるととても嬉しいです。</string>
   <string name="msg_unlock">開発をサポート</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Grocyへようこそ</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">自分のサーバー</string>
   <string name="login_choice_demo_server">デモサーバー</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">ログインはこのデバイスにすべて保存されます。別のログインを追加するには「ログアウト」を選び、別のアカウントやサーバーでログインしてください。最初のログインはそのまま残ります。スタート画面で上部のロゴをタップすると、すべてのセッションが表示され、タップ一つで切り替えられます。タッチスクリーンでは、ロゴを下にスワイプすると次のセッションにすぐ切り替わります。ログイン時にも「保存済みセッション」から選べます。</string>
   <string name="help_problems">問題はどこで報告できますか？</string>
   <string name="help_problems_answer">「アプリについて」から、GitHubで新しいIssueを作成してバグの報告や機能の要望ができます。メールで開発者に連絡することもできます。</string>
-
 
   <!-- Updates -->
   <string name="update_available">アップデートがあります</string>
@@ -372,6 +387,11 @@
   <string name="settings_theme_description">アプリの色と明るさ</string>
   <string name="settings_theme_dynamic">ダイナミック</string>
   <string name="settings_theme_static">固定</string>
+  <string name="settings_style_tonal_spot">トーナル</string>
+  <string name="settings_style_neutral">ニュートラル</string>
+  <string name="settings_style_vibrant">ビビッド</string>
+  <string name="settings_style_rainbow">レインボー</string>
+  <string name="settings_style_monochrome">モノクローム</string>
   <string name="settings_theme_hue">色相</string>
   <string name="settings_theme_auto">自動</string>
   <string name="settings_theme_light">ライト</string>
@@ -689,20 +709,39 @@
   <string name="product_save_hint">バーコードと単位変換を追加するには保存してください</string>
   <string name="log_empty">エラーは記録されていません</string>
   <string name="log_report_crash">アプリがクラッシュしたり問題が発生したりした場合は、ログをコピーしてフィードバックと一緒に送信してください。エラーの修正に役立ちます。</string>
-  <string name="action_discard">破棄</string>
-  <string name="msg_choose_from_list">リストから項目を選択してください</string>
-  <string name="msg_unsaved_changes">保存されていない変更</string>
-  <string name="msg_unsaved_changes_description">移動する前に変更を保存しますか？それとも破棄しますか？</string>
-  <string name="settings_style_tonal_spot">トーナル</string>
-  <string name="settings_style_neutral">ニュートラル</string>
-  <string name="settings_style_vibrant">ビビッド</string>
-  <string name="settings_style_rainbow">レインボー</string>
-  <string name="settings_style_monochrome">モノクローム</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">まだ項目がありません</string>
   <string name="objects_empty_filtered">フィルターに一致する項目はありません</string>
   <string name="objects_select_hint">リストから項目を選択すると、ここで編集できます</string>
+  <string name="objects_action_offline">この操作にはサーバーへの接続が必要です。</string>
+  <string name="objects_delete_failed">削除中にエラーが発生しました</string>
+  <string name="objects_merge_failed">統合中にエラーが発生しました</string>
+  <string name="objects_delete_product">物品「%1$s」を削除しますか？</string>
+  <string name="objects_delete_product_hint">この操作によって物品のストック量、履歴、その他すべての参照が削除されます。データを保持する場合は、非表示化してください。</string>
+  <string name="objects_delete_location">保管場所「%1$s」を削除しますか？</string>
+  <string name="objects_delete_store">購入店「%1$s」を削除しますか？</string>
+  <string name="objects_delete_quantity_unit">単位「%1$s」を削除しますか？</string>
+  <string name="objects_delete_product_group">物品グループ「%1$s」を削除しますか？</string>
+  <string name="objects_delete_chore">家事「%1$s」を削除しますか？</string>
+  <string name="objects_delete_battery">電池「%1$s」を削除しますか？</string>
+  <string name="objects_delete_task_category">タスク分類「%1$s」を削除しますか？</string>
+  <string name="objects_delete_userfield">ユーザーフィールド「%1$s」を削除しますか？</string>
+  <string name="objects_delete_user">ユーザー「%1$s」を削除しますか？</string>
+  <string name="objects_delete_userentity">ユーザーエンティティ「%1$s」を削除しますか？</string>
+  <string name="merge_products_title">物品を統合</string>
+  <string name="merge_product_keep">保持する物品</string>
+  <string name="merge_product_keep_hint">統合後、この物品が保持されます</string>
+  <string name="merge_product_remove">削除する物品</string>
+  <string name="merge_product_remove_hint">統合後、この物品は保持する物品に置き換わります(この物品は削除されます)</string>
+  <string name="merge_product_required">物品は必須です</string>
+  <string name="merge_chores_title">家事を統合</string>
+  <string name="merge_chore_keep">保持する家事</string>
+  <string name="merge_chore_keep_hint">統合後、この家事が保持されます</string>
+  <string name="merge_chore_remove">削除する家事</string>
+  <string name="merge_chore_remove_hint">統合後、この家事は保持する家事に置き換わります(この家事は削除されます)</string>
+  <string name="merge_chore_required">家事は必須です</string>
+  <string name="merge_same">%1$s と同等にできません</string>
   <string name="objects_column_description">説明</string>
   <string name="objects_column_product_count">物品数</string>
   <string name="objects_column_period_type">期限タイプ</string>
@@ -861,50 +900,6 @@
   <string name="userentity_show_in_sidebar">サイドバーメニューに表示</string>
   <string name="userentity_icon">アイコンCSSクラス</string>
   <string name="userentity_icon_hint">例 fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">コピー</string>
-  <string name="action_open_in_new_window">新しいウィンドウで開く</string>
-  <string name="drop_picture_here">ドロップして画像を設定</string>
-  <string name="drop_manual_here">ここにPDFをドロップ</string>
-  <string name="drop_file_here">ここにファイルをドロップ</string>
-  <string name="drop_backup_here">ここにバックアップをドロップして復元</string>
-  <string name="drop_only_one">ここにドロップできるファイルは1つだけです</string>
-  <string name="drop_unreadable">ファイルを読み込めませんでした</string>
-  <string name="action_merge">統合</string>
-  <string name="action_delete">削除</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">時刻を選択</string>
-  <string name="time_picker_dial">時計で入力に切り替え</string>
-  <string name="time_picker_input">テキスト入力に切り替え</string>
-  <string name="objects_action_offline">この操作にはサーバーへの接続が必要です。</string>
-  <string name="objects_delete_failed">削除中にエラーが発生しました</string>
-  <string name="objects_merge_failed">統合中にエラーが発生しました</string>
-  <string name="objects_delete_product">物品「%1$s」を削除しますか？</string>
-  <string name="objects_delete_product_hint">この操作によって物品のストック量、履歴、その他すべての参照が削除されます。データを保持する場合は、非表示化してください。</string>
-  <string name="objects_delete_location">保管場所「%1$s」を削除しますか？</string>
-  <string name="objects_delete_store">購入店「%1$s」を削除しますか？</string>
-  <string name="objects_delete_quantity_unit">単位「%1$s」を削除しますか？</string>
-  <string name="objects_delete_product_group">物品グループ「%1$s」を削除しますか？</string>
-  <string name="objects_delete_chore">家事「%1$s」を削除しますか？</string>
-  <string name="objects_delete_battery">電池「%1$s」を削除しますか？</string>
-  <string name="objects_delete_task_category">タスク分類「%1$s」を削除しますか？</string>
-  <string name="objects_delete_userfield">ユーザーフィールド「%1$s」を削除しますか？</string>
-  <string name="objects_delete_user">ユーザー「%1$s」を削除しますか？</string>
-  <string name="objects_delete_userentity">ユーザーエンティティ「%1$s」を削除しますか？</string>
-  <string name="merge_products_title">物品を統合</string>
-  <string name="merge_product_keep">保持する物品</string>
-  <string name="merge_product_keep_hint">統合後、この物品が保持されます</string>
-  <string name="merge_product_remove">削除する物品</string>
-  <string name="merge_product_remove_hint">統合後、この物品は保持する物品に置き換わります(この物品は削除されます)</string>
-  <string name="merge_product_required">物品は必須です</string>
-  <string name="merge_chores_title">家事を統合</string>
-  <string name="merge_chore_keep">保持する家事</string>
-  <string name="merge_chore_keep_hint">統合後、この家事が保持されます</string>
-  <string name="merge_chore_remove">削除する家事</string>
-  <string name="merge_chore_remove_hint">統合後、この家事は保持する家事に置き換わります(この家事は削除されます)</string>
-  <string name="merge_chore_required">家事は必須です</string>
-  <string name="merge_same">%1$s と同等にできません</string>
   <string name="barcode_barcode">バーコード</string>
   <string name="barcode_create">新規作成/バーコード</string>
   <string name="barcode_edit">バーコードを編集</string>
@@ -1006,6 +1001,12 @@
   <string name="transaction_stock_edit_old">ストック編集(変更前)</string>
   <string name="transaction_transfer_from">移動元</string>
   <string name="transaction_transfer_to">移動先</string>
+  <plurals name="journal_months">
+    <item quantity="other">%1$dか月</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="other">%1$d年</item>
+  </plurals>
   <string name="settings_stock">ストック設定</string>
   <string name="data_product_group">物品グループ</string>
   <string name="stock_settings_default_due_days">既定の期限日数</string>
@@ -1029,12 +1030,6 @@
   <string name="stock_settings_auto_decimal_separator">価格入力時に小数点記号を自動的に追加</string>
   <string name="stock_settings_auto_decimal_separator_hint">チェックを入れると、小数点を含む値の入力が必須になり小数点の許容桁数に基づいて小数点記号が自動的に追加されます</string>
   <string name="data_number_range_invalid">%1$s未満または%2$sを超える値は入力できません。小数点以下%3$s桁までの値が有効です</string>
-  <plurals name="journal_months">
-    <item quantity="other">%1$dか月</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="other">%1$d年</item>
-  </plurals>
   <string name="settings_grocy">Grocy設定</string>
   <string name="settings_shopping_list">買い物リスト設定</string>
   <string name="settings_recipes">レシピ設定</string>
@@ -1479,6 +1474,7 @@
   <plurals name="start_tasks_due_soon">
     <item quantity="other">%1$d 件のタスクが%2$s期限を迎えます。</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">毎日の通知</string>
   <string name="notifications_time">時刻</string>
   <string name="notifications_names_and">%1$sと%2$s</string>
@@ -1537,6 +1533,8 @@
   <plurals name="notifications_meal_plan_today">
     <item quantity="other">本日の予定は %1$d 件です。</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">電池一覧</string>
   <string name="battery_tracking_title">充電サイクルの記録</string>
   <string name="batteries_journal_title">電池履歴</string>
@@ -1550,39 +1548,16 @@
   <string name="batteries_status_due_soon">まもなく</string>
   <string name="batteries_tracked">電池 %1$s の充電サイクルを記録しました: %2$s</string>
   <string name="batteries_undone">充電サイクルを元に戻しました</string>
+  <string name="batteries_track_failed">充電サイクルを記録できませんでした</string>
+  <string name="batteries_detail_hint">充電サイクルを記録するか履歴を開くと、ここに表示されます</string>
   <string name="battery_field">電池</string>
   <string name="battery_required">電池を選択する必要があります</string>
   <string name="battery_charge_cycles_count">充電サイクル数</string>
   <string name="battery_undo">充電サイクルを元に戻す</string>
-  <string name="grocycode_battery">電池</string>
-  <string name="data_not_before_now">過去しか指定できません</string>
-  <string name="equipment_title">機器一覧</string>
-  <string name="equipment_create">新規作成/機器</string>
-  <string name="equipment_edit">機器を編集</string>
-  <string name="equipment_form_title">機器</string>
-  <string name="equipment_form_title_new">新規機器</string>
-  <string name="equipment_notes">メモ</string>
-  <string name="equipment_manual">取扱説明書</string>
-  <string name="equipment_no_manual">選択した機器に取扱説明書はありません</string>
-  <string name="equipment_no_file">ファイルが選択されていません</string>
-  <string name="equipment_download">ファイルをダウンロード</string>
-  <string name="equipment_open_with">アプリで開く</string>
-  <string name="equipment_open_failed">このファイルを開けるアプリがありません</string>
-  <string name="equipment_fullscreen">フルスクリーン拡大</string>
-  <string name="equipment_fullscreen_exit">フルスクリーンを終了</string>
-  <string name="equipment_manual_none">ファイルが選択されていません</string>
-  <string name="equipment_manual_will_delete">現在のファイルは保存時に削除されます</string>
-  <string name="objects_delete_equipment">機器「%1$s」を削除しますか？</string>
-  <string name="batteries_track_failed">充電サイクルを記録できませんでした</string>
-  <string name="batteries_detail_hint">充電サイクルを記録するか履歴を開くと、ここに表示されます</string>
   <string name="battery_undo_failed">充電サイクルを取り消せませんでした</string>
   <string name="battery_code_unknown">このコードの電池は見つかりませんでした</string>
-  <string name="equipment_no_notes">選択した機器にメモはありません</string>
-  <string name="equipment_no_preview">このファイルはここに表示できませんが、ダウンロードできます。</string>
-  <string name="equipment_save_failed">ファイルを保存できませんでした</string>
-  <string name="equipment_choose_file">PDF ファイルを選択</string>
-  <string name="equipment_detail_hint">一覧から機器を選択すると、ここに表示されます</string>
-  <string name="pdf_page">%1$d / %2$d ページ</string>
+  <string name="grocycode_battery">電池</string>
+  <string name="data_not_before_now">過去しか指定できません</string>
   <plurals name="start_batteries_overdue">
     <item quantity="other">%1$d 件の電池の充電期限が過ぎています。</item>
   </plurals>
@@ -1592,6 +1567,31 @@
   <plurals name="start_batteries_due_soon">
     <item quantity="other">%1$d 件の電池が%2$s充電期限を迎えます。</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">機器一覧</string>
+  <string name="equipment_create">新規作成/機器</string>
+  <string name="equipment_edit">機器を編集</string>
+  <string name="equipment_form_title">機器</string>
+  <string name="equipment_form_title_new">新規機器</string>
+  <string name="equipment_notes">メモ</string>
+  <string name="equipment_manual">取扱説明書</string>
+  <string name="equipment_no_manual">選択した機器に取扱説明書はありません</string>
+  <string name="equipment_no_notes">選択した機器にメモはありません</string>
+  <string name="equipment_no_file">ファイルが選択されていません</string>
+  <string name="equipment_no_preview">このファイルはここに表示できませんが、ダウンロードできます。</string>
+  <string name="equipment_download">ファイルをダウンロード</string>
+  <string name="equipment_open_with">アプリで開く</string>
+  <string name="equipment_open_failed">このファイルを開けるアプリがありません</string>
+  <string name="equipment_save_failed">ファイルを保存できませんでした</string>
+  <string name="equipment_fullscreen">フルスクリーン拡大</string>
+  <string name="equipment_fullscreen_exit">フルスクリーンを終了</string>
+  <string name="equipment_choose_file">PDF ファイルを選択</string>
+  <string name="equipment_manual_none">ファイルが選択されていません</string>
+  <string name="equipment_manual_will_delete">現在のファイルは保存時に削除されます</string>
+  <string name="equipment_detail_hint">一覧から機器を選択すると、ここに表示されます</string>
+  <string name="objects_delete_equipment">機器「%1$s」を削除しますか？</string>
+  <string name="pdf_page">%1$d / %2$d ページ</string>
   <plurals name="equipment_count">
     <item quantity="other">%1$d 件の機器</item>
   </plurals>
