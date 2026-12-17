@@ -13,7 +13,9 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   `Grocy-web-<tag>.zip` (without source maps) and SHA256SUMS on the GitHub release, Play and Wear
   AABs as workflow artifacts; job `docker` then pushes `ghcr.io/<owner>/grocy-kmp-web` (`1.2.3`,
   `1.2`, `latest`; pre-releases only by version) for amd64 and arm64; job `pages` deploys it to
-  `grocy.patrickzedler.com`.
+  `grocy.patrickzedler.com`. A tag with a suffix (`v1.0.0-rc1`, `grocy.versionName` the same) is
+  a GitHub pre-release, which the update check skips (`releases/latest`), and is not deployed to
+  Pages; `isNewerVersion` counts it older than the release of its numbers.
 - Web hosting: Cloudflare Pages, projects `grocy-web` (release) and `grocy-web-nightly`, each with
   its custom domain; two origins, so release and nightly never share logins, settings or the
   database (`patzly.github.io` was shared with every other Pages site of the account, which could

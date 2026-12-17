@@ -106,10 +106,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A tag with a suffix (v1.0.0-rc1) is a pre-release, which the app's update check skips
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" release/* \
             --verify-tag \
             --title "$GITHUB_REF_NAME" \
-            --generate-notes
+            --generate-notes \
+            $prerelease
   docker:
     # Only once the release with its tests exists
     needs: release
@@ -152,8 +156,9 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   pages:
-    # Only once the release with its tests exists
+    # Only once the release with its tests exists; pre-releases stay off the production site
     needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

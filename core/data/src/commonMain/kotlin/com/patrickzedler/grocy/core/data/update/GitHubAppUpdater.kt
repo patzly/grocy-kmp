@@ -58,7 +58,8 @@ class GitHubAppUpdater(
 
 /**
  * True if version [candidate] is newer than [than], comparing the numbers of "major.minor.patch"
- * one by one. Suffixes such as "-nightly+abc1234" are ignored, missing numbers count as 0.
+ * one by one, missing numbers count as 0. Like semantic versioning, a pre-release such as
+ * "1.0.0-rc1" is older than "1.0.0"; "-nightly" and build metadata after "+" are ignored.
  */
 internal fun isNewerVersion(candidate: String, than: String): Boolean {
     val new = candidate.versionNumbers() ?: return false
@@ -68,8 +69,16 @@ internal fun isNewerVersion(candidate: String, than: String): Boolean {
         val b = current.getOrElse(i) { 0 }
         if (a != b) return a > b
     }
-    return false
+    return !candidate.isPreRelease && than.isPreRelease
 }
+
+// Nightly builds carry the version they are built after, so they are no pre-release of it
+private val String.isPreRelease: Boolean
+    get() = substringBefore('+').substringAfter('-', "").let {
+        it.isNotEmpty() && !it.startsWith(NIGHTLY_SUFFIX)
+    }
+
+private const val NIGHTLY_SUFFIX = "nightly"
 
 private fun String.versionNumbers(): List<Int>? =
     substringBefore('-')

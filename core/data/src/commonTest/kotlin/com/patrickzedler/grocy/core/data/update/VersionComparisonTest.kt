@@ -36,6 +36,13 @@ class VersionComparisonTest {
     }
 
     @Test
+    fun releaseIsNewerThanItsReleaseCandidate() {
+        assertTrue(isNewerVersion("1.0.0", than = "1.0.0-rc1"))
+        assertFalse(isNewerVersion("1.0.0-rc2", than = "1.0.0"))
+        assertFalse(isNewerVersion("1.0.0-rc1", than = "1.0.0-rc1"))
+    }
+
+    @Test
     fun unreadableCandidateIsNeverNewer() {
         assertFalse(isNewerVersion("latest", than = "1.0.0"))
     }
