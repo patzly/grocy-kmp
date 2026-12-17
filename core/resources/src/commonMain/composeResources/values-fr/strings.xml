@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">À propos</string>
   <string name="title_feedback">Commentaires</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Diminuer</string>
   <string name="action_increase">Augmenter</string>
   <string name="action_cancel">Annuler</string>
+  <string name="action_discard">Ignorer</string>
   <string name="action_close">Fermer</string>
   <string name="action_update">Mettre à jour</string>
   <string name="action_later">Plus tard</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Afficher le journal</string>
   <string name="action_reload">Recharger</string>
   <string name="action_copy_to_clipboard">Copier</string>
+  <string name="action_copy">Copier</string>
+  <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
+  <string name="drop_picture_here">Déposez pour définir la photo</string>
+  <string name="drop_manual_here">Déposez le PDF ici</string>
+  <string name="drop_file_here">Déposez le fichier ici</string>
+  <string name="drop_backup_here">Déposez la sauvegarde ici pour la restaurer</string>
+  <string name="drop_only_one">Un seul fichier peut être déposé ici</string>
+  <string name="drop_unreadable">Le fichier n’a pas pu être lu</string>
+  <string name="action_merge">Fusionner</string>
+  <string name="action_delete">Supprimer</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Sélectionner l’heure</string>
+  <string name="time_picker_dial">Passer au cadran</string>
+  <string name="time_picker_input">Passer à la saisie de texte</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Choisissez une entrée de la liste</string>
+  <string name="msg_unsaved_changes">Modifications non enregistrées</string>
+  <string name="msg_unsaved_changes_description">Enregistrer vos modifications avant de quitter ou les ignorer ?</string>
   <string name="msg_recommend">Grocy gère les courses et le foyer sur votre propre serveur Grocy : %1$s</string>
   <string name="msg_feedback">Des souhaits, des questions ou une erreur ? Contactez-moi, je vous aiderai volontiers !
 Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
@@ -59,7 +76,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
 
   <!-- Login: choice -->
   <string name="login_choice_title">Bienvenue dans Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Votre serveur</string>
   <string name="login_choice_demo_server">Serveur de démo</string>
@@ -191,7 +207,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="help_sessions_answer">Chaque connexion reste enregistrée sur cet appareil. Pour en ajouter une autre, choisissez « Se déconnecter » et connectez-vous avec l’autre compte ou serveur ; la première connexion est conservée. Sur l’écran d’accueil, touchez le logo en haut pour voir toutes les sessions et changer d’un seul geste. Sur un écran tactile, balayer le logo vers le bas passe directement à la suivante. Lors de la connexion, vous les retrouvez aussi sous « Sessions enregistrées ».</string>
   <string name="help_problems">Où signaler un problème ?</string>
   <string name="help_problems_answer">Dans À propos, vous pouvez ouvrir un ticket sur GitHub pour signaler des bugs ou demander des fonctions, ou contacter le développeur par e-mail.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Mise à jour disponible</string>
@@ -391,6 +406,11 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="settings_theme_description">Couleurs et luminosité de l’application</string>
   <string name="settings_theme_dynamic">Dynamique</string>
   <string name="settings_theme_static">Statique</string>
+  <string name="settings_style_tonal_spot">Ton sur ton</string>
+  <string name="settings_style_neutral">Neutre</string>
+  <string name="settings_style_vibrant">Vif</string>
+  <string name="settings_style_rainbow">Arc-en-ciel</string>
+  <string name="settings_style_monochrome">Monochrome</string>
   <string name="settings_theme_hue">Teinte</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Clair</string>
@@ -730,20 +750,39 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="product_save_hint">Enregistrez pour ajouter des codes-barres et des conversions d’unités</string>
   <string name="log_empty">Aucune erreur enregistrée</string>
   <string name="log_report_crash">Si l’application a planté ou si quelque chose n’a pas fonctionné, copiez le journal et envoyez-le avec vos commentaires pour que l’erreur puisse être corrigée.</string>
-  <string name="action_discard">Ignorer</string>
-  <string name="msg_choose_from_list">Choisissez une entrée de la liste</string>
-  <string name="msg_unsaved_changes">Modifications non enregistrées</string>
-  <string name="msg_unsaved_changes_description">Enregistrer vos modifications avant de quitter ou les ignorer ?</string>
-  <string name="settings_style_tonal_spot">Ton sur ton</string>
-  <string name="settings_style_neutral">Neutre</string>
-  <string name="settings_style_vibrant">Vif</string>
-  <string name="settings_style_rainbow">Arc-en-ciel</string>
-  <string name="settings_style_monochrome">Monochrome</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Aucune entrée pour l’instant</string>
   <string name="objects_empty_filtered">Aucune entrée ne correspond au filtre</string>
   <string name="objects_select_hint">Choisissez une entrée de la liste pour la modifier ici</string>
+  <string name="objects_action_offline">Cette action nécessite une connexion au serveur.</string>
+  <string name="objects_delete_failed">Erreur lors de la suppression</string>
+  <string name="objects_merge_failed">Erreur lors de la fusion</string>
+  <string name="objects_delete_product">Voulez-vous vraiment supprimer le produit « %1$s » ?</string>
+  <string name="objects_delete_product_hint">Cela supprime aussi tout le stock, le journal et toutes les autres références de ce produit ; pour simplement le masquer en les conservant, désactivez-le plutôt.</string>
+  <string name="objects_delete_location">Voulez-vous vraiment supprimer l’emplacement « %1$s » ?</string>
+  <string name="objects_delete_store">Voulez-vous vraiment supprimer le magasin « %1$s » ?</string>
+  <string name="objects_delete_quantity_unit">Voulez-vous vraiment supprimer l’unité « %1$s » ?</string>
+  <string name="objects_delete_product_group">Voulez-vous vraiment supprimer le groupe de produits « %1$s » ?</string>
+  <string name="objects_delete_chore">Voulez-vous vraiment supprimer la corvée « %1$s » ?</string>
+  <string name="objects_delete_battery">Voulez-vous vraiment supprimer la pile « %1$s » ?</string>
+  <string name="objects_delete_task_category">Voulez-vous vraiment supprimer la catégorie de tâche « %1$s » ?</string>
+  <string name="objects_delete_userfield">Voulez-vous vraiment supprimer l’attribut personnalisé « %1$s » ?</string>
+  <string name="objects_delete_user">Voulez-vous vraiment supprimer l’utilisateur « %1$s » ?</string>
+  <string name="objects_delete_userentity">Voulez-vous vraiment supprimer l’entité utilisateur « %1$s » ?</string>
+  <string name="merge_products_title">Fusionner les produits</string>
+  <string name="merge_product_keep">Produit à conserver</string>
+  <string name="merge_product_keep_hint">Ce produit est conservé après la fusion</string>
+  <string name="merge_product_remove">Produit à supprimer</string>
+  <string name="merge_product_remove_hint">Après la fusion, toutes les occurrences de ce produit sont remplacées par le produit conservé, puis il est supprimé</string>
+  <string name="merge_product_required">Un produit est requis</string>
+  <string name="merge_chores_title">Fusionner les corvées</string>
+  <string name="merge_chore_keep">Corvée à conserver</string>
+  <string name="merge_chore_keep_hint">Cette corvée est conservée après la fusion</string>
+  <string name="merge_chore_remove">Corvée à supprimer</string>
+  <string name="merge_chore_remove_hint">Après la fusion, toutes les occurrences de cette corvée sont remplacées par la corvée conservée, puis elle est supprimée</string>
+  <string name="merge_chore_required">Une corvée est requise</string>
+  <string name="merge_same">Doit être différent de %1$s</string>
   <string name="objects_column_description">Description</string>
   <string name="objects_column_product_count">Nombre de produits</string>
   <string name="objects_column_period_type">Type de période</string>
@@ -924,50 +963,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="userentity_show_in_sidebar">Afficher dans le menu latéral</string>
   <string name="userentity_icon">Classe CSS de l’icône</string>
   <string name="userentity_icon_hint">Par exemple fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Copier</string>
-  <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
-  <string name="drop_picture_here">Déposez pour définir la photo</string>
-  <string name="drop_manual_here">Déposez le PDF ici</string>
-  <string name="drop_file_here">Déposez le fichier ici</string>
-  <string name="drop_backup_here">Déposez la sauvegarde ici pour la restaurer</string>
-  <string name="drop_only_one">Un seul fichier peut être déposé ici</string>
-  <string name="drop_unreadable">Le fichier n’a pas pu être lu</string>
-  <string name="action_merge">Fusionner</string>
-  <string name="action_delete">Supprimer</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Sélectionner l’heure</string>
-  <string name="time_picker_dial">Passer au cadran</string>
-  <string name="time_picker_input">Passer à la saisie de texte</string>
-  <string name="objects_action_offline">Cette action nécessite une connexion au serveur.</string>
-  <string name="objects_delete_failed">Erreur lors de la suppression</string>
-  <string name="objects_merge_failed">Erreur lors de la fusion</string>
-  <string name="objects_delete_product">Voulez-vous vraiment supprimer le produit « %1$s » ?</string>
-  <string name="objects_delete_product_hint">Cela supprime aussi tout le stock, le journal et toutes les autres références de ce produit ; pour simplement le masquer en les conservant, désactivez-le plutôt.</string>
-  <string name="objects_delete_location">Voulez-vous vraiment supprimer l’emplacement « %1$s » ?</string>
-  <string name="objects_delete_store">Voulez-vous vraiment supprimer le magasin « %1$s » ?</string>
-  <string name="objects_delete_quantity_unit">Voulez-vous vraiment supprimer l’unité « %1$s » ?</string>
-  <string name="objects_delete_product_group">Voulez-vous vraiment supprimer le groupe de produits « %1$s » ?</string>
-  <string name="objects_delete_chore">Voulez-vous vraiment supprimer la corvée « %1$s » ?</string>
-  <string name="objects_delete_battery">Voulez-vous vraiment supprimer la pile « %1$s » ?</string>
-  <string name="objects_delete_task_category">Voulez-vous vraiment supprimer la catégorie de tâche « %1$s » ?</string>
-  <string name="objects_delete_userfield">Voulez-vous vraiment supprimer l’attribut personnalisé « %1$s » ?</string>
-  <string name="objects_delete_user">Voulez-vous vraiment supprimer l’utilisateur « %1$s » ?</string>
-  <string name="objects_delete_userentity">Voulez-vous vraiment supprimer l’entité utilisateur « %1$s » ?</string>
-  <string name="merge_products_title">Fusionner les produits</string>
-  <string name="merge_product_keep">Produit à conserver</string>
-  <string name="merge_product_keep_hint">Ce produit est conservé après la fusion</string>
-  <string name="merge_product_remove">Produit à supprimer</string>
-  <string name="merge_product_remove_hint">Après la fusion, toutes les occurrences de ce produit sont remplacées par le produit conservé, puis il est supprimé</string>
-  <string name="merge_product_required">Un produit est requis</string>
-  <string name="merge_chores_title">Fusionner les corvées</string>
-  <string name="merge_chore_keep">Corvée à conserver</string>
-  <string name="merge_chore_keep_hint">Cette corvée est conservée après la fusion</string>
-  <string name="merge_chore_remove">Corvée à supprimer</string>
-  <string name="merge_chore_remove_hint">Après la fusion, toutes les occurrences de cette corvée sont remplacées par la corvée conservée, puis elle est supprimée</string>
-  <string name="merge_chore_required">Une corvée est requise</string>
-  <string name="merge_same">Doit être différent de %1$s</string>
   <string name="barcode_barcode">Code-barres</string>
   <string name="barcode_create">Créer un code-barres</string>
   <string name="barcode_edit">Modifier le code-barres</string>
@@ -1069,6 +1064,16 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="transaction_stock_edit_old">Entrée de stock modifiée (anciennes valeurs)</string>
   <string name="transaction_transfer_from">Transfert depuis</string>
   <string name="transaction_transfer_to">Transfert vers</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d mois</item>
+    <item quantity="many">%1$d mois</item>
+    <item quantity="other">%1$d mois</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d an</item>
+    <item quantity="many">%1$d ans</item>
+    <item quantity="other">%1$d ans</item>
+  </plurals>
   <string name="settings_stock">Paramètres du stock</string>
   <string name="data_product_group">Groupe de produits</string>
   <string name="stock_settings_default_due_days">Jours avant péremption par défaut</string>
@@ -1092,16 +1097,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="stock_settings_auto_decimal_separator">Ajouter automatiquement le séparateur décimal aux prix</string>
   <string name="stock_settings_auto_decimal_separator_hint">Si activé, saisissez toujours la valeur avec ses décimales, le séparateur est ajouté automatiquement selon le nombre de décimales autorisées</string>
   <string name="data_number_range_invalid">Doit être un nombre valide entre %1$s et %2$s avec au maximum %3$s décimales</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d mois</item>
-    <item quantity="many">%1$d mois</item>
-    <item quantity="other">%1$d mois</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d an</item>
-    <item quantity="many">%1$d ans</item>
-    <item quantity="other">%1$d ans</item>
-  </plurals>
   <string name="settings_grocy">Paramètres de Grocy</string>
   <string name="settings_shopping_list">Paramètres de la liste de courses</string>
   <string name="settings_recipes">Paramètres des recettes</string>
@@ -1588,6 +1583,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
     <item quantity="many">%1$d tâches sont à faire %2$s.</item>
     <item quantity="other">%1$d tâches sont à faire %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Notification quotidienne</string>
   <string name="notifications_time">Heure</string>
   <string name="notifications_names_and">%1$s et %2$s</string>
@@ -1650,6 +1646,8 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
     <item quantity="many">%1$d entrées sont prévues aujourd’hui.</item>
     <item quantity="other">%1$d entrées sont prévues aujourd’hui.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Aperçu des piles</string>
   <string name="battery_tracking_title">Charge d’une pile</string>
   <string name="batteries_journal_title">Journal des piles</string>
@@ -1663,39 +1661,16 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="batteries_status_due_soon">Bientôt à charger</string>
   <string name="batteries_tracked">Cycle de charge de la pile %1$s enregistré le %2$s</string>
   <string name="batteries_undone">Cycle de charge annulé</string>
+  <string name="batteries_track_failed">Le cycle de charge n’a pas pu être enregistré</string>
+  <string name="batteries_detail_hint">Enregistrez un cycle de charge ou ouvrez le journal pour le voir ici</string>
   <string name="battery_field">Pile</string>
   <string name="battery_required">Vous devez sélectionner une pile</string>
   <string name="battery_charge_cycles_count">Nombre de cycles de charge</string>
   <string name="battery_undo">Annuler le cycle de charge</string>
-  <string name="grocycode_battery">Pile</string>
-  <string name="data_not_before_now">Ne peut être qu’antérieur à maintenant</string>
-  <string name="equipment_title">Équipement</string>
-  <string name="equipment_create">Créer un équipement</string>
-  <string name="equipment_edit">Modifier l’équipement</string>
-  <string name="equipment_form_title">Équipement</string>
-  <string name="equipment_form_title_new">Nouvel équipement</string>
-  <string name="equipment_notes">Notes</string>
-  <string name="equipment_manual">Manuel d’utilisation</string>
-  <string name="equipment_no_manual">L’équipement sélectionné n’a pas de manuel d’utilisation</string>
-  <string name="equipment_no_file">Aucun fichier sélectionné</string>
-  <string name="equipment_download">Télécharger le fichier</string>
-  <string name="equipment_open_with">Ouvrir avec</string>
-  <string name="equipment_open_failed">Aucune application ne peut ouvrir ce fichier</string>
-  <string name="equipment_fullscreen">Mettre en plein écran</string>
-  <string name="equipment_fullscreen_exit">Quitter le plein écran</string>
-  <string name="equipment_manual_none">Aucun fichier sélectionné</string>
-  <string name="equipment_manual_will_delete">Le fichier actuel sera supprimé à l’enregistrement</string>
-  <string name="objects_delete_equipment">Voulez-vous vraiment supprimer l’équipement « %1$s » ?</string>
-  <string name="batteries_track_failed">Le cycle de charge n’a pas pu être enregistré</string>
-  <string name="batteries_detail_hint">Enregistrez un cycle de charge ou ouvrez le journal pour le voir ici</string>
   <string name="battery_undo_failed">Le cycle de charge n’a pas pu être annulé</string>
   <string name="battery_code_unknown">Aucune pile trouvée pour ce code</string>
-  <string name="equipment_no_notes">L’équipement sélectionné n’a pas de notes</string>
-  <string name="equipment_no_preview">Ce fichier ne peut pas être affiché ici, mais vous pouvez le télécharger.</string>
-  <string name="equipment_save_failed">Le fichier n’a pas pu être enregistré</string>
-  <string name="equipment_choose_file">Choisir un fichier PDF</string>
-  <string name="equipment_detail_hint">Choisissez un équipement de la liste pour le voir ici</string>
-  <string name="pdf_page">Page %1$d sur %2$d</string>
+  <string name="grocycode_battery">Pile</string>
+  <string name="data_not_before_now">Ne peut être qu’antérieur à maintenant</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d pile aurait dû être chargée.</item>
     <item quantity="many">%1$d piles auraient dû être chargées.</item>
@@ -1711,6 +1686,31 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
     <item quantity="many">%1$d piles sont à charger %2$s.</item>
     <item quantity="other">%1$d piles sont à charger %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Équipement</string>
+  <string name="equipment_create">Créer un équipement</string>
+  <string name="equipment_edit">Modifier l’équipement</string>
+  <string name="equipment_form_title">Équipement</string>
+  <string name="equipment_form_title_new">Nouvel équipement</string>
+  <string name="equipment_notes">Notes</string>
+  <string name="equipment_manual">Manuel d’utilisation</string>
+  <string name="equipment_no_manual">L’équipement sélectionné n’a pas de manuel d’utilisation</string>
+  <string name="equipment_no_notes">L’équipement sélectionné n’a pas de notes</string>
+  <string name="equipment_no_file">Aucun fichier sélectionné</string>
+  <string name="equipment_no_preview">Ce fichier ne peut pas être affiché ici, mais vous pouvez le télécharger.</string>
+  <string name="equipment_download">Télécharger le fichier</string>
+  <string name="equipment_open_with">Ouvrir avec</string>
+  <string name="equipment_open_failed">Aucune application ne peut ouvrir ce fichier</string>
+  <string name="equipment_save_failed">Le fichier n’a pas pu être enregistré</string>
+  <string name="equipment_fullscreen">Mettre en plein écran</string>
+  <string name="equipment_fullscreen_exit">Quitter le plein écran</string>
+  <string name="equipment_choose_file">Choisir un fichier PDF</string>
+  <string name="equipment_manual_none">Aucun fichier sélectionné</string>
+  <string name="equipment_manual_will_delete">Le fichier actuel sera supprimé à l’enregistrement</string>
+  <string name="equipment_detail_hint">Choisissez un équipement de la liste pour le voir ici</string>
+  <string name="objects_delete_equipment">Voulez-vous vraiment supprimer l’équipement « %1$s » ?</string>
+  <string name="pdf_page">Page %1$d sur %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d équipement</item>
     <item quantity="many">%1$d équipements</item>
