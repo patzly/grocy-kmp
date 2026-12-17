@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Uppgiftslista</string>
   <string name="widget_tasks_description">Dina uppgifter att göra efter förfallodatum, försenade markerade</string>
   <string name="widget_error">Det gick inte att läsa in widgeten</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Månaden med det som förfaller varje dag</string>
   <string name="widget_schedule_label">Kalender, lista</string>
   <string name="widget_schedule_description">Det som förfaller från och med i dag</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Klippa gräsmattan</string>
   <string name="widget_sample_buy_seeds">Köpa frön</string>
   <string name="widget_sample_water_plants">Vattna växterna</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Bröd</string>
   <string name="widget_sample_eggs">Ägg</string>
   <string name="widget_sample_apples">Äpplen</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Importera recept</string>
 </resources>
