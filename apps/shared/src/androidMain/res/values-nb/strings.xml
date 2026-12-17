@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Oppgaveliste</string>
   <string name="widget_tasks_description">Oppgavene dine etter forfallsdato, forfalte uthevet</string>
   <string name="widget_error">Kunne ikke laste inn denne modulen</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Måneden med det som forfaller hver dag</string>
   <string name="widget_schedule_label">Kalender, liste</string>
   <string name="widget_schedule_description">Det som forfaller fra i dag</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Klippe plenen</string>
   <string name="widget_sample_buy_seeds">Kjøpe frø</string>
   <string name="widget_sample_water_plants">Vanne plantene</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Brød</string>
   <string name="widget_sample_eggs">Egg</string>
   <string name="widget_sample_apples">Epler</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Importer oppskrift</string>
 </resources>
