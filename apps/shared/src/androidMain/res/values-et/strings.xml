@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Ülesannete loend</string>
   <string name="widget_tasks_description">Sinu tegemata ülesanded tähtaja järgi, hilinenud esile tõstetud</string>
   <string name="widget_error">Seda vidinat ei õnnestunud laadida</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Kuu koos sellega, mis igal päeval tähtaega jõuab</string>
   <string name="widget_schedule_label">Kalendri loend</string>
   <string name="widget_schedule_description">Mis alates tänasest tähtaega jõuab</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Niida muru</string>
   <string name="widget_sample_buy_seeds">Osta seemneid</string>
   <string name="widget_sample_water_plants">Kasta taimi</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Leib</string>
   <string name="widget_sample_eggs">Munad</string>
   <string name="widget_sample_apples">Õunad</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Impordi retsept</string>
 </resources>
