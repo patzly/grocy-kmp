@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">关于</string>
   <string name="title_feedback">反馈</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">减少</string>
   <string name="action_increase">增加</string>
   <string name="action_cancel">取消</string>
+  <string name="action_discard">舍弃</string>
   <string name="action_close">关闭</string>
   <string name="action_update">更新</string>
   <string name="action_later">稍后</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">显示日志</string>
   <string name="action_reload">重新加载</string>
   <string name="action_copy_to_clipboard">复制到剪贴板</string>
+  <string name="action_copy">复制</string>
+  <string name="action_open_in_new_window">在新窗口中打开</string>
+  <string name="drop_picture_here">松开以设置图片</string>
+  <string name="drop_manual_here">将 PDF 拖放到此处</string>
+  <string name="drop_file_here">将文件拖放到此处</string>
+  <string name="drop_backup_here">将备份拖放到此处以恢复</string>
+  <string name="drop_only_one">此处只能拖放一个文件</string>
+  <string name="drop_unreadable">无法读取该文件</string>
+  <string name="action_merge">合并</string>
+  <string name="action_delete">删除</string>
+  <string name="action_ok">确定</string>
+  <string name="time_picker_title">选择时间</string>
+  <string name="time_picker_dial">切换到表盘输入</string>
+  <string name="time_picker_input">切换到文本输入</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">请从列表中选择一项</string>
+  <string name="msg_unsaved_changes">未保存的更改</string>
+  <string name="msg_unsaved_changes_description">离开前保存更改，还是舍弃更改？</string>
   <string name="msg_recommend">Grocy 在你自己的 Grocy 服务器上管理食品和家务：%1$s</string>
   <string name="msg_feedback">你有任何愿望、问题或遇到错误吗？请联系我，我很乐意帮忙！\n如果没有，我非常期待你在 Play Store 留下好评。</string>
   <string name="msg_unlock">支持开发</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">欢迎使用 Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">自有服务器</string>
   <string name="login_choice_demo_server">演示服务器</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">每次登录都会保存在此设备上。要添加另一个，请选择“退出登录”，然后用另一个账户或服务器登录；第一次的登录会保留。在开始屏幕上点按顶部的徽标，即可查看所有会话并一键切换。在触摸屏上，在徽标上向下滑动可直接切换到下一个。登录时也可以在“已保存的会话”中找到它们。</string>
   <string name="help_problems">在哪里报告问题？</string>
   <string name="help_problems_answer">在“关于”中，你可以在 GitHub 上新建 Issue 来报告错误或请求功能，也可以通过电子邮件联系开发者。</string>
-
 
   <!-- Updates -->
   <string name="update_available">有可用更新</string>
@@ -372,6 +387,11 @@
   <string name="settings_theme_description">应用的颜色和亮度</string>
   <string name="settings_theme_dynamic">动态</string>
   <string name="settings_theme_static">静态</string>
+  <string name="settings_style_tonal_spot">色调点缀</string>
+  <string name="settings_style_neutral">中性</string>
+  <string name="settings_style_vibrant">鲜艳</string>
+  <string name="settings_style_rainbow">彩虹</string>
+  <string name="settings_style_monochrome">单色</string>
   <string name="settings_theme_hue">色调</string>
   <string name="settings_theme_auto">自动</string>
   <string name="settings_theme_light">浅色</string>
@@ -689,19 +709,39 @@
   <string name="product_save_hint">保存后即可添加条码和数量单位转换</string>
   <string name="log_empty">未记录任何错误</string>
   <string name="log_report_crash">如果应用崩溃或出现问题，请复制日志并随反馈一起发送，以便修复错误。</string>
-  <string name="action_discard">舍弃</string>
-  <string name="msg_choose_from_list">请从列表中选择一项</string>
-  <string name="msg_unsaved_changes">未保存的更改</string>
-  <string name="msg_unsaved_changes_description">离开前保存更改，还是舍弃更改？</string>
-  <string name="settings_style_tonal_spot">色调点缀</string>
-  <string name="settings_style_neutral">中性</string>
-  <string name="settings_style_vibrant">鲜艳</string>
-  <string name="settings_style_rainbow">彩虹</string>
-  <string name="settings_style_monochrome">单色</string>
+
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">暂无条目</string>
   <string name="objects_empty_filtered">没有符合筛选条件的条目</string>
   <string name="objects_select_hint">从列表中选择一个条目以在此编辑</string>
+  <string name="objects_action_offline">此操作需要连接到服务器。</string>
+  <string name="objects_delete_failed">删除时发生错误</string>
+  <string name="objects_merge_failed">合并时发生错误</string>
+  <string name="objects_delete_product">要删除产品“%1$s”吗？</string>
+  <string name="objects_delete_product_hint">这会删除此产品的全部库存、日志及其他所有引用。如果想保留数据，请改为禁用该产品。</string>
+  <string name="objects_delete_location">要删除位置“%1$s”吗？</string>
+  <string name="objects_delete_store">要删除商店“%1$s”吗？</string>
+  <string name="objects_delete_quantity_unit">要删除数量单位“%1$s”吗？</string>
+  <string name="objects_delete_product_group">要删除产品组“%1$s”吗？</string>
+  <string name="objects_delete_chore">要删除家务“%1$s”吗？</string>
+  <string name="objects_delete_battery">要删除电池“%1$s”吗？</string>
+  <string name="objects_delete_task_category">要删除任务分类“%1$s”吗？</string>
+  <string name="objects_delete_userfield">要删除自定义字段“%1$s”吗？</string>
+  <string name="objects_delete_user">要删除用户“%1$s”吗？</string>
+  <string name="objects_delete_userentity">要删除自定义项目“%1$s”吗？</string>
+  <string name="merge_products_title">合并产品</string>
+  <string name="merge_product_keep">要保留的产品</string>
+  <string name="merge_product_keep_hint">合并后，此产品将保留</string>
+  <string name="merge_product_remove">要删除的产品</string>
+  <string name="merge_product_remove_hint">合并后，此产品将被保留产品取代（即此产品不再存在）</string>
+  <string name="merge_product_required">请选择产品</string>
+  <string name="merge_chores_title">合并家务</string>
+  <string name="merge_chore_keep">要保留的家务</string>
+  <string name="merge_chore_keep_hint">合并后，此家务将保留</string>
+  <string name="merge_chore_remove">要删除的家务</string>
+  <string name="merge_chore_remove_hint">合并后，此家务将被保留的家务取代（即此家务不再存在）</string>
+  <string name="merge_chore_required">请选择家务</string>
+  <string name="merge_same">这不能等于 %1$s</string>
   <string name="objects_column_description">描述</string>
   <string name="objects_column_product_count">产品数量</string>
   <string name="objects_column_period_type">周期类型</string>
@@ -860,50 +900,6 @@
   <string name="userentity_show_in_sidebar">显示在侧边栏菜单中</string>
   <string name="userentity_icon">图标CSS类</string>
   <string name="userentity_icon_hint">例如 fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">复制</string>
-  <string name="action_open_in_new_window">在新窗口中打开</string>
-  <string name="drop_picture_here">松开以设置图片</string>
-  <string name="drop_manual_here">将 PDF 拖放到此处</string>
-  <string name="drop_file_here">将文件拖放到此处</string>
-  <string name="drop_backup_here">将备份拖放到此处以恢复</string>
-  <string name="drop_only_one">此处只能拖放一个文件</string>
-  <string name="drop_unreadable">无法读取该文件</string>
-  <string name="action_merge">合并</string>
-  <string name="action_delete">删除</string>
-  <string name="action_ok">确定</string>
-  <string name="time_picker_title">选择时间</string>
-  <string name="time_picker_dial">切换到表盘输入</string>
-  <string name="time_picker_input">切换到文本输入</string>
-  <string name="objects_action_offline">此操作需要连接到服务器。</string>
-  <string name="objects_delete_failed">删除时发生错误</string>
-  <string name="objects_merge_failed">合并时发生错误</string>
-  <string name="objects_delete_product">要删除产品“%1$s”吗？</string>
-  <string name="objects_delete_product_hint">这会删除此产品的全部库存、日志及其他所有引用。如果想保留数据，请改为禁用该产品。</string>
-  <string name="objects_delete_location">要删除位置“%1$s”吗？</string>
-  <string name="objects_delete_store">要删除商店“%1$s”吗？</string>
-  <string name="objects_delete_quantity_unit">要删除数量单位“%1$s”吗？</string>
-  <string name="objects_delete_product_group">要删除产品组“%1$s”吗？</string>
-  <string name="objects_delete_chore">要删除家务“%1$s”吗？</string>
-  <string name="objects_delete_battery">要删除电池“%1$s”吗？</string>
-  <string name="objects_delete_task_category">要删除任务分类“%1$s”吗？</string>
-  <string name="objects_delete_userfield">要删除自定义字段“%1$s”吗？</string>
-  <string name="objects_delete_user">要删除用户“%1$s”吗？</string>
-  <string name="objects_delete_userentity">要删除自定义项目“%1$s”吗？</string>
-  <string name="merge_products_title">合并产品</string>
-  <string name="merge_product_keep">要保留的产品</string>
-  <string name="merge_product_keep_hint">合并后，此产品将保留</string>
-  <string name="merge_product_remove">要删除的产品</string>
-  <string name="merge_product_remove_hint">合并后，此产品将被保留产品取代（即此产品不再存在）</string>
-  <string name="merge_product_required">请选择产品</string>
-  <string name="merge_chores_title">合并家务</string>
-  <string name="merge_chore_keep">要保留的家务</string>
-  <string name="merge_chore_keep_hint">合并后，此家务将保留</string>
-  <string name="merge_chore_remove">要删除的家务</string>
-  <string name="merge_chore_remove_hint">合并后，此家务将被保留的家务取代（即此家务不再存在）</string>
-  <string name="merge_chore_required">请选择家务</string>
-  <string name="merge_same">这不能等于 %1$s</string>
   <string name="barcode_barcode">条码</string>
   <string name="barcode_create">新建条码</string>
   <string name="barcode_edit">编辑条码</string>
@@ -1005,6 +1001,12 @@
   <string name="transaction_stock_edit_old">库存条目已编辑（旧值）</string>
   <string name="transaction_transfer_from">转移自</string>
   <string name="transaction_transfer_to">转移到</string>
+  <plurals name="journal_months">
+    <item quantity="other">%1$d 个月</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="other">%1$d 年</item>
+  </plurals>
   <string name="settings_stock">库存设置</string>
   <string name="data_product_group">产品组</string>
   <string name="stock_settings_default_due_days">默认到期天数</string>
@@ -1028,12 +1030,6 @@
   <string name="stock_settings_auto_decimal_separator">输入价格时自动添加小数点</string>
   <string name="stock_settings_auto_decimal_separator_hint">启用后，你必须始终输入包含小数位在内的数值，小数点将根据设定的小数位数自动添加</string>
   <string name="data_number_range_invalid">此数值不能小于%1$s或大于%2$s，并且最多%3$s位小数位</string>
-  <plurals name="journal_months">
-    <item quantity="other">%1$d 个月</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="other">%1$d 年</item>
-  </plurals>
   <string name="settings_grocy">Grocy 设置</string>
   <string name="settings_shopping_list">购物清单设置</string>
   <string name="settings_recipes">菜谱设置</string>
@@ -1478,6 +1474,7 @@
   <plurals name="start_tasks_due_soon">
     <item quantity="other">%1$d 个任务将在%2$s到期。</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">每日通知</string>
   <string name="notifications_time">时间</string>
   <string name="notifications_names_and">%1$s和%2$s</string>
@@ -1536,6 +1533,8 @@
   <plurals name="notifications_meal_plan_today">
     <item quantity="other">今天计划了 %1$d 个条目。</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">电池总览</string>
   <string name="battery_tracking_title">记录充电周期</string>
   <string name="batteries_journal_title">电池日志</string>
@@ -1549,39 +1548,16 @@
   <string name="batteries_status_due_soon">即将到期</string>
   <string name="batteries_tracked">已记录电池 %1$s 于 %2$s 的充电周期</string>
   <string name="batteries_undone">充电周期已撤销</string>
+  <string name="batteries_track_failed">无法记录充电周期</string>
+  <string name="batteries_detail_hint">记录充电周期或打开日志后会显示在这里</string>
   <string name="battery_field">电池</string>
   <string name="battery_required">请选择一个电池</string>
   <string name="battery_charge_cycles_count">充电周期次数</string>
   <string name="battery_undo">撤销充电周期</string>
-  <string name="grocycode_battery">电池</string>
-  <string name="data_not_before_now">只能在现在之前</string>
-  <string name="equipment_title">设备</string>
-  <string name="equipment_create">新建设备</string>
-  <string name="equipment_edit">编辑设备</string>
-  <string name="equipment_form_title">设备</string>
-  <string name="equipment_form_title_new">新建设备</string>
-  <string name="equipment_notes">备注</string>
-  <string name="equipment_manual">使用手册</string>
-  <string name="equipment_no_manual">所选设备无使用说明书</string>
-  <string name="equipment_no_file">未选择文件</string>
-  <string name="equipment_download">下载文件</string>
-  <string name="equipment_open_with">打开方式</string>
-  <string name="equipment_open_failed">没有可以打开此文件的应用</string>
-  <string name="equipment_fullscreen">全屏</string>
-  <string name="equipment_fullscreen_exit">退出全屏</string>
-  <string name="equipment_manual_none">未选择文件</string>
-  <string name="equipment_manual_will_delete">当前文件将在保存时被删除</string>
-  <string name="objects_delete_equipment">要删除设备“%1$s”吗？</string>
-  <string name="batteries_track_failed">无法记录充电周期</string>
-  <string name="batteries_detail_hint">记录充电周期或打开日志后会显示在这里</string>
   <string name="battery_undo_failed">无法撤销充电周期</string>
   <string name="battery_code_unknown">未找到此代码对应的电池</string>
-  <string name="equipment_no_notes">所选设备没有备注</string>
-  <string name="equipment_no_preview">此文件无法在此显示,但可以下载。</string>
-  <string name="equipment_save_failed">无法保存文件</string>
-  <string name="equipment_choose_file">选择 PDF 文件</string>
-  <string name="equipment_detail_hint">从列表中选择设备后会显示在这里</string>
-  <string name="pdf_page">第 %1$d 页,共 %2$d 页</string>
+  <string name="grocycode_battery">电池</string>
+  <string name="data_not_before_now">只能在现在之前</string>
   <plurals name="start_batteries_overdue">
     <item quantity="other">%1$d 个电池已逾期未充电。</item>
   </plurals>
@@ -1591,6 +1567,31 @@
   <plurals name="start_batteries_due_soon">
     <item quantity="other">%1$d 个电池将在%2$s需要充电。</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">设备</string>
+  <string name="equipment_create">新建设备</string>
+  <string name="equipment_edit">编辑设备</string>
+  <string name="equipment_form_title">设备</string>
+  <string name="equipment_form_title_new">新建设备</string>
+  <string name="equipment_notes">备注</string>
+  <string name="equipment_manual">使用手册</string>
+  <string name="equipment_no_manual">所选设备无使用说明书</string>
+  <string name="equipment_no_notes">所选设备没有备注</string>
+  <string name="equipment_no_file">未选择文件</string>
+  <string name="equipment_no_preview">此文件无法在此显示,但可以下载。</string>
+  <string name="equipment_download">下载文件</string>
+  <string name="equipment_open_with">打开方式</string>
+  <string name="equipment_open_failed">没有可以打开此文件的应用</string>
+  <string name="equipment_save_failed">无法保存文件</string>
+  <string name="equipment_fullscreen">全屏</string>
+  <string name="equipment_fullscreen_exit">退出全屏</string>
+  <string name="equipment_choose_file">选择 PDF 文件</string>
+  <string name="equipment_manual_none">未选择文件</string>
+  <string name="equipment_manual_will_delete">当前文件将在保存时被删除</string>
+  <string name="equipment_detail_hint">从列表中选择设备后会显示在这里</string>
+  <string name="objects_delete_equipment">要删除设备“%1$s”吗？</string>
+  <string name="pdf_page">第 %1$d 页,共 %2$d 页</string>
   <plurals name="equipment_count">
     <item quantity="other">%1$d 台设备</item>
   </plurals>
