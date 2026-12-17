@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Zoznam úloh</string>
   <string name="widget_tasks_description">Úlohy na vybavenie podľa termínu, oneskorené zvýraznené</string>
   <string name="widget_error">Tento widget sa nepodarilo načítať</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Mesiac s tým, čo je kedy splatné</string>
   <string name="widget_schedule_label">Zoznam kalendára</string>
   <string name="widget_schedule_description">Čo je splatné od dnes</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Pokosiť trávnik</string>
   <string name="widget_sample_buy_seeds">Kúpiť semienka</string>
   <string name="widget_sample_water_plants">Poliať rastliny</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Chlieb</string>
   <string name="widget_sample_eggs">Vajcia</string>
   <string name="widget_sample_apples">Jablká</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Importovať recept</string>
 </resources>
