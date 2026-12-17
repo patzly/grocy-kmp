@@ -30,12 +30,12 @@ cat "$log"
 url="$(grep -Eo 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' "$log" | head -n 1)"
 [ -n "$url" ] || { echo "no deployment URL in wrangler's output" >&2; exit 1; }
 
-# A new deployment can take a moment to answer everywhere
+# A new deployment can take a moment to answer everywhere, the DNS of a new project minutes
 for page in / /de/; do
     i=0
     until curl -fs "$url$page" | grep -q '<h1>'; do
         i=$((i + 1))
-        [ "$i" -lt 30 ] || { echo "$url$page does not answer" >&2; exit 1; }
+        [ "$i" -lt 150 ] || { echo "$url$page does not answer" >&2; exit 1; }
         sleep 2
     done
 done
