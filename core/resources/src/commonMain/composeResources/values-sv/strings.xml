@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Om</string>
   <string name="title_feedback">Feedback</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Minska</string>
   <string name="action_increase">Öka</string>
   <string name="action_cancel">Avbryt</string>
+  <string name="action_discard">Släng</string>
   <string name="action_close">Stäng</string>
   <string name="action_update">Uppdatera</string>
   <string name="action_later">Senare</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Visa logg</string>
   <string name="action_reload">Ladda om</string>
   <string name="action_copy_to_clipboard">Kopiera</string>
+  <string name="action_copy">Kopiera</string>
+  <string name="action_open_in_new_window">Öppna i nytt fönster</string>
+  <string name="drop_picture_here">Släpp för att ange bilden</string>
+  <string name="drop_manual_here">Släpp PDF-filen här</string>
+  <string name="drop_file_here">Släpp filen här</string>
+  <string name="drop_backup_here">Släpp säkerhetskopian här för att återställa den</string>
+  <string name="drop_only_one">Bara en fil kan släppas här</string>
+  <string name="drop_unreadable">Det gick inte att läsa filen</string>
+  <string name="action_merge">Sammanfoga</string>
+  <string name="action_delete">Radera</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Välj tid</string>
+  <string name="time_picker_dial">Byt till urtavla</string>
+  <string name="time_picker_input">Byt till textinmatning</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Välj en post i listan</string>
+  <string name="msg_unsaved_changes">Osparade ändringar</string>
+  <string name="msg_unsaved_changes_description">Vill du spara ändringarna innan du lämnar, eller ignorera dem?</string>
   <string name="msg_recommend">Grocy håller koll på matvaror och hushåll på din egen Grocy-server: %1$s</string>
   <string name="msg_feedback">Har du önskemål eller frågor, eller har du hittat ett fel? Kontakta mig så hjälper jag gärna till!\nAnnars blir jag väldigt glad för ett fint omdöme i Play Store.</string>
   <string name="msg_unlock">Stöd utvecklingen</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Välkommen till Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Egen server</string>
   <string name="login_choice_demo_server">Demoserver</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Varje inloggning sparas på den här enheten. För att lägga till en till väljer du ”Logga ut” och loggar in med det andra kontot eller den andra servern; den första inloggningen finns kvar. På startskärmen trycker du på logotypen högst upp för att se alla sessioner och byta med ett tryck. På en pekskärm går ett svep nedåt på logotypen direkt till nästa. När du loggar in hittar du dem också under ”Sparade sessioner”.</string>
   <string name="help_problems">Var kan jag rapportera ett problem?</string>
   <string name="help_problems_answer">Under Om kan du skapa ett nytt ärende på GitHub för att rapportera fel eller önska funktioner, eller kontakta utvecklaren via e-post.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Uppdatering tillgänglig</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Appens färger och ljusstyrka</string>
   <string name="settings_theme_dynamic">Dynamiskt</string>
   <string name="settings_theme_static">Statiskt</string>
+  <string name="settings_style_tonal_spot">Tonal</string>
+  <string name="settings_style_neutral">Neutral</string>
+  <string name="settings_style_vibrant">Livfull</string>
+  <string name="settings_style_rainbow">Regnbåge</string>
+  <string name="settings_style_monochrome">Monokrom</string>
   <string name="settings_theme_hue">Nyans</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Ljust</string>
@@ -709,19 +729,39 @@
   <string name="product_save_hint">Spara för att lägga till streckkoder och omvandlingar mellan mängdenheter</string>
   <string name="log_empty">Inga fel loggade</string>
   <string name="log_report_crash">Om appen kraschade eller något gick fel kan du kopiera loggen och skicka den med din feedback, så att felet kan åtgärdas.</string>
-  <string name="action_discard">Släng</string>
-  <string name="msg_choose_from_list">Välj en post i listan</string>
-  <string name="msg_unsaved_changes">Osparade ändringar</string>
-  <string name="msg_unsaved_changes_description">Vill du spara ändringarna innan du lämnar, eller ignorera dem?</string>
-  <string name="settings_style_tonal_spot">Tonal</string>
-  <string name="settings_style_neutral">Neutral</string>
-  <string name="settings_style_vibrant">Livfull</string>
-  <string name="settings_style_rainbow">Regnbåge</string>
-  <string name="settings_style_monochrome">Monokrom</string>
+
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Inga poster ännu</string>
   <string name="objects_empty_filtered">Inga poster matchar filtret</string>
   <string name="objects_select_hint">Välj en post i listan för att redigera den här</string>
+  <string name="objects_action_offline">Det här kräver en anslutning till servern.</string>
+  <string name="objects_delete_failed">Fel vid radering</string>
+  <string name="objects_merge_failed">Fel vid sammanslagning</string>
+  <string name="objects_delete_product">Vill du verkligen radera produkten ”%1$s”?</string>
+  <string name="objects_delete_product_hint">Detta tar även bort hela lagersaldot, loggen och alla andra referenser till produkten. Överväg att inaktivera den i stället om du vill behålla detta och bara dölja produkten.</string>
+  <string name="objects_delete_location">Vill du verkligen radera platsen ”%1$s”?</string>
+  <string name="objects_delete_store">Vill du verkligen radera affären ”%1$s”?</string>
+  <string name="objects_delete_quantity_unit">Vill du verkligen radera mängdenheten ”%1$s”?</string>
+  <string name="objects_delete_product_group">Vill du verkligen radera produktgruppen ”%1$s”?</string>
+  <string name="objects_delete_chore">Vill du verkligen radera sysslan ”%1$s”?</string>
+  <string name="objects_delete_battery">Vill du verkligen radera batteri ”%1$s”?</string>
+  <string name="objects_delete_task_category">Vill du verkligen radera uppgiftskategorin ”%1$s”?</string>
+  <string name="objects_delete_userfield">Vill du verkligen radera användarfältet ”%1$s”?</string>
+  <string name="objects_delete_user">Vill du verkligen radera användaren ”%1$s”?</string>
+  <string name="objects_delete_userentity">Vill du verkligen radera användarposten ”%1$s”?</string>
+  <string name="merge_products_title">Sammanfoga produkter</string>
+  <string name="merge_product_keep">Produkt att behålla</string>
+  <string name="merge_product_keep_hint">Den här produkten behålls efter sammanslagningen</string>
+  <string name="merge_product_remove">Produkt att ta bort</string>
+  <string name="merge_product_remove_hint">Efter sammanslagningen ersätts alla förekomster av den här produkten med produkten som behålls (det innebär att den här produkten inte längre finns)</string>
+  <string name="merge_product_required">En produkt krävs</string>
+  <string name="merge_chores_title">Sammanfoga sysslor</string>
+  <string name="merge_chore_keep">Syssla att behålla</string>
+  <string name="merge_chore_keep_hint">Den här sysslan behålls efter sammanslagningen</string>
+  <string name="merge_chore_remove">Syssla att ta bort</string>
+  <string name="merge_chore_remove_hint">Efter sammanslagningen ersätts alla förekomster av den här sysslan med sysslan som behålls (det innebär att den här sysslan inte längre finns)</string>
+  <string name="merge_chore_required">En syssla krävs</string>
+  <string name="merge_same">Detta kan inte vara lika med %1$s</string>
   <string name="objects_column_description">Beskrivning</string>
   <string name="objects_column_product_count">Produktantal</string>
   <string name="objects_column_period_type">Periodtyp</string>
@@ -891,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Visa i sidofältet</string>
   <string name="userentity_icon">CSS-klass för ikon</string>
   <string name="userentity_icon_hint">Till exempel fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Kopiera</string>
-  <string name="action_open_in_new_window">Öppna i nytt fönster</string>
-  <string name="drop_picture_here">Släpp för att ange bilden</string>
-  <string name="drop_manual_here">Släpp PDF-filen här</string>
-  <string name="drop_file_here">Släpp filen här</string>
-  <string name="drop_backup_here">Släpp säkerhetskopian här för att återställa den</string>
-  <string name="drop_only_one">Bara en fil kan släppas här</string>
-  <string name="drop_unreadable">Det gick inte att läsa filen</string>
-  <string name="action_merge">Sammanfoga</string>
-  <string name="action_delete">Radera</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Välj tid</string>
-  <string name="time_picker_dial">Byt till urtavla</string>
-  <string name="time_picker_input">Byt till textinmatning</string>
-  <string name="objects_action_offline">Det här kräver en anslutning till servern.</string>
-  <string name="objects_delete_failed">Fel vid radering</string>
-  <string name="objects_merge_failed">Fel vid sammanslagning</string>
-  <string name="objects_delete_product">Vill du verkligen radera produkten ”%1$s”?</string>
-  <string name="objects_delete_product_hint">Detta tar även bort hela lagersaldot, loggen och alla andra referenser till produkten. Överväg att inaktivera den i stället om du vill behålla detta och bara dölja produkten.</string>
-  <string name="objects_delete_location">Vill du verkligen radera platsen ”%1$s”?</string>
-  <string name="objects_delete_store">Vill du verkligen radera affären ”%1$s”?</string>
-  <string name="objects_delete_quantity_unit">Vill du verkligen radera mängdenheten ”%1$s”?</string>
-  <string name="objects_delete_product_group">Vill du verkligen radera produktgruppen ”%1$s”?</string>
-  <string name="objects_delete_chore">Vill du verkligen radera sysslan ”%1$s”?</string>
-  <string name="objects_delete_battery">Vill du verkligen radera batteri ”%1$s”?</string>
-  <string name="objects_delete_task_category">Vill du verkligen radera uppgiftskategorin ”%1$s”?</string>
-  <string name="objects_delete_userfield">Vill du verkligen radera användarfältet ”%1$s”?</string>
-  <string name="objects_delete_user">Vill du verkligen radera användaren ”%1$s”?</string>
-  <string name="objects_delete_userentity">Vill du verkligen radera användarposten ”%1$s”?</string>
-  <string name="merge_products_title">Sammanfoga produkter</string>
-  <string name="merge_product_keep">Produkt att behålla</string>
-  <string name="merge_product_keep_hint">Den här produkten behålls efter sammanslagningen</string>
-  <string name="merge_product_remove">Produkt att ta bort</string>
-  <string name="merge_product_remove_hint">Efter sammanslagningen ersätts alla förekomster av den här produkten med produkten som behålls (det innebär att den här produkten inte längre finns)</string>
-  <string name="merge_product_required">En produkt krävs</string>
-  <string name="merge_chores_title">Sammanfoga sysslor</string>
-  <string name="merge_chore_keep">Syssla att behålla</string>
-  <string name="merge_chore_keep_hint">Den här sysslan behålls efter sammanslagningen</string>
-  <string name="merge_chore_remove">Syssla att ta bort</string>
-  <string name="merge_chore_remove_hint">Efter sammanslagningen ersätts alla förekomster av den här sysslan med sysslan som behålls (det innebär att den här sysslan inte längre finns)</string>
-  <string name="merge_chore_required">En syssla krävs</string>
-  <string name="merge_same">Detta kan inte vara lika med %1$s</string>
   <string name="barcode_barcode">Streckkod</string>
   <string name="barcode_create">Skapa streckkod</string>
   <string name="barcode_edit">Redigera streckkod</string>
@@ -1036,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Lagerpost ändrad (gamla värden)</string>
   <string name="transaction_transfer_from">Överföring från</string>
   <string name="transaction_transfer_to">Överföring till</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d månad</item>
+    <item quantity="other">%1$d månader</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d år</item>
+    <item quantity="other">%1$d år</item>
+  </plurals>
   <string name="settings_stock">Lagerinställningar</string>
   <string name="data_product_group">Produktgrupp</string>
   <string name="stock_settings_default_due_days">Standarddagar till förfallodatum</string>
@@ -1059,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Lägg till decimaltecken automatiskt vid inmatning av priser</string>
   <string name="stock_settings_auto_decimal_separator_hint">När det är på måste du alltid ange värdet inklusive decimaler. Decimaltecknet läggs till automatiskt utifrån antalet tillåtna decimaler</string>
   <string name="data_number_range_invalid">Detta får inte vara mindre än %1$s eller större än %2$s och måste vara ett giltigt tal med högst %3$s decimaler</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d månad</item>
-    <item quantity="other">%1$d månader</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d år</item>
-    <item quantity="other">%1$d år</item>
-  </plurals>
   <string name="settings_grocy">Grocy-inställningar</string>
   <string name="settings_shopping_list">Inställningar för inköpslistan</string>
   <string name="settings_recipes">Receptinställningar</string>
@@ -1532,6 +1528,7 @@
     <item quantity="one">%1$d uppgift ska utföras %2$s.</item>
     <item quantity="other">%1$d uppgifter ska utföras %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Daglig avisering</string>
   <string name="notifications_time">Tid</string>
   <string name="notifications_names_and">%1$s och %2$s</string>
@@ -1592,6 +1589,8 @@
     <item quantity="one">%1$d post är planerad för idag.</item>
     <item quantity="other">%1$d poster är planerade för idag.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Översikt över batterier</string>
   <string name="battery_tracking_title">Registrera laddningscykler</string>
   <string name="batteries_journal_title">Batterilogg</string>
@@ -1605,39 +1604,16 @@
   <string name="batteries_status_due_soon">Förfaller snart</string>
   <string name="batteries_tracked">Registrerade laddningscykeln för batteriet %1$s den %2$s</string>
   <string name="batteries_undone">Laddningscykeln har ångrats</string>
+  <string name="batteries_track_failed">Laddningscykeln kunde inte registreras</string>
+  <string name="batteries_detail_hint">Registrera en laddningscykel eller öppna journalen för att se den här</string>
   <string name="battery_field">Batteri</string>
   <string name="battery_required">Du måste välja ett batteri</string>
   <string name="battery_charge_cycles_count">Antal laddcykler</string>
   <string name="battery_undo">Ångra laddningscykel</string>
-  <string name="grocycode_battery">Batteri</string>
-  <string name="data_not_before_now">Detta kan bara vara tidigare än nu</string>
-  <string name="equipment_title">Utrustning</string>
-  <string name="equipment_create">Skapa utrustning</string>
-  <string name="equipment_edit">Redigera utrustning</string>
-  <string name="equipment_form_title">Utrustning</string>
-  <string name="equipment_form_title_new">Ny utrustning</string>
-  <string name="equipment_notes">Anteckningar</string>
-  <string name="equipment_manual">Bruksanvisning</string>
-  <string name="equipment_no_manual">Den valda utrustningen har ingen bruksanvisning</string>
-  <string name="equipment_no_file">Ingen fil vald</string>
-  <string name="equipment_download">Ladda ner fil</string>
-  <string name="equipment_open_with">Öppna med</string>
-  <string name="equipment_open_failed">Ingen app kan öppna den här filen</string>
-  <string name="equipment_fullscreen">Expandera till helskärm</string>
-  <string name="equipment_fullscreen_exit">Avsluta helskärm</string>
-  <string name="equipment_manual_none">Ingen fil vald</string>
-  <string name="equipment_manual_will_delete">Den aktuella filen raderas när du sparar</string>
-  <string name="objects_delete_equipment">Vill du verkligen radera utrustningen ”%1$s”?</string>
-  <string name="batteries_track_failed">Laddningscykeln kunde inte registreras</string>
-  <string name="batteries_detail_hint">Registrera en laddningscykel eller öppna journalen för att se den här</string>
   <string name="battery_undo_failed">Laddningscykeln kunde inte ångras</string>
   <string name="battery_code_unknown">Inget batteri hittades för den här koden</string>
-  <string name="equipment_no_notes">Den valda utrustningen har inga anteckningar</string>
-  <string name="equipment_no_preview">Den här filen kan inte visas här, men du kan ladda ner den.</string>
-  <string name="equipment_save_failed">Filen kunde inte sparas</string>
-  <string name="equipment_choose_file">Välj en PDF-fil</string>
-  <string name="equipment_detail_hint">Välj utrustning i listan för att se den här</string>
-  <string name="pdf_page">Sida %1$d av %2$d</string>
+  <string name="grocycode_battery">Batteri</string>
+  <string name="data_not_before_now">Detta kan bara vara tidigare än nu</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d batteri borde redan ha laddats.</item>
     <item quantity="other">%1$d batterier borde redan ha laddats.</item>
@@ -1650,6 +1626,31 @@
     <item quantity="one">%1$d batteri behöver laddas %2$s.</item>
     <item quantity="other">%1$d batterier behöver laddas %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Utrustning</string>
+  <string name="equipment_create">Skapa utrustning</string>
+  <string name="equipment_edit">Redigera utrustning</string>
+  <string name="equipment_form_title">Utrustning</string>
+  <string name="equipment_form_title_new">Ny utrustning</string>
+  <string name="equipment_notes">Anteckningar</string>
+  <string name="equipment_manual">Bruksanvisning</string>
+  <string name="equipment_no_manual">Den valda utrustningen har ingen bruksanvisning</string>
+  <string name="equipment_no_notes">Den valda utrustningen har inga anteckningar</string>
+  <string name="equipment_no_file">Ingen fil vald</string>
+  <string name="equipment_no_preview">Den här filen kan inte visas här, men du kan ladda ner den.</string>
+  <string name="equipment_download">Ladda ner fil</string>
+  <string name="equipment_open_with">Öppna med</string>
+  <string name="equipment_open_failed">Ingen app kan öppna den här filen</string>
+  <string name="equipment_save_failed">Filen kunde inte sparas</string>
+  <string name="equipment_fullscreen">Expandera till helskärm</string>
+  <string name="equipment_fullscreen_exit">Avsluta helskärm</string>
+  <string name="equipment_choose_file">Välj en PDF-fil</string>
+  <string name="equipment_manual_none">Ingen fil vald</string>
+  <string name="equipment_manual_will_delete">Den aktuella filen raderas när du sparar</string>
+  <string name="equipment_detail_hint">Välj utrustning i listan för att se den här</string>
+  <string name="objects_delete_equipment">Vill du verkligen radera utrustningen ”%1$s”?</string>
+  <string name="pdf_page">Sida %1$d av %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d utrustning</item>
     <item quantity="other">%1$d utrustningar</item>
