@@ -18,8 +18,10 @@ then on the repository only changes English:
 
 - New or changed strings are written in `values/strings.xml` (and the Android resources of
   `apps/shared` and `apps/wear`) only. Transifex picks them up as source strings.
-- Every other language is edited only in Transifex, by translators and reviewers; its files are
-  pulled back into the repository as they come, never edited here by hand. A fix to a
+- Every other language is edited only in Transifex
+  (https://app.transifex.com/patzly/grocy-kmp/), by volunteer translators and reviewers; its
+  files come back as pull requests of Transifex once a language is translated to more than 80 %,
+  never edited here by hand. A fix to a
   translation goes to Transifex, or it is overwritten by the next pull.
 - `transifex.yml` in the repository root lists the three sources (`core:resources`, the Android
   resources of `apps/shared` and `apps/wear`) and maps Transifex's codes to the resource

@@ -119,8 +119,8 @@ A server behind an authentication proxy works too: the login takes extra headers
 
 If you run into a bug or miss a feature, please [open an issue](https://github.com/patzly/grocy-kmp/issues) in this repository.
 
-Like the grocy project, Grocy KMP can be translated, too. The main language is English, but I also maintain the German translation because it's my mother tongue.
-You can help translate this project at [Transifex](https://app.transifex.com/patzly/grocy-kmp), if your language is incomplete, contains typos or is not available yet.
+Like the grocy project, Grocy KMP can be translated, too. The source language is English, every other language is translated on [Transifex](https://app.transifex.com/patzly/grocy-kmp). The first version of each translation was made with AI; since the project is on Transifex, new translations and improvements come only from the volunteer translators there. I maintain the German translation myself because it's my mother tongue.
+Languages that are translated to more than 80 % are pushed into this repository automatically. You can help translate this project at [Transifex](https://app.transifex.com/patzly/grocy-kmp) if your language is incomplete, contains typos or is not available yet.
 
 Thanks for your contributions!
 
