@@ -6,8 +6,8 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   reports on failure.
 - `nightly.yml` (daily 02:00 UTC, skipped without new commits): signed nightly APKs for FOSS and
   Play, web app deployed to `grocy-nightly.patrickzedler.com` (build id = commit SHA, see
-  `docs/architecture/updates.md`), a reproducibility check that
-  builds the unsigned FOSS release twice and compares bytes, then replaces the `nightly` GitHub release.
+  `docs/architecture/updates.md`), a reproducibility check that builds the unsigned FOSS release
+  twice and compares bytes, then replaces the `nightly` GitHub release.
 - `release.yml` (tag `v*`, must equal `v` + `grocy.versionName`): job `web` builds the web app
   (build id = tag commit, no version suffix); job `release` runs `allTests`, then signed FOSS APK,
   `Grocy-web-<tag>.zip` (without source maps) and SHA256SUMS on the GitHub release, Play and Wear
@@ -23,8 +23,8 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   deploys the Worker `privacy/worker` with the route `grocy.patrickzedler.com/privacy*`, which
   passes those paths on to `grocy-privacy.pages.dev` while the web app's project keeps the rest of
   the host; `sw.js` leaves them alone. The token needs Workers: Admin (Editor cannot create the
-  worker) and, for the zone `patrickzedler.com`, Workers Routes: Edit. The job runs the worker's tests
-  (`node --test privacy/worker/worker.test.mjs`) first. About opens the policy
+  worker) and, for the zone `patrickzedler.com`, Workers Routes: Edit. The job runs the worker's
+  tests (`node --test privacy/worker/worker.test.mjs`) first. About opens the policy
   (`privacyPolicyUrl`, German for German). `PrivacyPolicyPagesTest` keeps both languages'
   sections and anchors the same and every link of the site under `/privacy/`.
 - Web hosting: Cloudflare Pages, projects `grocy-web` (release) and `grocy-web-nightly`, each with
@@ -43,10 +43,10 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   the content-hashed `<20 hex>.wasm/.js` (a year, immutable), the manifest's type, `nosniff`,
   `no-referrer`, `frame-ancestors 'none'`; no CSP beyond that, the app connects to any Grocy
   server. `apps/web/.dockerignore` sends only the two inputs. URLs use a hash
-  (`docs/architecture/web-navigation.md`), so no fallback to `index.html` is needed. `apps/web/docker/check.sh`
-  (in `nightly.yml` and `release.yml`; locally `ENGINE=podman`) builds and runs the image after the
-  distribution and checks it with `apps/web/deploy/check-site.sh`: page, Wasm type, caching,
-  gzip, manifest type, missing source maps.
+  (`docs/architecture/web-navigation.md`), so no fallback to `index.html` is needed.
+  `apps/web/docker/check.sh` (in `nightly.yml` and `release.yml`; locally `ENGINE=podman`) builds
+  and runs the image after the distribution and checks it with `apps/web/deploy/check-site.sh`:
+  page, Wasm type, caching, gzip, manifest type, missing source maps.
 - Signing reads `RELEASE_*` / `NIGHTLY_*` env vars (`KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
   `KEY_ALIAS`, `KEY_PASSWORD`); without them builds are unsigned, never debug-signed.
 - F-Droid and IzzyOnDroid read the store texts from `fastlane/metadata/android/<locale>/`
