@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Teave</string>
   <string name="title_feedback">Tagasiside</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Vähenda</string>
   <string name="action_increase">Suurenda</string>
   <string name="action_cancel">Tühista</string>
+  <string name="action_discard">Loobu</string>
   <string name="action_close">Sulge</string>
   <string name="action_update">Uuenda</string>
   <string name="action_later">Hiljem</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Näita logi</string>
   <string name="action_reload">Laadi uuesti</string>
   <string name="action_copy_to_clipboard">Kopeeri</string>
+  <string name="action_copy">Kopeeri</string>
+  <string name="action_open_in_new_window">Ava uues aknas</string>
+  <string name="drop_picture_here">Pildi määramiseks lohista siia</string>
+  <string name="drop_manual_here">Lohista PDF siia</string>
+  <string name="drop_file_here">Lohista fail siia</string>
+  <string name="drop_backup_here">Taastamiseks lohista varukoopia siia</string>
+  <string name="drop_only_one">Siia saab lohistada ainult ühe faili</string>
+  <string name="drop_unreadable">Faili ei õnnestunud lugeda</string>
+  <string name="action_merge">Ühenda</string>
+  <string name="action_delete">Kustuta</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Vali kellaaeg</string>
+  <string name="time_picker_dial">Lülitu kellaga sisestusele</string>
+  <string name="time_picker_input">Lülitu tekstiga sisestusele</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Vali loendist kirje</string>
+  <string name="msg_unsaved_changes">Salvestamata muudatused</string>
+  <string name="msg_unsaved_changes_description">Kas salvestada muudatused enne lahkumist või neist loobuda?</string>
   <string name="msg_recommend">Grocy peab arvet toidukaupade ja majapidamise üle sinu enda Grocy serveris: %1$s</string>
   <string name="msg_feedback">Kas sul on soove või küsimusi või leidsid vea? Võta minuga ühendust, aitan hea meelega!\nMuidu rõõmustaksin väga toreda arvustuse üle Play Store’is.</string>
   <string name="msg_unlock">Toeta arendust</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Tere tulemast Grocysse</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Oma server</string>
   <string name="login_choice_demo_server">Demoserver</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Iga sisselogimine jääb selles seadmes salvestatuks. Uue lisamiseks vali „Logi välja“ ja logi sisse teise konto või serveriga, esimene sisselogimine säilib. Avakuval puuduta üleval logo, et näha kõiki seansse ja vahetada ühe puudutusega. Puuteekraanil viib logol alla pühkimine otse järgmisele. Sisselogimisel leiad need ka alt „Salvestatud seansid“.</string>
   <string name="help_problems">Kus saan probleemist teatada?</string>
   <string name="help_problems_answer">Jaotises Teave saad GitHubis avada uue probleemi, et teatada vigadest või soovida funktsioone, või võtta arendajaga e-posti teel ühendust.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Uuendus on saadaval</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Rakenduse värvid ja heledus</string>
   <string name="settings_theme_dynamic">Dünaamiline</string>
   <string name="settings_theme_static">Staatiline</string>
+  <string name="settings_style_tonal_spot">Toonitud</string>
+  <string name="settings_style_neutral">Neutraalne</string>
+  <string name="settings_style_vibrant">Erk</string>
+  <string name="settings_style_rainbow">Vikerkaar</string>
+  <string name="settings_style_monochrome">Ühevärviline</string>
   <string name="settings_theme_hue">Värvitoon</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Hele</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Salvesta, et lisada vöötkoode ja koguseühiku teisendusi</string>
   <string name="log_empty">Vigu pole logitud</string>
   <string name="log_report_crash">Kui rakendus jooksis kokku või midagi läks valesti, kopeeri logi ja saada see koos tagasisidega, et viga saaks parandada.</string>
-  <string name="action_discard">Loobu</string>
-  <string name="msg_choose_from_list">Vali loendist kirje</string>
-  <string name="msg_unsaved_changes">Salvestamata muudatused</string>
-  <string name="msg_unsaved_changes_description">Kas salvestada muudatused enne lahkumist või neist loobuda?</string>
-  <string name="settings_style_tonal_spot">Toonitud</string>
-  <string name="settings_style_neutral">Neutraalne</string>
-  <string name="settings_style_vibrant">Erk</string>
-  <string name="settings_style_rainbow">Vikerkaar</string>
-  <string name="settings_style_monochrome">Ühevärviline</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Kirjeid veel pole</string>
   <string name="objects_empty_filtered">Filtrile ei vasta ükski kirje</string>
   <string name="objects_select_hint">Vali loendist kirje, et seda siin muuta</string>
+  <string name="objects_action_offline">Selleks on vaja ühendust serveriga.</string>
+  <string name="objects_delete_failed">Kustutamise viga</string>
+  <string name="objects_merge_failed">Ühendamise viga</string>
+  <string name="objects_delete_product">Kustutada toode „%1$s“?</string>
+  <string name="objects_delete_product_hint">See eemaldab ka toote laoseisu, päeviku ja kõik muud viited. Kui tahad need alles jätta ja toote ainult peita, keela toode hoopis.</string>
+  <string name="objects_delete_location">Kustutada asukoht „%1$s“?</string>
+  <string name="objects_delete_store">Kustutada pood „%1$s“?</string>
+  <string name="objects_delete_quantity_unit">Kustutada koguseühik „%1$s“?</string>
+  <string name="objects_delete_product_group">Kustutada tootegrupp „%1$s“?</string>
+  <string name="objects_delete_chore">Kustutada majapidamistöö „%1$s“?</string>
+  <string name="objects_delete_battery">Kustutada patarei „%1$s“?</string>
+  <string name="objects_delete_task_category">Kustutada ülesannete kategooria „%1$s“?</string>
+  <string name="objects_delete_userfield">Kustutada kasutajaväli „%1$s“?</string>
+  <string name="objects_delete_user">Kustutada kasutaja „%1$s“?</string>
+  <string name="objects_delete_userentity">Kustutada kasutajaolem „%1$s“?</string>
+  <string name="merge_products_title">Ühenda tooted</string>
+  <string name="merge_product_keep">Alles jääv toode</string>
+  <string name="merge_product_keep_hint">See toode jääb pärast ühendamist alles</string>
+  <string name="merge_product_remove">Eemaldatav toode</string>
+  <string name="merge_product_remove_hint">Pärast ühendamist asendatakse see toode kõikjal allesjääva tootega (see toode kustutatakse)</string>
+  <string name="merge_product_required">Toode on nõutud</string>
+  <string name="merge_chores_title">Ühenda majapidamistööd</string>
+  <string name="merge_chore_keep">Alles jääv majapidamistöö</string>
+  <string name="merge_chore_keep_hint">Peale ühendamist jääb see majapidamistöö alles</string>
+  <string name="merge_chore_remove">Eemaldatav majapidamistöö</string>
+  <string name="merge_chore_remove_hint">Pärast ühendamist asendatakse see majapidamistöö kõikjal allesjäävaga (see kustutatakse)</string>
+  <string name="merge_chore_required">Majapidamistöö on nõutud</string>
+  <string name="merge_same">See ei saa olla sama mis %1$s</string>
   <string name="objects_column_description">Kirjeldus</string>
   <string name="objects_column_product_count">Tooteid</string>
   <string name="objects_column_period_type">Perioodi tüüp</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Näita külgriba menüüs</string>
   <string name="userentity_icon">Ikooni CSS klass</string>
   <string name="userentity_icon_hint">Näiteks fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Kopeeri</string>
-  <string name="action_open_in_new_window">Ava uues aknas</string>
-  <string name="drop_picture_here">Pildi määramiseks lohista siia</string>
-  <string name="drop_manual_here">Lohista PDF siia</string>
-  <string name="drop_file_here">Lohista fail siia</string>
-  <string name="drop_backup_here">Taastamiseks lohista varukoopia siia</string>
-  <string name="drop_only_one">Siia saab lohistada ainult ühe faili</string>
-  <string name="drop_unreadable">Faili ei õnnestunud lugeda</string>
-  <string name="action_merge">Ühenda</string>
-  <string name="action_delete">Kustuta</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Vali kellaaeg</string>
-  <string name="time_picker_dial">Lülitu kellaga sisestusele</string>
-  <string name="time_picker_input">Lülitu tekstiga sisestusele</string>
-  <string name="objects_action_offline">Selleks on vaja ühendust serveriga.</string>
-  <string name="objects_delete_failed">Kustutamise viga</string>
-  <string name="objects_merge_failed">Ühendamise viga</string>
-  <string name="objects_delete_product">Kustutada toode „%1$s“?</string>
-  <string name="objects_delete_product_hint">See eemaldab ka toote laoseisu, päeviku ja kõik muud viited. Kui tahad need alles jätta ja toote ainult peita, keela toode hoopis.</string>
-  <string name="objects_delete_location">Kustutada asukoht „%1$s“?</string>
-  <string name="objects_delete_store">Kustutada pood „%1$s“?</string>
-  <string name="objects_delete_quantity_unit">Kustutada koguseühik „%1$s“?</string>
-  <string name="objects_delete_product_group">Kustutada tootegrupp „%1$s“?</string>
-  <string name="objects_delete_chore">Kustutada majapidamistöö „%1$s“?</string>
-  <string name="objects_delete_battery">Kustutada patarei „%1$s“?</string>
-  <string name="objects_delete_task_category">Kustutada ülesannete kategooria „%1$s“?</string>
-  <string name="objects_delete_userfield">Kustutada kasutajaväli „%1$s“?</string>
-  <string name="objects_delete_user">Kustutada kasutaja „%1$s“?</string>
-  <string name="objects_delete_userentity">Kustutada kasutajaolem „%1$s“?</string>
-  <string name="merge_products_title">Ühenda tooted</string>
-  <string name="merge_product_keep">Alles jääv toode</string>
-  <string name="merge_product_keep_hint">See toode jääb pärast ühendamist alles</string>
-  <string name="merge_product_remove">Eemaldatav toode</string>
-  <string name="merge_product_remove_hint">Pärast ühendamist asendatakse see toode kõikjal allesjääva tootega (see toode kustutatakse)</string>
-  <string name="merge_product_required">Toode on nõutud</string>
-  <string name="merge_chores_title">Ühenda majapidamistööd</string>
-  <string name="merge_chore_keep">Alles jääv majapidamistöö</string>
-  <string name="merge_chore_keep_hint">Peale ühendamist jääb see majapidamistöö alles</string>
-  <string name="merge_chore_remove">Eemaldatav majapidamistöö</string>
-  <string name="merge_chore_remove_hint">Pärast ühendamist asendatakse see majapidamistöö kõikjal allesjäävaga (see kustutatakse)</string>
-  <string name="merge_chore_required">Majapidamistöö on nõutud</string>
-  <string name="merge_same">See ei saa olla sama mis %1$s</string>
   <string name="barcode_barcode">Vöötkood</string>
   <string name="barcode_create">Loo vöötkood</string>
   <string name="barcode_edit">Muuda vöötkoodi</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Laokirjet muudeti (vanad väärtused)</string>
   <string name="transaction_transfer_from">Üleviimine kohast</string>
   <string name="transaction_transfer_to">Üleviimine kohta</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d kuu</item>
+    <item quantity="other">%1$d kuud</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d aasta</item>
+    <item quantity="other">%1$d aastat</item>
+  </plurals>
   <string name="settings_stock">Varude seaded</string>
   <string name="data_product_group">Tootegrupp</string>
   <string name="stock_settings_default_due_days">Vaikimisi päevi tähtajani</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Lisa hindadele koma automaatselt</string>
   <string name="stock_settings_auto_decimal_separator_hint">Kui see on sees, sisestad väärtuse alati koos komakohtadega ja koma lisatakse lubatud komakohtade arvu järgi</string>
   <string name="data_number_range_invalid">%1$s kuni %2$s, kuni %3$s komakohaga</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d kuu</item>
-    <item quantity="other">%1$d kuud</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d aasta</item>
-    <item quantity="other">%1$d aastat</item>
-  </plurals>
   <string name="settings_grocy">Grocy seaded</string>
   <string name="settings_shopping_list">Ostunimekirja seaded</string>
   <string name="settings_recipes">Retseptide seaded</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d ülesanne tuleb teha %2$s.</item>
     <item quantity="other">%1$d ülesannet tuleb teha %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Igapäevane teavitus</string>
   <string name="notifications_time">Kellaaeg</string>
   <string name="notifications_names_and">%1$s ja %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">Tänaseks on planeeritud %1$d kirje.</item>
     <item quantity="other">Tänaseks on planeeritud %1$d kirjet.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Patareide ülevaade</string>
   <string name="battery_tracking_title">Laadimistsükli registreerimine</string>
   <string name="batteries_journal_title">Patareide päevik</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Varsti</string>
   <string name="batteries_tracked">Patarei %1$s laadimistsükkel registreeritud: %2$s</string>
   <string name="batteries_undone">Laadimistsükkel tagasi võetud</string>
+  <string name="batteries_track_failed">Laadimistsüklit ei õnnestunud registreerida</string>
+  <string name="batteries_detail_hint">Registreeri laadimistsükkel või ava päevik, et seda siin näha</string>
   <string name="battery_field">Patarei</string>
   <string name="battery_required">Vali patarei</string>
   <string name="battery_charge_cycles_count">Laadimistsüklite arv</string>
   <string name="battery_undo">Laadimistsükli tagasivõtmine</string>
-  <string name="grocycode_battery">Patarei</string>
-  <string name="data_not_before_now">See peab olema minevikus</string>
-  <string name="equipment_title">Seadmed</string>
-  <string name="equipment_create">Loo seade</string>
-  <string name="equipment_edit">Muuda seadet</string>
-  <string name="equipment_form_title">Seade</string>
-  <string name="equipment_form_title_new">Uus seade</string>
-  <string name="equipment_notes">Märkmed</string>
-  <string name="equipment_manual">Juhend</string>
-  <string name="equipment_no_manual">Valitud seadmel pole juhendit</string>
-  <string name="equipment_no_file">Faili pole valitud</string>
-  <string name="equipment_download">Laadi fail alla</string>
-  <string name="equipment_open_with">Ava rakendusega</string>
-  <string name="equipment_open_failed">Ükski rakendus ei saa seda faili avada</string>
-  <string name="equipment_fullscreen">Täisekraanile</string>
-  <string name="equipment_fullscreen_exit">Välju täisekraanist</string>
-  <string name="equipment_manual_none">Faili pole valitud</string>
-  <string name="equipment_manual_will_delete">Praegune fail kustutatakse salvestamisel</string>
-  <string name="objects_delete_equipment">Kustutada seade „%1$s“?</string>
-  <string name="batteries_track_failed">Laadimistsüklit ei õnnestunud registreerida</string>
-  <string name="batteries_detail_hint">Registreeri laadimistsükkel või ava päevik, et seda siin näha</string>
   <string name="battery_undo_failed">Laadimistsüklit ei õnnestunud tagasi võtta</string>
   <string name="battery_code_unknown">Selle koodiga patareid ei leitud</string>
-  <string name="equipment_no_notes">Valitud seadmel pole märkmeid</string>
-  <string name="equipment_no_preview">Seda faili ei saa siin näidata, kuid saad selle alla laadida.</string>
-  <string name="equipment_save_failed">Faili ei õnnestunud salvestada</string>
-  <string name="equipment_choose_file">Vali PDF-fail</string>
-  <string name="equipment_detail_hint">Vali loendist seade, et seda siin näha</string>
-  <string name="pdf_page">Lehekülg %1$d/%2$d</string>
+  <string name="grocycode_battery">Patarei</string>
+  <string name="data_not_before_now">See peab olema minevikus</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d patarei laadimine on üle aja.</item>
     <item quantity="other">%1$d patarei laadimine on üle aja.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d patarei tuleb laadida %2$s.</item>
     <item quantity="other">%1$d patareid tuleb laadida %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Seadmed</string>
+  <string name="equipment_create">Loo seade</string>
+  <string name="equipment_edit">Muuda seadet</string>
+  <string name="equipment_form_title">Seade</string>
+  <string name="equipment_form_title_new">Uus seade</string>
+  <string name="equipment_notes">Märkmed</string>
+  <string name="equipment_manual">Juhend</string>
+  <string name="equipment_no_manual">Valitud seadmel pole juhendit</string>
+  <string name="equipment_no_notes">Valitud seadmel pole märkmeid</string>
+  <string name="equipment_no_file">Faili pole valitud</string>
+  <string name="equipment_no_preview">Seda faili ei saa siin näidata, kuid saad selle alla laadida.</string>
+  <string name="equipment_download">Laadi fail alla</string>
+  <string name="equipment_open_with">Ava rakendusega</string>
+  <string name="equipment_open_failed">Ükski rakendus ei saa seda faili avada</string>
+  <string name="equipment_save_failed">Faili ei õnnestunud salvestada</string>
+  <string name="equipment_fullscreen">Täisekraanile</string>
+  <string name="equipment_fullscreen_exit">Välju täisekraanist</string>
+  <string name="equipment_choose_file">Vali PDF-fail</string>
+  <string name="equipment_manual_none">Faili pole valitud</string>
+  <string name="equipment_manual_will_delete">Praegune fail kustutatakse salvestamisel</string>
+  <string name="equipment_detail_hint">Vali loendist seade, et seda siin näha</string>
+  <string name="objects_delete_equipment">Kustutada seade „%1$s“?</string>
+  <string name="pdf_page">Lehekülg %1$d/%2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d seade</item>
     <item quantity="other">%1$d seadet</item>
