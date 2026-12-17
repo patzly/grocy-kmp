@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Om</string>
   <string name="title_feedback">Tilbakemelding</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Reduser</string>
   <string name="action_increase">Øk</string>
   <string name="action_cancel">Avbryt</string>
+  <string name="action_discard">Forkast</string>
   <string name="action_close">Lukk</string>
   <string name="action_update">Oppdater</string>
   <string name="action_later">Senere</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Vis logg</string>
   <string name="action_reload">Last inn på nytt</string>
   <string name="action_copy_to_clipboard">Kopier</string>
+  <string name="action_copy">Kopier</string>
+  <string name="action_open_in_new_window">Åpne i nytt vindu</string>
+  <string name="drop_picture_here">Slipp for å angi bildet</string>
+  <string name="drop_manual_here">Slipp PDF-en her</string>
+  <string name="drop_file_here">Slipp filen her</string>
+  <string name="drop_backup_here">Slipp sikkerhetskopien her for å gjenopprette den</string>
+  <string name="drop_only_one">Bare én fil kan slippes her</string>
+  <string name="drop_unreadable">Kunne ikke lese filen</string>
+  <string name="action_merge">Slå sammen</string>
+  <string name="action_delete">Slett</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Velg klokkeslett</string>
+  <string name="time_picker_dial">Bytt til klokkeinndata</string>
+  <string name="time_picker_input">Bytt til tekstinndata</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Velg en oppføring fra listen</string>
+  <string name="msg_unsaved_changes">Ulagrede endringer</string>
+  <string name="msg_unsaved_changes_description">Vil du lagre endringene før du går, eller forkaste dem?</string>
   <string name="msg_recommend">Grocy holder oversikt over dagligvarer og husholdning på din egen Grocy-server: %1$s</string>
   <string name="msg_feedback">Har du ønsker eller spørsmål, eller har du funnet en feil? Kontakt meg, så hjelper jeg gjerne!\nEllers blir jeg veldig glad for en fin vurdering i Play Store.</string>
   <string name="msg_unlock">Støtt utviklingen</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Velkommen til Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Egen server</string>
   <string name="login_choice_demo_server">Demoserver</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Hver innlogging blir lagret på denne enheten. For å legge til en til, velg «Logg ut» og logg inn med den andre kontoen eller serveren; den første innloggingen beholdes. På startskjermen trykker du på logoen øverst for å se alle øktene og bytte med ett trykk. På en berøringsskjerm går en sveip nedover på logoen rett til den neste. Når du logger inn, finner du dem også under «Lagrede økter».</string>
   <string name="help_problems">Hvor kan jeg melde fra om et problem?</string>
   <string name="help_problems_answer">Under Om kan du opprette en ny sak på GitHub for å melde feil eller ønske funksjoner, eller kontakte utvikleren på e-post.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Oppdatering tilgjengelig</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Farger og lysstyrke i appen</string>
   <string name="settings_theme_dynamic">Dynamisk</string>
   <string name="settings_theme_static">Statisk</string>
+  <string name="settings_style_tonal_spot">Tonal</string>
+  <string name="settings_style_neutral">Nøytral</string>
+  <string name="settings_style_vibrant">Livlig</string>
+  <string name="settings_style_rainbow">Regnbue</string>
+  <string name="settings_style_monochrome">Monokrom</string>
   <string name="settings_theme_hue">Fargetone</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Lyst</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Lagre for å legge til strekkoder og enhetskonverteringer</string>
   <string name="log_empty">Ingen feil logget</string>
   <string name="log_report_crash">Hvis appen krasjet eller noe gikk galt, kan du kopiere loggen og sende den med tilbakemeldingen din, slik at feilen kan rettes.</string>
-  <string name="action_discard">Forkast</string>
-  <string name="msg_choose_from_list">Velg en oppføring fra listen</string>
-  <string name="msg_unsaved_changes">Ulagrede endringer</string>
-  <string name="msg_unsaved_changes_description">Vil du lagre endringene før du går, eller forkaste dem?</string>
-  <string name="settings_style_tonal_spot">Tonal</string>
-  <string name="settings_style_neutral">Nøytral</string>
-  <string name="settings_style_vibrant">Livlig</string>
-  <string name="settings_style_rainbow">Regnbue</string>
-  <string name="settings_style_monochrome">Monokrom</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Ingen oppføringer ennå</string>
   <string name="objects_empty_filtered">Ingen oppføringer samsvarer med filteret</string>
   <string name="objects_select_hint">Velg en oppføring i listen for å redigere den her</string>
+  <string name="objects_action_offline">Dette krever tilkobling til serveren.</string>
+  <string name="objects_delete_failed">Feil ved sletting</string>
+  <string name="objects_merge_failed">Feil ved sammenslåing</string>
+  <string name="objects_delete_product">Vil du virkelig slette produktet «%1$s»?</string>
+  <string name="objects_delete_product_hint">Dette fjerner også beholdningen, loggen og alle andre referanser til produktet. Vil du beholde dem og bare skjule produktet, kan du deaktivere det i stedet.</string>
+  <string name="objects_delete_location">Vil du virkelig slette lokasjonen «%1$s»?</string>
+  <string name="objects_delete_store">Vil du virkelig slette butikken «%1$s»?</string>
+  <string name="objects_delete_quantity_unit">Vil du virkelig slette enheten «%1$s»?</string>
+  <string name="objects_delete_product_group">Vil du virkelig slette produktgruppen «%1$s»?</string>
+  <string name="objects_delete_chore">Vil du virkelig slette gjøremålet «%1$s»?</string>
+  <string name="objects_delete_battery">Vil du virkelig slette batteriet «%1$s»?</string>
+  <string name="objects_delete_task_category">Vil du virkelig slette oppgavekategorien «%1$s»?</string>
+  <string name="objects_delete_userfield">Vil du virkelig slette brukerfeltet «%1$s»?</string>
+  <string name="objects_delete_user">Vil du virkelig slette brukeren «%1$s»?</string>
+  <string name="objects_delete_userentity">Vil du virkelig slette brukerentiteten «%1$s»?</string>
+  <string name="merge_products_title">Slå sammen produkter</string>
+  <string name="merge_product_keep">Produkt som skal beholdes</string>
+  <string name="merge_product_keep_hint">Dette produktet beholdes etter sammenslåingen</string>
+  <string name="merge_product_remove">Produkt som skal fjernes</string>
+  <string name="merge_product_remove_hint">Etter sammenslåingen erstattes alle forekomster av dette produktet med produktet som beholdes (dette produktet finnes da ikke lenger)</string>
+  <string name="merge_product_required">Et produkt kreves</string>
+  <string name="merge_chores_title">Slå sammen gjøremål</string>
+  <string name="merge_chore_keep">Gjøremål som beholdes</string>
+  <string name="merge_chore_keep_hint">Dette gjøremålet beholdes etter sammenslåingen</string>
+  <string name="merge_chore_remove">Gjøremål som fjernes</string>
+  <string name="merge_chore_remove_hint">Etter sammenslåingen erstattes alle forekomster av dette gjøremålet med gjøremålet som beholdes (dette gjøremålet finnes da ikke lenger)</string>
+  <string name="merge_chore_required">Et gjøremål kreves</string>
+  <string name="merge_same">Dette kan ikke være det samme som %1$s</string>
   <string name="objects_column_description">Beskrivelse</string>
   <string name="objects_column_product_count">Antall produkter</string>
   <string name="objects_column_period_type">Gjentakelse</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Vis i sidemenyen</string>
   <string name="userentity_icon">CSS-klasse for ikon</string>
   <string name="userentity_icon_hint">For eksempel fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Kopier</string>
-  <string name="action_open_in_new_window">Åpne i nytt vindu</string>
-  <string name="drop_picture_here">Slipp for å angi bildet</string>
-  <string name="drop_manual_here">Slipp PDF-en her</string>
-  <string name="drop_file_here">Slipp filen her</string>
-  <string name="drop_backup_here">Slipp sikkerhetskopien her for å gjenopprette den</string>
-  <string name="drop_only_one">Bare én fil kan slippes her</string>
-  <string name="drop_unreadable">Kunne ikke lese filen</string>
-  <string name="action_merge">Slå sammen</string>
-  <string name="action_delete">Slett</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Velg klokkeslett</string>
-  <string name="time_picker_dial">Bytt til klokkeinndata</string>
-  <string name="time_picker_input">Bytt til tekstinndata</string>
-  <string name="objects_action_offline">Dette krever tilkobling til serveren.</string>
-  <string name="objects_delete_failed">Feil ved sletting</string>
-  <string name="objects_merge_failed">Feil ved sammenslåing</string>
-  <string name="objects_delete_product">Vil du virkelig slette produktet «%1$s»?</string>
-  <string name="objects_delete_product_hint">Dette fjerner også beholdningen, loggen og alle andre referanser til produktet. Vil du beholde dem og bare skjule produktet, kan du deaktivere det i stedet.</string>
-  <string name="objects_delete_location">Vil du virkelig slette lokasjonen «%1$s»?</string>
-  <string name="objects_delete_store">Vil du virkelig slette butikken «%1$s»?</string>
-  <string name="objects_delete_quantity_unit">Vil du virkelig slette enheten «%1$s»?</string>
-  <string name="objects_delete_product_group">Vil du virkelig slette produktgruppen «%1$s»?</string>
-  <string name="objects_delete_chore">Vil du virkelig slette gjøremålet «%1$s»?</string>
-  <string name="objects_delete_battery">Vil du virkelig slette batteriet «%1$s»?</string>
-  <string name="objects_delete_task_category">Vil du virkelig slette oppgavekategorien «%1$s»?</string>
-  <string name="objects_delete_userfield">Vil du virkelig slette brukerfeltet «%1$s»?</string>
-  <string name="objects_delete_user">Vil du virkelig slette brukeren «%1$s»?</string>
-  <string name="objects_delete_userentity">Vil du virkelig slette brukerentiteten «%1$s»?</string>
-  <string name="merge_products_title">Slå sammen produkter</string>
-  <string name="merge_product_keep">Produkt som skal beholdes</string>
-  <string name="merge_product_keep_hint">Dette produktet beholdes etter sammenslåingen</string>
-  <string name="merge_product_remove">Produkt som skal fjernes</string>
-  <string name="merge_product_remove_hint">Etter sammenslåingen erstattes alle forekomster av dette produktet med produktet som beholdes (dette produktet finnes da ikke lenger)</string>
-  <string name="merge_product_required">Et produkt kreves</string>
-  <string name="merge_chores_title">Slå sammen gjøremål</string>
-  <string name="merge_chore_keep">Gjøremål som beholdes</string>
-  <string name="merge_chore_keep_hint">Dette gjøremålet beholdes etter sammenslåingen</string>
-  <string name="merge_chore_remove">Gjøremål som fjernes</string>
-  <string name="merge_chore_remove_hint">Etter sammenslåingen erstattes alle forekomster av dette gjøremålet med gjøremålet som beholdes (dette gjøremålet finnes da ikke lenger)</string>
-  <string name="merge_chore_required">Et gjøremål kreves</string>
-  <string name="merge_same">Dette kan ikke være det samme som %1$s</string>
   <string name="barcode_barcode">Strekkode</string>
   <string name="barcode_create">Opprett strekkode</string>
   <string name="barcode_edit">Rediger strekkode</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Beholdningsoppføring endret (gamle verdier)</string>
   <string name="transaction_transfer_from">Overført fra</string>
   <string name="transaction_transfer_to">Overført til</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d måned</item>
+    <item quantity="other">%1$d måneder</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d år</item>
+    <item quantity="other">%1$d år</item>
+  </plurals>
   <string name="settings_stock">Beholdningsinnstillinger</string>
   <string name="data_product_group">Produktgruppe</string>
   <string name="stock_settings_default_due_days">Standard forfallsdager</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Sett inn desimaltegn automatisk i priser</string>
   <string name="stock_settings_auto_decimal_separator_hint">Når dette er på, skriver du alltid verdien med desimaler, og desimaltegnet settes inn automatisk ut fra antall tillatte desimaler</string>
   <string name="data_number_range_invalid">Må være et tall fra %1$s til %2$s med maks %3$s desimaler</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d måned</item>
-    <item quantity="other">%1$d måneder</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d år</item>
-    <item quantity="other">%1$d år</item>
-  </plurals>
   <string name="settings_grocy">Grocy-innstillinger</string>
   <string name="settings_shopping_list">Handlelisteinnstillinger</string>
   <string name="settings_recipes">Oppskriftsinnstillinger</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d oppgave forfaller %2$s.</item>
     <item quantity="other">%1$d oppgaver forfaller %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Daglig varsel</string>
   <string name="notifications_time">Klokkeslett</string>
   <string name="notifications_names_and">%1$s og %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">%1$d oppføring er planlagt i dag.</item>
     <item quantity="other">%1$d oppføringer er planlagt i dag.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Batterioversikt</string>
   <string name="battery_tracking_title">Registrer ladesyklus</string>
   <string name="batteries_journal_title">Batterilogg</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Forfaller snart</string>
   <string name="batteries_tracked">Registrerte ladesyklus for batteriet %1$s %2$s</string>
   <string name="batteries_undone">Ladesyklusen er angret</string>
+  <string name="batteries_track_failed">Ladesyklusen kunne ikke registreres</string>
+  <string name="batteries_detail_hint">Registrer en ladesyklus eller åpne loggen for å se den her</string>
   <string name="battery_field">Batteri</string>
   <string name="battery_required">Du må velge et batteri</string>
   <string name="battery_charge_cycles_count">Antall ladesykluser</string>
   <string name="battery_undo">Angre ladesyklus</string>
-  <string name="grocycode_battery">Batteri</string>
-  <string name="data_not_before_now">Dette kan bare være før nå</string>
-  <string name="equipment_title">Utstyr</string>
-  <string name="equipment_create">Opprett utstyr</string>
-  <string name="equipment_edit">Rediger utstyr</string>
-  <string name="equipment_form_title">Utstyr</string>
-  <string name="equipment_form_title_new">Nytt utstyr</string>
-  <string name="equipment_notes">Notater</string>
-  <string name="equipment_manual">Bruksanvisning</string>
-  <string name="equipment_no_manual">Det valgte utstyret har ingen bruksanvisning</string>
-  <string name="equipment_no_file">Ingen fil valgt</string>
-  <string name="equipment_download">Last ned fil</string>
-  <string name="equipment_open_with">Åpne med</string>
-  <string name="equipment_open_failed">Ingen app kan åpne denne filen</string>
-  <string name="equipment_fullscreen">Fullskjerm</string>
-  <string name="equipment_fullscreen_exit">Avslutt fullskjerm</string>
-  <string name="equipment_manual_none">Ingen fil valgt</string>
-  <string name="equipment_manual_will_delete">Den nåværende filen slettes når du lagrer</string>
-  <string name="objects_delete_equipment">Vil du virkelig slette utstyret «%1$s»?</string>
-  <string name="batteries_track_failed">Ladesyklusen kunne ikke registreres</string>
-  <string name="batteries_detail_hint">Registrer en ladesyklus eller åpne loggen for å se den her</string>
   <string name="battery_undo_failed">Ladesyklusen kunne ikke angres</string>
   <string name="battery_code_unknown">Fant ikke noe batteri for denne koden</string>
-  <string name="equipment_no_notes">Det valgte utstyret har ingen notater</string>
-  <string name="equipment_no_preview">Denne filen kan ikke vises her, men du kan laste den ned.</string>
-  <string name="equipment_save_failed">Filen kunne ikke lagres</string>
-  <string name="equipment_choose_file">Velg en PDF-fil</string>
-  <string name="equipment_detail_hint">Velg utstyr fra listen for å se det her</string>
-  <string name="pdf_page">Side %1$d av %2$d</string>
+  <string name="grocycode_battery">Batteri</string>
+  <string name="data_not_before_now">Dette kan bare være før nå</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d batteri skulle allerede vært ladet.</item>
     <item quantity="other">%1$d batterier skulle allerede vært ladet.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d batteri må lades %2$s.</item>
     <item quantity="other">%1$d batterier må lades %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Utstyr</string>
+  <string name="equipment_create">Opprett utstyr</string>
+  <string name="equipment_edit">Rediger utstyr</string>
+  <string name="equipment_form_title">Utstyr</string>
+  <string name="equipment_form_title_new">Nytt utstyr</string>
+  <string name="equipment_notes">Notater</string>
+  <string name="equipment_manual">Bruksanvisning</string>
+  <string name="equipment_no_manual">Det valgte utstyret har ingen bruksanvisning</string>
+  <string name="equipment_no_notes">Det valgte utstyret har ingen notater</string>
+  <string name="equipment_no_file">Ingen fil valgt</string>
+  <string name="equipment_no_preview">Denne filen kan ikke vises her, men du kan laste den ned.</string>
+  <string name="equipment_download">Last ned fil</string>
+  <string name="equipment_open_with">Åpne med</string>
+  <string name="equipment_open_failed">Ingen app kan åpne denne filen</string>
+  <string name="equipment_save_failed">Filen kunne ikke lagres</string>
+  <string name="equipment_fullscreen">Fullskjerm</string>
+  <string name="equipment_fullscreen_exit">Avslutt fullskjerm</string>
+  <string name="equipment_choose_file">Velg en PDF-fil</string>
+  <string name="equipment_manual_none">Ingen fil valgt</string>
+  <string name="equipment_manual_will_delete">Den nåværende filen slettes når du lagrer</string>
+  <string name="equipment_detail_hint">Velg utstyr fra listen for å se det her</string>
+  <string name="objects_delete_equipment">Vil du virkelig slette utstyret «%1$s»?</string>
+  <string name="pdf_page">Side %1$d av %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d utstyr</item>
     <item quantity="other">%1$d utstyr</item>
