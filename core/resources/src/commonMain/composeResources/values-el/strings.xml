@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Σχετικά</string>
   <string name="title_feedback">Σχόλια</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Μείωση</string>
   <string name="action_increase">Αύξηση</string>
   <string name="action_cancel">Ματαίωση</string>
+  <string name="action_discard">Απόρριψη</string>
   <string name="action_close">Κλείσιμο</string>
   <string name="action_update">Ενημέρωση</string>
   <string name="action_later">Αργότερα</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Εμφάνιση αρχείου καταγραφής</string>
   <string name="action_reload">Επαναφόρτωση</string>
   <string name="action_copy_to_clipboard">Αντιγραφή</string>
+  <string name="action_copy">Αντιγραφή</string>
+  <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
+  <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
+  <string name="drop_manual_here">Αφήστε το PDF εδώ</string>
+  <string name="drop_file_here">Αφήστε το αρχείο εδώ</string>
+  <string name="drop_backup_here">Αφήστε το αντίγραφο ασφαλείας εδώ για επαναφορά</string>
+  <string name="drop_only_one">Εδώ μπορείτε να αφήσετε μόνο ένα αρχείο</string>
+  <string name="drop_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
+  <string name="action_merge">Συγχώνευση</string>
+  <string name="action_delete">Διαγραφή</string>
+  <string name="action_ok">Εντάξει</string>
+  <string name="time_picker_title">Επιλογή ώρας</string>
+  <string name="time_picker_dial">Εναλλαγή σε εισαγωγή με ρολόι</string>
+  <string name="time_picker_input">Εναλλαγή σε εισαγωγή κειμένου</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Επιλέξτε μια καταχώριση από τη λίστα</string>
+  <string name="msg_unsaved_changes">Μη αποθηκευμένες αλλαγές</string>
+  <string name="msg_unsaved_changes_description">Αποθήκευση των αλλαγών πριν την έξοδο ή απόρριψή τους;</string>
   <string name="msg_recommend">Το Grocy παρακολουθεί τα τρόφιμα και το νοικοκυριό στον δικό σας διακομιστή Grocy: %1$s</string>
   <string name="msg_feedback">Έχετε επιθυμίες ή ερωτήσεις ή βρήκατε κάποιο σφάλμα; Επικοινωνήστε μαζί μου και θα σας βοηθήσω με χαρά!\nΔιαφορετικά, θα χαρώ πολύ για μια καλή κριτική στο Play Store.</string>
   <string name="msg_unlock">Υποστήριξη της ανάπτυξης</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Καλώς ορίσατε στο Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Δικός σας διακομιστής</string>
   <string name="login_choice_demo_server">Διακομιστής επίδειξης</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Κάθε σύνδεση παραμένει αποθηκευμένη σε αυτή τη συσκευή. Για να προσθέσετε άλλη, επιλέξτε «Αποσύνδεση» και συνδεθείτε με τον άλλο λογαριασμό ή διακομιστή· η πρώτη σύνδεση διατηρείται. Στην αρχική οθόνη, πατήστε το λογότυπο επάνω για να δείτε όλες τις συνεδρίες και να αλλάξετε με ένα πάτημα. Σε οθόνη αφής, ένα σύρσιμο προς τα κάτω στο λογότυπο οδηγεί κατευθείαν στην επόμενη. Κατά τη σύνδεση, τις βρίσκετε επίσης στις «Αποθηκευμένες συνεδρίες».</string>
   <string name="help_problems">Πού μπορώ να αναφέρω ένα πρόβλημα;</string>
   <string name="help_problems_answer">Στα Σχετικά, μπορείτε να ανοίξετε νέο ζήτημα στο GitHub για να αναφέρετε σφάλματα ή να ζητήσετε λειτουργίες, ή να επικοινωνήσετε με τον προγραμματιστή μέσω email.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Διαθέσιμη ενημέρωση</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Χρώματα και φωτεινότητα της εφαρμογής</string>
   <string name="settings_theme_dynamic">Δυναμικό</string>
   <string name="settings_theme_static">Στατικό</string>
+  <string name="settings_style_tonal_spot">Τονικό</string>
+  <string name="settings_style_neutral">Ουδέτερο</string>
+  <string name="settings_style_vibrant">Ζωντανό</string>
+  <string name="settings_style_rainbow">Ουράνιο τόξο</string>
+  <string name="settings_style_monochrome">Μονόχρωμο</string>
   <string name="settings_theme_hue">Απόχρωση</string>
   <string name="settings_theme_auto">Αυτόματο</string>
   <string name="settings_theme_light">Φωτεινό</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Αποθηκεύστε για να προσθέσετε barcodes και μετατροπές μονάδων ποσότητας</string>
   <string name="log_empty">Δεν έχουν καταγραφεί σφάλματα</string>
   <string name="log_report_crash">Αν η εφαρμογή κατέρρευσε ή κάτι πήγε στραβά, αντιγράψτε το αρχείο καταγραφής και στείλτε το μαζί με τα σχόλιά σας, ώστε να διορθωθεί το σφάλμα.</string>
-  <string name="action_discard">Απόρριψη</string>
-  <string name="msg_choose_from_list">Επιλέξτε μια καταχώριση από τη λίστα</string>
-  <string name="msg_unsaved_changes">Μη αποθηκευμένες αλλαγές</string>
-  <string name="msg_unsaved_changes_description">Αποθήκευση των αλλαγών πριν την έξοδο ή απόρριψή τους;</string>
-  <string name="settings_style_tonal_spot">Τονικό</string>
-  <string name="settings_style_neutral">Ουδέτερο</string>
-  <string name="settings_style_vibrant">Ζωντανό</string>
-  <string name="settings_style_rainbow">Ουράνιο τόξο</string>
-  <string name="settings_style_monochrome">Μονόχρωμο</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Δεν υπάρχουν ακόμη καταχωρίσεις</string>
   <string name="objects_empty_filtered">Καμία καταχώριση δεν ταιριάζει με το φίλτρο</string>
   <string name="objects_select_hint">Επιλέξτε μια καταχώριση από τη λίστα για να την επεξεργαστείτε εδώ</string>
+  <string name="objects_action_offline">Αυτό απαιτεί σύνδεση με τον διακομιστή.</string>
+  <string name="objects_delete_failed">Σφάλμα κατά τη διαγραφή</string>
+  <string name="objects_merge_failed">Σφάλμα κατά τη συγχώνευση</string>
+  <string name="objects_delete_product">Διαγραφή του προϊόντος «%1$s»;</string>
+  <string name="objects_delete_product_hint">Αφαιρεί επίσης όλο το απόθεμα, το ιστορικό και κάθε άλλη αναφορά του προϊόντος. Αν θέλετε να τα κρατήσετε και απλώς να κρύψετε το προϊόν, απενεργοποιήστε το.</string>
+  <string name="objects_delete_location">Διαγραφή της τοποθεσίας «%1$s»;</string>
+  <string name="objects_delete_store">Διαγραφή του καταστήματος «%1$s»;</string>
+  <string name="objects_delete_quantity_unit">Διαγραφή της μονάδας ποσότητας «%1$s»;</string>
+  <string name="objects_delete_product_group">Διαγραφή της ομάδας προϊόντων «%1$s»;</string>
+  <string name="objects_delete_chore">Διαγραφή της μικροδουλειάς «%1$s»;</string>
+  <string name="objects_delete_battery">Διαγραφή της μπαταρίας «%1$s»;</string>
+  <string name="objects_delete_task_category">Διαγραφή της κατηγορίας εργασιών «%1$s»;</string>
+  <string name="objects_delete_userfield">Διαγραφή του πεδίου χρήστη «%1$s»;</string>
+  <string name="objects_delete_user">Διαγραφή του χρήστη «%1$s»;</string>
+  <string name="objects_delete_userentity">Διαγραφή της οντότητας χρήστη «%1$s»;</string>
+  <string name="merge_products_title">Συγχώνευση προϊόντων</string>
+  <string name="merge_product_keep">Προϊόν προς διατήρηση</string>
+  <string name="merge_product_keep_hint">Μετά τη συγχώνευση, αυτό το προϊόν θα διατηρηθεί</string>
+  <string name="merge_product_remove">Προϊόν προς αφαίρεση</string>
+  <string name="merge_product_remove_hint">Μετά τη συγχώνευση, όλες οι εμφανίσεις αυτού του προϊόντος θα αντικατασταθούν από το προϊόν που διατηρείται (δηλαδή αυτό το προϊόν δεν θα υπάρχει πλέον)</string>
+  <string name="merge_product_required">Απαιτείται προϊόν</string>
+  <string name="merge_chores_title">Συγχώνευση μικροδουλειών</string>
+  <string name="merge_chore_keep">Μικροδουλειά προς διατήρηση</string>
+  <string name="merge_chore_keep_hint">Μετά τη συγχώνευση, αυτή η μικροδουλειά θα διατηρηθεί</string>
+  <string name="merge_chore_remove">Μικροδουλειά προς αφαίρεση</string>
+  <string name="merge_chore_remove_hint">Μετά τη συγχώνευση, όλες οι εμφανίσεις αυτής της μικροδουλειάς θα αντικατασταθούν από τη μικροδουλειά που διατηρείται (δηλαδή αυτή η μικροδουλειά δεν θα υπάρχει πλέον)</string>
+  <string name="merge_chore_required">Απαιτείται μικροδουλειά</string>
+  <string name="merge_same">Αυτό δεν μπορεί να είναι ίσο με %1$s</string>
   <string name="objects_column_description">Περιγραφή</string>
   <string name="objects_column_product_count">Αριθμός προϊόντων</string>
   <string name="objects_column_period_type">Τύπος περιόδου</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Εμφάνιση στο μενού πλευρικής γραμμής</string>
   <string name="userentity_icon">Κλάση CSS εικονιδίου</string>
   <string name="userentity_icon_hint">Για παράδειγμα fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Αντιγραφή</string>
-  <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
-  <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
-  <string name="drop_manual_here">Αφήστε το PDF εδώ</string>
-  <string name="drop_file_here">Αφήστε το αρχείο εδώ</string>
-  <string name="drop_backup_here">Αφήστε το αντίγραφο ασφαλείας εδώ για επαναφορά</string>
-  <string name="drop_only_one">Εδώ μπορείτε να αφήσετε μόνο ένα αρχείο</string>
-  <string name="drop_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
-  <string name="action_merge">Συγχώνευση</string>
-  <string name="action_delete">Διαγραφή</string>
-  <string name="action_ok">Εντάξει</string>
-  <string name="time_picker_title">Επιλογή ώρας</string>
-  <string name="time_picker_dial">Εναλλαγή σε εισαγωγή με ρολόι</string>
-  <string name="time_picker_input">Εναλλαγή σε εισαγωγή κειμένου</string>
-  <string name="objects_action_offline">Αυτό απαιτεί σύνδεση με τον διακομιστή.</string>
-  <string name="objects_delete_failed">Σφάλμα κατά τη διαγραφή</string>
-  <string name="objects_merge_failed">Σφάλμα κατά τη συγχώνευση</string>
-  <string name="objects_delete_product">Διαγραφή του προϊόντος «%1$s»;</string>
-  <string name="objects_delete_product_hint">Αφαιρεί επίσης όλο το απόθεμα, το ιστορικό και κάθε άλλη αναφορά του προϊόντος. Αν θέλετε να τα κρατήσετε και απλώς να κρύψετε το προϊόν, απενεργοποιήστε το.</string>
-  <string name="objects_delete_location">Διαγραφή της τοποθεσίας «%1$s»;</string>
-  <string name="objects_delete_store">Διαγραφή του καταστήματος «%1$s»;</string>
-  <string name="objects_delete_quantity_unit">Διαγραφή της μονάδας ποσότητας «%1$s»;</string>
-  <string name="objects_delete_product_group">Διαγραφή της ομάδας προϊόντων «%1$s»;</string>
-  <string name="objects_delete_chore">Διαγραφή της μικροδουλειάς «%1$s»;</string>
-  <string name="objects_delete_battery">Διαγραφή της μπαταρίας «%1$s»;</string>
-  <string name="objects_delete_task_category">Διαγραφή της κατηγορίας εργασιών «%1$s»;</string>
-  <string name="objects_delete_userfield">Διαγραφή του πεδίου χρήστη «%1$s»;</string>
-  <string name="objects_delete_user">Διαγραφή του χρήστη «%1$s»;</string>
-  <string name="objects_delete_userentity">Διαγραφή της οντότητας χρήστη «%1$s»;</string>
-  <string name="merge_products_title">Συγχώνευση προϊόντων</string>
-  <string name="merge_product_keep">Προϊόν προς διατήρηση</string>
-  <string name="merge_product_keep_hint">Μετά τη συγχώνευση, αυτό το προϊόν θα διατηρηθεί</string>
-  <string name="merge_product_remove">Προϊόν προς αφαίρεση</string>
-  <string name="merge_product_remove_hint">Μετά τη συγχώνευση, όλες οι εμφανίσεις αυτού του προϊόντος θα αντικατασταθούν από το προϊόν που διατηρείται (δηλαδή αυτό το προϊόν δεν θα υπάρχει πλέον)</string>
-  <string name="merge_product_required">Απαιτείται προϊόν</string>
-  <string name="merge_chores_title">Συγχώνευση μικροδουλειών</string>
-  <string name="merge_chore_keep">Μικροδουλειά προς διατήρηση</string>
-  <string name="merge_chore_keep_hint">Μετά τη συγχώνευση, αυτή η μικροδουλειά θα διατηρηθεί</string>
-  <string name="merge_chore_remove">Μικροδουλειά προς αφαίρεση</string>
-  <string name="merge_chore_remove_hint">Μετά τη συγχώνευση, όλες οι εμφανίσεις αυτής της μικροδουλειάς θα αντικατασταθούν από τη μικροδουλειά που διατηρείται (δηλαδή αυτή η μικροδουλειά δεν θα υπάρχει πλέον)</string>
-  <string name="merge_chore_required">Απαιτείται μικροδουλειά</string>
-  <string name="merge_same">Αυτό δεν μπορεί να είναι ίσο με %1$s</string>
   <string name="barcode_barcode">barcode</string>
   <string name="barcode_create">Δημιουργία barcode</string>
   <string name="barcode_edit">Επεξεργασία barcode</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Επεξεργασία καταχώρισης (παλιές τιμές)</string>
   <string name="transaction_transfer_from">Μεταφορά από</string>
   <string name="transaction_transfer_to">Μεταφορά προς</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d μήνας</item>
+    <item quantity="other">%1$d μήνες</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d έτος</item>
+    <item quantity="other">%1$d έτη</item>
+  </plurals>
   <string name="settings_stock">Ρυθμίσεις αποθεμάτων</string>
   <string name="data_product_group">Ομάδα προϊόντων</string>
   <string name="stock_settings_default_due_days">Προεπιλεγμένες ημέρες λήξης</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Αυτόματη προσθήκη υποδιαστολής στα πεδία τιμών</string>
   <string name="stock_settings_auto_decimal_separator_hint">Όταν είναι ενεργό, πρέπει πάντα να εισάγετε την τιμή μαζί με τα δεκαδικά ψηφία και η υποδιαστολή προστίθεται αυτόματα με βάση τα επιτρεπόμενα δεκαδικά ψηφία</string>
   <string name="data_number_range_invalid">Από %1$s έως %2$s, με έως %3$s δεκαδικά</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d μήνας</item>
-    <item quantity="other">%1$d μήνες</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d έτος</item>
-    <item quantity="other">%1$d έτη</item>
-  </plurals>
   <string name="settings_grocy">Ρυθμίσεις Grocy</string>
   <string name="settings_shopping_list">Ρυθμίσεις λίστας αγορών</string>
   <string name="settings_recipes">Ρυθμίσεις συνταγών</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d εργασία πρέπει να γίνει %2$s.</item>
     <item quantity="other">%1$d εργασίες πρέπει να γίνουν %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Ημερήσια ειδοποίηση</string>
   <string name="notifications_time">Ώρα</string>
   <string name="notifications_names_and">%1$s και %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">%1$d καταχώριση είναι προγραμματισμένη για σήμερα.</item>
     <item quantity="other">%1$d καταχωρίσεις είναι προγραμματισμένες για σήμερα.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Επισκόπηση μπαταριών</string>
   <string name="battery_tracking_title">Καταγραφή κύκλου φόρτισης</string>
   <string name="batteries_journal_title">Ιστορικό μπαταριών</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Σύντομα</string>
   <string name="batteries_tracked">Καταγράφηκε ο κύκλος φόρτισης της μπαταρίας %1$s στις %2$s</string>
   <string name="batteries_undone">Ο κύκλος φόρτισης αναιρέθηκε</string>
+  <string name="batteries_track_failed">Δεν ήταν δυνατή η καταγραφή του κύκλου φόρτισης</string>
+  <string name="batteries_detail_hint">Καταγράψτε έναν κύκλο φόρτισης ή ανοίξτε το ιστορικό για να εμφανιστεί εδώ</string>
   <string name="battery_field">Μπαταρία</string>
   <string name="battery_required">Πρέπει να επιλέξετε μια μπαταρία</string>
   <string name="battery_charge_cycles_count">Πλήθος κύκλων φόρτισης</string>
   <string name="battery_undo">Αναίρεση κύκλου φόρτισης</string>
-  <string name="grocycode_battery">Μπαταρία</string>
-  <string name="data_not_before_now">Επιτρέπεται μόνο παρελθοντική ημερομηνία</string>
-  <string name="equipment_title">Εξοπλισμός</string>
-  <string name="equipment_create">Δημιουργία εξοπλισμού</string>
-  <string name="equipment_edit">Επεξεργασία εξοπλισμού</string>
-  <string name="equipment_form_title">Εξοπλισμός</string>
-  <string name="equipment_form_title_new">Νέος εξοπλισμός</string>
-  <string name="equipment_notes">Σημειώσεις</string>
-  <string name="equipment_manual">Εγχειρίδιο</string>
-  <string name="equipment_no_manual">Ο επιλεγμένος εξοπλισμός δεν έχει εγχειρίδιο</string>
-  <string name="equipment_no_file">Κανένα επιλεγμένο αρχείο</string>
-  <string name="equipment_download">Λήψη αρχείου</string>
-  <string name="equipment_open_with">Άνοιγμα με</string>
-  <string name="equipment_open_failed">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτό το αρχείο</string>
-  <string name="equipment_fullscreen">Ανάπτυξη σε πλήρη οθόνη</string>
-  <string name="equipment_fullscreen_exit">Έξοδος από πλήρη οθόνη</string>
-  <string name="equipment_manual_none">Κανένα επιλεγμένο αρχείο</string>
-  <string name="equipment_manual_will_delete">Το τρέχον αρχείο θα διαγραφεί κατά την αποθήκευση</string>
-  <string name="objects_delete_equipment">Διαγραφή του εξοπλισμού «%1$s»;</string>
-  <string name="batteries_track_failed">Δεν ήταν δυνατή η καταγραφή του κύκλου φόρτισης</string>
-  <string name="batteries_detail_hint">Καταγράψτε έναν κύκλο φόρτισης ή ανοίξτε το ιστορικό για να εμφανιστεί εδώ</string>
   <string name="battery_undo_failed">Δεν ήταν δυνατή η αναίρεση του κύκλου φόρτισης</string>
   <string name="battery_code_unknown">Δεν βρέθηκε μπαταρία για αυτόν τον κωδικό</string>
-  <string name="equipment_no_notes">Ο επιλεγμένος εξοπλισμός δεν έχει σημειώσεις</string>
-  <string name="equipment_no_preview">Αυτό το αρχείο δεν μπορεί να εμφανιστεί εδώ, αλλά μπορείτε να το κατεβάσετε.</string>
-  <string name="equipment_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου</string>
-  <string name="equipment_choose_file">Επιλογή αρχείου PDF</string>
-  <string name="equipment_detail_hint">Επιλέξτε έναν εξοπλισμό από τη λίστα για να τον δείτε εδώ</string>
-  <string name="pdf_page">Σελίδα %1$d από %2$d</string>
+  <string name="grocycode_battery">Μπαταρία</string>
+  <string name="data_not_before_now">Επιτρέπεται μόνο παρελθοντική ημερομηνία</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d μπαταρία είναι εκπρόθεσμη για φόρτιση.</item>
     <item quantity="other">%1$d μπαταρίες είναι εκπρόθεσμες για φόρτιση.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d μπαταρία πρέπει να φορτιστεί %2$s.</item>
     <item quantity="other">%1$d μπαταρίες πρέπει να φορτιστούν %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Εξοπλισμός</string>
+  <string name="equipment_create">Δημιουργία εξοπλισμού</string>
+  <string name="equipment_edit">Επεξεργασία εξοπλισμού</string>
+  <string name="equipment_form_title">Εξοπλισμός</string>
+  <string name="equipment_form_title_new">Νέος εξοπλισμός</string>
+  <string name="equipment_notes">Σημειώσεις</string>
+  <string name="equipment_manual">Εγχειρίδιο</string>
+  <string name="equipment_no_manual">Ο επιλεγμένος εξοπλισμός δεν έχει εγχειρίδιο</string>
+  <string name="equipment_no_notes">Ο επιλεγμένος εξοπλισμός δεν έχει σημειώσεις</string>
+  <string name="equipment_no_file">Κανένα επιλεγμένο αρχείο</string>
+  <string name="equipment_no_preview">Αυτό το αρχείο δεν μπορεί να εμφανιστεί εδώ, αλλά μπορείτε να το κατεβάσετε.</string>
+  <string name="equipment_download">Λήψη αρχείου</string>
+  <string name="equipment_open_with">Άνοιγμα με</string>
+  <string name="equipment_open_failed">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτό το αρχείο</string>
+  <string name="equipment_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου</string>
+  <string name="equipment_fullscreen">Ανάπτυξη σε πλήρη οθόνη</string>
+  <string name="equipment_fullscreen_exit">Έξοδος από πλήρη οθόνη</string>
+  <string name="equipment_choose_file">Επιλογή αρχείου PDF</string>
+  <string name="equipment_manual_none">Κανένα επιλεγμένο αρχείο</string>
+  <string name="equipment_manual_will_delete">Το τρέχον αρχείο θα διαγραφεί κατά την αποθήκευση</string>
+  <string name="equipment_detail_hint">Επιλέξτε έναν εξοπλισμό από τη λίστα για να τον δείτε εδώ</string>
+  <string name="objects_delete_equipment">Διαγραφή του εξοπλισμού «%1$s»;</string>
+  <string name="pdf_page">Σελίδα %1$d από %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d εξοπλισμός</item>
     <item quantity="other">%1$d εξοπλισμοί</item>
