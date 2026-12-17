@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Список задач</string>
   <string name="widget_tasks_description">Ваши незавершённые задачи по сроку, просроченные выделены</string>
   <string name="widget_error">Не удалось загрузить виджет</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Месяц со всем, что наступает в каждый день</string>
   <string name="widget_schedule_label">Список календаря</string>
   <string name="widget_schedule_description">Что наступает начиная с сегодняшнего дня</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Подстричь газон</string>
   <string name="widget_sample_buy_seeds">Купить семена</string>
   <string name="widget_sample_water_plants">Полить растения</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Хлеб</string>
   <string name="widget_sample_eggs">Яйца</string>
   <string name="widget_sample_apples">Яблоки</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Импортировать рецепт</string>
 </resources>
