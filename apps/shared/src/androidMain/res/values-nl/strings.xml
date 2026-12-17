@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Takenlijst</string>
   <string name="widget_tasks_description">Je openstaande taken op vervaldatum, achterstallige gemarkeerd</string>
   <string name="widget_error">Deze widget kan niet worden geladen</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">De maand met wat er elke dag vervalt</string>
   <string name="widget_schedule_label">Kalenderlijst</string>
   <string name="widget_schedule_description">Wat er vanaf vandaag vervalt</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Gras maaien</string>
   <string name="widget_sample_buy_seeds">Zaden kopen</string>
   <string name="widget_sample_water_plants">Planten water geven</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Brood</string>
   <string name="widget_sample_eggs">Eieren</string>
   <string name="widget_sample_apples">Appels</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Recept importeren</string>
 </resources>
