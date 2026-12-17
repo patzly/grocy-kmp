@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Llista de tasques</string>
   <string name="widget_tasks_description">Les tasques pendents per data de venciment, les endarrerides destacades</string>
   <string name="widget_error">No s\'ha pogut carregar aquest widget</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">El mes amb el que venç cada dia</string>
   <string name="widget_schedule_label">Llista del calendari</string>
   <string name="widget_schedule_description">El que venç a partir d\'avui</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Tallar la gespa</string>
   <string name="widget_sample_buy_seeds">Comprar llavors</string>
   <string name="widget_sample_water_plants">Regar les plantes</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Pa</string>
   <string name="widget_sample_eggs">Ous</string>
   <string name="widget_sample_apples">Pomes</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Importa la recepta</string>
 </resources>
