@@ -21,9 +21,9 @@ then on the repository only changes English:
   pulled back into the repository as they come, never edited here by hand. A fix to a
   translation goes to Transifex, or it is overwritten by the next pull.
 - `values-iw` is not a Transifex language: after a pull it is copied from `values-he`.
-- Changing an English string whose meaning changes needs a new key, so Transifex asks for a new
-  translation instead of keeping the old one.
-- Until a language has its translation of a new string, the app shows English there.
+- Changing an English string keeps its key: Transifex marks the string as untranslated in
+  every language by itself.
+- Until a language has its translation of a new or changed string, the app shows English there.
 
 Rules for translators (also for a translation written for a new language before it goes to
 Transifex):
