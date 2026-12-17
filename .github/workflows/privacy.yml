@@ -1,0 +1,29 @@
+name: Privacy policy
+
+# The policy is published as soon as it changes on main, independent of app releases
+on:
+  push:
+    branches: [main]
+    paths:
+      - privacy/**
+      - .github/workflows/privacy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: privacy
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Deploy to grocy-privacy.patrickzedler.com
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: sh privacy/deploy.sh grocy-privacy

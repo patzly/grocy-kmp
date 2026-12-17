@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
@@ -71,7 +72,6 @@ import com.patrickzedler.grocy.core.resources.action_recommend
 import com.patrickzedler.grocy.core.resources.action_send_feedback
 import com.patrickzedler.grocy.core.resources.app_developer
 import com.patrickzedler.grocy.core.resources.app_github
-import com.patrickzedler.grocy.core.resources.app_privacy
 import com.patrickzedler.grocy.core.resources.app_translate
 import com.patrickzedler.grocy.core.resources.app_vending_dev
 import com.patrickzedler.grocy.core.resources.app_vending_key
@@ -190,7 +190,7 @@ private fun AboutContent(
     val appVendingDev = stringResource(Res.string.app_vending_dev)
     val appGithub = stringResource(Res.string.app_github)
     val appTranslate = stringResource(Res.string.app_translate)
-    val appPrivacy = stringResource(Res.string.app_privacy)
+    val appPrivacy = privacyPolicyUrl(LocalLocale.current.toLanguageTag())
 
     SegmentedListScreen(
         title = stringResource(Res.string.title_about),

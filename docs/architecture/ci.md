@@ -16,6 +16,12 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
   `grocy.patrickzedler.com`. A tag with a suffix (`v1.0.0-rc1`, `grocy.versionName` the same) is
   a GitHub pre-release, which the update check skips (`releases/latest`), and is not deployed to
   Pages; `isNewerVersion` counts it older than the release of its numbers.
+- `privacy.yml` (push to `main` that changes `privacy/`, or by hand): deploys the privacy policy
+  (`privacy/index.html` English, `privacy/de/index.html` German, `privacy.css`, `_headers`) with
+  `privacy/deploy.sh` to the Cloudflare Pages project `grocy-privacy` (created on the first run,
+  custom domain `grocy-privacy.patrickzedler.com`), independent of app releases. About opens it
+  (`privacyPolicyUrl`, German for German). `PrivacyPolicyPagesTest` keeps both languages'
+  sections and anchors the same.
 - Web hosting: Cloudflare Pages, projects `grocy-web` (release) and `grocy-web-nightly`, each with
   its custom domain; two origins, so release and nightly never share logins, settings or the
   database (`patzly.github.io` was shared with every other Pages site of the account, which could

@@ -155,6 +155,9 @@ and permanent denial correctly on Android and on the web.
 
 - The app talks to the internet, so security must be state of the art: no new vulnerabilities,
   secrets encrypted at rest and never logged, safe defaults everywhere.
+- The privacy policy (`privacy/`, English and German, by app: every app, Android, Google Play,
+  Wear OS, web, self-hosted web) describes every data flow: a change that sends data somewhere
+  new, stores it differently or adds a permission updates both languages in the same commit.
 - Use stable dependency versions only. The exception is the design stack: Compose
   Multiplatform and the Material 3 Expressive libraries use the newest pre-release.
 - Updating all dependencies includes the web image's nginx (`apps/web/docker/Dockerfile`):

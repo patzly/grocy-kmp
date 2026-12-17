@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy policy – Grocy</title>
+    <meta name="description" content="How the Grocy apps for Android, Wear OS and the web handle your data.">
+    <link rel="alternate" hreflang="en" href="https://grocy-privacy.patrickzedler.com/">
+    <link rel="alternate" hreflang="de" href="https://grocy-privacy.patrickzedler.com/de/">
+    <link rel="stylesheet" href="/privacy.css">
+</head>
+<body>
+<main>
+    <header>
+        <a class="language" href="/de/" hreflang="de" lang="de">Deutsch</a>
+        <h1>Privacy policy of the Grocy apps</h1>
+        <p>Valid from 17 December 2026</p>
+    </header>
+
+    <section id="summary" class="card">
+        <p>
+            Grocy is a client for <a href="https://grocy.info">Grocy</a>, the self-hosted
+            groceries and household management. Everything you enter goes to the Grocy server you
+            log in to, which you or someone you chose runs. The developer of the apps runs no
+            server that receives your groceries, lists or logins. The apps contain no advertising,
+            no analytics and no crash reporting, and they do not track you.
+        </p>
+        <p>
+            Below you find what applies to every app first, then what applies only to one of them.
+            Only the parts of the app you use are relevant to you.
+        </p>
+    </section>
+
+    <nav aria-label="Contents">
+        <strong>Contents</strong>
+        <ul>
+            <li><a href="#controller">Who is responsible</a></li>
+            <li><a href="#all-apps">Every app</a></li>
+            <li><a href="#android">Android app (phone, tablet, Chromebook)</a></li>
+            <li><a href="#google-play">Additionally in the app from Google Play</a></li>
+            <li><a href="#wear">Wear OS app</a></li>
+            <li><a href="#web">Web app at grocy.patrickzedler.com</a></li>
+            <li><a href="#self-hosted">Web app on a server of your own</a></li>
+            <li><a href="#legal-bases">Legal bases and storage periods</a></li>
+            <li><a href="#rights">Your rights</a></li>
+            <li><a href="#changes">Changes</a></li>
+        </ul>
+    </nav>
+
+    <section id="controller">
+        <h2>Who is responsible</h2>
+        <p>
+            Patrick Zedler<br>
+            Email: <a href="mailto:dev@patrickzedler.com">dev@patrickzedler.com</a>
+        </p>
+        <p>
+            For the data on your Grocy server, whoever runs that server is responsible, usually
+            you yourself or the hosting provider you chose.
+        </p>
+    </section>
+
+    <section id="all-apps">
+        <h2>Every app</h2>
+
+        <h3>Your Grocy server</h3>
+        <p>
+            The apps send what you enter or look at (products, stock, shopping lists, recipes,
+            chores, tasks, batteries, equipment, users and their files) to the Grocy server whose
+            address you enter, directly or through Home Assistant or a proxy you name. To log in,
+            they store the server's address, its API key or Home Assistant token, and the headers
+            and cookies of a proxy login you set up. The apps keep a copy of the server's data on
+            your device so that they can show it offline. The server's operator decides what
+            happens to the data there. Logging out removes the copy; the login is kept in the list
+            of sessions until you remove it there.
+        </p>
+
+        <h3>Demo server</h3>
+        <p>
+            If you choose the demo, the app connects to a public demo of the Grocy project
+            (<code>demo.grocy.info</code>). Everything entered there is visible to everyone until
+            the demo is reset once a day, so do not enter personal information there.
+        </p>
+
+        <h3>Product databases (off unless you turn them on)</h3>
+        <p>
+            In the settings under Behavior you can turn on Open Food Facts, Open Beauty Facts, Open
+            Pet Food Facts and Open Products Facts. Only then, when you create a product for an
+            unknown barcode or tap "Look up barcode", the app sends that barcode to the databases
+            you turned on and loads the product's name, picture and details from them. These
+            databases are run by the Open Food Facts association in France; their
+            <a href="https://world.openfoodfacts.org/privacy">privacy policy</a> applies. Like
+            every server, they see your IP address.
+        </p>
+
+        <h3>Feedback and links</h3>
+        <p>
+            If you send feedback by email, the developer receives your email address and what you
+            write. The app's log stays on your device; it is only part of the email if you copy
+            it in yourself. Links in the app (GitHub, Google Play, Transifex, the Grocy website)
+            open those websites, whose own privacy policies apply.
+        </p>
+    </section>
+
+    <section id="android">
+        <h2>Android app (phone, tablet, Chromebook)</h2>
+        <p>
+            This applies to the app from Google Play as well as to the one from F-Droid,
+            IzzyOnDroid or GitHub.
+        </p>
+
+        <h3>On your device</h3>
+        <ul>
+            <li>
+                The login (address, API key, token, proxy headers and cookies, saved sessions) is
+                encrypted with a key of the Android Keystore that never leaves the device. Settings
+                and the copy of the server's data are stored in the app's private storage.
+            </li>
+            <li>
+                Android's backup to your Google account and a transfer to a new device take the
+                settings along, never the server's data and never the encrypted login (see
+                <a href="#google-play">Google Play</a> for how that app restores the login).
+            </li>
+            <li>
+                The barcode scanner, scanning printed due dates and NFC tags work on the device.
+                Camera images are neither stored nor sent anywhere.
+            </li>
+            <li>
+                The app's log is read from Android's system log only when you open it, and it is
+                not sent anywhere by itself.
+            </li>
+        </ul>
+
+        <h3>Permissions</h3>
+        <ul>
+            <li>Internet: to connect to your Grocy server.</li>
+            <li>Camera: only when you open the scanner.</li>
+            <li>Notifications, alarms and reminders: only when you turn on notifications.</li>
+            <li>
+                Local network or nearby devices: only when your server is in your home network.
+            </li>
+            <li>NFC: to open pages from tags you wrote with the app.</li>
+        </ul>
+
+        <h3>In the background</h3>
+        <p>
+            Daily notifications, the notifications about the shopping list and the home screen
+            widgets load the current state from your Grocy server. Actions taken offline (checking
+            off items, completing tasks, tracking chores and batteries) are sent to your server
+            once the device is online again.
+        </p>
+
+        <h3>Importing recipes</h3>
+        <p>
+            When you import a recipe, the app loads the page whose address you entered or shared
+            directly from that website, which sees your IP address and the app's name.
+        </p>
+
+        <h3>Checking for updates (app not from Google Play)</h3>
+        <p>
+            When you tap "Check for updates", the app asks GitHub's public API
+            (<code>api.github.com</code>) for the newest release. GitHub sees your IP address; its
+            <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy
+            statement</a> applies. The app from Google Play uses Google Play for this instead.
+        </p>
+
+        <h3>Proxy, Tor and certificates</h3>
+        <p>
+            If you set up an HTTP or SOCKS5 proxy or Tor (Orbot) under Network, all requests go
+            through it. Client certificates stay in Android's key chain; certificates of your
+            server you trust are stored in the app.
+        </p>
+
+        <h3>Continuing on another device</h3>
+        <p>
+            On Android versions that offer it, you can continue the page you are on with another
+            device of your Google account. Android then hands only the page's link and a
+            fingerprint (hash) of your server's address to that device, never the address, a key
+            or a cookie.
+        </p>
+    </section>
+
+    <section id="google-play">
+        <h2>Additionally in the app from Google Play</h2>
+        <ul>
+            <li>
+                <strong>Google Play</strong> delivers and updates the app, and it handles the
+                purchase of the unlock app. The app checks on the device whether the unlock app is
+                installed. Google's <a href="https://policies.google.com/privacy">privacy
+                policy</a> applies to Google Play and Google Play services.
+            </li>
+            <li>
+                <strong>Login on a new device:</strong> the login is also stored encrypted in the
+                app's backup. Its key is kept by Google Play services as a restore key and carried
+                end-to-end encrypted to your new device, where only this app can use it. Google
+                cannot read the login. Logging out deletes this key.
+            </li>
+            <li>
+                <strong>ML Kit:</strong> if you choose the ML Kit scanner and when you scan printed
+                due dates, Google's ML Kit recognizes barcodes and dates on the device. ML Kit
+                sends Google technical metrics about how it performs and is used, without camera
+                images, barcodes or recognized text.
+            </li>
+            <li>
+                <strong>Your watch:</strong> the app hands your login (address, key or token, proxy
+                headers and cookies, trusted certificates) to your Wear OS watch through Google
+                Play services' connection between phone and watch.
+            </li>
+            <li>
+                <strong>Assistants:</strong> on Android 16 and newer, assistants like Gemini can
+                ask the app to put something on the shopping list, consume, purchase, track a
+                chore, complete a task or charge a battery, and read the shopping list or a
+                product's stock. The assistant then receives the names and amounts it asked for;
+                the privacy policy of that assistant's provider applies.
+            </li>
+        </ul>
+    </section>
+
+    <section id="wear">
+        <h2>Wear OS app</h2>
+        <ul>
+            <li>
+                The watch receives the login from the app on your phone (see
+                <a href="#google-play">Google Play</a>), or you enter it with the phone's keyboard.
+                It is stored encrypted on the watch.
+            </li>
+            <li>
+                The watch loads the data it shows from your Grocy server and keeps a copy of it.
+                Nothing of the watch app is backed up.
+            </li>
+            <li>
+                If you add something to the shopping list by voice, the speech recognition of your
+                watch turns it into text; its provider's privacy policy applies.
+            </li>
+            <li>
+                Tiles and complications show data from that copy on the watch face.
+            </li>
+        </ul>
+    </section>
+
+    <section id="web">
+        <h2>Web app at grocy.patrickzedler.com</h2>
+        <p>
+            This applies to <code>grocy.patrickzedler.com</code> and the nightly version at
+            <code>grocy-nightly.patrickzedler.com</code>.
+        </p>
+
+        <h3>Hosting</h3>
+        <p>
+            The app's files are delivered by Cloudflare Pages of Cloudflare, Inc. (USA). When your
+            browser loads them, Cloudflare processes your IP address, the time, the requested
+            files and your browser's details to deliver the site and protect it from attacks;
+            Cloudflare's <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>
+            applies. The site sets no cookies and uses no analytics. A service worker stores the
+            app's files in your browser so that it starts offline, and checks the site for a new
+            version.
+        </p>
+
+        <h3>In your browser</h3>
+        <ul>
+            <li>
+                The app runs entirely in your browser and connects from there directly to your
+                Grocy server; the developer's site does not see this traffic.
+            </li>
+            <li>
+                The login (address, API key, proxy headers, saved sessions) and the settings are
+                stored in the browser's local storage for this site, which browsers do not
+                encrypt: anyone who can use your browser profile can read them. Use the web app
+                only in a browser profile of your own, and log out and remove the session on
+                devices of others.
+            </li>
+            <li>
+                The copy of the server's data is stored in the browser's private file storage for
+                this site. Clearing the site's data in the browser removes all of it.
+            </li>
+            <li>
+                The scanner uses the camera only after you allow it, and recognizes barcodes in
+                the browser. Camera images are neither stored nor sent.
+            </li>
+            <li>
+                Notifications are shown by the browser while the app is open; no push service is
+                used.
+            </li>
+            <li>
+                The product databases you turn on are asked directly by your browser (see
+                <a href="#all-apps">every app</a>).
+            </li>
+        </ul>
+    </section>
+
+    <section id="self-hosted">
+        <h2>Web app on a server of your own</h2>
+        <p>
+            If you or someone else runs the web app from its Docker image or its files, whoever
+            runs that server is responsible for the hosting. The app itself works there exactly as
+            described under <a href="#web">In your browser</a> and sends nothing to the developer.
+        </p>
+    </section>
+
+    <section id="legal-bases">
+        <h2>Legal bases and storage periods</h2>
+        <p>
+            Where the developer processes personal data, this is based on the General Data
+            Protection Regulation (GDPR): delivering the web app securely is a legitimate interest
+            (Art. 6(1)(f)); answering your email serves your request (Art. 6(1)(b) and (f)).
+            Emails are deleted once the request is settled and no legal obligation requires
+            keeping them. Data on your device stays there until you log out, remove the session,
+            clear the app's or the site's data, or uninstall the app. Transfers to providers in
+            the USA (Cloudflare, GitHub, Google) are based on the EU-U.S. Data Privacy Framework or
+            the EU's standard contractual clauses.
+        </p>
+    </section>
+
+    <section id="rights">
+        <h2>Your rights</h2>
+        <p>
+            You have the right to access, rectification, erasure, restriction of processing, data
+            portability and to object (Art. 15 to 21 GDPR), and the right to lodge a complaint with
+            a data protection supervisory authority. Write to the address above. Data on your
+            Grocy server never reaches the developer; please turn to that server's operator for it.
+        </p>
+    </section>
+
+    <section id="changes">
+        <h2>Changes</h2>
+        <p>
+            This policy is updated together with the apps. Every version is in the apps'
+            <a href="https://github.com/patzly/grocy-kmp/commits/main/privacy">source code
+            repository</a>.
+        </p>
+    </section>
+</main>
+</body>
+</html>
