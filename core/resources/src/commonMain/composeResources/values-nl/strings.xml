@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Over</string>
   <string name="title_feedback">Feedback</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Verlagen</string>
   <string name="action_increase">Verhogen</string>
   <string name="action_cancel">Annuleren</string>
+  <string name="action_discard">Weggooien</string>
   <string name="action_close">Sluiten</string>
   <string name="action_update">Bijwerken</string>
   <string name="action_later">Later</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Logboek tonen</string>
   <string name="action_reload">Opnieuw laden</string>
   <string name="action_copy_to_clipboard">Kopiëren</string>
+  <string name="action_copy">Kopiëren</string>
+  <string name="action_open_in_new_window">Openen in nieuw venster</string>
+  <string name="drop_picture_here">Loslaten om de afbeelding in te stellen</string>
+  <string name="drop_manual_here">Laat de pdf hier los</string>
+  <string name="drop_file_here">Laat het bestand hier los</string>
+  <string name="drop_backup_here">Laat de back-up hier los om hem terug te zetten</string>
+  <string name="drop_only_one">Hier kan maar één bestand worden losgelaten</string>
+  <string name="drop_unreadable">Het bestand kon niet worden gelezen</string>
+  <string name="action_merge">Samenvoegen</string>
+  <string name="action_delete">Verwijderen</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Tijd kiezen</string>
+  <string name="time_picker_dial">Overschakelen naar klok</string>
+  <string name="time_picker_input">Overschakelen naar tekstinvoer</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Kies een item uit de lijst</string>
+  <string name="msg_unsaved_changes">Niet-opgeslagen wijzigingen</string>
+  <string name="msg_unsaved_changes_description">Wijzigingen opslaan voordat je weggaat, of weggooien?</string>
   <string name="msg_recommend">Grocy houdt boodschappen en huishouden bij op je eigen Grocy-server: %1$s</string>
   <string name="msg_feedback">Heb je wensen of vragen, of heb je een fout gevonden? Neem contact met me op, ik help je graag!\nAnders ben ik heel blij met een leuke beoordeling in de Play Store.</string>
   <string name="msg_unlock">Ondersteun de ontwikkeling</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Welkom bij Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Eigen server</string>
   <string name="login_choice_demo_server">Demoserver</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Elke aanmelding blijft op dit apparaat bewaard. Om er nog een toe te voegen, kies je “Afmelden” en meld je je aan met het andere account of de andere server; de eerste aanmelding blijft behouden. Tik op het startscherm bovenaan op het logo om alle sessies te zien en met één tik te wisselen. Op een touchscreen ga je met een veeg omlaag over het logo direct naar de volgende. Bij het inloggen vind je ze ook onder “Opgeslagen sessies”.</string>
   <string name="help_problems">Waar kan ik een probleem melden?</string>
   <string name="help_problems_answer">Onder Over kun je een nieuwe issue openen op GitHub om bugs te melden of functies aan te vragen, of de ontwikkelaar per e-mail benaderen.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Update beschikbaar</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Kleuren en helderheid van de app</string>
   <string name="settings_theme_dynamic">Dynamisch</string>
   <string name="settings_theme_static">Statisch</string>
+  <string name="settings_style_tonal_spot">Tonaal</string>
+  <string name="settings_style_neutral">Neutraal</string>
+  <string name="settings_style_vibrant">Levendig</string>
+  <string name="settings_style_rainbow">Regenboog</string>
+  <string name="settings_style_monochrome">Monochroom</string>
   <string name="settings_theme_hue">Kleurtoon</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Licht</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Sla op om barcodes en eenheidsconversies toe te voegen</string>
   <string name="log_empty">Geen fouten gelogd</string>
   <string name="log_report_crash">Is de app gecrasht of ging er iets mis, kopieer dan het log en stuur het mee met je feedback, zodat de fout kan worden opgelost.</string>
-  <string name="action_discard">Weggooien</string>
-  <string name="msg_choose_from_list">Kies een item uit de lijst</string>
-  <string name="msg_unsaved_changes">Niet-opgeslagen wijzigingen</string>
-  <string name="msg_unsaved_changes_description">Wijzigingen opslaan voordat je weggaat, of weggooien?</string>
-  <string name="settings_style_tonal_spot">Tonaal</string>
-  <string name="settings_style_neutral">Neutraal</string>
-  <string name="settings_style_vibrant">Levendig</string>
-  <string name="settings_style_rainbow">Regenboog</string>
-  <string name="settings_style_monochrome">Monochroom</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Nog geen items</string>
   <string name="objects_empty_filtered">Geen items komen overeen met het filter</string>
   <string name="objects_select_hint">Kies een item uit de lijst om het hier te bewerken</string>
+  <string name="objects_action_offline">Hiervoor is een verbinding met de server nodig.</string>
+  <string name="objects_delete_failed">Fout tijdens het verwijderen</string>
+  <string name="objects_merge_failed">Fout tijdens het samenvoegen</string>
+  <string name="objects_delete_product">Weet je zeker dat je product “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_product_hint">Dit verwijdert ook de voorraad, het dagboek en alle andere verwijzingen. Wil je het alleen verbergen en de gegevens houden, schakel het dan uit.</string>
+  <string name="objects_delete_location">Weet je zeker dat je locatie “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_store">Weet je zeker dat je winkel “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_quantity_unit">Weet je zeker dat je hoeveelheidseenheid “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_product_group">Weet je zeker dat je productcategorie “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_chore">Weet je zeker dat je klusje “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_battery">Weet je zeker dat je batterij “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_task_category">Weet je zeker dat je taakcategorie “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_userfield">Weet je zeker dat je gebruikersveld “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_user">Weet je zeker dat je gebruiker “%1$s” wilt verwijderen?</string>
+  <string name="objects_delete_userentity">Weet je zeker dat je gebruikersentiteit “%1$s” wilt verwijderen?</string>
+  <string name="merge_products_title">Producten samenvoegen</string>
+  <string name="merge_product_keep">Product om te behouden</string>
+  <string name="merge_product_keep_hint">Dit product blijft na het samenvoegen bestaan</string>
+  <string name="merge_product_remove">Product om te verwijderen</string>
+  <string name="merge_product_remove_hint">Alle verwijzingen naar dit product gaan naar het behouden product, en dit product verdwijnt</string>
+  <string name="merge_product_required">Een product is vereist</string>
+  <string name="merge_chores_title">Klusjes samenvoegen</string>
+  <string name="merge_chore_keep">Klusje om te behouden</string>
+  <string name="merge_chore_keep_hint">Dit klusje blijft na het samenvoegen bestaan</string>
+  <string name="merge_chore_remove">Klusje om te verwijderen</string>
+  <string name="merge_chore_remove_hint">Alle verwijzingen naar dit klusje gaan naar het behouden klusje, en dit klusje verdwijnt</string>
+  <string name="merge_chore_required">Een klusje is vereist</string>
+  <string name="merge_same">Dit mag niet gelijk zijn aan %1$s</string>
   <string name="objects_column_description">Omschrijving</string>
   <string name="objects_column_product_count">Aantal producten</string>
   <string name="objects_column_period_type">Frequentie</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Weergeven in zijbalkmenu</string>
   <string name="userentity_icon">Icon CSS class</string>
   <string name="userentity_icon_hint">Bijvoorbeeld fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Kopiëren</string>
-  <string name="action_open_in_new_window">Openen in nieuw venster</string>
-  <string name="drop_picture_here">Loslaten om de afbeelding in te stellen</string>
-  <string name="drop_manual_here">Laat de pdf hier los</string>
-  <string name="drop_file_here">Laat het bestand hier los</string>
-  <string name="drop_backup_here">Laat de back-up hier los om hem terug te zetten</string>
-  <string name="drop_only_one">Hier kan maar één bestand worden losgelaten</string>
-  <string name="drop_unreadable">Het bestand kon niet worden gelezen</string>
-  <string name="action_merge">Samenvoegen</string>
-  <string name="action_delete">Verwijderen</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Tijd kiezen</string>
-  <string name="time_picker_dial">Overschakelen naar klok</string>
-  <string name="time_picker_input">Overschakelen naar tekstinvoer</string>
-  <string name="objects_action_offline">Hiervoor is een verbinding met de server nodig.</string>
-  <string name="objects_delete_failed">Fout tijdens het verwijderen</string>
-  <string name="objects_merge_failed">Fout tijdens het samenvoegen</string>
-  <string name="objects_delete_product">Weet je zeker dat je product “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_product_hint">Dit verwijdert ook de voorraad, het dagboek en alle andere verwijzingen. Wil je het alleen verbergen en de gegevens houden, schakel het dan uit.</string>
-  <string name="objects_delete_location">Weet je zeker dat je locatie “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_store">Weet je zeker dat je winkel “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_quantity_unit">Weet je zeker dat je hoeveelheidseenheid “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_product_group">Weet je zeker dat je productcategorie “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_chore">Weet je zeker dat je klusje “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_battery">Weet je zeker dat je batterij “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_task_category">Weet je zeker dat je taakcategorie “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_userfield">Weet je zeker dat je gebruikersveld “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_user">Weet je zeker dat je gebruiker “%1$s” wilt verwijderen?</string>
-  <string name="objects_delete_userentity">Weet je zeker dat je gebruikersentiteit “%1$s” wilt verwijderen?</string>
-  <string name="merge_products_title">Producten samenvoegen</string>
-  <string name="merge_product_keep">Product om te behouden</string>
-  <string name="merge_product_keep_hint">Dit product blijft na het samenvoegen bestaan</string>
-  <string name="merge_product_remove">Product om te verwijderen</string>
-  <string name="merge_product_remove_hint">Alle verwijzingen naar dit product gaan naar het behouden product, en dit product verdwijnt</string>
-  <string name="merge_product_required">Een product is vereist</string>
-  <string name="merge_chores_title">Klusjes samenvoegen</string>
-  <string name="merge_chore_keep">Klusje om te behouden</string>
-  <string name="merge_chore_keep_hint">Dit klusje blijft na het samenvoegen bestaan</string>
-  <string name="merge_chore_remove">Klusje om te verwijderen</string>
-  <string name="merge_chore_remove_hint">Alle verwijzingen naar dit klusje gaan naar het behouden klusje, en dit klusje verdwijnt</string>
-  <string name="merge_chore_required">Een klusje is vereist</string>
-  <string name="merge_same">Dit mag niet gelijk zijn aan %1$s</string>
   <string name="barcode_barcode">Barcode</string>
   <string name="barcode_create">Barcode aanmaken</string>
   <string name="barcode_edit">Barcode bewerken</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Voorraad bewerkt (oud)</string>
   <string name="transaction_transfer_from">Verplaatst van</string>
   <string name="transaction_transfer_to">Verplaatst naar</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d maand</item>
+    <item quantity="other">%1$d maanden</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d jaar</item>
+    <item quantity="other">%1$d jaar</item>
+  </plurals>
   <string name="settings_stock">Voorraadinstellingen</string>
   <string name="data_product_group">Productcategorie</string>
   <string name="stock_settings_default_due_days">Standaard aantal dagen houdbaar</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Decimaalteken automatisch invoegen bij prijzen</string>
   <string name="stock_settings_auto_decimal_separator_hint">Voer de waarde altijd inclusief decimalen in; het decimaalteken wordt ingevoegd volgens het toegestane aantal decimalen</string>
   <string name="data_number_range_invalid">Moet een getal tussen %1$s en %2$s zijn met max. %3$s decimalen</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d maand</item>
-    <item quantity="other">%1$d maanden</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d jaar</item>
-    <item quantity="other">%1$d jaar</item>
-  </plurals>
   <string name="settings_grocy">Grocy-instellingen</string>
   <string name="settings_shopping_list">Instellingen boodschappenlijst</string>
   <string name="settings_recipes">Receptinstellingen</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d taak moet %2$s gebeuren.</item>
     <item quantity="other">%1$d taken moeten %2$s gebeuren.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Dagelijkse melding</string>
   <string name="notifications_time">Tijd</string>
   <string name="notifications_names_and">%1$s en %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">%1$d item is gepland voor vandaag.</item>
     <item quantity="other">%1$d items zijn gepland voor vandaag.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Batterijen</string>
   <string name="battery_tracking_title">Laadcyclus vastleggen</string>
   <string name="batteries_journal_title">Dagboek</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Binnenkort</string>
   <string name="batteries_tracked">Laadcyclus van %1$s vastgelegd op %2$s</string>
   <string name="batteries_undone">Laadcyclus is ongedaan gemaakt</string>
+  <string name="batteries_track_failed">De laadcyclus kon niet worden geregistreerd</string>
+  <string name="batteries_detail_hint">Leg een laadcyclus vast of open het dagboek om het hier te zien</string>
   <string name="battery_field">Batterij</string>
   <string name="battery_required">Kies een batterij</string>
   <string name="battery_charge_cycles_count">Aantal laadcycli</string>
   <string name="battery_undo">Laadcyclus ongedaan maken</string>
-  <string name="grocycode_battery">Batterij</string>
-  <string name="data_not_before_now">Mag niet in de toekomst liggen</string>
-  <string name="equipment_title">Apparatuur</string>
-  <string name="equipment_create">Apparaat aanmaken</string>
-  <string name="equipment_edit">Apparaat bewerken</string>
-  <string name="equipment_form_title">Apparaat</string>
-  <string name="equipment_form_title_new">Nieuw apparaat</string>
-  <string name="equipment_notes">Notities</string>
-  <string name="equipment_manual">Handleiding</string>
-  <string name="equipment_no_manual">Dit apparaat heeft geen handleiding</string>
-  <string name="equipment_no_file">Geen bestand geselecteerd</string>
-  <string name="equipment_download">Bestand downloaden</string>
-  <string name="equipment_open_with">Openen met</string>
-  <string name="equipment_open_failed">Geen app kan dit bestand openen</string>
-  <string name="equipment_fullscreen">Volledig scherm</string>
-  <string name="equipment_fullscreen_exit">Volledig scherm verlaten</string>
-  <string name="equipment_manual_none">Geen bestand geselecteerd</string>
-  <string name="equipment_manual_will_delete">Het huidige bestand wordt bij het opslaan verwijderd</string>
-  <string name="objects_delete_equipment">Weet je zeker dat je apparaat “%1$s” wilt verwijderen?</string>
-  <string name="batteries_track_failed">De laadcyclus kon niet worden geregistreerd</string>
-  <string name="batteries_detail_hint">Leg een laadcyclus vast of open het dagboek om het hier te zien</string>
   <string name="battery_undo_failed">De laadcyclus kon niet ongedaan worden gemaakt</string>
   <string name="battery_code_unknown">Geen batterij gevonden voor deze code</string>
-  <string name="equipment_no_notes">Dit apparaat heeft geen notities</string>
-  <string name="equipment_no_preview">Dit bestand kan hier niet worden getoond, maar je kunt het downloaden.</string>
-  <string name="equipment_save_failed">Het bestand kon niet worden opgeslagen</string>
-  <string name="equipment_choose_file">Kies een PDF-bestand</string>
-  <string name="equipment_detail_hint">Kies een apparaat om het hier te zien</string>
-  <string name="pdf_page">Pagina %1$d van %2$d</string>
+  <string name="grocycode_battery">Batterij</string>
+  <string name="data_not_before_now">Mag niet in de toekomst liggen</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d batterij had al opgeladen moeten zijn.</item>
     <item quantity="other">%1$d batterijen hadden al opgeladen moeten zijn.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d batterij moet %2$s worden opgeladen.</item>
     <item quantity="other">%1$d batterijen moeten %2$s worden opgeladen.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Apparatuur</string>
+  <string name="equipment_create">Apparaat aanmaken</string>
+  <string name="equipment_edit">Apparaat bewerken</string>
+  <string name="equipment_form_title">Apparaat</string>
+  <string name="equipment_form_title_new">Nieuw apparaat</string>
+  <string name="equipment_notes">Notities</string>
+  <string name="equipment_manual">Handleiding</string>
+  <string name="equipment_no_manual">Dit apparaat heeft geen handleiding</string>
+  <string name="equipment_no_notes">Dit apparaat heeft geen notities</string>
+  <string name="equipment_no_file">Geen bestand geselecteerd</string>
+  <string name="equipment_no_preview">Dit bestand kan hier niet worden getoond, maar je kunt het downloaden.</string>
+  <string name="equipment_download">Bestand downloaden</string>
+  <string name="equipment_open_with">Openen met</string>
+  <string name="equipment_open_failed">Geen app kan dit bestand openen</string>
+  <string name="equipment_save_failed">Het bestand kon niet worden opgeslagen</string>
+  <string name="equipment_fullscreen">Volledig scherm</string>
+  <string name="equipment_fullscreen_exit">Volledig scherm verlaten</string>
+  <string name="equipment_choose_file">Kies een PDF-bestand</string>
+  <string name="equipment_manual_none">Geen bestand geselecteerd</string>
+  <string name="equipment_manual_will_delete">Het huidige bestand wordt bij het opslaan verwijderd</string>
+  <string name="equipment_detail_hint">Kies een apparaat om het hier te zien</string>
+  <string name="objects_delete_equipment">Weet je zeker dat je apparaat “%1$s” wilt verwijderen?</string>
+  <string name="pdf_page">Pagina %1$d van %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d apparaat</item>
     <item quantity="other">%1$d apparaten</item>
