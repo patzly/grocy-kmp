@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Aufgabenliste</string>
   <string name="widget_tasks_description">Deine offenen Aufgaben nach Fälligkeit, überfällige hervorgehoben</string>
   <string name="widget_error">Dieses Widget konnte nicht geladen werden</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Der Monat mit allem, was an jedem Tag fällig ist</string>
   <string name="widget_schedule_label">Kalenderliste</string>
   <string name="widget_schedule_description">Was ab heute fällig ist</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Rasen mähen</string>
   <string name="widget_sample_buy_seeds">Samen kaufen</string>
   <string name="widget_sample_water_plants">Pflanzen gießen</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Brot</string>
   <string name="widget_sample_eggs">Eier</string>
   <string name="widget_sample_apples">Äpfel</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Rezept importieren</string>
 </resources>
