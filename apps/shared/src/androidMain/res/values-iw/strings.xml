@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">רשימת משימות</string>
   <string name="widget_tasks_description">המשימות לביצוע לפי מועד היעד, אלה שבאיחור מודגשות</string>
   <string name="widget_error">לא ניתן היה לטעון את הווידג׳ט</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">החודש עם כל מה שמגיע למועדו בכל יום</string>
   <string name="widget_schedule_label">רשימת היומן</string>
   <string name="widget_schedule_description">מה שמגיע למועדו מהיום והלאה</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">לכסח את הדשא</string>
   <string name="widget_sample_buy_seeds">לקנות זרעים</string>
   <string name="widget_sample_water_plants">להשקות את הצמחים</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">לחם</string>
   <string name="widget_sample_eggs">ביצים</string>
   <string name="widget_sample_apples">תפוחים</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">ייבוא מתכון</string>
 </resources>
