@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Quant a</string>
   <string name="title_feedback">Comentaris</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Disminueix</string>
   <string name="action_increase">Augmenta</string>
   <string name="action_cancel">Cancel·la</string>
+  <string name="action_discard">Descarta</string>
   <string name="action_close">Tanca</string>
   <string name="action_update">Actualitza</string>
   <string name="action_later">Més tard</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Mostra el registre</string>
   <string name="action_reload">Torna a carregar</string>
   <string name="action_copy_to_clipboard">Copia</string>
+  <string name="action_copy">Copia</string>
+  <string name="action_open_in_new_window">Obre en una finestra nova</string>
+  <string name="drop_picture_here">Deixa anar per posar la imatge</string>
+  <string name="drop_manual_here">Deixa anar el PDF aquí</string>
+  <string name="drop_file_here">Deixa anar el fitxer aquí</string>
+  <string name="drop_backup_here">Deixa anar la còpia de seguretat aquí per restaurar-la</string>
+  <string name="drop_only_one">Aquí només es pot deixar anar un fitxer</string>
+  <string name="drop_unreadable">No s’ha pogut llegir el fitxer</string>
+  <string name="action_merge">Combina</string>
+  <string name="action_delete">Elimina</string>
+  <string name="action_ok">D’acord</string>
+  <string name="time_picker_title">Selecciona l’hora</string>
+  <string name="time_picker_dial">Canvia a l’entrada amb rellotge</string>
+  <string name="time_picker_input">Canvia a l’entrada de text</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Tria un element de la llista</string>
+  <string name="msg_unsaved_changes">Canvis no desats</string>
+  <string name="msg_unsaved_changes_description">Vols desar els canvis abans de sortir o descartar-los?</string>
   <string name="msg_recommend">Grocy gestiona la compra i la llar al teu propi servidor Grocy: %1$s</string>
   <string name="msg_feedback">Tens desitjos, preguntes o has trobat un error? Contacta’m i t’ajudaré de gust.\nSi no, em faria molta il·lusió una bona valoració a Play Store.</string>
   <string name="msg_unlock">Dona suport al desenvolupament</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Et donem la benvinguda a Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Servidor propi</string>
   <string name="login_choice_demo_server">Servidor de demostració</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Cada inici de sessió queda desat en aquest dispositiu. Per afegir-ne un altre, tria «Tanca la sessió» i inicia la sessió amb l’altre compte o servidor; el primer es conserva. A la pantalla d’inici, toca el logotip de dalt per veure totes les sessions i canviar amb un toc. En una pantalla tàctil, lliscar cap avall sobre el logotip porta directament a la següent. En iniciar la sessió, també les trobes a «Sessions desades».</string>
   <string name="help_problems">On puc informar d’un problema?</string>
   <string name="help_problems_answer">A Quant a, pots obrir una incidència nova a GitHub per informar d’errors o demanar funcions, o contactar amb el desenvolupador per correu electrònic.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Actualització disponible</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Colors i brillantor de l’aplicació</string>
   <string name="settings_theme_dynamic">Dinàmic</string>
   <string name="settings_theme_static">Estàtic</string>
+  <string name="settings_style_tonal_spot">Tonal</string>
+  <string name="settings_style_neutral">Neutre</string>
+  <string name="settings_style_vibrant">Vibrant</string>
+  <string name="settings_style_rainbow">Arc de Sant Martí</string>
+  <string name="settings_style_monochrome">Monocrom</string>
   <string name="settings_theme_hue">To</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Clar</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Desa per afegir codis de barres i conversions d’unitats</string>
   <string name="log_empty">No s’ha registrat cap error</string>
   <string name="log_report_crash">Si l’aplicació s’ha bloquejat o alguna cosa ha anat malament, copia el registre i envia’l amb els teus comentaris perquè es pugui corregir l’error.</string>
-  <string name="action_discard">Descarta</string>
-  <string name="msg_choose_from_list">Tria un element de la llista</string>
-  <string name="msg_unsaved_changes">Canvis no desats</string>
-  <string name="msg_unsaved_changes_description">Vols desar els canvis abans de sortir o descartar-los?</string>
-  <string name="settings_style_tonal_spot">Tonal</string>
-  <string name="settings_style_neutral">Neutre</string>
-  <string name="settings_style_vibrant">Vibrant</string>
-  <string name="settings_style_rainbow">Arc de Sant Martí</string>
-  <string name="settings_style_monochrome">Monocrom</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Encara no hi ha elements</string>
   <string name="objects_empty_filtered">Cap element coincideix amb el filtre</string>
   <string name="objects_select_hint">Tria un element de la llista per editar-lo aquí</string>
+  <string name="objects_action_offline">Això requereix una connexió amb el servidor.</string>
+  <string name="objects_delete_failed">Error en esborrar</string>
+  <string name="objects_merge_failed">Error en combinar</string>
+  <string name="objects_delete_product">Segur que vols eliminar el producte «%1$s»?</string>
+  <string name="objects_delete_product_hint">També elimina l’estoc, el diari i totes les altres referències. Per només amagar-lo i conservar les dades, desactiva’l.</string>
+  <string name="objects_delete_location">Segur que vols eliminar la ubicació «%1$s»?</string>
+  <string name="objects_delete_store">Segur que vols eliminar la botiga «%1$s»?</string>
+  <string name="objects_delete_quantity_unit">Segur que vols eliminar la unitat «%1$s»?</string>
+  <string name="objects_delete_product_group">Segur que vols eliminar el grup de productes «%1$s»?</string>
+  <string name="objects_delete_chore">Segur que vols eliminar la feina de casa «%1$s»?</string>
+  <string name="objects_delete_battery">Segur que vols eliminar la bateria «%1$s»?</string>
+  <string name="objects_delete_task_category">Segur que vols eliminar la categoria de tasca «%1$s»?</string>
+  <string name="objects_delete_userfield">Segur que vols eliminar el camp personalitzat «%1$s»?</string>
+  <string name="objects_delete_user">Segur que vols eliminar l’usuari «%1$s»?</string>
+  <string name="objects_delete_userentity">Segur que vols eliminar l’entitat personalitzada «%1$s»?</string>
+  <string name="merge_products_title">Combina productes</string>
+  <string name="merge_product_keep">Producte a mantenir</string>
+  <string name="merge_product_keep_hint">Aquest producte es manté després de combinar</string>
+  <string name="merge_product_remove">Producte a eliminar</string>
+  <string name="merge_product_remove_hint">Totes les referències a aquest producte passen al producte mantingut, i aquest deixa d’existir</string>
+  <string name="merge_product_required">Es requereix un producte</string>
+  <string name="merge_chores_title">Combina feines de casa</string>
+  <string name="merge_chore_keep">Feina a mantenir</string>
+  <string name="merge_chore_keep_hint">Aquesta feina es manté després de combinar</string>
+  <string name="merge_chore_remove">Feina a eliminar</string>
+  <string name="merge_chore_remove_hint">Totes les referències a aquesta feina passen a la mantinguda, i aquesta deixa d’existir</string>
+  <string name="merge_chore_required">Es requereix una feina</string>
+  <string name="merge_same">No pot ser igual a %1$s</string>
   <string name="objects_column_description">Descripció</string>
   <string name="objects_column_product_count">Quantitat de productes</string>
   <string name="objects_column_period_type">Tipus de període</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Mostra al pla d’àpats lateral</string>
   <string name="userentity_icon">Classe CSS de la icona</string>
   <string name="userentity_icon_hint">Per exemple, fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Copia</string>
-  <string name="action_open_in_new_window">Obre en una finestra nova</string>
-  <string name="drop_picture_here">Deixa anar per posar la imatge</string>
-  <string name="drop_manual_here">Deixa anar el PDF aquí</string>
-  <string name="drop_file_here">Deixa anar el fitxer aquí</string>
-  <string name="drop_backup_here">Deixa anar la còpia de seguretat aquí per restaurar-la</string>
-  <string name="drop_only_one">Aquí només es pot deixar anar un fitxer</string>
-  <string name="drop_unreadable">No s’ha pogut llegir el fitxer</string>
-  <string name="action_merge">Combina</string>
-  <string name="action_delete">Elimina</string>
-  <string name="action_ok">D’acord</string>
-  <string name="time_picker_title">Selecciona l’hora</string>
-  <string name="time_picker_dial">Canvia a l’entrada amb rellotge</string>
-  <string name="time_picker_input">Canvia a l’entrada de text</string>
-  <string name="objects_action_offline">Això requereix una connexió amb el servidor.</string>
-  <string name="objects_delete_failed">Error en esborrar</string>
-  <string name="objects_merge_failed">Error en combinar</string>
-  <string name="objects_delete_product">Segur que vols eliminar el producte «%1$s»?</string>
-  <string name="objects_delete_product_hint">També elimina l’estoc, el diari i totes les altres referències. Per només amagar-lo i conservar les dades, desactiva’l.</string>
-  <string name="objects_delete_location">Segur que vols eliminar la ubicació «%1$s»?</string>
-  <string name="objects_delete_store">Segur que vols eliminar la botiga «%1$s»?</string>
-  <string name="objects_delete_quantity_unit">Segur que vols eliminar la unitat «%1$s»?</string>
-  <string name="objects_delete_product_group">Segur que vols eliminar el grup de productes «%1$s»?</string>
-  <string name="objects_delete_chore">Segur que vols eliminar la feina de casa «%1$s»?</string>
-  <string name="objects_delete_battery">Segur que vols eliminar la bateria «%1$s»?</string>
-  <string name="objects_delete_task_category">Segur que vols eliminar la categoria de tasca «%1$s»?</string>
-  <string name="objects_delete_userfield">Segur que vols eliminar el camp personalitzat «%1$s»?</string>
-  <string name="objects_delete_user">Segur que vols eliminar l’usuari «%1$s»?</string>
-  <string name="objects_delete_userentity">Segur que vols eliminar l’entitat personalitzada «%1$s»?</string>
-  <string name="merge_products_title">Combina productes</string>
-  <string name="merge_product_keep">Producte a mantenir</string>
-  <string name="merge_product_keep_hint">Aquest producte es manté després de combinar</string>
-  <string name="merge_product_remove">Producte a eliminar</string>
-  <string name="merge_product_remove_hint">Totes les referències a aquest producte passen al producte mantingut, i aquest deixa d’existir</string>
-  <string name="merge_product_required">Es requereix un producte</string>
-  <string name="merge_chores_title">Combina feines de casa</string>
-  <string name="merge_chore_keep">Feina a mantenir</string>
-  <string name="merge_chore_keep_hint">Aquesta feina es manté després de combinar</string>
-  <string name="merge_chore_remove">Feina a eliminar</string>
-  <string name="merge_chore_remove_hint">Totes les referències a aquesta feina passen a la mantinguda, i aquesta deixa d’existir</string>
-  <string name="merge_chore_required">Es requereix una feina</string>
-  <string name="merge_same">No pot ser igual a %1$s</string>
   <string name="barcode_barcode">Codi de barres</string>
   <string name="barcode_create">Crea codi de barres</string>
   <string name="barcode_edit">Edita codi de barres</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Entrada editada (antiga)</string>
   <string name="transaction_transfer_from">Transferència des de</string>
   <string name="transaction_transfer_to">Transferència cap a</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d mes</item>
+    <item quantity="other">%1$d mesos</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d any</item>
+    <item quantity="other">%1$d anys</item>
+  </plurals>
   <string name="settings_stock">Configuració de l’estoc</string>
   <string name="data_product_group">Grup de productes</string>
   <string name="stock_settings_default_due_days">Dies de consum per defecte</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Afegeix el separador decimal automàticament als preus</string>
   <string name="stock_settings_auto_decimal_separator_hint">Introdueix sempre el valor amb els decimals; el separador s’afegeix segons els decimals permesos</string>
   <string name="data_number_range_invalid">Ha de ser un nombre entre %1$s i %2$s amb un màxim de %3$s decimals</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d mes</item>
-    <item quantity="other">%1$d mesos</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d any</item>
-    <item quantity="other">%1$d anys</item>
-  </plurals>
   <string name="settings_grocy">Configuració de Grocy</string>
   <string name="settings_shopping_list">Configuració de la llista de la compra</string>
   <string name="settings_recipes">Configuració de les receptes</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d tasca s’ha de fer %2$s.</item>
     <item quantity="other">%1$d tasques s’han de fer %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Notificació diària</string>
   <string name="notifications_time">Hora</string>
   <string name="notifications_names_and">%1$s i %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">%1$d entrada planificada per avui.</item>
     <item quantity="other">%1$d entrades planificades per avui.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Bateries</string>
   <string name="battery_tracking_title">Registra un cicle de càrrega</string>
   <string name="batteries_journal_title">Diari</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Aviat</string>
   <string name="batteries_tracked">Cicle de càrrega de %1$s registrat el %2$s</string>
   <string name="batteries_undone">Cicle de càrrega desfet</string>
+  <string name="batteries_track_failed">No s’ha pogut registrar el cicle de càrrega</string>
+  <string name="batteries_detail_hint">Registra un cicle de càrrega o obre el diari per veure’l aquí</string>
   <string name="battery_field">Bateria</string>
   <string name="battery_required">Cal seleccionar una bateria</string>
   <string name="battery_charge_cycles_count">Cicles de càrrega</string>
   <string name="battery_undo">Desfés el cicle de càrrega</string>
-  <string name="grocycode_battery">Bateria</string>
-  <string name="data_not_before_now">No pot ser en el futur</string>
-  <string name="equipment_title">Equipament</string>
-  <string name="equipment_create">Crea equipament</string>
-  <string name="equipment_edit">Edita equipament</string>
-  <string name="equipment_form_title">Equipament</string>
-  <string name="equipment_form_title_new">Equipament nou</string>
-  <string name="equipment_notes">Notes</string>
-  <string name="equipment_manual">Manual</string>
-  <string name="equipment_no_manual">Aquest equipament no té manual</string>
-  <string name="equipment_no_file">Cap fitxer seleccionat</string>
-  <string name="equipment_download">Baixa el fitxer</string>
-  <string name="equipment_open_with">Obre amb</string>
-  <string name="equipment_open_failed">Cap aplicació pot obrir aquest fitxer</string>
-  <string name="equipment_fullscreen">Pantalla completa</string>
-  <string name="equipment_fullscreen_exit">Surt de la pantalla completa</string>
-  <string name="equipment_manual_none">Cap fitxer seleccionat</string>
-  <string name="equipment_manual_will_delete">El fitxer actual s’eliminarà en desar</string>
-  <string name="objects_delete_equipment">Segur que vols eliminar l’equipament «%1$s»?</string>
-  <string name="batteries_track_failed">No s’ha pogut registrar el cicle de càrrega</string>
-  <string name="batteries_detail_hint">Registra un cicle de càrrega o obre el diari per veure’l aquí</string>
   <string name="battery_undo_failed">No s’ha pogut desfer el cicle de càrrega</string>
   <string name="battery_code_unknown">No s’ha trobat cap bateria per a aquest codi</string>
-  <string name="equipment_no_notes">Aquest equipament no té notes</string>
-  <string name="equipment_no_preview">Aquest fitxer no es pot mostrar aquí, però el pots baixar.</string>
-  <string name="equipment_save_failed">No s’ha pogut desar el fitxer</string>
-  <string name="equipment_choose_file">Tria un fitxer PDF</string>
-  <string name="equipment_detail_hint">Tria un equipament per veure’l aquí</string>
-  <string name="pdf_page">Pàgina %1$d de %2$d</string>
+  <string name="grocycode_battery">Bateria</string>
+  <string name="data_not_before_now">No pot ser en el futur</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d bateria s’hauria d’haver carregat.</item>
     <item quantity="other">%1$d bateries s’haurien d’haver carregat.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d bateria s’ha de carregar %2$s.</item>
     <item quantity="other">%1$d bateries s’han de carregar %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Equipament</string>
+  <string name="equipment_create">Crea equipament</string>
+  <string name="equipment_edit">Edita equipament</string>
+  <string name="equipment_form_title">Equipament</string>
+  <string name="equipment_form_title_new">Equipament nou</string>
+  <string name="equipment_notes">Notes</string>
+  <string name="equipment_manual">Manual</string>
+  <string name="equipment_no_manual">Aquest equipament no té manual</string>
+  <string name="equipment_no_notes">Aquest equipament no té notes</string>
+  <string name="equipment_no_file">Cap fitxer seleccionat</string>
+  <string name="equipment_no_preview">Aquest fitxer no es pot mostrar aquí, però el pots baixar.</string>
+  <string name="equipment_download">Baixa el fitxer</string>
+  <string name="equipment_open_with">Obre amb</string>
+  <string name="equipment_open_failed">Cap aplicació pot obrir aquest fitxer</string>
+  <string name="equipment_save_failed">No s’ha pogut desar el fitxer</string>
+  <string name="equipment_fullscreen">Pantalla completa</string>
+  <string name="equipment_fullscreen_exit">Surt de la pantalla completa</string>
+  <string name="equipment_choose_file">Tria un fitxer PDF</string>
+  <string name="equipment_manual_none">Cap fitxer seleccionat</string>
+  <string name="equipment_manual_will_delete">El fitxer actual s’eliminarà en desar</string>
+  <string name="equipment_detail_hint">Tria un equipament per veure’l aquí</string>
+  <string name="objects_delete_equipment">Segur que vols eliminar l’equipament «%1$s»?</string>
+  <string name="pdf_page">Pàgina %1$d de %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d equipament</item>
     <item quantity="other">%1$d equipaments</item>
