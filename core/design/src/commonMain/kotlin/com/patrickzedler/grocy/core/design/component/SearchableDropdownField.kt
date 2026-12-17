@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -423,7 +424,11 @@ fun SearchableDropdownField(
                     .focusProperties { canFocus = false }
                     .clearAndSetSemantics {}
                     .clickCursor()
-                    .clickable(interactionSource = null, indication = null) {
+                    .clickable(
+                        interactionSource = null,
+                        // Hover and press like a field that opens a date picker
+                        indication = ripple(focusRingShape = RoundedTextFieldDefaults.shape),
+                    ) {
                         (focusRequester ?: ownFocusRequester).requestFocus()
                         toggleMenu()
                     },
