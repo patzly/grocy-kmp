@@ -4,9 +4,10 @@ Languages and the rules for writing a translation. Moved from CLAUDE.md.
 
 Translations: English (`values/`) plus the languages of grocy-android's app resources (ca, cs,
 de, el, es, et, fr, he, hu, it, ja, nb, nl, pl, pt-BR, pt-PT, ru, sk, sv, tr, uk, zh-CN,
-zh-TW; regions as `values-pt-rBR`). Hebrew exists twice, `values-he` (browsers) and an
-identical `values-iw` (Android still reports the old code, Compose Resources match exactly);
-the Android `localeFilters` include `iw` too. Android lays RTL languages out right to left by
+zh-TW; regions as `values-pt-rBR`). Hebrew is kept as `values-iw`, the old code Android still
+reports (Compose Resources match exactly); browsers ask for `he`, so `core:resources` builds an
+identical `values-he` from it (`composeResourcesWithHebrew`, never in the repository). The
+Android `localeFilters` include `iw` too. Android lays RTL languages out right to left by
 itself, the web app sets `LocalLayoutDirection` and `<html dir>` from `isRightToLeft`
 (core:model).
 
@@ -15,12 +16,14 @@ itself, the web app sets `LocalLayoutDirection` and `<html dir>` from `isRightTo
 Since the first release candidate (1.0.0-rc1) every language was reviewed once more, and from
 then on the repository only changes English:
 
-- New or changed strings are written in `values/strings.xml` (and `apps/shared`'s Android
-  resources) only. Transifex picks them up as source strings.
+- New or changed strings are written in `values/strings.xml` (and the Android resources of
+  `apps/shared` and `apps/wear`) only. Transifex picks them up as source strings.
 - Every other language is edited only in Transifex, by translators and reviewers; its files are
   pulled back into the repository as they come, never edited here by hand. A fix to a
   translation goes to Transifex, or it is overwritten by the next pull.
-- `values-iw` is not a Transifex language: after a pull it is copied from `values-he`.
+- `transifex.yml` in the repository root lists the three sources (`core:resources`, the Android
+  resources of `apps/shared` and `apps/wear`) and maps Transifex's codes to the resource
+  qualifiers, Hebrew `he` to `iw`. Downloads hold only translated strings.
 - Changing an English string keeps its key: Transifex marks the string as untranslated in
   every language by itself.
 - Until a language has its translation of a new or changed string, the app shows English there.

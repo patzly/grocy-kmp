@@ -13,8 +13,8 @@ class LocalesConfigTest {
     // Gradle runs host tests in the module directory
     private val resources = File("../../core/resources/src/commonMain/composeResources")
 
-    /** Translations that exist twice: Android still reports the old ISO code. */
-    private val legacyCopies = mapOf("he" to "iw")
+    /** Translations kept under the old code Android reports; the build adds the new one. */
+    private val legacyCodes = mapOf("he" to "iw")
 
     @Test
     fun localesConfigListsEveryAppLanguage() {
@@ -42,7 +42,7 @@ class LocalesConfigTest {
     @Test
     fun everyAppLanguageAndNothingElseHasATranslation() {
         // English is the base in values/, every other language needs values-<qualifier>/
-        val expected = AppLanguages.drop(1).map(::qualifierOf) + legacyCopies.values
+        val expected = AppLanguages.drop(1).map { legacyCodes[it] ?: qualifierOf(it) }
 
         assertEquals(expected.sorted(), translationDirectories().sorted())
     }
@@ -62,12 +62,16 @@ class LocalesConfigTest {
     }
 
     @Test
-    fun legacyCopiesEqualTheirTranslation() {
-        legacyCopies.forEach { (tag, legacy) ->
+    fun buildAddsTheNewCodeOfLegacyTranslations() {
+        // Compiling this test ran the copy of core:resources, browsers ask for "he"
+        val generated =
+            File("../../core/resources/build/generated/composeResourcesWithHebrew/commonMain")
+
+        legacyCodes.forEach { (tag, legacy) ->
             assertEquals(
-                File(resources, "values-$tag/strings.xml").readText(),
                 File(resources, "values-$legacy/strings.xml").readText(),
-                "values-$legacy must be a copy of values-$tag",
+                File(generated, "values-$tag/strings.xml").readText(),
+                "values-$tag must be built from values-$legacy",
             )
         }
     }

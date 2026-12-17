@@ -391,8 +391,8 @@ object. Platform specifics come in through `PlatformDependencies` (`AndroidPlatf
   of `google/material-design-icons`, not `_fill1`), never filled variants; vectors use the
   960 viewport with y shifted by 960 like the existing files.
 - Mark URLs and names `translatable="false"`. Only English (`values/`) is edited in the
-  repository; every other language comes from Transifex (`values-iw` copied from `values-he`),
-  details in `docs/translations.md`.
+  repository; every other language comes from Transifex (`transifex.yml`, Hebrew only as
+  `values-iw`), details in `docs/translations.md`.
 - Long texts (changelog, licenses) are files in `composeResources/files/`, rendered by
   `FormattedText` with its own markup (`docs/ui.md`).
 - Android-only resources (launcher icon, splash, themes, `app_name_nightly`, the widgets' icons,
