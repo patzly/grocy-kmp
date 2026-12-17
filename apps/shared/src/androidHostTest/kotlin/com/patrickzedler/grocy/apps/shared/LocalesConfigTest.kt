@@ -88,6 +88,23 @@ class LocalesConfigTest {
     }
 
     @Test
+    fun theAppNameIsNeverTranslated() {
+        // Transifex would count it as missing in every language
+        val sources = listOf(
+            File(resources, "values/strings.xml"),
+            File("src/androidMain/res/values/strings.xml"),
+            File("../wear/src/main/res/values/strings.xml"),
+        )
+
+        sources.forEach { source ->
+            assertTrue(
+                """<string name="app_name" translatable="false">""" in source.readText(),
+                source.path,
+            )
+        }
+    }
+
+    @Test
     fun buildShowsTheTextsWithoutAndroidsEscapes() {
         val english = File(generated, "values/strings.xml").strings()
 
