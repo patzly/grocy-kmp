@@ -207,51 +207,42 @@
   <string name="start_select_hint">Tria una secció per mostrar-la aquí</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Tens %1$d producte en estoc</item>
-    <item quantity="many">Tens %1$d productes en estoc</item>
     <item quantity="other">Tens %1$d productes en estoc</item>
   </plurals>
   <plurals name="start_stock_in_stock_value">
     <item quantity="one">Tens %1$d producte en estoc amb un valor de %2$s</item>
-    <item quantity="many">Tens %1$d productes en estoc amb un valor de %2$s</item>
     <item quantity="other">Tens %1$d productes en estoc amb un valor de %2$s</item>
   </plurals>
   <string name="start_summary_intro_list">%1$s:</string>
   <string name="start_list_join">%1$s, %2$s</string>
   <plurals name="start_stock_due_soon">
     <item quantity="one">%1$d producte caduca %2$s.</item>
-    <item quantity="many">%1$d productes caduquen %2$s.</item>
     <item quantity="other">%1$d productes caduquen %2$s.</item>
   </plurals>
   <plurals name="start_stock_within_days">
     <item quantity="one">en el pròxim dia</item>
-    <item quantity="many">en els pròxims %1$d dies</item>
     <item quantity="other">en els pròxims %1$d dies</item>
   </plurals>
   <plurals name="start_stock_overdue">
     <item quantity="one">%1$d producte ha passat la data.</item>
-    <item quantity="many">%1$d productes han passat la data.</item>
     <item quantity="other">%1$d productes han passat la data.</item>
   </plurals>
   <plurals name="start_stock_expired">
     <item quantity="one">%1$d producte està caducat.</item>
-    <item quantity="many">%1$d productes estan caducats.</item>
     <item quantity="other">%1$d productes estan caducats.</item>
   </plurals>
   <plurals name="start_stock_below_min">
     <item quantity="one">%1$d producte és per sota de l’estoc mínim.</item>
-    <item quantity="many">%1$d productes són per sota de l’estoc mínim.</item>
     <item quantity="other">%1$d productes són per sota de l’estoc mínim.</item>
   </plurals>
   <plurals name="start_stock_some_on_lists">
     <item quantity="one">%1$d d’ells és en una llista de la compra.</item>
-    <item quantity="many">%1$d d’ells són a les teves llistes de la compra.</item>
     <item quantity="other">%1$d d’ells són a les teves llistes de la compra.</item>
   </plurals>
   <string name="start_stock_one_on_list">És en una llista de la compra.</string>
   <string name="start_stock_all_on_lists">Tots són a les teves llistes de la compra.</string>
   <plurals name="start_shopping_list_undone">
     <item quantity="one">%1$d article per comprar</item>
-    <item quantity="many">%1$d articles per comprar</item>
     <item quantity="other">%1$d articles per comprar</item>
   </plurals>
   <string name="start_shopping_list_nothing">Res per comprar</string>
@@ -438,52 +429,42 @@
   <string name="masterdata_userentities">Entitats personalitzades</string>
   <plurals name="masterdata_products_count">
     <item quantity="one">%1$d producte</item>
-    <item quantity="many">%1$d productes</item>
     <item quantity="other">%1$d productes</item>
   </plurals>
   <plurals name="masterdata_locations_count">
     <item quantity="one">%1$d ubicació</item>
-    <item quantity="many">%1$d ubicacions</item>
     <item quantity="other">%1$d ubicacions</item>
   </plurals>
   <plurals name="masterdata_stores_count">
     <item quantity="one">%1$d botiga</item>
-    <item quantity="many">%1$d botigues</item>
     <item quantity="other">%1$d botigues</item>
   </plurals>
   <plurals name="masterdata_quantity_units_count">
     <item quantity="one">%1$d unitat</item>
-    <item quantity="many">%1$d unitats</item>
     <item quantity="other">%1$d unitats</item>
   </plurals>
   <plurals name="masterdata_product_groups_count">
     <item quantity="one">%1$d grup de productes</item>
-    <item quantity="many">%1$d grups de productes</item>
     <item quantity="other">%1$d grups de productes</item>
   </plurals>
   <plurals name="masterdata_chores_count">
     <item quantity="one">%1$d feina de casa</item>
-    <item quantity="many">%1$d feines de casa</item>
     <item quantity="other">%1$d feines de casa</item>
   </plurals>
   <plurals name="masterdata_batteries_count">
     <item quantity="one">%1$d bateria</item>
-    <item quantity="many">%1$d bateries</item>
     <item quantity="other">%1$d bateries</item>
   </plurals>
   <plurals name="masterdata_task_categories_count">
     <item quantity="one">%1$d categoria de tasca</item>
-    <item quantity="many">%1$d categories de tasca</item>
     <item quantity="other">%1$d categories de tasca</item>
   </plurals>
   <plurals name="masterdata_userfields_count">
     <item quantity="one">%1$d camp personalitzat</item>
-    <item quantity="many">%1$d camps personalitzats</item>
     <item quantity="other">%1$d camps personalitzats</item>
   </plurals>
   <plurals name="masterdata_userentities_count">
     <item quantity="one">%1$d entitat personalitzada</item>
-    <item quantity="many">%1$d entitats personalitzades</item>
     <item quantity="other">%1$d entitats personalitzades</item>
   </plurals>
 
@@ -491,7 +472,6 @@
   <string name="stock_overview_title">Resum de l’estoc</string>
   <plurals name="stock_overview_products">
     <item quantity="one">%1$d producte</item>
-    <item quantity="many">%1$d productes</item>
     <item quantity="other">%1$d productes</item>
   </plurals>
   <string name="stock_overview_total_value">Valor total: %1$s</string>
@@ -754,7 +734,6 @@
   <string name="objects_column_sort_number">Ordre</string>
   <plurals name="objects_charge_interval_value">
     <item quantity="one">Cicle de càrrega cada dia</item>
-    <item quantity="many">Cicle de càrrega cada %1$d dies</item>
     <item quantity="other">Cicle de càrrega cada %1$d dies</item>
   </plurals>
   <string name="objects_sort_number_value">Ordre: %1$s</string>
@@ -803,27 +782,22 @@
   <string name="chore_period_interval">Interval</string>
   <plurals name="chore_every_hours">
     <item quantity="one">Cada hora</item>
-    <item quantity="many">Cada %1$d hores</item>
     <item quantity="other">Cada %1$d hores</item>
   </plurals>
   <plurals name="chore_every_days">
     <item quantity="one">Cada dia</item>
-    <item quantity="many">Cada %1$d dies</item>
     <item quantity="other">Cada %1$d dies</item>
   </plurals>
   <plurals name="chore_every_weeks">
     <item quantity="one">Cada setmana</item>
-    <item quantity="many">Cada %1$d setmanes</item>
     <item quantity="other">Cada %1$d setmanes</item>
   </plurals>
   <plurals name="chore_every_months">
     <item quantity="one">Cada mes</item>
-    <item quantity="many">Cada %1$d mesos</item>
     <item quantity="other">Cada %1$d mesos</item>
   </plurals>
   <plurals name="chore_every_years">
     <item quantity="one">Cada any</item>
-    <item quantity="many">Cada %1$d anys</item>
     <item quantity="other">Cada %1$d anys</item>
   </plurals>
   <string name="chore_day_of_month">Dia del mes</string>
@@ -838,27 +812,22 @@
   <string name="chore_schedule_manually">La pròxima execució no es programa</string>
   <plurals name="chore_schedule_hourly">
     <item quantity="one">La pròxima execució es programa %1$d hora després de l’última</item>
-    <item quantity="many">La pròxima execució es programa %1$d hores després de l’última</item>
     <item quantity="other">La pròxima execució es programa %1$d hores després de l’última</item>
   </plurals>
   <plurals name="chore_schedule_daily">
     <item quantity="one">La pròxima execució es programa cada dia a la mateixa hora (segons la data d’inici)</item>
-    <item quantity="many">La pròxima execució es programa cada %1$d dies a la mateixa hora (segons la data d’inici)</item>
     <item quantity="other">La pròxima execució es programa cada %1$d dies a la mateixa hora (segons la data d’inici)</item>
   </plurals>
   <plurals name="chore_schedule_weekly">
     <item quantity="one">La pròxima execució es programa cada setmana els dies triats</item>
-    <item quantity="many">La pròxima execució es programa cada %1$d setmanes els dies triats</item>
     <item quantity="other">La pròxima execució es programa cada %1$d setmanes els dies triats</item>
   </plurals>
   <plurals name="chore_schedule_monthly">
     <item quantity="one">La pròxima execució es programa cada mes el dia triat</item>
-    <item quantity="many">La pròxima execució es programa cada %1$d mesos el dia triat</item>
     <item quantity="other">La pròxima execució es programa cada %1$d mesos el dia triat</item>
   </plurals>
   <plurals name="chore_schedule_yearly">
     <item quantity="one">La pròxima execució es programa cada any el mateix dia (segons la data d’inici)</item>
-    <item quantity="many">La pròxima execució es programa cada %1$d anys el mateix dia (segons la data d’inici)</item>
     <item quantity="other">La pròxima execució es programa cada %1$d anys el mateix dia (segons la data d’inici)</item>
   </plurals>
   <string name="chore_schedule_adaptive">La pròxima execució es programa dinàmicament segons la freqüència mitjana de les execucions anteriors</string>
@@ -1093,12 +1062,10 @@
   <string name="data_number_range_invalid">Ha de ser un nombre entre %1$s i %2$s amb un màxim de %3$s decimals</string>
   <plurals name="journal_months">
     <item quantity="one">%1$d mes</item>
-    <item quantity="many">%1$d mesos</item>
     <item quantity="other">%1$d mesos</item>
   </plurals>
   <plurals name="journal_years">
     <item quantity="one">%1$d any</item>
-    <item quantity="many">%1$d anys</item>
     <item quantity="other">%1$d anys</item>
   </plurals>
   <string name="settings_grocy">Configuració de Grocy</string>
@@ -1266,7 +1233,6 @@
   <string name="pending_meal_plan_undone">Marcat com a no fet</string>
   <plurals name="pending_shopping_list_items">
     <item quantity="one">%1$d element canviat</item>
-    <item quantity="many">%1$d elements canviats</item>
     <item quantity="other">%1$d elements canviats</item>
   </plurals>
   <string name="pending_shopping_list_notes">Notes canviades</string>
@@ -1278,41 +1244,34 @@
   <string name="pending_dismiss_all">Amaga-ho tot</string>
   <plurals name="pending_waiting">
     <item quantity="one">%1$d canvi esperant connexió</item>
-    <item quantity="many">%1$d canvis esperant connexió</item>
     <item quantity="other">%1$d canvis esperant connexió</item>
   </plurals>
   <plurals name="pending_not_sent">
     <item quantity="one">%1$d execució no enviada</item>
-    <item quantity="many">%1$d execucions no enviades</item>
     <item quantity="other">%1$d execucions no enviades</item>
   </plurals>
   <string name="pending_sending_failed">L’enviament ha fallat, es tornarà a provar automàticament</string>
   <string name="pending_discarded_message">Algú altre ha registrat %1$s mentrestant, la teva no s’ha enviat</string>
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d execució no s’ha enviat, algú altre l’ha registrada mentrestant</item>
-    <item quantity="many">%1$d execucions no s’han enviat, altres les han registrades mentrestant</item>
     <item quantity="other">%1$d execucions no s’han enviat, altres les han registrades mentrestant</item>
   </plurals>
   <string name="pending_show">Mostra</string>
   <string name="recipes_title">Receptes</string>
   <plurals name="start_recipes_count">
     <item quantity="one">Tens %1$d recepta</item>
-    <item quantity="many">Tens %1$d receptes</item>
     <item quantity="other">Tens %1$d receptes</item>
   </plurals>
   <plurals name="start_recipes_enough">
     <item quantity="one">%1$d amb estoc suficients</item>
-    <item quantity="many">%1$d amb estoc suficients</item>
     <item quantity="other">%1$d amb estoc suficients</item>
   </plurals>
   <plurals name="start_recipes_on_list">
     <item quantity="one">%1$d amb la resta ja a la llista de la compra</item>
-    <item quantity="many">%1$d amb la resta ja a la llista de la compra</item>
     <item quantity="other">%1$d amb la resta ja a la llista de la compra</item>
   </plurals>
   <plurals name="start_recipes_not_enough">
     <item quantity="one">%1$d sense estoc suficients</item>
-    <item quantity="many">%1$d sense estoc suficients</item>
     <item quantity="other">%1$d sense estoc suficients</item>
   </plurals>
   <string name="recipes_show_list">Mostra com a llista</string>
@@ -1330,22 +1289,18 @@
   <string name="recipes_status_not_enough_count">No hi ha prou estoc (%1$d)</string>
   <plurals name="recipes_missing_on_list">
     <item quantity="one">No hi ha prou estoc, falta %1$d ingredient, però ja és a la llista de la compra</item>
-    <item quantity="many">No hi ha prou estoc, falten %1$d ingredients, però ja són a la llista de la compra</item>
     <item quantity="other">No hi ha prou estoc, falten %1$d ingredients, però ja són a la llista de la compra</item>
   </plurals>
   <plurals name="recipes_missing">
     <item quantity="one">No hi ha prou estoc, falta %1$d ingredient</item>
-    <item quantity="many">No hi ha prou estoc, falten %1$d ingredients</item>
     <item quantity="other">No hi ha prou estoc, falten %1$d ingredients</item>
   </plurals>
   <plurals name="recipes_servings">
     <item quantity="one">%1$s ració</item>
-    <item quantity="many">%1$s racions</item>
     <item quantity="other">%1$s racions</item>
   </plurals>
   <plurals name="recipes_missing_short">
     <item quantity="one">Falta %1$d</item>
-    <item quantity="many">Falten %1$d</item>
     <item quantity="other">Falten %1$d</item>
   </plurals>
   <string name="recipes_on_shopping_list">A la llista de la compra</string>
@@ -1527,27 +1482,22 @@
   <string name="chore_code_unknown">No s’ha trobat cap feina de casa per a aquest codi</string>
   <plurals name="chore_hours">
     <item quantity="one">%1$d hora</item>
-    <item quantity="many">%1$d hores</item>
     <item quantity="other">%1$d hores</item>
   </plurals>
   <plurals name="start_chores_overdue">
     <item quantity="one">%1$d feina de casa està endarrerida.</item>
-    <item quantity="many">%1$d feines de casa estan endarrerides.</item>
     <item quantity="other">%1$d feines de casa estan endarrerides.</item>
   </plurals>
   <plurals name="start_chores_due_today">
     <item quantity="one">%1$d feina de casa és per avui.</item>
-    <item quantity="many">%1$d feines de casa són per avui.</item>
     <item quantity="other">%1$d feines de casa són per avui.</item>
   </plurals>
   <plurals name="start_chores_due_soon">
     <item quantity="one">%1$d feina de casa s’ha de fer %2$s.</item>
-    <item quantity="many">%1$d feines de casa s’han de fer %2$s.</item>
     <item quantity="other">%1$d feines de casa s’han de fer %2$s.</item>
   </plurals>
   <plurals name="start_chores_assigned_to_me">
     <item quantity="one">%1$d feina de casa m’està assignada.</item>
-    <item quantity="many">%1$d feines de casa m’estan assignades.</item>
     <item quantity="other">%1$d feines de casa m’estan assignades.</item>
   </plurals>
   <string name="tasks_title">Tasques</string>
@@ -1569,22 +1519,18 @@
   <string name="task_done">Feta</string>
   <plurals name="tasks_count">
     <item quantity="one">%1$d tasca</item>
-    <item quantity="many">%1$d tasques</item>
     <item quantity="other">%1$d tasques</item>
   </plurals>
   <plurals name="start_tasks_overdue">
     <item quantity="one">%1$d tasca està endarrerida.</item>
-    <item quantity="many">%1$d tasques estan endarrerides.</item>
     <item quantity="other">%1$d tasques estan endarrerides.</item>
   </plurals>
   <plurals name="start_tasks_due_today">
     <item quantity="one">%1$d tasca és per avui.</item>
-    <item quantity="many">%1$d tasques són per avui.</item>
     <item quantity="other">%1$d tasques són per avui.</item>
   </plurals>
   <plurals name="start_tasks_due_soon">
     <item quantity="one">%1$d tasca s’ha de fer %2$s.</item>
-    <item quantity="many">%1$d tasques s’han de fer %2$s.</item>
     <item quantity="other">%1$d tasques s’han de fer %2$s.</item>
   </plurals>
   <string name="notifications_daily">Notificació diària</string>
@@ -1592,7 +1538,6 @@
   <string name="notifications_names_and">%1$s i %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s i %2$d més</item>
-    <item quantity="many">%1$s i %2$d més</item>
     <item quantity="other">%1$s i %2$d més</item>
   </plurals>
   <string name="notifications_sentence_names">%1$s: %2$s.</string>
@@ -1646,7 +1591,6 @@
   <string name="notifications_browser_hint">Els navegadors només les mostren mentre Grocy està obert, també en segon pla. Si estava tancat a l’hora triada, arriben la pròxima vegada que l’obris.</string>
   <plurals name="notifications_meal_plan_today">
     <item quantity="one">%1$d entrada planificada per avui.</item>
-    <item quantity="many">%1$d entrades planificades per avui.</item>
     <item quantity="other">%1$d entrades planificades per avui.</item>
   </plurals>
   <string name="batteries_overview_title">Bateries</string>
@@ -1697,22 +1641,18 @@
   <string name="pdf_page">Pàgina %1$d de %2$d</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d bateria s’hauria d’haver carregat.</item>
-    <item quantity="many">%1$d bateries s’haurien d’haver carregat.</item>
     <item quantity="other">%1$d bateries s’haurien d’haver carregat.</item>
   </plurals>
   <plurals name="start_batteries_due_today">
     <item quantity="one">%1$d bateria s’ha de carregar avui.</item>
-    <item quantity="many">%1$d bateries s’han de carregar avui.</item>
     <item quantity="other">%1$d bateries s’han de carregar avui.</item>
   </plurals>
   <plurals name="start_batteries_due_soon">
     <item quantity="one">%1$d bateria s’ha de carregar %2$s.</item>
-    <item quantity="many">%1$d bateries s’han de carregar %2$s.</item>
     <item quantity="other">%1$d bateries s’han de carregar %2$s.</item>
   </plurals>
   <plurals name="equipment_count">
     <item quantity="one">%1$d equipament</item>
-    <item quantity="many">%1$d equipaments</item>
     <item quantity="other">%1$d equipaments</item>
   </plurals>
   <string name="date_typed_invalid">Introdueix una data com a %1$s</string>
@@ -1756,28 +1696,23 @@
   <string name="wear_list_empty">La llista de la compra és buida</string>
   <plurals name="wear_overdue">
     <item quantity="one">%1$d amb retard</item>
-    <item quantity="many">%1$d amb retard</item>
     <item quantity="other">%1$d amb retard</item>
   </plurals>
   <plurals name="wear_due_today">
     <item quantity="one">%1$d avui</item>
-    <item quantity="many">%1$d avui</item>
     <item quantity="other">%1$d avui</item>
   </plurals>
   <plurals name="wear_due_soon">
     <item quantity="one">%1$d aviat</item>
-    <item quantity="many">%1$d aviat</item>
     <item quantity="other">%1$d aviat</item>
   </plurals>
   <plurals name="wear_expired">
     <item quantity="one">%1$d caducat</item>
-    <item quantity="many">%1$d caducats</item>
     <item quantity="other">%1$d caducats</item>
   </plurals>
   <string name="wear_nothing_due">Res pendent</string>
   <plurals name="wear_meal_plan_left">
     <item quantity="one">Queda %1$d per avui</item>
-    <item quantity="many">Queden %1$d per avui</item>
     <item quantity="other">Queden %1$d per avui</item>
   </plurals>
   <string name="wear_meal_plan_done">Tot fet per avui</string>
@@ -1815,7 +1750,6 @@
   <string name="calendar_all_day">Tot el dia</string>
   <plurals name="calendar_more">
     <item quantity="one">%1$d més</item>
-    <item quantity="many">%1$d més</item>
     <item quantity="other">%1$d més</item>
   </plurals>
   <string name="calendar_product_due">Data de consum</string>
@@ -1838,7 +1772,6 @@
   <string name="calendar_nothing_today">Res previst per avui</string>
   <plurals name="calendar_events_today">
     <item quantity="one">%1$d esdeveniment avui</item>
-    <item quantity="many">%1$d esdeveniments avui</item>
     <item quantity="other">%1$d esdeveniments avui</item>
   </plurals>
   <string name="widget_log_in">Inicia la sessió a Grocy</string>

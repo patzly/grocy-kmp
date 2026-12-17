@@ -88,6 +88,28 @@ class LocalesConfigTest {
     }
 
     @Test
+    fun pluralsUseOnlyTheFormsTransifexKnows() {
+        // Transifex rejects a whole file with another form, e.g. Catalan "many" of newer CLDR
+        val forms = mapOf(
+            "cs" to "few many one other", "es" to "many one other", "fr" to "many one other",
+            "iw" to "one other two", "it" to "many one other", "ja" to "other",
+            "pl" to "few many one other", "pt-rBR" to "many one other",
+            "pt-rPT" to "many one other", "ru" to "few many one other",
+            "sk" to "few many one other", "uk" to "few many one other", "zh-rCN" to "other",
+            "zh-rTW" to "other",
+        )
+        translationDirectories().forEach { qualifier ->
+            val used = Regex("""<item quantity="([a-z]+)"""")
+                .findAll(File(resources, "values-$qualifier/strings.xml").readText())
+                .map { it.groupValues[1] }
+                .toSet()
+            val known = (forms[qualifier] ?: "one other").split(' ').toSet()
+
+            assertEquals(emptySet(), used - known, qualifier)
+        }
+    }
+
+    @Test
     fun theAppNameIsNeverTranslated() {
         // Transifex would count it as missing in every language
         val sources = listOf(
