@@ -144,7 +144,7 @@
   <string name="scanner_torch_off">Lülita taskulamp välja</string>
   <string name="scanner_engine">Skanneri mootor</string>
   <string name="scanner_engine_zxing_description">Avatud lähtekoodiga, saadaval igas seadmes</string>
-  <string name="scanner_engine_ml_kit_description">Google'ilt, tavaliselt kiirem ja usaldusväärsem</string>
+  <string name="scanner_engine_ml_kit_description">Google\'ilt, tavaliselt kiirem ja usaldusväärsem</string>
   <string name="scanner_engine_ml_kit_locked">Vajab avamisrakendust</string>
   <string name="scanner_unlock_ml_kit">Ava ML Kit</string>
 

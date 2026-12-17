@@ -26,6 +26,10 @@ then on the repository only changes English:
 - `transifex.yml` in the repository root lists the three sources (`core:resources`, the Android
   resources of `apps/shared` and `apps/wear`) and maps Transifex's codes to the resource
   qualifiers, Hebrew `he` to `iw`. Downloads hold only translated strings.
+- Every file is in Android's format, also those of `core:resources`: `'` and `"` are escaped
+  (`\'`, `\"`), or Transifex rejects the file (`LocalesConfigTest`). Compose Resources would
+  show the backslash, so `composeResourcesWithHebrew` removes the escapes of `' " @ ?` in its
+  copy, which is what Compose reads.
 - Changing an English string keeps its key: Transifex marks the string as untranslated in
   every language by itself.
 - Until a language has its translation of a new or changed string, the app shows English there.

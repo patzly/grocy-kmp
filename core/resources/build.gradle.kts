@@ -24,9 +24,17 @@ compose.resources {
 // Transifex writes Hebrew only as values-iw, the old code Android reports; browsers ask for "he",
 // and Compose Resources match qualifiers exactly, so the build adds the copy
 val composeResourcesWithHebrew = tasks.register<Sync>("composeResourcesWithHebrew") {
-    description = "Copies the Compose Resources and adds values-he from values-iw."
+    description = "Copies the Compose Resources, resolving Android's escapes, and adds values-he " +
+        "from values-iw."
     from("src/commonMain/composeResources")
     from("src/commonMain/composeResources/values-iw") { into("values-he") }
+    // Transifex writes strings in Android's format (\' \" \@ \?), Compose Resources shows the
+    // backslash; escaped backslashes stay for Compose
+    filesMatching("values*/strings.xml") {
+        filter { line ->
+            line.replace(Regex("""(?<!\\)((?:\\\\)*)\\(['"@?])"""), "\$1\$2")
+        }
+    }
     into(layout.buildDirectory.dir("generated/composeResourcesWithHebrew/commonMain"))
 }
 

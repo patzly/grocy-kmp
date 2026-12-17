@@ -125,8 +125,8 @@
   <string name="login_error_addon_not_found">Grocy eklentisi Home Assistant’ta bulunamadı. Eklenti slug’ını kontrol edin.</string>
   <string name="login_error_not_home_assistant">Bu adres bir Home Assistant sunucusuna ait değil.</string>
   <string name="login_error_redirected_to">Sunucu %1$s adresine yönlendiriyor. Bunun yerine bu adresi girin.</string>
-  <string name="login_error_redirected">Sunucu başka bir adrese yönlendiriyor. Grocy'nin tarayıcıda açıldığı adresi girin.</string>
-  <string name="login_error_unsupported_version">Bu sunucuda Grocy %1$s çalışıyor. Uygulama Grocy %2$s veya daha yenisini gerektiriyor, lütfen Grocy'yi güncelleyin.</string>
+  <string name="login_error_redirected">Sunucu başka bir adrese yönlendiriyor. Grocy\'nin tarayıcıda açıldığı adresi girin.</string>
+  <string name="login_error_unsupported_version">Bu sunucuda Grocy %1$s çalışıyor. Uygulama Grocy %2$s veya daha yenisini gerektiriyor, lütfen Grocy\'yi güncelleyin.</string>
 
   <!-- Scanner -->
   <string name="scanner_viewfinder">Kod okutmak için kamera görüntüsü</string>
@@ -144,7 +144,7 @@
   <string name="scanner_torch_off">El fenerini kapat</string>
   <string name="scanner_engine">Tarayıcı motoru</string>
   <string name="scanner_engine_zxing_description">Açık kaynak, her cihazda kullanılabilir</string>
-  <string name="scanner_engine_ml_kit_description">Google'dan, genellikle daha hızlı ve güvenilir</string>
+  <string name="scanner_engine_ml_kit_description">Google\'dan, genellikle daha hızlı ve güvenilir</string>
   <string name="scanner_engine_ml_kit_locked">Kilit açma uygulaması gerekir</string>
   <string name="scanner_unlock_ml_kit">ML Kit kilidini aç</string>
 
@@ -296,7 +296,7 @@
   <string name="permission_calendar">Takvim</string>
   <string name="permission_recipes_mealplan">Yemek planı</string>
   <string name="settings_user_synced">Sunucuda kaydedilir</string>
-  <string name="settings_user_synced_hint">Grocy bu ayarları kullanıcın için saklar, bu yüzden Grocy'nin web arayüzünde ve diğer cihazlarında da geçerlidir</string>
+  <string name="settings_user_synced_hint">Grocy bu ayarları kullanıcın için saklar, bu yüzden Grocy\'nin web arayüzünde ve diğer cihazlarında da geçerlidir</string>
   <string name="settings_network">Ağ</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Bağlantı</string>
@@ -934,7 +934,7 @@
   <string name="merge_chore_remove">Kaldırılacak ev işi</string>
   <string name="merge_chore_remove_hint">Birleştirmeden sonra bu ev işi her yerde tutulan ev işiyle değiştirilir (ve silinir)</string>
   <string name="merge_chore_required">Bir ev işi zorunlu</string>
-  <string name="merge_same">%1$s'e eşit olamaz</string>
+  <string name="merge_same">%1$s\'e eşit olamaz</string>
   <string name="barcode_barcode">Barkod</string>
   <string name="barcode_create">Barkod oluştur</string>
   <string name="barcode_edit">Barkodu düzenle</string>
@@ -952,7 +952,7 @@
   <string name="conversion_to">Şuna miktar birimi</string>
   <string name="conversion_factor">Faktör</string>
   <string name="conversion_qu_required">Miktar birim zorunlu</string>
-  <string name="conversion_not_equal">%1$s'e eşit olamaz</string>
+  <string name="conversion_not_equal">%1$s\'e eşit olamaz</string>
   <string name="conversion_means">Bu 1 %1$s in %2$s %3$s ile aynı olduğu anlamına geliyor</string>
   <string name="conversion_equation">1 %1$s = %2$s %3$s</string>
   <string name="conversion_resolved">QU dönüşümleri çözüldü</string>
@@ -1010,14 +1010,14 @@
   <string name="stock_entry_consumed">Stoktan %1$s %2$s çıkarıldı</string>
   <string name="stock_entry_spoiled">Bozulmuş</string>
   <string name="stock_entry_opened_message">%1$s %2$s açık olarak işaretlendi</string>
-  <string name="stock_entry_moved">%1$s'e taşındı</string>
+  <string name="stock_entry_moved">%1$s\'e taşındı</string>
   <string name="stock_entry_updated">Stok girişi güncellendi</string>
   <string name="stock_entry_reprint_label">Stok giriş etiketini yeniden yazdır</string>
   <string name="stock_booking_undone">İşlem geri alındı</string>
   <string name="stock_booking_failed">İşlem gerçekleştirilemedi</string>
   <string name="product_stock_journal_summary">Stok günlüğü özeti</string>
   <string name="grocycode_download_of">%1$s Grocykodunu indir</string>
-  <string name="grocycode_print_of">Etiket yazıcısında %1$s Grocykodu'nu yazdırın</string>
+  <string name="grocycode_print_of">Etiket yazıcısında %1$s Grocykodu\'nu yazdırın</string>
   <string name="stock_entry_due_required">Son tarih zorunlu</string>
   <string name="stock_entry_purchased_required">Satın alındığı tarih gerekli</string>
   <string name="journal_transaction_type">İşlem türü</string>
@@ -1090,7 +1090,7 @@
   <string name="grocy_language_default">Varsayılan</string>
   <string name="grocy_language_default_description">Grocy tarayıcının dilini kullanır</string>
   <string name="grocy_language_info">Kullanıcın için Grocy web arayüzünün dili</string>
-  <string name="grocy_language_demo">Grocy'nin demo sunucuları her zaman adreslerinin dilini kullanır</string>
+  <string name="grocy_language_demo">Grocy\'nin demo sunucuları her zaman adreslerinin dilini kullanır</string>
   <string name="stock_purchase">Satın al</string>
   <string name="stock_consume">Tüket</string>
   <string name="stock_transfer">Taşı</string>
@@ -1105,7 +1105,7 @@
   <string name="booking_external_barcode_lookup">Harici barkod arama</string>
   <string name="booking_external_lookup_nothing_found">Verilen barkod için hiçbir şey bulunamadı</string>
   <string name="booking_scan_again">Yeniden tara</string>
-  <string name="product_picker_workflow_hint">Bir iş akışı başlatmak için yeni bir ürün adı veya barkod yazın ve Enter'a basın ya da alandan çıkın</string>
+  <string name="product_picker_workflow_hint">Bir iş akışı başlatmak için yeni bir ürün adı veya barkod yazın ve Enter\'a basın ya da alandan çıkın</string>
   <string name="booking_unit_required">Miktar birimi zorunlu</string>
   <string name="booking_tare_info">Dara ağırlığı hesaba katılıyor: kabın tamamını tartın, miktar otomatik hesaplanır</string>
   <string name="booking_purchased_date_required">Satın alındığı tarih gerekli</string>
@@ -1129,14 +1129,14 @@
   <string name="booking_no_stock_at_location">Bu konumda stok yok</string>
   <string name="booking_new_amount">Yeni stok miktarı</string>
   <string name="booking_applies_to_added">Eklenen miktara uygulanır</string>
-  <string name="booking_inventory_adds">Bu %1$s'in stoklara ekleneceğini ifade ediyor</string>
-  <string name="booking_inventory_removes">Bu %1$s'in stoklardan silineceğini ifade ediyor</string>
+  <string name="booking_inventory_adds">Bu %1$s\'in stoklara ekleneceğini ifade ediyor</string>
+  <string name="booking_inventory_removes">Bu %1$s\'in stoklardan silineceğini ifade ediyor</string>
   <string name="booking_purchased">%1$s %2$s stoğa eklendi</string>
   <string name="booking_consumed">Stoktan %1$s %2$s çıkarıldı</string>
   <string name="booking_opened">%1$s %2$s açık olarak işaretlendi</string>
-  <string name="booking_moved_to">%1$s'e taşındı</string>
+  <string name="booking_moved_to">%1$s\'e taşındı</string>
   <string name="booking_transferred">%1$s %2$s, %3$s konumundan %4$s konumuna taşındı</string>
-  <string name="booking_inventoried">%1$s'in stok miktarı şimdi %2$s</string>
+  <string name="booking_inventoried">%1$s\'in stok miktarı şimdi %2$s</string>
   <string name="booking_stock_amount">Stok miktarı: %1$s</string>
   <string name="booking_undone">İşlem geri alındı</string>
   <string name="booking_due_earlier">Bunun son tarihi stokta zaten bulunan ürünlerden daha erken</string>
@@ -1583,7 +1583,7 @@
   <string name="notifications_blocked_browser">Tarayıcınızın site ayarlarında izin verin.</string>
   <string name="notifications_blocked_request">İzin vermek için dokunun.</string>
   <string name="notifications_exact">Bildirimler geç gelebilir</string>
-  <string name="notifications_exact_hint">Tam zamanında gelmeleri için Grocy'ye alarm ve hatırlatıcı izni vermek üzere dokunun.</string>
+  <string name="notifications_exact_hint">Tam zamanında gelmeleri için Grocy\'ye alarm ve hatırlatıcı izni vermek üzere dokunun.</string>
   <string name="notifications_battery">Pil optimizasyonu açık</string>
   <string name="notifications_battery_hint">Bildirimlerin güncel durumu zamanında almasını engelleyebilir. Grocy için kapatmak üzere dokunun.</string>
   <string name="notifications_browser">Tarayıcıda bildirimler</string>
@@ -1686,7 +1686,7 @@
   <string name="product_facts_fiber">Lif</string>
   <string name="product_facts_protein">Protein</string>
   <string name="product_facts_salt">Tuz</string>
-  <string name="wear_login_waiting">Telefonunuzda Grocy'yi açın, bu saat kendiliğinden bağlanır</string>
+  <string name="wear_login_waiting">Telefonunuzda Grocy\'yi açın, bu saat kendiliğinden bağlanır</string>
   <string name="wear_login_manual">Sunucu gir</string>
   <string name="wear_login_server">Sunucu adresi</string>
   <string name="wear_login_api_key">API anahtarı</string>
@@ -1758,12 +1758,12 @@
   <string name="calendar_meal_plan_recipe">Yemek planı tarifi</string>
   <string name="calendar_meal_plan_note">Yemek planı notu</string>
   <string name="calendar_meal_plan_product">Yemek planı ürünü</string>
-  <string name="calendar_assigned_to">%1$s'e atanmış</string>
+  <string name="calendar_assigned_to">%1$s\'e atanmış</string>
   <string name="calendar_previous">Önceki</string>
   <string name="calendar_next">Sonraki</string>
   <string name="calendar_no_events">Gösterilecek etkinlik yok</string>
   <string name="calendar_share">Takvime ekle/paylaş (iCal)</string>
-  <string name="calendar_share_hint">Takvimi iCal biçiminde paylaşmak veya entegre etmek için aşağıdaki (herkese açık) URL'yi kullanın</string>
+  <string name="calendar_share_hint">Takvimi iCal biçiminde paylaşmak veya entegre etmek için aşağıdaki (herkese açık) URL\'yi kullanın</string>
   <string name="calendar_configure_colors">Renkleri yapılandır</string>
   <string name="calendar_color_code">Renk kodu</string>
   <string name="calendar_color_invalid">Rengi #RRGGBB biçiminde girin</string>
@@ -1773,7 +1773,7 @@
     <item quantity="one">Bugün %1$d etkinlik</item>
     <item quantity="other">Bugün %1$d etkinlik</item>
   </plurals>
-  <string name="widget_log_in">Grocy'de oturum açın</string>
+  <string name="widget_log_in">Grocy\'de oturum açın</string>
   <string name="widget_no_tasks">Yapılacak görev yok</string>
   <string name="widget_not_available">Bu sunucuda kullanılamıyor</string>
   <string name="action_refresh">Yenile</string>

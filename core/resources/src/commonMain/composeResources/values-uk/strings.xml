@@ -963,7 +963,7 @@
   <string name="drop_backup_here">Перетягніть резервну копію сюди, щоб відновити її</string>
   <string name="drop_only_one">Сюди можна перетягнути лише один файл</string>
   <string name="drop_unreadable">Не вдалося прочитати файл</string>
-  <string name="action_merge">Об'єднати</string>
+  <string name="action_merge">Об\'єднати</string>
   <string name="action_delete">Видалити</string>
   <string name="action_ok">Готово</string>
   <string name="time_picker_title">Виберіть час</string>
@@ -971,7 +971,7 @@
   <string name="time_picker_input">Перейти до введення тексту</string>
   <string name="objects_action_offline">Для цього потрібне з’єднання з сервером.</string>
   <string name="objects_delete_failed">Помилка при видаленні</string>
-  <string name="objects_merge_failed">Помилка при об'єднанні</string>
+  <string name="objects_merge_failed">Помилка при об\'єднанні</string>
   <string name="objects_delete_product">Видалити продукт «%1$s»?</string>
   <string name="objects_delete_product_hint">Це також видалить увесь запас, журнал і всі інші посилання на цей продукт. Якщо ви хочете все це зберегти й лише приховати продукт, краще вимкніть його.</string>
   <string name="objects_delete_location">Видалити місце «%1$s»?</string>
@@ -984,11 +984,11 @@
   <string name="objects_delete_userfield">Видалити користувацьке поле «%1$s»?</string>
   <string name="objects_delete_user">Видалити користувача «%1$s»?</string>
   <string name="objects_delete_userentity">Видалити користувацьку сутність «%1$s»?</string>
-  <string name="merge_products_title">Об'єднати продукти</string>
+  <string name="merge_products_title">Об\'єднати продукти</string>
   <string name="merge_product_keep">Продукт, який буде збережено</string>
-  <string name="merge_product_keep_hint">Після об'єднання, цей продукт лишиться</string>
+  <string name="merge_product_keep_hint">Після об\'єднання, цей продукт лишиться</string>
   <string name="merge_product_remove">Продукт, який буде видалено</string>
-  <string name="merge_product_remove_hint">Після об'єднання всі випадки використання цього продукту буде замінено збереженим продуктом (тобто цього продукту більше не існуватиме)</string>
+  <string name="merge_product_remove_hint">Після об\'єднання всі випадки використання цього продукту буде замінено збереженим продуктом (тобто цього продукту більше не існуватиме)</string>
   <string name="merge_product_required">Продукт є обов’язковим</string>
   <string name="merge_chores_title">Об’єднати хатні справи</string>
   <string name="merge_chore_keep">Хатня справа, яка залишиться</string>
@@ -1013,7 +1013,7 @@
   <string name="conversion_from">Одиниці кількості від</string>
   <string name="conversion_to">Одиниці кількості до</string>
   <string name="conversion_factor">Фактор</string>
-  <string name="conversion_qu_required">Одиниця вимірювання є обов'язковою</string>
+  <string name="conversion_qu_required">Одиниця вимірювання є обов\'язковою</string>
   <string name="conversion_not_equal">Це не може дорівнювати %1$s</string>
   <string name="conversion_means">Це означає, що 1 %1$s дорівнює %2$s %3$s</string>
   <string name="conversion_equation">1 %1$s = %2$s %3$s</string>
@@ -1172,7 +1172,7 @@
   <string name="booking_external_lookup_nothing_found">Для вказаного штрихкоду нічого не знайдено</string>
   <string name="booking_scan_again">Сканувати знову</string>
   <string name="product_picker_workflow_hint">Введіть назву нового продукту або штрихкод і натисніть Enter або вийдіть із поля, щоб розпочати процес</string>
-  <string name="booking_unit_required">Одиниця вимірювання є обов'язковою</string>
+  <string name="booking_unit_required">Одиниця вимірювання є обов\'язковою</string>
   <string name="booking_tare_info">Задіяно використання тари - будь ласка зважте разом з тарою. Кількість буде обчислено автоматично</string>
   <string name="booking_purchased_date_required">Необхідна дата придбання</string>
   <string name="booking_due_date_required">Строк виконання є необхідним</string>
@@ -1181,7 +1181,7 @@
   <string name="booking_total_price">Загальна вартість</string>
   <string name="booking_price_means">одначає %1$s на %2$s</string>
   <string name="booking_label">Назва інвентарного запису</string>
-  <string name="booking_location_required">Місце є обов'язковим</string>
+  <string name="booking_location_required">Місце є обов\'язковим</string>
   <string name="booking_exact_amount">Вжити певну кількість</string>
   <string name="booking_use_specific_entry">Використати певну одиницю продукту</string>
   <string name="booking_use_specific_entry_hint">Типове правило вживання (спершу відкриті, потім із найближчим терміном, потім ті, що надійшли раніше) вибрало б перший запис списку</string>
@@ -1867,9 +1867,9 @@
   <string name="wear_cook">Готувати</string>
   <string name="wear_step">Крок %1$d з %2$d</string>
   <string name="wear_area_off">Вимкнено на сервері</string>
-  <string name="objects_delete_userobject">Видалити цей об'єкт користувача?</string>
+  <string name="objects_delete_userobject">Видалити цей об\'єкт користувача?</string>
   <string name="userobject_no_fields">Полів поки немає, додайте їх через «Налаштувати поля».</string>
-  <string name="userentity_show_objects">Показати об'єкти</string>
+  <string name="userentity_show_objects">Показати об\'єкти</string>
   <string name="calendar_title">Календар</string>
   <string name="calendar_view_month">Місяць</string>
   <string name="calendar_view_week">Тиждень</string>

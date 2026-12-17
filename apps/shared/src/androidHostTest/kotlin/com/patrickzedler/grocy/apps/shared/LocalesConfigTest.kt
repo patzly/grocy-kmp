@@ -13,6 +13,10 @@ class LocalesConfigTest {
     // Gradle runs host tests in the module directory
     private val resources = File("../../core/resources/src/commonMain/composeResources")
 
+    // Compiling this test ran the copy of core:resources that Compose Resources reads
+    private val generated =
+        File("../../core/resources/build/generated/composeResourcesWithHebrew/commonMain")
+
     /** Translations kept under the old code Android reports; the build adds the new one. */
     private val legacyCodes = mapOf("he" to "iw")
 
@@ -63,17 +67,35 @@ class LocalesConfigTest {
 
     @Test
     fun buildAddsTheNewCodeOfLegacyTranslations() {
-        // Compiling this test ran the copy of core:resources, browsers ask for "he"
-        val generated =
-            File("../../core/resources/build/generated/composeResourcesWithHebrew/commonMain")
-
         legacyCodes.forEach { (tag, legacy) ->
             assertEquals(
-                File(resources, "values-$legacy/strings.xml").readText(),
+                File(generated, "values-$legacy/strings.xml").readText(),
                 File(generated, "values-$tag/strings.xml").readText(),
                 "values-$tag must be built from values-$legacy",
             )
         }
+    }
+
+    @Test
+    fun everyQuoteIsEscapedAsTransifexReadsAndroidStrings() {
+        // Transifex rejects a file with an unescaped apostrophe, Android drops unescaped quotes
+        resources.listFiles { file -> file.name.startsWith("values") }!!.forEach { directory ->
+            val unescaped = File(directory, "strings.xml").texts()
+                .filter { Regex("""(?<!\\)['"]""").containsMatchIn(it) }
+
+            assertEquals(emptyList(), unescaped, directory.name)
+        }
+    }
+
+    @Test
+    fun buildShowsTheTextsWithoutAndroidsEscapes() {
+        val english = File(generated, "values/strings.xml").strings()
+
+        assertEquals(
+            "Are you sure you want to delete user \"%1\$s\"?",
+            english["objects_delete_user"],
+        )
+        assertEquals("Can't be opened", english["product_disable_open"])
     }
 
     @Test
@@ -93,6 +115,13 @@ class LocalesConfigTest {
             }
         }
     }
+
+    /** Texts of strings and of plural and array items. */
+    private fun File.texts(): List<String> =
+        Regex("""<(string|item)(?=[\s>])[^>]*>(.*?)</\1>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(readText())
+            .map { it.groupValues[2] }
+            .toList()
 
     /** Qualifiers of the translated values directories, e.g. "de" or "pt-rBR". */
     private fun translationDirectories(): List<String> =
