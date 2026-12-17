@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">Λίστα καθηκόντων</string>
   <string name="widget_tasks_description">Τα εκκρεμή καθήκοντα κατά προθεσμία, τα εκπρόθεσμα επισημασμένα</string>
   <string name="widget_error">Δεν ήταν δυνατή η φόρτωση αυτού του γραφικού στοιχείου</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">Ο μήνας με ό,τι λήγει κάθε μέρα</string>
   <string name="widget_schedule_label">Λίστα ημερολογίου</string>
   <string name="widget_schedule_description">Ό,τι λήγει από σήμερα και μετά</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">Κούρεμα γκαζόν</string>
   <string name="widget_sample_buy_seeds">Αγορά σπόρων</string>
   <string name="widget_sample_water_plants">Πότισμα φυτών</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">Ψωμί</string>
   <string name="widget_sample_eggs">Αυγά</string>
   <string name="widget_sample_apples">Μήλα</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">Εισαγωγή συνταγής</string>
 </resources>
