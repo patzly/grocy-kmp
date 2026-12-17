@@ -48,8 +48,15 @@ await_page "$url/privacy/de/"
 
 (cd "$source/worker" && $wrangler deploy)
 
-# The production deployment is live everywhere a moment after the worker
+# A new route takes a while to reach every data center; until then the web app's project answers
+await_headers() {
+    i=0
+    until curl -fsSI "$1" | tr -d '\r' | grep -qi '^content-security-policy:'; do
+        i=$((i + 1))
+        [ "$i" -lt 150 ] || { echo "$1 lacks its headers" >&2; exit 1; }
+        sleep 2
+    done
+}
 await_page "$public"
 await_page "${public}de/"
-curl -fsSI "$public" | tr -d '\r' | grep -qi '^content-security-policy:' \
-    || { echo "$public lacks its headers" >&2; exit 1; }
+await_headers "$public"
