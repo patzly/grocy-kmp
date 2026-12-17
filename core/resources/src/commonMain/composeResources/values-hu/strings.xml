@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">Névjegy</string>
   <string name="title_feedback">Visszajelzés</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Csökkentés</string>
   <string name="action_increase">Növelés</string>
   <string name="action_cancel">Mégse</string>
+  <string name="action_discard">Elvetés</string>
   <string name="action_close">Bezár</string>
   <string name="action_update">Frissítés</string>
   <string name="action_later">Később</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Napló megjelenítése</string>
   <string name="action_reload">Újratöltés</string>
   <string name="action_copy_to_clipboard">Másolás</string>
+  <string name="action_copy">Másolás</string>
+  <string name="action_open_in_new_window">Megnyitás új ablakban</string>
+  <string name="drop_picture_here">Engedje el a kép beállításához</string>
+  <string name="drop_manual_here">Engedje el ide a PDF-et</string>
+  <string name="drop_file_here">Húzza ide a fájlt</string>
+  <string name="drop_backup_here">Engedje el ide a biztonsági mentést a visszaállításhoz</string>
+  <string name="drop_only_one">Ide csak egy fájl engedhető el</string>
+  <string name="drop_unreadable">A fájlt nem sikerült beolvasni</string>
+  <string name="action_merge">Összevonás</string>
+  <string name="action_delete">Törlés</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Időpont kiválasztása</string>
+  <string name="time_picker_dial">Váltás óralapra</string>
+  <string name="time_picker_input">Váltás szöveges bevitelre</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Válassz egy elemet a listából</string>
+  <string name="msg_unsaved_changes">Nem mentett módosítások</string>
+  <string name="msg_unsaved_changes_description">Mented a módosításokat kilépés előtt, vagy elveted őket?</string>
   <string name="msg_recommend">A Grocy nyilvántartja az élelmiszereket és a háztartást a saját Grocy szervereden: %1$s</string>
   <string name="msg_feedback">Kívánságod vagy kérdésed van, esetleg hibát találtál? Írj nekem, szívesen segítek!\nEgyébként nagyon örülnék egy kedves értékelésnek a Play Store-ban.</string>
   <string name="msg_unlock">A fejlesztés támogatása</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Üdvözöl a Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Saját szerver</string>
   <string name="login_choice_demo_server">Demószerver</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Minden bejelentkezés mentve marad ezen az eszközön. Újabb hozzáadásához válaszd a „Kijelentkezés” lehetőséget, és jelentkezz be a másik fiókkal vagy szerverrel; az első bejelentkezés megmarad. A kezdőképernyőn koppints a fenti logóra, hogy lásd az összes munkamenetet, és egy koppintással válts. Érintőképernyőn a logón lefelé húzva egyenesen a következőre váltasz. Bejelentkezéskor a „Mentett munkamenetek” alatt is megtalálod őket.</string>
   <string name="help_problems">Hol jelenthetek be egy problémát?</string>
   <string name="help_problems_answer">A Névjegy alatt új hibajegyet nyithatsz a GitHubon hibák bejelentéséhez vagy funkciók kéréséhez, vagy e-mailben felveheted a kapcsolatot a fejlesztővel.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Frissítés érhető el</string>
@@ -381,6 +396,11 @@
   <string name="settings_theme_description">Az alkalmazás színei és fényereje</string>
   <string name="settings_theme_dynamic">Dinamikus</string>
   <string name="settings_theme_static">Statikus</string>
+  <string name="settings_style_tonal_spot">Tónusos</string>
+  <string name="settings_style_neutral">Semleges</string>
+  <string name="settings_style_vibrant">Élénk</string>
+  <string name="settings_style_rainbow">Szivárvány</string>
+  <string name="settings_style_monochrome">Monokróm</string>
   <string name="settings_theme_hue">Színárnyalat</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Világos</string>
@@ -709,20 +729,39 @@
   <string name="product_save_hint">Mentsd el a vonalkódok és mennyiségi egység átváltások hozzáadásához</string>
   <string name="log_empty">Nincs naplózott hiba</string>
   <string name="log_report_crash">Ha az alkalmazás összeomlott, vagy valami hiba történt, másold ki a naplót, és küldd el a visszajelzéseddel, hogy a hibát ki lehessen javítani.</string>
-  <string name="action_discard">Elvetés</string>
-  <string name="msg_choose_from_list">Válassz egy elemet a listából</string>
-  <string name="msg_unsaved_changes">Nem mentett módosítások</string>
-  <string name="msg_unsaved_changes_description">Mented a módosításokat kilépés előtt, vagy elveted őket?</string>
-  <string name="settings_style_tonal_spot">Tónusos</string>
-  <string name="settings_style_neutral">Semleges</string>
-  <string name="settings_style_vibrant">Élénk</string>
-  <string name="settings_style_rainbow">Szivárvány</string>
-  <string name="settings_style_monochrome">Monokróm</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Még nincsenek bejegyzések</string>
   <string name="objects_empty_filtered">Egy bejegyzés sem felel meg a szűrőnek</string>
   <string name="objects_select_hint">Válassz egy bejegyzést a listából, hogy itt szerkeszd</string>
+  <string name="objects_action_offline">Ehhez kapcsolat szükséges a szerverrel.</string>
+  <string name="objects_delete_failed">Hiba a törlés közben</string>
+  <string name="objects_merge_failed">Hiba az összevonás közben</string>
+  <string name="objects_delete_product">Biztosan törlöd a(z) „%1$s” terméket?</string>
+  <string name="objects_delete_product_hint">Ezzel a készletmennyiség, a napló és a termék minden hivatkozása is törlődik. Ha meg akarod tartani őket és csak elrejtenéd a terméket, inkább kapcsold ki.</string>
+  <string name="objects_delete_location">Biztosan törlöd a(z) „%1$s” helyet?</string>
+  <string name="objects_delete_store">Biztosan törlöd a(z) „%1$s” áruházat?</string>
+  <string name="objects_delete_quantity_unit">Biztosan törlöd a(z) „%1$s” mennyiségi egységet?</string>
+  <string name="objects_delete_product_group">Biztosan törlöd a(z) „%1$s” termékcsoportot?</string>
+  <string name="objects_delete_chore">Biztosan törlöd a(z) „%1$s” házimunkát?</string>
+  <string name="objects_delete_battery">Biztosan törlöd a(z) „%1$s” elemet?</string>
+  <string name="objects_delete_task_category">Biztosan törlöd a(z) „%1$s” feladatkategóriát?</string>
+  <string name="objects_delete_userfield">Biztosan törlöd a(z) „%1$s” egyéni mezőt?</string>
+  <string name="objects_delete_user">Biztosan törlöd a(z) „%1$s” felhasználót?</string>
+  <string name="objects_delete_userentity">Biztosan törlöd a(z) „%1$s” egyéni objektumot?</string>
+  <string name="merge_products_title">Termékek összevonása</string>
+  <string name="merge_product_keep">Megtartandó termék</string>
+  <string name="merge_product_keep_hint">Összevonás után, ez a termék megmarad</string>
+  <string name="merge_product_remove">Eltávolítandó termék</string>
+  <string name="merge_product_remove_hint">Összevonás után az összes ilyen termék ki lesz cserélve a megtartandó termékre (azaz ez a termék meg fog szűnni)</string>
+  <string name="merge_product_required">Termék megadása kötelező</string>
+  <string name="merge_chores_title">Házimunkák összevonása</string>
+  <string name="merge_chore_keep">Megmaradó házimunka</string>
+  <string name="merge_chore_keep_hint">Összevonás után ez a házimunka megmarad</string>
+  <string name="merge_chore_remove">Törlendő házimunka</string>
+  <string name="merge_chore_remove_hint">Összevonás után az összes törlendő házimunka bejegyzést kicseréli a megmaradó házimunkára (tehát ez a házimunka megszűnik létezni)</string>
+  <string name="merge_chore_required">Házimunka megadása kötelező</string>
+  <string name="merge_same">Nem lehet annyi, mint %1$s</string>
   <string name="objects_column_description">Leírás</string>
   <string name="objects_column_product_count">Termék darabszám</string>
   <string name="objects_column_period_type">Ciklus típusa</string>
@@ -892,50 +931,6 @@
   <string name="userentity_show_in_sidebar">Megjelenítés oldalsávon</string>
   <string name="userentity_icon">Ikon CSS osztály</string>
   <string name="userentity_icon_hint">Például fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Másolás</string>
-  <string name="action_open_in_new_window">Megnyitás új ablakban</string>
-  <string name="drop_picture_here">Engedje el a kép beállításához</string>
-  <string name="drop_manual_here">Engedje el ide a PDF-et</string>
-  <string name="drop_file_here">Húzza ide a fájlt</string>
-  <string name="drop_backup_here">Engedje el ide a biztonsági mentést a visszaállításhoz</string>
-  <string name="drop_only_one">Ide csak egy fájl engedhető el</string>
-  <string name="drop_unreadable">A fájlt nem sikerült beolvasni</string>
-  <string name="action_merge">Összevonás</string>
-  <string name="action_delete">Törlés</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Időpont kiválasztása</string>
-  <string name="time_picker_dial">Váltás óralapra</string>
-  <string name="time_picker_input">Váltás szöveges bevitelre</string>
-  <string name="objects_action_offline">Ehhez kapcsolat szükséges a szerverrel.</string>
-  <string name="objects_delete_failed">Hiba a törlés közben</string>
-  <string name="objects_merge_failed">Hiba az összevonás közben</string>
-  <string name="objects_delete_product">Biztosan törlöd a(z) „%1$s” terméket?</string>
-  <string name="objects_delete_product_hint">Ezzel a készletmennyiség, a napló és a termék minden hivatkozása is törlődik. Ha meg akarod tartani őket és csak elrejtenéd a terméket, inkább kapcsold ki.</string>
-  <string name="objects_delete_location">Biztosan törlöd a(z) „%1$s” helyet?</string>
-  <string name="objects_delete_store">Biztosan törlöd a(z) „%1$s” áruházat?</string>
-  <string name="objects_delete_quantity_unit">Biztosan törlöd a(z) „%1$s” mennyiségi egységet?</string>
-  <string name="objects_delete_product_group">Biztosan törlöd a(z) „%1$s” termékcsoportot?</string>
-  <string name="objects_delete_chore">Biztosan törlöd a(z) „%1$s” házimunkát?</string>
-  <string name="objects_delete_battery">Biztosan törlöd a(z) „%1$s” elemet?</string>
-  <string name="objects_delete_task_category">Biztosan törlöd a(z) „%1$s” feladatkategóriát?</string>
-  <string name="objects_delete_userfield">Biztosan törlöd a(z) „%1$s” egyéni mezőt?</string>
-  <string name="objects_delete_user">Biztosan törlöd a(z) „%1$s” felhasználót?</string>
-  <string name="objects_delete_userentity">Biztosan törlöd a(z) „%1$s” egyéni objektumot?</string>
-  <string name="merge_products_title">Termékek összevonása</string>
-  <string name="merge_product_keep">Megtartandó termék</string>
-  <string name="merge_product_keep_hint">Összevonás után, ez a termék megmarad</string>
-  <string name="merge_product_remove">Eltávolítandó termék</string>
-  <string name="merge_product_remove_hint">Összevonás után az összes ilyen termék ki lesz cserélve a megtartandó termékre (azaz ez a termék meg fog szűnni)</string>
-  <string name="merge_product_required">Termék megadása kötelező</string>
-  <string name="merge_chores_title">Házimunkák összevonása</string>
-  <string name="merge_chore_keep">Megmaradó házimunka</string>
-  <string name="merge_chore_keep_hint">Összevonás után ez a házimunka megmarad</string>
-  <string name="merge_chore_remove">Törlendő házimunka</string>
-  <string name="merge_chore_remove_hint">Összevonás után az összes törlendő házimunka bejegyzést kicseréli a megmaradó házimunkára (tehát ez a házimunka megszűnik létezni)</string>
-  <string name="merge_chore_required">Házimunka megadása kötelező</string>
-  <string name="merge_same">Nem lehet annyi, mint %1$s</string>
   <string name="barcode_barcode">Vonalkód</string>
   <string name="barcode_create">Vonalkód létrehozása</string>
   <string name="barcode_edit">Vonalkód szerkesztése</string>
@@ -1037,6 +1032,14 @@
   <string name="transaction_stock_edit_old">Készletbejegyzés módosítva (régi értékek)</string>
   <string name="transaction_transfer_from">Áthelyezés innen</string>
   <string name="transaction_transfer_to">Áthelyezés ide</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d hónap</item>
+    <item quantity="other">%1$d hónap</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d év</item>
+    <item quantity="other">%1$d év</item>
+  </plurals>
   <string name="settings_stock">Készlet beállítások</string>
   <string name="data_product_group">Termékcsoport</string>
   <string name="stock_settings_default_due_days">Alapértelmezett lejárati idő</string>
@@ -1060,14 +1063,6 @@
   <string name="stock_settings_auto_decimal_separator">Tizedesvessző automatikus hozzáadása az árbeviteli mezőkhöz</string>
   <string name="stock_settings_auto_decimal_separator_hint">Bekapcsolva mindig tizedesjegyekkel együtt kell megadni az értéket, a tizedesvessző automatikusan hozzáadódik a beállított tizedeshelyek száma alapján</string>
   <string name="data_number_range_invalid">Nem lehet kevesebb, mint %1$s, sem több, mint %2$s, és érvényes számnak kell lennie max. %3$s tizedesjeggyel</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d hónap</item>
-    <item quantity="other">%1$d hónap</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d év</item>
-    <item quantity="other">%1$d év</item>
-  </plurals>
   <string name="settings_grocy">Grocy beállítások</string>
   <string name="settings_shopping_list">Bevásárlólista beállítások</string>
   <string name="settings_recipes">Recept beállítások</string>
@@ -1533,6 +1528,7 @@
     <item quantity="one">%1$d feladatot kell elvégezni %2$s.</item>
     <item quantity="other">%1$d feladatot kell elvégezni %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Napi értesítés</string>
   <string name="notifications_time">Időpont</string>
   <string name="notifications_names_and">%1$s és %2$s</string>
@@ -1593,6 +1589,8 @@
     <item quantity="one">%1$d bejegyzés van mára tervezve.</item>
     <item quantity="other">%1$d bejegyzés van mára tervezve.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Elemek áttekintése</string>
   <string name="battery_tracking_title">Elemek követése</string>
   <string name="batteries_journal_title">Elemnapló</string>
@@ -1606,39 +1604,16 @@
   <string name="batteries_status_due_soon">Hamarosan esedékes</string>
   <string name="batteries_tracked">%1$s elem töltési ciklusa rögzítve: %2$s</string>
   <string name="batteries_undone">Töltési ciklus visszavonva</string>
+  <string name="batteries_track_failed">A töltési ciklust nem sikerült rögzíteni</string>
+  <string name="batteries_detail_hint">Rögzíts egy töltési ciklust vagy nyisd meg a naplót, hogy itt láthasd</string>
   <string name="battery_field">Elem</string>
   <string name="battery_required">Válassz egy elemet</string>
   <string name="battery_charge_cycles_count">Töltési ciklusok száma</string>
   <string name="battery_undo">Töltési ciklus visszavonása</string>
-  <string name="grocycode_battery">Elem</string>
-  <string name="data_not_before_now">Csak a mai napnál korábbi lehet</string>
-  <string name="equipment_title">Eszközök</string>
-  <string name="equipment_create">Eszköz létrehozása</string>
-  <string name="equipment_edit">Eszköz szerkesztése</string>
-  <string name="equipment_form_title">Eszköz</string>
-  <string name="equipment_form_title_new">Új eszköz</string>
-  <string name="equipment_notes">Jegyzetek</string>
-  <string name="equipment_manual">Használati útmutató</string>
-  <string name="equipment_no_manual">A kiválasztott eszköznek nincs használati útmutatója</string>
-  <string name="equipment_no_file">Nincs fájl kiválasztva</string>
-  <string name="equipment_download">Fájl letöltése</string>
-  <string name="equipment_open_with">Megnyitás ezzel</string>
-  <string name="equipment_open_failed">Egyetlen alkalmazás sem tudja megnyitni ezt a fájlt</string>
-  <string name="equipment_fullscreen">Teljes képernyős megjelenítés</string>
-  <string name="equipment_fullscreen_exit">Kilépés a teljes képernyőből</string>
-  <string name="equipment_manual_none">Nincs fájl kiválasztva</string>
-  <string name="equipment_manual_will_delete">Az aktuális fájl törlődik mentéskor</string>
-  <string name="objects_delete_equipment">Biztosan törlöd a(z) „%1$s” eszközt?</string>
-  <string name="batteries_track_failed">A töltési ciklust nem sikerült rögzíteni</string>
-  <string name="batteries_detail_hint">Rögzíts egy töltési ciklust vagy nyisd meg a naplót, hogy itt láthasd</string>
   <string name="battery_undo_failed">A töltési ciklust nem sikerült visszavonni</string>
   <string name="battery_code_unknown">Ehhez a kódhoz nem található elem</string>
-  <string name="equipment_no_notes">A kiválasztott eszközhöz nincs jegyzet</string>
-  <string name="equipment_no_preview">Ez a fájl itt nem jeleníthető meg, de letöltheted.</string>
-  <string name="equipment_save_failed">A fájlt nem sikerült menteni</string>
-  <string name="equipment_choose_file">PDF-fájl kiválasztása</string>
-  <string name="equipment_detail_hint">Válassz egy eszközt a listából, hogy itt láthasd</string>
-  <string name="pdf_page">%1$d. oldal / %2$d</string>
+  <string name="grocycode_battery">Elem</string>
+  <string name="data_not_before_now">Csak a mai napnál korábbi lehet</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d elem feltöltésére lejárt a határidő.</item>
     <item quantity="other">%1$d elem feltöltésére lejárt a határidő.</item>
@@ -1651,6 +1626,31 @@
     <item quantity="one">%1$d elem feltöltése esedékes %2$s.</item>
     <item quantity="other">%1$d elem feltöltése esedékes %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Eszközök</string>
+  <string name="equipment_create">Eszköz létrehozása</string>
+  <string name="equipment_edit">Eszköz szerkesztése</string>
+  <string name="equipment_form_title">Eszköz</string>
+  <string name="equipment_form_title_new">Új eszköz</string>
+  <string name="equipment_notes">Jegyzetek</string>
+  <string name="equipment_manual">Használati útmutató</string>
+  <string name="equipment_no_manual">A kiválasztott eszköznek nincs használati útmutatója</string>
+  <string name="equipment_no_notes">A kiválasztott eszközhöz nincs jegyzet</string>
+  <string name="equipment_no_file">Nincs fájl kiválasztva</string>
+  <string name="equipment_no_preview">Ez a fájl itt nem jeleníthető meg, de letöltheted.</string>
+  <string name="equipment_download">Fájl letöltése</string>
+  <string name="equipment_open_with">Megnyitás ezzel</string>
+  <string name="equipment_open_failed">Egyetlen alkalmazás sem tudja megnyitni ezt a fájlt</string>
+  <string name="equipment_save_failed">A fájlt nem sikerült menteni</string>
+  <string name="equipment_fullscreen">Teljes képernyős megjelenítés</string>
+  <string name="equipment_fullscreen_exit">Kilépés a teljes képernyőből</string>
+  <string name="equipment_choose_file">PDF-fájl kiválasztása</string>
+  <string name="equipment_manual_none">Nincs fájl kiválasztva</string>
+  <string name="equipment_manual_will_delete">Az aktuális fájl törlődik mentéskor</string>
+  <string name="equipment_detail_hint">Válassz egy eszközt a listából, hogy itt láthasd</string>
+  <string name="objects_delete_equipment">Biztosan törlöd a(z) „%1$s” eszközt?</string>
+  <string name="pdf_page">%1$d. oldal / %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d eszköz</item>
     <item quantity="other">%1$d eszköz</item>
