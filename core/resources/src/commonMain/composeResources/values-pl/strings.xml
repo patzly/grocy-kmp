@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
   <!-- Titles -->
   <string name="title_about">O aplikacji</string>
   <string name="title_feedback">Opinia</string>
@@ -29,6 +28,7 @@
   <string name="action_decrease">Zmniejsz</string>
   <string name="action_increase">Zwiększ</string>
   <string name="action_cancel">Anuluj</string>
+  <string name="action_discard">Odrzuć</string>
   <string name="action_close">Zamknij</string>
   <string name="action_update">Aktualizuj</string>
   <string name="action_later">Później</string>
@@ -49,8 +49,25 @@
   <string name="action_show_log">Pokaż dziennik</string>
   <string name="action_reload">Załaduj ponownie</string>
   <string name="action_copy_to_clipboard">Kopiuj</string>
+  <string name="action_copy">Kopiuj</string>
+  <string name="action_open_in_new_window">Otwórz w nowym oknie</string>
+  <string name="drop_picture_here">Upuść, aby ustawić obraz</string>
+  <string name="drop_manual_here">Upuść tutaj plik PDF</string>
+  <string name="drop_file_here">Upuść plik tutaj</string>
+  <string name="drop_backup_here">Upuść tutaj kopię zapasową, aby ją przywrócić</string>
+  <string name="drop_only_one">Tutaj można upuścić tylko jeden plik</string>
+  <string name="drop_unreadable">Nie udało się odczytać pliku</string>
+  <string name="action_merge">Połącz</string>
+  <string name="action_delete">Usuń</string>
+  <string name="action_ok">OK</string>
+  <string name="time_picker_title">Wybierz godzinę</string>
+  <string name="time_picker_dial">Przełącz na tarczę zegara</string>
+  <string name="time_picker_input">Przełącz na wpisywanie tekstu</string>
 
   <!-- Messages -->
+  <string name="msg_choose_from_list">Wybierz pozycję z listy</string>
+  <string name="msg_unsaved_changes">Niezapisane zmiany</string>
+  <string name="msg_unsaved_changes_description">Zapisać zmiany przed wyjściem czy je odrzucić?</string>
   <string name="msg_recommend">Grocy zarządza zakupami spożywczymi i domem na Twoim własnym serwerze Grocy: %1$s</string>
   <string name="msg_feedback">Masz życzenia lub pytania albo trafił się błąd? Napisz do mnie, chętnie pomogę!\nPoza tym bardzo ucieszy mnie miła ocena w Play Store.</string>
   <string name="msg_unlock">Wesprzyj rozwój</string>
@@ -58,7 +75,6 @@
 
   <!-- Login: choice -->
   <string name="login_choice_title">Witaj w Grocy</string>
-  <!-- The slogan of Grocy, which stays English in every language -->
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_own_server">Własny serwer</string>
   <string name="login_choice_demo_server">Serwer demo</string>
@@ -190,7 +206,6 @@
   <string name="help_sessions_answer">Każde logowanie zostaje zapisane na tym urządzeniu. Aby dodać kolejne, wybierz „Wyloguj” i zaloguj się innym kontem lub do innego serwera; pierwsze logowanie zostanie zachowane. Na ekranie startowym dotknij logo u góry, aby zobaczyć wszystkie sesje i przełączyć się jednym dotknięciem. Na ekranie dotykowym przesunięcie w dół po logo przełącza od razu na następną. Przy logowaniu znajdziesz je też w „Zapisane sesje”.</string>
   <string name="help_problems">Gdzie mogę zgłosić problem?</string>
   <string name="help_problems_answer">W sekcji O aplikacji możesz utworzyć zgłoszenie na GitHubie, aby zgłosić błąd lub zaproponować funkcję, albo napisać e-mail do programisty.</string>
-
 
   <!-- Updates -->
   <string name="update_available">Dostępna aktualizacja</string>
@@ -399,6 +414,11 @@
   <string name="settings_theme_description">Kolory i jasność aplikacji</string>
   <string name="settings_theme_dynamic">Dynamiczny</string>
   <string name="settings_theme_static">Statyczny</string>
+  <string name="settings_style_tonal_spot">Tonalny</string>
+  <string name="settings_style_neutral">Neutralny</string>
+  <string name="settings_style_vibrant">Żywy</string>
+  <string name="settings_style_rainbow">Tęcza</string>
+  <string name="settings_style_monochrome">Monochromatyczny</string>
   <string name="settings_theme_hue">Odcień</string>
   <string name="settings_theme_auto">Auto</string>
   <string name="settings_theme_light">Jasny</string>
@@ -749,20 +769,39 @@
   <string name="product_save_hint">Zapisz, aby dodać kody kreskowe i konwersje jednostek</string>
   <string name="log_empty">Brak zarejestrowanych błędów</string>
   <string name="log_report_crash">Jeśli aplikacja uległa awarii lub coś poszło nie tak, skopiuj log i wyślij go razem z opinią, aby można było naprawić błąd.</string>
-  <string name="action_discard">Odrzuć</string>
-  <string name="msg_choose_from_list">Wybierz pozycję z listy</string>
-  <string name="msg_unsaved_changes">Niezapisane zmiany</string>
-  <string name="msg_unsaved_changes_description">Zapisać zmiany przed wyjściem czy je odrzucić?</string>
-  <string name="settings_style_tonal_spot">Tonalny</string>
-  <string name="settings_style_neutral">Neutralny</string>
-  <string name="settings_style_vibrant">Żywy</string>
-  <string name="settings_style_rainbow">Tęcza</string>
-  <string name="settings_style_monochrome">Monochromatyczny</string>
 
   <!-- Master data lists and forms of the other objects -->
   <string name="objects_empty">Brak wpisów</string>
   <string name="objects_empty_filtered">Żaden wpis nie pasuje do filtra</string>
   <string name="objects_select_hint">Wybierz wpis z listy, aby go tutaj edytować</string>
+  <string name="objects_action_offline">To wymaga połączenia z serwerem.</string>
+  <string name="objects_delete_failed">Błąd podczas usuwania</string>
+  <string name="objects_merge_failed">Błąd podczas łączenia</string>
+  <string name="objects_delete_product">Czy na pewno chcesz usunąć produkt „%1$s”?</string>
+  <string name="objects_delete_product_hint">Spowoduje to również usunięcie wszelkich stanów zapasów, dziennika i wszystkich innych referencji tego produktu - rozważ wyłączenie go, jeśli chcesz go zachować i po prostu ukryć produkt.</string>
+  <string name="objects_delete_location">Czy na pewno chcesz usunąć miejsce „%1$s”?</string>
+  <string name="objects_delete_store">Czy na pewno chcesz usunąć sklep „%1$s”?</string>
+  <string name="objects_delete_quantity_unit">Czy na pewno chcesz usunąć jednostkę ilości „%1$s”?</string>
+  <string name="objects_delete_product_group">Czy na pewno chcesz usunąć grupę produktów „%1$s”?</string>
+  <string name="objects_delete_chore">Czy na pewno chcesz usunąć obowiązek „%1$s”?</string>
+  <string name="objects_delete_battery">Czy na pewno chcesz usunąć baterię „%1$s”?</string>
+  <string name="objects_delete_task_category">Czy na pewno chcesz usunąć kategorię zadań „%1$s”?</string>
+  <string name="objects_delete_userfield">Czy na pewno chcesz usunąć pole użytkownika „%1$s”?</string>
+  <string name="objects_delete_user">Czy na pewno chcesz usunąć użytkownika „%1$s”?</string>
+  <string name="objects_delete_userentity">Czy na pewno chcesz usunąć encję użytkownika „%1$s”?</string>
+  <string name="merge_products_title">Połącz produkty</string>
+  <string name="merge_product_keep">Produkt do zachowania</string>
+  <string name="merge_product_keep_hint">Ten produkt zostanie zachowany po połączeniu</string>
+  <string name="merge_product_remove">Produkt do usunięcia</string>
+  <string name="merge_product_remove_hint">Po połączeniu wszystkie wystąpienia tego produktu zostaną zastąpione przez produkt wybrany do zachowania (zastępowany produkt przestanie istnieć)</string>
+  <string name="merge_product_required">Produkt jest wymagany</string>
+  <string name="merge_chores_title">Połącz obowiązki</string>
+  <string name="merge_chore_keep">Obowiązek do zachowania</string>
+  <string name="merge_chore_keep_hint">Ten obowiązek zostanie zachowany po połączeniu</string>
+  <string name="merge_chore_remove">Obowiązek do usunięcia</string>
+  <string name="merge_chore_remove_hint">Po połączeniu wszystkie wystąpienia tego obowiązku zostaną zastąpione zachowanym obowiązkiem (ten obowiązek przestanie istnieć)</string>
+  <string name="merge_chore_required">Obowiązek jest wymagany</string>
+  <string name="merge_same">Nie może być równe %1$s</string>
   <string name="objects_column_description">Opis</string>
   <string name="objects_column_product_count">Liczba produktów</string>
   <string name="objects_column_period_type">Częstotliwość wykonywania</string>
@@ -954,50 +993,6 @@
   <string name="userentity_show_in_sidebar">Pokaż w menu bocznym</string>
   <string name="userentity_icon">Klasa CSS ikony</string>
   <string name="userentity_icon_hint">Na przykład fa-solid fa-smile</string>
-
-  <!-- Actions on objects, date and time pickers -->
-  <string name="action_copy">Kopiuj</string>
-  <string name="action_open_in_new_window">Otwórz w nowym oknie</string>
-  <string name="drop_picture_here">Upuść, aby ustawić obraz</string>
-  <string name="drop_manual_here">Upuść tutaj plik PDF</string>
-  <string name="drop_file_here">Upuść plik tutaj</string>
-  <string name="drop_backup_here">Upuść tutaj kopię zapasową, aby ją przywrócić</string>
-  <string name="drop_only_one">Tutaj można upuścić tylko jeden plik</string>
-  <string name="drop_unreadable">Nie udało się odczytać pliku</string>
-  <string name="action_merge">Połącz</string>
-  <string name="action_delete">Usuń</string>
-  <string name="action_ok">OK</string>
-  <string name="time_picker_title">Wybierz godzinę</string>
-  <string name="time_picker_dial">Przełącz na tarczę zegara</string>
-  <string name="time_picker_input">Przełącz na wpisywanie tekstu</string>
-  <string name="objects_action_offline">To wymaga połączenia z serwerem.</string>
-  <string name="objects_delete_failed">Błąd podczas usuwania</string>
-  <string name="objects_merge_failed">Błąd podczas łączenia</string>
-  <string name="objects_delete_product">Czy na pewno chcesz usunąć produkt „%1$s”?</string>
-  <string name="objects_delete_product_hint">Spowoduje to również usunięcie wszelkich stanów zapasów, dziennika i wszystkich innych referencji tego produktu - rozważ wyłączenie go, jeśli chcesz go zachować i po prostu ukryć produkt.</string>
-  <string name="objects_delete_location">Czy na pewno chcesz usunąć miejsce „%1$s”?</string>
-  <string name="objects_delete_store">Czy na pewno chcesz usunąć sklep „%1$s”?</string>
-  <string name="objects_delete_quantity_unit">Czy na pewno chcesz usunąć jednostkę ilości „%1$s”?</string>
-  <string name="objects_delete_product_group">Czy na pewno chcesz usunąć grupę produktów „%1$s”?</string>
-  <string name="objects_delete_chore">Czy na pewno chcesz usunąć obowiązek „%1$s”?</string>
-  <string name="objects_delete_battery">Czy na pewno chcesz usunąć baterię „%1$s”?</string>
-  <string name="objects_delete_task_category">Czy na pewno chcesz usunąć kategorię zadań „%1$s”?</string>
-  <string name="objects_delete_userfield">Czy na pewno chcesz usunąć pole użytkownika „%1$s”?</string>
-  <string name="objects_delete_user">Czy na pewno chcesz usunąć użytkownika „%1$s”?</string>
-  <string name="objects_delete_userentity">Czy na pewno chcesz usunąć encję użytkownika „%1$s”?</string>
-  <string name="merge_products_title">Połącz produkty</string>
-  <string name="merge_product_keep">Produkt do zachowania</string>
-  <string name="merge_product_keep_hint">Ten produkt zostanie zachowany po połączeniu</string>
-  <string name="merge_product_remove">Produkt do usunięcia</string>
-  <string name="merge_product_remove_hint">Po połączeniu wszystkie wystąpienia tego produktu zostaną zastąpione przez produkt wybrany do zachowania (zastępowany produkt przestanie istnieć)</string>
-  <string name="merge_product_required">Produkt jest wymagany</string>
-  <string name="merge_chores_title">Połącz obowiązki</string>
-  <string name="merge_chore_keep">Obowiązek do zachowania</string>
-  <string name="merge_chore_keep_hint">Ten obowiązek zostanie zachowany po połączeniu</string>
-  <string name="merge_chore_remove">Obowiązek do usunięcia</string>
-  <string name="merge_chore_remove_hint">Po połączeniu wszystkie wystąpienia tego obowiązku zostaną zastąpione zachowanym obowiązkiem (ten obowiązek przestanie istnieć)</string>
-  <string name="merge_chore_required">Obowiązek jest wymagany</string>
-  <string name="merge_same">Nie może być równe %1$s</string>
   <string name="barcode_barcode">Kod kreskowy</string>
   <string name="barcode_create">Utwórz kod kreskowy</string>
   <string name="barcode_edit">Edytuj kod kreskowy</string>
@@ -1099,6 +1094,18 @@
   <string name="transaction_stock_edit_old">Edycja pozycji zapasu (stare wartości)</string>
   <string name="transaction_transfer_from">Przeniesienie z</string>
   <string name="transaction_transfer_to">Przeniesienie do</string>
+  <plurals name="journal_months">
+    <item quantity="one">%1$d miesiąc</item>
+    <item quantity="few">%1$d miesiące</item>
+    <item quantity="many">%1$d miesięcy</item>
+    <item quantity="other">%1$d miesiąca</item>
+  </plurals>
+  <plurals name="journal_years">
+    <item quantity="one">%1$d rok</item>
+    <item quantity="few">%1$d lata</item>
+    <item quantity="many">%1$d lat</item>
+    <item quantity="other">%1$d roku</item>
+  </plurals>
   <string name="settings_stock">Ustawienia zapasów</string>
   <string name="data_product_group">Grupa produktów</string>
   <string name="stock_settings_default_due_days">Domyślna liczba dni do terminu</string>
@@ -1122,18 +1129,6 @@
   <string name="stock_settings_auto_decimal_separator">Wstawiaj separator dziesiętny automatycznie w cenach</string>
   <string name="stock_settings_auto_decimal_separator_hint">Po włączeniu zawsze wpisujesz wartość z miejscami po przecinku, a separator jest wstawiany automatycznie według dozwolonej liczby miejsc</string>
   <string name="data_number_range_invalid">Musi to być liczba od %1$s do %2$s z maks. %3$s miejscami po przecinku</string>
-  <plurals name="journal_months">
-    <item quantity="one">%1$d miesiąc</item>
-    <item quantity="few">%1$d miesiące</item>
-    <item quantity="many">%1$d miesięcy</item>
-    <item quantity="other">%1$d miesiąca</item>
-  </plurals>
-  <plurals name="journal_years">
-    <item quantity="one">%1$d rok</item>
-    <item quantity="few">%1$d lata</item>
-    <item quantity="many">%1$d lat</item>
-    <item quantity="other">%1$d roku</item>
-  </plurals>
   <string name="settings_grocy">Ustawienia Grocy</string>
   <string name="settings_shopping_list">Ustawienia listy zakupów</string>
   <string name="settings_recipes">Ustawienia przepisów</string>
@@ -1641,6 +1636,7 @@
     <item quantity="many">%1$d zadań do zrobienia %2$s.</item>
     <item quantity="other">%1$d zadania do zrobienia %2$s.</item>
   </plurals>
+  <!-- Notifications -->
   <string name="notifications_daily">Codzienne powiadomienie</string>
   <string name="notifications_time">Godzina</string>
   <string name="notifications_names_and">%1$s i %2$s</string>
@@ -1705,6 +1701,8 @@
     <item quantity="many">Na dziś zaplanowano %1$d pozycji.</item>
     <item quantity="other">Na dziś zaplanowano %1$d pozycji.</item>
   </plurals>
+
+  <!-- Batteries -->
   <string name="batteries_overview_title">Przegląd baterii</string>
   <string name="battery_tracking_title">Zapisz cykl ładowania</string>
   <string name="batteries_journal_title">Dziennik baterii</string>
@@ -1718,39 +1716,16 @@
   <string name="batteries_status_due_soon">Blisko terminu</string>
   <string name="batteries_tracked">Zapisano cykl ładowania baterii %1$s %2$s</string>
   <string name="batteries_undone">Cofnięto cykl ładowania</string>
+  <string name="batteries_track_failed">Nie udało się zapisać cyklu ładowania</string>
+  <string name="batteries_detail_hint">Zapisz cykl ładowania lub otwórz dziennik, aby zobaczyć go tutaj</string>
   <string name="battery_field">Bateria</string>
   <string name="battery_required">Musisz wybrać baterię</string>
   <string name="battery_charge_cycles_count">Liczba cykli ładowania</string>
   <string name="battery_undo">Cofnij cykl ładowania</string>
-  <string name="grocycode_battery">Bateria</string>
-  <string name="data_not_before_now">Wartość nie może być późniejsza niż teraz</string>
-  <string name="equipment_title">Wyposażenie</string>
-  <string name="equipment_create">Dodaj wyposażenie</string>
-  <string name="equipment_edit">Edytuj wyposażenie</string>
-  <string name="equipment_form_title">Wyposażenie</string>
-  <string name="equipment_form_title_new">Nowe wyposażenie</string>
-  <string name="equipment_notes">Notatki</string>
-  <string name="equipment_manual">Instrukcja obsługi</string>
-  <string name="equipment_no_manual">Wybrany element wyposażenia nie ma instrukcji obsługi</string>
-  <string name="equipment_no_file">Nie wybrano pliku</string>
-  <string name="equipment_download">Pobierz plik</string>
-  <string name="equipment_open_with">Otwórz za pomocą</string>
-  <string name="equipment_open_failed">Żadna aplikacja nie może otworzyć tego pliku</string>
-  <string name="equipment_fullscreen">Pełny ekran</string>
-  <string name="equipment_fullscreen_exit">Zamknij pełny ekran</string>
-  <string name="equipment_manual_none">Nie wybrano pliku</string>
-  <string name="equipment_manual_will_delete">Bieżący plik zostanie usunięty podczas zapisu</string>
-  <string name="objects_delete_equipment">Czy na pewno chcesz usunąć wyposażenie „%1$s”?</string>
-  <string name="batteries_track_failed">Nie udało się zapisać cyklu ładowania</string>
-  <string name="batteries_detail_hint">Zapisz cykl ładowania lub otwórz dziennik, aby zobaczyć go tutaj</string>
   <string name="battery_undo_failed">Nie udało się cofnąć cyklu ładowania</string>
   <string name="battery_code_unknown">Nie znaleziono baterii dla tego kodu</string>
-  <string name="equipment_no_notes">Wybrane wyposażenie nie ma notatek</string>
-  <string name="equipment_no_preview">Tego pliku nie można tu wyświetlić, ale możesz go pobrać.</string>
-  <string name="equipment_save_failed">Nie udało się zapisać pliku</string>
-  <string name="equipment_choose_file">Wybierz plik PDF</string>
-  <string name="equipment_detail_hint">Wybierz wyposażenie z listy, aby zobaczyć je tutaj</string>
-  <string name="pdf_page">Strona %1$d z %2$d</string>
+  <string name="grocycode_battery">Bateria</string>
+  <string name="data_not_before_now">Wartość nie może być późniejsza niż teraz</string>
   <plurals name="start_batteries_overdue">
     <item quantity="one">%1$d bateria jest po terminie ładowania.</item>
     <item quantity="few">%1$d baterie są po terminie ładowania.</item>
@@ -1769,6 +1744,31 @@
     <item quantity="many">%1$d baterii trzeba naładować %2$s.</item>
     <item quantity="other">%1$d baterii trzeba naładować %2$s.</item>
   </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Wyposażenie</string>
+  <string name="equipment_create">Dodaj wyposażenie</string>
+  <string name="equipment_edit">Edytuj wyposażenie</string>
+  <string name="equipment_form_title">Wyposażenie</string>
+  <string name="equipment_form_title_new">Nowe wyposażenie</string>
+  <string name="equipment_notes">Notatki</string>
+  <string name="equipment_manual">Instrukcja obsługi</string>
+  <string name="equipment_no_manual">Wybrany element wyposażenia nie ma instrukcji obsługi</string>
+  <string name="equipment_no_notes">Wybrane wyposażenie nie ma notatek</string>
+  <string name="equipment_no_file">Nie wybrano pliku</string>
+  <string name="equipment_no_preview">Tego pliku nie można tu wyświetlić, ale możesz go pobrać.</string>
+  <string name="equipment_download">Pobierz plik</string>
+  <string name="equipment_open_with">Otwórz za pomocą</string>
+  <string name="equipment_open_failed">Żadna aplikacja nie może otworzyć tego pliku</string>
+  <string name="equipment_save_failed">Nie udało się zapisać pliku</string>
+  <string name="equipment_fullscreen">Pełny ekran</string>
+  <string name="equipment_fullscreen_exit">Zamknij pełny ekran</string>
+  <string name="equipment_choose_file">Wybierz plik PDF</string>
+  <string name="equipment_manual_none">Nie wybrano pliku</string>
+  <string name="equipment_manual_will_delete">Bieżący plik zostanie usunięty podczas zapisu</string>
+  <string name="equipment_detail_hint">Wybierz wyposażenie z listy, aby zobaczyć je tutaj</string>
+  <string name="objects_delete_equipment">Czy na pewno chcesz usunąć wyposażenie „%1$s”?</string>
+  <string name="pdf_page">Strona %1$d z %2$d</string>
   <plurals name="equipment_count">
     <item quantity="one">%1$d element wyposażenia</item>
     <item quantity="few">%1$d elementy wyposażenia</item>
