@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- The widgets in the launcher's picker -->
   <string name="widget_tasks_label">任务列表</string>
   <string name="widget_tasks_description">你的待办任务按到期日排列,逾期的突出显示</string>
   <string name="widget_error">无法加载此微件</string>
@@ -7,6 +8,7 @@
   <string name="widget_month_description">显示每天到期事项的月份</string>
   <string name="widget_schedule_label">日历列表</string>
   <string name="widget_schedule_description">从今天起到期的事项</string>
+  <!-- What the widgets show in the picker -->
   <string name="widget_sample_mow_lawn">修剪草坪</string>
   <string name="widget_sample_buy_seeds">买种子</string>
   <string name="widget_sample_water_plants">给植物浇水</string>
@@ -25,5 +27,6 @@
   <string name="widget_sample_bread">面包</string>
   <string name="widget_sample_eggs">鸡蛋</string>
   <string name="widget_sample_apples">苹果</string>
+  <!-- The share sheet target that imports a shared recipe page -->
   <string name="share_import_recipe">导入菜谱</string>
 </resources>
