@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Ez nem Grocy bejelentkezési kód. Egy API kulcs QR-kódját olvasd be.</string>
   <string name="login_error_calendar_code">Ez egy naptárhivatkozás kódja. Helyette egy API kulcs QR-kódját olvasd be.</string>
   <string name="login_error_ha_token_rejected">A Home Assistant elutasította a hozzáférési tokent.</string>
+  <string name="login_error_ha_forbidden">A Home Assistant-felhasználód nem nyithatja meg ezt a kiegészítőt. Ellenőrizd a kiegészítő slugját, vagy kérj hozzáférést egy rendszergazdától.</string>
   <string name="login_error_addon_not_found">A Grocy kiegészítő nem található a Home Assistantban. Ellenőrizd a kiegészítő slugját.</string>
   <string name="login_error_not_home_assistant">Ez a cím nem Home Assistant szerverhez tartozik.</string>
   <string name="login_error_redirected_to">A szerver ide irányít át: %1$s. Add meg inkább ezt a címet.</string>
   <string name="login_error_redirected">A szerver másik címre irányít át. Add meg azt a címet, amelyen a Grocy a böngészőben megnyílik.</string>
+  <string name="grocy_unsupported">Nem támogatott Grocy-verzió</string>
   <string name="login_error_unsupported_version">Ezen a szerveren Grocy %1$s fut. Az alkalmazáshoz Grocy %2$s vagy újabb kell, frissítsd a Grocyt.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Nincs elküldve</string>
   <string name="pending_discarded_by">%1$s rögzítette ekkor: %2$s, a te %3$s-i elvégzésed nem lett elküldve</string>
   <string name="pending_discarded">Újra rögzítve ekkor: %1$s, a te %2$s-i elvégzésed nem lett elküldve</string>
+  <string name="pending_refused">A szerver elutasította, a tiéd (%1$s) nem lett rögzítve</string>
   <string name="pending_dismiss">Elrejtés</string>
   <string name="pending_dismiss_all">Összes elrejtése</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d elvégzés nem lett elküldve, közben valaki más rögzítette</item>
     <item quantity="other">%1$d elvégzés nem lett elküldve, közben mások rögzítették</item>
+  </plurals>
+  <string name="pending_refused_message">A szerver elutasította a(z) %1$s elemet, nem lett rögzítve</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d elvégzés nem lett elküldve</item>
+    <item quantity="other">%1$d elvégzés nem lett elküldve</item>
   </plurals>
   <string name="pending_show">Megjelenítés</string>
   <string name="recipes_title">Receptek</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Házimunkák kiosztása</string>
   <string name="settings_server_feature_label_printer">Címkenyomtató</string>
   <string name="settings_certificates">Tanúsítványok</string>
+  <string name="settings_post_quantum">Posztkvantum titkosítás</string>
+  <string name="settings_post_quantum_hint">Megvédi a kapcsolatokat a jövő kvantumszámítógépeitől, ha a szerver támogatja. Kapcsold ki, ha egy szerver már nem érhető el.</string>
+  <string name="settings_post_quantum_default">Mindig be van kapcsolva, ez az eszköz már magától használja</string>
+  <string name="settings_post_quantum_unsupported">Ennek az eszköznek az Android-verziója nem támogatja</string>
   <string name="certificates_client">Ügyféltanúsítvány</string>
   <string name="certificates_client_none">Csak akkor kell, ha a szerver kéri</string>
   <string name="certificates_client_remove">Ne használja többé ezt a tanúsítványt</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Megújított önaláírt tanúsítványt is talál</string>
   <string name="certificates_check_ok">A szerver tanúsítványa megbízható</string>
   <string name="certificates_check_failed">A szervert nem sikerült ellenőrizni</string>
+  <string name="certificates_login_description">Ügyféltanúsítvány, önaláírt szerverek és titkosítás</string>
   <string name="certificates_trust_title">Megbízol ebben a tanúsítványban?</string>
   <string name="certificates_trust_message">%1$s olyan tanúsítványt használ, amelyben ez az eszköz nem bízik. Csak akkor folytasd, ha az ujjlenyomat a te szerveredé.</string>
   <string name="certificates_trust_subject">Kiállítva neki: %1$s</string>
