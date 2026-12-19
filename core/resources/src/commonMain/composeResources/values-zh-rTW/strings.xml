@@ -1618,6 +1618,9 @@
   <string name="behavior_barcode_amount_hint">在購買過程中建立物品時，輸入的數量會用於產生條碼</string>
   <string name="behavior_brand_in_name">在物品名稱中加入品牌</string>
   <string name="behavior_brand_in_name_hint">在從資料庫填寫的物品名稱前加上品牌，例如「Barilla Spaghetti」</string>
+  <string name="behavior_shortcuts">應用程式圖示捷徑</string>
+  <string name="behavior_shortcuts_hint">長按應用程式圖示即可直接開啟其中一個頁面。大多數啟動器只會依此順序顯示已開啟的前四個或五個。</string>
+  <string name="behavior_shortcuts_selected">已選取 %1$d/%2$d</string>
   <string name="product_facts_look_up">查詢條碼</string>
   <string name="product_facts_look_up_action">查詢</string>
   <string name="product_facts_look_up_hint">從物品資料庫填寫表單</string>
