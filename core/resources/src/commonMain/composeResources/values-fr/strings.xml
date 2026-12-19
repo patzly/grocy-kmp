@@ -139,10 +139,12 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="login_error_not_login_code">Ce n’est pas un code de connexion Grocy. Scannez le QR code d’une clé API.</string>
   <string name="login_error_calendar_code">C’est le code d’un lien de calendrier. Scannez plutôt le QR code d’une clé API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant a refusé le jeton d’accès.</string>
+  <string name="login_error_ha_forbidden">Votre utilisateur Home Assistant n’est pas autorisé à ouvrir cet add-on. Vérifiez le slug de l’add-on ou demandez l’accès à un administrateur.</string>
   <string name="login_error_addon_not_found">L’add-on Grocy est introuvable dans Home Assistant. Vérifiez le slug de l’add-on.</string>
   <string name="login_error_not_home_assistant">Cette adresse n’appartient à aucun serveur Home Assistant.</string>
   <string name="login_error_redirected_to">Le serveur redirige vers %1$s. Saisissez plutôt cette adresse.</string>
   <string name="login_error_redirected">Le serveur redirige vers une autre adresse. Saisissez l’adresse à laquelle Grocy s’ouvre dans le navigateur.</string>
+  <string name="grocy_unsupported">Version de Grocy non prise en charge</string>
   <string name="login_error_unsupported_version">Ce serveur exécute Grocy %1$s. L’application nécessite Grocy %2$s ou une version plus récente, veuillez mettre Grocy à jour.</string>
 
   <!-- Scanner -->
@@ -1270,6 +1272,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="pending_discarded_title">Non envoyé</string>
   <string name="pending_discarded_by">%1$s l’a enregistré le %2$s, la vôtre du %3$s n’a pas été envoyée</string>
   <string name="pending_discarded">Enregistré de nouveau le %1$s, la vôtre du %2$s n’a pas été envoyée</string>
+  <string name="pending_refused">Le serveur l’a refusée, la vôtre du %1$s n’a pas été enregistrée</string>
   <string name="pending_dismiss">Masquer</string>
   <string name="pending_dismiss_all">Tout masquer</string>
   <plurals name="pending_waiting">
@@ -1288,6 +1291,12 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
     <item quantity="one">%1$d exécution n’a pas été envoyée, quelqu’un d’autre l’a enregistrée entre-temps</item>
     <item quantity="many">%1$d exécutions n’ont pas été envoyées, d’autres les ont enregistrées entre-temps</item>
     <item quantity="other">%1$d exécutions n’ont pas été envoyées, d’autres les ont enregistrées entre-temps</item>
+  </plurals>
+  <string name="pending_refused_message">Le serveur a refusé %1$s, rien n’a été enregistré</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d exécution n’a pas été envoyée</item>
+    <item quantity="many">%1$d exécutions n’ont pas été envoyées</item>
+    <item quantity="other">%1$d exécutions n’ont pas été envoyées</item>
   </plurals>
   <string name="pending_show">Afficher</string>
   <string name="recipes_title">Recettes</string>
@@ -1875,6 +1884,10 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="settings_server_feature_chore_assignments">Attribution des corvées</string>
   <string name="settings_server_feature_label_printer">Imprimante d’étiquettes</string>
   <string name="settings_certificates">Certificats</string>
+  <string name="settings_post_quantum">Chiffrement post-quantique</string>
+  <string name="settings_post_quantum_hint">Protège les connexions contre les futurs ordinateurs quantiques si le serveur le prend en charge. Désactivez-le si un serveur n’est plus accessible.</string>
+  <string name="settings_post_quantum_default">Toujours activé, cet appareil l’utilise déjà de lui-même</string>
+  <string name="settings_post_quantum_unsupported">Non pris en charge par la version d’Android de cet appareil</string>
   <string name="certificates_client">Certificat client</string>
   <string name="certificates_client_none">Nécessaire uniquement si votre serveur en demande un</string>
   <string name="certificates_client_remove">Ne plus utiliser ce certificat</string>
@@ -1888,6 +1901,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="certificates_check_description">Détecte aussi un certificat auto-signé renouvelé</string>
   <string name="certificates_check_ok">Le certificat du serveur est approuvé</string>
   <string name="certificates_check_failed">Le serveur n’a pas pu être vérifié</string>
+  <string name="certificates_login_description">Certificat client, serveurs auto-signés et chiffrement</string>
   <string name="certificates_trust_title">Approuver ce certificat ?</string>
   <string name="certificates_trust_message">%1$s utilise un certificat que cet appareil n’approuve pas. Ne continuez que si l’empreinte est celle de votre serveur.</string>
   <string name="certificates_trust_subject">Délivré à : %1$s</string>
