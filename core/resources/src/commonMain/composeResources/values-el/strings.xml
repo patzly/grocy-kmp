@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Εντοπίζει και ένα ανανεωμένο αυτο-υπογεγραμμένο πιστοποιητικό</string>
   <string name="certificates_check_ok">Το πιστοποιητικό του διακομιστή είναι αξιόπιστο</string>
   <string name="certificates_check_failed">Δεν ήταν δυνατός ο έλεγχος του διακομιστή</string>
-  <string name="certificates_login_description">Πιστοποιητικό πελάτη και αυτο-υπογεγραμμένοι διακομιστές</string>
   <string name="certificates_trust_title">Εμπιστοσύνη σε αυτό το πιστοποιητικό;</string>
   <string name="certificates_trust_message">Το %1$s χρησιμοποιεί πιστοποιητικό που αυτή η συσκευή δεν εμπιστεύεται. Συνεχίστε μόνο αν το αποτύπωμα είναι του διακομιστή σας.</string>
   <string name="certificates_trust_subject">Εκδόθηκε για: %1$s</string>
