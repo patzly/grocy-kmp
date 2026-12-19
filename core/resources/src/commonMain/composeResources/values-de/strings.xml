@@ -1679,6 +1679,9 @@
   <string name="behavior_barcode_amount_hint">Wird ein Produkt beim Einkauf angelegt, wird die eingegebene Menge für die Barcode-Erstellung verwendet</string>
   <string name="behavior_brand_in_name">Marke im Produktnamen</string>
   <string name="behavior_brand_in_name_hint">Setzt die Marke vor den Namen eines Produkts, das aus einer Datenbank ausgefüllt wird, z. B. „Barilla Spaghetti“</string>
+  <string name="behavior_shortcuts">Verknüpfungen des App-Symbols</string>
+  <string name="behavior_shortcuts_hint">Halte das App-Symbol gedrückt, um eine dieser Seiten direkt zu öffnen. Die meisten Launcher zeigen nur die ersten vier oder fünf der eingeschalteten, in dieser Reihenfolge.</string>
+  <string name="behavior_shortcuts_selected">%1$d von %2$d ausgewählt</string>
   <string name="product_facts_look_up">Barcode nachschlagen</string>
   <string name="product_facts_look_up_action">Nachschlagen</string>
   <string name="product_facts_look_up_hint">Füllt das Formular aus den Produktdatenbanken aus</string>
