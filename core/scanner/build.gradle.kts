@@ -1,8 +1,17 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidHostTestCompilation
+
 plugins {
     alias(libs.plugins.grocy.kmp.compose)
 }
 
 kotlin {
+    android {
+        // The Compose runtime calls android.os.Trace, which throws in host tests otherwise
+        compilations.withType<KotlinMultiplatformAndroidHostTestCompilation>().configureEach {
+            isReturnDefaultValues = true
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             // ScannerBehavior and LocalScannerCameraChoice take its CameraLens

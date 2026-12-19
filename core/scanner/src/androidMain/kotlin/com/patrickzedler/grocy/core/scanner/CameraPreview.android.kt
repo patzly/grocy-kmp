@@ -97,17 +97,20 @@ internal actual fun <T> CameraPreview(
         cameraProvider.addCameraPresenceListener(ContextCompat.getMainExecutor(context), listener)
         onDispose { cameraProvider.removeCameraPresenceListener(listener) }
     }
-    // An unplugged camera gives way to the next one of the settings' order
-    val chosen = provider?.let { chooseCamera(selection.cameras, selection.chosenId, preferred) }
 
-    LaunchedEffect(lifecycleOwner, analyzer, provider, chosen) {
-        val cameraProvider = provider ?: return@LaunchedEffect
+    CameraStartEffect(
+        provider,
+        selection,
+        preferred,
+        lifecycleOwner,
+        analyzer,
+    ) { cameraProvider, chosen ->
         val selector = chosen?.let { option ->
             cameraProvider.availableCameraInfos.firstOrNull { it.id == option.id }?.cameraSelector
         }
         if (selector == null) {
             currentOnStateChange(CameraState.Failed(CameraFailure.NoCamera))
-            return@LaunchedEffect
+            return@CameraStartEffect
         }
         selection.current = chosen
 

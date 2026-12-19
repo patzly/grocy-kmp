@@ -47,6 +47,9 @@ CLAUDE.md.
   opens it again once it is free; the scanner watches `cameraInfo.cameraState` (`cameraStateOf`)
   and shows "Another app is using the camera" over the preview meanwhile, without a retry
   button. Browsers report no such state reliably, the web scanner keeps its frozen image.
+  `CameraStartEffect` starts the camera with the provider and the camera of one composition:
+  CameraX's provider is ready at once from the second scanner on, and reading it as state inside
+  the effect paired it with the empty choice from before ("No camera was found", issue 10).
 - Web: `HtmlElementView` with a `<video>` from `getUserMedia` (needs HTTPS); the element lies
   above the Compose canvas, so its corners are rounded with CSS from the shape
   (`toCssBorderRadius`) and Compose overlays cannot cover it. Frames are decoded every 120 ms.
