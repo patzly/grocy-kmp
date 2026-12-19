@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Kustuta ostunimekiri</string>
   <string name="shopping_list_delete_item">Kustuta see kirje</string>
   <string name="shopping_list_delete_question">Kustutada ostunimekiri „%1$s“?</string>
+  <string name="shopping_list_duplicate_add">Liida kogus</string>
+  <string name="shopping_list_duplicate_message">%1$s on juba selles ostunimekirjas (%2$s). Kas liita kogus sellele või lisada eraldi kirje\?</string>
+  <string name="shopping_list_duplicate_separate">Lisa eraldi</string>
+  <string name="shopping_list_duplicate_title">Juba nimekirjas</string>
   <string name="shopping_list_edit">Muuda ostunimekirja</string>
   <string name="shopping_list_form_title">Ostunimekiri</string>
   <string name="shopping_list_edit_item">Muuda kirjet</string>
