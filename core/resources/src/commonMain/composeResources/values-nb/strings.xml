@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Slett handleliste</string>
   <string name="shopping_list_delete_item">Slett denne varen</string>
   <string name="shopping_list_delete_question">Vil du virkelig slette handlelisten «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Legg til mengden</string>
+  <string name="shopping_list_duplicate_message">%1$s er allerede på denne handlelisten (%2$s). Vil du legge til mengden der eller opprette en egen oppføring\?</string>
+  <string name="shopping_list_duplicate_separate">Legg til separat</string>
+  <string name="shopping_list_duplicate_title">Allerede på listen</string>
   <string name="shopping_list_edit">Rediger handleliste</string>
   <string name="shopping_list_form_title">Handleliste</string>
   <string name="shopping_list_edit_item">Rediger denne varen</string>
