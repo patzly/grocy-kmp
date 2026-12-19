@@ -1753,7 +1753,6 @@
   <string name="certificates_check_description">更新された自己署名証明書も検出します</string>
   <string name="certificates_check_ok">サーバーの証明書は信頼されています</string>
   <string name="certificates_check_failed">サーバーを確認できませんでした</string>
-  <string name="certificates_login_description">クライアント証明書と自己署名サーバー</string>
   <string name="certificates_trust_title">この証明書を信頼しますか？</string>
   <string name="certificates_trust_message">%1$s はこのデバイスが信頼していない証明書を使用しています。フィンガープリントがご自身のサーバーのものである場合のみ続行してください。</string>
   <string name="certificates_trust_subject">発行先: %1$s</string>
