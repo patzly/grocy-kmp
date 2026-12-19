@@ -1888,7 +1888,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="certificates_check_description">Détecte aussi un certificat auto-signé renouvelé</string>
   <string name="certificates_check_ok">Le certificat du serveur est approuvé</string>
   <string name="certificates_check_failed">Le serveur n’a pas pu être vérifié</string>
-  <string name="certificates_login_description">Certificat client et serveurs auto-signés</string>
   <string name="certificates_trust_title">Approuver ce certificat ?</string>
   <string name="certificates_trust_message">%1$s utilise un certificat que cet appareil n’approuve pas. Ne continuez que si l’empreinte est celle de votre serveur.</string>
   <string name="certificates_trust_subject">Délivré à : %1$s</string>
