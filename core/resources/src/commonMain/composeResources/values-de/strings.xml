@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Das ist kein Grocy-Anmeldecode. Scanne den QR-Code eines API-Schlüssels.</string>
   <string name="login_error_calendar_code">Das ist der Code eines Kalenderlinks. Scanne stattdessen den QR-Code eines API-Schlüssels.</string>
   <string name="login_error_ha_token_rejected">Home Assistant hat das Long-Lived-Access-Token abgelehnt.</string>
+  <string name="login_error_ha_forbidden">Dein Home-Assistant-Benutzer darf dieses Add-on nicht öffnen. Prüfe den Add-on-Slug oder bitte einen Administrator um Zugriff.</string>
   <string name="login_error_addon_not_found">Das Grocy-Add-on wurde in Home Assistant nicht gefunden. Prüfe den Add-on-Slug.</string>
   <string name="login_error_not_home_assistant">Diese Adresse gehört zu keinem Home-Assistant-Server.</string>
   <string name="login_error_redirected_to">Der Server leitet nach %1$s weiter. Gib stattdessen diese Adresse ein.</string>
   <string name="login_error_redirected">Der Server leitet zu einer anderen Adresse weiter. Gib die Adresse ein, unter der sich Grocy im Browser öffnet.</string>
+  <string name="grocy_unsupported">Grocy-Version nicht unterstützt</string>
   <string name="login_error_unsupported_version">Auf diesem Server läuft Grocy %1$s. Die App braucht Grocy %2$s oder neuer, bitte aktualisiere Grocy.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Nicht gesendet</string>
   <string name="pending_discarded_by">%1$s hat es am %2$s erfasst, deine Ausführung vom %3$s wurde nicht gesendet</string>
   <string name="pending_discarded">Am %1$s erneut erfasst, deine Ausführung vom %2$s wurde nicht gesendet</string>
+  <string name="pending_refused">Der Server hat es abgelehnt, deine Ausführung vom %1$s wurde nicht erfasst</string>
   <string name="pending_dismiss">Ausblenden</string>
   <string name="pending_dismiss_all">Alle ausblenden</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d Ausführung wurde nicht gesendet, jemand anderes hat sie inzwischen erfasst</item>
     <item quantity="other">%1$d Ausführungen wurden nicht gesendet, andere haben sie inzwischen erfasst</item>
+  </plurals>
+  <string name="pending_refused_message">Der Server hat %1$s abgelehnt, es wurde nicht erfasst</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d Ausführung wurde nicht gesendet</item>
+    <item quantity="other">%1$d Ausführungen wurden nicht gesendet</item>
   </plurals>
   <string name="pending_show">Anzeigen</string>
   <string name="recipes_title">Rezepte</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Zuweisung von Hausarbeiten</string>
   <string name="settings_server_feature_label_printer">Etikettendrucker</string>
   <string name="settings_certificates">Zertifikate</string>
+  <string name="settings_post_quantum">Post-Quanten-Verschlüsselung</string>
+  <string name="settings_post_quantum_hint">Schützt Verbindungen vor künftigen Quantencomputern, wenn der Server es unterstützt. Schalte es aus, falls ein Server nicht mehr erreichbar ist.</string>
+  <string name="settings_post_quantum_default">Immer an, dieses Gerät nutzt es bereits von sich aus</string>
+  <string name="settings_post_quantum_unsupported">Wird von der Android-Version dieses Geräts nicht unterstützt</string>
   <string name="certificates_client">Client-Zertifikat</string>
   <string name="certificates_client_none">Nur nötig, wenn dein Server eines verlangt</string>
   <string name="certificates_client_remove">Dieses Zertifikat nicht mehr verwenden</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Findet auch ein erneuertes selbstsigniertes Zertifikat</string>
   <string name="certificates_check_ok">Das Zertifikat des Servers ist vertrauenswürdig</string>
   <string name="certificates_check_failed">Der Server konnte nicht geprüft werden</string>
+  <string name="certificates_login_description">Client-Zertifikat, selbstsignierte Server und Verschlüsselung</string>
   <string name="certificates_trust_title">Diesem Zertifikat vertrauen?</string>
   <string name="certificates_trust_message">%1$s verwendet ein Zertifikat, dem dieses Gerät nicht vertraut. Fahre nur fort, wenn der Fingerabdruck der deines Servers ist.</string>
   <string name="certificates_trust_subject">Ausgestellt für: %1$s</string>
