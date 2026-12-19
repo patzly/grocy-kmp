@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Megújított önaláírt tanúsítványt is talál</string>
   <string name="certificates_check_ok">A szerver tanúsítványa megbízható</string>
   <string name="certificates_check_failed">A szervert nem sikerült ellenőrizni</string>
-  <string name="certificates_login_description">Ügyféltanúsítvány és önaláírt szerverek</string>
   <string name="certificates_trust_title">Megbízol ebben a tanúsítványban?</string>
   <string name="certificates_trust_message">%1$s olyan tanúsítványt használ, amelyben ez az eszköz nem bízik. Csak akkor folytasd, ha az ujjlenyomat a te szerveredé.</string>
   <string name="certificates_trust_subject">Kiállítva neki: %1$s</string>
