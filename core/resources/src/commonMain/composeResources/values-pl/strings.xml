@@ -1801,6 +1801,9 @@
   <string name="behavior_barcode_amount_hint">Przy tworzeniu produktu podczas zakupu wpisana ilość jest używana do utworzenia kodu kreskowego</string>
   <string name="behavior_brand_in_name">Marka w nazwie produktu</string>
   <string name="behavior_brand_in_name_hint">Dodaje markę przed nazwą produktu uzupełnionego z bazy danych, np. „Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">Skróty ikony aplikacji</string>
+  <string name="behavior_shortcuts_hint">Przytrzymaj ikonę aplikacji, aby od razu otworzyć jedną z tych stron. Większość launcherów pokazuje tylko cztery lub pięć pierwszych z włączonych, w tej kolejności.</string>
+  <string name="behavior_shortcuts_selected">Wybrano %1$d z %2$d</string>
   <string name="product_facts_look_up">Wyszukaj kod kreskowy</string>
   <string name="product_facts_look_up_action">Wyszukaj</string>
   <string name="product_facts_look_up_hint">Wypełnia formularz z baz danych produktów</string>
