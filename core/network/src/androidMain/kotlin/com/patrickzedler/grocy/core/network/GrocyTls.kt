@@ -75,10 +75,12 @@ internal class GrocyTls(private val options: TlsOptions) {
             Interceptor { chain ->
                 // OkHttp's own threads may wait for the settings at app start
                 if (options.settings() == null) runBlocking { options.awaitSettings() }
+                PostQuantum.setEnabled(settings().postQuantum)
                 chain.proceed(chain.request())
             },
         )
         options.onChanged = {
+            PostQuantum.setEnabled(settings().postQuantum)
             pool.evictAll()
             // A resumed session would skip the new choice of certificates
             val sessions = context.clientSessionContext

@@ -12,6 +12,8 @@ import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.network.GrocyApiException
+import com.patrickzedler.grocy.core.network.PostQuantumSupport
+import com.patrickzedler.grocy.core.network.postQuantumSupport
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -25,6 +27,7 @@ internal class CertificatesViewModel(
     private val repository: CertificateRepository,
     server: StateFlow<ServerState?>,
     private val authRepository: AuthRepository,
+    private val findPostQuantumSupport: suspend () -> PostQuantumSupport = ::postQuantumSupport,
 ) : ViewModel() {
 
     /** Read at app start, so the page shows them in its first frame. */
@@ -35,6 +38,14 @@ internal class CertificatesViewModel(
         .map(::checkableConnection)
         .stateIn(viewModelScope, SharingStarted.Eagerly, checkableConnection(server.value))
 
+    /** Null for the milliseconds until it is found out. */
+    var postQuantumSupport by mutableStateOf<PostQuantumSupport?>(null)
+        private set
+
+    init {
+        viewModelScope.launch { postQuantumSupport = findPostQuantumSupport() }
+    }
+
     var isChecking by mutableStateOf(false)
         private set
 
@@ -43,6 +54,11 @@ internal class CertificatesViewModel(
 
     fun setClientAlias(alias: String?) {
         viewModelScope.launch { repository.setClientAlias(alias) }
+    }
+
+    /** Counts from the next connection on, those that exist are closed. */
+    fun setPostQuantum(enabled: Boolean) {
+        viewModelScope.launch { repository.setPostQuantum(enabled) }
     }
 
     fun remove(trusted: TrustedCertificate) {

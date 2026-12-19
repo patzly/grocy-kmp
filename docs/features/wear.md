@@ -171,6 +171,8 @@ nightly build "Grocy Nightly" (`${appLabel}`) like the phone.
   (`WearCertificatePrompt`, the fingerprint is what counts). Client certificates are not possible:
   Android never hands out the private key of the phone's `KeyChain`, and a watch has no way to
   install or pick one, so such a server cannot be reached from the watch.
+- Post-quantum encryption follows the phone's setting (`WEAR_POST_QUANTUM_KEY`), off again with
+  its logout; a watch whose Android does not know it ignores it.
 
 ## List
 

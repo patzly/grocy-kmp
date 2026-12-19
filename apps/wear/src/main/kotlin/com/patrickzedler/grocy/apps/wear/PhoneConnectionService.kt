@@ -7,6 +7,7 @@ import com.google.android.gms.wearable.WearableListenerService
 import com.patrickzedler.grocy.core.wear.WEAR_CERTIFICATES_KEY
 import com.patrickzedler.grocy.core.wear.WEAR_CONNECTION_KEY
 import com.patrickzedler.grocy.core.wear.WEAR_CONNECTION_PATH
+import com.patrickzedler.grocy.core.wear.WEAR_POST_QUANTUM_KEY
 import kotlinx.coroutines.launch
 
 /** Takes over what the phone published, also while the app is closed. */
@@ -20,14 +21,18 @@ class PhoneConnectionService : WearableListenerService() {
             .map { event ->
                 if (event.type == DataEvent.TYPE_CHANGED) {
                     val data = DataMapItem.fromDataItem(event.dataItem).dataMap
-                    data.getString(WEAR_CONNECTION_KEY) to data.getString(WEAR_CERTIFICATES_KEY)
+                    Triple(
+                        data.getString(WEAR_CONNECTION_KEY),
+                        data.getString(WEAR_CERTIFICATES_KEY),
+                        data.getBoolean(WEAR_POST_QUANTUM_KEY),
+                    )
                 } else {
-                    null to null
+                    Triple(null, null, false)
                 }
             }
         graph.appScope.launch {
-            changes.forEach { (login, certificates) ->
-                graph.sync.onPhoneConnection(login, certificates)
+            changes.forEach { (login, certificates, postQuantum) ->
+                graph.sync.onPhoneConnection(login, certificates, postQuantum)
             }
         }
     }

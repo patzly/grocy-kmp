@@ -109,7 +109,11 @@ class WearViewModel(
     private suspend fun askPhone() {
         val published = phone.publishedConnection()
         if (published != null) {
-            sync.onPhoneConnection(published, phone.publishedCertificates())
+            sync.onPhoneConnection(
+                published,
+                phone.publishedCertificates(),
+                phone.publishedPostQuantum(),
+            )
         } else {
             phone.requestConnection()
         }

@@ -148,7 +148,8 @@ Grocy 4.8) and Backup and restore (below) and "Reset all" (below).
 
 - Certificates (`CertificateSettingsRoute`, `CertificatesScreen`, also from the manual login,
   since a server demanding a client certificate cannot be reached without): the client certificate
-  and the trusted servers' certificates, see `docs/architecture/network.md`.
+  and the trusted servers' certificates, and the switch for post-quantum encryption, see
+  `docs/architecture/network.md`.
 - Below the version "Logout" as a group of its own, then "Reload configuration" with "Current server
   configuration" below it in one group (`serverFeaturesOf`): enabled and disabled features and
   values as bullet lists, following `ServerRepository.serverConfig`, so a reload shows at once.

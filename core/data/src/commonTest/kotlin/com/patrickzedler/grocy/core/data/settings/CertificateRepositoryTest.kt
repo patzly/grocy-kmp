@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.data.settings
 
+import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.ServerCertificate
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
@@ -14,6 +15,7 @@ import kotlinx.coroutines.plus
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CertificateRepositoryTest {
@@ -55,6 +57,28 @@ class CertificateRepositoryTest {
 
         repository.setClientAlias(null)
         assertNull(repository.settings.value!!.clientAlias)
+    }
+
+    @Test
+    fun postQuantumIsOffUntilSwitchedOnAndLeavesTheCertificatesAlone() = runTest {
+        val repository = repository()
+        repository.trust("grocy.local", first)
+        assertFalse(repository.settings.value!!.postQuantum)
+
+        repository.setPostQuantum(true)
+
+        assertTrue(repository.settings.value!!.postQuantum)
+        assertTrue(repository.settings.value!!.isTrusted("grocy.local", "aa"))
+    }
+
+    @Test
+    fun settingsStoredBeforePostQuantumStayReadable() {
+        val stored = """{"clientAlias":"phone","trusted":[]}"""
+
+        assertEquals(
+            CertificateSettings(clientAlias = "phone", postQuantum = false),
+            Json.decodeFromString<CertificateSettings>(stored),
+        )
     }
 
     @Test

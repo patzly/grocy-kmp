@@ -64,7 +64,7 @@ class PlayApplication : Application(), AppGraphOwner, LoginBackupOwner {
         PhoneConnectionPublisher(
             context = this,
             connection = graph.connection,
-            trustedCertificates = graph.trustedCertificates,
+            certificates = graph.certificateSettings,
             scope = publisherScope,
         ).start()
         // Zero tap: a new device restored from a backup of this one is logged in too

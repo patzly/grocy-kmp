@@ -7,6 +7,7 @@ import com.google.android.gms.wearable.Wearable
 import com.patrickzedler.grocy.core.data.credentials.ServerConnectionCodec
 import com.patrickzedler.grocy.core.data.credentials.TrustedCertificatesCodec
 import com.patrickzedler.grocy.core.model.ServerConnection
+import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -23,18 +24,22 @@ import kotlinx.coroutines.tasks.await
 class PhoneConnectionPublisher(
     context: Context,
     private val connection: Flow<ServerConnection?>,
-    private val trustedCertificates: Flow<List<TrustedCertificate>>,
+    private val certificates: Flow<CertificateSettings>,
     private val scope: CoroutineScope,
 ) {
     private val dataClient = Wearable.getDataClient(context.applicationContext)
 
     fun start() {
         scope.launch {
-            combine(connection, trustedCertificates) { current, trusted ->
-                current to current?.let { trustedFor(it, trusted) }.orEmpty()
-            }.distinctUntilChanged().collect { (current, trusted) ->
+            combine(connection, certificates) { current, settings ->
+                Triple(
+                    current,
+                    current?.let { trustedFor(it, settings.trusted) }.orEmpty(),
+                    settings.postQuantum,
+                )
+            }.distinctUntilChanged().collect { (current, trusted, postQuantum) ->
                 try {
-                    if (current != null) publish(current, trusted) else unpublish()
+                    if (current != null) publish(current, trusted, postQuantum) else unpublish()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -44,10 +49,15 @@ class PhoneConnectionPublisher(
         }
     }
 
-    private suspend fun publish(connection: ServerConnection, trusted: List<TrustedCertificate>) {
+    private suspend fun publish(
+        connection: ServerConnection,
+        trusted: List<TrustedCertificate>,
+        postQuantum: Boolean,
+    ) {
         val request = PutDataMapRequest.create(WEAR_CONNECTION_PATH).apply {
             dataMap.putString(WEAR_CONNECTION_KEY, ServerConnectionCodec.encode(connection))
             dataMap.putString(WEAR_CERTIFICATES_KEY, TrustedCertificatesCodec.encode(trusted))
+            dataMap.putBoolean(WEAR_POST_QUANTUM_KEY, postQuantum)
         }
         dataClient.putDataItem(request.asPutDataRequest().setUrgent()).await()
     }

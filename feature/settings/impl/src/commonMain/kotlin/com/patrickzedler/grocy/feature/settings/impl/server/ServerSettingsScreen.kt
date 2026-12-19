@@ -107,6 +107,7 @@ import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffoldContent
 import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificateCheckEffect
 import com.patrickzedler.grocy.feature.settings.impl.certificates.CertificatesViewModel
 import com.patrickzedler.grocy.feature.settings.impl.certificates.certificateGroup
+import com.patrickzedler.grocy.feature.settings.impl.certificates.encryptionGroup
 import com.patrickzedler.grocy.feature.settings.impl.certificates.rememberClientCertificatePicker
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.getString
@@ -243,6 +244,11 @@ internal fun ServerSettingsScreen(
                     onClientRemove = { certificatesViewModel.setClientAlias(null) },
                     onTrustedRemove = certificatesViewModel::remove,
                     onCheckClick = certificatesViewModel::checkServer,
+                )
+                encryptionGroup(
+                    isPostQuantumOn = it.postQuantum,
+                    support = certificatesViewModel.postQuantumSupport,
+                    onPostQuantumChange = certificatesViewModel::setPostQuantum,
                 )
             }
         }

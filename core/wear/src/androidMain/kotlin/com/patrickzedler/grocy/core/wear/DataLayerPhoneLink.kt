@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.wear
 
 import android.content.Context
 import android.net.Uri
+import com.google.android.gms.wearable.DataMap
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.Wearable
 import kotlin.coroutines.cancellation.CancellationException
@@ -11,15 +12,20 @@ import kotlinx.coroutines.tasks.await
 class DataLayerPhoneLink(context: Context) : PhoneLink {
     private val appContext = context.applicationContext
 
-    override suspend fun publishedConnection(): String? = published(WEAR_CONNECTION_KEY)
+    override suspend fun publishedConnection(): String? =
+        published { it.getString(WEAR_CONNECTION_KEY) }
 
-    override suspend fun publishedCertificates(): String? = published(WEAR_CERTIFICATES_KEY)
+    override suspend fun publishedCertificates(): String? =
+        published { it.getString(WEAR_CERTIFICATES_KEY) }
 
-    private suspend fun published(key: String): String? = try {
+    override suspend fun publishedPostQuantum(): Boolean =
+        published { it.getBoolean(WEAR_POST_QUANTUM_KEY) } == true
+
+    private suspend fun <T> published(read: (DataMap) -> T?): T? = try {
         val anyNode = Uri.Builder().scheme("wear").path(WEAR_CONNECTION_PATH).build()
         val items = Wearable.getDataClient(appContext).getDataItems(anyNode).await()
         try {
-            items.firstOrNull()?.let { DataMapItem.fromDataItem(it).dataMap.getString(key) }
+            items.firstOrNull()?.let { read(DataMapItem.fromDataItem(it).dataMap) }
         } finally {
             items.release()
         }

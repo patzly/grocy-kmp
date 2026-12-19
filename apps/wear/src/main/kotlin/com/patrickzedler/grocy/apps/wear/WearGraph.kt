@@ -265,6 +265,7 @@ class WearGraph(context: Context) {
         auth = auth,
         marker = SharedPreferencesMarker(appContext),
         setTrusted = certificates::setTrusted,
+        setPostQuantum = certificates::setPostQuantum,
     )
 
     val phone = DataLayerPhoneLink(appContext)

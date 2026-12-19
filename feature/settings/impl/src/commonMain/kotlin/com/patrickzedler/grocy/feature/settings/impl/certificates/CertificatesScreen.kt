@@ -31,6 +31,7 @@ import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
+import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
@@ -39,6 +40,7 @@ import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.ServerCertificate
 import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.model.text.formatDate
+import com.patrickzedler.grocy.core.network.PostQuantumSupport
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.certificates_check
 import com.patrickzedler.grocy.core.resources.certificates_check_description
@@ -57,6 +59,10 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_key
 import com.patrickzedler.grocy.core.resources.ic_rounded_policy
 import com.patrickzedler.grocy.core.resources.ic_rounded_refresh
 import com.patrickzedler.grocy.core.resources.settings_certificates
+import com.patrickzedler.grocy.core.resources.settings_post_quantum
+import com.patrickzedler.grocy.core.resources.settings_post_quantum_default
+import com.patrickzedler.grocy.core.resources.settings_post_quantum_hint
+import com.patrickzedler.grocy.core.resources.settings_post_quantum_unsupported
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
@@ -110,6 +116,11 @@ internal fun CertificatesScreen(
                 onTrustedRemove = viewModel::remove,
                 onCheckClick = viewModel::checkServer,
             )
+            encryptionGroup(
+                isPostQuantumOn = it.postQuantum,
+                support = viewModel.postQuantumSupport,
+                onPostQuantumChange = viewModel::setPostQuantum,
+            )
         }
     }
 }
@@ -154,6 +165,38 @@ internal fun LazyListScope.certificateGroup(
             count,
             onTrustedRemove,
             onCheckClick,
+        )
+    }
+}
+
+/**
+ * The key exchange of the app's connections; only a device that can but does not by itself leaves
+ * a choice, [support] is null until that is known.
+ */
+internal fun LazyListScope.encryptionGroup(
+    isPostQuantumOn: Boolean,
+    support: PostQuantumSupport?,
+    onPostQuantumChange: (Boolean) -> Unit,
+) {
+    segmentedGroup(key = "encryption") {
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.settings_post_quantum),
+            supporting = stringResource(
+                when (support) {
+                    PostQuantumSupport.UNSUPPORTED -> Res.string.settings_post_quantum_unsupported
+                    PostQuantumSupport.DEFAULT -> Res.string.settings_post_quantum_default
+                    PostQuantumSupport.OPTIONAL, null -> Res.string.settings_post_quantum_hint
+                },
+            ),
+            checked = when (support) {
+                PostQuantumSupport.UNSUPPORTED -> false
+                PostQuantumSupport.DEFAULT -> true
+                PostQuantumSupport.OPTIONAL, null -> isPostQuantumOn
+            },
+            onCheckedChange = onPostQuantumChange,
+            index = 0,
+            count = 1,
+            enabled = support == PostQuantumSupport.OPTIONAL,
         )
     }
 }
@@ -357,6 +400,11 @@ private fun CertificatesPreview() {
                 onClientRemove = {},
                 onTrustedRemove = {},
                 onCheckClick = {},
+            )
+            encryptionGroup(
+                isPostQuantumOn = true,
+                support = PostQuantumSupport.OPTIONAL,
+                onPostQuantumChange = {},
             )
         }
     }

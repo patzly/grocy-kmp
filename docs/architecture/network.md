@@ -82,7 +82,7 @@ API key placement and Home Assistant ingress. Moved from CLAUDE.md.
 
 ## Certificates (Android)
 
-The watch only follows the trusted certificates, see `docs/features/wear.md`.
+The watch only follows the trusted certificates and the key exchange, see `docs/features/wear.md`.
 
 - `CertificateSettings` (`CertificateRepository`, DataStore key `certificate_settings`, read at
   app start): a client certificate's alias and the certificates the user trusted. Browsers decide
@@ -104,6 +104,14 @@ The watch only follows the trusted certificates, see `docs/features/wear.md`.
   fingerprint. Requests in the background never ask, so a network that intercepts TLS causes a
   failed request instead of a question. A renewed certificate: Settings, Certificates, "Check
   this server's certificate". `GrocyTlsTest` does real handshakes on the loopback device.
+- Post-quantum key exchange (`CertificateSettings.postQuantum`, off by default): `PostQuantum`
+  sets the property `jdk.tls.namedGroups`, which Conscrypt reads at every connection, so it
+  counts without a restart. X25519MLKEM768 comes first, the classical groups stay offered; a
+  server that accepts nothing else is the reason for the setting. Conscrypt knows it from Android
+  17 on, older versions ignore the property. So `postQuantumSupport()` never asks for the Android
+  version but reads the ClientHello the device would send: the switch is only enabled where it
+  changes something, and shown as on where the device offers the group by itself. Off leaves the
+  choice to the device. `PostQuantumTest` runs against Conscrypt's own desktop build.
 
 ## Local network (Android 17)
 

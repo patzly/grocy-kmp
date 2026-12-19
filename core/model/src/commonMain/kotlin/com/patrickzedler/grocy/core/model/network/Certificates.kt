@@ -27,6 +27,8 @@ data class CertificateSettings(
     /** The certificate of Android's key store to identify with if a server asks for one. */
     val clientAlias: String? = null,
     val trusted: List<TrustedCertificate> = emptyList(),
+    /** Offers servers a key exchange that withstands quantum computers, where the device can. */
+    val postQuantum: Boolean = false,
 ) {
     fun isTrusted(sha256: String): Boolean = trusted.any { it.certificate.sha256 == sha256 }
 

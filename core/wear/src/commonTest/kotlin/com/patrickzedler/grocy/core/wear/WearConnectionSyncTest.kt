@@ -31,7 +31,14 @@ class WearConnectionSyncTest {
         }
     }
     private var trusted = emptyList<TrustedCertificate>()
-    private val sync = WearConnectionSync(store, auth, marker) { trusted = it }
+    private var postQuantum = false
+    private val sync = WearConnectionSync(
+        store,
+        auth,
+        marker,
+        setTrusted = { trusted = it },
+        setPostQuantum = { postQuantum = it },
+    )
     private val phoneLogin = ServerConnection.ApiKey("https://grocy.example", "secret")
 
     @Test
@@ -186,6 +193,16 @@ class WearConnectionSyncTest {
 
         assertEquals(listOf(renewed), trusted)
         assertEquals(clearedBefore, cleared)
+    }
+
+    @Test
+    fun theKeyExchangeFollowsThePhoneUntilItLogsOut() = runTest {
+        sync.onPhoneConnection(ServerConnectionCodec.encode(phoneLogin), postQuantum = true)
+        assertTrue(postQuantum)
+
+        sync.onPhoneConnection(null)
+
+        assertFalse(postQuantum)
     }
 
     @Test

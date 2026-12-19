@@ -55,8 +55,8 @@ import com.patrickzedler.grocy.core.data.widget.WidgetDataRefresher
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.ServerConnection
+import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.NetworkProxy
-import com.patrickzedler.grocy.core.model.network.TrustedCertificate
 import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -145,9 +145,9 @@ class AppGraph(
         appScope.launch { paneLayoutRepository.saveSplitColumnsWidth(percent) }
     }
 
-    /** The servers' certificates the user trusts, for the Play app, which hands them to a watch. */
-    val trustedCertificates: Flow<List<TrustedCertificate>>
-        get() = certificateRepository.settings.filterNotNull().map { it.trusted }
+    /** How connections differ from the system's, for the Play app, which tells a watch. */
+    val certificateSettings: Flow<CertificateSettings>
+        get() = certificateRepository.settings.filterNotNull()
 
     /** Asks about a server's certificate during a login, see [CertificatePrompt]. */
     internal val certificateGate: CertificateTrustGate? =

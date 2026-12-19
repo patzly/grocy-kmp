@@ -19,6 +19,9 @@ const val WEAR_CONNECTION_KEY = "connection"
 /** The key of the certificates the phone trusts for that login's server. */
 const val WEAR_CERTIFICATES_KEY = "certificates"
 
+/** Whether the phone asks servers for a post-quantum key exchange. */
+const val WEAR_POST_QUANTUM_KEY = "post_quantum"
+
 /** What the watch sends to wake a phone whose app has not published the login yet. */
 const val WEAR_REQUEST_CONNECTION_PATH = "/grocy/request-connection"
 
@@ -38,6 +41,9 @@ interface PhoneLink {
 
     /** The certificates the phone trusts for that server, encoded; null if there are none. */
     suspend fun publishedCertificates(): String? = null
+
+    /** Whether the phone asks its server for a post-quantum key exchange. */
+    suspend fun publishedPostQuantum(): Boolean = false
 
     /** Wakes the phone's app, which then publishes its login. */
     suspend fun requestConnection()
@@ -59,30 +65,38 @@ interface PhoneLoginMarker {
  * server works without a question on the watch and a renewed certificate follows by itself.
  *
  * @param setTrusted replaces the certificates the watch trusts.
+ * @param setPostQuantum follows the phone's setting, a server may accept nothing else.
  */
 class WearConnectionSync(
     private val credentialStore: CredentialStore,
     private val auth: AuthRepository,
     private val marker: PhoneLoginMarker,
     private val setTrusted: suspend (List<TrustedCertificate>) -> Unit = {},
+    private val setPostQuantum: suspend (Boolean) -> Unit = {},
 ) {
 
     /**
      * The phone's login in its [encoded] form, null when the phone logged out, with the
-     * [certificates] it trusts for that server.
+     * [certificates] it trusts for that server and its [postQuantum] setting.
      */
-    suspend fun onPhoneConnection(encoded: String?, certificates: String? = null) {
+    suspend fun onPhoneConnection(
+        encoded: String?,
+        certificates: String? = null,
+        postQuantum: Boolean = false,
+    ) {
         if (encoded == null) {
             if (marker.isFromPhone()) {
                 auth.logout()
                 marker.setFromPhone(false)
                 setTrusted(emptyList())
+                setPostQuantum(false)
             }
             return
         }
         val connection = ServerConnectionCodec.decode(encoded)?.takeIf(::isUsable) ?: return
         // First, the login's first requests already need them
         setTrusted(trustedFor(connection, TrustedCertificatesCodec.decode(certificates)))
+        setPostQuantum(postQuantum)
         val current = credentialStore.connection.first()
         val renewedCookies = (connection as? ServerConnection.ApiKey)?.proxyCookies
         when {

@@ -15,7 +15,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** The client certificate and the servers' certificates the user trusts, read at app start. */
+/**
+ * The client certificate, the servers' certificates the user trusts and the key exchange, read at
+ * app start.
+ */
 class CertificateRepository(
     private val settingsStore: SettingsStore,
     scope: CoroutineScope,
@@ -28,6 +31,11 @@ class CertificateRepository(
 
     suspend fun setClientAlias(alias: String?) {
         store(awaitSettings().copy(clientAlias = alias))
+    }
+
+    suspend fun setPostQuantum(enabled: Boolean) {
+        val current = awaitSettings()
+        if (current.postQuantum != enabled) store(current.copy(postQuantum = enabled))
     }
 
     suspend fun trust(host: String, certificate: ServerCertificate) {

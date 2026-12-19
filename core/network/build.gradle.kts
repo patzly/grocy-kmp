@@ -26,6 +26,8 @@ kotlin {
         getByName("androidHostTest").dependencies {
             // Certificates for a real TLS server
             implementation(libs.okhttp.tls)
+            // Android's TLS library, for the key exchange Java's does not know
+            implementation(libs.conscrypt.openjdk)
         }
     }
 }
