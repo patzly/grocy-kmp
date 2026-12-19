@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Dit is geen Grocy-inlogcode. Scan de QR-code van een API-sleutel.</string>
   <string name="login_error_calendar_code">Dit is de code van een agendalink. Scan in plaats daarvan de QR-code van een API-sleutel.</string>
   <string name="login_error_ha_token_rejected">Home Assistant heeft het toegangstoken geweigerd.</string>
+  <string name="login_error_ha_forbidden">Je Home Assistant-gebruiker mag deze add-on niet openen. Controleer de add-on-slug of vraag een beheerder om toegang.</string>
   <string name="login_error_addon_not_found">De Grocy-add-on is niet gevonden in Home Assistant. Controleer de add-on-slug.</string>
   <string name="login_error_not_home_assistant">Dit adres hoort niet bij een Home Assistant-server.</string>
   <string name="login_error_redirected_to">De server stuurt door naar %1$s. Voer in plaats daarvan dit adres in.</string>
   <string name="login_error_redirected">De server stuurt door naar een ander adres. Voer het adres in waarop Grocy in de browser opent.</string>
+  <string name="grocy_unsupported">Grocy-versie niet ondersteund</string>
   <string name="login_error_unsupported_version">Deze server draait Grocy %1$s. De app heeft Grocy %2$s of nieuwer nodig, werk Grocy bij.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Niet verzonden</string>
   <string name="pending_discarded_by">%1$s heeft het vastgelegd op %2$s, die van jou van %3$s is niet verzonden</string>
   <string name="pending_discarded">Opnieuw vastgelegd op %1$s, die van jou van %2$s is niet verzonden</string>
+  <string name="pending_refused">De server heeft het geweigerd, die van jou van %1$s is niet vastgelegd</string>
   <string name="pending_dismiss">Verbergen</string>
   <string name="pending_dismiss_all">Alles verbergen</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d uitvoering is niet verzonden, iemand anders heeft die intussen vastgelegd</item>
     <item quantity="other">%1$d uitvoeringen zijn niet verzonden, anderen hebben die intussen vastgelegd</item>
+  </plurals>
+  <string name="pending_refused_message">De server heeft %1$s geweigerd, het is niet vastgelegd</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d uitvoering is niet verzonden</item>
+    <item quantity="other">%1$d uitvoeringen zijn niet verzonden</item>
   </plurals>
   <string name="pending_show">Tonen</string>
   <string name="recipes_title">Recepten</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Klusjes toewijzen</string>
   <string name="settings_server_feature_label_printer">Labelprinter</string>
   <string name="settings_certificates">Certificaten</string>
+  <string name="settings_post_quantum">Post-kwantumversleuteling</string>
+  <string name="settings_post_quantum_hint">Beschermt verbindingen tegen toekomstige kwantumcomputers als de server dit ondersteunt. Schakel het uit als een server niet meer bereikbaar is.</string>
+  <string name="settings_post_quantum_default">Altijd aan, dit apparaat gebruikt het al uit zichzelf</string>
+  <string name="settings_post_quantum_unsupported">Niet ondersteund door de Android-versie van dit apparaat</string>
   <string name="certificates_client">Clientcertificaat</string>
   <string name="certificates_client_none">Alleen nodig als je server erom vraagt</string>
   <string name="certificates_client_remove">Dit certificaat niet meer gebruiken</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Vindt ook een vernieuwd zelfondertekend certificaat</string>
   <string name="certificates_check_ok">Het certificaat van de server wordt vertrouwd</string>
   <string name="certificates_check_failed">De server kon niet worden gecontroleerd</string>
+  <string name="certificates_login_description">Clientcertificaat, zelfondertekende servers en versleuteling</string>
   <string name="certificates_trust_title">Dit certificaat vertrouwen?</string>
   <string name="certificates_trust_message">%1$s gebruikt een certificaat dat dit apparaat niet vertrouwt. Ga alleen door als de vingerafdruk die van jouw server is.</string>
   <string name="certificates_trust_subject">Uitgegeven aan: %1$s</string>
