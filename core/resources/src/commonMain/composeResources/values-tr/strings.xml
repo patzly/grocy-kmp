@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Bu bir Grocy giriş kodu değil. Bir API anahtarının QR kodunu okutun.</string>
   <string name="login_error_calendar_code">Bu, bir takvim bağlantısının kodu. Bunun yerine bir API anahtarının QR kodunu okutun.</string>
   <string name="login_error_ha_token_rejected">Home Assistant erişim belirtecini reddetti.</string>
+  <string name="login_error_ha_forbidden">Home Assistant kullanıcınızın bu eklentiyi açma izni yok. Eklenti slug’ını kontrol edin veya bir yöneticiden erişim isteyin.</string>
   <string name="login_error_addon_not_found">Grocy eklentisi Home Assistant’ta bulunamadı. Eklenti slug’ını kontrol edin.</string>
   <string name="login_error_not_home_assistant">Bu adres bir Home Assistant sunucusuna ait değil.</string>
   <string name="login_error_redirected_to">Sunucu %1$s adresine yönlendiriyor. Bunun yerine bu adresi girin.</string>
   <string name="login_error_redirected">Sunucu başka bir adrese yönlendiriyor. Grocy\'nin tarayıcıda açıldığı adresi girin.</string>
+  <string name="grocy_unsupported">Grocy sürümü desteklenmiyor</string>
   <string name="login_error_unsupported_version">Bu sunucuda Grocy %1$s çalışıyor. Uygulama Grocy %2$s veya daha yenisini gerektiriyor, lütfen Grocy\'yi güncelleyin.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Gönderilmedi</string>
   <string name="pending_discarded_by">%1$s bunu %2$s tarihinde kaydetti, sizin %3$s tarihli kaydınız gönderilmedi</string>
   <string name="pending_discarded">%1$s tarihinde yeniden kaydedildi, sizin %2$s tarihli kaydınız gönderilmedi</string>
+  <string name="pending_refused">Sunucu reddetti, %1$s tarihli yapışınız kaydedilmedi</string>
   <string name="pending_dismiss">Gizle</string>
   <string name="pending_dismiss_all">Tümünü gizle</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d yapış gönderilmedi, bu arada başka biri kaydetti</item>
     <item quantity="other">%1$d yapış gönderilmedi, bu arada başkaları kaydetti</item>
+  </plurals>
+  <string name="pending_refused_message">Sunucu %1$s kaydını reddetti, kaydedilmedi</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d yapış gönderilmedi</item>
+    <item quantity="other">%1$d yapış gönderilmedi</item>
   </plurals>
   <string name="pending_show">Göster</string>
   <string name="recipes_title">Tarifler</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Ev işi atama</string>
   <string name="settings_server_feature_label_printer">Etiket yazıcısı</string>
   <string name="settings_certificates">Sertifikalar</string>
+  <string name="settings_post_quantum">Kuantum sonrası şifreleme</string>
+  <string name="settings_post_quantum_hint">Sunucu destekliyorsa bağlantıları gelecekteki kuantum bilgisayarlara karşı korur. Bir sunucuya artık ulaşılamıyorsa kapatın.</string>
+  <string name="settings_post_quantum_default">Her zaman açık, bu cihaz bunu zaten kendiliğinden kullanıyor</string>
+  <string name="settings_post_quantum_unsupported">Bu cihazın Android sürümü tarafından desteklenmiyor</string>
   <string name="certificates_client">İstemci sertifikası</string>
   <string name="certificates_client_none">Yalnızca sunucunuz isterse gereklidir</string>
   <string name="certificates_client_remove">Bu sertifikayı kullanmayı bırak</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Yenilenmiş kendinden imzalı sertifikayı da bulur</string>
   <string name="certificates_check_ok">Sunucunun sertifikası güvenilir</string>
   <string name="certificates_check_failed">Sunucu denetlenemedi</string>
+  <string name="certificates_login_description">İstemci sertifikası, kendinden imzalı sunucular ve şifreleme</string>
   <string name="certificates_trust_title">Bu sertifikaya güvenilsin mi?</string>
   <string name="certificates_trust_message">%1$s, bu cihazın güvenmediği bir sertifika kullanıyor. Yalnızca parmak izi sunucunuza aitse devam edin.</string>
   <string name="certificates_trust_subject">Verilen: %1$s</string>
