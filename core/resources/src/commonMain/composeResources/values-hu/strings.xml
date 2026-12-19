@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Bevásárlólista törlése</string>
   <string name="shopping_list_delete_item">Tétel törlése</string>
   <string name="shopping_list_delete_question">Biztosan törlöd a(z) „%1$s” bevásárlólistát?</string>
+  <string name="shopping_list_duplicate_add">Mennyiség hozzáadása</string>
+  <string name="shopping_list_duplicate_message">%1$s már szerepel ezen a bevásárlólistán (%2$s). Hozzáadod a mennyiséget, vagy külön tételt veszel fel\?</string>
+  <string name="shopping_list_duplicate_separate">Hozzáadás külön</string>
+  <string name="shopping_list_duplicate_title">Már a listán van</string>
   <string name="shopping_list_edit">Bevásárlólista szerkesztése</string>
   <string name="shopping_list_form_title">Bevásárlólista</string>
   <string name="shopping_list_edit_item">Tétel szerkesztése</string>
