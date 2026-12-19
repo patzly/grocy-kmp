@@ -1208,6 +1208,10 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="shopping_list_delete">Eliminar lista de la compra</string>
   <string name="shopping_list_delete_item">Eliminar este artículo</string>
   <string name="shopping_list_delete_question">¿Seguro que quieres eliminar la lista de la compra «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Sumar cantidad</string>
+  <string name="shopping_list_duplicate_message">%1$s ya está en esta lista de la compra (%2$s). ¿Quieres sumar la cantidad o añadir un elemento aparte\?</string>
+  <string name="shopping_list_duplicate_separate">Añadir aparte</string>
+  <string name="shopping_list_duplicate_title">Ya está en la lista</string>
   <string name="shopping_list_edit">Editar lista de la compra</string>
   <string name="shopping_list_form_title">Lista de la compra</string>
   <string name="shopping_list_edit_item">Editar este artículo</string>
