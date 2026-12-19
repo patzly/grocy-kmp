@@ -8,14 +8,15 @@ import kotlin.test.assertTrue
 class GrocyVersionsTest {
 
     @Test
-    fun grocy4IsSupportedFromItsFirstRelease() {
-        assertEquals(GrocyCompatibility.SUPPORTED, GrocyVersions.compatibility("4.0.0"))
+    fun theOldestTestedVersionAndLaterOnesAreSupported() {
+        assertEquals(GrocyCompatibility.SUPPORTED, GrocyVersions.compatibility("4.4.2"))
         assertEquals(GrocyCompatibility.SUPPORTED, GrocyVersions.compatibility("4.7.1"))
     }
 
     @Test
-    fun grocy3IsTooOld() {
+    fun versionsTheAppWasNotBuiltForAreTooOld() {
         assertEquals(GrocyCompatibility.TOO_OLD, GrocyVersions.compatibility("3.3.2"))
+        assertEquals(GrocyCompatibility.TOO_OLD, GrocyVersions.compatibility("4.4.1"))
     }
 
     @Test

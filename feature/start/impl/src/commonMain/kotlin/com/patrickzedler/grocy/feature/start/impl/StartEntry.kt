@@ -94,6 +94,7 @@ fun EntryProviderScope<NavKey>.startEntry(
             onSessionSwitched = { navigator.replaceAll(StartRoute) },
             isDemoServer = server?.isDemo == true,
             isClientCertificateMissing = isClientCertificateMissing,
+            outdatedGrocyVersion = server?.outdatedGrocyVersion,
             isBesideDetail = isBesideDetail,
             // Also while a page opened from it lies on top, e.g. the stock overview's pages
             shownSection = navigator.routeAfter(StartRoute)?.let(::startSectionOf),

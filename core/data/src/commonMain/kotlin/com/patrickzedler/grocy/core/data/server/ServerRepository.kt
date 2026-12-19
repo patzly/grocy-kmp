@@ -2,6 +2,8 @@ package com.patrickzedler.grocy.core.data.server
 
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.update.isNewerVersion
+import com.patrickzedler.grocy.core.model.GrocyCompatibility
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.server.ServerConfig
@@ -27,6 +29,11 @@ data class ServerState(
     /** Grocy's public demo, where everything entered is visible to everyone. */
     val isDemo: Boolean
         get() = connection is ServerConnection.Demo
+
+    /** The server's version if the app no longer supports it, which a login would refuse. */
+    val outdatedGrocyVersion: String?
+        get() = grocyVersion
+            ?.takeIf { GrocyVersions.compatibility(it) == GrocyCompatibility.TOO_OLD }
 }
 
 /** Whether a newer Grocy than the server's exists. */

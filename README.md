@@ -102,7 +102,7 @@ The [unlock app](https://play.google.com/store/apps/details?id=xyz.zedler.patric
 
 ## Compatibility
 
-Grocy KMP requires Grocy 4.0.0 or newer on the server, and at least Android 7.0 Nougat on phones and tablets and Wear OS 3 on watches. The GitHub version works properly on devices without any Google service installed.
+Grocy KMP requires Grocy 4.4.2 or newer on the server, and at least Android 7.0 Nougat on phones and tablets and Wear OS 3 on watches. The GitHub version works properly on devices without any Google service installed.
 
 It is also possible to use the Grocy add-on of a [Home Assistant](https://www.home-assistant.io/getting-started/) server; the login supports its ingress directly.
 

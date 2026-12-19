@@ -9,7 +9,9 @@ own, `DemoServerWarning` of `core:design` like the server settings show it, a ta
 through the settings categories; just as a group of its own the warning that the chosen client
 certificate is missing on this device, e.g. after moving to a new phone (`ClientCertificateCheck`
 of `core:data`, checked again whenever the screen resumes, the same alias chosen anew stores no
-change; `WarningItem`), a tap opens the server settings where it is chosen; then sections grouped by
+change; `WarningItem`), a tap opens the server settings where it is chosen; the same way the
+warning that the server's Grocy is older than the app supports, for logins from before a raised
+minimum (`ServerState.outdatedGrocyVersion`); then sections grouped by
 `StartGroup`: the stock overview (only
 with the stock feature, `StartSection.isAvailable`) and the shopping list (also with the
 shopping list feature) as one group, then the recipes (with the recipes feature, a group of

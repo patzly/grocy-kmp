@@ -4,6 +4,8 @@ Workflows, signing and reproducible builds. Moved from CLAUDE.md.
 
 - `checks.yml` (every push to `main`, every pull request): `./gradlew allTests`, uploads test
   reports on failure.
+- `grocy.yml` (changes of the data layer, weekly): `GrocyServerTest` on the oldest supported and
+  the newest Grocy, started by `tools/grocy-server/start.sh` (`docs/testing.md`).
 - `nightly.yml` (daily 02:00 UTC, skipped without new commits): signed nightly APKs for FOSS and
   Play, web app deployed to `grocy-nightly.patrickzedler.com` (build id = commit SHA, see
   `docs/architecture/updates.md`), a reproducibility check that builds the unsigned FOSS release

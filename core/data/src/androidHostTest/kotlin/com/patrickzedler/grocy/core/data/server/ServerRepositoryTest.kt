@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.data.server
 
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
@@ -84,6 +85,14 @@ class ServerRepositoryTest {
         val state = repository().server.filterNotNull().first()
 
         assertNull(state.grocyVersion)
+    }
+
+    @Test
+    fun onlyAServerOlderThanTheAppSupportsIsOutdated() {
+        assertEquals("3.3.2", ServerState(apiKey, grocyVersion = "3.3.2").outdatedGrocyVersion)
+        assertNull(ServerState(apiKey, GrocyVersions.MINIMUM).outdatedGrocyVersion)
+        assertNull(ServerState(apiKey, grocyVersion = "5.0.0").outdatedGrocyVersion)
+        assertNull(ServerState(apiKey, grocyVersion = null).outdatedGrocyVersion)
     }
 
     @Test

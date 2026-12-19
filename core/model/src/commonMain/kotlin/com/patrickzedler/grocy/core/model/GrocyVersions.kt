@@ -12,12 +12,13 @@ enum class GrocyCompatibility {
 }
 
 /**
- * The Grocy versions the app knows. Grocy 4.0 brought what everything here builds on (numbers as
- * numbers, consume and price units, `quantity_unit_conversions_resolved`); later features are
- * offered from the version that added them.
+ * The Grocy versions the app knows. [MINIMUM] is the oldest one everything here works with, which
+ * `GrocyServerTest` checks on a real server: before 4.4 products lack `default_purchase_price_type`
+ * and cannot be saved, before 4.4.2 the API does not name the permissions of users. Later features
+ * are offered from the version that added them.
  */
 object GrocyVersions {
-    const val MINIMUM = "4.0.0"
+    const val MINIMUM = "4.4.2"
 
     /** `POST /stock/products/{productId}/copy`. */
     const val PRODUCT_COPY = "4.7.1"

@@ -66,6 +66,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_logout
 import com.patrickzedler.grocy.core.resources.ic_rounded_person
 import com.patrickzedler.grocy.core.resources.ic_rounded_refresh
 import com.patrickzedler.grocy.core.resources.ic_rounded_tune
+import com.patrickzedler.grocy.core.resources.login_error_unsupported_version
 import com.patrickzedler.grocy.core.resources.settings_certificates
 import com.patrickzedler.grocy.core.resources.settings_grocy
 import com.patrickzedler.grocy.core.resources.settings_server
@@ -318,9 +319,18 @@ private fun LazyListScope.serverSettings(
             index = 0,
             count = 2,
             isNumber = server.grocyVersion != null,
-            note = server.grocyVersion
-                ?.takeIf { GrocyVersions.compatibility(it) == GrocyCompatibility.NEWER }
-                ?.let { stringResource(Res.string.settings_server_grocy_newer) },
+            note = server.grocyVersion?.let { version ->
+                when (GrocyVersions.compatibility(version)) {
+                    GrocyCompatibility.SUPPORTED -> null
+                    GrocyCompatibility.NEWER ->
+                        stringResource(Res.string.settings_server_grocy_newer)
+                    GrocyCompatibility.TOO_OLD -> stringResource(
+                        Res.string.login_error_unsupported_version,
+                        version,
+                        GrocyVersions.MINIMUM,
+                    )
+                }
+            },
             // A second tap would only repeat the running check
             onClick = { if (!isCheckingVersion) onVersionClick() },
             isLoading = isCheckingVersion,

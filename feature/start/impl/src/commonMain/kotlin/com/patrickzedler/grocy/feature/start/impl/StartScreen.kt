@@ -45,6 +45,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
+import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.batteries.BatteriesSummary
 import com.patrickzedler.grocy.core.model.chores.ChoresSummary
 import com.patrickzedler.grocy.core.model.nextSession
@@ -63,7 +64,9 @@ import com.patrickzedler.grocy.core.resources.calendar_nothing_today
 import com.patrickzedler.grocy.core.resources.certificates_client_missing
 import com.patrickzedler.grocy.core.resources.certificates_client_missing_description
 import com.patrickzedler.grocy.core.resources.equipment_count
+import com.patrickzedler.grocy.core.resources.grocy_unsupported
 import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
+import com.patrickzedler.grocy.core.resources.login_error_unsupported_version
 import com.patrickzedler.grocy.core.resources.masterdata_batteries_count
 import com.patrickzedler.grocy.core.resources.masterdata_chores_count
 import com.patrickzedler.grocy.core.resources.objects_empty
@@ -124,7 +127,8 @@ internal fun availableSections(config: ServerConfig?): List<StartSection> =
  * The first screen after login; grows with the app's sections (stock overview, shopping list,
  * recipes, chores and master data so far), the settings are the first item of its app menu. On
  * Grocy's public demo ([isDemoServer]) its warning comes first and opens the server settings, as
- * does the one of a client certificate missing on this device ([isClientCertificateMissing]).
+ * does the one of a client certificate missing on this device ([isClientCertificateMissing]) and
+ * the one of a server older than the app supports ([outdatedGrocyVersion]).
  * Beside the sections' pages ([isBesideDetail]) it is the start [ScreenPane.List] of the layout and
  * its sections a single choice marking the [shownSection]; the settings, the shopping list and the
  * recipes (list-detail scenes of their own) open as screens of their own.
@@ -136,6 +140,7 @@ internal fun StartScreen(
     onSessionSwitched: () -> Unit,
     isDemoServer: Boolean,
     isClientCertificateMissing: Boolean,
+    outdatedGrocyVersion: String?,
     isBesideDetail: Boolean,
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
@@ -214,6 +219,7 @@ internal fun StartScreen(
         stockActions = StockAction.entries.filter { config?.let(it.isAvailable) != false },
         isDemoServer = isDemoServer,
         isClientCertificateMissing = isClientCertificateMissing,
+        outdatedGrocyVersion = outdatedGrocyVersion,
         pending = pending,
         onPendingClick = onPendingClick,
         state = state,
@@ -255,6 +261,7 @@ private fun StartContent(
     stockActions: List<StockAction>,
     isDemoServer: Boolean,
     isClientCertificateMissing: Boolean,
+    outdatedGrocyVersion: String?,
     pending: PendingOverview,
     onPendingClick: () -> Unit,
     state: StartUiState?,
@@ -299,6 +306,20 @@ private fun StartContent(
                 WarningItem(
                     title = stringResource(Res.string.certificates_client_missing),
                     text = stringResource(Res.string.certificates_client_missing_description),
+                    onClick = onWarningClick,
+                )
+            }
+        }
+        // Logged in before the app needed a newer Grocy: still usable, but not supported
+        if (outdatedGrocyVersion != null) {
+            segmentedGroup(key = "grocy_version") {
+                WarningItem(
+                    title = stringResource(Res.string.grocy_unsupported),
+                    text = stringResource(
+                        Res.string.login_error_unsupported_version,
+                        outdatedGrocyVersion,
+                        GrocyVersions.MINIMUM,
+                    ),
                     onClick = onWarningClick,
                 )
             }
@@ -874,6 +895,7 @@ private fun StartScreenPreview() {
             stockActions = StockAction.entries,
             isDemoServer = true,
             isClientCertificateMissing = true,
+            outdatedGrocyVersion = "3.3.2",
             pending = PendingOverview(),
             onPendingClick = {},
             state = null,

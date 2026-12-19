@@ -49,3 +49,12 @@ Test setup, fakes and platform caveats. Moved from CLAUDE.md.
 - Decoders are tested with real codes: `ZxingBarcodeDecoderTest` renders QR and EAN codes with
   ZXing's writer (white quiet zone around them, linear codes need it) and decodes them, also
   turned by 90 degrees. Camera, permissions and ML Kit itself need a device and are not tested.
+- `GrocyServerTest` (`core:data`, `androidHostTest`) runs the repositories on a real Grocy: login,
+  every download, the bookings, shopping lists, tracking, recipes and forms. It is skipped without
+  `GROCY_TEST_URL`; `.github/workflows/grocy.yml` runs it on `GrocyVersions.MINIMUM` and on
+  Grocy's newest release, with every change of the data layer and weekly. Locally (Docker, or
+  `ENGINE=podman`), with any version:
+  `tools/grocy-server/start.sh latest 9283`, then
+  `GROCY_TEST_URL=http://127.0.0.1:9283 ./gradlew :core:data:testAndroidHostTest --tests
+  '*GrocyServerTest' --rerun`; `docker rm -f grocy-test-9283` removes the server. A request a new
+  feature adds gets its call there too, and a feature of a newer Grocy its `isAtLeast`.
