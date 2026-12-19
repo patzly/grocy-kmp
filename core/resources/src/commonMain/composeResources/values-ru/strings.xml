@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Это не код входа Grocy. Отсканируйте QR-код ключа доступа к API.</string>
   <string name="login_error_calendar_code">Это код ссылки на календарь. Вместо него отсканируйте QR-код ключа доступа к API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant отклонил Long-lived access token.</string>
+  <string name="login_error_ha_forbidden">Вашему пользователю Home Assistant нельзя открывать это дополнение. Проверьте slug дополнения или попросите доступ у администратора.</string>
   <string name="login_error_addon_not_found">Дополнение Grocy не найдено в Home Assistant. Проверьте slug дополнения.</string>
   <string name="login_error_not_home_assistant">Этот адрес не принадлежит серверу Home Assistant.</string>
   <string name="login_error_redirected_to">Сервер перенаправляет на %1$s. Введите вместо этого этот адрес.</string>
   <string name="login_error_redirected">Сервер перенаправляет на другой адрес. Введите адрес, по которому Grocy открывается в браузере.</string>
+  <string name="grocy_unsupported">Версия Grocy не поддерживается</string>
   <string name="login_error_unsupported_version">На этом сервере работает Grocy %1$s. Приложению нужен Grocy %2$s или новее, обновите Grocy.</string>
 
   <!-- Scanner -->
@@ -1303,6 +1305,7 @@
   <string name="pending_discarded_title">Не отправлено</string>
   <string name="pending_discarded_by">%1$s отметил(а) это %2$s, ваше от %3$s не отправлено</string>
   <string name="pending_discarded">Снова отмечено %1$s, ваше от %2$s не отправлено</string>
+  <string name="pending_refused">Сервер отклонил его, ваше от %1$s не записано</string>
   <string name="pending_dismiss">Скрыть</string>
   <string name="pending_dismiss_all">Скрыть всё</string>
   <plurals name="pending_waiting">
@@ -1324,6 +1327,13 @@
     <item quantity="few">%1$d выполнения не отправлены, другие отметили их тем временем</item>
     <item quantity="many">%1$d выполнений не отправлено, другие отметили их тем временем</item>
     <item quantity="other">%1$d выполнения не отправлено, другие отметили их тем временем</item>
+  </plurals>
+  <string name="pending_refused_message">Сервер отклонил %1$s, выполнение не записано</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d выполнение не отправлено</item>
+    <item quantity="few">%1$d выполнения не отправлены</item>
+    <item quantity="many">%1$d выполнений не отправлено</item>
+    <item quantity="other">%1$d выполнения не отправлено</item>
   </plurals>
   <string name="pending_show">Показать</string>
   <string name="recipes_title">Рецепты</string>
@@ -1941,6 +1951,10 @@
   <string name="settings_server_feature_chore_assignments">Назначение работ по дому</string>
   <string name="settings_server_feature_label_printer">Принтер этикеток</string>
   <string name="settings_certificates">Сертификаты</string>
+  <string name="settings_post_quantum">Постквантовое шифрование</string>
+  <string name="settings_post_quantum_hint">Защищает соединения от будущих квантовых компьютеров, если сервер это поддерживает. Выключите, если сервер перестал быть доступен.</string>
+  <string name="settings_post_quantum_default">Всегда включено, это устройство уже использует его само</string>
+  <string name="settings_post_quantum_unsupported">Не поддерживается версией Android на этом устройстве</string>
   <string name="certificates_client">Клиентский сертификат</string>
   <string name="certificates_client_none">Нужен, только если его запрашивает сервер</string>
   <string name="certificates_client_remove">Больше не использовать этот сертификат</string>
@@ -1954,6 +1968,7 @@
   <string name="certificates_check_description">Также находит обновлённый самоподписанный сертификат</string>
   <string name="certificates_check_ok">Сертификат сервера является доверенным</string>
   <string name="certificates_check_failed">Не удалось проверить сервер</string>
+  <string name="certificates_login_description">Клиентский сертификат, самоподписанные серверы и шифрование</string>
   <string name="certificates_trust_title">Доверять этому сертификату?</string>
   <string name="certificates_trust_message">%1$s использует сертификат, которому это устройство не доверяет. Продолжайте, только если отпечаток принадлежит вашему серверу.</string>
   <string name="certificates_trust_subject">Кому выдан: %1$s</string>
