@@ -1207,6 +1207,10 @@
   <string name="shopping_list_delete">Apagar lista de compras</string>
   <string name="shopping_list_delete_item">Eliminar item</string>
   <string name="shopping_list_delete_question">Pretende mesmo apagar a lista de compras «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Somar quantidade</string>
+  <string name="shopping_list_duplicate_message">%1$s já está nesta lista de compras (%2$s). Pretende somar a quantidade ou adicionar um item separado\?</string>
+  <string name="shopping_list_duplicate_separate">Adicionar à parte</string>
+  <string name="shopping_list_duplicate_title">Já está na lista</string>
   <string name="shopping_list_edit">Editar lista de compras</string>
   <string name="shopping_list_form_title">Lista de compras</string>
   <string name="shopping_list_edit_item">Editar item</string>
