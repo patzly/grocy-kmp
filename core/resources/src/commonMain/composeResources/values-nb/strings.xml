@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Finner også et fornyet selvsignert sertifikat</string>
   <string name="certificates_check_ok">Serverens sertifikat er klarert</string>
   <string name="certificates_check_failed">Serveren kunne ikke sjekkes</string>
-  <string name="certificates_login_description">Klientsertifikat og selvsignerte servere</string>
   <string name="certificates_trust_title">Stole på dette sertifikatet?</string>
   <string name="certificates_trust_message">%1$s bruker et sertifikat denne enheten ikke stoler på. Fortsett bare hvis fingeravtrykket er serveren din sitt.</string>
   <string name="certificates_trust_subject">Utstedt til: %1$s</string>
