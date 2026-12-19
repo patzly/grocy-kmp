@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Boodschappenlijst verwijderen</string>
   <string name="shopping_list_delete_item">Item verwijderen</string>
   <string name="shopping_list_delete_question">Weet je zeker dat je boodschappenlijst “%1$s” wilt verwijderen?</string>
+  <string name="shopping_list_duplicate_add">Hoeveelheid optellen</string>
+  <string name="shopping_list_duplicate_message">%1$s staat al op deze boodschappenlijst (%2$s). Wil je de hoeveelheid erbij optellen of een apart item toevoegen\?</string>
+  <string name="shopping_list_duplicate_separate">Apart toevoegen</string>
+  <string name="shopping_list_duplicate_title">Al op de lijst</string>
   <string name="shopping_list_edit">Boodschappenlijst bewerken</string>
   <string name="shopping_list_form_title">Boodschappenlijst</string>
   <string name="shopping_list_edit_item">Item bewerken</string>
