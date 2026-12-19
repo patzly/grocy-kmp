@@ -1208,6 +1208,10 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="shopping_list_delete">Supprimer la liste de courses</string>
   <string name="shopping_list_delete_item">Supprimer cet article</string>
   <string name="shopping_list_delete_question">Voulez-vous vraiment supprimer la liste de courses « %1$s » ?</string>
+  <string name="shopping_list_duplicate_add">Ajouter la quantité</string>
+  <string name="shopping_list_duplicate_message">%1$s est déjà sur cette liste de courses (%2$s). Voulez-vous y ajouter la quantité ou créer un article séparé \?</string>
+  <string name="shopping_list_duplicate_separate">Ajouter séparément</string>
+  <string name="shopping_list_duplicate_title">Déjà sur la liste</string>
   <string name="shopping_list_edit">Modifier la liste de courses</string>
   <string name="shopping_list_form_title">Liste de courses</string>
   <string name="shopping_list_edit_item">Modifier cet article</string>
