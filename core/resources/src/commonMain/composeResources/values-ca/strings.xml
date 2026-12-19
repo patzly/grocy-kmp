@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Elimina llista de la compra</string>
   <string name="shopping_list_delete_item">Elimina l’element</string>
   <string name="shopping_list_delete_question">Segur que vols eliminar la llista de la compra «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Suma la quantitat</string>
+  <string name="shopping_list_duplicate_message">%1$s ja és en aquesta llista de la compra (%2$s). Vols sumar-hi la quantitat o afegir un element a part\?</string>
+  <string name="shopping_list_duplicate_separate">Afegeix a part</string>
+  <string name="shopping_list_duplicate_title">Ja és a la llista</string>
   <string name="shopping_list_edit">Edita llista de la compra</string>
   <string name="shopping_list_form_title">Llista de la compra</string>
   <string name="shopping_list_edit_item">Edita l’element</string>
