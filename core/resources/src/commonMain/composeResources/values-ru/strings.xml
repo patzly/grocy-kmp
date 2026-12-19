@@ -1954,7 +1954,6 @@
   <string name="certificates_check_description">Также находит обновлённый самоподписанный сертификат</string>
   <string name="certificates_check_ok">Сертификат сервера является доверенным</string>
   <string name="certificates_check_failed">Не удалось проверить сервер</string>
-  <string name="certificates_login_description">Клиентский сертификат и самоподписанные серверы</string>
   <string name="certificates_trust_title">Доверять этому сертификату?</string>
   <string name="certificates_trust_message">%1$s использует сертификат, которому это устройство не доверяет. Продолжайте, только если отпечаток принадлежит вашему серверу.</string>
   <string name="certificates_trust_subject">Кому выдан: %1$s</string>
