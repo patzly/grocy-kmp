@@ -57,7 +57,10 @@ class AssistantActionsTest {
 
         assertEquals("Milk", name)
         assertEquals(
-            listOf("""{"product_id":1,"list_id":1,"product_amount":12.0,"qu_id":2}"""),
+            listOf(
+                """{"product_id":1,"list_id":1,"product_amount":12.0,"qu_id":2,""" +
+                    """"note":"Low fat"}""",
+            ),
             bodies("/api/stock/shoppinglist/add-product"),
         )
     }

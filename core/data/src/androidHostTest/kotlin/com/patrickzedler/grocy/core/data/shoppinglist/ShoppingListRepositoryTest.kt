@@ -346,6 +346,84 @@ class ShoppingListRepositoryTest {
         assertTrue(server.requestsTo("/api/userfields/shopping_list/5", HttpMethod.Put).isEmpty())
     }
 
+    private fun respondWithMilkItems(vararg items: String) {
+        server.respond("/api/objects/shopping_list", body = items.joinToString(",", "[", "]"))
+    }
+
+    private fun milkItem(id: Int, done: Int, note: String = "Low fat") =
+        """{"id":$id,"product_id":1,"shopping_list_id":1,"note":"$note","amount":6,""" +
+            """"qu_id":2,"done":$done}"""
+
+    @Test
+    fun addingToAnItemKeepsItsNote() = runTest(dispatcher) {
+        val id = repository().addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+
+        assertEquals(5, id)
+        assertTrue(""""note":"Low fat"""" in addProductRequests().single())
+    }
+
+    @Test
+    fun aNewNoteStandsBelowTheItemsNote() = runTest(dispatcher) {
+        repository().addProduct(1, 1, 6.0, 2, note = "Organic", userfields = emptyMap())
+
+        assertTrue(""""note":"Low fat\nOrganic"""" in addProductRequests().single())
+    }
+
+    @Test
+    fun aDoneItemIsLeftAloneAndTheProductGetsANewOne() = runTest(dispatcher) {
+        respondWithMilkItems(milkItem(id = 5, done = 1))
+        respondToCreatedItems()
+
+        val id = repository().addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+
+        assertEquals(MasterDataJson.CREATED_ID, id)
+        assertTrue(addProductRequests().isEmpty())
+        assertTrue(""""amount":6.0""" in createRequests().single())
+    }
+
+    @Test
+    fun theAmountGoesOntoTheOpenItemBesideADoneOne() = runTest(dispatcher) {
+        respondWithMilkItems(milkItem(id = 5, done = 1), milkItem(id = 8, done = 0))
+        server.respond(
+            "/api/objects/shopping_list/8",
+            status = HttpStatusCode.NoContent,
+            method = HttpMethod.Put,
+        )
+
+        val id = repository().addProduct(1, 1, 3.0, 2, note = null, userfields = emptyMap())
+
+        assertEquals(8, id)
+        assertTrue(addProductRequests().isEmpty())
+        assertEquals(listOf("""{"amount":9.0,"note":"Low fat"}"""), doneRequests(8))
+    }
+
+    @Test
+    fun productAddedOfflineAfterCheckingItOffIsNotDoneWithIt() = runTest(dispatcher) {
+        val repository = repository()
+        repository.refresh()
+        respondToCreatedItems()
+        server.unreachable = true
+        repository.setDone(5, done = true)
+        repository.addProduct(1, 1, 6.0, 2, note = null, userfields = emptyMap())
+        server.unreachable = false
+        server.requests.clear()
+
+        repository.refresh()
+
+        assertTrue(addProductRequests().isEmpty())
+        assertEquals(1, createRequests().size)
+        assertEquals(listOf("""{"done":1}"""), doneRequests(5))
+    }
+
+    @Test
+    fun notesAreMergedWithoutRepeatingThemselves() {
+        assertEquals("Low fat", mergedNote("Low fat", " "))
+        assertEquals("Organic", mergedNote(null, "Organic"))
+        assertEquals("Low fat\nOrganic", mergedNote("Low fat\nOrganic", "Organic"))
+        assertEquals("Low fat\nOrganic", mergedNote("Low fat", "Organic"))
+        assertEquals(null, mergedNote("", null))
+    }
+
     @Test
     fun overdueAndExpiredProductsAreAddedInGrocysOrder() = runTest(dispatcher) {
         repository().addOverdueAndExpiredProducts(listId = 2)

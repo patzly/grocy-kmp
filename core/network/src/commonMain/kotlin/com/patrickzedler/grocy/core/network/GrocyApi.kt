@@ -706,7 +706,8 @@ class GrocyApi(
     /**
      * Puts [productAmount] (in the stock unit) of the product on shopping list [listId], shown
      * in unit [quId], like Grocy's "Add to shopping list": an item of the product on that list
-     * gets the amount added. Returns the id of the product's item, null if it is not found or
+     * gets the amount added, done or not, and [note] replaces its note, also an empty one.
+     * Returns the id of the product's item, null if it is not found or
      * could not be asked for.
      *
      * @throws GrocyApiException only if the product was not added: once Grocy took it, a failed
@@ -736,18 +737,45 @@ class GrocyApi(
         )
         // Grocy answers without the item, its userfields need its id
         return try {
-            get<List<ShoppingListItemDto>>(
-                connection,
-                "objects",
-                "shopping_list",
-                query = listOf(
-                    "query[]" to "product_id=$productId",
-                    "query[]" to "shopping_list_id=$listId",
-                ),
-            ).firstOrNull()?.id
+            shoppingListItemsOf(connection, productId, listId).firstOrNull()?.id
         } catch (_: GrocyApiException) {
             null
         }
+    }
+
+    /** The items of the product on shopping list [listId] as the server has them now. */
+    suspend fun shoppingListItemsOf(
+        connection: ServerConnection,
+        productId: Int,
+        listId: Int,
+    ): List<ShoppingListItem> = get<List<ShoppingListItemDto>>(
+        connection,
+        "objects",
+        SHOPPING_LIST_ITEMS,
+        query = listOf(
+            "query[]" to "product_id=$productId",
+            "query[]" to "shopping_list_id=$listId",
+        ),
+    ).map { it.toModel() }
+
+    /** Changes only the item's [amount] (in the stock unit) and [note]. */
+    suspend fun setShoppingListItemAmount(
+        connection: ServerConnection,
+        id: Int,
+        amount: Double,
+        note: String?,
+    ) {
+        execute(
+            connection,
+            HttpMethod.Put,
+            listOf("objects", SHOPPING_LIST_ITEMS, id.toString()),
+            body = jsonBody(
+                buildJsonObject {
+                    put("amount", amount)
+                    put("note", note)
+                },
+            ),
+        )
     }
 
     /** Every item of every shopping list, with their userfields. */

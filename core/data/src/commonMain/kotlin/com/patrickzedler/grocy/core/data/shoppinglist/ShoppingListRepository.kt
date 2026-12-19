@@ -313,14 +313,7 @@ class ShoppingListRepository(
         val item = addition.toItem()
         val productId = item.productId
         val serverId = if (addition.addsProduct && productId != null) {
-            api.addProductToShoppingList(
-                connection = connection,
-                productId = productId,
-                listId = item.listId,
-                productAmount = item.amount,
-                quId = item.quId,
-                note = item.note,
-            )
+            addToOpenItem(connection, item, productId)
         } else {
             api.saveShoppingListItem(
                 connection,
@@ -349,6 +342,47 @@ class ShoppingListRepository(
                     item.userfields,
                 )
             }
+        }
+    }
+
+    /**
+     * Puts the product of [item] on its list like Grocy's "Add to shopping list", but onto an
+     * item the user has not checked off, whose note stays: Grocy itself takes any item of the
+     * product, so what was added would count as done already, and replaces the note. Decided by
+     * the server's items of now with this device's check offs on top. Returns the item's id if
+     * known.
+     */
+    private suspend fun addToOpenItem(
+        connection: ServerConnection,
+        item: ShoppingListItem,
+        productId: Int,
+    ): Int? {
+        val pendingDone = dao.pendingDone().associate { it.itemId to it.done }
+        val existing = api.shoppingListItemsOf(connection, productId, item.listId)
+            .filter { it.productId == productId && it.listId == item.listId }
+        val open = existing.firstOrNull { !(pendingDone[it.id] ?: it.done) }
+        val note = mergedNote(open?.note, item.note)
+        return when {
+            // Grocy adds the amount itself where it has no other item to take
+            existing.size <= 1 && existing.firstOrNull() == open -> {
+                val added = api.addProductToShoppingList(
+                    connection = connection,
+                    productId = productId,
+                    listId = item.listId,
+                    productAmount = item.amount,
+                    quId = item.quId,
+                    note = note,
+                )
+                open?.id ?: added
+            }
+            open != null -> {
+                api.setShoppingListItemAmount(connection, open.id, open.amount + item.amount, note)
+                open.id
+            }
+            else -> api.saveShoppingListItem(
+                connection,
+                item.copy(id = MasterDataRepository.NEW_OBJECT_ID, done = false),
+            )
         }
     }
 
@@ -517,10 +551,12 @@ class ShoppingListRepository(
 
     /**
      * Puts [amount] (in the stock unit) of the product on list [listId], shown in unit [quId],
-     * like Grocy's "Add to shopping list": an item of the product on that list gets the amount
-     * added. Then saves the item's changed [userfields], which Grocy itself forgets. While the
-     * server cannot be reached it is queued as an item of its own and added once it can, so
-     * Grocy adds the amount then.
+     * like Grocy's "Add to shopping list": an item of the product on that list that is not done
+     * gets the amount added and keeps its note, [note] below it. Then saves the item's changed
+     * [userfields], which Grocy itself forgets. While the server cannot be reached it is queued
+     * as an item of its own and added once it can, so the amount is added then.
+     *
+     * @return the item's id, negative while queued, null if the server does not say.
      */
     suspend fun addProduct(
         productId: Int,
@@ -529,29 +565,25 @@ class ShoppingListRepository(
         quId: Int?,
         note: String?,
         userfields: Map<String, String?>,
-    ) {
+    ): Int? {
         val connection = requireConnection()
-        val added = sendingWhileReachable {
-            Added(api.addProductToShoppingList(connection, productId, listId, amount, quId, note))
-        }
-        if (added == null) {
-            val item = ShoppingListItem(
-                id = MasterDataRepository.NEW_OBJECT_ID,
-                listId = listId,
-                productId = productId,
-                note = note,
-                amount = amount,
-                quId = quId,
-                done = false,
-            )
-            queueAddition(item, addsProduct = true, userfields = userfields)
-            return
-        }
+        val item = ShoppingListItem(
+            id = MasterDataRepository.NEW_OBJECT_ID,
+            listId = listId,
+            productId = productId,
+            note = note,
+            amount = amount,
+            quId = quId,
+            done = false,
+        )
+        val added = sendingWhileReachable { Added(addToOpenItem(connection, item, productId)) }
+            ?: return queueAddition(item, addsProduct = true, userfields = userfields)
         val itemId = added.itemId
         if (itemId != null && userfields.isNotEmpty()) {
             api.setUserfields(connection, MasterDataRepository.SHOPPING_LIST, itemId, userfields)
         }
         afterChange()
+        return itemId
     }
 
     /**
@@ -681,4 +713,15 @@ class ShoppingListRepository(
 
     /** The item Grocy's "Add to shopping list" put the product on, if it says. */
     private class Added(val itemId: Int?)
+}
+
+/** The [existing] note with [added] below it, unless it says so already. */
+internal fun mergedNote(existing: String?, added: String?): String? {
+    val old = existing?.trim().orEmpty()
+    val new = added?.trim().orEmpty()
+    return when {
+        new.isEmpty() || new == old || new in old.lines().map { it.trim() } -> old
+        old.isEmpty() -> new
+        else -> "$old\n$new"
+    }.ifEmpty { null }
 }

@@ -81,8 +81,8 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   queued (`pending_shopping_list_additions`, `adds_product` for Grocy's add-product) and an item
   with a new negative id (below the lowest stored one) stands for each on its list at once, with
   its sync state like a check off. The replay sends them in their order before the check offs:
-  add-product again, so Grocy adds the amount to an item of the product others put on the list
-  meanwhile (never calculated here), or a POST of the item; the item then stands under its real
+  the same adding as online, so the amount goes onto an item of the product others put on the list
+  meanwhile, or a POST of the item; the item then stands under its real
   id until the download, so the notification of others' changes never counts it, a check off of
   it goes into the check off queue, its userfields follow when the server can. A 4xx drops it,
   a 5xx or offline keeps it. Until sent it can be checked off, edited (the queued entry changes;
@@ -125,5 +125,14 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   locked.
 - "Add to shopping list" and the item form share their fields (`ShoppingListItemInputs`,
   `ShoppingListItemFields`); `ShoppingListRepository.addProduct` keeps Grocy's merge of
-  add-product. A scanned or typed code no product has asks Grocy's "Create or assign product"
+  add-product, without its two flaws (`addToOpenItem`, first asks the server for the product's
+  items on the list): add-product replaces the item's note, so the existing one is sent along with
+  a new one below it; and it takes any item, also a done one, so with done items around the amount
+  is put onto the open one directly, or a new item is created if all are done (check offs still
+  queued here count).
+- A new item of the item form asks when its product is open on the list already
+  (`DuplicateListItemDialog`, `ShoppingListItemViewModel.duplicate`): "Add amount" goes through
+  `addProduct`, "Add separately" creates the item, tapping outside goes back to the form. A wanted
+  difference to Grocy's form, which just adds a second item.
+- A scanned or typed code no product has asks Grocy's "Create or assign product"
   in the item form (`UnknownProductDialog`, like the stock bookings).

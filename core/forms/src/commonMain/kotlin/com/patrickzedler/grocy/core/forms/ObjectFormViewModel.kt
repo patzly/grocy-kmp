@@ -149,6 +149,12 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
         repository.refresh()
     }
 
+    /**
+     * Whether the valid [form] has a question for the user first: it is not saved then, the
+     * answer calls [save] again.
+     */
+    protected open suspend fun asksBeforeSaving(form: F): Boolean = false
+
     protected abstract fun validate(form: F): Map<ObjectField, FieldError>
 
     /**
@@ -241,6 +247,10 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
             .associate { it.userfield.name to it.value }
         isSaving = true
         viewModelScope.launch {
+            if (asksBeforeSaving(ready.form)) {
+                isSaving = false
+                return@launch
+            }
             val event = try {
                 val wasNew = isNew
                 val id = ready.userfields.savingFiles(repository) {

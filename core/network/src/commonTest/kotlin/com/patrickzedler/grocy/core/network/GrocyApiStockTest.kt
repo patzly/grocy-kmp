@@ -448,6 +448,17 @@ class GrocyApiStockTest {
     }
 
     @Test
+    fun anItemsAmountAndNoteAreChangedAlone() = runTest {
+        val api = api { respond("", HttpStatusCode.NoContent) }
+
+        api.setShoppingListItemAmount(CONNECTION, id = 8, amount = 9.0, note = "Low fat")
+
+        val request = requests.single()
+        assertEquals("/api/objects/shopping_list/8", request.url.encodedPath)
+        assertEquals(setOf("amount", "note"), request.json.keys)
+    }
+
+    @Test
     fun userSettingIsSavedAsValue() = runTest {
         val api = api { respond("", HttpStatusCode.NoContent) }
 

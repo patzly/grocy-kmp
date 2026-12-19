@@ -283,6 +283,110 @@ class ShoppingListItemViewModelTest {
         assertEquals(2, body.getValue("shopping_list_id").jsonPrimitive.int)
     }
 
+    private fun addProductRequests() = environment.server
+        .requestsTo("/api/stock/shoppinglist/add-product", HttpMethod.Post)
+
+    private fun createRequests() = environment.server
+        .requestsTo("/api/objects/shopping_list", HttpMethod.Post)
+
+    @Test
+    fun aProductOpenOnTheListAsksBeforeAnythingIsSent() = runTest(dispatcher) {
+        val viewModel = viewModel(listId = 1, productId = 1)
+
+        assertTrue(viewModel.save())
+        advanceUntilIdle()
+
+        val duplicate = viewModel.duplicate
+        assertEquals("Milk", duplicate?.productName)
+        // 6 pieces are one pack
+        assertEquals("1", duplicate?.amount)
+        assertEquals(2, duplicate?.unit?.unit?.id)
+        assertFalse(viewModel.isSaving)
+        assertTrue(createRequests().isEmpty() && addProductRequests().isEmpty())
+    }
+
+    @Test
+    fun addingTheAmountPutsItOntoTheItemAndClosesTheForm() = runTest(dispatcher) {
+        val viewModel = viewModel(listId = 1, productId = 1)
+
+        viewModel.events.test {
+            viewModel.save()
+            advanceUntilIdle()
+            viewModel.answerDuplicate(adds = true)
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Saved, awaitItem())
+        }
+        assertNull(viewModel.duplicate)
+        assertEquals(1, addProductRequests().size)
+        assertTrue(createRequests().isEmpty())
+    }
+
+    @Test
+    fun addingSeparatelyCreatesAnItemOfItsOwn() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/objects/shopping_list/${MasterDataJson.CREATED_ID}",
+            body = """{"id":${MasterDataJson.CREATED_ID},"product_id":1,"amount":6,"qu_id":2}""",
+        )
+        val viewModel = viewModel(listId = 1, productId = 1)
+        viewModel.save()
+        advanceUntilIdle()
+
+        viewModel.answerDuplicate(adds = false)
+        advanceUntilIdle()
+
+        assertEquals(1, createRequests().size)
+        assertTrue(addProductRequests().isEmpty())
+    }
+
+    @Test
+    fun dismissingTheQuestionGoesBackToTheForm() = runTest(dispatcher) {
+        val viewModel = viewModel(listId = 1, productId = 1)
+        viewModel.save()
+        advanceUntilIdle()
+
+        viewModel.dismissDuplicate()
+        viewModel.save()
+        advanceUntilIdle()
+
+        // Nothing was answered, so it asks again
+        assertEquals("Milk", viewModel.duplicate?.productName)
+        assertTrue(createRequests().isEmpty() && addProductRequests().isEmpty())
+    }
+
+    @Test
+    fun aDoneItemAsksNothing() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/objects/shopping_list",
+            body = """[{"id":5,"product_id":1,"shopping_list_id":1,"amount":6,"done":1}]""",
+        )
+        environment.server.respond(
+            "/api/objects/shopping_list",
+            body = """{"created_object_id":${MasterDataJson.CREATED_ID}}""",
+            method = HttpMethod.Post,
+        )
+        val viewModel = viewModel(listId = 1, productId = 1)
+
+        viewModel.save()
+        advanceUntilIdle()
+
+        assertNull(viewModel.duplicate)
+        assertEquals(1, createRequests().size)
+    }
+
+    @Test
+    fun anEditedItemIsNoDuplicateOfItself() = runTest(dispatcher) {
+        val viewModel = viewModel(id = 5)
+
+        viewModel.events.test {
+            viewModel.save()
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Saved, awaitItem())
+        }
+        assertNull(viewModel.duplicate)
+    }
+
     @Test
     fun noteOnlyItemHasNoUnit() = runTest(dispatcher) {
         environment.server.respond(

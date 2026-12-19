@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
+import com.patrickzedler.grocy.core.forms.AmountUnit
 import com.patrickzedler.grocy.core.forms.ExternalLookupResult
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
@@ -191,6 +192,17 @@ internal class ShoppingListItemFormState(
     }
 }
 
+/**
+ * A product that is on the list already while a new item of it is saved.
+ *
+ * @param amount what is open on the list, as text in [unit], the first item's.
+ */
+internal data class DuplicateListItem(
+    val productName: String,
+    val amount: String,
+    val unit: AmountUnit?,
+)
+
 /** The [note] with the [unknownProduct] text above it, which then names the item. */
 internal fun noteWithUnknownProduct(note: String, unknownProduct: String): String =
     listOf(unknownProduct, note).filter { it.isNotBlank() }.joinToString("\n")
@@ -200,7 +212,8 @@ internal fun noteWithUnknownProduct(note: String, unknownProduct: String): Strin
  * with product [presetProductId] preselected if given. A new item is saved offline too (queued,
  * see [ShoppingListRepository.saveItem]), like an item added offline that is edited again;
  * changing other items is online only. Like Grocy's dialog the form closes once saved, also for
- * a created item.
+ * a created item. Unlike Grocy it asks first when the product is open on the list already
+ * ([duplicate]).
  */
 internal class ShoppingListItemViewModel(
     id: Int?,
@@ -222,6 +235,13 @@ internal class ShoppingListItemViewModel(
 
     /** What Grocy's "External barcode lookup" found, for the screen to show. */
     val externalLookupResults: Flow<ExternalLookupResult> = externalLookups.receiveAsFlow()
+
+    /** The question whether the amount goes onto the product's item or onto one of its own. */
+    var duplicate by mutableStateOf<DuplicateListItem?>(null)
+        private set
+
+    // The answer for the save it starts, null before the question
+    private var addsToDuplicate: Boolean? = null
 
     override val userfieldEntity = MasterDataRepository.SHOPPING_LIST
 
@@ -315,6 +335,38 @@ internal class ShoppingListItemViewModel(
         shoppingLists.refresh()
     }
 
+    /** Saves the item: its amount added to the product's item ([adds]) or as one of its own. */
+    fun answerDuplicate(adds: Boolean) {
+        duplicate = null
+        addsToDuplicate = adds
+        if (!save()) addsToDuplicate = null
+    }
+
+    fun dismissDuplicate() {
+        duplicate = null
+    }
+
+    override suspend fun asksBeforeSaving(form: ShoppingListItemFormState): Boolean {
+        if (!isNew || addsToDuplicate != null) return false
+        val productId = form.productId ?: return false
+        val open = shoppingLists.items.first().filter {
+            it.productId == productId && it.listId == form.inputs.listId && !it.done
+        }
+        val first = open.firstOrNull() ?: return false
+        val units = form.inputs.units
+        duplicate = DuplicateListItem(
+            productName = form.products.firstOrNull { it.id == productId }?.name.orEmpty(),
+            amount = itemAmountText(
+                first.copy(amount = open.sumOf { it.amount }),
+                units,
+                form.inputs.decimals,
+                decimalSeparator,
+            ),
+            unit = units.firstOrNull { it.unit.id == first.quId },
+        )
+        return true
+    }
+
     override fun validate(form: ShoppingListItemFormState): Map<ObjectField, FieldError> =
         form.values().validate(form.inputs.decimals)
 
@@ -323,10 +375,20 @@ internal class ShoppingListItemViewModel(
         form: ShoppingListItemFormState,
         userfields: Map<String, String?>,
     ): Int {
-        form.productId?.let { form.unknownProduct.savePendingBarcode(it, repository) }
-        return shoppingLists.saveItem(
-            item = form.values().toItem(id, form.done, form.inputs.unit),
+        val adds = addsToDuplicate == true
+        // A save that failed asks again, the list may have changed
+        addsToDuplicate = null
+        val productId = form.productId
+        productId?.let { form.unknownProduct.savePendingBarcode(it, repository) }
+        val item = form.values().toItem(id, form.done, form.inputs.unit)
+        if (!adds || productId == null) return shoppingLists.saveItem(item, userfields)
+        return shoppingLists.addProduct(
+            productId = productId,
+            listId = item.listId,
+            amount = item.amount,
+            quId = item.quId,
+            note = item.note,
             userfields = userfields,
-        )
+        ) ?: id
     }
 }

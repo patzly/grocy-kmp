@@ -175,8 +175,8 @@ and permanent denial correctly on Android and on the web.
   calculate the new server state locally.
 - Exception: marks and executions the server needs no calculation of ours for must work offline:
   checking off shopping list items and editing their notes, putting items on a shopping list
-  (shown as the user entered them until the replay, where Grocy adds the amount to an item of
-  the product like then), completing and undoing tasks,
+  (shown as the user entered them until the replay, where the amount is added to an open
+  item of the product like then), completing and undoing tasks,
   marking meal plan entries done, tracking, skipping and undoing chores, tracking and undoing
   batteries. Persist the local state and queue the actions, then run them against the server as
   soon as the device is online again. A queued chore execution or battery charge is sent with

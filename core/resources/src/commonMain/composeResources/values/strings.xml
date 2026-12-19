@@ -1199,6 +1199,10 @@
   <string name="shopping_list_delete">Delete shopping list</string>
   <string name="shopping_list_delete_item">Delete this item</string>
   <string name="shopping_list_delete_question">Are you sure you want to delete shopping list \"%1$s\"?</string>
+  <string name="shopping_list_duplicate_add">Add amount</string>
+  <string name="shopping_list_duplicate_message">%1$s is already on this shopping list (%2$s). Add the amount to it or add a separate item?</string>
+  <string name="shopping_list_duplicate_separate">Add separately</string>
+  <string name="shopping_list_duplicate_title">Already on the list</string>
   <string name="shopping_list_edit">Edit shopping list</string>
   <string name="shopping_list_form_title">Shopping list</string>
   <string name="shopping_list_edit_item">Edit this item</string>

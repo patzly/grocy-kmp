@@ -69,6 +69,14 @@ internal fun ShoppingListItemScreen(
             }
         }
     }
+    viewModel.duplicate?.let { duplicate ->
+        DuplicateListItemDialog(
+            duplicate = duplicate,
+            onAddAmount = { viewModel.answerDuplicate(adds = true) },
+            onAddSeparately = { viewModel.answerDuplicate(adds = false) },
+            onDismissRequest = viewModel::dismissDuplicate,
+        )
+    }
     ObjectFormScreen(
         title = if (viewModel.isNew) {
             stringResource(Res.string.shopping_list_item_form_title_new)
