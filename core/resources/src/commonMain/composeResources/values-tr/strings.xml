@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Alışveriş listesini sil</string>
   <string name="shopping_list_delete_item">Bu öğeyi sil</string>
   <string name="shopping_list_delete_question">„%1$s” alışveriş listesi silinsin mi?</string>
+  <string name="shopping_list_duplicate_add">Miktarı ekle</string>
+  <string name="shopping_list_duplicate_message">%1$s zaten bu alışveriş listesinde (%2$s). Miktar üzerine eklensin mi, yoksa ayrı bir öğe mi oluşturulsun\?</string>
+  <string name="shopping_list_duplicate_separate">Ayrı ekle</string>
+  <string name="shopping_list_duplicate_title">Zaten listede</string>
   <string name="shopping_list_edit">Alışveriş listesini düzenle</string>
   <string name="shopping_list_form_title">Alışveriş listesi</string>
   <string name="shopping_list_edit_item">Bu maddeyi düzenle</string>
