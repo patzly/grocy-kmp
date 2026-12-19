@@ -1740,6 +1740,9 @@
   <string name="behavior_barcode_amount_hint">ביצירת מוצר במהלך רכישה, הכמות שהוזנה משמשת ליצירת הברקוד</string>
   <string name="behavior_brand_in_name">מותג בשם המוצר</string>
   <string name="behavior_brand_in_name_hint">מוסיף את המותג לפני שם מוצר שמולא ממסד נתונים, למשל „Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">קיצורי דרך של סמל האפליקציה</string>
+  <string name="behavior_shortcuts_hint">לחיצה ארוכה על סמל האפליקציה פותחת ישירות אחד מהדפים האלה. רוב מסכי הבית מציגים רק את ארבעת או חמשת הראשונים מבין המופעלים, לפי הסדר הזה.</string>
+  <string name="behavior_shortcuts_selected">נבחרו %1$d מתוך %2$d</string>
   <string name="product_facts_look_up">חיפוש ברקוד</string>
   <string name="product_facts_look_up_action">חיפוש</string>
   <string name="product_facts_look_up_hint">ממלא את הטופס ממאגרי המוצרים</string>
