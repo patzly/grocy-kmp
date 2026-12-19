@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Διαγραφή λίστας αγορών</string>
   <string name="shopping_list_delete_item">Διαγραφή είδους</string>
   <string name="shopping_list_delete_question">Διαγραφή της λίστας αγορών «%1$s»;</string>
+  <string name="shopping_list_duplicate_add">Προσθήκη ποσότητας</string>
+  <string name="shopping_list_duplicate_message">%1$s: υπάρχει ήδη σε αυτή τη λίστα αγορών (%2$s). Να προστεθεί η ποσότητα εκεί ή ως ξεχωριστή εγγραφή;</string>
+  <string name="shopping_list_duplicate_separate">Ξεχωριστή προσθήκη</string>
+  <string name="shopping_list_duplicate_title">Υπάρχει ήδη στη λίστα</string>
   <string name="shopping_list_edit">Επεξεργασία λίστας αγορών</string>
   <string name="shopping_list_form_title">Λίστα αγορών</string>
   <string name="shopping_list_edit_item">Επεξεργασία είδους</string>
