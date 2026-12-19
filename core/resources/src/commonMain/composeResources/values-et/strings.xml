@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Leiab ka uuendatud iseallkirjastatud sertifikaadi</string>
   <string name="certificates_check_ok">Serveri sertifikaat on usaldatud</string>
   <string name="certificates_check_failed">Serverit ei õnnestunud kontrollida</string>
-  <string name="certificates_login_description">Kliendisertifikaat ja iseallkirjastatud serverid</string>
   <string name="certificates_trust_title">Kas usaldada seda sertifikaati?</string>
   <string name="certificates_trust_message">%1$s kasutab sertifikaati, mida see seade ei usalda. Jätka ainult siis, kui sõrmejälg on sinu serveri oma.</string>
   <string name="certificates_trust_subject">Väljastatud: %1$s</string>
