@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">これはGrocyのログインコードではありません。APIキーのQRコードをスキャンしてください。</string>
   <string name="login_error_calendar_code">これはカレンダーリンクのコードです。代わりにAPIキーのQRコードをスキャンしてください。</string>
   <string name="login_error_ha_token_rejected">Home Assistantが長期アクセストークンを拒否しました。</string>
+  <string name="login_error_ha_forbidden">このHome Assistantユーザーにはこのアドオンを開く権限がありません。アドオンのスラッグを確認するか、管理者にアクセス権を依頼してください。</string>
   <string name="login_error_addon_not_found">Home AssistantでGrocyアドオンが見つかりませんでした。アドオンのスラッグを確認してください。</string>
   <string name="login_error_not_home_assistant">このアドレスはHome Assistantサーバーのものではありません。</string>
   <string name="login_error_redirected_to">サーバーは %1$s にリダイレクトしています。代わりにこのアドレスを入力してください。</string>
   <string name="login_error_redirected">サーバーは別のアドレスにリダイレクトしています。ブラウザーで Grocy が開くアドレスを入力してください。</string>
+  <string name="grocy_unsupported">サポートされていないGrocyのバージョン</string>
   <string name="login_error_unsupported_version">このサーバーでは Grocy %1$s が動作しています。アプリには Grocy %2$s 以降が必要です。Grocy を更新してください。</string>
 
   <!-- Scanner -->
@@ -1201,6 +1203,7 @@
   <string name="pending_discarded_title">未送信</string>
   <string name="pending_discarded_by">%1$s が %2$s に記録しました。%3$s のあなたの実行は送信されませんでした</string>
   <string name="pending_discarded">%1$s に再び記録されました。%2$s のあなたの実行は送信されませんでした</string>
+  <string name="pending_refused">サーバーが拒否したため、%1$s のあなたの実行は記録されませんでした</string>
   <string name="pending_dismiss">非表示</string>
   <string name="pending_dismiss_all">すべて非表示</string>
   <plurals name="pending_waiting">
@@ -1213,6 +1216,10 @@
   <string name="pending_discarded_message">%1$s はその間に他の人が記録したため、あなたの実行は送信されませんでした</string>
   <plurals name="pending_discarded_messages">
     <item quantity="other">%1$d 件の実行が送信されませんでした。その間に他の人が記録しました</item>
+  </plurals>
+  <string name="pending_refused_message">サーバーが %1$s を拒否したため、記録されませんでした</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="other">%1$d 件の実行が送信されませんでした</item>
   </plurals>
   <string name="pending_show">表示</string>
   <string name="recipes_title">レシピ</string>
@@ -1740,6 +1747,10 @@
   <string name="settings_server_feature_chore_assignments">家事の割り当て</string>
   <string name="settings_server_feature_label_printer">ラベルプリンター</string>
   <string name="settings_certificates">証明書</string>
+  <string name="settings_post_quantum">耐量子暗号</string>
+  <string name="settings_post_quantum_hint">サーバーが対応している場合、将来の量子コンピューターから接続を保護します。サーバーに接続できなくなった場合はオフにしてください。</string>
+  <string name="settings_post_quantum_default">常にオン。このデバイスはすでに自動で使用しています</string>
+  <string name="settings_post_quantum_unsupported">このデバイスのAndroidバージョンではサポートされていません</string>
   <string name="certificates_client">クライアント証明書</string>
   <string name="certificates_client_none">サーバーが要求する場合のみ必要です</string>
   <string name="certificates_client_remove">この証明書の使用をやめる</string>
@@ -1753,6 +1764,7 @@
   <string name="certificates_check_description">更新された自己署名証明書も検出します</string>
   <string name="certificates_check_ok">サーバーの証明書は信頼されています</string>
   <string name="certificates_check_failed">サーバーを確認できませんでした</string>
+  <string name="certificates_login_description">クライアント証明書、自己署名サーバー、暗号化</string>
   <string name="certificates_trust_title">この証明書を信頼しますか？</string>
   <string name="certificates_trust_message">%1$s はこのデバイスが信頼していない証明書を使用しています。フィンガープリントがご自身のサーバーのものである場合のみ続行してください。</string>
   <string name="certificates_trust_subject">発行先: %1$s</string>
