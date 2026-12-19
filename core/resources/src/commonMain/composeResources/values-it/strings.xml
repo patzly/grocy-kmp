@@ -1740,6 +1740,9 @@
   <string name="behavior_barcode_amount_hint">Quando si crea un prodotto durante un acquisto, la quantità inserita viene usata per generare il codice a barre</string>
   <string name="behavior_brand_in_name">Marca nel nome del prodotto</string>
   <string name="behavior_brand_in_name_hint">Mette la marca davanti al nome di un prodotto compilato da un database, ad es. «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Scorciatoie dell’icona dell’app</string>
+  <string name="behavior_shortcuts_hint">Tieni premuta l’icona dell’app per aprire direttamente una di queste pagine. La maggior parte dei launcher mostra solo le prime quattro o cinque tra quelle attivate, in questo ordine.</string>
+  <string name="behavior_shortcuts_selected">%1$d di %2$d selezionate</string>
   <string name="product_facts_look_up">Cerca codice a barre</string>
   <string name="product_facts_look_up_action">Cerca</string>
   <string name="product_facts_look_up_hint">Compila il modulo dai database di prodotti</string>
