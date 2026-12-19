@@ -15,6 +15,7 @@ import com.patrickzedler.grocy.feature.recipes.api.RecipesRoute
 import com.patrickzedler.grocy.feature.settings.api.BackupSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.NotificationSettingsRoute
 import com.patrickzedler.grocy.feature.settings.api.SettingsRoute
+import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListItemRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingModeRoute
 import com.patrickzedler.grocy.feature.start.api.StartRoute
@@ -43,8 +44,9 @@ internal object DeepLinks {
     val pages: List<String> = listOf(
         "start", "stockOverview", "purchase", "consume", "transfer", "inventory",
         "stockEntries", "stockJournal", "locationContentSheet", "spendings", "shoppingList",
-        "shoppingMode", "recipes", "recipe", "mealPlan", "chores", "choreTracking", "tasks",
-        "task", "batteries", "batteryTracking", "equipment", "calendar", "settings",
+        "shoppingListItem", "shoppingMode", "recipes", "recipe", "mealPlan", "chores",
+        "choreTracking", "tasks", "task", "batteries", "batteryTracking", "equipment",
+        "calendar", "settings",
     )
 
     /**
@@ -90,6 +92,11 @@ internal object DeepLinks {
             is StockJournalRoute -> withId("stockJournal", PRODUCT, route.productId)
             is LocationContentSheetRoute -> "locationContentSheet"
             is StockSpendingsRoute -> "spendings"
+            // Only adding an item, a link to an item another device may not have opens nothing
+            is ShoppingListItemRoute -> {
+                if (route.id != null) return null
+                withId("shoppingListItem", LIST, route.listId)
+            }
             is ShoppingModeRoute -> "shoppingMode"
             is RecipesRoute -> "recipes"
             is MealPlanRoute -> "mealPlan"
@@ -122,6 +129,7 @@ internal object DeepLinks {
         "locationcontentsheet" -> LocationContentSheetRoute
         "spendings" -> StockSpendingsRoute
         "shoppinglist" -> ShoppingListRoute(id(LIST))
+        "shoppinglistitem" -> ShoppingListItemRoute(listId = id(LIST))
         "shoppingmode" -> ShoppingModeRoute()
         "recipes" -> RecipesRoute()
         "recipe" -> id(ID)?.let(::RecipeRoute)

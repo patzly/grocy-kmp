@@ -5,12 +5,13 @@ browser or another app (`DeepLinks`, apps:shared). Links only open a page: whate
 user still confirms, so a link from anywhere cannot change data. Only while logged in; a link
 before the login is ignored.
 
-- Pages (case does not matter): `start`, `stockOverview`, `purchase`, `consume`,
-  `transfer`, `inventory` (each `?product=<id>`), `stockEntries`, `stockJournal` (each
-  `?product=<id>`), `locationContentSheet`, `spendings`, `shoppingList` (`?list=<id>`),
-  `shoppingMode`, `recipes`, `recipe?id=<id>`, `mealPlan`, `chores`, `choreTracking`
-  (`?chore=<id>`), `tasks`, `task` (`?id=<id>`, without one a new task), `batteries`,
-  `batteryTracking` (`?battery=<id>`), `equipment` (`?id=<id>`), `calendar`, `settings`.
+- Pages (case does not matter): `start`, `stockOverview`, `purchase`, `consume`, `transfer`,
+  `inventory` (each `?product=<id>`), `stockEntries`, `stockJournal` (each `?product=<id>`),
+  `locationContentSheet`, `spendings`, `shoppingList` (`?list=<id>`), `shoppingListItem`
+  (`?list=<id>`, a new item), `shoppingMode`, `recipes`, `recipe?id=<id>`, `mealPlan`, `chores`,
+  `choreTracking` (`?chore=<id>`), `tasks`, `task` (`?id=<id>`, without one a new task),
+  `batteries`, `batteryTracking` (`?battery=<id>`), `equipment` (`?id=<id>`), `calendar`,
+  `settings`.
   Examples: `grocy://consume?product=12` on a tag at the pantry,
   `grocy://choreTracking?chore=3` at the washing machine.
 - A parameter that is no positive id spoils the link (nothing opens), parameters a page does
@@ -59,11 +60,14 @@ Several windows of the app side by side, like Grocy's pages in several browser t
 
 ## Launcher shortcuts (Android)
 
-A long press on the app icon offers `LauncherShortcut`s, most used first: shopping list,
-purchase, consume, create task, chore tracking. Each is one of the links above, so it opens like
-one and books nothing by itself. They are dynamic shortcuts (`AndroidLauncherShortcuts`,
-`ShortcutManagerCompat`), set from the login and the server's feature flags
-(`launcherShortcutsOf`): none while logged out, none of a feature the server turned off; the
-launcher shows as many as it has room for. A shortcut pinned to the home screen is greyed out
-while it would open nothing. Labels are the app's strings, icons adaptive (Material Symbols
-Rounded in the app's green, a circle on Android 7.1).
+A long press on the app icon offers the `LauncherShortcut`s (core:model) chosen in the Behavior
+settings ("App icon shortcuts", `BehaviorSettings.launcherShortcuts`, from Android 7.1 on), in the
+order of the enum: by default shopping list, purchase, consume, create task and chore tracking;
+every other page of Grocy with a use from outside the app can be turned on. Each is one of the
+links above, so it opens like one and books nothing by itself. They are dynamic shortcuts
+(`AndroidLauncherShortcuts`, `ShortcutManagerCompat`), set from the login, the server's feature
+flags and the choice (`launcherShortcutsOf`): none while logged out, none of a feature the server
+turned off, which the settings do not list either; the launcher shows as many as it has room for,
+usually four or five. A shortcut pinned to the home screen keeps working when it is turned off in
+the settings and is greyed out only while it would open nothing. Labels are the app's strings,
+icons adaptive (Material Symbols Rounded in the app's green, a circle on Android 7.1).

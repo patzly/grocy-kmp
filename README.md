@@ -84,7 +84,7 @@ Grocy's web frontend works in any browser and covers everything. Grocy KMP shows
 * Printing of shopping lists, recipes, the meal plan and manuals, with Grocy's print options
 * Daily notifications about what is due
 * Home screen widgets for the shopping list, tasks and calendar
-* Launcher shortcuts to the shopping list, purchase, consume, a new task and tracking a chore (Android)
+* Launcher shortcuts to the pages you choose, e.g. the shopping list, purchase, consume or the meal plan (Android)
 * Offline check offs and executions of shopping list items, tasks, chores, batteries and meal plan entries and offline additions to the shopping list, sent automatically when back online
 * Wear OS app with the shopping list, chores, tasks, due products, meal plan with recipes and batteries, with widgets and watch face complications
 * Web app that works like the Android app

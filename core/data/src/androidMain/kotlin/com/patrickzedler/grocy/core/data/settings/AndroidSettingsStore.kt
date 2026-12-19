@@ -148,6 +148,7 @@ class AndroidSettingsStore(
                 dateInputOrder = it[BEHAVIOR_DATE_ORDER],
                 barcodeUsesAmount = it[BEHAVIOR_BARCODE_AMOUNT],
                 brandInProductName = it[BEHAVIOR_BRAND_IN_NAME],
+                launcherShortcuts = it[BEHAVIOR_LAUNCHER_SHORTCUTS],
             )
         }
         .distinctUntilChanged()
@@ -160,6 +161,8 @@ class AndroidSettingsStore(
             it[BEHAVIOR_DATE_ORDER] = settings.dateInputOrder.name
             it[BEHAVIOR_BARCODE_AMOUNT] = settings.barcodeUsesAmount
             it[BEHAVIOR_BRAND_IN_NAME] = settings.brandInProductName
+            it[BEHAVIOR_LAUNCHER_SHORTCUTS] =
+                BehaviorSettings.storedShortcuts(settings.launcherShortcuts)
         }
     }
 
@@ -395,6 +398,7 @@ class AndroidSettingsStore(
         val BEHAVIOR_DATE_ORDER = stringPreferencesKey("behavior_date_order")
         val BEHAVIOR_BARCODE_AMOUNT = booleanPreferencesKey("behavior_barcode_amount")
         val BEHAVIOR_BRAND_IN_NAME = booleanPreferencesKey("behavior_brand_in_name")
+        val BEHAVIOR_LAUNCHER_SHORTCUTS = stringPreferencesKey("behavior_launcher_shortcuts")
         val SHOPPING_MODE_AUTO_SYNC = booleanPreferencesKey("shopping_mode_auto_sync")
         val SHOPPING_MODE_SYNC_INTERVAL = intPreferencesKey("shopping_mode_sync_interval")
         val SHOPPING_MODE_KEEP_SCREEN_ON = booleanPreferencesKey("shopping_mode_keep_screen_on")

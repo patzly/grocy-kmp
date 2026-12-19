@@ -93,8 +93,11 @@ interface PlatformDependencies {
      * Keeps the launcher icon's shortcuts to the latest of [shortcuts] while the app runs in
      * [scope]; only Android has them.
      */
-    fun startLauncherShortcuts(shortcuts: Flow<List<LauncherShortcut>>, scope: CoroutineScope) =
-        Unit
+    fun startLauncherShortcuts(shortcuts: Flow<LauncherShortcuts>, scope: CoroutineScope) = Unit
+
+    /** Whether the launcher icon can have shortcuts, so the settings offer them. */
+    val hasLauncherShortcuts: Boolean
+        get() = false
 
     /** Starts the app anew: a new process on Android, a reload of the page on the web. */
     fun restartApp()

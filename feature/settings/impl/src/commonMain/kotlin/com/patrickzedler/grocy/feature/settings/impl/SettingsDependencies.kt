@@ -40,6 +40,9 @@ interface SettingsDependencies {
     /** Product databases, date input and barcodes of new products, read at app start. */
     val behaviorSettings: BehaviorSettingsRepository
 
+    /** Whether the app icon can offer shortcuts, only on Android. */
+    val hasLauncherShortcuts: Boolean
+
     /** The scanner's engine and the ones this app ships. */
     val scannerRepository: ScannerRepository
 

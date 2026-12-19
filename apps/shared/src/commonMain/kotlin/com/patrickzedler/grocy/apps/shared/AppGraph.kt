@@ -574,6 +574,8 @@ class AppGraph(
             get() = this@AppGraph.masterDataRepository
         override val behaviorSettings: BehaviorSettingsRepository
             get() = behaviorSettingsRepository
+        override val hasLauncherShortcuts: Boolean
+            get() = platform.hasLauncherShortcuts
 
         override val shoppingModeSettings: ShoppingModeSettingsRepository
             get() = shoppingModeSettingsRepository
@@ -790,7 +792,14 @@ class AppGraph(
         val shortcuts = combine(
             platform.credentialStore.connection,
             masterDataRepository.serverConfig,
-        ) { connection, config -> launcherShortcutsOf(isLoggedIn = connection != null, config) }
+            behaviorSettingsRepository.settings.filterNotNull(),
+        ) { connection, config, behavior ->
+            launcherShortcutsOf(
+                isLoggedIn = connection != null,
+                config = config,
+                chosen = behavior.launcherShortcuts,
+            )
+        }
         platform.startLauncherShortcuts(shortcuts.distinctUntilChanged(), appScope)
         // Orbot starts Tor by itself if the user allows it there, else requests fail until then
         appScope.launch {

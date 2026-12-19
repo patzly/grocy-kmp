@@ -7,27 +7,28 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import com.patrickzedler.grocy.core.model.LauncherShortcut
+import com.patrickzedler.grocy.core.ui.label
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
 /**
- * The launcher icon's shortcuts as dynamic shortcuts: they follow the login and the server's
- * features, which a fixed list in the manifest could not.
+ * The launcher icon's shortcuts as dynamic shortcuts: they follow the login, the server's
+ * features and the user's choice, which a fixed list in the manifest could not.
  */
 internal object AndroidLauncherShortcuts {
 
-    fun start(context: Context, shortcuts: Flow<List<LauncherShortcut>>, scope: CoroutineScope) {
+    fun start(context: Context, shortcuts: Flow<LauncherShortcuts>, scope: CoroutineScope) {
         scope.launch {
             shortcuts.collect { apply(context, it) }
         }
     }
 
-    private suspend fun apply(context: Context, shortcuts: List<LauncherShortcut>) {
+    private suspend fun apply(context: Context, shortcuts: LauncherShortcuts) {
         val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
-        val shown = shortcuts.take(max)
-        val infos = shown.mapIndexed { rank, shortcut ->
+        val infos = shortcuts.available.mapIndexed { rank, shortcut ->
             val label = getString(shortcut.label)
             ShortcutInfoCompat.Builder(context, shortcut.id)
                 .setShortLabel(label)
@@ -41,9 +42,11 @@ internal object AndroidLauncherShortcuts {
                 .setRank(rank)
                 .build()
         }
-        ShortcutManagerCompat.setDynamicShortcuts(context, infos)
-        // Pinned to the home screen they stay, greyed out while they would open nothing
-        val gone = LauncherShortcut.entries - shown.toSet()
+        val shown = shortcuts.shown.take(max).map { it.id }.toSet()
+        ShortcutManagerCompat.setDynamicShortcuts(context, infos.filter { it.id in shown })
+        // Pinned to the home screen they stay, greyed out only while they would open nothing:
+        // one the user turned off in the settings still works there
+        val gone = LauncherShortcut.entries - shortcuts.available.toSet()
         ShortcutManagerCompat.disableShortcuts(context, gone.map { it.id }, null)
         ShortcutManagerCompat.enableShortcuts(context, infos)
     }
@@ -59,5 +62,23 @@ internal object AndroidLauncherShortcuts {
             LauncherShortcut.CONSUME -> R.drawable.shortcut_consume
             LauncherShortcut.NEW_TASK -> R.drawable.shortcut_new_task
             LauncherShortcut.CHORE_TRACKING -> R.drawable.shortcut_chore_tracking
+            LauncherShortcut.SHOPPING_LIST_ITEM -> R.drawable.shortcut_shopping_list_item
+            LauncherShortcut.SHOPPING_MODE -> R.drawable.shortcut_shopping_mode
+            LauncherShortcut.STOCK_OVERVIEW -> R.drawable.shortcut_stock_overview
+            LauncherShortcut.INVENTORY -> R.drawable.shortcut_inventory
+            LauncherShortcut.TRANSFER -> R.drawable.shortcut_transfer
+            LauncherShortcut.RECIPES -> R.drawable.shortcut_recipes
+            LauncherShortcut.MEAL_PLAN -> R.drawable.shortcut_meal_plan
+            LauncherShortcut.BATTERY_TRACKING -> R.drawable.shortcut_battery_tracking
+            LauncherShortcut.BATTERIES -> R.drawable.shortcut_batteries
+            LauncherShortcut.EQUIPMENT -> R.drawable.shortcut_equipment
+            LauncherShortcut.CALENDAR -> R.drawable.shortcut_calendar
+            LauncherShortcut.STOCK_ENTRIES -> R.drawable.shortcut_stock_entries
+            LauncherShortcut.STOCK_JOURNAL -> R.drawable.shortcut_stock_journal
+            LauncherShortcut.LOCATION_CONTENT_SHEET -> R.drawable.shortcut_location_content_sheet
+            LauncherShortcut.SPENDINGS -> R.drawable.shortcut_spendings
+            // The icons of their areas
+            LauncherShortcut.CHORES -> R.drawable.shortcut_chore_tracking
+            LauncherShortcut.TASKS -> R.drawable.shortcut_new_task
         }
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7.1 has no adaptive icons: the symbol on a circle like launchers show shortcuts -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+  <path
+      android:fillColor="@color/shortcut_background"
+      android:pathData="M24,2a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
+  <group
+      android:scaleX="0.025"
+      android:scaleY="0.025"
+      android:translateX="12"
+      android:translateY="12">
+    <path
+        android:fillColor="@color/shortcut_foreground"
+        android:pathData="M320,560q-17,0,-28.5,-11.5T280,520q0,-17,11.5,-28.5T320,480q17,0,28.5,11.5T360,520q0,17,-11.5,28.5T320,560Zm160,0q-17,0,-28.5,-11.5T440,520q0,-17,11.5,-28.5T480,480q17,0,28.5,11.5T520,520q0,17,-11.5,28.5T480,560Zm160,0q-17,0,-28.5,-11.5T600,520q0,-17,11.5,-28.5T640,480q17,0,28.5,11.5T680,520q0,17,-11.5,28.5T640,560ZM200,880q-33,0,-56.5,-23.5T120,800v-560q0,-33,23.5,-56.5T200,160h40v-40q0,-17,11.5,-28.5T280,80q17,0,28.5,11.5T320,120v40h320v-40q0,-17,11.5,-28.5T680,80q17,0,28.5,11.5T720,120v40h40q33,0,56.5,23.5T840,240v560q0,33,-23.5,56.5T760,880H200Zm0,-80h560v-400H200v400Zm0,-480h560v-80H200v80Zm0,0v-80,80Z" />
+  </group>
+</vector>

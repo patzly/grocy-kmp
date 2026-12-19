@@ -47,6 +47,31 @@ class BehaviorSettingsTest {
     }
 
     @Test
+    fun everyShortcutCanBeTurnedOff() {
+        val stored = BehaviorSettings.storedShortcuts(emptySet())
+
+        val settings = BehaviorSettings.of(null, null, null, null, launcherShortcuts = stored)
+
+        assertEquals(emptySet(), settings.launcherShortcuts)
+    }
+
+    @Test
+    fun storedShortcutsStayReadable() {
+        val settings = BehaviorSettings.of(
+            null,
+            null,
+            null,
+            null,
+            launcherShortcuts = "MEAL_PLAN,SHOPPING_LIST_ITEM,TELEPORT",
+        )
+
+        assertEquals(
+            setOf(LauncherShortcut.MEAL_PLAN, LauncherShortcut.SHOPPING_LIST_ITEM),
+            settings.launcherShortcuts,
+        )
+    }
+
+    @Test
     fun theStoredFormatStaysReadable() {
         val settings = BehaviorSettings.of("PET_FOOD,PRODUCTS", null, "DAY_FIRST", null)
 

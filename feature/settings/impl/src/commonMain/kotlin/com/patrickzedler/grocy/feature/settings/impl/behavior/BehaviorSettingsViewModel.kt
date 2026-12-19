@@ -5,17 +5,36 @@ import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.DateInputOrder
+import com.patrickzedler.grocy.core.model.LauncherShortcut
 import com.patrickzedler.grocy.core.model.ProductFactsSource
+import com.patrickzedler.grocy.core.model.server.ServerConfig
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** The behavior settings, kept on the device; every change is saved at once. */
 internal class BehaviorSettingsViewModel(
     private val repository: BehaviorSettingsRepository,
+    serverConfig: StateFlow<ServerConfig?>,
+    private val hasLauncherShortcuts: Boolean,
 ) : ViewModel() {
 
     /** Read at app start, so the page shows the stored values in its first frame. */
     val settings: StateFlow<BehaviorSettings?> = repository.settings
+
+    /** The app icon's shortcuts to choose from, none where the platform has none. */
+    val shortcuts: StateFlow<List<LauncherShortcut>> = serverConfig
+        .map(::shortcutsOf)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, shortcutsOf(serverConfig.value))
+
+    private fun shortcutsOf(config: ServerConfig?): List<LauncherShortcut> =
+        if (hasLauncherShortcuts && config != null) {
+            LauncherShortcut.entries.filter { it.isAvailable(config) }
+        } else {
+            emptyList()
+        }
 
     fun setSource(source: ProductFactsSource, enabled: Boolean) = update {
         val sources = it.productFactsSources
@@ -29,6 +48,11 @@ internal class BehaviorSettingsViewModel(
     fun setBarcodeUsesAmount(enabled: Boolean) = update { it.copy(barcodeUsesAmount = enabled) }
 
     fun setBrandInProductName(enabled: Boolean) = update { it.copy(brandInProductName = enabled) }
+
+    fun setShortcut(shortcut: LauncherShortcut, enabled: Boolean) = update {
+        val shortcuts = it.launcherShortcuts
+        it.copy(launcherShortcuts = if (enabled) shortcuts + shortcut else shortcuts - shortcut)
+    }
 
     private fun update(transform: (BehaviorSettings) -> BehaviorSettings) {
         viewModelScope.launch { repository.update(transform) }

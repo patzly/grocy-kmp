@@ -120,11 +120,15 @@ class AndroidPlatformDependencies(
     }
 
     override fun startLauncherShortcuts(
-        shortcuts: Flow<List<LauncherShortcut>>,
+        shortcuts: Flow<LauncherShortcuts>,
         scope: CoroutineScope,
     ) {
         AndroidLauncherShortcuts.start(appContext, shortcuts, scope)
     }
+
+    // Android 7.0 has none
+    override val hasLauncherShortcuts: Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1
 
     override fun restartApp() {
         val launchIntent = appContext.packageManager

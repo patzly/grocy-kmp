@@ -31,6 +31,7 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.DateInputOrder
+import com.patrickzedler.grocy.core.model.LauncherShortcut
 import com.patrickzedler.grocy.core.model.ProductFactsSource
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.model.text.typedDatePattern
@@ -46,11 +47,14 @@ import com.patrickzedler.grocy.core.resources.behavior_date_order_automatic
 import com.patrickzedler.grocy.core.resources.behavior_input
 import com.patrickzedler.grocy.core.resources.behavior_product_databases
 import com.patrickzedler.grocy.core.resources.behavior_product_databases_hint
+import com.patrickzedler.grocy.core.resources.behavior_shortcuts
+import com.patrickzedler.grocy.core.resources.behavior_shortcuts_hint
 import com.patrickzedler.grocy.core.resources.behavior_source_beauty
 import com.patrickzedler.grocy.core.resources.behavior_source_food
 import com.patrickzedler.grocy.core.resources.behavior_source_pet_food
 import com.patrickzedler.grocy.core.resources.behavior_source_products
 import com.patrickzedler.grocy.core.resources.settings_behavior
+import com.patrickzedler.grocy.core.ui.label
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
@@ -59,7 +63,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The open product databases first, off until the user turns them on because barcodes then leave
- * the device; below them how dates and barcodes are entered.
+ * the device; below them how dates and barcodes are entered and what the app icon offers.
  */
 @Composable
 internal fun BehaviorSettingsScreen(
@@ -71,6 +75,7 @@ internal fun BehaviorSettingsScreen(
     pane: ScreenPane? = null,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val shortcuts by viewModel.shortcuts.collectAsStateWithLifecycle()
 
     SettingsScaffold(
         title = stringResource(Res.string.settings_behavior),
@@ -90,6 +95,13 @@ internal fun BehaviorSettingsScreen(
                 onBarcodeUsesAmountChange = viewModel::setBarcodeUsesAmount,
                 onBrandInNameChange = viewModel::setBrandInProductName,
             )
+            if (shortcuts.isNotEmpty()) {
+                shortcutSettings(
+                    shortcuts = shortcuts,
+                    chosen = current.launcherShortcuts,
+                    onChange = viewModel::setShortcut,
+                )
+            }
         }
     }
 }
@@ -154,6 +166,33 @@ private fun LazyListScope.behaviorSettings(
     if (settings.dateKeyboard) {
         segmentedGroup(key = "dateOrder", title = Res.string.behavior_date_order) {
             DateOrderChoices(settings.dateInputOrder, onDateOrderChange)
+        }
+    }
+}
+
+/** In the order of the launcher, which the note above them refers to. */
+private fun LazyListScope.shortcutSettings(
+    shortcuts: List<LauncherShortcut>,
+    chosen: Set<LauncherShortcut>,
+    onChange: (LauncherShortcut, Boolean) -> Unit,
+) {
+    segmentedGroup(key = "shortcuts", title = Res.string.behavior_shortcuts) {
+        val count = shortcuts.size + 1
+        SegmentedContainer(index = 0, count = count) {
+            Text(
+                text = stringResource(Res.string.behavior_shortcuts_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        shortcuts.forEachIndexed { index, shortcut ->
+            SegmentedSwitchItem(
+                headline = stringResource(shortcut.label),
+                checked = shortcut in chosen,
+                onCheckedChange = { onChange(shortcut, it) },
+                index = index + 1,
+                count = count,
+            )
         }
     }
 }
@@ -235,6 +274,11 @@ private fun BehaviorSettingsPreview() {
                 onDateOrderChange = {},
                 onBarcodeUsesAmountChange = {},
                 onBrandInNameChange = {},
+            )
+            shortcutSettings(
+                shortcuts = LauncherShortcut.entries,
+                chosen = LauncherShortcut.DEFAULT,
+                onChange = { _, _ -> },
             )
         }
     }

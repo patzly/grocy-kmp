@@ -8,6 +8,7 @@ import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.DateInputOrder
+import com.patrickzedler.grocy.core.model.LauncherShortcut
 import com.patrickzedler.grocy.core.model.ProductFactsSource
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.batteries.BatteriesJournalGrouping
@@ -231,6 +232,7 @@ class WebSettingsStoreTest {
             dateInputOrder = DateInputOrder.MONTH_FIRST,
             barcodeUsesAmount = false,
             brandInProductName = true,
+            launcherShortcuts = setOf(LauncherShortcut.RECIPES),
         )
 
         WebSettingsStore(storage).setBehaviorSettings(settings)

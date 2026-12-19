@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "battery_charging_full", 40dp of the adaptive icon's 108dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <group
+      android:scaleX="0.0416667"
+      android:scaleY="0.0416667"
+      android:translateX="34"
+      android:translateY="34">
+    <path
+        android:fillColor="@color/shortcut_foreground"
+        android:pathData="M660,760h-62q-12,0,-17.5,-10.5T582,729l100,-143q5,-6,11.5,-4t6.5,10v88h62q12,0,17.5,10.5T778,711L678,854q-5,6,-11.5,4t-6.5,-10v-88Zm-300,40Zm-40,80q-17,0,-28.5,-11.5T280,840v-640q0,-17,11.5,-28.5T320,160h80v-40q0,-17,11.5,-28.5T440,80h80q17,0,28.5,11.5T560,120v40h80q17,0,28.5,11.5T680,200v240q0,17,-11.5,28.5T640,480q-17,0,-28.5,-11.5T600,440v-200H360v560h101q17,0,28.5,11.5T501,840q0,17,-11.5,28.5T461,880H320Z" />
+  </group>
+</vector>

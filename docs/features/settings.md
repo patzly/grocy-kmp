@@ -15,12 +15,13 @@ Server, Network (the loading timeout everywhere, the proxy on Android only, see 
 `behavior_*`, `grocy.behavior*` on the web, read at app start by `BehaviorSettingsRepository`; first
 the product databases, each off by default, see `docs/features/product-facts.md`; then "Enter dates
 with keyboard", off by default, with the order of typed dates below it while on, and "Use amount for
-barcode generation", on by default as before the setting existed; navigation settings of the plan
-are not built), Scanner (`ScannerSettingsRoute`; the 2D and barcode format choices of the plan are
-not built: a single choice of `ScannerRepository.availableEngines`, saved at once. The Play app
-offers ZXing and ML Kit; locked, ML Kit stays visible and disabled with an item below it that
-explains the unlock app and opens it on Google Play, shown only where Google Play is installed like
-the key item in About. Returning to the page checks the installed apps again, so a bought key
+barcode generation", on by default as before the setting existed; on Android "App icon shortcuts",
+a switch per page the app icon can offer, see `docs/features/deep-links.md`; navigation settings of
+the plan are not built), Scanner (`ScannerSettingsRoute`; the 2D and barcode format choices of the
+plan are not built: a single choice of `ScannerRepository.availableEngines`, saved at once. The
+Play app offers ZXing and ML Kit; locked, ML Kit stays visible and disabled with an item below it
+that explains the unlock app and opens it on Google Play, shown only where Google Play is installed
+like the key item in About. Returning to the page checks the installed apps again, so a bought key
 enables ML Kit at once without selecting it. FOSS and web offer ZXing alone and mention nothing of
 the unlock app. Where the app can read text (`ScannerRepository.canReadText`, the Play app with ML
 Kit, once unlocked), a group "Due dates" follows with the switch "Scan due dates", on by default

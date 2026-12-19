@@ -252,7 +252,13 @@ fun EntryProviderScope<NavKey>.settingsEntries(
 
     entry<BehaviorSettingsRoute>(metadata = detailPaneMetadata(SettingsRoute)) {
         BehaviorSettingsScreen(
-            viewModel = viewModel { BehaviorSettingsViewModel(dependencies.behaviorSettings) },
+            viewModel = viewModel {
+                BehaviorSettingsViewModel(
+                    repository = dependencies.behaviorSettings,
+                    serverConfig = dependencies.serverRepository.serverConfig,
+                    hasLauncherShortcuts = dependencies.hasLauncherShortcuts,
+                )
+            },
             menuViewModel = settingsMenuViewModel(dependencies),
             menuActions = menuActions,
             onBackClick = navigator::goBack,
