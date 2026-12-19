@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Vindt ook een vernieuwd zelfondertekend certificaat</string>
   <string name="certificates_check_ok">Het certificaat van de server wordt vertrouwd</string>
   <string name="certificates_check_failed">De server kon niet worden gecontroleerd</string>
-  <string name="certificates_login_description">Clientcertificaat en zelfondertekende servers</string>
   <string name="certificates_trust_title">Dit certificaat vertrouwen?</string>
   <string name="certificates_trust_message">%1$s gebruikt een certificaat dat dit apparaat niet vertrouwt. Ga alleen door als de vingerafdruk die van jouw server is.</string>
   <string name="certificates_trust_subject">Uitgegeven aan: %1$s</string>
