@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Questo non è un codice di accesso di Grocy. Scansiona il codice QR di una chiave API.</string>
   <string name="login_error_calendar_code">Questo è il codice di un link del calendario. Scansiona invece il codice QR di una chiave API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant ha rifiutato il token di accesso.</string>
+  <string name="login_error_ha_forbidden">Il tuo utente di Home Assistant non può aprire questo add-on. Controlla lo slug dell’add-on o chiedi l’accesso a un amministratore.</string>
   <string name="login_error_addon_not_found">L’add-on Grocy non è stato trovato in Home Assistant. Controlla lo slug dell’add-on.</string>
   <string name="login_error_not_home_assistant">Questo indirizzo non appartiene a un server Home Assistant.</string>
   <string name="login_error_redirected_to">Il server reindirizza a %1$s. Inserisci invece questo indirizzo.</string>
   <string name="login_error_redirected">Il server reindirizza a un altro indirizzo. Inserisci l’indirizzo con cui Grocy si apre nel browser.</string>
+  <string name="grocy_unsupported">Versione di Grocy non supportata</string>
   <string name="login_error_unsupported_version">Questo server esegue Grocy %1$s. L’app richiede Grocy %2$s o successivo, aggiorna Grocy.</string>
 
   <!-- Scanner -->
@@ -1269,6 +1271,7 @@
   <string name="pending_discarded_title">Non inviato</string>
   <string name="pending_discarded_by">%1$s l’ha registrato il %2$s, la tua del %3$s non è stata inviata</string>
   <string name="pending_discarded">Registrato di nuovo il %1$s, la tua del %2$s non è stata inviata</string>
+  <string name="pending_refused">Il server l’ha rifiutata, la tua del %1$s non è stata registrata</string>
   <string name="pending_dismiss">Nascondi</string>
   <string name="pending_dismiss_all">Nascondi tutto</string>
   <plurals name="pending_waiting">
@@ -1287,6 +1290,12 @@
     <item quantity="one">%1$d esecuzione non è stata inviata, qualcun altro l’ha registrata nel frattempo</item>
     <item quantity="many">%1$d esecuzioni non sono state inviate, altri le hanno registrate nel frattempo</item>
     <item quantity="other">%1$d esecuzioni non sono state inviate, altri le hanno registrate nel frattempo</item>
+  </plurals>
+  <string name="pending_refused_message">Il server ha rifiutato %1$s, non è stato registrato</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d esecuzione non è stata inviata</item>
+    <item quantity="many">%1$d esecuzioni non sono state inviate</item>
+    <item quantity="other">%1$d esecuzioni non sono state inviate</item>
   </plurals>
   <string name="pending_show">Mostra</string>
   <string name="recipes_title">Ricette</string>
@@ -1874,6 +1883,10 @@
   <string name="settings_server_feature_chore_assignments">Assegnazione delle faccende</string>
   <string name="settings_server_feature_label_printer">Stampante di etichette</string>
   <string name="settings_certificates">Certificati</string>
+  <string name="settings_post_quantum">Crittografia post-quantistica</string>
+  <string name="settings_post_quantum_hint">Protegge le connessioni dai futuri computer quantistici se il server la supporta. Disattivala se un server non è più raggiungibile.</string>
+  <string name="settings_post_quantum_default">Sempre attiva, questo dispositivo la usa già da solo</string>
+  <string name="settings_post_quantum_unsupported">Non supportata dalla versione di Android di questo dispositivo</string>
   <string name="certificates_client">Certificato client</string>
   <string name="certificates_client_none">Necessario solo se il server lo richiede</string>
   <string name="certificates_client_remove">Non usare più questo certificato</string>
@@ -1887,6 +1900,7 @@
   <string name="certificates_check_description">Trova anche un certificato autofirmato rinnovato</string>
   <string name="certificates_check_ok">Il certificato del server è attendibile</string>
   <string name="certificates_check_failed">Impossibile controllare il server</string>
+  <string name="certificates_login_description">Certificato client, server autofirmati e crittografia</string>
   <string name="certificates_trust_title">Considerare attendibile questo certificato?</string>
   <string name="certificates_trust_message">%1$s usa un certificato che questo dispositivo non considera attendibile. Continua solo se l’impronta digitale è quella del tuo server.</string>
   <string name="certificates_trust_subject">Rilasciato a: %1$s</string>
