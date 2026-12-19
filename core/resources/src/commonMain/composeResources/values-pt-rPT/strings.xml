@@ -1740,6 +1740,9 @@
   <string name="behavior_barcode_amount_hint">Ao criar um produto durante uma compra, a quantidade introduzida é usada para gerar o código de barras</string>
   <string name="behavior_brand_in_name">Marca no nome do produto</string>
   <string name="behavior_brand_in_name_hint">Coloca a marca antes do nome de um produto preenchido a partir de uma base de dados, por exemplo «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Atalhos do ícone da aplicação</string>
+  <string name="behavior_shortcuts_hint">Mantenha o ícone da aplicação premido para abrir diretamente uma destas páginas. A maioria dos launchers mostra apenas os primeiros quatro ou cinco dos ativados, por esta ordem.</string>
+  <string name="behavior_shortcuts_selected">%1$d de %2$d selecionados</string>
   <string name="product_facts_look_up">Procurar código de barras</string>
   <string name="product_facts_look_up_action">Procurar</string>
   <string name="product_facts_look_up_hint">Preenche o formulário a partir das bases de dados de produtos</string>
