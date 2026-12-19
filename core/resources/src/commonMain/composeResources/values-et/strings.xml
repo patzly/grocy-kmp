@@ -1679,6 +1679,9 @@
   <string name="behavior_barcode_amount_hint">Kui toode luuakse ostu käigus, kasutatakse vöötkoodi loomisel sisestatud kogust</string>
   <string name="behavior_brand_in_name">Kaubamärk toote nimes</string>
   <string name="behavior_brand_in_name_hint">Lisab andmebaasist täidetud toote nime ette kaubamärgi, nt „Barilla Spaghetti“</string>
+  <string name="behavior_shortcuts">Rakenduse ikooni otseteed</string>
+  <string name="behavior_shortcuts_hint">Hoia rakenduse ikooni all, et avada mõni neist lehtedest otse. Enamik käivitajaid näitab sisselülitatutest ainult nelja või viit esimest, selles järjekorras.</string>
+  <string name="behavior_shortcuts_selected">Valitud %1$d/%2$d</string>
   <string name="product_facts_look_up">Otsi vöötkoodi</string>
   <string name="product_facts_look_up_action">Otsi</string>
   <string name="product_facts_look_up_hint">Täidab vormi tooteandmebaasidest</string>
