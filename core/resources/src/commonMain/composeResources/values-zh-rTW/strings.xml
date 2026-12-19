@@ -1141,6 +1141,10 @@
   <string name="shopping_list_delete">刪除購物清單</string>
   <string name="shopping_list_delete_item">刪除此項目</string>
   <string name="shopping_list_delete_question">要刪除購物清單「%1$s」嗎？</string>
+  <string name="shopping_list_duplicate_add">累加數量</string>
+  <string name="shopping_list_duplicate_message">%1$s已在此購物清單中（%2$s）。要累加數量，還是另外新增一項？</string>
+  <string name="shopping_list_duplicate_separate">另外新增</string>
+  <string name="shopping_list_duplicate_title">已在清單中</string>
   <string name="shopping_list_edit">編輯購物清單</string>
   <string name="shopping_list_form_title">購物清單</string>
   <string name="shopping_list_edit_item">編輯此項目</string>
