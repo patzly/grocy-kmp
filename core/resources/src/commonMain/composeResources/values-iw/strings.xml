@@ -1887,7 +1887,6 @@
   <string name="certificates_check_description">מאתר גם אישור מחודש בחתימה עצמית</string>
   <string name="certificates_check_ok">האישור של השרת מהימן</string>
   <string name="certificates_check_failed">לא ניתן היה לבדוק את השרת</string>
-  <string name="certificates_login_description">אישור לקוח ושרתים בחתימה עצמית</string>
   <string name="certificates_trust_title">לסמוך על אישור זה?</string>
   <string name="certificates_trust_message">%1$s משתמש באישור שמכשיר זה אינו סומך עליו. המשיכו רק אם טביעת האצבע היא של השרת שלכם.</string>
   <string name="certificates_trust_subject">הונפק עבור: %1$s</string>
