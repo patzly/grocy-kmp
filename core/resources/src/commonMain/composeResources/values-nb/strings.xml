@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Dette er ingen innloggingskode for Grocy. Skann QR-koden til en API-nøkkel.</string>
   <string name="login_error_calendar_code">Dette er koden til en kalenderlenke. Skann QR-koden til en API-nøkkel i stedet.</string>
   <string name="login_error_ha_token_rejected">Home Assistant avviste tilgangstokenet ditt.</string>
+  <string name="login_error_ha_forbidden">Home Assistant-brukeren din har ikke lov til å åpne dette tillegget. Sjekk tilleggets slug eller be en administrator om tilgang.</string>
   <string name="login_error_addon_not_found">Grocy-tillegget ble ikke funnet i Home Assistant. Sjekk tilleggets slug.</string>
   <string name="login_error_not_home_assistant">Denne adressen tilhører ingen Home Assistant-server.</string>
   <string name="login_error_redirected_to">Serveren videresender til %1$s. Skriv inn denne adressen i stedet.</string>
   <string name="login_error_redirected">Serveren videresender til en annen adresse. Skriv inn adressen Grocy åpnes på i nettleseren.</string>
+  <string name="grocy_unsupported">Grocy-versjonen støttes ikke</string>
   <string name="login_error_unsupported_version">Denne serveren kjører Grocy %1$s. Appen trenger Grocy %2$s eller nyere, oppdater Grocy.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Ikke sendt</string>
   <string name="pending_discarded_by">%1$s registrerte det %2$s, din fra %3$s ble ikke sendt</string>
   <string name="pending_discarded">Registrert igjen %1$s, din fra %2$s ble ikke sendt</string>
+  <string name="pending_refused">Serveren avviste den, din fra %1$s ble ikke registrert</string>
   <string name="pending_dismiss">Skjul</string>
   <string name="pending_dismiss_all">Skjul alle</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d utførelse ble ikke sendt, noen andre registrerte den i mellomtiden</item>
     <item quantity="other">%1$d utførelser ble ikke sendt, andre registrerte dem i mellomtiden</item>
+  </plurals>
+  <string name="pending_refused_message">Serveren avviste %1$s, det ble ikke registrert</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d utførelse ble ikke sendt</item>
+    <item quantity="other">%1$d utførelser ble ikke sendt</item>
   </plurals>
   <string name="pending_show">Vis</string>
   <string name="recipes_title">Oppskrifter</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Tildeling av gjøremål</string>
   <string name="settings_server_feature_label_printer">Etikettskriver</string>
   <string name="settings_certificates">Sertifikater</string>
+  <string name="settings_post_quantum">Postkvantekryptering</string>
+  <string name="settings_post_quantum_hint">Beskytter tilkoblinger mot fremtidige kvantedatamaskiner hvis serveren støtter det. Slå det av hvis en server ikke lenger kan nås.</string>
+  <string name="settings_post_quantum_default">Alltid på, denne enheten bruker det allerede av seg selv</string>
+  <string name="settings_post_quantum_unsupported">Støttes ikke av Android-versjonen på denne enheten</string>
   <string name="certificates_client">Klientsertifikat</string>
   <string name="certificates_client_none">Bare nødvendig hvis serveren din krever et</string>
   <string name="certificates_client_remove">Slutt å bruke dette sertifikatet</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Finner også et fornyet selvsignert sertifikat</string>
   <string name="certificates_check_ok">Serverens sertifikat er klarert</string>
   <string name="certificates_check_failed">Serveren kunne ikke sjekkes</string>
+  <string name="certificates_login_description">Klientsertifikat, selvsignerte servere og kryptering</string>
   <string name="certificates_trust_title">Stole på dette sertifikatet?</string>
   <string name="certificates_trust_message">%1$s bruker et sertifikat denne enheten ikke stoler på. Fortsett bare hvis fingeravtrykket er serveren din sitt.</string>
   <string name="certificates_trust_subject">Utstedt til: %1$s</string>
