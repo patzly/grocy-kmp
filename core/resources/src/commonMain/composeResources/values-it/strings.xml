@@ -1207,6 +1207,10 @@
   <string name="shopping_list_delete">Elimina lista della spesa</string>
   <string name="shopping_list_delete_item">Elimina questo articolo</string>
   <string name="shopping_list_delete_question">Vuoi davvero eliminare la lista della spesa «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Somma la quantità</string>
+  <string name="shopping_list_duplicate_message">%1$s è già in questa lista della spesa (%2$s). Vuoi sommare la quantità o aggiungere una voce separata\?</string>
+  <string name="shopping_list_duplicate_separate">Aggiungi a parte</string>
+  <string name="shopping_list_duplicate_title">Già nella lista</string>
   <string name="shopping_list_edit">Modifica la lista della spesa</string>
   <string name="shopping_list_form_title">Lista della spesa</string>
   <string name="shopping_list_edit_item">Modifica questo articolo</string>
