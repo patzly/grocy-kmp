@@ -1954,7 +1954,6 @@
   <string name="certificates_check_description">Також знаходить оновлений самопідписаний сертифікат</string>
   <string name="certificates_check_ok">Сертифікат сервера є довіреним</string>
   <string name="certificates_check_failed">Не вдалося перевірити сервер</string>
-  <string name="certificates_login_description">Клієнтський сертифікат і самопідписані сервери</string>
   <string name="certificates_trust_title">Довіряти цьому сертифікату?</string>
   <string name="certificates_trust_message">%1$s використовує сертифікат, якому цей пристрій не довіряє. Продовжуйте, лише якщо відбиток належить вашому серверу.</string>
   <string name="certificates_trust_subject">Кому видано: %1$s</string>
