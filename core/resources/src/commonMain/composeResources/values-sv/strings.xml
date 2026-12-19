@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Det här är ingen inloggningskod för Grocy. Skanna QR-koden för en API-nyckel.</string>
   <string name="login_error_calendar_code">Det här är koden för en kalenderlänk. Skanna QR-koden för en API-nyckel i stället.</string>
   <string name="login_error_ha_token_rejected">Home Assistant avvisade din åtkomsttoken.</string>
+  <string name="login_error_ha_forbidden">Din Home Assistant-användare får inte öppna det här tillägget. Kontrollera tilläggets slug eller be en administratör om åtkomst.</string>
   <string name="login_error_addon_not_found">Grocy-tillägget hittades inte i Home Assistant. Kontrollera tilläggets slug.</string>
   <string name="login_error_not_home_assistant">Den här adressen tillhör ingen Home Assistant-server.</string>
   <string name="login_error_redirected_to">Servern omdirigerar till %1$s. Ange den här adressen i stället.</string>
   <string name="login_error_redirected">Servern omdirigerar till en annan adress. Ange adressen där Grocy öppnas i webbläsaren.</string>
+  <string name="grocy_unsupported">Grocy-versionen stöds inte</string>
   <string name="login_error_unsupported_version">Den här servern kör Grocy %1$s. Appen behöver Grocy %2$s eller senare, uppdatera Grocy.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Inte skickat</string>
   <string name="pending_discarded_by">%1$s registrerade det %2$s, ditt från %3$s skickades inte</string>
   <string name="pending_discarded">Registrerat igen %1$s, ditt från %2$s skickades inte</string>
+  <string name="pending_refused">Servern nekade det, ditt från %1$s registrerades inte</string>
   <string name="pending_dismiss">Dölj</string>
   <string name="pending_dismiss_all">Dölj alla</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d utförande skickades inte, någon annan registrerade det under tiden</item>
     <item quantity="other">%1$d utföranden skickades inte, andra registrerade dem under tiden</item>
+  </plurals>
+  <string name="pending_refused_message">Servern nekade %1$s, det registrerades inte</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d utförande skickades inte</item>
+    <item quantity="other">%1$d utföranden skickades inte</item>
   </plurals>
   <string name="pending_show">Visa</string>
   <string name="recipes_title">Recept</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Tilldelning av sysslor</string>
   <string name="settings_server_feature_label_printer">Etikettskrivare</string>
   <string name="settings_certificates">Certifikat</string>
+  <string name="settings_post_quantum">Postkvantkryptering</string>
+  <string name="settings_post_quantum_hint">Skyddar anslutningar mot framtida kvantdatorer om servern stöder det. Stäng av det om en server inte längre kan nås.</string>
+  <string name="settings_post_quantum_default">Alltid på, den här enheten använder det redan av sig själv</string>
+  <string name="settings_post_quantum_unsupported">Stöds inte av Android-versionen på den här enheten</string>
   <string name="certificates_client">Klientcertifikat</string>
   <string name="certificates_client_none">Behövs bara om din server kräver ett</string>
   <string name="certificates_client_remove">Sluta använda det här certifikatet</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Hittar även ett förnyat självsignerat certifikat</string>
   <string name="certificates_check_ok">Serverns certifikat är betrott</string>
   <string name="certificates_check_failed">Servern kunde inte kontrolleras</string>
+  <string name="certificates_login_description">Klientcertifikat, självsignerade servrar och kryptering</string>
   <string name="certificates_trust_title">Lita på det här certifikatet?</string>
   <string name="certificates_trust_message">%1$s använder ett certifikat som den här enheten inte litar på. Fortsätt bara om fingeravtrycket är din servers.</string>
   <string name="certificates_trust_subject">Utfärdat till: %1$s</string>
