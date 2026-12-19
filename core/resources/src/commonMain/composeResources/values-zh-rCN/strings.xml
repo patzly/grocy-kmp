@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">这不是 Grocy 登录码。请扫描 API 密钥的 QR 码。</string>
   <string name="login_error_calendar_code">这是日历链接的 QR 码。请改为扫描 API 密钥的 QR 码。</string>
   <string name="login_error_ha_token_rejected">Home Assistant 拒绝了长期访问令牌。</string>
+  <string name="login_error_ha_forbidden">你的 Home Assistant 用户无权打开此加载项。请检查加载项 Slug，或向管理员申请访问权限。</string>
   <string name="login_error_addon_not_found">在 Home Assistant 中未找到 Grocy 加载项。请检查加载项 Slug。</string>
   <string name="login_error_not_home_assistant">此地址不属于 Home Assistant 服务器。</string>
   <string name="login_error_redirected_to">服务器重定向到 %1$s。请改为输入此地址。</string>
   <string name="login_error_redirected">服务器重定向到另一个地址。请输入在浏览器中打开 Grocy 的地址。</string>
+  <string name="grocy_unsupported">不支持的 Grocy 版本</string>
   <string name="login_error_unsupported_version">此服务器运行的是 Grocy %1$s。本应用需要 Grocy %2$s 或更高版本，请更新 Grocy。</string>
 
   <!-- Scanner -->
@@ -1201,6 +1203,7 @@
   <string name="pending_discarded_title">未发送</string>
   <string name="pending_discarded_by">%1$s 已于 %2$s 记录，你在 %3$s 的执行未发送</string>
   <string name="pending_discarded">已于 %1$s 再次记录，你在 %2$s 的执行未发送</string>
+  <string name="pending_refused">服务器已拒绝，你在 %1$s 的执行未记录</string>
   <string name="pending_dismiss">隐藏</string>
   <string name="pending_dismiss_all">全部隐藏</string>
   <plurals name="pending_waiting">
@@ -1213,6 +1216,10 @@
   <string name="pending_discarded_message">%1$s 期间已由其他人记录，你的执行未发送</string>
   <plurals name="pending_discarded_messages">
     <item quantity="other">%1$d 次执行未发送，期间已由其他人记录</item>
+  </plurals>
+  <string name="pending_refused_message">服务器拒绝了 %1$s，未记录</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="other">%1$d 次执行未发送</item>
   </plurals>
   <string name="pending_show">显示</string>
   <string name="recipes_title">菜谱</string>
@@ -1740,6 +1747,10 @@
   <string name="settings_server_feature_chore_assignments">家务分配</string>
   <string name="settings_server_feature_label_printer">标签打印机</string>
   <string name="settings_certificates">证书</string>
+  <string name="settings_post_quantum">后量子加密</string>
+  <string name="settings_post_quantum_hint">如果服务器支持，可保护连接免受未来量子计算机的威胁。如果无法再连接到某个服务器，请将其关闭。</string>
+  <string name="settings_post_quantum_default">始终开启，此设备已自行使用</string>
+  <string name="settings_post_quantum_unsupported">此设备的 Android 版本不支持</string>
   <string name="certificates_client">客户端证书</string>
   <string name="certificates_client_none">仅在服务器要求时才需要</string>
   <string name="certificates_client_remove">停止使用此证书</string>
@@ -1753,6 +1764,7 @@
   <string name="certificates_check_description">也能发现更新后的自签名证书</string>
   <string name="certificates_check_ok">服务器的证书受信任</string>
   <string name="certificates_check_failed">无法检查服务器</string>
+  <string name="certificates_login_description">客户端证书、自签名服务器和加密</string>
   <string name="certificates_trust_title">要信任此证书吗？</string>
   <string name="certificates_trust_message">%1$s 使用的证书不受此设备信任。仅当指纹与你的服务器一致时才继续。</string>
   <string name="certificates_trust_subject">颁发给：%1$s</string>
