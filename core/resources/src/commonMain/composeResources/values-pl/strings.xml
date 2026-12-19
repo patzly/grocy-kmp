@@ -1954,7 +1954,6 @@
   <string name="certificates_check_description">Wykrywa też odnowiony certyfikat z podpisem własnym</string>
   <string name="certificates_check_ok">Certyfikat serwera jest zaufany</string>
   <string name="certificates_check_failed">Nie udało się sprawdzić serwera</string>
-  <string name="certificates_login_description">Certyfikat klienta i serwery z podpisem własnym</string>
   <string name="certificates_trust_title">Zaufać temu certyfikatowi?</string>
   <string name="certificates_trust_message">%1$s używa certyfikatu, któremu to urządzenie nie ufa. Kontynuuj tylko wtedy, gdy odcisk palca należy do Twojego serwera.</string>
   <string name="certificates_trust_subject">Wystawiony dla: %1$s</string>
