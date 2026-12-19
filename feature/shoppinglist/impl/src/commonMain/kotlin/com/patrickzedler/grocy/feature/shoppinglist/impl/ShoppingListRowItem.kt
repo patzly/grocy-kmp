@@ -43,6 +43,7 @@ import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.forms.FieldChip
 import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.ListDetailItem
+import com.patrickzedler.grocy.core.forms.ProductThumbnailButton
 import com.patrickzedler.grocy.core.forms.labelled
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.sync.SyncState
@@ -83,6 +84,8 @@ internal class ShoppingListRowActions(
     val onAddToStock: (ShoppingListRow) -> Unit,
     /** Grocy's product card, opened by its product name. */
     val onProductOverview: (productId: Int) -> Unit,
+    /** The product's picture over the whole window. */
+    val onShowPicture: (ShoppingListRow) -> Unit,
 )
 
 /** How a row looks: the shown fields and what the server's features offer. */
@@ -100,7 +103,8 @@ internal class ShoppingListRowStyle(
  * shown fields as chips below, blue amount below the min. stock amount like Grocy's row. A tap
  * edits the item. Swiping towards the end checks it off, towards the start adds it to the
  * stock, like Grocy's first and last button; both are also in the menu and the accessibility
- * actions. A check off the server has not taken yet ([sync]) shows an icon after the title. A
+ * actions. With the picture shown it stands before the menu, a tap on it shows it large. A
+ * check off the server has not taken yet ([sync]) shows an icon after the title. A
  * long press by touch or stylus drags it as text ([dragText]) into another app or a field.
  *
  * @param selected beside the item's form: whether this one is shown there, null otherwise.
@@ -114,6 +118,7 @@ internal fun ShoppingListRowItem(
     index: Int,
     count: Int,
     actions: ShoppingListRowActions,
+    loadThumbnail: suspend (fileName: String) -> ByteArray?,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -182,17 +187,29 @@ internal fun ShoppingListRowItem(
             },
             supportingContent = supporting(row, style),
             trailingContent = {
-                ListItemOverflowMenu(
-                    groups = menuGroups(
-                        row = row,
-                        actions = actions,
-                        doneText = doneText,
-                        addToStockText = addToStockText,
-                        canAddToStock = canAddToStock,
-                        hasStock = style.hasStock,
-                    ),
-                    contextMenu = contextMenu,
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    style.pictureOf(row)?.let { fileName ->
+                        ProductThumbnailButton(
+                            fileName = fileName,
+                            load = loadThumbnail,
+                            onClick = { actions.onShowPicture(row) },
+                        )
+                    }
+                    ListItemOverflowMenu(
+                        groups = menuGroups(
+                            row = row,
+                            actions = actions,
+                            doneText = doneText,
+                            addToStockText = addToStockText,
+                            canAddToStock = canAddToStock,
+                            hasStock = style.hasStock,
+                        ),
+                        contextMenu = contextMenu,
+                    )
+                }
             },
         ) {
             Title(row, sync)
@@ -346,6 +363,8 @@ private fun fieldChips(row: ShoppingListRow, style: ShoppingListRowStyle): List<
                 val text = if (caption == value) value else labelled(caption, value)
                 chips += FieldChip(text, text, Res.drawable.ic_rounded_label)
             }
+            // At the end of the row
+            ShoppingListField.PICTURE -> Unit
         }
     }
     return chips

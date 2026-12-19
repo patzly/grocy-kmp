@@ -523,9 +523,18 @@ class MasterDataRepository(
         return bytes
     }
 
-    /** Downloads the list pictures not stored yet, so the list shows them offline too. */
+    /**
+     * Downloads the list pictures not stored yet, so the list shows them offline too. One the
+     * server cannot deliver, e.g. a deleted file, does not keep the others from being stored.
+     */
     suspend fun downloadMissingThumbnails() {
-        dao.missingThumbnails().forEach { productThumbnail(it) }
+        dao.missingThumbnails().forEach { fileName ->
+            try {
+                productThumbnail(fileName)
+            } catch (_: GrocyApiException.HttpError) {
+                // The list shows its placeholder for it
+            }
+        }
     }
 
     /**

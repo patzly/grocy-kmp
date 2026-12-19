@@ -34,6 +34,7 @@ import com.patrickzedler.grocy.core.resources.stock_overview_below_min_stock
 import com.patrickzedler.grocy.core.resources.stock_overview_fields
 import com.patrickzedler.grocy.core.resources.stock_overview_group_by
 import com.patrickzedler.grocy.core.resources.stock_overview_grouped_by
+import com.patrickzedler.grocy.core.resources.stock_overview_product_picture
 import com.patrickzedler.grocy.core.resources.stock_overview_status_below_min_stock
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -148,6 +149,7 @@ internal val ShoppingListField.label: StringResource
         ShoppingListField.DEFAULT_STORE -> Res.string.products_sort_store
         ShoppingListField.BARCODES -> Res.string.product_barcodes
         ShoppingListField.USERFIELDS -> Res.string.product_userfields
+        ShoppingListField.PICTURE -> Res.string.stock_overview_product_picture
     }
 
 private val ShoppingListSortField.label: StringResource

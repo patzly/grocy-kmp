@@ -39,6 +39,7 @@ class ShoppingListListTest {
         quIdStock = 1,
         quIdPurchase = 2,
         userfields = mapOf("brand" to "Acme"),
+        pictureFileName = "milk.jpg",
     )
     private val bread = Product(id = 2, name = "bread", quIdStock = 1, quIdPurchase = 1)
     private val apples = Product(id = 3, name = "Apples", productGroupId = 2, quIdStock = 1)
@@ -116,6 +117,19 @@ class ShoppingListListTest {
         )
         // By product name or note, without regard to case
         assertEquals(listOf("Batteries", "bread"), list.groups.last().rows.map { it.title })
+    }
+
+    @Test
+    fun rowsShowTheirProductsPictureOnlyWithItsField() {
+        val rows = build().rows().associateBy { it.title }
+        fun style(vararg fields: ShoppingListField) =
+            ShoppingListRowStyle(fields.toList(), "EUR", priceDecimals = 2, hasStock = true)
+
+        assertEquals("milk.jpg", style(ShoppingListField.PICTURE).pictureOf(rows["Milk"]!!))
+        assertNull(style(ShoppingListField.AMOUNT).pictureOf(rows["Milk"]!!))
+        // A product without picture, an item without product
+        assertNull(style(ShoppingListField.PICTURE).pictureOf(rows["bread"]!!))
+        assertNull(style(ShoppingListField.PICTURE).pictureOf(rows["Batteries"]!!))
     }
 
     @Test
@@ -312,6 +326,7 @@ class ShoppingListListTest {
                 ShoppingListField.PRODUCT_GROUP,
                 ShoppingListField.BARCODES,
                 ShoppingListField.USERFIELDS,
+                ShoppingListField.PICTURE,
             ),
             availableShoppingListFields(config),
         )

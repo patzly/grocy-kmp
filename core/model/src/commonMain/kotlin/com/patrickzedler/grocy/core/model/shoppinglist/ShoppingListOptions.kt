@@ -3,7 +3,10 @@ package com.patrickzedler.grocy.core.model.shoppinglist
 import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import kotlinx.serialization.Serializable
 
-/** The columns of Grocy's shopping list table besides product and note, in its order. */
+/**
+ * The columns of Grocy's shopping list table besides product and note, in its order, then the
+ * picture, which Grocy shows only in its stock overview.
+ */
 enum class ShoppingListField {
     AMOUNT,
     PRODUCT_GROUP,
@@ -13,6 +16,7 @@ enum class ShoppingListField {
     BARCODES,
     /** The item's and its product's userfields Grocy shows as table columns. */
     USERFIELDS,
+    PICTURE,
 }
 
 /**

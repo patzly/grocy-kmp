@@ -56,8 +56,12 @@ internal class ShoppingModeViewModel(
     /** Read at app start, so the screen knows them in its first frame. */
     val settings: StateFlow<ShoppingModeSettings?> = settingsRepository.settings
 
+    val pictures = ShoppingListPictures(masterData, optionsRepository)
+
     private val refreshController = RefreshController(viewModelScope) {
         refreshShoppingList(masterData, stock, shoppingLists)
+        // In the background, so the pictures show offline later
+        viewModelScope.launch { pictures.downloadIfShown() }
     }
     val refresh: StateFlow<RefreshState> = refreshController.state
 
@@ -158,6 +162,7 @@ internal class ShoppingModeViewModel(
                     fields = if (shown) options.fields + field else options.fields - field,
                 )
             }
+            if (shown && field == ShoppingListField.PICTURE) pictures.download()
         }
     }
 

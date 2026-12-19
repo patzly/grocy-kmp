@@ -117,6 +117,26 @@ class MasterDataRepositoryTest {
     }
 
     @Test
+    fun aPictureTheServerCannotDeliverDoesNotKeepOthersFromBeingStored() = runTest {
+        server.respond(
+            "/api/objects/products",
+            body = """[{"id":"1","name":"Cookies","picture_file_name":"gone.jpg"},""" +
+                """{"id":"2","name":"Bread","picture_file_name":"x1bread.jpg"}]""",
+        )
+        server.respond(
+            "/api/files/productpictures/Z29uZS5qcGc=",
+            status = HttpStatusCode.InternalServerError,
+        )
+        server.respond(breadPicture, body = "jpeg")
+        repository.refresh()
+
+        repository.downloadMissingThumbnails()
+        server.unreachable = true
+
+        assertEquals("jpeg", repository.productThumbnail("x1bread.jpg").decodeToString())
+    }
+
+    @Test
     fun thumbnailOfARemovedPictureIsDeleted() = runTest {
         repository.refresh()
         server.respond(breadPicture, body = "jpeg")

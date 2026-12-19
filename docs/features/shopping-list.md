@@ -27,11 +27,17 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
   click on Grocy's column headers; within the groups, rows without a value last in both directions,
   Grocy's name order for the rest; the name again while the column is hidden), group by (none,
   product group, default store) and the shown fields (amount, product group, last price per unit and
-  total, default store, barcodes, the userfields Grocy shows as columns), kept in `SettingsStore`
+  total, default store, barcodes, the userfields Grocy shows as columns, the product's picture,
+  which Grocy shows only in its stock overview, so off by default), kept in `SettingsStore`
   (`ShoppingListOptions`, `ShoppingListOptionsRepository`; the status only for the process,
   `ShoppingListOptionsRepository.status`, shared with the shopping mode). The total value counts
   only the shown list; "Ungrouped" and "Not set" groups come last. `shoppingListState` builds the
   state of both screens.
+- The picture (`ProductThumbnailButton`, `ShoppingListPictures`) stands at the end of a row, in the
+  list before the menu; a tap on it opens the `PictureViewerDialog`, in the shopping mode too, where
+  a tap on the rest of the row checks off. The open picture belongs to the screen
+  (`ShownPicture`), so it stays when someone else checks the item off. While the field is shown,
+  refreshing stores the list pictures of all products for stores without network.
 - The overflow menu has "Open in new window" where the device has windows
   (`docs/features/deep-links.md`), Grocy's list actions (new, edit, copy, delete list, notes edited
   as plain text in a dialog; copy is Grocy's `POST stock/shoppinglist/copy`, which copies name

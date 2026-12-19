@@ -76,6 +76,8 @@ internal data class ShoppingListRow(
     val lastPriceTotal: Double?,
     val defaultStoreName: String?,
     val barcodes: List<String>,
+    /** The product's picture, null without one. */
+    val pictureFileName: String? = null,
     /** Caption and value of the userfields Grocy shows as columns, the item's and product's. */
     val userfields: List<Pair<String, String>>,
     /** A text per column of [ShoppingListContent.printColumns], empty without a value. */
@@ -348,6 +350,7 @@ private class RowContext(
             defaultStoreName = product.storeId?.let { stores[it]?.name }
                 ?.takeIf { config.stockPriceTracking },
             barcodes = barcodes[product.id].orEmpty(),
+            pictureFileName = product.pictureFileName?.takeIf { it.isNotBlank() },
             userfields = userfields(itemFields, item.userfields) +
                 userfields(productFields, product.userfields),
             // The item's value wins over the product's of the same name

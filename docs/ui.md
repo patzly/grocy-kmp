@@ -120,8 +120,8 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   zoomable (one finger moves it once zoomed), a close button and Esc or back close it. It shows
   the picture the screen has in its first frame and downloads a sharper one where the window is
   wider than the stored picture (`viewerPictureWidth`, at most 2400 px), only for as long as it
-  is open; offline it keeps the stored one. A tap on a recipe's picture on its card and on a
-  product's picture in its overview opens it ("Show picture").
+  is open; offline it keeps the stored one. A tap on a recipe's picture on its card, on a
+  product's picture in its overview and on the shopping list opens it ("Show picture").
 - `PdfDocumentView` (`core:ui`): a PDF in a bounded height that scrolls on its own. Android renders
   its pages with `PdfRenderer` (`zoomable`, one finger scrolls; temp file gone once opened; two
   pages side by side where a book posture's fold divides it, `pagePairs`), browsers use their viewer

@@ -266,6 +266,22 @@ class ShoppingListViewModelTest {
     }
 
     @Test
+    fun picturesAreStoredForOfflineOnlyWhileShown() = runTest(dispatcher) {
+        environment.server.respond(BREAD_PICTURE, body = "jpeg")
+        val viewModel = viewModel()
+        assertFalse(BREAD_PICTURE in environment.server.requestedPaths)
+
+        viewModel.setFieldShown(ShoppingListField.PICTURE, shown = true)
+        advanceUntilIdle()
+        environment.server.unreachable = true
+
+        assertEquals("jpeg", viewModel.pictures.thumbnail("x1bread.jpg")?.decodeToString())
+        // The viewer has no sharper picture offline
+        assertEquals("jpeg", viewModel.pictures.picture("x1bread.jpg", 1200)?.decodeToString())
+        assertNull(viewModel.pictures.thumbnail("unknown.jpg"))
+    }
+
+    @Test
     fun tableOptionsAreKept() = runTest(dispatcher) {
         val viewModel = viewModel()
 
@@ -431,5 +447,10 @@ class ShoppingListViewModelTest {
 
             assertNull(assertIs<ShoppingListEvent.OpenPurchase>(awaitItem()).progress)
         }
+    }
+
+    private companion object {
+        /** Grocy's path of "x1bread.jpg", whose name it takes in Base64. */
+        const val BREAD_PICTURE = "/api/files/productpictures/eDFicmVhZC5qcGc="
     }
 }

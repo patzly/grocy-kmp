@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.feature.shoppinglist.impl
 
 import com.patrickzedler.grocy.core.data.settings.ShoppingListOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ShoppingModeSettingsRepository
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
@@ -96,6 +97,18 @@ class ShoppingModeViewModelTest {
 
         assertEquals(listOf("Batteries", "Milk"), viewModel.rows.map { it.title })
         assertEquals(1, viewModel.state.value!!.groups.size)
+    }
+
+    @Test
+    fun openingWithPicturesShownStoresThemForOffline() = runTest(dispatcher) {
+        val path = "/api/files/productpictures/eDFicmVhZC5qcGc="
+        environment.server.respond(path, body = "jpeg")
+        settingsStore.shoppingListOptions.value =
+            ShoppingListOptions(fields = setOf(ShoppingListField.PICTURE))
+        val viewModel = viewModel()
+        environment.server.unreachable = true
+
+        assertEquals("jpeg", viewModel.pictures.thumbnail("x1bread.jpg")?.decodeToString())
     }
 
     @Test

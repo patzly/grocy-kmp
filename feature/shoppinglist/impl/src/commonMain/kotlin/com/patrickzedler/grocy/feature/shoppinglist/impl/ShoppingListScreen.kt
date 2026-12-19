@@ -156,6 +156,8 @@ internal fun ShoppingListScreen(
         onBackCompleted = viewModel::hideSearch,
     )
     ShoppingListDialogs(viewModel)
+    val shownPicture = rememberShownPicture()
+    ShownPictureViewer(shownPicture, viewModel.pictures)
 
     val current = state
     SegmentedListScreen(
@@ -244,7 +246,9 @@ internal fun ShoppingListScreen(
                 onDelete = viewModel::delete,
                 onAddToStock = viewModel::addToStock,
                 onProductOverview = actions.overview::show,
+                onShowPicture = shownPicture::show,
             ),
+            loadThumbnail = viewModel.pictures::thumbnail,
             onRetryClick = viewModel::refresh,
         )
         notes(current, onClick = viewModel::editNotes)
@@ -399,6 +403,7 @@ private fun LazyListScope.rows(
     selectedItemId: Int?,
     isBesideDetail: Boolean,
     actions: ShoppingListRowActions,
+    loadThumbnail: suspend (fileName: String) -> ByteArray?,
     onRetryClick: () -> Unit,
 ) {
     if (state.isEmpty) {
@@ -446,6 +451,7 @@ private fun LazyListScope.rows(
                 index = index,
                 count = group.rows.size,
                 actions = actions,
+                loadThumbnail = loadThumbnail,
             )
         }
     }

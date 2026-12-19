@@ -77,6 +77,7 @@ import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
 import com.patrickzedler.grocy.core.forms.ChipSize
 import com.patrickzedler.grocy.core.forms.LocalChipSize
+import com.patrickzedler.grocy.core.forms.ProductThumbnailButton
 import com.patrickzedler.grocy.core.forms.emptyListItem
 import com.patrickzedler.grocy.core.forms.filterGapItem
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
@@ -153,6 +154,9 @@ internal fun ShoppingModeScreen(
         }
     }
 
+    val shownPicture = rememberShownPicture()
+    ShownPictureViewer(shownPicture, viewModel.pictures)
+
     val current = state
     SegmentedListScreen(
         title = stringResource(Res.string.shopping_mode),
@@ -209,6 +213,8 @@ internal fun ShoppingModeScreen(
             collapsedGroups = viewModel.collapsedGroups,
             toggle = toggle,
             onToggleDone = viewModel::toggleDone,
+            onShowPicture = shownPicture::show,
+            loadThumbnail = viewModel.pictures::thumbnail,
             onToggleGroup = { title ->
                 toggle = GroupToggle(title, collapsing = title !in viewModel.collapsedGroups)
                 viewModel.toggleGroup(title)
@@ -236,6 +242,8 @@ private fun LazyListScope.shoppingModeRows(
     collapsedGroups: Set<ShoppingListGroupTitle>,
     toggle: GroupToggle?,
     onToggleDone: (ShoppingListRow) -> Unit,
+    onShowPicture: (ShoppingListRow) -> Unit,
+    loadThumbnail: suspend (fileName: String) -> ByteArray?,
     onToggleGroup: (ShoppingListGroupTitle) -> Unit,
     onRetryClick: () -> Unit,
 ) {
@@ -292,6 +300,8 @@ private fun LazyListScope.shoppingModeRows(
                 index = index,
                 count = group.rows.size,
                 onToggleDone = { onToggleDone(row) },
+                onShowPicture = { onShowPicture(row) },
+                loadThumbnail = loadThumbnail,
             )
         }
     }
@@ -437,7 +447,8 @@ private const val TAP_INDICATION_DELAY_MILLIS = 100L
 /**
  * A row of the shopping mode: the checkbox shows whether the item is done, a tap anywhere checks
  * it off or on again; the title in headline small wraps instead of being cut off, struck
- * through once done; note and chips large below it.
+ * through once done; note and chips large below it. Only the picture at its end, if shown, does
+ * something else: a tap on it shows it large.
  */
 @Composable
 private fun ShoppingModeRowItem(
@@ -447,6 +458,8 @@ private fun ShoppingModeRowItem(
     index: Int,
     count: Int,
     onToggleDone: () -> Unit,
+    onShowPicture: () -> Unit,
+    loadThumbnail: suspend (fileName: String) -> ByteArray?,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -470,6 +483,9 @@ private fun ShoppingModeRowItem(
                 // The item handles the tap, the checkbox only shows the state
                 Checkbox(checked = row.done, onCheckedChange = null)
             }
+        },
+        trailingContent = style.pictureOf(row)?.let { fileName ->
+            { ProductThumbnailButton(fileName, loadThumbnail, onShowPicture) }
         },
         supportingContent = supportingContent?.let { content ->
             {

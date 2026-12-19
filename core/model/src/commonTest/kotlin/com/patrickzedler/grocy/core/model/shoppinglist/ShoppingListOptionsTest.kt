@@ -65,7 +65,7 @@ class ShoppingListOptionsTest {
 
     @Test
     fun unknownValuesOfANewerVersionAreLeftOut() {
-        val options = ShoppingListOptions.of("AMOUNT,PICTURE", "CALENDAR")
+        val options = ShoppingListOptions.of("AMOUNT,CALORIES", "CALENDAR")
 
         assertEquals(setOf(ShoppingListField.AMOUNT), options.fields)
         assertEquals(ShoppingListGrouping.PRODUCT_GROUP, options.grouping)

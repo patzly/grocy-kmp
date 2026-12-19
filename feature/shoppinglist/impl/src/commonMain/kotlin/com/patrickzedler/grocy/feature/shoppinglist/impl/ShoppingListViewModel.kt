@@ -137,8 +137,12 @@ internal class ShoppingListViewModel(
     private val eventChannel = Channel<ShoppingListEvent>(Channel.BUFFERED)
     val events: Flow<ShoppingListEvent> = eventChannel.receiveAsFlow()
 
+    val pictures = ShoppingListPictures(masterData, optionsRepository)
+
     private val refreshController = RefreshController(viewModelScope) {
         refreshShoppingList(masterData, stock, shoppingLists)
+        // In the background, so the pictures show offline later
+        viewModelScope.launch { pictures.downloadIfShown() }
     }
     val refresh: StateFlow<RefreshState> = refreshController.state
 
@@ -196,6 +200,9 @@ internal class ShoppingListViewModel(
     fun setFieldShown(field: ShoppingListField, shown: Boolean) {
         updateOptions { options ->
             options.copy(fields = if (shown) options.fields + field else options.fields - field)
+        }
+        if (shown && field == ShoppingListField.PICTURE) {
+            viewModelScope.launch { pictures.download() }
         }
     }
 
