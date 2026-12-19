@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Einkaufszettel löschen</string>
   <string name="shopping_list_delete_item">Diesen Eintrag löschen</string>
   <string name="shopping_list_delete_question">Einkaufszettel „%1$s“ wirklich löschen?</string>
+  <string name="shopping_list_duplicate_add">Menge addieren</string>
+  <string name="shopping_list_duplicate_message">%1$s steht schon auf diesem Einkaufszettel (%2$s). Menge dort addieren oder einen eigenen Eintrag anlegen\?</string>
+  <string name="shopping_list_duplicate_separate">Extra eintragen</string>
+  <string name="shopping_list_duplicate_title">Schon auf dem Einkaufszettel</string>
   <string name="shopping_list_edit">Einkaufszettel bearbeiten</string>
   <string name="shopping_list_form_title">Einkaufszettel</string>
   <string name="shopping_list_edit_item">Diesen Eintrag bearbeiten</string>
