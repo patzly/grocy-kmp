@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Aquest no és un codi d’inici de sessió de Grocy. Escaneja el codi QR d’una clau de l’API.</string>
   <string name="login_error_calendar_code">Aquest és el codi d’un enllaç de calendari. Escaneja en lloc seu el codi QR d’una clau de l’API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant ha rebutjat el token d’accés.</string>
+  <string name="login_error_ha_forbidden">El teu usuari de Home Assistant no pot obrir aquest complement. Comprova l’slug del complement o demana accés a un administrador.</string>
   <string name="login_error_addon_not_found">No s’ha trobat el complement Grocy a Home Assistant. Comprova el slug del complement.</string>
   <string name="login_error_not_home_assistant">Aquesta adreça no pertany a cap servidor Home Assistant.</string>
   <string name="login_error_redirected_to">El servidor redirigeix a %1$s. Introdueix aquesta adreça.</string>
   <string name="login_error_redirected">El servidor redirigeix a una altra adreça. Introdueix l’adreça amb què Grocy s’obre al navegador.</string>
+  <string name="grocy_unsupported">Versió de Grocy no compatible</string>
   <string name="login_error_unsupported_version">Aquest servidor executa Grocy %1$s. L’aplicació necessita Grocy %2$s o posterior; actualitza Grocy.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">No enviat</string>
   <string name="pending_discarded_by">%1$s ho va registrar el %2$s, la teva del %3$s no s’ha enviat</string>
   <string name="pending_discarded">Registrat de nou el %1$s, la teva del %2$s no s’ha enviat</string>
+  <string name="pending_refused">El servidor ho ha rebutjat, la teva del %1$s no s’ha registrat</string>
   <string name="pending_dismiss">Amaga</string>
   <string name="pending_dismiss_all">Amaga-ho tot</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d execució no s’ha enviat, algú altre l’ha registrada mentrestant</item>
     <item quantity="other">%1$d execucions no s’han enviat, altres les han registrades mentrestant</item>
+  </plurals>
+  <string name="pending_refused_message">El servidor ha rebutjat %1$s, no s’ha registrat</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d execució no s’ha enviat</item>
+    <item quantity="other">%1$d execucions no s’han enviat</item>
   </plurals>
   <string name="pending_show">Mostra</string>
   <string name="recipes_title">Receptes</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Assignació de feines de casa</string>
   <string name="settings_server_feature_label_printer">Impressora d’etiquetes</string>
   <string name="settings_certificates">Certificats</string>
+  <string name="settings_post_quantum">Xifratge postquàntic</string>
+  <string name="settings_post_quantum_hint">Protegeix les connexions contra futurs ordinadors quàntics si el servidor ho admet. Desactiva-ho si ja no es pot accedir a un servidor.</string>
+  <string name="settings_post_quantum_default">Sempre activat, aquest dispositiu ja l’utilitza per si mateix</string>
+  <string name="settings_post_quantum_unsupported">No compatible amb la versió d’Android d’aquest dispositiu</string>
   <string name="certificates_client">Certificat de client</string>
   <string name="certificates_client_none">Només cal si el servidor en demana un</string>
   <string name="certificates_client_remove">Deixa d’utilitzar aquest certificat</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">També detecta un certificat autosignat renovat</string>
   <string name="certificates_check_ok">El certificat del servidor és de confiança</string>
   <string name="certificates_check_failed">No s’ha pogut comprovar el servidor</string>
+  <string name="certificates_login_description">Certificat de client, servidors autosignats i xifratge</string>
   <string name="certificates_trust_title">Vols confiar en aquest certificat?</string>
   <string name="certificates_trust_message">%1$s utilitza un certificat en què aquest dispositiu no confia. Continua només si l’empremta digital és la del teu servidor.</string>
   <string name="certificates_trust_subject">Emès per a: %1$s</string>
