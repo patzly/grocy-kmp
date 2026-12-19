@@ -1753,7 +1753,6 @@
   <string name="certificates_check_description">也能发现更新后的自签名证书</string>
   <string name="certificates_check_ok">服务器的证书受信任</string>
   <string name="certificates_check_failed">无法检查服务器</string>
-  <string name="certificates_login_description">客户端证书和自签名服务器</string>
   <string name="certificates_trust_title">要信任此证书吗？</string>
   <string name="certificates_trust_message">%1$s 使用的证书不受此设备信任。仅当指纹与你的服务器一致时才继续。</string>
   <string name="certificates_trust_subject">颁发给：%1$s</string>
