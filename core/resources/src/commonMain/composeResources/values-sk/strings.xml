@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Toto nie je prihlasovací kód Grocy. Naskenujte QR kód API kľúča.</string>
   <string name="login_error_calendar_code">Toto je kód odkazu na kalendár. Naskenujte namiesto neho QR kód API kľúča.</string>
   <string name="login_error_ha_token_rejected">Home Assistant odmietol prístupový token.</string>
+  <string name="login_error_ha_forbidden">Váš používateľ Home Assistant nesmie tento doplnok otvoriť. Skontrolujte slug doplnku alebo požiadajte o prístup správcu.</string>
   <string name="login_error_addon_not_found">Doplnok Grocy sa v Home Assistant nenašiel. Skontrolujte slug doplnku.</string>
   <string name="login_error_not_home_assistant">Táto adresa nepatrí serveru Home Assistant.</string>
   <string name="login_error_redirected_to">Server presmerúva na %1$s. Zadajte namiesto toho túto adresu.</string>
   <string name="login_error_redirected">Server presmerúva na inú adresu. Zadajte adresu, na ktorej sa Grocy otvorí v prehliadači.</string>
+  <string name="grocy_unsupported">Nepodporovaná verzia Grocy</string>
   <string name="login_error_unsupported_version">Na tomto serveri beží Grocy %1$s. Aplikácia potrebuje Grocy %2$s alebo novšie, aktualizujte Grocy.</string>
 
   <!-- Scanner -->
@@ -1303,6 +1305,7 @@
   <string name="pending_discarded_title">Neodoslané</string>
   <string name="pending_discarded_by">%1$s to zaznamenal(a) %2$s, vaše z %3$s nebolo odoslané</string>
   <string name="pending_discarded">Znova zaznamenané %1$s, vaše z %2$s nebolo odoslané</string>
+  <string name="pending_refused">Server to odmietol, vaše z %1$s nebolo zaznamenané</string>
   <string name="pending_dismiss">Skryť</string>
   <string name="pending_dismiss_all">Skryť všetko</string>
   <plurals name="pending_waiting">
@@ -1324,6 +1327,13 @@
     <item quantity="few">%1$d vykonania neboli odoslané, medzitým ich zaznamenali iní</item>
     <item quantity="many">%1$d vykonania nebolo odoslaného, medzitým ich zaznamenali iní</item>
     <item quantity="other">%1$d vykonaní nebolo odoslaných, medzitým ich zaznamenali iní</item>
+  </plurals>
+  <string name="pending_refused_message">Server odmietol %1$s, nebolo to zaznamenané</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d vykonanie nebolo odoslané</item>
+    <item quantity="few">%1$d vykonania neboli odoslané</item>
+    <item quantity="many">%1$d vykonania nebolo odoslaného</item>
+    <item quantity="other">%1$d vykonaní nebolo odoslaných</item>
   </plurals>
   <string name="pending_show">Zobraziť</string>
   <string name="recipes_title">Recepty</string>
@@ -1941,6 +1951,10 @@
   <string name="settings_server_feature_chore_assignments">Priraďovanie domácich prác</string>
   <string name="settings_server_feature_label_printer">Tlačiareň štítkov</string>
   <string name="settings_certificates">Certifikáty</string>
+  <string name="settings_post_quantum">Postkvantové šifrovanie</string>
+  <string name="settings_post_quantum_hint">Chráni pripojenia pred budúcimi kvantovými počítačmi, ak to server podporuje. Vypnite ho, ak server prestane byť dostupný.</string>
+  <string name="settings_post_quantum_default">Vždy zapnuté, toto zariadenie ho už používa samo</string>
+  <string name="settings_post_quantum_unsupported">Verzia Androidu v tomto zariadení ho nepodporuje</string>
   <string name="certificates_client">Klientsky certifikát</string>
   <string name="certificates_client_none">Potrebný len vtedy, keď ho server vyžaduje</string>
   <string name="certificates_client_remove">Prestať používať tento certifikát</string>
@@ -1954,6 +1968,7 @@
   <string name="certificates_check_description">Nájde aj obnovený certifikát podpísaný vlastníkom</string>
   <string name="certificates_check_ok">Certifikát servera je dôveryhodný</string>
   <string name="certificates_check_failed">Server sa nepodarilo skontrolovať</string>
+  <string name="certificates_login_description">Klientsky certifikát, servery s vlastným podpisom a šifrovanie</string>
   <string name="certificates_trust_title">Dôverovať tomuto certifikátu?</string>
   <string name="certificates_trust_message">%1$s používa certifikát, ktorému toto zariadenie nedôveruje. Pokračujte, len ak odtlačok patrí vášmu serveru.</string>
   <string name="certificates_trust_subject">Vydané pre: %1$s</string>
