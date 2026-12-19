@@ -1801,6 +1801,9 @@
   <string name="behavior_barcode_amount_hint">При создании продукта во время покупки введённое количество используется для создания штрихкода</string>
   <string name="behavior_brand_in_name">Бренд в названии продукта</string>
   <string name="behavior_brand_in_name_hint">Ставит бренд перед названием продукта, заполненного из базы данных, например «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Ярлыки значка приложения</string>
+  <string name="behavior_shortcuts_hint">Удерживайте значок приложения, чтобы сразу открыть одну из этих страниц. Большинство лаунчеров показывает только первые четыре или пять из включённых, в этом порядке.</string>
+  <string name="behavior_shortcuts_selected">Выбрано %1$d из %2$d</string>
   <string name="product_facts_look_up">Найти штрихкод</string>
   <string name="product_facts_look_up_action">Найти</string>
   <string name="product_facts_look_up_hint">Заполняет форму из баз данных продуктов</string>
