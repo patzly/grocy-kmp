@@ -30,7 +30,11 @@ val composeResourcesWithHebrew = tasks.register<Sync>("composeResourcesWithHebre
     from("src/commonMain/composeResources/values-iw") { into("values-he") }
     // Transifex writes strings in Android's format (\' \" \@ \?), Compose Resources shows the
     // backslash; escaped backslashes stay for Compose
-    filesMatching("values*/strings.xml") {
+    // Patterns match the path below each "from", which has no directory for the Hebrew copy
+    val unescaped = listOf("values*/strings.xml", "strings.xml")
+    // Gradle does not notice changed filters itself and would keep the old files
+    inputs.property("unescaped", unescaped)
+    filesMatching(unescaped) {
         filter { line ->
             line.replace(Regex("""(?<!\\)((?:\\\\)*)\\(['"@?])"""), "\$1\$2")
         }
