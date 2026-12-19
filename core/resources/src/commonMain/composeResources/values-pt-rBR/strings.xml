@@ -1887,7 +1887,6 @@
   <string name="certificates_check_description">Também encontra um certificado autoassinado renovado</string>
   <string name="certificates_check_ok">O certificado do servidor é confiável</string>
   <string name="certificates_check_failed">Não foi possível verificar o servidor</string>
-  <string name="certificates_login_description">Certificado de cliente e servidores autoassinados</string>
   <string name="certificates_trust_title">Confiar neste certificado?</string>
   <string name="certificates_trust_message">%1$s usa um certificado em que este dispositivo não confia. Continue apenas se a impressão digital for a do seu servidor.</string>
   <string name="certificates_trust_subject">Emitido para: %1$s</string>
