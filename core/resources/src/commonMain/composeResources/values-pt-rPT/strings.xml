@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Este não é um código de início de sessão do Grocy. Leia o código QR de uma chave da API.</string>
   <string name="login_error_calendar_code">Este é o código de uma ligação de calendário. Em vez disso, leia o código QR de uma chave da API.</string>
   <string name="login_error_ha_token_rejected">O Home Assistant rejeitou o token de acesso.</string>
+  <string name="login_error_ha_forbidden">O seu utilizador do Home Assistant não pode abrir este add-on. Verifique o slug do add-on ou peça acesso a um administrador.</string>
   <string name="login_error_addon_not_found">O add-on Grocy não foi encontrado no Home Assistant. Verifique o slug do add-on.</string>
   <string name="login_error_not_home_assistant">Este endereço não pertence a um servidor Home Assistant.</string>
   <string name="login_error_redirected_to">O servidor redireciona para %1$s. Introduza antes este endereço.</string>
   <string name="login_error_redirected">O servidor redireciona para outro endereço. Introduza o endereço em que o Grocy abre no navegador.</string>
+  <string name="grocy_unsupported">Versão do Grocy não suportada</string>
   <string name="login_error_unsupported_version">Este servidor executa o Grocy %1$s. A aplicação precisa do Grocy %2$s ou mais recente, atualize o Grocy.</string>
 
   <!-- Scanner -->
@@ -1269,6 +1271,7 @@
   <string name="pending_discarded_title">Não enviado</string>
   <string name="pending_discarded_by">%1$s registou em %2$s, a sua de %3$s não foi enviada</string>
   <string name="pending_discarded">Registado novamente em %1$s, a sua de %2$s não foi enviada</string>
+  <string name="pending_refused">O servidor recusou, a sua de %1$s não foi registada</string>
   <string name="pending_dismiss">Ocultar</string>
   <string name="pending_dismiss_all">Ocultar tudo</string>
   <plurals name="pending_waiting">
@@ -1287,6 +1290,12 @@
     <item quantity="one">%1$d execução não foi enviada, outra pessoa registou-a entretanto</item>
     <item quantity="many">%1$d execuções não foram enviadas, outras pessoas registaram-nas entretanto</item>
     <item quantity="other">%1$d execuções não foram enviadas, outras pessoas registaram-nas entretanto</item>
+  </plurals>
+  <string name="pending_refused_message">O servidor recusou %1$s, não foi registado</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d execução não foi enviada</item>
+    <item quantity="many">%1$d execuções não foram enviadas</item>
+    <item quantity="other">%1$d execuções não foram enviadas</item>
   </plurals>
   <string name="pending_show">Mostrar</string>
   <string name="recipes_title">Receitas</string>
@@ -1874,6 +1883,10 @@
   <string name="settings_server_feature_chore_assignments">Atribuição de tarefas domésticas</string>
   <string name="settings_server_feature_label_printer">Impressora de etiquetas</string>
   <string name="settings_certificates">Certificados</string>
+  <string name="settings_post_quantum">Encriptação pós-quântica</string>
+  <string name="settings_post_quantum_hint">Protege as ligações contra futuros computadores quânticos se o servidor o suportar. Desative-a se um servidor deixar de estar acessível.</string>
+  <string name="settings_post_quantum_default">Sempre ativada, este dispositivo já a utiliza por si próprio</string>
+  <string name="settings_post_quantum_unsupported">Não suportada pela versão do Android deste dispositivo</string>
   <string name="certificates_client">Certificado de cliente</string>
   <string name="certificates_client_none">Só é necessário se o servidor o solicitar</string>
   <string name="certificates_client_remove">Deixar de usar este certificado</string>
@@ -1887,6 +1900,7 @@
   <string name="certificates_check_description">Também encontra um certificado autoassinado renovado</string>
   <string name="certificates_check_ok">O certificado do servidor é fidedigno</string>
   <string name="certificates_check_failed">Não foi possível verificar o servidor</string>
+  <string name="certificates_login_description">Certificado de cliente, servidores autoassinados e encriptação</string>
   <string name="certificates_trust_title">Confiar neste certificado?</string>
   <string name="certificates_trust_message">%1$s usa um certificado em que este dispositivo não confia. Continue apenas se a impressão digital for a do seu servidor.</string>
   <string name="certificates_trust_subject">Emitido para: %1$s</string>
