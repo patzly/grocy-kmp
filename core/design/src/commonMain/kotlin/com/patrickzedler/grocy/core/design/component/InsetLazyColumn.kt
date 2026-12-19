@@ -210,7 +210,8 @@ fun LazyListScope.edgeToEdgeItem(
 /**
  * A row of an [edgeToEdgeItem] that scrolls sideways, e.g. filter chips: centered on the screen
  * while it fits between the column's own padding, otherwise starting at [contentPadding] (lined
- * up with the items) and scrolling up to the screen's edges.
+ * up with the items) and scrolling up to the screen's edges. Without a scrollbar, which would
+ * distract right below the chips; the cut off chip at the edge shows that there is more.
  */
 @Composable
 fun EdgeToEdgeRow(
@@ -227,8 +228,6 @@ fun EdgeToEdgeRow(
         val scrollState = rememberScrollState()
         Row(
             modifier = Modifier
-                // Below the chips, inside the row's height
-                .horizontalScrollbar(scrollState, bottomInset = 0.dp)
                 .horizontalScroll(scrollState)
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints.copy(minWidth = 0))

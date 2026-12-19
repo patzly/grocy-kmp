@@ -19,10 +19,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   `LazyListScrollIndicatorState` instead of Compose's estimate (the visible items' average
   size for all of them, so the thumb jumped with every item of another height): it remembers
   each laid out item's size (`ItemSizes`) and estimates only the others, by the known average;
-  other items at the same indices start anew. What scrolls sideways shows the same thumb along
-  its bottom edge (`Modifier.horizontalScrollbar`): the filter chips of `EdgeToEdgeRow` and the
-  unwrapped log text; the whole day events of the calendar's time grid scroll with
-  `verticalScrollbar`.
+  other items at the same indices start anew. The unwrapped log text shows the same thumb along
+  its bottom edge (`Modifier.horizontalScrollbar`), the filter chips of `EdgeToEdgeRow` none on
+  purpose (it distracts right below them); the whole day events of the calendar's time grid
+  scroll with `verticalScrollbar`.
 - Button groups of icon buttons (`ButtonGroupItems.kt` of `core:design`): Material's 12.dp lie
   between the visible containers, the touch targets take no room in the group (48.dp targets
   of narrow 32.dp buttons would leave 16.dp at least): Compose's hit test extends small
