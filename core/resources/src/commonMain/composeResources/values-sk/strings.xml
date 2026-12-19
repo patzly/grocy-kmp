@@ -1954,7 +1954,6 @@
   <string name="certificates_check_description">Nájde aj obnovený certifikát podpísaný vlastníkom</string>
   <string name="certificates_check_ok">Certifikát servera je dôveryhodný</string>
   <string name="certificates_check_failed">Server sa nepodarilo skontrolovať</string>
-  <string name="certificates_login_description">Klientsky certifikát a servery s vlastným podpisom</string>
   <string name="certificates_trust_title">Dôverovať tomuto certifikátu?</string>
   <string name="certificates_trust_message">%1$s používa certifikát, ktorému toto zariadenie nedôveruje. Pokračujte, len ak odtlačok patrí vášmu serveru.</string>
   <string name="certificates_trust_subject">Vydané pre: %1$s</string>
