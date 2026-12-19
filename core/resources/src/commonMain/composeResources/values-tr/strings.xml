@@ -1679,6 +1679,9 @@
   <string name="behavior_barcode_amount_hint">Satın alma sırasında ürün oluşturulurken girilen miktar barkod oluşturmak için kullanılır</string>
   <string name="behavior_brand_in_name">Ürün adında marka</string>
   <string name="behavior_brand_in_name_hint">Veritabanından doldurulan bir ürünün adının önüne markayı ekler, örn. “Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">Uygulama simgesi kısayolları</string>
+  <string name="behavior_shortcuts_hint">Bu sayfalardan birini doğrudan açmak için uygulama simgesini basılı tutun. Çoğu başlatıcı, açık olanlardan yalnızca ilk dört veya beşini bu sırayla gösterir.</string>
+  <string name="behavior_shortcuts_selected">%1$d / %2$d seçildi</string>
   <string name="product_facts_look_up">Barkodu ara</string>
   <string name="product_facts_look_up_action">Ara</string>
   <string name="product_facts_look_up_hint">Formu ürün veritabanlarından doldurur</string>
