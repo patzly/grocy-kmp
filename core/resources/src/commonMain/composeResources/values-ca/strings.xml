@@ -1679,6 +1679,9 @@
   <string name="behavior_barcode_amount_hint">En crear un producte durant una compra, la quantitat introduïda s’usa per generar el codi de barres</string>
   <string name="behavior_brand_in_name">Marca al nom del producte</string>
   <string name="behavior_brand_in_name_hint">Posa la marca davant del nom d’un producte omplert des d’una base de dades, p. ex. «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Dreceres de la icona de l’aplicació</string>
+  <string name="behavior_shortcuts_hint">Mantén premuda la icona de l’aplicació per obrir directament una d’aquestes pàgines. La majoria de llançadors només mostren les quatre o cinc primeres de les activades, en aquest ordre.</string>
+  <string name="behavior_shortcuts_selected">%1$d de %2$d seleccionades</string>
   <string name="product_facts_look_up">Cerca el codi de barres</string>
   <string name="product_facts_look_up_action">Cerca</string>
   <string name="product_facts_look_up_hint">Omple el formulari des de les bases de dades de productes</string>
