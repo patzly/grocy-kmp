@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Hittar även ett förnyat självsignerat certifikat</string>
   <string name="certificates_check_ok">Serverns certifikat är betrott</string>
   <string name="certificates_check_failed">Servern kunde inte kontrolleras</string>
-  <string name="certificates_login_description">Klientcertifikat och självsignerade servrar</string>
   <string name="certificates_trust_title">Lita på det här certifikatet?</string>
   <string name="certificates_trust_message">%1$s använder ett certifikat som den här enheten inte litar på. Fortsätt bara om fingeravtrycket är din servers.</string>
   <string name="certificates_trust_subject">Utfärdat till: %1$s</string>
