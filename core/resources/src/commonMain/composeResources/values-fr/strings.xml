@@ -1741,6 +1741,9 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="behavior_barcode_amount_hint">Lors de la création d’un produit pendant un achat, la quantité saisie est utilisée pour générer le code-barres</string>
   <string name="behavior_brand_in_name">Marque dans le nom du produit</string>
   <string name="behavior_brand_in_name_hint">Place la marque devant le nom d’un produit rempli depuis une base de données, p. ex. « Barilla Spaghetti »</string>
+  <string name="behavior_shortcuts">Raccourcis de l’icône de l’application</string>
+  <string name="behavior_shortcuts_hint">Maintenez l’icône de l’application appuyée pour ouvrir directement l’une de ces pages. La plupart des lanceurs n’affichent que les quatre ou cinq premiers raccourcis activés, dans cet ordre.</string>
+  <string name="behavior_shortcuts_selected">%1$d sur %2$d sélectionnés</string>
   <string name="product_facts_look_up">Rechercher le code-barres</string>
   <string name="product_facts_look_up_action">Rechercher</string>
   <string name="product_facts_look_up_hint">Remplit le formulaire depuis les bases de données de produits</string>
