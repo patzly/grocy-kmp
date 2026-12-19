@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">To nie jest kod logowania Grocy. Zeskanuj kod QR klucza API.</string>
   <string name="login_error_calendar_code">To jest kod linku do kalendarza. Zamiast niego zeskanuj kod QR klucza API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant odrzucił token dostępu.</string>
+  <string name="login_error_ha_forbidden">Twój użytkownik Home Assistant nie może otworzyć tego dodatku. Sprawdź slug dodatku lub poproś administratora o dostęp.</string>
   <string name="login_error_addon_not_found">Nie znaleziono dodatku Grocy w Home Assistant. Sprawdź slug dodatku.</string>
   <string name="login_error_not_home_assistant">Ten adres nie należy do serwera Home Assistant.</string>
   <string name="login_error_redirected_to">Serwer przekierowuje do %1$s. Wpisz zamiast tego ten adres.</string>
   <string name="login_error_redirected">Serwer przekierowuje na inny adres. Wpisz adres, pod którym Grocy otwiera się w przeglądarce.</string>
+  <string name="grocy_unsupported">Nieobsługiwana wersja Grocy</string>
   <string name="login_error_unsupported_version">Na tym serwerze działa Grocy %1$s. Aplikacja wymaga Grocy %2$s lub nowszego, zaktualizuj Grocy.</string>
 
   <!-- Scanner -->
@@ -1303,6 +1305,7 @@
   <string name="pending_discarded_title">Nie wysłano</string>
   <string name="pending_discarded_by">%1$s zapisał(a) to %2$s, twoje z %3$s nie zostało wysłane</string>
   <string name="pending_discarded">Ponownie zapisano %1$s, twoje z %2$s nie zostało wysłane</string>
+  <string name="pending_refused">Serwer to odrzucił, twoje z %1$s nie zostało zapisane</string>
   <string name="pending_dismiss">Ukryj</string>
   <string name="pending_dismiss_all">Ukryj wszystko</string>
   <plurals name="pending_waiting">
@@ -1324,6 +1327,13 @@
     <item quantity="few">%1$d wykonania nie zostały wysłane, inni zapisali je w międzyczasie</item>
     <item quantity="many">%1$d wykonań nie zostało wysłanych, inni zapisali je w międzyczasie</item>
     <item quantity="other">%1$d wykonań nie zostało wysłanych, inni zapisali je w międzyczasie</item>
+  </plurals>
+  <string name="pending_refused_message">Serwer odrzucił %1$s, nie zostało to zapisane</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d wykonanie nie zostało wysłane</item>
+    <item quantity="few">%1$d wykonania nie zostały wysłane</item>
+    <item quantity="many">%1$d wykonań nie zostało wysłanych</item>
+    <item quantity="other">%1$d wykonań nie zostało wysłanych</item>
   </plurals>
   <string name="pending_show">Pokaż</string>
   <string name="recipes_title">Przepisy</string>
@@ -1941,6 +1951,10 @@
   <string name="settings_server_feature_chore_assignments">Przydzielanie obowiązków</string>
   <string name="settings_server_feature_label_printer">Drukarka etykiet</string>
   <string name="settings_certificates">Certyfikaty</string>
+  <string name="settings_post_quantum">Szyfrowanie postkwantowe</string>
+  <string name="settings_post_quantum_hint">Chroni połączenia przed przyszłymi komputerami kwantowymi, jeśli serwer to obsługuje. Wyłącz, jeśli serwer przestanie być osiągalny.</string>
+  <string name="settings_post_quantum_default">Zawsze włączone, to urządzenie już samo go używa</string>
+  <string name="settings_post_quantum_unsupported">Nieobsługiwane przez wersję Androida na tym urządzeniu</string>
   <string name="certificates_client">Certyfikat klienta</string>
   <string name="certificates_client_none">Potrzebny tylko wtedy, gdy wymaga go serwer</string>
   <string name="certificates_client_remove">Przestań używać tego certyfikatu</string>
@@ -1954,6 +1968,7 @@
   <string name="certificates_check_description">Wykrywa też odnowiony certyfikat z podpisem własnym</string>
   <string name="certificates_check_ok">Certyfikat serwera jest zaufany</string>
   <string name="certificates_check_failed">Nie udało się sprawdzić serwera</string>
+  <string name="certificates_login_description">Certyfikat klienta, serwery z podpisem własnym i szyfrowanie</string>
   <string name="certificates_trust_title">Zaufać temu certyfikatowi?</string>
   <string name="certificates_trust_message">%1$s używa certyfikatu, któremu to urządzenie nie ufa. Kontynuuj tylko wtedy, gdy odcisk palca należy do Twojego serwera.</string>
   <string name="certificates_trust_subject">Wystawiony dla: %1$s</string>
