@@ -1240,6 +1240,10 @@
   <string name="shopping_list_delete">Usuń listę zakupów</string>
   <string name="shopping_list_delete_item">Usuń tę pozycję</string>
   <string name="shopping_list_delete_question">Czy na pewno chcesz usunąć listę zakupów „%1$s”?</string>
+  <string name="shopping_list_duplicate_add">Dodaj ilość</string>
+  <string name="shopping_list_duplicate_message">%1$s już jest na tej liście zakupów (%2$s). Dodać ilość do tej pozycji czy utworzyć osobną\?</string>
+  <string name="shopping_list_duplicate_separate">Dodaj osobno</string>
+  <string name="shopping_list_duplicate_title">Już na liście</string>
   <string name="shopping_list_edit">Edytuj listę zakupów</string>
   <string name="shopping_list_form_title">Lista zakupów</string>
   <string name="shopping_list_edit_item">Edytuj tę pozycję</string>
