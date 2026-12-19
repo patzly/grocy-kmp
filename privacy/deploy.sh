@@ -19,7 +19,7 @@ cp "$source/index.html" "$source/privacy.css" "$site/privacy/"
 cp "$source/de/index.html" "$site/privacy/de/"
 
 export WRANGLER_SEND_METRICS=false
-wrangler="npx --yes wrangler@4.169.1"
+wrangler="npx --yes wrangler@4.176.0"
 if ! $wrangler pages project list | grep -q " $project "; then
     $wrangler pages project create "$project" --production-branch=main
 fi
