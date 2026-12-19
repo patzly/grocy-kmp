@@ -1207,6 +1207,10 @@
   <string name="shopping_list_delete">מחיקת רשימת קניות</string>
   <string name="shopping_list_delete_item">מחיקת פריט זה</string>
   <string name="shopping_list_delete_question">למחוק את רשימת הקניות „%1$s”?</string>
+  <string name="shopping_list_duplicate_add">הוספת הכמות</string>
+  <string name="shopping_list_duplicate_message">%1$s כבר ברשימת הקניות הזו (%2$s). להוסיף את הכמות לפריט הקיים או להוסיף פריט נפרד\?</string>
+  <string name="shopping_list_duplicate_separate">הוספה בנפרד</string>
+  <string name="shopping_list_duplicate_title">כבר ברשימה</string>
   <string name="shopping_list_edit">עריכת רשימת הקניות</string>
   <string name="shopping_list_form_title">רשימת קניות</string>
   <string name="shopping_list_edit_item">עריכת פריט זה</string>
