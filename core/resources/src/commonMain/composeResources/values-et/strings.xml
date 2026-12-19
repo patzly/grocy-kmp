@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">See ei ole Grocy sisselogimiskood. Skanni API võtme QR-kood.</string>
   <string name="login_error_calendar_code">See on kalendrilingi kood. Skanni selle asemel API võtme QR-kood.</string>
   <string name="login_error_ha_token_rejected">Home Assistant lükkas juurdepääsutõendi tagasi.</string>
+  <string name="login_error_ha_forbidden">Sinu Home Assistanti kasutaja ei tohi seda lisandmoodulit avada. Kontrolli lisandmooduli slugi või küsi administraatorilt ligipääsu.</string>
   <string name="login_error_addon_not_found">Grocy lisandmoodulit ei leitud Home Assistantist. Kontrolli lisandmooduli slugi.</string>
   <string name="login_error_not_home_assistant">See aadress ei kuulu Home Assistanti serverile.</string>
   <string name="login_error_redirected_to">Server suunab aadressile %1$s. Sisesta selle asemel see aadress.</string>
   <string name="login_error_redirected">Server suunab teisele aadressile. Sisesta aadress, millel Grocy brauseris avaneb.</string>
+  <string name="grocy_unsupported">Grocy versioon pole toetatud</string>
   <string name="login_error_unsupported_version">Selles serveris töötab Grocy %1$s. Rakendus vajab Grocy versiooni %2$s või uuemat, palun uuenda Grocyt.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Saatmata</string>
   <string name="pending_discarded_by">%1$s registreeris selle %2$s, sinu oma %3$s jäi saatmata</string>
   <string name="pending_discarded">Uuesti registreeritud %1$s, sinu oma %2$s jäi saatmata</string>
+  <string name="pending_refused">Server lükkas selle tagasi, sinu oma %1$s jäi registreerimata</string>
   <string name="pending_dismiss">Peida</string>
   <string name="pending_dismiss_all">Peida kõik</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d tegemine jäi saatmata, keegi teine registreeris selle vahepeal</item>
     <item quantity="other">%1$d tegemist jäi saatmata, teised registreerisid need vahepeal</item>
+  </plurals>
+  <string name="pending_refused_message">Server lükkas kirje %1$s tagasi, see jäi registreerimata</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d tegemine jäi saatmata</item>
+    <item quantity="other">%1$d tegemist jäi saatmata</item>
   </plurals>
   <string name="pending_show">Näita</string>
   <string name="recipes_title">Retseptid</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Majapidamistööde määramine</string>
   <string name="settings_server_feature_label_printer">Etiketiprinter</string>
   <string name="settings_certificates">Sertifikaadid</string>
+  <string name="settings_post_quantum">Postkvantkrüpteerimine</string>
+  <string name="settings_post_quantum_hint">Kaitseb ühendusi tulevaste kvantarvutite eest, kui server seda toetab. Lülita välja, kui mõni server pole enam kättesaadav.</string>
+  <string name="settings_post_quantum_default">Alati sees, see seade kasutab seda juba ise</string>
+  <string name="settings_post_quantum_unsupported">Selle seadme Androidi versioon ei toeta seda</string>
   <string name="certificates_client">Kliendisertifikaat</string>
   <string name="certificates_client_none">Vajalik ainult siis, kui server seda nõuab</string>
   <string name="certificates_client_remove">Lõpeta selle sertifikaadi kasutamine</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Leiab ka uuendatud iseallkirjastatud sertifikaadi</string>
   <string name="certificates_check_ok">Serveri sertifikaat on usaldatud</string>
   <string name="certificates_check_failed">Serverit ei õnnestunud kontrollida</string>
+  <string name="certificates_login_description">Kliendisertifikaat, iseallkirjastatud serverid ja krüpteerimine</string>
   <string name="certificates_trust_title">Kas usaldada seda sertifikaati?</string>
   <string name="certificates_trust_message">%1$s kasutab sertifikaati, mida see seade ei usalda. Jätka ainult siis, kui sõrmejälg on sinu serveri oma.</string>
   <string name="certificates_trust_subject">Väljastatud: %1$s</string>
