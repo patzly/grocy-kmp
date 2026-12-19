@@ -34,6 +34,8 @@ data class ProductRoute(
     val name: String? = null,
     /** Back to the form that asked for the product once it is saved, like Grocy's `returnto`. */
     val returnsWhenSaved: Boolean = false,
+    /** The product comes from the server's barcode lookup, the user's presets go over it. */
+    val appliesPresets: Boolean = false,
 ) : DetailRoute
 
 @Serializable

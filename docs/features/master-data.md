@@ -344,6 +344,7 @@ so a new name never silently becomes a similar product.
 - "Add as barcode" clears the field, a hint names the code, and the form saves it with the next
   chosen product (`savePendingBarcode`, a booking with its own values).
 - "External barcode lookup" asks the server's plugin (`STOCK_BARCODE_LOOKUP_PLUGIN`,
-  `barcodes/external-lookup?add=true`), which creates the product; its form opens for checking.
+  `barcodes/external-lookup?add=true`), which creates the product; its form opens for checking
+  with the user's "Presets for new products" over it like Grocy 4.8 (`withPresets`), not saved yet.
   This is the server's own lookup, separate from the app's `docs/features/product-facts.md`.
 - Grocy's letters (P, B, A, E, C) answer on a hardware keyboard and are shown then.

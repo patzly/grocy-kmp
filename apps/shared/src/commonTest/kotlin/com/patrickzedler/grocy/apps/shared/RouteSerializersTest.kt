@@ -93,6 +93,7 @@ class RouteSerializersTest {
         ProductsRoute,
         ProductRoute(),
         ProductRoute(productId = 7),
+        ProductRoute(productId = 7, returnsWhenSaved = true, appliesPresets = true),
         ProductRoute(name = "New", returnsWhenSaved = true),
         LocationsRoute,
         LocationRoute(),

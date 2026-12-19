@@ -35,9 +35,9 @@ Shopping list (`feature:shoppinglist`, `ShoppingListRepository` of `core:data`):
 - The overflow menu has "Open in new window" where the device has windows
   (`docs/features/deep-links.md`), Grocy's list actions (new, edit, copy, delete list, notes edited
   as plain text in a dialog; copy is Grocy's `POST stock/shoppinglist/copy`, which copies name
-  as "Copy of …", description, items and userfields and opens the copy; offered from
-  `GrocyVersions.SHOPPING_LIST_COPY`, the release after 4.7.1 that brings this endpoint), clear list (asks) and clear done items, the stock actions (add products
-  below min. stock amount, overdue/expired ones, "Add all list items to stock") and Print.
+  as "Copy of …", description and items and opens the copy; offered from
+  `GrocyVersions.SHOPPING_LIST_COPY`, Grocy 4.8), clear list (asks) and clear done items, the
+  stock actions (add products below min. stock amount, overdue/expired ones, "Add all list items to stock") and Print.
 - Print opens Grocy's print options (show header, group by product group, layout type table or
   list), saved as Grocy's user settings `shopping_list_print_show_header`,
   `shopping_list_print_group_by_product_group` and `shopping_list_print_layout_type`. "Print" builds

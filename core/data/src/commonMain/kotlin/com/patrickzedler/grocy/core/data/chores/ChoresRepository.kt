@@ -7,6 +7,7 @@ import com.patrickzedler.grocy.core.data.sync.PendingFailures
 import com.patrickzedler.grocy.core.data.sync.PendingRetry
 import com.patrickzedler.grocy.core.data.sync.PendingSender
 import com.patrickzedler.grocy.core.data.sync.ignoringServerErrors
+import com.patrickzedler.grocy.core.data.sync.isRejectedForGood
 import com.patrickzedler.grocy.core.data.sync.sendingWhileReachable
 import com.patrickzedler.grocy.core.data.util.ServerChanges
 import com.patrickzedler.grocy.core.database.GrocyDatabase
@@ -48,7 +49,7 @@ import kotlinx.coroutines.sync.withLock
  * Grocy's chores, offline first: its overview, journal and overview cards as last downloaded.
  * Tracking and undoing work offline: what the server cannot take now is queued with its time and
  * sent once the server can be reached; an execution someone else tracked meanwhile discards it
- * ([DiscardedExecutionsRepository]), so nothing is done twice. Rescheduling is online only. The
+ * ([DiscardedExecutionsRepository]), so nothing is done twice, as does one the server refuses. Rescheduling is online only. The
  * next execution is always what the server computed, never computed here.
  *
  * @param scope where queued changes are sent, the app's scope.
@@ -346,13 +347,19 @@ class ChoresRepository(
         )
         when (replay) {
             QueuedExecutionReplay.SEND -> {
-                val execution = api.trackChore(
-                    connection,
-                    pending.choreId,
-                    pending.trackedTime,
-                    pending.doneByUserId,
-                    pending.skipped,
-                )
+                val execution = try {
+                    api.trackChore(
+                        connection,
+                        pending.choreId,
+                        pending.trackedTime,
+                        pending.doneByUserId,
+                        pending.skipped,
+                    )
+                } catch (e: GrocyApiException.HttpError) {
+                    if (!e.isRejectedForGood) throw e
+                    noticeRefusal(connection, pending, e.serverMessage)
+                    return
+                }
                 dao.upsertExecution(execution.toEntity())
                 sentFromQueue[pending.id] = execution.id
                 val userfields = pending.userfieldValues()
@@ -377,6 +384,32 @@ class ChoresRepository(
                 ).toEntity(),
             )
         }
+    }
+
+    /** Keeps why the server refused [pending], e.g. the product it consumes is not in stock. */
+    private suspend fun noticeRefusal(
+        connection: ServerConnection,
+        pending: PendingChoreExecutionEntity,
+        serverMessage: String?,
+    ) {
+        // Grocy before 4.8 tracks the chore first and fails then, which is no refusal
+        val replay = queuedExecutionReplayOf(
+            knownLastTracked = pending.knownLastTracked,
+            serverLastTracked = api.choreDetails(connection, pending.choreId).lastTracked,
+            trackedTime = pending.trackedTime,
+        )
+        if (replay == QueuedExecutionReplay.ALREADY_SENT) return
+        pendingDao.insertDiscardedExecution(
+            DiscardedExecution(
+                id = 0,
+                kind = ExecutionKind.CHORE,
+                objectId = pending.choreId,
+                name = dao.current(pending.choreId)?.name,
+                trackedTime = pending.trackedTime,
+                serverLastTracked = null,
+                serverMessage = serverMessage,
+            ).toEntity(),
+        )
     }
 
     /** Grocy's "Reschedule next execution"; both null is its "Reset". */

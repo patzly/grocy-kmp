@@ -189,7 +189,8 @@ class GrocyApiMasterDataTest {
             json(
                 """{"stock_decimal_places_amounts":"2","product_presets_location_id":"-1",""" +
                     """"product_presets_qu_id":3,"product_presets_default_due_days":"-1",""" +
-                    """"product_presets_treat_opened_as_out_of_stock":"0"}""",
+                    """"product_presets_treat_opened_as_out_of_stock":"0",""" +
+                    """"product_presets_default_due_type":"2"}""",
             )
         }
 
@@ -204,6 +205,7 @@ class GrocyApiMasterDataTest {
                 quantityUnitId = 3,
                 defaultDueDays = -1,
                 treatOpenedAsOutOfStock = false,
+                defaultDueType = 2,
             ),
             settings.productPresets,
         )

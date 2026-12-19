@@ -267,6 +267,26 @@ class ProductViewModelTest {
     }
 
     @Test
+    fun aProductOfTheBarcodeLookupGetsThePresetsAsUnsavedChanges() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/user/settings",
+            body = """{"product_presets_default_due_days":"12"}""",
+        )
+        environment.repository.refresh()
+
+        val viewModel = ProductViewModel(
+            productId = 1,
+            repository = environment.repository,
+            decimalSeparator = '.',
+            appliesPresets = true,
+        )
+        advanceUntilIdle()
+
+        assertEquals("12", viewModel.ready.form.defaultDueDays.text.toString())
+        assertTrue(viewModel.hasUnsavedChanges)
+    }
+
+    @Test
     fun formShowsTheStoredListPictureOffline() = runTest(dispatcher) {
         val path = "/api/files/productpictures/eDFicmVhZC5qcGc="
         environment.server.respond(path, body = "jpeg")

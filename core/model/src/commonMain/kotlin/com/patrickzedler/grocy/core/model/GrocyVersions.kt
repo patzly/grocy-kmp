@@ -22,11 +22,11 @@ object GrocyVersions {
     /** `POST /stock/products/{productId}/copy`. */
     const val PRODUCT_COPY = "4.7.1"
 
-    /**
-     * `POST /stock/shoppinglist/copy`: not released yet, in Grocy's changelog of the version after
-     * 4.7.1, whatever it is called.
-     */
-    const val SHOPPING_LIST_COPY = "4.7.2"
+    /** `POST /stock/shoppinglist/copy`. */
+    const val SHOPPING_LIST_COPY = "4.8.0"
+
+    /** The user setting `product_presets_default_due_type`. */
+    const val DUE_TYPE_PRESET = "4.8.0"
 
     const val NEWEST_KNOWN_MAJOR = 4
 

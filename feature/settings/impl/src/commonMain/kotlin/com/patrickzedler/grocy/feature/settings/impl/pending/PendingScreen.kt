@@ -55,6 +55,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_discard
 import com.patrickzedler.grocy.core.resources.chore_skipped
+import com.patrickzedler.grocy.core.resources.data_save_failed_details
 import com.patrickzedler.grocy.core.resources.ic_rounded_battery_charging_full
 import com.patrickzedler.grocy.core.resources.ic_rounded_checklist
 import com.patrickzedler.grocy.core.resources.ic_rounded_cleaning_services
@@ -81,6 +82,7 @@ import com.patrickzedler.grocy.core.resources.pending_empty
 import com.patrickzedler.grocy.core.resources.pending_explanation
 import com.patrickzedler.grocy.core.resources.pending_meal_plan_done
 import com.patrickzedler.grocy.core.resources.pending_meal_plan_undone
+import com.patrickzedler.grocy.core.resources.pending_refused
 import com.patrickzedler.grocy.core.resources.pending_rule
 import com.patrickzedler.grocy.core.resources.pending_send_now
 import com.patrickzedler.grocy.core.resources.pending_shopping_list_items
@@ -433,14 +435,15 @@ private fun changeText(change: PendingChange): String {
 
 @Composable
 private fun discardedText(discarded: DiscardedExecution): String {
-    val serverTime = dateTimeText(
-        discarded.serverLastTracked,
-        dateOnly = discarded.serverLastTracked.length == DATE_LENGTH,
-    )
     val ownTime = dateTimeText(
         discarded.trackedTime,
         dateOnly = discarded.trackedTime.length == DATE_LENGTH,
     )
+    val lastTracked = discarded.serverLastTracked ?: return listOfNotNull(
+        stringResource(Res.string.pending_refused, ownTime),
+        discarded.serverMessage?.let { stringResource(Res.string.data_save_failed_details, it) },
+    ).joinToString("\n")
+    val serverTime = dateTimeText(lastTracked, dateOnly = lastTracked.length == DATE_LENGTH)
     return discarded.serverDoneBy?.let {
         stringResource(Res.string.pending_discarded_by, it, serverTime, ownTime)
     } ?: stringResource(Res.string.pending_discarded, serverTime, ownTime)

@@ -106,6 +106,8 @@ internal class ProductViewModel(
     barcode: String? = null,
     /** The text a new product is named after, Grocy's "Add as new product". */
     private val presetName: String? = null,
+    /** The server's barcode lookup just created the product, the user's presets go over it. */
+    private val appliesPresets: Boolean = false,
     /** Goes back once the product is created, like Grocy's `returnto`. */
     val returnsWhenSaved: Boolean = false,
     private val productFacts: ProductFactsRepository? = null,
@@ -219,7 +221,8 @@ internal class ProductViewModel(
         val settings = repository.userSettings.first()
         val features = ProductFormFeatures.of(config)
         val decimals = settings.stockDecimalPlacesAmounts
-        val values = product?.toFormValues(decimals, decimalSeparator)
+        val stored = product?.toFormValues(decimals, decimalSeparator)
+        val values = stored
             ?: newProductValues(settings.productPresets, features)
                 .let { new -> presetName?.let { new.copy(name = it) } ?: new }
         original = product
@@ -235,7 +238,14 @@ internal class ProductViewModel(
         savedValues = values
         savedUserfields = userfields.associate { it.userfield.name to it.value }
         loadState = ProductLoadState.Ready(
-            form = ProductFormState(values),
+            // Not saved yet, so they count as changes
+            form = ProductFormState(
+                if (appliesPresets && stored != null) {
+                    stored.withPresets(settings.productPresets, features)
+                } else {
+                    values
+                },
+            ),
             userfields = userfields,
             features = features,
             decimals = decimals,

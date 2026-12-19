@@ -6,6 +6,7 @@ import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.database.createInMemoryGrocyDatabase
 import com.patrickzedler.grocy.core.model.ServerConnection
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.feature.settings.impl.UserSettingEvent
 import io.ktor.http.HttpMethod
@@ -91,6 +92,35 @@ class StockSettingsViewModelTest {
         advanceUntilIdle()
 
         assertEquals(listOf("""{"value":-1}"""), saved(StockPresetSetting.LOCATION.key))
+    }
+
+    @Test
+    fun dueTypeIsSavedAsGrocysNumber() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.setDueType(DueType.EXPIRATION)
+        advanceUntilIdle()
+
+        assertEquals(listOf("""{"value":2}"""), saved(DUE_TYPE_KEY))
+    }
+
+    @Test
+    fun dueTypeIsOfferedSinceGrocy48() = runTest(dispatcher) {
+        server.respond(
+            FakeGrocyServer.SYSTEM_INFO_PATH,
+            body = """{"grocy_version":{"Version":"4.7.1","ReleaseDate":"2026-09-04"}}""",
+        )
+        val viewModel = viewModel()
+        assertFalse(viewModel.options.value!!.hasDueTypePreset)
+
+        server.respond(
+            FakeGrocyServer.SYSTEM_INFO_PATH,
+            body = """{"grocy_version":{"Version":"4.8.0","ReleaseDate":"2026-12-18"}}""",
+        )
+        repository.refreshSystemInfo()
+        advanceUntilIdle()
+
+        assertTrue(viewModel.options.value!!.hasDueTypePreset)
     }
 
     @Test

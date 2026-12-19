@@ -1260,6 +1260,7 @@
   <string name="pending_discarded_title">Not sent</string>
   <string name="pending_discarded_by">%1$s tracked it on %2$s, yours of %3$s was not sent</string>
   <string name="pending_discarded">Tracked again on %1$s, yours of %2$s was not sent</string>
+  <string name="pending_refused">The server refused it, yours of %1$s was not tracked</string>
   <string name="pending_dismiss">Hide</string>
   <string name="pending_dismiss_all">Hide all</string>
   <plurals name="pending_waiting">
@@ -1275,6 +1276,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d execution was not sent, someone else tracked it meanwhile</item>
     <item quantity="other">%1$d executions were not sent, others tracked them meanwhile</item>
+  </plurals>
+  <string name="pending_refused_message">The server refused %1$s, it was not tracked</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d execution was not sent</item>
+    <item quantity="other">%1$d executions were not sent</item>
   </plurals>
   <string name="pending_show">Show</string>
   <string name="shopping_list_list_with_count" translatable="false">%1$s (%2$d)</string>

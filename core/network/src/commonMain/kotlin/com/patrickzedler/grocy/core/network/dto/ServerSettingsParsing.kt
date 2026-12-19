@@ -175,6 +175,7 @@ internal fun JsonObject.toUserSettings(): UserSettings {
                 ?.toFlag() ?: presets.treatOpenedAsOutOfStock,
             defaultStockLabelType = int("product_presets_default_stock_label_type")
                 ?: presets.defaultStockLabelType,
+            defaultDueType = int("product_presets_default_due_type") ?: presets.defaultDueType,
         ),
     )
 }

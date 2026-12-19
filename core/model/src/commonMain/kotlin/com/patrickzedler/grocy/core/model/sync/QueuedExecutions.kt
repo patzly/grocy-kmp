@@ -39,7 +39,9 @@ data class QueuedUndo(val executionId: Int, val objectId: Int)
 
 /**
  * An execution or charge cycle tracked offline at [trackedTime] that was not sent: the server
- * got another one of [name] at [serverLastTracked] meanwhile, by [serverDoneBy] for chores.
+ * got another one of [name] at [serverLastTracked] meanwhile, by [serverDoneBy] for chores, or
+ * refused it ([serverLastTracked] is null then) with [serverMessage], e.g. because the product
+ * the chore consumes is not in stock.
  */
 data class DiscardedExecution(
     val id: Long,
@@ -47,8 +49,9 @@ data class DiscardedExecution(
     val objectId: Int,
     val name: String?,
     val trackedTime: String,
-    val serverLastTracked: String,
+    val serverLastTracked: String?,
     val serverDoneBy: String? = null,
+    val serverMessage: String? = null,
 )
 
 /** What happens to a queued execution or charge cycle once the server can be reached. */

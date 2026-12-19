@@ -59,6 +59,7 @@ import com.patrickzedler.grocy.core.resources.pending_dismiss
 import com.patrickzedler.grocy.core.resources.pending_empty
 import com.patrickzedler.grocy.core.resources.pending_meal_plan_done
 import com.patrickzedler.grocy.core.resources.pending_meal_plan_undone
+import com.patrickzedler.grocy.core.resources.pending_refused
 import com.patrickzedler.grocy.core.resources.pending_send_now
 import com.patrickzedler.grocy.core.resources.pending_shopping_list_items
 import com.patrickzedler.grocy.core.resources.pending_shopping_list_notes
@@ -285,7 +286,7 @@ private fun DiscardedButton(
                 contentDescription = hide,
             )
         },
-        secondaryLabel = { Text(discardedText(discarded), maxLines = 4) },
+        secondaryLabel = { Text(discardedText(discarded), maxLines = 6) },
         label = {
             Text(
                 text = discarded.name ?: stringResource(Res.string.pending_unknown_name),
@@ -334,8 +335,12 @@ private fun changeText(change: PendingChange): String {
 
 @Composable
 private fun discardedText(discarded: DiscardedExecution): String {
-    val serverTime = dateTimeText(discarded.serverLastTracked)
     val ownTime = dateTimeText(discarded.trackedTime)
+    val lastTracked = discarded.serverLastTracked ?: return listOfNotNull(
+        stringResource(Res.string.pending_refused, ownTime),
+        discarded.serverMessage,
+    ).joinToString("\n")
+    val serverTime = dateTimeText(lastTracked)
     return discarded.serverDoneBy?.let {
         stringResource(Res.string.pending_discarded_by, it, serverTime, ownTime)
     } ?: stringResource(Res.string.pending_discarded, serverTime, ownTime)

@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.model.server
 
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import kotlinx.serialization.Serializable
 
 /**
@@ -124,4 +125,6 @@ data class ProductPresets(
     val defaultDueDays: Int = 0,
     val treatOpenedAsOutOfStock: Boolean = true,
     val defaultStockLabelType: Int = 0,
+    /** Grocy's number of the due date type, known since Grocy 4.8. */
+    val defaultDueType: Int = DueType.BEST_BEFORE.value,
 )

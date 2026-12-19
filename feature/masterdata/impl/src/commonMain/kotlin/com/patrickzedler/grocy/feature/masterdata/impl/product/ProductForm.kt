@@ -276,7 +276,44 @@ internal fun newProductValues(presets: ProductPresets, features: ProductFormFeat
         defaultDueDays = presets.defaultDueDays.toString(),
         treatOpenedAsOutOfStock = presets.treatOpenedAsOutOfStock,
         defaultStockLabelType = StockLabelType.of(presets.defaultStockLabelType),
+        dueType = DueType.of(presets.defaultDueType),
     )
+
+/**
+ * The values of a product the server's barcode lookup created, with the user's "Presets for new
+ * products" over what its plugin chose, like Grocy's form: only presets that are set, and the
+ * options of features that are on.
+ */
+internal fun ProductFormValues.withPresets(
+    presets: ProductPresets,
+    features: ProductFormFeatures,
+): ProductFormValues {
+    val new = newProductValues(presets, features)
+    return copy(
+        locationId = new.locationId ?: locationId,
+        productGroupId = new.productGroupId ?: productGroupId,
+        quIdStock = new.quIdStock ?: quIdStock,
+        quIdPurchase = new.quIdPurchase ?: quIdPurchase,
+        quIdConsume = new.quIdConsume ?: quIdConsume,
+        quIdPrice = new.quIdPrice ?: quIdPrice,
+        defaultDueDays = if (presets.defaultDueDays != 0) new.defaultDueDays else defaultDueDays,
+        treatOpenedAsOutOfStock = if (features.opening) {
+            new.treatOpenedAsOutOfStock
+        } else {
+            treatOpenedAsOutOfStock
+        },
+        defaultStockLabelType = if (features.labelPrinter) {
+            new.defaultStockLabelType
+        } else {
+            defaultStockLabelType
+        },
+        dueType = if (features.dueDates && new.dueType == DueType.EXPIRATION) {
+            new.dueType
+        } else {
+            dueType
+        },
+    )
+}
 
 /**
  * Grocy's rule for the purchase, consume and price unit when the stock unit changes: they follow

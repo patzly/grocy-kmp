@@ -51,7 +51,8 @@ group of Grocy's "User settings", "Manage users" and "Change password" of the ow
 the stock settings at once (`Navigator.navigateAll`), so they look like reached through the
 settings, and back (`StockSettingsRoute.backLeavesSettings`, a `detailPaneMetadata(backLeavesScene)`
 that `NestedDetailSceneStrategy` lets leave the whole scene, and the page's back button) returns to
-the products in one step) and Backup and restore (below) and "Reset all" (below).
+the products in one step; the preset "Due date type" only from `GrocyVersions.DUE_TYPE_PRESET`,
+Grocy 4.8) and Backup and restore (below) and "Reset all" (below).
 - Backup and restore (`BackupSettingsRoute`, a detail page beside the categories, its item marked
   there like a category): "Save settings" writes `grocy-settings-<date>.grocysettings` (the app's
   own type `application/vnd.grocy-kmp.settings+json`) where the user chooses (`rememberFileSaver`,
@@ -121,7 +122,7 @@ the products in one step) and Backup and restore (below) and "Reset all" (below)
   offs counted together)
   with what, when, where they stand and "Discard" after a question, which brings back what
   they changed; then "Not sent" with the executions someone else tracked meanwhile, who and
-  when, each hidden by its button or all at once.
+  when, or the server refused, with its message, each hidden by its button or all at once.
 - Server (`ServerSettingsScreen`): on the demo server first a group of its own with one
   non-clickable `DemoServerWarning` on the item's surface, icon and title in `error` (an
   `errorContainer` stands out too little from `surfaceContainer`) (warning icon, "Public demo

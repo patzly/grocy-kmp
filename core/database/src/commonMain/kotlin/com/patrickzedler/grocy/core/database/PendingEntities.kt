@@ -79,8 +79,10 @@ data class DiscardedExecutionEntity(
     @ColumnInfo(name = "object_id") val objectId: Int,
     val name: String?,
     @ColumnInfo(name = "tracked_time") val trackedTime: String,
-    @ColumnInfo(name = "server_last_tracked") val serverLastTracked: String,
+    /** Null when the server refused it. */
+    @ColumnInfo(name = "server_last_tracked") val serverLastTracked: String?,
     @ColumnInfo(name = "server_done_by") val serverDoneBy: String?,
+    @ColumnInfo(name = "server_message") val serverMessage: String? = null,
 )
 
 /** The execution's userfields as stored, for the replay. */
@@ -131,6 +133,7 @@ fun DiscardedExecution.toEntity() = DiscardedExecutionEntity(
     trackedTime = trackedTime,
     serverLastTracked = serverLastTracked,
     serverDoneBy = serverDoneBy,
+    serverMessage = serverMessage,
 )
 
 /** Null for a kind a newer app version stored. */
@@ -144,5 +147,6 @@ fun DiscardedExecutionEntity.toModel(): DiscardedExecution? {
         trackedTime = trackedTime,
         serverLastTracked = serverLastTracked,
         serverDoneBy = serverDoneBy,
+        serverMessage = serverMessage,
     )
 }

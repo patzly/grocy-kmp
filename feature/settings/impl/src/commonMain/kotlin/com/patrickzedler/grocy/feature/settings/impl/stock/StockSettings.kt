@@ -94,6 +94,8 @@ internal enum class StockPresetSetting(val key: String) {
 
 internal const val LABEL_TYPE_KEY = "product_presets_default_stock_label_type"
 
+internal const val DUE_TYPE_KEY = "product_presets_default_due_type"
+
 /**
  * Checks a typed number of [setting] like Grocy's number picker, which also names the range
  * for an empty field; null when it is fine.

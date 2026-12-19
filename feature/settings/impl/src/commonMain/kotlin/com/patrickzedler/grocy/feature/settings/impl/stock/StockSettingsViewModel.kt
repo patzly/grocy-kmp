@@ -10,6 +10,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.model.GrocyVersions
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
@@ -37,6 +39,8 @@ internal data class StockSettingsOptions(
     val productGroups: List<ProductGroup>,
     val quantityUnits: List<QuantityUnit>,
     val config: ServerConfig,
+    /** Whether the server knows the preset of the due date type. */
+    val hasDueTypePreset: Boolean,
 )
 
 /**
@@ -53,6 +57,7 @@ internal class StockSettingsForm(settings: UserSettings, decimalSeparator: Char)
     )
     var presets by mutableStateOf(StockPresetSetting.entries.associateWith { it.valueOf(settings) })
     var labelType by mutableStateOf(settings.productPresets.defaultStockLabelType)
+    var dueType by mutableStateOf(DueType.of(settings.productPresets.defaultDueType))
     var errors by mutableStateOf<Map<StockNumberSetting, SettingError>>(emptyMap())
 }
 
@@ -71,8 +76,18 @@ internal class StockSettingsViewModel(
         repository.productGroups,
         repository.quantityUnits,
         repository.serverConfig,
-    ) { locations, groups, units, config ->
-        StockSettingsOptions(locations, groups, units, config)
+        repository.systemInfo,
+    ) { locations, groups, units, config, systemInfo ->
+        StockSettingsOptions(
+            locations = locations,
+            productGroups = groups,
+            quantityUnits = units,
+            config = config,
+            hasDueTypePreset = GrocyVersions.isAtLeast(
+                systemInfo?.grocyVersion,
+                GrocyVersions.DUE_TYPE_PRESET,
+            ),
+        )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     var form by mutableStateOf<StockSettingsForm?>(null)
@@ -147,6 +162,14 @@ internal class StockSettingsViewModel(
         form.labelType = type
         save(LABEL_TYPE_KEY, UserSettingValue.Whole(type.toLong())) {
             form.labelType = stored.productPresets.defaultStockLabelType
+        }
+    }
+
+    fun setDueType(type: DueType) {
+        val form = form ?: return
+        form.dueType = type
+        save(DUE_TYPE_KEY, UserSettingValue.Whole(type.value.toLong())) {
+            form.dueType = DueType.of(stored.productPresets.defaultDueType)
         }
     }
 

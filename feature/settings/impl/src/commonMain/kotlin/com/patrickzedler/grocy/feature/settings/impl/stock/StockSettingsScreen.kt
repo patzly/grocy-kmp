@@ -20,11 +20,15 @@ import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_location
 import com.patrickzedler.grocy.core.resources.data_none
 import com.patrickzedler.grocy.core.resources.data_product_group
 import com.patrickzedler.grocy.core.resources.data_quantity_unit
+import com.patrickzedler.grocy.core.resources.product_due_type
+import com.patrickzedler.grocy.core.resources.product_due_type_best_before
+import com.patrickzedler.grocy.core.resources.product_due_type_expiration
 import com.patrickzedler.grocy.core.resources.product_stock_label
 import com.patrickzedler.grocy.core.resources.product_stock_label_none
 import com.patrickzedler.grocy.core.resources.product_stock_label_per_unit
@@ -161,6 +165,9 @@ private fun LazyListScope.stockSettings(
                         count = count,
                     )
                 }
+            }
+            if (config.stockBestBeforeDateTracking && options.hasDueTypePreset) {
+                add { index, count -> DueTypeItem(form, viewModel, index, count) }
             }
             if (config.labelPrinter) {
                 add { index, count -> LabelTypeItem(form, viewModel, index, count) }
@@ -339,6 +346,34 @@ private fun SwitchItem(
         index = index,
         count = count,
     )
+}
+
+/** Grocy's "Due date type" of new products, like in the product form. */
+@Composable
+private fun DueTypeItem(
+    form: StockSettingsForm,
+    viewModel: StockSettingsViewModel,
+    index: Int,
+    count: Int,
+) {
+    SegmentedContainer(index = index, count = count) {
+        SegmentedTexts(headline = stringResource(Res.string.product_due_type))
+        Spacer(Modifier.height(12.dp))
+        ConnectedButtonGroup(
+            options = DueType.entries,
+            checked = form.dueType,
+            onCheckedChange = viewModel::setDueType,
+            modifier = Modifier.fillMaxWidth(),
+            label = { type ->
+                stringResource(
+                    when (type) {
+                        DueType.BEST_BEFORE -> Res.string.product_due_type_best_before
+                        DueType.EXPIRATION -> Res.string.product_due_type_expiration
+                    },
+                )
+            },
+        )
+    }
 }
 
 /** Grocy's "Default stock entry label": no label, a single label or one per unit. */

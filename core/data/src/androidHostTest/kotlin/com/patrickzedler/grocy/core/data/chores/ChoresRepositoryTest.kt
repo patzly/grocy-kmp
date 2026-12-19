@@ -271,6 +271,53 @@ class ChoresRepositoryTest {
     }
 
     @Test
+    fun aQueuedExecutionTheServerRefusesLeavesANoticeWithItsReason() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.track(1, "2026-11-02 10:00:00")
+        server.respond(
+            "/api/chores/1/execute",
+            HttpStatusCode.BadRequest,
+            """{"error_message":"Not enough in stock"}""",
+            HttpMethod.Post,
+        )
+        server.unreachable = false
+
+        repository.sendPendingInBackground()
+
+        assertEquals(emptyList(), repository.queuedExecutions.first())
+        val notice = discarded.discarded.first().single()
+        assertEquals("Vacuum", notice.name)
+        assertEquals("2026-11-02 10:00:00", notice.trackedTime)
+        assertNull(notice.serverLastTracked)
+        assertEquals("Not enough in stock", notice.serverMessage)
+    }
+
+    @Test
+    fun anExecutionOlderGrocyTracksDespiteItsErrorLeavesNoNotice() = runTest(dispatcher) {
+        repository.refresh()
+        server.unreachable = true
+        repository.track(1, "2026-11-02 10:00:00")
+        server.respond(
+            "/api/chores/1/execute",
+            HttpStatusCode.BadRequest,
+            """{"error_message":"Not enough in stock"}""",
+            HttpMethod.Post,
+        )
+        server.unreachable = false
+        server.onRequest = { request ->
+            if (request.url.encodedPath == "/api/chores/1/execute") {
+                server.respond("/api/chores/1", body = """{"last_tracked":"2026-11-02 10:00:00"}""")
+            }
+        }
+
+        repository.sendPendingInBackground()
+
+        assertEquals(emptyList(), repository.queuedExecutions.first())
+        assertEquals(emptyList(), discarded.discarded.first())
+    }
+
+    @Test
     fun theOwnExecutionAlreadyOnTheServerIsNotSentAgain() = runTest(dispatcher) {
         repository.refresh()
         server.unreachable = true

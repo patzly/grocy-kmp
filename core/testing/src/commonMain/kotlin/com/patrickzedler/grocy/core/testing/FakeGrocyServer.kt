@@ -42,6 +42,9 @@ class FakeGrocyServer(
     /** Every request the server received, in order. */
     val requests = mutableListOf<HttpRequestData>()
 
+    /** Called before a request is answered, e.g. to change what the server has afterwards. */
+    var onRequest: (HttpRequestData) -> Unit = {}
+
     /** Requested paths in order without ingress prefix, e.g. "/api/system/info". */
     val requestedPaths: List<String>
         get() = requests.map { it.url.encodedPath.removePrefix(INGRESS_PATH) }
@@ -62,6 +65,7 @@ class FakeGrocyServer(
             if (unreachable || request.url.protocol.name in unreachableSchemes) {
                 throw IOException("Simulated network failure")
             }
+            onRequest(request)
             val path = request.url.encodedPath.removePrefix(INGRESS_PATH)
             val (status, body) = responses["${request.method.value} $path"]
                 ?: responses[path]

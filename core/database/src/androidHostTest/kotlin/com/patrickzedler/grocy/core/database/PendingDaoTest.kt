@@ -102,6 +102,7 @@ class PendingDaoTest {
             trackedTime = "2026-12-05 10:00:00",
             serverLastTracked = "2026-12-05 09:30:00",
             serverDoneBy = "Alice",
+            serverMessage = "Refused",
         )
 
         val id = dao.insertDiscardedExecution(discarded.toEntity())

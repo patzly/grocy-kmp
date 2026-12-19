@@ -251,7 +251,14 @@ fun EntryProviderScope<NavKey>.recipesEntries(
             },
             onOpenProduct = { request ->
                 navigator.navigate(
-                    ProductRoute(request.productId, request.barcode, request.name, true),
+                    ProductRoute(
+                        productId = request.productId,
+                        barcode = request.barcode,
+                        name = request.name,
+                        returnsWhenSaved = true,
+                        // Only the server's barcode lookup names a product
+                        appliesPresets = request.productId != null,
+                    ),
                 )
             },
         )

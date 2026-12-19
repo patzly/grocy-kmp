@@ -189,6 +189,7 @@ class ProductFormTest {
                 defaultDueDays = 5,
                 treatOpenedAsOutOfStock = false,
                 defaultStockLabelType = 2,
+                defaultDueType = 2,
             ),
             allFeatures,
         )
@@ -200,6 +201,43 @@ class ProductFormTest {
         assertEquals("5", values.defaultDueDays)
         assertEquals(false, values.treatOpenedAsOutOfStock)
         assertEquals(StockLabelType.PER_UNIT, values.defaultStockLabelType)
+        assertEquals(DueType.EXPIRATION, values.dueType)
+    }
+
+    @Test
+    fun presetsGoOverAProductOfTheBarcodeLookup() {
+        val lookedUp = ProductFormValues(
+            name = "Milk",
+            locationId = 1,
+            productGroupId = 9,
+            quIdStock = 1,
+            defaultDueDays = "7",
+        )
+
+        val values = lookedUp.withPresets(
+            ProductPresets(locationId = 2, quantityUnitId = 4, defaultDueType = 2),
+            allFeatures,
+        )
+
+        assertEquals("Milk", values.name)
+        assertEquals(2, values.locationId)
+        assertEquals(4, values.quIdStock)
+        assertEquals(DueType.EXPIRATION, values.dueType)
+        // No preset keeps what the lookup chose
+        assertEquals(9, values.productGroupId)
+        assertEquals("7", values.defaultDueDays)
+    }
+
+    @Test
+    fun presetsOfDisabledFeaturesLeaveALookedUpProductAlone() {
+        val lookedUp = ProductFormValues(locationId = 1, treatOpenedAsOutOfStock = true)
+
+        val values = lookedUp.withPresets(
+            ProductPresets(locationId = 2, treatOpenedAsOutOfStock = false, defaultDueType = 2),
+            allFeatures.copy(locations = false, opening = false, dueDates = false),
+        )
+
+        assertEquals(lookedUp, values)
     }
 
     @Test

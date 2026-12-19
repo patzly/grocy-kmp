@@ -39,9 +39,8 @@ class GrocyVersionsTest {
     }
 
     @Test
-    fun shoppingListsAreCopiedOnlyByTheGrocyVersionAfter471() {
+    fun shoppingListsAreCopiedSinceGrocy48() {
         assertFalse(GrocyVersions.isAtLeast("4.7.1", GrocyVersions.SHOPPING_LIST_COPY))
-        assertTrue(GrocyVersions.isAtLeast("4.7.2", GrocyVersions.SHOPPING_LIST_COPY))
         assertTrue(GrocyVersions.isAtLeast("4.8.0", GrocyVersions.SHOPPING_LIST_COPY))
     }
 }

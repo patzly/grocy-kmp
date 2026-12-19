@@ -14,13 +14,15 @@ import com.patrickzedler.grocy.core.model.sync.DiscardedExecution
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.pending_discarded_message
 import com.patrickzedler.grocy.core.resources.pending_discarded_messages
+import com.patrickzedler.grocy.core.resources.pending_not_sent_messages
+import com.patrickzedler.grocy.core.resources.pending_refused_message
 import com.patrickzedler.grocy.core.resources.pending_show
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
 /**
  * Tells once when executions tracked offline were not sent because someone else tracked them
- * meanwhile, with "Show" opening the page of pending changes, where they stay until hidden.
+ * meanwhile or the server refused them, with "Show" opening the page of pending changes, where they stay until hidden.
  */
 @Composable
 internal fun DiscardedExecutionsEffect(
@@ -35,10 +37,26 @@ internal fun DiscardedExecutionsEffect(
         if (news.isEmpty()) return@LaunchedEffect
         told = news.maxOf { it.id }
         val name = news.singleOrNull()?.name
+        val anyRefused = news.any { it.serverLastTracked == null }
         val message = if (name != null) {
-            getString(Res.string.pending_discarded_message, name)
+            getString(
+                if (anyRefused) {
+                    Res.string.pending_refused_message
+                } else {
+                    Res.string.pending_discarded_message
+                },
+                name,
+            )
         } else {
-            getPluralString(Res.plurals.pending_discarded_messages, news.size, news.size)
+            getPluralString(
+                if (anyRefused) {
+                    Res.plurals.pending_not_sent_messages
+                } else {
+                    Res.plurals.pending_discarded_messages
+                },
+                news.size,
+                news.size,
+            )
         }
         val result = snackbarHostState.showNewestSnackbar(
             message = message,

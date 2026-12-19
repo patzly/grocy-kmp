@@ -7,7 +7,7 @@ import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
 
 /** The schema's version; downloads that skip unchanged data compare it too. */
-const val GROCY_DATABASE_VERSION = 17
+const val GROCY_DATABASE_VERSION = 18
 
 /**
  * The local copy of the Grocy data of the logged in server; screens read from here, downloads
@@ -108,6 +108,8 @@ const val GROCY_DATABASE_VERSION = 17
         AutoMigration(from = 15, to = 16),
         // 17 adds the names, pictures and userfield values of the users, Grocy's users page
         AutoMigration(from = 16, to = 17),
+        // 18 adds why the server refused an execution tracked offline
+        AutoMigration(from = 17, to = 18),
     ],
 )
 @ConstructedBy(GrocyDatabaseConstructor::class)

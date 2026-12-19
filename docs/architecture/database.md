@@ -26,7 +26,8 @@ Schema history and the web database driver. Moved from CLAUDE.md.
   someone else tracked them meanwhile (`discarded_executions`; `PendingDao`), an AutoMigration;
   version 16 the items put on shopping lists offline (`pending_shopping_list_additions`), an
   AutoMigration; version 17 the first and last names, pictures and userfield values of `users`
-  for Grocy's users page, an AutoMigration.
+  for Grocy's users page, an AutoMigration; version 18 the server's message of a refused execution
+  (`discarded_executions`), an AutoMigration.
 - Offline changes (CLAUDE.md, "Data and offline behaviour"): every queue is sent by the
   repository that owns it with `PendingSender` (`core:data` `sync`): when asked (the change
   itself, `AppGraph` at app start, a refresh), whenever the device gets a network and, while an
@@ -44,7 +45,8 @@ Schema history and the web database driver. Moved from CLAUDE.md.
   offline execution counts the first). The replay asks the server's last tracked time first
   (`queuedExecutionReplayOf`): not newer sends it, its own time means an earlier attempt got
   through (nothing is sent), anything else discards it into `DiscardedExecutionsRepository`
-  for a notice. `track` answers `TrackedExecution.Sent` or `.Queued`; undoing a queued one
+  for a notice. A chore execution the server refuses (Grocy 4.8 does when the product it consumes
+  is not in stock) leaves a notice with the server's message too. `track` answers `TrackedExecution.Sent` or `.Queued`; undoing a queued one
   forgets it, or undoes what it became if it was sent meanwhile. Undos of sent executions are
   queued too and show as undone in the journal until the server has them.
 - Every queue keeps what it changed before the user's first change (`previous_done`,
