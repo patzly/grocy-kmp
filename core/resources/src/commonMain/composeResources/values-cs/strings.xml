@@ -1801,6 +1801,9 @@
   <string name="behavior_barcode_amount_hint">Při vytváření produktu během nákupu se zadané množství použije pro vytvoření čárového kódu</string>
   <string name="behavior_brand_in_name">Značka v názvu produktu</string>
   <string name="behavior_brand_in_name_hint">Doplní značku před název produktu vyplněného z databáze, např. „Barilla Spaghetti“</string>
+  <string name="behavior_shortcuts">Zkratky ikony aplikace</string>
+  <string name="behavior_shortcuts_hint">Podržením ikony aplikace otevřete přímo jednu z těchto stránek. Většina spouštěčů zobrazuje jen první čtyři nebo pět zapnutých, v tomto pořadí.</string>
+  <string name="behavior_shortcuts_selected">Vybráno %1$d z %2$d</string>
   <string name="product_facts_look_up">Vyhledat čárový kód</string>
   <string name="product_facts_look_up_action">Vyhledat</string>
   <string name="product_facts_look_up_hint">Vyplní formulář z databází produktů</string>
