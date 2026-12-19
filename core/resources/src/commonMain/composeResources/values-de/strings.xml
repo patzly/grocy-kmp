@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Findet auch ein erneuertes selbstsigniertes Zertifikat</string>
   <string name="certificates_check_ok">Das Zertifikat des Servers ist vertrauenswürdig</string>
   <string name="certificates_check_failed">Der Server konnte nicht geprüft werden</string>
-  <string name="certificates_login_description">Client-Zertifikat und selbstsignierte Server</string>
   <string name="certificates_trust_title">Diesem Zertifikat vertrauen?</string>
   <string name="certificates_trust_message">%1$s verwendet ein Zertifikat, dem dieses Gerät nicht vertraut. Fahre nur fort, wenn der Fingerabdruck der deines Servers ist.</string>
   <string name="certificates_trust_subject">Ausgestellt für: %1$s</string>
