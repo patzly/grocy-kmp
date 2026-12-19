@@ -139,10 +139,12 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="login_error_not_login_code">Este no es un código de inicio de sesión de Grocy. Escanea el código QR de una clave de API.</string>
   <string name="login_error_calendar_code">Este es el código de un enlace de calendario. Escanea el código QR de una clave de API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant rechazó el token de acceso.</string>
+  <string name="login_error_ha_forbidden">Tu usuario de Home Assistant no puede abrir este complemento. Comprueba el slug del complemento o pide acceso a un administrador.</string>
   <string name="login_error_addon_not_found">No se encontró el complemento Grocy en Home Assistant. Comprueba el slug del complemento.</string>
   <string name="login_error_not_home_assistant">Esta dirección no pertenece a ningún servidor Home Assistant.</string>
   <string name="login_error_redirected_to">El servidor redirige a %1$s. Introduce esta dirección en su lugar.</string>
   <string name="login_error_redirected">El servidor redirige a otra dirección. Introduce la dirección con la que Grocy se abre en el navegador.</string>
+  <string name="grocy_unsupported">Versión de Grocy no compatible</string>
   <string name="login_error_unsupported_version">Este servidor ejecuta Grocy %1$s. La aplicación necesita Grocy %2$s o posterior; actualiza Grocy.</string>
 
   <!-- Scanner -->
@@ -1270,6 +1272,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="pending_discarded_title">No enviado</string>
   <string name="pending_discarded_by">%1$s lo registró el %2$s, la tuya del %3$s no se envió</string>
   <string name="pending_discarded">Registrado de nuevo el %1$s, la tuya del %2$s no se envió</string>
+  <string name="pending_refused">El servidor lo rechazó, la tuya del %1$s no se registró</string>
   <string name="pending_dismiss">Ocultar</string>
   <string name="pending_dismiss_all">Ocultar todo</string>
   <plurals name="pending_waiting">
@@ -1288,6 +1291,12 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
     <item quantity="one">%1$d ejecución no se envió, otra persona la registró mientras tanto</item>
     <item quantity="many">%1$d ejecuciones no se enviaron, otras personas las registraron mientras tanto</item>
     <item quantity="other">%1$d ejecuciones no se enviaron, otras personas las registraron mientras tanto</item>
+  </plurals>
+  <string name="pending_refused_message">El servidor rechazó %1$s, no se registró</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d ejecución no se envió</item>
+    <item quantity="many">%1$d ejecuciones no se enviaron</item>
+    <item quantity="other">%1$d ejecuciones no se enviaron</item>
   </plurals>
   <string name="pending_show">Mostrar</string>
   <string name="recipes_title">Recetas</string>
@@ -1875,6 +1884,10 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="settings_server_feature_chore_assignments">Asignación de tareas del hogar</string>
   <string name="settings_server_feature_label_printer">Impresora de etiquetas</string>
   <string name="settings_certificates">Certificados</string>
+  <string name="settings_post_quantum">Cifrado poscuántico</string>
+  <string name="settings_post_quantum_hint">Protege las conexiones frente a futuros ordenadores cuánticos si el servidor lo admite. Desactívalo si ya no se puede acceder a un servidor.</string>
+  <string name="settings_post_quantum_default">Siempre activado, este dispositivo ya lo usa por sí mismo</string>
+  <string name="settings_post_quantum_unsupported">No compatible con la versión de Android de este dispositivo</string>
   <string name="certificates_client">Certificado de cliente</string>
   <string name="certificates_client_none">Solo es necesario si tu servidor lo solicita</string>
   <string name="certificates_client_remove">Dejar de usar este certificado</string>
@@ -1888,6 +1901,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="certificates_check_description">También detecta un certificado autofirmado renovado</string>
   <string name="certificates_check_ok">El certificado del servidor es de confianza</string>
   <string name="certificates_check_failed">No se ha podido comprobar el servidor</string>
+  <string name="certificates_login_description">Certificado de cliente, servidores autofirmados y cifrado</string>
   <string name="certificates_trust_title">¿Confiar en este certificado?</string>
   <string name="certificates_trust_message">%1$s usa un certificado en el que este dispositivo no confía. Continúa solo si la huella digital es la de tu servidor.</string>
   <string name="certificates_trust_subject">Emitido para: %1$s</string>
