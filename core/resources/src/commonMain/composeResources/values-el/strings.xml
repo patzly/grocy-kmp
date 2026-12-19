@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">Αυτός δεν είναι κωδικός σύνδεσης Grocy. Σαρώστε τον κωδικό QR ενός κλειδιού API.</string>
   <string name="login_error_calendar_code">Αυτός είναι ο κωδικός ενός συνδέσμου ημερολογίου. Σαρώστε αντί γι’ αυτόν τον κωδικό QR ενός κλειδιού API.</string>
   <string name="login_error_ha_token_rejected">Το Home Assistant απέρριψε το διακριτικό πρόσβασης.</string>
+  <string name="login_error_ha_forbidden">Ο χρήστης σας στο Home Assistant δεν επιτρέπεται να ανοίξει αυτό το πρόσθετο. Ελέγξτε το slug του πρόσθετου ή ζητήστε πρόσβαση από έναν διαχειριστή.</string>
   <string name="login_error_addon_not_found">Το πρόσθετο Grocy δεν βρέθηκε στο Home Assistant. Ελέγξτε το slug του πρόσθετου.</string>
   <string name="login_error_not_home_assistant">Αυτή η διεύθυνση δεν ανήκει σε διακομιστή Home Assistant.</string>
   <string name="login_error_redirected_to">Ο διακομιστής ανακατευθύνει στο %1$s. Εισαγάγετε αυτή τη διεύθυνση.</string>
   <string name="login_error_redirected">Ο διακομιστής ανακατευθύνει σε άλλη διεύθυνση. Εισαγάγετε τη διεύθυνση στην οποία ανοίγει το Grocy στο πρόγραμμα περιήγησης.</string>
+  <string name="grocy_unsupported">Η έκδοση του Grocy δεν υποστηρίζεται</string>
   <string name="login_error_unsupported_version">Αυτός ο διακομιστής εκτελεί Grocy %1$s. Η εφαρμογή χρειάζεται Grocy %2$s ή νεότερο, ενημερώστε το Grocy.</string>
 
   <!-- Scanner -->
@@ -1235,6 +1237,7 @@
   <string name="pending_discarded_title">Δεν στάλθηκε</string>
   <string name="pending_discarded_by">Ο/Η %1$s το κατέγραψε στις %2$s, η δική σας από %3$s δεν στάλθηκε</string>
   <string name="pending_discarded">Καταγράφηκε ξανά στις %1$s, η δική σας από %2$s δεν στάλθηκε</string>
+  <string name="pending_refused">Ο διακομιστής το απέρριψε, η δική σας από %1$s δεν καταγράφηκε</string>
   <string name="pending_dismiss">Απόκρυψη</string>
   <string name="pending_dismiss_all">Απόκρυψη όλων</string>
   <plurals name="pending_waiting">
@@ -1250,6 +1253,11 @@
   <plurals name="pending_discarded_messages">
     <item quantity="one">%1$d εκτέλεση δεν στάλθηκε, κάποιος άλλος την κατέγραψε στο μεταξύ</item>
     <item quantity="other">%1$d εκτελέσεις δεν στάλθηκαν, άλλοι τις κατέγραψαν στο μεταξύ</item>
+  </plurals>
+  <string name="pending_refused_message">Ο διακομιστής απέρριψε το %1$s, δεν καταγράφηκε</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">%1$d εκτέλεση δεν στάλθηκε</item>
+    <item quantity="other">%1$d εκτελέσεις δεν στάλθηκαν</item>
   </plurals>
   <string name="pending_show">Εμφάνιση</string>
   <string name="recipes_title">Συνταγές</string>
@@ -1807,6 +1815,10 @@
   <string name="settings_server_feature_chore_assignments">Ανάθεση μικροδουλειών</string>
   <string name="settings_server_feature_label_printer">Εκτυπωτής ετικετών</string>
   <string name="settings_certificates">Πιστοποιητικά</string>
+  <string name="settings_post_quantum">Μετακβαντική κρυπτογράφηση</string>
+  <string name="settings_post_quantum_hint">Προστατεύει τις συνδέσεις από μελλοντικούς κβαντικούς υπολογιστές, αν το υποστηρίζει ο διακομιστής. Απενεργοποιήστε την αν ένας διακομιστής δεν είναι πλέον προσβάσιμος.</string>
+  <string name="settings_post_quantum_default">Πάντα ενεργή, αυτή η συσκευή τη χρησιμοποιεί ήδη από μόνη της</string>
+  <string name="settings_post_quantum_unsupported">Δεν υποστηρίζεται από την έκδοση Android αυτής της συσκευής</string>
   <string name="certificates_client">Πιστοποιητικό πελάτη</string>
   <string name="certificates_client_none">Χρειάζεται μόνο αν το ζητά ο διακομιστής σας</string>
   <string name="certificates_client_remove">Διακοπή χρήσης αυτού του πιστοποιητικού</string>
@@ -1820,6 +1832,7 @@
   <string name="certificates_check_description">Εντοπίζει και ένα ανανεωμένο αυτο-υπογεγραμμένο πιστοποιητικό</string>
   <string name="certificates_check_ok">Το πιστοποιητικό του διακομιστή είναι αξιόπιστο</string>
   <string name="certificates_check_failed">Δεν ήταν δυνατός ο έλεγχος του διακομιστή</string>
+  <string name="certificates_login_description">Πιστοποιητικό πελάτη, αυτο-υπογεγραμμένοι διακομιστές και κρυπτογράφηση</string>
   <string name="certificates_trust_title">Εμπιστοσύνη σε αυτό το πιστοποιητικό;</string>
   <string name="certificates_trust_message">Το %1$s χρησιμοποιεί πιστοποιητικό που αυτή η συσκευή δεν εμπιστεύεται. Συνεχίστε μόνο αν το αποτύπωμα είναι του διακομιστή σας.</string>
   <string name="certificates_trust_subject">Εκδόθηκε για: %1$s</string>
