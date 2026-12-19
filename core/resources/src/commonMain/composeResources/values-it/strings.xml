@@ -1887,7 +1887,6 @@
   <string name="certificates_check_description">Trova anche un certificato autofirmato rinnovato</string>
   <string name="certificates_check_ok">Il certificato del server è attendibile</string>
   <string name="certificates_check_failed">Impossibile controllare il server</string>
-  <string name="certificates_login_description">Certificato client e server autofirmati</string>
   <string name="certificates_trust_title">Considerare attendibile questo certificato?</string>
   <string name="certificates_trust_message">%1$s usa un certificato che questo dispositivo non considera attendibile. Continua solo se l’impronta digitale è quella del tuo server.</string>
   <string name="certificates_trust_subject">Rilasciato a: %1$s</string>
