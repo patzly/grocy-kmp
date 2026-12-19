@@ -1679,6 +1679,9 @@
   <string name="behavior_barcode_amount_hint">När en produkt skapas under ett köp används den angivna mängden när streckkoden skapas</string>
   <string name="behavior_brand_in_name">Märke i produktnamnet</string>
   <string name="behavior_brand_in_name_hint">Sätter märket före namnet på en produkt som fylls i från en databas, t.ex. ”Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">Genvägar för appikonen</string>
+  <string name="behavior_shortcuts_hint">Håll ned appikonen för att öppna en av de här sidorna direkt. De flesta startskärmsappar visar bara de fyra eller fem första av dem som är påslagna, i den här ordningen.</string>
+  <string name="behavior_shortcuts_selected">%1$d av %2$d valda</string>
   <string name="product_facts_look_up">Slå upp streckkod</string>
   <string name="product_facts_look_up_action">Slå upp</string>
   <string name="product_facts_look_up_hint">Fyller i formuläret från produktdatabaserna</string>
