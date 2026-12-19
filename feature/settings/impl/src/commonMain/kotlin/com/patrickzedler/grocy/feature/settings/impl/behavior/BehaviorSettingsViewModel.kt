@@ -10,7 +10,7 @@ import com.patrickzedler.grocy.core.model.ProductFactsSource
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -18,22 +18,25 @@ import kotlinx.coroutines.launch
 internal class BehaviorSettingsViewModel(
     private val repository: BehaviorSettingsRepository,
     serverConfig: StateFlow<ServerConfig?>,
-    private val hasLauncherShortcuts: Boolean,
+    private val maxShortcuts: Int,
 ) : ViewModel() {
 
     /** Read at app start, so the page shows the stored values in its first frame. */
     val settings: StateFlow<BehaviorSettings?> = repository.settings
 
-    /** The app icon's shortcuts to choose from, none where the platform has none. */
-    val shortcuts: StateFlow<List<LauncherShortcut>> = serverConfig
-        .map(::shortcutsOf)
-        .stateIn(viewModelScope, SharingStarted.Eagerly, shortcutsOf(serverConfig.value))
+    /** The app icon's shortcuts to choose from, null where the platform has none. */
+    val shortcuts: StateFlow<ShortcutSelection?> =
+        combine(serverConfig, repository.settings, ::selectionOf).stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            selectionOf(serverConfig.value, repository.settings.value),
+        )
 
-    private fun shortcutsOf(config: ServerConfig?): List<LauncherShortcut> =
-        if (hasLauncherShortcuts && config != null) {
-            LauncherShortcut.entries.filter { it.isAvailable(config) }
+    private fun selectionOf(config: ServerConfig?, settings: BehaviorSettings?) =
+        if (maxShortcuts > 0 && config != null && settings != null) {
+            ShortcutSelection.of(config, settings.launcherShortcuts, maxShortcuts)
         } else {
-            emptyList()
+            null
         }
 
     fun setSource(source: ProductFactsSource, enabled: Boolean) = update {

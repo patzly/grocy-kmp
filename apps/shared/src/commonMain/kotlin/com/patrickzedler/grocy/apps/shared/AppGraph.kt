@@ -574,8 +574,8 @@ class AppGraph(
             get() = this@AppGraph.masterDataRepository
         override val behaviorSettings: BehaviorSettingsRepository
             get() = behaviorSettingsRepository
-        override val hasLauncherShortcuts: Boolean
-            get() = platform.hasLauncherShortcuts
+        override val maxLauncherShortcuts: Int
+            get() = platform.maxLauncherShortcuts
 
         override val shoppingModeSettings: ShoppingModeSettingsRepository
             get() = shoppingModeSettingsRepository

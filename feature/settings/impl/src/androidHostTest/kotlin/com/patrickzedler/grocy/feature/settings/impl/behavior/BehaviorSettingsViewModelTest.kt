@@ -10,6 +10,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.plus
@@ -36,16 +37,13 @@ class BehaviorSettingsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun TestScope.viewModel(
-        config: ServerConfig = ServerConfig(),
-        hasLauncherShortcuts: Boolean = true,
-    ) = BehaviorSettingsViewModel(
+    private fun TestScope.viewModel(maxShortcuts: Int = 15) = BehaviorSettingsViewModel(
         repository = BehaviorSettingsRepository(
             store,
             backgroundScope + UnconfinedTestDispatcher(testScheduler),
         ),
-        serverConfig = MutableStateFlow(config),
-        hasLauncherShortcuts = hasLauncherShortcuts,
+        serverConfig = MutableStateFlow(ServerConfig()),
+        maxShortcuts = maxShortcuts,
     )
 
     @Test
@@ -57,25 +55,15 @@ class BehaviorSettingsViewModelTest {
         viewModel.setShortcut(LauncherShortcut.PURCHASE, false)
         advanceUntilIdle()
 
-        assertEquals(
-            LauncherShortcut.DEFAULT + LauncherShortcut.MEAL_PLAN - LauncherShortcut.PURCHASE,
-            store.behaviorSettings.value.launcherShortcuts,
-        )
-    }
-
-    @Test
-    fun shortcutsOfFeaturesTheServerTurnedOffAreNoChoice() = runTest(dispatcher) {
-        val viewModel = viewModel(ServerConfig(chores = false))
-
-        assertEquals(
-            LauncherShortcut.entries - LauncherShortcut.CHORES - LauncherShortcut.CHORE_TRACKING,
-            viewModel.shortcuts.value,
-        )
+        val expected =
+            LauncherShortcut.DEFAULT + LauncherShortcut.MEAL_PLAN - LauncherShortcut.PURCHASE
+        assertEquals(expected, store.behaviorSettings.value.launcherShortcuts)
+        assertEquals(expected, viewModel.shortcuts.value?.selected)
     }
 
     @Test
     fun platformsWithoutShortcutsOfferNone() = runTest(dispatcher) {
-        assertEquals(emptyList(), viewModel(hasLauncherShortcuts = false).shortcuts.value)
+        assertNull(viewModel(maxShortcuts = 0).shortcuts.value)
     }
 
     @Test

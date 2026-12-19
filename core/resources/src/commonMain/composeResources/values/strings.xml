@@ -1706,7 +1706,8 @@
   <string name="behavior_brand_in_name">Brand in product name</string>
   <string name="behavior_brand_in_name_hint">Puts the brand before the name of a product filled in from a database, e.g. “Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">App icon shortcuts</string>
-  <string name="behavior_shortcuts_hint">Hold the app icon to open one of these pages directly. Most launchers only show the first four or five that are turned on here.</string>
+  <string name="behavior_shortcuts_hint">Hold the app icon to open one of these pages directly. Most launchers only show the first four or five of those turned on, in this order.</string>
+  <string name="behavior_shortcuts_selected">%1$d of %2$d selected</string>
   <string name="product_facts_look_up">Look up barcode</string>
   <string name="product_facts_look_up_action">Look up</string>
   <string name="product_facts_look_up_hint">Fills in the form from the product databases</string>

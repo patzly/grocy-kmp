@@ -95,9 +95,9 @@ interface PlatformDependencies {
      */
     fun startLauncherShortcuts(shortcuts: Flow<LauncherShortcuts>, scope: CoroutineScope) = Unit
 
-    /** Whether the launcher icon can have shortcuts, so the settings offer them. */
-    val hasLauncherShortcuts: Boolean
-        get() = false
+    /** How many shortcuts the launcher icon can have, 0 where it has none. */
+    val maxLauncherShortcuts: Int
+        get() = 0
 
     /** Starts the app anew: a new process on Android, a reload of the page on the web. */
     fun restartApp()

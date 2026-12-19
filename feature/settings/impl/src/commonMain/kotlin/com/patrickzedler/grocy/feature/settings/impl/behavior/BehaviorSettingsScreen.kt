@@ -17,7 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
@@ -29,10 +33,12 @@ import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.design.withTabularNumbers
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.DateInputOrder
 import com.patrickzedler.grocy.core.model.LauncherShortcut
 import com.patrickzedler.grocy.core.model.ProductFactsSource
+import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.model.text.typedDatePattern
 import com.patrickzedler.grocy.core.resources.Res
@@ -49,6 +55,7 @@ import com.patrickzedler.grocy.core.resources.behavior_product_databases
 import com.patrickzedler.grocy.core.resources.behavior_product_databases_hint
 import com.patrickzedler.grocy.core.resources.behavior_shortcuts
 import com.patrickzedler.grocy.core.resources.behavior_shortcuts_hint
+import com.patrickzedler.grocy.core.resources.behavior_shortcuts_selected
 import com.patrickzedler.grocy.core.resources.behavior_source_beauty
 import com.patrickzedler.grocy.core.resources.behavior_source_food
 import com.patrickzedler.grocy.core.resources.behavior_source_pet_food
@@ -60,6 +67,8 @@ import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffoldContent
 import org.jetbrains.compose.resources.stringResource
+
+private val ShortcutCountSpacing = 8.dp
 
 /**
  * The open product databases first, off until the user turns them on because barcodes then leave
@@ -95,13 +104,7 @@ internal fun BehaviorSettingsScreen(
                 onBarcodeUsesAmountChange = viewModel::setBarcodeUsesAmount,
                 onBrandInNameChange = viewModel::setBrandInProductName,
             )
-            if (shortcuts.isNotEmpty()) {
-                shortcutSettings(
-                    shortcuts = shortcuts,
-                    chosen = current.launcherShortcuts,
-                    onChange = viewModel::setShortcut,
-                )
-            }
+            shortcuts?.let { shortcutSettings(it, onChange = viewModel::setShortcut) }
         }
     }
 }
@@ -170,29 +173,44 @@ private fun LazyListScope.behaviorSettings(
     }
 }
 
-/** In the order of the launcher, which the note above them refers to. */
+/** Grouped like the master data, in the order of the launcher, which the note refers to. */
 private fun LazyListScope.shortcutSettings(
-    shortcuts: List<LauncherShortcut>,
-    chosen: Set<LauncherShortcut>,
+    selection: ShortcutSelection,
     onChange: (LauncherShortcut, Boolean) -> Unit,
 ) {
     segmentedGroup(key = "shortcuts", title = Res.string.behavior_shortcuts) {
-        val count = shortcuts.size + 1
-        SegmentedContainer(index = 0, count = count) {
-            Text(
-                text = stringResource(Res.string.behavior_shortcuts_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        SegmentedContainer(index = 0, count = 1) {
+            Column(verticalArrangement = Arrangement.spacedBy(ShortcutCountSpacing)) {
+                Text(
+                    text = stringResource(Res.string.behavior_shortcuts_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                // Read out when it changes, it also tells why the other switches are off limits
+                Text(
+                    text = stringResource(
+                        Res.string.behavior_shortcuts_selected,
+                        selection.selected.size,
+                        selection.max,
+                    ),
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    style = MaterialTheme.typography.titleSmall.withTabularNumbers(),
+                )
+            }
         }
-        shortcuts.forEachIndexed { index, shortcut ->
-            SegmentedSwitchItem(
-                headline = stringResource(shortcut.label),
-                checked = shortcut in chosen,
-                onCheckedChange = { onChange(shortcut, it) },
-                index = index + 1,
-                count = count,
-            )
+    }
+    selection.groups.forEach { shortcuts ->
+        segmentedGroup(key = "shortcuts_${shortcuts.first().group.name}") {
+            shortcuts.forEachIndexed { index, shortcut ->
+                SegmentedSwitchItem(
+                    headline = stringResource(shortcut.label),
+                    checked = shortcut in selection.selected,
+                    onCheckedChange = { onChange(shortcut, it) },
+                    index = index,
+                    count = shortcuts.size,
+                    enabled = selection.canChange(shortcut),
+                )
+            }
         }
     }
 }
@@ -276,8 +294,11 @@ private fun BehaviorSettingsPreview() {
                 onBrandInNameChange = {},
             )
             shortcutSettings(
-                shortcuts = LauncherShortcut.entries,
-                chosen = LauncherShortcut.DEFAULT,
+                selection = ShortcutSelection.of(
+                    config = ServerConfig(),
+                    chosen = LauncherShortcut.DEFAULT,
+                    max = 15,
+                ),
                 onChange = { _, _ -> },
             )
         }

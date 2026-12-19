@@ -256,7 +256,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
                 BehaviorSettingsViewModel(
                     repository = dependencies.behaviorSettings,
                     serverConfig = dependencies.serverRepository.serverConfig,
-                    hasLauncherShortcuts = dependencies.hasLauncherShortcuts,
+                    maxShortcuts = dependencies.maxLauncherShortcuts,
                 )
             },
             menuViewModel = settingsMenuViewModel(dependencies),

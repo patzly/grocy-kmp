@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.apps.shared
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -26,8 +27,15 @@ internal object AndroidLauncherShortcuts {
         }
     }
 
+    /** The system's limit, launchers may show fewer, which none tells; Android 7.0 has none. */
+    fun max(context: Context): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+            ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
+        } else {
+            0
+        }
+
     private suspend fun apply(context: Context, shortcuts: LauncherShortcuts) {
-        val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
         val infos = shortcuts.available.mapIndexed { rank, shortcut ->
             val label = getString(shortcut.label)
             ShortcutInfoCompat.Builder(context, shortcut.id)
@@ -42,7 +50,7 @@ internal object AndroidLauncherShortcuts {
                 .setRank(rank)
                 .build()
         }
-        val shown = shortcuts.shown.take(max).map { it.id }.toSet()
+        val shown = shortcuts.shown.take(max(context)).map { it.id }.toSet()
         ShortcutManagerCompat.setDynamicShortcuts(context, infos.filter { it.id in shown })
         // Pinned to the home screen they stay, greyed out only while they would open nothing:
         // one the user turned off in the settings still works there

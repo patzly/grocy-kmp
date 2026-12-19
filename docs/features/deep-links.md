@@ -62,12 +62,15 @@ Several windows of the app side by side, like Grocy's pages in several browser t
 
 A long press on the app icon offers the `LauncherShortcut`s (core:model) chosen in the Behavior
 settings ("App icon shortcuts", `BehaviorSettings.launcherShortcuts`, from Android 7.1 on), in the
-order of the enum: by default shopping list, purchase, consume, create task and chore tracking;
+order of the enum: by default shopping list, purchase, consume, chore tracking and create task;
 every other page of Grocy with a use from outside the app can be turned on. Each is one of the
 links above, so it opens like one and books nothing by itself. They are dynamic shortcuts
 (`AndroidLauncherShortcuts`, `ShortcutManagerCompat`), set from the login, the server's feature
 flags and the choice (`launcherShortcutsOf`): none while logged out, none of a feature the server
 turned off, which the settings do not list either; the launcher shows as many as it has room for,
-usually four or five. A shortcut pinned to the home screen keeps working when it is turned off in
-the settings and is greyed out only while it would open nothing. Labels are the app's strings,
-icons adaptive (Material Symbols Rounded in the app's green, a circle on Android 7.1).
+usually four or five, which no launcher tells. The settings group them like the master data, show
+how many of the system's limit (`PlatformDependencies.maxLauncherShortcuts`, mostly 15) are
+selected and disable the others once it is reached (`ShortcutSelection`). A shortcut pinned to the
+home screen keeps working when it is turned off in the settings and is greyed out only while it
+would open nothing. Labels are the app's strings, icons adaptive (Material Symbols Rounded in the
+app's green, a circle on Android 7.1).
