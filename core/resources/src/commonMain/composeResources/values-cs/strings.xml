@@ -1240,6 +1240,10 @@
   <string name="shopping_list_delete">Smazat nákupní seznam</string>
   <string name="shopping_list_delete_item">Smazat tuto položku</string>
   <string name="shopping_list_delete_question">Smazat nákupní seznam „%1$s“?</string>
+  <string name="shopping_list_duplicate_add">Přičíst množství</string>
+  <string name="shopping_list_duplicate_message">%1$s už je na tomto nákupním seznamu (%2$s). Přičíst množství, nebo přidat samostatnou položku\?</string>
+  <string name="shopping_list_duplicate_separate">Přidat zvlášť</string>
+  <string name="shopping_list_duplicate_title">Už je na seznamu</string>
   <string name="shopping_list_edit">Upravit nákupní seznam</string>
   <string name="shopping_list_form_title">Nákupní seznam</string>
   <string name="shopping_list_edit_item">Upravit tuto položku</string>
