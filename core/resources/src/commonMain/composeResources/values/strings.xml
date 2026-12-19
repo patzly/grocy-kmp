@@ -149,10 +149,12 @@
   <string name="login_error_not_login_code">This is no Grocy login code. Scan the QR code of an API key.</string>
   <string name="login_error_calendar_code">This is the code of a calendar link. Scan the QR code of an API key instead.</string>
   <string name="login_error_ha_token_rejected">Home Assistant rejected the access token.</string>
+  <string name="login_error_ha_forbidden">Your Home Assistant user may not open this add-on. Check the add-on slug or ask an administrator for access.</string>
   <string name="login_error_addon_not_found">The Grocy add-on was not found in Home Assistant. Check the add-on slug.</string>
   <string name="login_error_not_home_assistant">This address does not belong to a Home Assistant server.</string>
   <string name="login_error_redirected_to">The server redirects to %1$s. Enter this address instead.</string>
   <string name="login_error_redirected">The server redirects to another address. Enter the address at which Grocy opens in the browser.</string>
+  <string name="grocy_unsupported">Grocy version not supported</string>
   <string name="login_error_unsupported_version">This server runs Grocy %1$s. The app needs Grocy %2$s or newer, please update Grocy.</string>
 
   <!-- Scanner -->

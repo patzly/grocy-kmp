@@ -9,10 +9,14 @@ API key placement and Home Assistant ingress. Moved from CLAUDE.md.
   looks like an unreachable server, because the 401 carries no CORS headers either.
 - Home Assistant ingress (`ServerConnection.HomeAssistant`, Android only,
   `isHomeAssistantIngressSupported`): `WebSocketIngressSessionSource` authenticates on
-  `/api/websocket` with the long-lived token, reads `ingress_entry` of the add-on
-  (`supervisor/api` `/addons/<slug>/info`, default slug `a0d7b954_grocy`) and creates a session
-  (`/ingress/session`); the REST proxy does not allow these endpoints. Requests then go to
-  `<HA URL><ingress_entry>/api/...` with the cookie `ingress_session` plus the Grocy API key.
+  `/api/websocket` with the long-lived token, reads `ingress_url` of the add-on
+  (`supervisor/ingress/info`, default slug `a0d7b954_grocy`) and creates a session
+  (`supervisor/ingress/session`); the REST proxy does not allow these endpoints. Every user who may
+  open the add-on's panel may use both commands; Home Assistant before 2026.11 does not know them
+  (`unknown_command`) and gets `supervisor/api` with `/addons/<slug>/info` and `/ingress/session`,
+  which only administrators may use since 2026.12. `unauthorized` is `HomeAssistantForbidden`, also
+  for a wrong slug of a user without admin rights. Requests then go to
+  `<HA URL><ingress path>/api/...` with the cookie `ingress_session` plus the Grocy API key.
   `HomeAssistantIngress` reuses a session for 10 minutes after its last use (the supervisor ends
   it after 15) and `GrocyApi` retries a 401 once with a fresh session. Slug and ingress path are
   validated, so a server answer can never redirect the API key to another host.
@@ -164,17 +168,22 @@ The watch only follows the trusted certificates, see `docs/features/wear.md`.
   only accepts http(s) URLs with a real host and no whitespace.
 - Error handling: transport errors -> `Unreachable` (catches `Throwable`, Wasm fetch failures
   arrive as `Error`), 401 -> `Unauthorized`, other non-2xx -> `HttpError`, parse failures ->
-  `NotGrocyServer`; Home Assistant: `HomeAssistantTokenRejected`, `AddonNotFound`,
-  `NotHomeAssistant`.
+  `NotGrocyServer`; Home Assistant: `HomeAssistantTokenRejected`,
+  `HomeAssistantForbidden`, `AddonNotFound`, `NotHomeAssistant`.
 - DTOs are `internal` in `core.network.dto` with a `toModel()` mapping into `core:model`.
 - Android allows cleartext HTTP and user CAs on purpose (self-hosted servers), see
   `network_security_config.xml`.
 
 ## Grocy versions
 
-`GrocyVersions` (core:model) names what the app needs: Grocy 4.0.0 at least (numbers as numbers,
-consume and price units, `quantity_unit_conversions_resolved`), so the login stops older servers
-with `GrocyApiException.UnsupportedVersion` and names the version to update to. Features Grocy
+`GrocyVersions` (core:model) names what the app needs: Grocy 4.4.2 at least, the oldest version
+`GrocyServerTest` passes on (`docs/testing.md`; 4.4 added `default_purchase_price_type`, without
+which no product can be saved, 4.4.2 exposes `permission_hierarchy`, which the users'
+permissions need). The login stops older servers with `GrocyApiException.UnsupportedVersion` and names the version to
+update to. Whoever logged in before a raised minimum stays logged in: the start screen and the
+server settings say that the version is not supported (`ServerState.outdatedGrocyVersion`).
+Raise it only for a reason, it locks people out; a field a newer Grocy added is better read
+optionally. Features Grocy
 added later are offered from their version on (`isAtLeast`), e.g. "Copy" of products only from
 4.7.1, whose API copies them; a version not downloaded yet counts as new enough. A major version
 after `NEWEST_KNOWN_MAJOR` logs in, the server settings note that it is newer than the app

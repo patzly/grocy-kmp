@@ -74,6 +74,7 @@ class SessionsViewModel(
                     is GrocyApiException.Unreachable -> SessionError.UNREACHABLE
                     is GrocyApiException.Unauthorized,
                     is GrocyApiException.HomeAssistantTokenRejected,
+                    is GrocyApiException.HomeAssistantForbidden,
                     -> SessionError.REJECTED
                     is GrocyApiException.UntrustedCertificate -> SessionError.UNTRUSTED
                     else -> SessionError.FAILED

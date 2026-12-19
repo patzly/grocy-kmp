@@ -22,6 +22,10 @@ class LoginErrorTest {
             LoginError.HomeAssistantTokenRejected,
             GrocyApiException.HomeAssistantTokenRejected().toLoginError(),
         )
+        assertEquals(
+            LoginError.HomeAssistantForbidden,
+            GrocyApiException.HomeAssistantForbidden().toLoginError(),
+        )
         assertEquals(LoginError.AddonNotFound, GrocyApiException.AddonNotFound().toLoginError())
         assertEquals(
             LoginError.NotHomeAssistant,

@@ -397,6 +397,7 @@ abstract class GrocyWidgetReceiver : GlanceAppWidgetReceiver() {
 internal fun widgetSyncOf(error: GrocyApiException): WidgetSync = when (error) {
     is GrocyApiException.Unauthorized,
     is GrocyApiException.HomeAssistantTokenRejected,
+    is GrocyApiException.HomeAssistantForbidden,
     -> WidgetSync.REJECTED
     else -> WidgetSync.FAILED
 }

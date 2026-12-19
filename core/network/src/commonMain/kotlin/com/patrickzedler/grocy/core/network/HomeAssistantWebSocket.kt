@@ -22,7 +22,7 @@ import kotlinx.serialization.json.put
 private val ADDON_SLUG_REGEX = Regex("^[a-z0-9_]+$")
 
 // A different shape could point the API key to another path or host ("//other.host")
-private val INGRESS_PATH_REGEX = Regex("^/api/hassio_ingress/[A-Za-z0-9_-]+$")
+private val INGRESS_PATH_REGEX = Regex("^(/api/hassio_ingress/[A-Za-z0-9_-]+)(/.*)?$")
 
 /** Text messages of one WebSocket connection, abstracted so the protocol can be tested. */
 internal interface WebSocketMessages {
@@ -91,21 +91,30 @@ internal class IngressSessionHandshake(
         }
         authenticate(connection.accessToken)
 
-        val info = try {
-            supervisorApi(endpoint = "/addons/${connection.addonSlug}/info", method = "get")
-        } catch (e: SupervisorError) {
-            throw GrocyApiException.AddonNotFound(e)
+        val slug = connection.addonSlug
+        val url = try {
+            ingressUrl(slug)
+        } catch (e: CommandError) {
+            throw if (e.isUnauthorized) {
+                GrocyApiException.HomeAssistantForbidden(e)
+            } else {
+                GrocyApiException.AddonNotFound(e)
+            }
         }
-        val ingressPath = info?.get("ingress_entry")?.jsonPrimitive?.contentOrNull
-            ?.takeIf { INGRESS_PATH_REGEX.matches(it) }
+        // Without the add-on's own start page, which may follow the path
+        val ingressPath = url?.let { INGRESS_PATH_REGEX.matchEntire(it) }?.groupValues?.get(1)
             ?: throw GrocyApiException.AddonNotFound()
 
         val session = try {
-            supervisorApi(endpoint = "/ingress/session", method = "post")
-        } catch (e: SupervisorError) {
-            throw GrocyApiException.NotHomeAssistant(e)
+            createSession(slug)
+        } catch (e: CommandError) {
+            throw if (e.isUnauthorized) {
+                GrocyApiException.HomeAssistantForbidden(e)
+            } else {
+                GrocyApiException.NotHomeAssistant(e)
+            }
         }
-        val sessionId = session?.get("session")?.jsonPrimitive?.contentOrNull
+        val sessionId = session.text("session")
             ?: throw GrocyApiException.NotHomeAssistant()
 
         return IngressSession(ingressPath = ingressPath, sessionId = sessionId)
@@ -126,15 +135,40 @@ internal class IngressSessionHandshake(
         }
     }
 
-    /** Calls a supervisor endpoint through Home Assistant and returns its result object. */
-    private suspend fun supervisorApi(endpoint: String, method: String): JsonObject? {
+    /** Home Assistant before 2026.11 has no ingress commands, only the supervisor's API. */
+    private var hasIngressCommands = true
+
+    private suspend fun ingressUrl(slug: String): String? {
+        try {
+            return command("supervisor/ingress/info", "slug" to slug).text("ingress_url")
+        } catch (e: CommandError) {
+            if (!e.isUnknownCommand) throw e
+            hasIngressCommands = false
+        }
+        return supervisorApi(endpoint = "/addons/$slug/info", method = "get").text("ingress_entry")
+    }
+
+    private suspend fun createSession(slug: String): JsonObject? = if (hasIngressCommands) {
+        command("supervisor/ingress/session", "slug" to slug)
+    } else {
+        supervisorApi(endpoint = "/ingress/session", method = "post")
+    }
+
+    private fun JsonObject?.text(key: String): String? =
+        this?.get(key)?.jsonPrimitive?.contentOrNull
+
+    /** Calls a supervisor endpoint, which only administrators may since Home Assistant 2026.12. */
+    private suspend fun supervisorApi(endpoint: String, method: String): JsonObject? =
+        command("supervisor/api", "endpoint" to endpoint, "method" to method)
+
+    /** Sends a command to Home Assistant and returns its result object. */
+    private suspend fun command(type: String, vararg arguments: Pair<String, String>): JsonObject? {
         val id = nextId++
         messages.send(
             buildJsonObject {
                 put("id", id)
-                put("type", "supervisor/api")
-                put("endpoint", endpoint)
-                put("method", method)
+                put("type", type)
+                arguments.forEach { (key, value) -> put(key, value) }
             }.toString(),
         )
         while (true) {
@@ -143,7 +177,7 @@ internal class IngressSessionHandshake(
                 continue
             }
             val success = message.json["success"]?.jsonPrimitive?.contentOrNull == "true"
-            if (!success) throw SupervisorError(message.json["error"].toString())
+            if (!success) throw CommandError(message.json["error"] as? JsonObject)
             return message.json["result"] as? JsonObject
         }
     }
@@ -161,5 +195,9 @@ internal class IngressSessionHandshake(
         val type: String? = json["type"]?.jsonPrimitive?.contentOrNull
     }
 
-    private class SupervisorError(message: String) : Exception(message)
+    private class CommandError(error: JsonObject?) : Exception(error.toString()) {
+        private val code = error?.get("code")?.jsonPrimitive?.contentOrNull
+        val isUnauthorized = code == "unauthorized"
+        val isUnknownCommand = code == "unknown_command"
+    }
 }

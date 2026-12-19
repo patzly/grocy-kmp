@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.login_error_addon_not_found
 import com.patrickzedler.grocy.core.resources.login_error_calendar_code
 import com.patrickzedler.grocy.core.resources.login_error_certificate
+import com.patrickzedler.grocy.core.resources.login_error_ha_forbidden
 import com.patrickzedler.grocy.core.resources.login_error_ha_token_rejected
 import com.patrickzedler.grocy.core.resources.login_error_not_grocy
 import com.patrickzedler.grocy.core.resources.login_error_not_home_assistant
@@ -34,6 +35,9 @@ internal sealed interface LoginError {
     data object NotGrocyServer : LoginError
 
     data object HomeAssistantTokenRejected : LoginError
+
+    /** The Home Assistant user may not open the add-on. */
+    data object HomeAssistantForbidden : LoginError
 
     data object AddonNotFound : LoginError
 
@@ -65,6 +69,7 @@ internal fun Throwable.toLoginError(): LoginError =
         // Login only calls endpoints every Grocy server has, so they are missing at this address
         is GrocyApiException.HttpError if statusCode == 404 -> LoginError.NotGrocyServer
         is GrocyApiException.HomeAssistantTokenRejected -> LoginError.HomeAssistantTokenRejected
+        is GrocyApiException.HomeAssistantForbidden -> LoginError.HomeAssistantForbidden
         is GrocyApiException.AddonNotFound -> LoginError.AddonNotFound
         is GrocyApiException.NotHomeAssistant -> LoginError.NotHomeAssistant
         is GrocyApiException.UntrustedCertificate -> LoginError.UntrustedCertificate
@@ -87,6 +92,7 @@ internal fun LoginError.message(): String = when (this) {
             LoginError.Unauthorized -> Res.string.login_error_unauthorized
             LoginError.NotGrocyServer -> Res.string.login_error_not_grocy
             LoginError.HomeAssistantTokenRejected -> Res.string.login_error_ha_token_rejected
+            LoginError.HomeAssistantForbidden -> Res.string.login_error_ha_forbidden
             LoginError.AddonNotFound -> Res.string.login_error_addon_not_found
             LoginError.NotHomeAssistant -> Res.string.login_error_not_home_assistant
             LoginError.NotLoginCode -> Res.string.login_error_not_login_code

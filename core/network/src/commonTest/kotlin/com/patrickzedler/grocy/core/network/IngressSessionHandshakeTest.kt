@@ -36,12 +36,12 @@ class IngressSessionHandshakeTest {
         Json.parseToJsonElement(sent[index]).jsonObject
 
     @Test
-    fun createsSessionForAddonIngressPath() = runTest {
+    fun createsSessionWithTheIngressCommandsEveryUserMayUse() = runTest {
         val messages = ScriptedMessages(
             AUTH_REQUIRED,
             AUTH_OK,
-            """{"id":1,"type":"result","success":true,"result":{"ingress":true,""" +
-                """"ingress_entry":"/api/hassio_ingress/abc-123_X"}}""",
+            """{"id":1,"type":"result","success":true,"result":{"slug":"a0d7b954_grocy",""" +
+                """"ingress_url":"/api/hassio_ingress/abc-123_X/"}}""",
             """{"id":2,"type":"result","success":true,"result":{"session":"s3ssion"}}""",
         )
 
@@ -50,11 +50,70 @@ class IngressSessionHandshakeTest {
         assertEquals(IngressSession("/api/hassio_ingress/abc-123_X", "s3ssion"), session)
         assertEquals("ha-token", messages.sentJson(0)["access_token"]?.jsonPrimitive?.content)
         assertEquals(
-            "/addons/a0d7b954_grocy/info",
-            messages.sentJson(1)["endpoint"]?.jsonPrimitive?.content,
+            listOf("supervisor/ingress/info", "supervisor/ingress/session"),
+            listOf(1, 2).map { messages.sentJson(it)["type"]?.jsonPrimitive?.content },
         )
-        assertEquals("/ingress/session", messages.sentJson(2)["endpoint"]?.jsonPrimitive?.content)
-        assertEquals("post", messages.sentJson(2)["method"]?.jsonPrimitive?.content)
+        assertEquals(
+            listOf("a0d7b954_grocy", "a0d7b954_grocy"),
+            listOf(1, 2).map { messages.sentJson(it)["slug"]?.jsonPrimitive?.content },
+        )
+    }
+
+    @Test
+    fun theAddonsOwnStartPageIsNoPartOfTheIngressPath() = runTest {
+        val messages = ScriptedMessages(
+            AUTH_REQUIRED,
+            AUTH_OK,
+            """{"id":1,"type":"result","success":true,""" +
+                """"result":{"ingress_url":"/api/hassio_ingress/token/start/page"}}""",
+            """{"id":2,"type":"result","success":true,"result":{"session":"s"}}""",
+        )
+
+        val session = IngressSessionHandshake(messages).run(connection)
+
+        assertEquals("/api/hassio_ingress/token", session.ingressPath)
+    }
+
+    @Test
+    fun olderHomeAssistantCreatesTheSessionThroughTheSupervisorApi() = runTest {
+        val messages = ScriptedMessages(
+            AUTH_REQUIRED,
+            AUTH_OK,
+            UNKNOWN_COMMAND,
+            """{"id":2,"type":"result","success":true,"result":{"ingress":true,""" +
+                """"ingress_entry":"/api/hassio_ingress/abc-123_X"}}""",
+            """{"id":3,"type":"result","success":true,"result":{"session":"s3ssion"}}""",
+        )
+
+        val session = IngressSessionHandshake(messages).run(connection)
+
+        assertEquals(IngressSession("/api/hassio_ingress/abc-123_X", "s3ssion"), session)
+        assertEquals(
+            "/addons/a0d7b954_grocy/info",
+            messages.sentJson(2)["endpoint"]?.jsonPrimitive?.content,
+        )
+        assertEquals("/ingress/session", messages.sentJson(3)["endpoint"]?.jsonPrimitive?.content)
+        assertEquals("post", messages.sentJson(3)["method"]?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun aUserWhoMayNotOpenTheAddonIsReported() = runTest {
+        val unauthorized = """"type":"result","success":false,""" +
+            """"error":{"code":"unauthorized","message":"Unauthorized"}}"""
+        listOf(
+            ScriptedMessages(AUTH_REQUIRED, AUTH_OK, """{"id":1,$unauthorized"""),
+            ScriptedMessages(
+                AUTH_REQUIRED,
+                AUTH_OK,
+                """{"id":1,"type":"result","success":true,""" +
+                    """"result":{"ingress_url":"/api/hassio_ingress/token/"}}""",
+                """{"id":2,$unauthorized""",
+            ),
+        ).forEach { messages ->
+            assertFailsWith<GrocyApiException.HomeAssistantForbidden> {
+                IngressSessionHandshake(messages).run(connection)
+            }
+        }
     }
 
     @Test
@@ -64,7 +123,7 @@ class IngressSessionHandshakeTest {
             AUTH_OK,
             """{"id":7,"type":"event","event":{}}""",
             """{"id":1,"type":"result","success":true,""" +
-                """"result":{"ingress_entry":"/api/hassio_ingress/token"}}""",
+                """"result":{"ingress_url":"/api/hassio_ingress/token/"}}""",
             """{"id":2,"type":"result","success":true,"result":{"session":"s"}}""",
         )
 
@@ -102,7 +161,7 @@ class IngressSessionHandshakeTest {
         val messages = ScriptedMessages(
             AUTH_REQUIRED,
             AUTH_OK,
-            """{"id":1,"type":"result","success":true,"result":{"ingress":false}}""",
+            """{"id":1,"type":"result","success":true,"result":{"ingress_url":null}}""",
         )
 
         assertFailsWith<GrocyApiException.AddonNotFound> {
@@ -116,7 +175,7 @@ class IngressSessionHandshakeTest {
             val messages = ScriptedMessages(
                 AUTH_REQUIRED,
                 AUTH_OK,
-                """{"id":1,"type":"result","success":true,"result":{"ingress_entry":"$it"}}""",
+                """{"id":1,"type":"result","success":true,"result":{"ingress_url":"$it"}}""",
             )
 
             assertFailsWith<GrocyApiException.AddonNotFound> {
@@ -155,5 +214,7 @@ class IngressSessionHandshakeTest {
     private companion object {
         const val AUTH_REQUIRED = """{"type":"auth_required","ha_version":"2026.10.1"}"""
         const val AUTH_OK = """{"type":"auth_ok","ha_version":"2026.10.1"}"""
+        const val UNKNOWN_COMMAND = """{"id":1,"type":"result","success":false,""" +
+            """"error":{"code":"unknown_command","message":"Unknown command."}}"""
     }
 }

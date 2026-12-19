@@ -545,6 +545,10 @@ class WidgetModelTest {
             widgetSyncOf(GrocyApiException.HomeAssistantTokenRejected()),
         )
         assertEquals(
+            WidgetSync.REJECTED,
+            widgetSyncOf(GrocyApiException.HomeAssistantForbidden()),
+        )
+        assertEquals(
             WidgetSync.FAILED,
             widgetSyncOf(GrocyApiException.Unreachable(IllegalStateException())),
         )

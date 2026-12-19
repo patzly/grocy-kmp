@@ -45,6 +45,10 @@ sealed class GrocyApiException(
     /** Home Assistant rejected the access token. */
     class HomeAssistantTokenRejected : GrocyApiException("Access token was rejected")
 
+    /** The user of the access token may not open the add-on in Home Assistant. */
+    class HomeAssistantForbidden(cause: Throwable? = null) :
+        GrocyApiException("The Home Assistant user may not open the add-on", cause)
+
     /** Home Assistant has no add-on with the slug, or it does not support ingress. */
     class AddonNotFound(cause: Throwable? = null) :
         GrocyApiException("Add-on was not found", cause)
