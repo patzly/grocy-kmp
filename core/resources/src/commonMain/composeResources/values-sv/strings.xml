@@ -1174,6 +1174,10 @@
   <string name="shopping_list_delete">Ta bort inköpslista</string>
   <string name="shopping_list_delete_item">Radera den här posten</string>
   <string name="shopping_list_delete_question">Vill du verkligen radera inköpslistan ”%1$s”?</string>
+  <string name="shopping_list_duplicate_add">Lägg till mängden</string>
+  <string name="shopping_list_duplicate_message">%1$s finns redan på den här inköpslistan (%2$s). Vill du lägga till mängden där eller skapa en egen post\?</string>
+  <string name="shopping_list_duplicate_separate">Lägg till separat</string>
+  <string name="shopping_list_duplicate_title">Finns redan på listan</string>
   <string name="shopping_list_edit">Redigera inköpslista</string>
   <string name="shopping_list_form_title">Inköpslista</string>
   <string name="shopping_list_edit_item">Redigera den här posten</string>
