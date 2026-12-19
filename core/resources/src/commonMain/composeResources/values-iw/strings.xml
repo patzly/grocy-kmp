@@ -138,10 +138,12 @@
   <string name="login_error_not_login_code">זה לא קוד כניסה של Grocy. יש לסרוק את קוד ה־QR של מפתח API.</string>
   <string name="login_error_calendar_code">זה הקוד של קישור ללוח שנה. יש לסרוק במקומו את קוד ה־QR של מפתח API.</string>
   <string name="login_error_ha_token_rejected">Home Assistant דחה את אסימון הגישה.</string>
+  <string name="login_error_ha_forbidden">משתמש Home Assistant שלך אינו מורשה לפתוח את התוסף הזה. יש לבדוק את מזהה התוסף (slug) או לבקש גישה ממנהל מערכת.</string>
   <string name="login_error_addon_not_found">תוסף Grocy לא נמצא ב־Home Assistant. יש לבדוק את מזהה התוסף (slug).</string>
   <string name="login_error_not_home_assistant">הכתובת הזו אינה שייכת לשרת Home Assistant.</string>
   <string name="login_error_redirected_to">השרת מפנה אל %1$s. יש להזין כתובת זו במקום.</string>
   <string name="login_error_redirected">השרת מפנה לכתובת אחרת. יש להזין את הכתובת שבה Grocy נפתח בדפדפן.</string>
+  <string name="grocy_unsupported">גרסת Grocy אינה נתמכת</string>
   <string name="login_error_unsupported_version">בשרת זה פועל Grocy %1$s. האפליקציה דורשת Grocy %2$s ומעלה, יש לעדכן את Grocy.</string>
 
   <!-- Scanner -->
@@ -1269,6 +1271,7 @@
   <string name="pending_discarded_title">לא נשלח</string>
   <string name="pending_discarded_by">%1$s רשם/ה זאת ב־%2$s, שלך מ־%3$s לא נשלח</string>
   <string name="pending_discarded">נרשם שוב ב־%1$s, שלך מ־%2$s לא נשלח</string>
+  <string name="pending_refused">השרת דחה את הביצוע, שלך מ־%1$s לא נרשם</string>
   <string name="pending_dismiss">הסתרה</string>
   <string name="pending_dismiss_all">הסתרת הכול</string>
   <plurals name="pending_waiting">
@@ -1287,6 +1290,12 @@
     <item quantity="one">ביצוע %1$d לא נשלח, מישהו אחר רשם אותו בינתיים</item>
     <item quantity="two">%1$d ביצועים לא נשלחו, אחרים רשמו אותם בינתיים</item>
     <item quantity="other">%1$d ביצועים לא נשלחו, אחרים רשמו אותם בינתיים</item>
+  </plurals>
+  <string name="pending_refused_message">השרת דחה את %1$s, הביצוע לא נרשם</string>
+  <plurals name="pending_not_sent_messages">
+    <item quantity="one">ביצוע %1$d לא נשלח</item>
+    <item quantity="two">%1$d ביצועים לא נשלחו</item>
+    <item quantity="other">%1$d ביצועים לא נשלחו</item>
   </plurals>
   <string name="pending_show">הצגה</string>
   <string name="recipes_title">מתכונים</string>
@@ -1874,6 +1883,10 @@
   <string name="settings_server_feature_chore_assignments">הקצאת מטלות</string>
   <string name="settings_server_feature_label_printer">מדפסת תוויות</string>
   <string name="settings_certificates">אישורים</string>
+  <string name="settings_post_quantum">הצפנה פוסט־קוונטית</string>
+  <string name="settings_post_quantum_hint">מגינה על חיבורים מפני מחשבים קוונטיים עתידיים, אם השרת תומך בכך. יש לכבות אם שרת כבר אינו נגיש.</string>
+  <string name="settings_post_quantum_default">תמיד פועלת, המכשיר הזה כבר משתמש בה בעצמו</string>
+  <string name="settings_post_quantum_unsupported">אינה נתמכת בגרסת Android של המכשיר הזה</string>
   <string name="certificates_client">אישור לקוח</string>
   <string name="certificates_client_none">נדרש רק אם השרת מבקש אישור כזה</string>
   <string name="certificates_client_remove">הפסקת השימוש באישור זה</string>
@@ -1887,6 +1900,7 @@
   <string name="certificates_check_description">מאתר גם אישור מחודש בחתימה עצמית</string>
   <string name="certificates_check_ok">האישור של השרת מהימן</string>
   <string name="certificates_check_failed">לא ניתן היה לבדוק את השרת</string>
+  <string name="certificates_login_description">אישור לקוח, שרתים בחתימה עצמית והצפנה</string>
   <string name="certificates_trust_title">לסמוך על אישור זה?</string>
   <string name="certificates_trust_message">%1$s משתמש באישור שמכשיר זה אינו סומך עליו. המשיכו רק אם טביעת האצבע היא של השרת שלכם.</string>
   <string name="certificates_trust_subject">הונפק עבור: %1$s</string>
