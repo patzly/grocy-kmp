@@ -1888,7 +1888,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="certificates_check_description">También detecta un certificado autofirmado renovado</string>
   <string name="certificates_check_ok">El certificado del servidor es de confianza</string>
   <string name="certificates_check_failed">No se ha podido comprobar el servidor</string>
-  <string name="certificates_login_description">Certificado de cliente y servidores autofirmados</string>
   <string name="certificates_trust_title">¿Confiar en este certificado?</string>
   <string name="certificates_trust_message">%1$s usa un certificado en el que este dispositivo no confía. Continúa solo si la huella digital es la de tu servidor.</string>
   <string name="certificates_trust_subject">Emitido para: %1$s</string>
