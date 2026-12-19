@@ -1753,7 +1753,6 @@
   <string name="certificates_check_description">也能找到更新後的自簽憑證</string>
   <string name="certificates_check_ok">伺服器的憑證受信任</string>
   <string name="certificates_check_failed">無法檢查伺服器</string>
-  <string name="certificates_login_description">用戶端憑證和自簽伺服器</string>
   <string name="certificates_trust_title">要信任此憑證嗎？</string>
   <string name="certificates_trust_message">%1$s 使用的憑證不受此裝置信任。僅在指紋與你的伺服器相符時才繼續。</string>
   <string name="certificates_trust_subject">簽發給:%1$s</string>
