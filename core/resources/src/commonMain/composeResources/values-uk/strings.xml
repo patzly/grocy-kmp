@@ -1240,6 +1240,10 @@
   <string name="shopping_list_delete">Видалити список покупок</string>
   <string name="shopping_list_delete_item">Видалити цей пункт</string>
   <string name="shopping_list_delete_question">Видалити список покупок «%1$s»?</string>
+  <string name="shopping_list_duplicate_add">Додати кількість</string>
+  <string name="shopping_list_duplicate_message">%1$s уже є в цьому списку покупок (%2$s). Додати кількість до наявної позиції чи створити окрему\?</string>
+  <string name="shopping_list_duplicate_separate">Додати окремо</string>
+  <string name="shopping_list_duplicate_title">Уже у списку</string>
   <string name="shopping_list_edit">Перейменувати список покупок</string>
   <string name="shopping_list_form_title">Список покупок</string>
   <string name="shopping_list_edit_item">Редагувати цей пункт</string>
