@@ -1820,7 +1820,6 @@
   <string name="certificates_check_description">Yenilenmiş kendinden imzalı sertifikayı da bulur</string>
   <string name="certificates_check_ok">Sunucunun sertifikası güvenilir</string>
   <string name="certificates_check_failed">Sunucu denetlenemedi</string>
-  <string name="certificates_login_description">İstemci sertifikası ve kendinden imzalı sunucular</string>
   <string name="certificates_trust_title">Bu sertifikaya güvenilsin mi?</string>
   <string name="certificates_trust_message">%1$s, bu cihazın güvenmediği bir sertifika kullanıyor. Yalnızca parmak izi sunucunuza aitse devam edin.</string>
   <string name="certificates_trust_subject">Verilen: %1$s</string>
