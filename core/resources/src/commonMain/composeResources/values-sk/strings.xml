@@ -1240,6 +1240,10 @@
   <string name="shopping_list_delete">Odstrániť nákupný zoznam</string>
   <string name="shopping_list_delete_item">Odstrániť túto položku</string>
   <string name="shopping_list_delete_question">Odstrániť nákupný zoznam „%1$s“?</string>
+  <string name="shopping_list_duplicate_add">Pripočítať množstvo</string>
+  <string name="shopping_list_duplicate_message">%1$s už je v tomto nákupnom zozname (%2$s). Pripočítať množstvo alebo pridať samostatnú položku\?</string>
+  <string name="shopping_list_duplicate_separate">Pridať zvlášť</string>
+  <string name="shopping_list_duplicate_title">Už je v zozname</string>
   <string name="shopping_list_edit">Upraviť nákupný zoznam</string>
   <string name="shopping_list_form_title">Nákupný zoznam</string>
   <string name="shopping_list_edit_item">Upraviť túto položku</string>
