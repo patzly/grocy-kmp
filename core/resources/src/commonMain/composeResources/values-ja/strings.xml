@@ -1141,6 +1141,10 @@
   <string name="shopping_list_delete">買い物リストを削除</string>
   <string name="shopping_list_delete_item">項目を削除</string>
   <string name="shopping_list_delete_question">買い物リスト「%1$s」を削除しますか？</string>
+  <string name="shopping_list_duplicate_add">数量を加算</string>
+  <string name="shopping_list_duplicate_message">%1$sはすでにこの買い物リストにあります（%2$s）。数量を加算しますか、それとも別の項目として追加しますか？</string>
+  <string name="shopping_list_duplicate_separate">別に追加</string>
+  <string name="shopping_list_duplicate_title">すでにリストにあります</string>
   <string name="shopping_list_edit">買い物リストを編集</string>
   <string name="shopping_list_form_title">買い物リスト</string>
   <string name="shopping_list_edit_item">項目を編集</string>
