@@ -222,6 +222,8 @@
   <string name="settings_general">Allgemein</string>
   <string name="settings_select_hint">Wähle eine Kategorie, um ihre Einstellungen hier anzuzeigen</string>
   <string name="start_scan_consume">Zum Verbrauchen scannen</string>
+  <string name="start_scan_button">Button „Zum Verbrauchen scannen“</string>
+  <string name="start_scan_button_description">Unten auf der Startseite</string>
   <string name="start_select_hint">Wähle einen Bereich, um ihn hier anzuzeigen</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Du hast %1$d Produkt im Bestand</item>
