@@ -73,6 +73,9 @@ internal class BatteryTrackingViewModel(
 
     val trackedTime = TextFieldState(now())
 
+    // The time the form filled in itself, any other is the user's
+    private var filledInTime = trackedTime.text.toString()
+
     var userfields by mutableStateOf<List<UserfieldInput>>(emptyList())
         private set
 
@@ -115,7 +118,7 @@ internal class BatteryTrackingViewModel(
         viewModelScope.launch { ignoringServerErrors { batteries.refresh() } }
     }
 
-    /** Chooses battery [id] with the current time like Grocy's page. */
+    /** Chooses battery [id] with the current time, one the user entered before stays. */
     fun selectBattery(id: Int?) {
         if (id == batteryId) return
         if (id == null) {
@@ -128,7 +131,8 @@ internal class BatteryTrackingViewModel(
     private fun select(id: Int, movesOn: Boolean) {
         batteryId = id
         errors = errors - BatteryTrackingField.BATTERY
-        setNow()
+        // Grocy's page overwrites a time entered before, which tracked the wrong one (issue 12)
+        if (trackedTime.text.toString() == filledInTime) setNow()
         shownBatteryId.value = id
         if (movesOn) scanner.onValueChosen()
     }
@@ -223,7 +227,8 @@ internal class BatteryTrackingViewModel(
     }
 
     private fun setNow() {
-        trackedTime.setTextAndPlaceCursorAtEnd(now())
+        filledInTime = now()
+        trackedTime.setTextAndPlaceCursorAtEnd(filledInTime)
     }
 
     private suspend fun freshUserfields(): List<UserfieldInput> =

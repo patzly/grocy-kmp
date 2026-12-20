@@ -85,6 +85,9 @@ internal class ChoreTrackingViewModel(
 
     val trackedTime = TextFieldState(now())
 
+    // The time the form filled in itself, any other is the user's
+    private var filledInTime = trackedTime.text.toString()
+
     var doneByUserId by mutableStateOf<Int?>(null)
 
     var isDoneByUnmatched by mutableStateOf(false)
@@ -151,7 +154,7 @@ internal class ChoreTrackingViewModel(
         }
     }
 
-    /** Chooses chore [id] with the time as it tracks it. */
+    /** Chooses chore [id] with the time as it tracks it, one the user entered before stays. */
     fun selectChore(id: Int?) {
         if (id == choreId) return
         if (id == null) {
@@ -164,7 +167,7 @@ internal class ChoreTrackingViewModel(
     private fun select(id: Int, movesOn: Boolean) {
         choreId = id
         errors = errors - ChoreTrackingField.CHORE
-        setNow()
+        fillInTime()
         shownChoreId.value = id
         if (movesOn) scanner.onValueChosen()
     }
@@ -272,9 +275,28 @@ internal class ChoreTrackingViewModel(
         scanner.onFormReset()
     }
 
+    /**
+     * The current time for the chosen chore, unless the user entered one before choosing it
+     * (Grocy's page overwrites it, so the chore was tracked at the wrong time, issue 12): that
+     * one only loses its time of day for a chore tracked by date, or gets the current one.
+     */
+    private fun fillInTime() {
+        val entered = trackedTime.text.toString().trim()
+        if (entered == filledInTime) {
+            setNow()
+            return
+        }
+        val fitting = when {
+            trackDateOnly -> normalizedDateTime(entered)?.take(DATE_LENGTH)
+            else -> normalizedDate(entered)?.plus(now().drop(DATE_LENGTH))
+        }
+        if (fitting != null) trackedTime.setTextAndPlaceCursorAtEnd(fitting)
+    }
+
     private fun setNow() {
         val time = now()
-        trackedTime.setTextAndPlaceCursorAtEnd(if (trackDateOnly) time.take(DATE_LENGTH) else time)
+        filledInTime = if (trackDateOnly) time.take(DATE_LENGTH) else time
+        trackedTime.setTextAndPlaceCursorAtEnd(filledInTime)
     }
 
     private suspend fun freshUserfields(): List<UserfieldInput> =

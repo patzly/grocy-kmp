@@ -180,6 +180,13 @@ class ChoresViewModelsTest {
         }
     }
 
+    /** Chore 3 tracks only dates. */
+    private fun hasDateOnlyChore() = environment.server.respond(
+        "/api/objects/chores",
+        body = """[{"id":1,"name":"Vacuum"},""" +
+            """{"id":3,"name":"Water plants","track_date_only":1}]""",
+    )
+
     @Test
     fun overviewShowsTheDownloadedChores() = runTest(dispatcher) {
         val state = overview().state.value!!
@@ -566,6 +573,39 @@ class ChoresViewModelsTest {
         assertFalse(viewModel.scanner.isOpen)
         assertNull(viewModel.scanner.focusTarget)
         assertEquals(ShownChore(1, "Vacuum"), viewModel.shownChore.value)
+    }
+
+    @Test
+    fun aTimeEnteredBeforeTheChoreStays() = runTest(dispatcher) {
+        val viewModel = tracking()
+        viewModel.trackedTime.edit { replace(0, length, "2026-10-01 07:30:00") }
+
+        viewModel.selectChore(1)
+
+        assertEquals("2026-10-01 07:30:00", viewModel.trackedTime.text.toString())
+    }
+
+    @Test
+    fun aTimeEnteredBeforeAChoreWithoutTimeKeepsItsDate() = runTest(dispatcher) {
+        hasDateOnlyChore()
+        val viewModel = tracking()
+        viewModel.trackedTime.edit { replace(0, length, "2026-10-01 07:30:00") }
+
+        viewModel.selectChore(3)
+
+        assertEquals("2026-10-01", viewModel.trackedTime.text.toString())
+    }
+
+    @Test
+    fun anUntouchedTimeIsSetForTheChosenChore() = runTest(dispatcher) {
+        hasDateOnlyChore()
+        val viewModel = tracking()
+
+        viewModel.selectChore(3)
+        assertEquals(now.take(10), viewModel.trackedTime.text.toString())
+
+        viewModel.selectChore(1)
+        assertEquals(now, viewModel.trackedTime.text.toString())
     }
 
     @Test

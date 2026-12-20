@@ -36,7 +36,7 @@ class BatteriesViewModelsTest {
 
     private val dispatcher = StandardTestDispatcher()
     private val environment = RepositoryTestEnvironment(dispatcher)
-    private val now = "2026-11-04 12:00:00"
+    private var now = "2026-11-04 12:00:00"
     private val settingsStore = FakeSettingsStore()
 
     @BeforeTest
@@ -196,6 +196,26 @@ class BatteriesViewModelsTest {
             FieldError.InvalidDateTime,
             viewModel.errors[BatteryTrackingField.TRACKED_TIME],
         )
+    }
+
+    @Test
+    fun aTimeEnteredBeforeTheBatteryStays() = runTest(dispatcher) {
+        val viewModel = trackingViewModel()
+        viewModel.trackedTime.setTextAndPlaceCursorAtEnd("2026-11-03 10:00:00")
+
+        viewModel.selectBattery(1)
+
+        assertEquals("2026-11-03 10:00:00", viewModel.trackedTime.text.toString())
+    }
+
+    @Test
+    fun anUntouchedTimeIsTheOneTheBatteryIsChosenAt() = runTest(dispatcher) {
+        val viewModel = trackingViewModel()
+        now = "2026-11-04 12:05:00"
+
+        viewModel.selectBattery(1)
+
+        assertEquals("2026-11-04 12:05:00", viewModel.trackedTime.text.toString())
     }
 
     @Test

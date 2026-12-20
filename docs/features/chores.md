@@ -62,7 +62,8 @@ list stay in `feature:masterdata`, the chores settings in `feature:settings`.
   that page); the menu has tracking both ways and skipping, which close the dialog for their
   message with "Undo", rescheduling and the grocycode.
 - Tracking (`ChoreTrackingScreen`, `ChoreTrackingViewModel`): chore (active ones; typed, chosen or
-  scanned, `grcy:c:<id>`), tracked time (now, a date only for chores that track no time), done by
+  scanned, `grcy:c:<id>`), tracked time (now, a date only for chores that track no time; one
+  entered before the chore is chosen stays, Grocy overwrites it), done by
   (the logged in user, with assignments), userfields of `chores_log`. "OK" as FAB, in the toolbar
   "Skip" (off for chores without a schedule), the chore overview (the chosen or last tracked
   chore, like the product overview on Purchase) and back to the top. Like Grocy's page the form

@@ -47,7 +47,8 @@ batteries journal (`/batteriesjournal`), `feature:batteries` with `BatteriesRepo
   popup leaves to its row. The stored values show at once, every opening downloads them again. Buttons
   as on Grocy's card: journal and form; the menu has tracking and the grocycode.
 - Tracking (`BatteryTrackingScreen`, `BatteryTrackingViewModel`): battery (active ones; typed, chosen
-  or scanned, `grcy:b:<id>`), tracked time (now; Grocy's "This can only be before now" is enforced,
+  or scanned, `grcy:b:<id>`), tracked time (now; a time entered before the
+  battery is chosen stays, Grocy overwrites it; Grocy's "This can only be before now" is enforced,
   `FieldError.NotBeforeNow`), userfields of `battery_charge_cycles`. "OK" as FAB, in the toolbar the
   battery overview (the chosen or last tracked battery) and back to the top. Like Grocy's page the
   form starts over once tracked. Focus: `docs/focus.md`; `ScannerForm.BATTERY_TRACKING`.
