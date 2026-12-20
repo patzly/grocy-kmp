@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Ogólne</string>
   <string name="settings_select_hint">Wybierz kategorię, aby wyświetlić tutaj jej ustawienia</string>
+  <string name="start_scan_consume">Skanuj, aby zużyć</string>
   <string name="start_select_hint">Wybierz sekcję, aby wyświetlić ją tutaj</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Masz w zapasach %1$d produkt</item>
@@ -763,6 +764,9 @@
   <string name="product_picture_none">Brak zdjęcia</string>
   <string name="product_picture_choose">Wybierz zdjęcie</string>
   <string name="product_picture_take">Zrób zdjęcie</string>
+  <string name="product_picture_paste">Wklej zdjęcie</string>
+  <string name="product_picture_paste_empty">W schowku nie ma zdjęcia</string>
+  <string name="product_picture_paste_blocked">Przeglądarka nie zezwoliła na dostęp do schowka</string>
   <string name="product_picture_delete">Usuń zdjęcie</string>
   <string name="product_picture_will_delete">Aktualne zdjęcie zostanie usunięte podczas zapisu</string>
   <string name="product_picture_will_upload">Nowe zdjęcie zostanie przesłane przy zapisie</string>
