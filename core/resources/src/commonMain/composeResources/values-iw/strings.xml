@@ -222,6 +222,8 @@
   <string name="settings_general">כללי</string>
   <string name="settings_select_hint">יש לבחור קטגוריה כדי להציג כאן את ההגדרות שלה</string>
   <string name="start_scan_consume">סריקה לצריכה</string>
+  <string name="start_scan_button">כפתור „סריקה לצריכה”</string>
+  <string name="start_scan_button_description">בתחתית מסך הבית</string>
   <string name="start_select_hint">יש לבחור אזור כדי להציג אותו כאן</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">יש לך %1$d מוצר במלאי</item>
