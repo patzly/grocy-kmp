@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Allmänt</string>
   <string name="settings_select_hint">Välj en kategori för att visa dess inställningar här</string>
+  <string name="start_scan_consume">Skanna för att förbruka</string>
   <string name="start_select_hint">Välj ett avsnitt för att visa det här</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Du har %1$d produkt i lager</item>
@@ -723,6 +724,9 @@
   <string name="product_picture_none">Ingen bild tillgänglig</string>
   <string name="product_picture_choose">Välj bild</string>
   <string name="product_picture_take">Ta foto</string>
+  <string name="product_picture_paste">Klistra in bild</string>
+  <string name="product_picture_paste_empty">Det finns ingen bild i urklipp</string>
+  <string name="product_picture_paste_blocked">Webbläsaren tillät inte åtkomst till urklipp</string>
   <string name="product_picture_delete">Radera bild</string>
   <string name="product_picture_will_delete">Den aktuella bilden raderas när du sparar</string>
   <string name="product_picture_will_upload">Den nya bilden laddas upp när du sparar</string>
