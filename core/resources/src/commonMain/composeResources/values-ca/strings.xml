@@ -222,6 +222,8 @@
   <string name="settings_general">General</string>
   <string name="settings_select_hint">Tria una categoria per mostrar-ne la configuració aquí</string>
   <string name="start_scan_consume">Escaneja per consumir</string>
+  <string name="start_scan_button">Botó «Escaneja per consumir»</string>
+  <string name="start_scan_button_description">A la part inferior de la pantalla d’inici</string>
   <string name="start_select_hint">Tria una secció per mostrar-la aquí</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Tens %1$d producte en estoc</item>
