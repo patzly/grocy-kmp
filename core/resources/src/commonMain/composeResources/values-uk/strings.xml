@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Загальні</string>
   <string name="settings_select_hint">Оберіть категорію, щоб показати тут її налаштування</string>
+  <string name="start_scan_consume">Сканувати для вживання</string>
   <string name="start_select_hint">Оберіть розділ, щоб показати його тут</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">У вас у запасі %1$d продукт</item>
@@ -763,6 +764,9 @@
   <string name="product_picture_none">Зображення недоступне</string>
   <string name="product_picture_choose">Вибрати зображення</string>
   <string name="product_picture_take">Зробити фото</string>
+  <string name="product_picture_paste">Вставити зображення</string>
+  <string name="product_picture_paste_empty">У буфері обміну немає зображення</string>
+  <string name="product_picture_paste_blocked">Браузер не дозволив доступ до буфера обміну</string>
   <string name="product_picture_delete">Видалити зображення</string>
   <string name="product_picture_will_delete">Поточне зображення буде видалено при збереженні</string>
   <string name="product_picture_will_upload">Нове зображення буде завантажено під час збереження</string>
