@@ -222,6 +222,8 @@
   <string name="settings_general">Allmänt</string>
   <string name="settings_select_hint">Välj en kategori för att visa dess inställningar här</string>
   <string name="start_scan_consume">Skanna för att förbruka</string>
+  <string name="start_scan_button">Knappen ”Skanna för att förbruka”</string>
+  <string name="start_scan_button_description">Längst ned på startskärmen</string>
   <string name="start_select_hint">Välj ett avsnitt för att visa det här</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Du har %1$d produkt i lager</item>
