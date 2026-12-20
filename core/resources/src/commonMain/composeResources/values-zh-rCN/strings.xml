@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">常规</string>
   <string name="settings_select_hint">选择一个类别以在此显示其设置</string>
+  <string name="start_scan_consume">扫描以消耗</string>
   <string name="start_select_hint">选择一个部分以在此显示</string>
   <plurals name="start_stock_in_stock">
     <item quantity="other">库存中有 %1$d 个产品</item>
@@ -703,6 +704,9 @@
   <string name="product_picture_none">没有可用图片</string>
   <string name="product_picture_choose">选择图片</string>
   <string name="product_picture_take">拍照</string>
+  <string name="product_picture_paste">粘贴图片</string>
+  <string name="product_picture_paste_empty">剪贴板中没有图片</string>
+  <string name="product_picture_paste_blocked">浏览器未允许访问剪贴板</string>
   <string name="product_picture_delete">删除图片</string>
   <string name="product_picture_will_delete">当前图片将在保存时被删除</string>
   <string name="product_picture_will_upload">新图片将在保存时上传</string>
