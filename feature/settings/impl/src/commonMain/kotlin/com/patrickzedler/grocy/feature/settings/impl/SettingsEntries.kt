@@ -98,7 +98,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
             resetViewModel = viewModel {
                 ResetSettingsViewModel(
                     reset = {
-                        SettingsBackup(dependencies.settingsStore).reset()
+                        settingsBackup(dependencies).reset()
                         dependencies.notificationRepository.reset()
                         dependencies.shoppingListNotifications.reset()
                     },
@@ -321,7 +321,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
         BackupSettingsScreen(
             viewModel = viewModel {
                 BackupSettingsViewModel(
-                    backup = SettingsBackup(dependencies.settingsStore),
+                    backup = settingsBackup(dependencies),
                     restartRequired = { isNetworkRestartRequired(dependencies) },
                     openedFile = route.openedFile?.let(dependencies.openedFiles::take),
                 )
@@ -396,3 +396,6 @@ private fun SettingsDependencies.demoServerSwitcher() =
 private fun isNetworkRestartRequired(dependencies: SettingsDependencies): Boolean =
     dependencies.networkSettings.settings.value
         ?.let(dependencies.networkSettings::restartRequired) == true
+
+private fun settingsBackup(dependencies: SettingsDependencies) =
+    SettingsBackup(dependencies.settingsStore, dependencies.appLanguageStore)

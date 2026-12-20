@@ -69,11 +69,14 @@ Grocy 4.8) and Backup and restore (below) and "Reset all" (below).
   A snackbar tells the outcome. `SettingsBackup` (core:data) writes every setting of `SettingsStore`
   the user chose (appearance, scanner engine and options, due date scanning, the forms that open
   with the scanner, behavior, network, start screen, the width of lists beside their details and of
-  two lists side by side, the options of every list and table, the calendar's view) as one JSON
+  two lists side by side, the options of every list and table, the calendar's view, the app's
+  language) as one JSON
   section each under `format` `grocy-kmp-settings` and `version` 1, the same file on every platform
   (the models are `@Serializable` for it). Not in it: logins (credential store), certificates (whom
   the app trusts; a file must never add that), notifications (they need the permission on the
-  device) and the language (the system's per-app setting). Restoring applies each section it can
+  device). The language (the system's per-app setting, read and set through `LanguageStore`) is
+  applied last, because changing it restarts the app; a language the app does not have keeps the
+  current one, and so does resetting all settings. Restoring applies each section it can
   read through the store's setters, so the app shows it at once, and keeps the others: a file of an
   older version restores what it has, sections a newer one changed are skipped, a newer `version` is
   refused with a hint to update. Values the app's own input would never allow (sync interval, proxy

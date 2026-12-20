@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.data.settings
 
+import com.patrickzedler.grocy.core.data.language.AppLanguageStore
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.ScannerEngine
@@ -11,6 +12,7 @@ import com.patrickzedler.grocy.core.model.chores.ChoresOverviewOptions
 import com.patrickzedler.grocy.core.model.equipment.EquipmentOptions
 import com.patrickzedler.grocy.core.model.network.NetworkSettings
 import com.patrickzedler.grocy.core.model.recipes.RecipesOptions
+import com.patrickzedler.grocy.core.model.resolveAppLanguage
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListOptions
@@ -20,6 +22,7 @@ import com.patrickzedler.grocy.core.model.stock.StockOverviewOptions
 import com.patrickzedler.grocy.core.model.tasks.TasksOverviewOptions
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.SetSerializer
@@ -56,9 +59,12 @@ sealed interface BackupContent {
  *
  * Each setting is its own section. Restoring applies those it can read and keeps the others,
  * so a file of an older or newer version restores what both know. [reset] returns the same
- * settings to their defaults.
+ * settings to their defaults, only the language stays.
  */
-class SettingsBackup(private val store: SettingsStore) {
+class SettingsBackup(
+    private val store: SettingsStore,
+    private val languageStore: AppLanguageStore,
+) {
 
     private val sections: List<Section<*>> = listOf(
         Section(
@@ -244,10 +250,28 @@ class SettingsBackup(private val store: SettingsStore) {
         ),
     )
 
+    /** Empty for the system's language. Applied last, as it restarts the screen. */
+    private val language = Section(
+        key = "language",
+        serializer = String.serializer(),
+        current = languageStore.language.map { it.orEmpty() },
+        default = "",
+        apply = ::applyLanguage,
+    )
+
+    private val savedSections = sections + language
+
+    private fun applyLanguage(tag: String) {
+        val known = resolveAppLanguage(tag)
+        // A language only a newer version has keeps the current one
+        if (tag.isNotBlank() && known == null) return
+        if (known != languageStore.language.value) languageStore.setLanguage(known)
+    }
+
     /** The current settings as the text of a backup file. */
     suspend fun export(): String {
         val settings = buildJsonObject {
-            sections.forEach { section -> section.export()?.let { put(section.key, it) } }
+            savedSections.forEach { section -> section.export()?.let { put(section.key, it) } }
         }
         val file = buildJsonObject {
             put(FORMAT_KEY, JsonPrimitive(FORMAT))
@@ -274,7 +298,7 @@ class SettingsBackup(private val store: SettingsStore) {
             format != FORMAT || version == null || settings == null -> BackupContent.Invalid
             version > VERSION -> BackupContent.FromNewerVersion
             else -> {
-                val known = sections.count { it.key in settings }
+                val known = savedSections.count { it.key in settings }
                 if (known == 0) {
                     BackupContent.Invalid
                 } else {
@@ -286,9 +310,9 @@ class SettingsBackup(private val store: SettingsStore) {
 
     /** Applies the settings [content] holds; returns how many of its sections were readable. */
     suspend fun restore(content: BackupContent.Settings): Int =
-        sections.count { section -> section.restore(content.values) }
+        savedSections.count { section -> section.restore(content.values) }
 
-    /** Returns every setting a backup holds to its default, what a new installation has. */
+    /** Returns every setting but the language to its default, what a new installation has. */
     suspend fun reset() {
         sections.forEach { it.reset() }
     }

@@ -4,6 +4,7 @@ import com.patrickzedler.grocy.core.data.settings.SettingsBackup
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.text.epochDayOf
+import com.patrickzedler.grocy.core.testing.FakeAppLanguageStore
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -27,7 +28,7 @@ class BackupSettingsViewModelTest {
     private var restartRequired = false
 
     private val viewModel = BackupSettingsViewModel(
-        backup = SettingsBackup(store),
+        backup = SettingsBackup(store, FakeAppLanguageStore()),
         restartRequired = { restartRequired },
         today = { epochDayOf("2026-12-06")!! },
     )
@@ -43,7 +44,9 @@ class BackupSettingsViewModelTest {
     }
 
     private suspend fun backupOf(appearance: AppearanceSettings): ByteArray =
-        SettingsBackup(FakeSettingsStore(appearance = appearance)).export().encodeToByteArray()
+        SettingsBackup(FakeSettingsStore(appearance = appearance), FakeAppLanguageStore())
+            .export()
+            .encodeToByteArray()
 
     @Test
     fun backupFileIsNamedAfterTodayAndHoldsTheSettings() = runTest {
@@ -60,7 +63,7 @@ class BackupSettingsViewModelTest {
         val opened = backupOf(AppearanceSettings(theme = AppTheme.LIGHT))
 
         val viewModel = BackupSettingsViewModel(
-            backup = SettingsBackup(store),
+            backup = SettingsBackup(store, FakeAppLanguageStore()),
             restartRequired = { restartRequired },
             openedFile = opened,
         )
@@ -71,7 +74,7 @@ class BackupSettingsViewModelTest {
     @Test
     fun openedFileThatIsNoBackupSaysSo() {
         val viewModel = BackupSettingsViewModel(
-            backup = SettingsBackup(store),
+            backup = SettingsBackup(store, FakeAppLanguageStore()),
             restartRequired = { restartRequired },
             openedFile = "not a backup".encodeToByteArray(),
         )

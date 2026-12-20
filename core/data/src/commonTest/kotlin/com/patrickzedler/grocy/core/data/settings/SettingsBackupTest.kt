@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.model.start.StartLayout
 import com.patrickzedler.grocy.core.model.stock.StockOverviewField
 import com.patrickzedler.grocy.core.model.stock.StockOverviewGrouping
 import com.patrickzedler.grocy.core.model.stock.StockOverviewOptions
+import com.patrickzedler.grocy.core.testing.FakeAppLanguageStore
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -59,9 +60,9 @@ class SettingsBackupTest {
 
     @Test
     fun restoringABackupOnAnotherDeviceBringsBackEverySetting() = runTest {
-        val text = SettingsBackup(changed).export()
+        val text = SettingsBackup(changed, FakeAppLanguageStore()).export()
         val other = FakeSettingsStore()
-        val backup = SettingsBackup(other)
+        val backup = SettingsBackup(other, FakeAppLanguageStore())
 
         val content = assertIs<BackupContent.Settings>(backup.read(text))
         val restored = backup.restore(content)
@@ -92,9 +93,65 @@ class SettingsBackupTest {
             splitColumnsWidth.value = PaneLayoutRepository.DEFAULT_LIST_PANE_WIDTH
         }
 
-        SettingsBackup(changed).reset()
+        SettingsBackup(changed, FakeAppLanguageStore()).reset()
 
-        assertEquals(SettingsBackup(fresh).export(), SettingsBackup(changed).export())
+        assertEquals(
+            SettingsBackup(fresh, FakeAppLanguageStore()).export(),
+            SettingsBackup(changed, FakeAppLanguageStore()).export(),
+        )
+    }
+
+    @Test
+    fun languageIsRestoredToo() = runTest {
+        val text = SettingsBackup(changed, FakeAppLanguageStore("pt-BR")).export()
+        val language = FakeAppLanguageStore()
+        val backup = SettingsBackup(FakeSettingsStore(), language)
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
+
+        assertEquals("pt-BR", language.language.value)
+    }
+
+    @Test
+    fun backupInTheSystemsLanguageBringsThatBack() = runTest {
+        val text = SettingsBackup(changed, FakeAppLanguageStore()).export()
+        val language = FakeAppLanguageStore("de")
+        val backup = SettingsBackup(FakeSettingsStore(), language)
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
+
+        assertNull(language.language.value)
+    }
+
+    @Test
+    fun languageStaysWithoutOneInTheFileOrAnUnknownOne() = runTest {
+        val language = FakeAppLanguageStore("de")
+        val backup = SettingsBackup(FakeSettingsStore(), language)
+
+        for (settings in listOf(""""calendarView": "WEEK"""", """"language": "tlh"""")) {
+            backup.restore(assertIs<BackupContent.Settings>(backup.read(backupOf(settings))))
+        }
+
+        assertEquals("de", language.language.value)
+    }
+
+    @Test
+    fun theSameLanguageDoesNotRestartTheScreen() = runTest {
+        val language = FakeAppLanguageStore("de")
+        val backup = SettingsBackup(FakeSettingsStore(), language)
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(backup.export())))
+
+        assertEquals(0, language.changes)
+    }
+
+    @Test
+    fun resetKeepsTheLanguage() = runTest {
+        val language = FakeAppLanguageStore("de")
+
+        SettingsBackup(changed, language).reset()
+
+        assertEquals("de", language.language.value)
     }
 
     @Test
@@ -105,7 +162,7 @@ class SettingsBackupTest {
             notificationSettings = defaults.with(NotificationKind.STOCK, stock),
         )
 
-        val text = SettingsBackup(store).export()
+        val text = SettingsBackup(store, FakeAppLanguageStore()).export()
 
         assertFalse("notification" in text.lowercase())
         assertFalse("certificate" in text.lowercase())
@@ -130,7 +187,7 @@ class SettingsBackupTest {
             }
         """.trimIndent()
         val store = FakeSettingsStore()
-        val backup = SettingsBackup(store)
+        val backup = SettingsBackup(store, FakeAppLanguageStore())
 
         backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
 
@@ -165,7 +222,7 @@ class SettingsBackupTest {
                 """"futureSection": {"x": 1}""",
         )
         val store = FakeSettingsStore()
-        val backup = SettingsBackup(store)
+        val backup = SettingsBackup(store, FakeAppLanguageStore())
         val content = assertIs<BackupContent.Settings>(backup.read(text))
 
         val restored = backup.restore(content)
@@ -186,7 +243,7 @@ class SettingsBackupTest {
                 """"listPaneWidth": 150""",
         )
         val store = FakeSettingsStore()
-        val backup = SettingsBackup(store)
+        val backup = SettingsBackup(store, FakeAppLanguageStore())
 
         backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
 
@@ -198,7 +255,7 @@ class SettingsBackupTest {
 
     @Test
     fun otherFilesAreNoBackup() {
-        val backup = SettingsBackup(FakeSettingsStore())
+        val backup = SettingsBackup(FakeSettingsStore(), FakeAppLanguageStore())
 
         assertEquals(BackupContent.Invalid, backup.read("not json"))
         assertEquals(BackupContent.Invalid, backup.read("[1, 2]"))
@@ -209,7 +266,7 @@ class SettingsBackupTest {
 
     @Test
     fun fileOfANewerFormatIsNamedAsSuch() {
-        val backup = SettingsBackup(FakeSettingsStore())
+        val backup = SettingsBackup(FakeSettingsStore(), FakeAppLanguageStore())
 
         val content = backup.read(
             """{"format": "grocy-kmp-settings", "version": 2, "settings": {}}""",
