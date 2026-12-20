@@ -43,7 +43,7 @@ Signing reads `RELEASE_*` and `NIGHTLY_*` variables (`KEYSTORE_PATH`, `KEYSTORE_
 
 ## Store texts
 
-F-Droid and IzzyOnDroid read `fastlane/metadata/android/<locale>/` (`en-US`, `de-DE`): title,
-short description (at most 80 characters), full description (at most 4000), and
+F-Droid and IzzyOnDroid read `fastlane/metadata/android/en-US/`, in English only: title, short
+description (at most 80 characters), full description (at most 4000), and
 `changelogs/<versionCode>.txt` (at most 500) for every release. They describe the FOSS app, so no
 Play-only features.
