@@ -44,6 +44,18 @@ class StartSectionTest {
     }
 
     @Test
+    fun theScanButtonConsumesWithTheScannerOpen() {
+        assertTrue(scanToConsumeRoute().opensScanner)
+        assertTrue(showsScanButton(StartLayout.Default.groups(null)))
+    }
+
+    @Test
+    fun withoutTheStockSectionThereIsNoScanButton() {
+        assertFalse(showsScanButton(listOf(listOf(StartSection.TASKS))))
+        assertFalse(showsScanButton(emptyList()))
+    }
+
+    @Test
     fun sectionsOpenTheirPage() {
         assertEquals(StockOverviewRoute, StartSection.STOCK_OVERVIEW.route())
         assertEquals(ShoppingListRoute(), StartSection.SHOPPING_LIST.route())

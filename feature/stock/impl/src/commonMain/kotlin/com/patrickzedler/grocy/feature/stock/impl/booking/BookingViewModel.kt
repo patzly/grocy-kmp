@@ -246,13 +246,17 @@ internal class BookingViewModel(
         else -> false
     }
 
-    /** Turns Grocy's scan mode of this page on or off; saved for the user like in Grocy. */
+    /**
+     * Turns Grocy's scan mode of this page on or off; saved for the user like in Grocy. Who turns
+     * it on wants to scan, so the scanner opens and the page opens with it from then on.
+     */
     fun setScanMode(enabled: Boolean) {
         val key = when (kind) {
             BookingKind.PURCHASE -> "scan_mode_purchase_enabled"
             BookingKind.CONSUME -> "scan_mode_consume_enabled"
             else -> return
         }
+        if (enabled && !scanner.isOpen) scanner.toggle()
         viewModelScope.launch {
             changeErrorOf { masterData.saveUserSetting(key, UserSettingValue.Flag(enabled)) }
                 ?.let { eventChannel.send(BookingEvent.Failed(it)) }

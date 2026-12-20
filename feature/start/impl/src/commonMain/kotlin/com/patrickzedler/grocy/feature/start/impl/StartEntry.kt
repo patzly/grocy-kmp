@@ -111,6 +111,7 @@ fun EntryProviderScope<NavKey>.startEntry(
             onSettingsClick = { navigator.navigate(SettingsRoute) },
             // Beside the start screen like its sections, in place of the one shown there
             onStockActionClick = { action -> navigator.openDetail(action.route) },
+            onScanClick = { navigator.openDetail(scanToConsumeRoute()) },
             // In wide windows beside the shopping list, else a quick add of its own
             onShoppingListAddClick = { listId ->
                 navigator.navigateAll(shoppingListAddRoutes(listId, isBesideDetail))
@@ -161,6 +162,9 @@ internal fun StartSection.route(calendarView: CalendarView? = null): Route = whe
  */
 internal fun StartSection.opensBesideStart(route: Route): Boolean =
     route is DetailRoute && (route !is CalendarRoute || !route.fillsWindow)
+
+/** Consume with the camera open, one tap from the start screen (issue 14). */
+internal fun scanToConsumeRoute() = ConsumeRoute(opensScanner = true)
 
 /** The stock page of the start screen's button [this], beside the start screen. */
 internal val StockAction.route: BookingRoute

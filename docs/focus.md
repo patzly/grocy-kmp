@@ -38,7 +38,7 @@ recipe ingredient, meal plan product, barcode dialog, chore and battery tracking
 - The form opens with the scanner and no keyboard if the scanner was used last, else with the
   focus in the field and the keyboard. It shows that in its first frame, the repository is an
   eager flow.
-- The scanner button sets it. Closing the scanner focuses the field, opening it closes the
+- The scanner button sets it, and turning on scan mode opens the scanner the same way. Closing the scanner focuses the field, opening it closes the
   keyboard, which would cover the camera.
 - A scan means "the scanner": it closes the scanner and the amount takes the focus, but the next
   empty form opens with the scanner again. Scan mode leaves it open and books. Where everything
@@ -46,7 +46,7 @@ recipe ingredient, meal plan product, barcode dialog, chore and battery tracking
   would only cover the FAB, one tap on which books.
 - Tapping into the field while scanning means "the keyboard": the scanner closes and that is
   remembered.
-- Opened to scan (the stock overview's scan menu, `opensScanner`): the form scans this time
+- Opened to scan (the stock overview's scan menu, the start screen's FAB, `opensScanner`): the form scans this time
   whatever was remembered, also after each booking, and its scans change nothing remembered;
   the next normal opening is as before. Only the user's own choice there (the scanner button,
   typing in the field) is remembered as usual and ends the scanning.

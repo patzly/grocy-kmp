@@ -2,9 +2,11 @@ package com.patrickzedler.grocy.core.design.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenuPopupPositionProvider
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
@@ -92,6 +94,41 @@ fun FloatingToolbarWithFab(
         scrollBehavior = scrollBehavior,
         content = content,
     )
+}
+
+/**
+ * The screen's main action as FAB on its own, for the floatingToolbar slot of a
+ * [SegmentedListScreen] without other actions, aligned to the bottom end. It looks and hides like
+ * the FAB of a [FloatingToolbarWithFab].
+ */
+@Composable
+fun ScreenFab(
+    scrollBehavior: FloatingToolbarScrollBehavior,
+    painter: Painter,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = LocalHapticFeedback.current
+    HapticTooltipBox(
+        text = description,
+        modifier = modifier
+            // The screen places the bar of a toolbar, which lies higher in its layout
+            .padding(end = FloatingToolbarDefaults.ScreenOffset, bottom = ToolbarBarInset)
+            .then(scrollBehavior.floatingScrollBehaviorModifier),
+    ) {
+        FloatingActionButton(
+            onClick = {
+                haptic.confirm()
+                onClick()
+            },
+            modifier = Modifier.clickCursor(),
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        ) {
+            Icon(painter = painter, contentDescription = description)
+        }
+    }
 }
 
 /** An entry of the FAB menu of a [FloatingToolbarWithFabMenu]. */

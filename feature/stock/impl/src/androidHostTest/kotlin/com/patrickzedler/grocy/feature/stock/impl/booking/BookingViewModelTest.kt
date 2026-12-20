@@ -390,6 +390,24 @@ class BookingViewModelTest {
     }
 
     @Test
+    fun turningOnScanModeOpensTheScannerAndRemembersIt() = runTest(dispatcher) {
+        var remembered: Boolean? = null
+        val viewModel = viewModel(
+            BookingKind.CONSUME,
+            scanner = ScannerFieldState(onRememberedChange = { remembered = it }),
+        )
+
+        viewModel.setScanMode(true)
+
+        assertTrue(viewModel.scanner.isOpen)
+        assertEquals(true, remembered)
+
+        viewModel.setScanMode(false)
+
+        assertTrue(viewModel.scanner.isOpen)
+    }
+
+    @Test
     fun aCodeScannedBeforeThePageOpenedChoosesItsProduct() = runTest(dispatcher) {
         val viewModel = viewModel(BookingKind.CONSUME, BookingPreset(barcode = "grcy:p:1"))
 

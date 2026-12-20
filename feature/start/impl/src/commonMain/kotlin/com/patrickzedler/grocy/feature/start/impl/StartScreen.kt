@@ -36,6 +36,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.DemoServerWarning
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.PendingChangesItem
+import com.patrickzedler.grocy.core.design.component.ScreenFab
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
@@ -65,6 +66,7 @@ import com.patrickzedler.grocy.core.resources.certificates_client_missing
 import com.patrickzedler.grocy.core.resources.certificates_client_missing_description
 import com.patrickzedler.grocy.core.resources.equipment_count
 import com.patrickzedler.grocy.core.resources.grocy_unsupported
+import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
 import com.patrickzedler.grocy.core.resources.login_error_unsupported_version
 import com.patrickzedler.grocy.core.resources.masterdata_batteries_count
@@ -86,6 +88,7 @@ import com.patrickzedler.grocy.core.resources.start_recipes_count
 import com.patrickzedler.grocy.core.resources.start_recipes_enough
 import com.patrickzedler.grocy.core.resources.start_recipes_not_enough
 import com.patrickzedler.grocy.core.resources.start_recipes_on_list
+import com.patrickzedler.grocy.core.resources.start_scan_consume
 import com.patrickzedler.grocy.core.resources.start_shopping_list_nothing
 import com.patrickzedler.grocy.core.resources.start_shopping_list_undone
 import com.patrickzedler.grocy.core.resources.start_stock_all_on_lists
@@ -147,6 +150,7 @@ internal fun StartScreen(
     onSettingsClick: () -> Unit,
     onWarningClick: () -> Unit,
     onStockActionClick: (StockAction) -> Unit,
+    onScanClick: () -> Unit,
     onShoppingListAddClick: (listId: Int?) -> Unit,
     onShoppingModeClick: () -> Unit,
     onChoreTrackingClick: () -> Unit,
@@ -231,6 +235,7 @@ internal fun StartScreen(
         onSectionClick = onSectionClick,
         onWarningClick = onWarningClick,
         onStockActionClick = onStockActionClick,
+        onScanClick = onScanClick,
         onShoppingListAddClick = { onShoppingListAddClick(viewModel.quickAddListId()) },
         onShoppingModeClick = onShoppingModeClick,
         onChoreTrackingClick = onChoreTrackingClick,
@@ -255,6 +260,10 @@ internal fun StartScreen(
     )
 }
 
+/** Scanning to consume belongs to the stock: without its section the button is gone as well. */
+internal fun showsScanButton(groups: List<List<StartSection>>): Boolean =
+    groups.any { StartSection.STOCK_OVERVIEW in it }
+
 @Composable
 private fun StartContent(
     groups: List<List<StartSection>>,
@@ -273,6 +282,7 @@ private fun StartContent(
     onSectionClick: (StartSection) -> Unit,
     onWarningClick: () -> Unit,
     onStockActionClick: (StockAction) -> Unit,
+    onScanClick: () -> Unit,
     onShoppingListAddClick: () -> Unit,
     onShoppingModeClick: () -> Unit,
     onChoreTrackingClick: () -> Unit,
@@ -291,6 +301,20 @@ private fun StartContent(
         menuItems = menuItems,
         pane = ScreenPane.List.takeIf { isBesideDetail },
         snackbarHostState = snackbarHostState,
+        floatingToolbar = if (showsScanButton(groups)) {
+            { scrollBehavior, fabModifier ->
+                ScreenFab(
+                    scrollBehavior = scrollBehavior,
+                    painter = painterResource(Res.drawable.ic_rounded_barcode_scanner),
+                    description = stringResource(Res.string.start_scan_consume),
+                    onClick = onScanClick,
+                    modifier = fabModifier,
+                )
+            }
+        } else {
+            null
+        },
+        floatingToolbarAlignment = Alignment.BottomEnd,
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
     ) {
@@ -907,6 +931,7 @@ private fun StartScreenPreview() {
             onSectionClick = {},
             onWarningClick = {},
             onStockActionClick = {},
+            onScanClick = {},
             onShoppingListAddClick = {},
             onShoppingModeClick = {},
             onChoreTrackingClick = {},

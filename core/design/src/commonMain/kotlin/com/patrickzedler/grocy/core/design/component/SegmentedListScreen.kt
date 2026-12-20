@@ -97,7 +97,8 @@ import org.jetbrains.compose.resources.stringResource
  * the background's color that lines both bars up, the list on a rounded surface below it.
  * Without one it is a single such pane where the window is wide enough for two
  * ([LocalShowsPanes]), so its bar always has the scrolled color there.
- * [floatingToolbar] (a [FloatingToolbarWithFab]) floats above the bottom edge; the list ends
+ * [floatingToolbar] (a [FloatingToolbarWithFab], or a single [ScreenFab] with
+ * [floatingToolbarAlignment] at the bottom end) floats above the bottom edge; the list ends
  * [SegmentedListDefaults.GroupSpacing] above it. Only in windows of a compact height (a phone in
  * landscape) it hides while the list scrolls down, taller ones have room for both. It must
  * apply the given modifier itself: the scroll behavior measures how far to move it within the
@@ -130,6 +131,7 @@ fun SegmentedListScreen(
     listState: LazyListState = rememberLazyListState(),
     snackbarHostState: SnackbarHostState? = null,
     floatingToolbar: (@Composable (FloatingToolbarScrollBehavior, Modifier) -> Unit)? = null,
+    floatingToolbarAlignment: Alignment = Alignment.BottomCenter,
     itemSpacing: Dp = SegmentedListDefaults.GroupSpacing,
     isRefreshing: Boolean = false,
     onRefresh: (() -> Unit)? = null,
@@ -418,7 +420,7 @@ fun SegmentedListScreen(
                         // First for the accessibility order, so its actions are reached without the
                         // list. A direct child of this box: hiding moves it below the bottom edge.
                         val toolbarModifier = Modifier
-                            .align(Alignment.BottomCenter)
+                            .align(floatingToolbarAlignment)
                             .windowInsetsPadding(WindowInsets.navigationBars)
                             // The bar itself, not its layout, the screen offset above the
                             // bottom
@@ -705,7 +707,7 @@ internal fun toolbarKeyboardShift(
 }
 
 // Material lays a toolbar with FAB out 80 dp high and centers its 64 dp bar in it
-private val ToolbarBarInset = 8.dp
+internal val ToolbarBarInset = 8.dp
 
 // Material switches the small app bar's color once content scrolled below it
 private const val OVERLAP_THRESHOLD = 0.01f

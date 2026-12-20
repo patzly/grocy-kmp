@@ -57,7 +57,8 @@ of them, from the start screen's buttons and the product overview's menu):
   is offered.
 - Grocy's scan mode (user settings `scan_mode_purchase_enabled`/`_consume_enabled`, a switch
   on the page): a scanned product is booked with one unit (a barcode's amount stays) once every
-  field is filled, the scanner stays open; otherwise Grocy's message.
+  field is filled, the scanner stays open; otherwise Grocy's message. Turning it on opens the
+  scanner, remembered like opening it by hand.
 - From a shopping list item (`PurchaseRoute(productId, amount, quId, shoppingListItemId)`) the
   purchase opens with the item's amount in its unit, books itself with
   `shopping_list_to_stock_workflow_auto_submit_when_prefilled` when complete, removes the item
