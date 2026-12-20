@@ -222,6 +222,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <!-- Settings -->
   <string name="settings_general">General</string>
   <string name="settings_select_hint">Elige una categoría para ver aquí sus ajustes</string>
+  <string name="start_scan_consume">Escanear para consumir</string>
   <string name="start_select_hint">Elige una sección para verla aquí</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Tienes %1$d producto en stock</item>
@@ -744,6 +745,9 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_picture_none">No hay imagen disponible</string>
   <string name="product_picture_choose">Elegir imagen</string>
   <string name="product_picture_take">Hacer una foto</string>
+  <string name="product_picture_paste">Pegar imagen</string>
+  <string name="product_picture_paste_empty">No hay ninguna imagen en el portapapeles</string>
+  <string name="product_picture_paste_blocked">El navegador no permitió el acceso al portapapeles</string>
   <string name="product_picture_delete">Eliminar imagen</string>
   <string name="product_picture_will_delete">La imagen actual será eliminada al guardar</string>
   <string name="product_picture_will_upload">La nueva imagen se subirá al guardar</string>
