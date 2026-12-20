@@ -222,6 +222,8 @@
   <string name="settings_general">Üldine</string>
   <string name="settings_select_hint">Vali kategooria, et selle seadeid siin näha</string>
   <string name="start_scan_consume">Skanni tarbimiseks</string>
+  <string name="start_scan_button">Nupp „Skanni tarbimiseks“</string>
+  <string name="start_scan_button_description">Avakuva allosas</string>
   <string name="start_select_hint">Vali jaotis, et seda siin näha</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Sul on laos %1$d toode</item>
