@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -60,6 +59,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.ShortcutAction
+import com.patrickzedler.grocy.core.design.component.StandardButtonGroup
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -408,7 +408,7 @@ private fun WeekItem(state: MealPlanUiState, viewModel: MealPlanViewModel) {
             }
             if (weekRecipe != null && config.stock) {
                 // Material's 12.dp between the wide buttons, the pressed one grows
-                ButtonGroup(overflowIndicator = {}) {
+                StandardButtonGroup(overflowIndicator = {}) {
                     if (config.shoppingList) {
                         animatedItem { itemModifier, interactionSource ->
                             WeekButton(

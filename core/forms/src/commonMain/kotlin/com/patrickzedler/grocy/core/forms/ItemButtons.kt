@@ -3,7 +3,6 @@
 package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -24,6 +23,7 @@ import com.patrickzedler.grocy.core.design.component.ContextMenuState
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.MenuTouchTarget
+import com.patrickzedler.grocy.core.design.component.StandardButtonGroup
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -59,7 +59,7 @@ fun ItemButtons(
         ContextMenuPopup(contextMenu, contextMenuGroups(buttons, menuGroups))
     }
 
-    ButtonGroup(
+    StandardButtonGroup(
         overflowIndicator = { menuState ->
             ButtonGroupOverflowIndicator {
                 NarrowIconButton(

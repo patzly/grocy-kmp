@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.feature.start.impl
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupMenuState
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -19,6 +18,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import com.patrickzedler.grocy.core.design.component.ButtonGroupOverflowIndicator
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
 import com.patrickzedler.grocy.core.design.component.MenuTouchTarget
+import com.patrickzedler.grocy.core.design.component.StandardButtonGroup
 import com.patrickzedler.grocy.core.design.component.animatedItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -80,7 +80,7 @@ internal fun StockActionButtons(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    ButtonGroup(
+    StandardButtonGroup(
         overflowIndicator = { menuState ->
             ButtonGroupOverflowIndicator { OverflowButton(menuState) }
         },
@@ -159,7 +159,7 @@ internal fun ShoppingListButtons(
         ),
     )
     // Both always fit, the group only makes the pressed one grow
-    ButtonGroup(overflowIndicator = {}, modifier = modifier) {
+    StandardButtonGroup(overflowIndicator = {}, modifier = modifier) {
         buttons.forEach { button ->
             animatedItem { itemModifier, interactionSource ->
                 QuickIconButton(button, itemModifier, interactionSource)
@@ -178,7 +178,7 @@ internal fun ChoreTrackingButton(onClick: () -> Unit, modifier: Modifier = Modif
         onClick,
     )
     // The group only makes the pressed button grow
-    ButtonGroup(overflowIndicator = {}, modifier = modifier) {
+    StandardButtonGroup(overflowIndicator = {}, modifier = modifier) {
         animatedItem { itemModifier, interactionSource ->
             QuickIconButton(button, itemModifier, interactionSource)
         }
@@ -191,7 +191,7 @@ internal fun ChoreTrackingButton(onClick: () -> Unit, modifier: Modifier = Modif
 internal fun TaskCreateButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val button = QuickButton(Res.string.task_create, Res.drawable.ic_rounded_add, onClick)
     // The group only makes the pressed button grow
-    ButtonGroup(overflowIndicator = {}, modifier = modifier) {
+    StandardButtonGroup(overflowIndicator = {}, modifier = modifier) {
         animatedItem { itemModifier, interactionSource ->
             QuickIconButton(button, itemModifier, interactionSource)
         }
@@ -211,7 +211,7 @@ internal fun BatteryTrackingButton(onClick: () -> Unit, modifier: Modifier = Mod
         onClick,
     )
     // The group only makes the pressed button grow
-    ButtonGroup(overflowIndicator = {}, modifier = modifier) {
+    StandardButtonGroup(overflowIndicator = {}, modifier = modifier) {
         animatedItem { itemModifier, interactionSource ->
             QuickIconButton(button, itemModifier, interactionSource)
         }

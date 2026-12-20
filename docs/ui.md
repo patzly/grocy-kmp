@@ -23,6 +23,10 @@ Logo, scrollbars, button groups, pointer, web page, status bar and keyboard. Mov
   its bottom edge (`Modifier.horizontalScrollbar`), the filter chips of `EdgeToEdgeRow` none on
   purpose (it distracts right below them); the whole day events of the calendar's time grid
   scroll with `verticalScrollbar`.
+- Never use Material's `ButtonGroup` itself but `StandardButtonGroup` (`core:design`,
+  `ButtonGroupTest` checks it): in a pane whose width animates Compose measures the final and the
+  current width, and Material's group leaves out other items in each, which crashed the start
+  screen in landscape.
 - Button groups of icon buttons (`ButtonGroupItems.kt` of `core:design`): Material's 12.dp lie
   between the visible containers, the touch targets take no room in the group (48.dp targets
   of narrow 32.dp buttons would leave 16.dp at least): Compose's hit test extends small

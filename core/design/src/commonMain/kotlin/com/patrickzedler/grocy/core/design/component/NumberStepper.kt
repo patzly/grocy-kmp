@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
@@ -139,7 +138,7 @@ private fun NumberStepperButtons(
         ),
     )
 
-    ButtonGroup(
+    StandardButtonGroup(
         // Two buttons always fit, nothing ever moves into a menu
         overflowIndicator = {},
         modifier = modifier,

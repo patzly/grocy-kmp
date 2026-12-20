@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -623,7 +622,7 @@ private fun AppBarActions(actions: List<AppBarAction>) {
         if (action.narrow) IconButtonWidthOption.Narrow else IconButtonWidthOption.Uniform,
     )
 
-    ButtonGroup(
+    StandardButtonGroup(
         // A bar's few buttons always fit
         overflowIndicator = {},
         modifier = Modifier.padding(start = room(actions.first()), end = room(actions.last())),

@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonGroupMenuState
 import androidx.compose.material3.ButtonGroupScope
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -20,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.approachLayout
 import androidx.compose.ui.node.LayoutAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.SemanticsModifierNode
@@ -28,6 +31,8 @@ import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 
 // Where icon buttons are: on their own, an item of a button group (it sets their width), its
@@ -35,6 +40,41 @@ import androidx.compose.ui.unit.dp
 private enum class GroupPlace { None, Item, OverflowIndicator, FieldAction }
 
 private val LocalGroupPlace = staticCompositionLocalOf { GroupPlace.None }
+
+/**
+ * Material's button group, the only one the app uses: while list and details animate beside each
+ * other, Compose measures everything for its final and for its current width. Material's group
+ * leaves out the items that do not fit, and one that fits only now crashed the app, because it
+ * has no final place (issue 17: the start screen of a phone turned to landscape). This one shows
+ * the items of its final width all the time.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun StandardButtonGroup(
+    overflowIndicator: @Composable (ButtonGroupMenuState) -> Unit,
+    modifier: Modifier = Modifier,
+    expandedRatio: Float = ButtonGroupDefaults.ExpandedRatio,
+    horizontalArrangement: Arrangement.Horizontal = ButtonGroupDefaults.HorizontalArrangement,
+    content: ButtonGroupScope.() -> Unit,
+) {
+    ButtonGroup(
+        overflowIndicator = overflowIndicator,
+        modifier = modifier.approachLayout(
+            isMeasurementApproachInProgress = { false },
+        ) { measurable, constraints ->
+            val placeable = measurable.measure(lookaheadConstraints)
+            layout(
+                width = constraints.constrainWidth(placeable.width),
+                height = constraints.constrainHeight(placeable.height),
+            ) {
+                placeable.place(0, 0)
+            }
+        },
+        expandedRatio = expandedRatio,
+        horizontalArrangement = horizontalArrangement,
+        content = content,
+    )
+}
 
 /**
  * Adds [content] to a standard button group as an item that grows while pressed and squeezes

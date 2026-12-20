@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonGroupMenuState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -52,7 +51,7 @@ fun <T> ConnectedButtonGroup(
     // A minimum width (e.g. from fillMaxWidth) breaks the group's overflow measuring once the
     // buttons do not fit, so the group only ever gets a maximum width
     Box(modifier = modifier) {
-        ButtonGroup(
+        StandardButtonGroup(
             overflowIndicator = { menuState ->
                 ButtonGroupOverflowIndicator {
                     OverflowIndicator(menuState = menuState, enabled = enabled)
