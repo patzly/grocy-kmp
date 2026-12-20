@@ -222,6 +222,8 @@
   <string name="settings_general">Γενικά</string>
   <string name="settings_select_hint">Επιλέξτε μια κατηγορία για να εμφανιστούν εδώ οι ρυθμίσεις της</string>
   <string name="start_scan_consume">Σάρωση για κατανάλωση</string>
+  <string name="start_scan_button">Κουμπί «Σάρωση για κατανάλωση»</string>
+  <string name="start_scan_button_description">Στο κάτω μέρος της αρχικής οθόνης</string>
   <string name="start_select_hint">Επιλέξτε μια ενότητα για να εμφανιστεί εδώ</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Έχετε %1$d προϊόν σε απόθεμα</item>
