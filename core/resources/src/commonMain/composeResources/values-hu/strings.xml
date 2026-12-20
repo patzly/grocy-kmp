@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Általános</string>
   <string name="settings_select_hint">Válassz egy kategóriát, hogy itt lásd a beállításait</string>
+  <string name="start_scan_consume">Beolvasás felhasználáshoz</string>
   <string name="start_select_hint">Válassz egy részt, hogy itt lásd</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">%1$d terméked van készleten</item>
@@ -723,6 +724,9 @@
   <string name="product_picture_none">Nincs kép megadva</string>
   <string name="product_picture_choose">Kép kiválasztása</string>
   <string name="product_picture_take">Fénykép készítése</string>
+  <string name="product_picture_paste">Kép beillesztése</string>
+  <string name="product_picture_paste_empty">Nincs kép a vágólapon</string>
+  <string name="product_picture_paste_blocked">A böngésző nem engedélyezte a vágólap elérését</string>
   <string name="product_picture_delete">Kép törlése</string>
   <string name="product_picture_will_delete">Az aktuális kép törlődik mentéskor</string>
   <string name="product_picture_will_upload">Az új kép mentéskor feltöltődik</string>
