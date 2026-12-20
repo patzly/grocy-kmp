@@ -1,0 +1,9 @@
+Zweiter Release Candidate, mit eurem Feedback:
+
+- Scannen zum Verbrauchen direkt von der Startseite
+- Benutzerfelder in Bestandsübersicht, Rezepten und Produkten, auch zum Sortieren und Gruppieren
+- Produktbilder auf dem Einkaufszettel, Bilder aus der Zwischenablage einfügen
+- App-Icon-Verknüpfungen nach Wahl
+- Post-Quanten-Verschlüsselung als Einstellung
+- Unterstützung für Grocy 4.8
+- Korrekturen für Scanner, Startseite im Querformat und Stammdaten-Formulare

@@ -1,0 +1,9 @@
+Second release candidate, with your feedback:
+
+- Scan to consume right from the start screen
+- Userfields in the stock overview, recipes and products, also to sort and group by
+- Product pictures on the shopping list, pictures pasted from the clipboard
+- App icon shortcuts of your choice
+- Post-quantum encryption as a setting
+- Support for Grocy 4.8
+- Fixes for the scanner, the start screen in landscape and the master data forms
