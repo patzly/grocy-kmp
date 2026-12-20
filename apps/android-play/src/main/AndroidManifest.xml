@@ -3,7 +3,7 @@
   xmlns:tools="http://schemas.android.com/tools">
 
   <queries>
-    <package android:name="com.patrickzedler.grocy.unlock" />
+    <package android:name="xyz.zedler.patrick.grocy.unlock" />
     <package android:name="com.android.vending" />
   </queries>
 

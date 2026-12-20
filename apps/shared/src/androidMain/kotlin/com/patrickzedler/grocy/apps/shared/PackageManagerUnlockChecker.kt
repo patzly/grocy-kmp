@@ -16,8 +16,9 @@ internal class PackageManagerUnlockChecker(
     override fun isPlayStoreInstalled(): Boolean =
         packageManager.packageInfoOrNull(PLAY_STORE_PACKAGE) != null
 
-    private companion object {
-        const val UNLOCK_PACKAGE = "com.patrickzedler.grocy.unlock"
-        const val PLAY_STORE_PACKAGE = "com.android.vending"
+    companion object {
+        // Published with the old app, so it keeps that one's name
+        const val UNLOCK_PACKAGE = "xyz.zedler.patrick.grocy.unlock"
+        private const val PLAY_STORE_PACKAGE = "com.android.vending"
     }
 }
