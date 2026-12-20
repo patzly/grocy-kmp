@@ -222,6 +222,8 @@
   <string name="settings_general">Genel</string>
   <string name="settings_select_hint">Ayarlarını burada görmek için bir kategori seçin</string>
   <string name="start_scan_consume">Tüketmek için tara</string>
+  <string name="start_scan_button">“Tüketmek için tara” düğmesi</string>
+  <string name="start_scan_button_description">Başlangıç ekranının altında</string>
   <string name="start_select_hint">Burada görmek için bir bölüm seçin</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Stokta %1$d ürün var</item>
