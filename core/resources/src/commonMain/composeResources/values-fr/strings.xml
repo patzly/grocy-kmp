@@ -222,6 +222,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <!-- Settings -->
   <string name="settings_general">Général</string>
   <string name="settings_select_hint">Choisissez une catégorie pour afficher ses paramètres ici</string>
+  <string name="start_scan_consume">Scanner pour consommer</string>
   <string name="start_select_hint">Choisissez une section pour l’afficher ici</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Vous avez %1$d produit en stock</item>
@@ -744,6 +745,9 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="product_picture_none">Aucune photo disponible</string>
   <string name="product_picture_choose">Choisir une photo</string>
   <string name="product_picture_take">Prendre une photo</string>
+  <string name="product_picture_paste">Coller une photo</string>
+  <string name="product_picture_paste_empty">Le presse-papiers ne contient aucune photo</string>
+  <string name="product_picture_paste_blocked">Le navigateur n’a pas autorisé l’accès au presse-papiers</string>
   <string name="product_picture_delete">Supprimer la photo</string>
   <string name="product_picture_will_delete">La photo actuelle sera supprimée à l’enregistrement</string>
   <string name="product_picture_will_upload">La nouvelle photo sera envoyée à l’enregistrement</string>
