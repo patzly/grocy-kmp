@@ -222,6 +222,8 @@
   <string name="settings_general">Všeobecné</string>
   <string name="settings_select_hint">Vyberte kategóriu a zobrazte tu jej nastavenia</string>
   <string name="start_scan_consume">Skenovať a spotrebovať</string>
+  <string name="start_scan_button">Tlačidlo „Skenovať a spotrebovať“</string>
+  <string name="start_scan_button_description">Dole na úvodnej obrazovke</string>
   <string name="start_select_hint">Vyberte oblasť a zobrazte ju tu</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Máte na sklade %1$d výrobok</item>
