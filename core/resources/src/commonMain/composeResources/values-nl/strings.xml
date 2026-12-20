@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Algemeen</string>
   <string name="settings_select_hint">Kies een categorie om de instellingen hier te tonen</string>
+  <string name="start_scan_consume">Scannen om te verbruiken</string>
   <string name="start_select_hint">Kies een onderdeel om het hier te tonen</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Je hebt %1$d product op voorraad</item>
@@ -723,6 +724,9 @@
   <string name="product_picture_none">Geen afbeelding beschikbaar</string>
   <string name="product_picture_choose">Afbeelding kiezen</string>
   <string name="product_picture_take">Foto maken</string>
+  <string name="product_picture_paste">Afbeelding plakken</string>
+  <string name="product_picture_paste_empty">Er staat geen afbeelding op het klembord</string>
+  <string name="product_picture_paste_blocked">De browser heeft geen toegang tot het klembord gegeven</string>
   <string name="product_picture_delete">Afbeelding verwijderen</string>
   <string name="product_picture_will_delete">De huidige afbeelding wordt bij het opslaan verwijderd</string>
   <string name="product_picture_will_upload">De nieuwe afbeelding wordt geüpload bij het opslaan</string>
