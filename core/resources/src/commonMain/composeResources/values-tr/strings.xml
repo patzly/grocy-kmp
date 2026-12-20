@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Genel</string>
   <string name="settings_select_hint">Ayarlarını burada görmek için bir kategori seçin</string>
+  <string name="start_scan_consume">Tüketmek için tara</string>
   <string name="start_select_hint">Burada görmek için bir bölüm seçin</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Stokta %1$d ürün var</item>
@@ -723,6 +724,9 @@
   <string name="product_picture_none">Görsel mevcut değil</string>
   <string name="product_picture_choose">Resim seç</string>
   <string name="product_picture_take">Fotoğraf çek</string>
+  <string name="product_picture_paste">Resim yapıştır</string>
+  <string name="product_picture_paste_empty">Panoda resim yok</string>
+  <string name="product_picture_paste_blocked">Tarayıcı panoya erişime izin vermedi</string>
   <string name="product_picture_delete">Resmi sil</string>
   <string name="product_picture_will_delete">Kayıt ettiğinizde mevcut resim silinecek</string>
   <string name="product_picture_will_upload">Yeni resim kaydederken yüklenecek</string>
