@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Generali</string>
   <string name="settings_select_hint">Scegli una categoria per mostrarne qui le impostazioni</string>
+  <string name="start_scan_consume">Scansiona per consumare</string>
   <string name="start_select_hint">Scegli una sezione per mostrarla qui</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Hai %1$d prodotto in dispensa</item>
@@ -743,6 +744,9 @@
   <string name="product_picture_none">Nessuna immagine disponibile</string>
   <string name="product_picture_choose">Scegli immagine</string>
   <string name="product_picture_take">Scatta foto</string>
+  <string name="product_picture_paste">Incolla immagine</string>
+  <string name="product_picture_paste_empty">Negli appunti non c’è nessuna immagine</string>
+  <string name="product_picture_paste_blocked">Il browser non ha consentito l’accesso agli appunti</string>
   <string name="product_picture_delete">Elimina immagine</string>
   <string name="product_picture_will_delete">L’immagine attuale verrà eliminata al salvataggio</string>
   <string name="product_picture_will_upload">La nuova immagine verrà caricata al salvataggio</string>
