@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Γενικά</string>
   <string name="settings_select_hint">Επιλέξτε μια κατηγορία για να εμφανιστούν εδώ οι ρυθμίσεις της</string>
+  <string name="start_scan_consume">Σάρωση για κατανάλωση</string>
   <string name="start_select_hint">Επιλέξτε μια ενότητα για να εμφανιστεί εδώ</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Έχετε %1$d προϊόν σε απόθεμα</item>
@@ -723,6 +724,9 @@
   <string name="product_picture_none">Δεν υπάρχει διαθέσιμη εικόνα</string>
   <string name="product_picture_choose">Επιλογή εικόνας</string>
   <string name="product_picture_take">Λήψη φωτογραφίας</string>
+  <string name="product_picture_paste">Επικόλληση εικόνας</string>
+  <string name="product_picture_paste_empty">Δεν υπάρχει εικόνα στο πρόχειρο</string>
+  <string name="product_picture_paste_blocked">Το πρόγραμμα περιήγησης δεν επέτρεψε την πρόσβαση στο πρόχειρο</string>
   <string name="product_picture_delete">Διαγραφή εικόνας</string>
   <string name="product_picture_will_delete">Η τρέχουσα εικόνα θα διαγραφεί κατά την αποθήκευση</string>
   <string name="product_picture_will_upload">Η νέα εικόνα θα ανέβει κατά την αποθήκευση</string>
