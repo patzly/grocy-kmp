@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Všeobecné</string>
   <string name="settings_select_hint">Vyberte kategóriu a zobrazte tu jej nastavenia</string>
+  <string name="start_scan_consume">Skenovať a spotrebovať</string>
   <string name="start_select_hint">Vyberte oblasť a zobrazte ju tu</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Máte na sklade %1$d výrobok</item>
@@ -763,6 +764,9 @@
   <string name="product_picture_none">Obrázok nie je k dispozícii</string>
   <string name="product_picture_choose">Vybrať obrázok</string>
   <string name="product_picture_take">Odfotiť</string>
+  <string name="product_picture_paste">Vložiť obrázok</string>
+  <string name="product_picture_paste_empty">V schránke nie je žiadny obrázok</string>
+  <string name="product_picture_paste_blocked">Prehliadač nepovolil prístup k schránke</string>
   <string name="product_picture_delete">Odstrániť obrázok</string>
   <string name="product_picture_will_delete">Aktuálny obrázok sa pri uložení odstráni</string>
   <string name="product_picture_will_upload">Nový obrázok sa nahrá pri uložení</string>
