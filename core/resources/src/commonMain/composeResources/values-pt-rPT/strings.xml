@@ -222,6 +222,8 @@
   <string name="settings_general">Geral</string>
   <string name="settings_select_hint">Escolha uma categoria para mostrar aqui as definições</string>
   <string name="start_scan_consume">Ler para consumir</string>
+  <string name="start_scan_button">Botão «Ler para consumir»</string>
+  <string name="start_scan_button_description">Na parte inferior do ecrã inicial</string>
   <string name="start_select_hint">Escolha uma secção para a mostrar aqui</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Tem %1$d produto em stock</item>
