@@ -49,6 +49,7 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsHost
 import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.emptyListItem
+import com.patrickzedler.grocy.core.forms.labelled
 import com.patrickzedler.grocy.core.forms.objectActionItems
 import com.patrickzedler.grocy.core.forms.searchItem
 import com.patrickzedler.grocy.core.forms.showSearchAtTop
@@ -242,6 +243,7 @@ private fun ProductsContent(
                 showClear = state.filter.isActive,
                 showLocationSort = state.showLocation,
                 showStoreSort = state.showStore,
+                userfieldColumns = state.userfieldColumns,
                 onFilterChange = onFilterChange,
                 onSortChange = onSortChange,
                 onClearClick = onClearFilterClick,
@@ -335,7 +337,15 @@ private fun ProductItem(
         stringResource(Res.string.products_min_stock_amount, amount, item.minStockUnit.orEmpty())
             .trim()
     }
-    val supporting = listOfNotNull(details.ifEmpty { null }, minStock)
+    val userfields = item.userfields.map { (_, caption, text) ->
+        // A checked box shows its caption already
+        if (text == caption) caption else labelled(caption, text)
+    }.joinToString(" · ")
+    val supporting = listOfNotNull(
+        details.ifEmpty { null },
+        minStock,
+        userfields.ifEmpty { null },
+    )
     val pictureDescription = stringResource(Res.string.products_has_picture)
     val contextMenu = rememberContextMenuState()
 

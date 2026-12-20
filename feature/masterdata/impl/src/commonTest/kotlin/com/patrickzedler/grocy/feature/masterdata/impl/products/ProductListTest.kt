@@ -7,6 +7,9 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -39,6 +42,7 @@ class ProductListTest {
         filter: ProductFilter = ProductFilter(),
         sort: ProductSort = ProductSort(),
         query: String = "",
+        data: ProductListData = this.data,
     ) = buildProductList(
         data, filter, sort, query, 4, '.', showLocation = true, showStore = true, language = "en",
     ).map { it.name }
@@ -166,5 +170,46 @@ class ProductListTest {
     fun filterIsActiveOnlyWhenSomethingDiffersFromTheDefaults() {
         assertEquals(false, ProductFilter().isActive)
         assertEquals(true, ProductFilter(showDisabled = true).isActive)
+    }
+
+    private val shelf =
+        Userfield(1, "products", "shelf", "Shelf", UserfieldType.NUMBER_INTEGRAL, true)
+    private val withUserfields = data.copy(
+        products = listOf(
+            Product(id = 1, name = "Milk", userfields = mapOf("shelf" to "10")),
+            Product(id = 2, name = "Bread", userfields = mapOf("shelf" to "9")),
+            Product(id = 3, name = "Butter"),
+        ),
+        userfieldColumns = listOf(shelf),
+    )
+
+    @Test
+    fun userfieldColumnsSortWithEmptyOnesLastAndAreSearched() {
+        val column = TableColumn.OfUserfield("shelf")
+
+        assertEquals(
+            listOf("Bread", "Milk", "Butter"),
+            names(sort = ProductSort(column, true), data = withUserfields),
+        )
+        assertEquals(
+            listOf("Milk", "Bread", "Butter"),
+            names(sort = ProductSort(column, false), data = withUserfields),
+        )
+        assertEquals(listOf("Milk"), names(query = "10", data = withUserfields))
+    }
+
+    @Test
+    fun sortColumnsFollowTheFeaturesAndUserfields() {
+        val columns = productSortColumns(
+            showLocation = false,
+            showStore = true,
+            userfieldColumns = listOf(shelf),
+        )
+
+        assertEquals(
+            (ProductSortField.entries - ProductSortField.LOCATION).map { TableColumn.Own(it) } +
+                TableColumn.OfUserfield("shelf"),
+            columns,
+        )
     }
 }

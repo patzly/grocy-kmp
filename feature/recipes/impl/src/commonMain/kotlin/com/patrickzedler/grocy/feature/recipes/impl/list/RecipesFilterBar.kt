@@ -7,6 +7,8 @@ import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
 import com.patrickzedler.grocy.core.forms.SortChip
+import com.patrickzedler.grocy.core.forms.label
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.recipes.RecipeField
 import com.patrickzedler.grocy.core.model.recipes.RecipeGrouping
 import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
@@ -14,6 +16,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_all
 import com.patrickzedler.grocy.core.resources.data_none
 import com.patrickzedler.grocy.core.resources.product_picture
+import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.resources.products_filter_status
 import com.patrickzedler.grocy.core.resources.products_sort_name
 import com.patrickzedler.grocy.core.resources.recipes_desired_servings
@@ -42,8 +45,8 @@ import org.jetbrains.compose.resources.stringResource
 internal fun RecipesFilterBar(
     state: RecipesUiState,
     onStatusChange: (RecipeStatus?) -> Unit,
-    onSortChange: (RecipeField, Boolean) -> Unit,
-    onGroupingChange: (RecipeGrouping) -> Unit,
+    onSortChange: (TableColumn<RecipeField>, Boolean) -> Unit,
+    onGroupingChange: (TableColumn<RecipeGrouping>) -> Unit,
     onFieldShownChange: (RecipeField, Boolean) -> Unit,
     onClearClick: () -> Unit,
     contentPadding: PaddingValues,
@@ -66,21 +69,28 @@ internal fun RecipesFilterBar(
             )
         }
         SortChip(
-            fields = sortableFields(state.fields),
-            field = state.sort.field,
+            fields = sortColumns(state.fields, state.userfieldColumns),
+            field = state.sort.column,
             ascending = state.sort.ascending,
             isDefault = state.isDefaultSort,
-            fieldLabel = { stringResource(it.label) },
+            fieldLabel = { column ->
+                column.label(state.userfieldColumns) { stringResource(it.label) }
+            },
             onSortChange = onSortChange,
         )
         DropdownFilterChip(
             label = stringResource(Res.string.stock_overview_group_by),
             optionGroups = listOf(state.availableGroupings),
             selected = state.grouping,
-            isDefault = { it == RecipeGrouping.NONE },
-            optionLabel = { stringResource(it.label) },
-            selectedLabel = {
-                stringResource(Res.string.stock_overview_grouped_by, stringResource(it.label))
+            isDefault = { it == TableColumn.Own(RecipeGrouping.NONE) },
+            optionLabel = { column ->
+                column.label(state.userfieldColumns) { stringResource(it.label) }
+            },
+            selectedLabel = { column ->
+                stringResource(
+                    Res.string.stock_overview_grouped_by,
+                    column.label(state.userfieldColumns) { stringResource(it.label) },
+                )
             },
             onSelect = onGroupingChange,
         )
@@ -120,6 +130,7 @@ internal val RecipeField.label: StringResource
         RecipeField.DESIRED_SERVINGS -> Res.string.recipes_desired_servings
         RecipeField.DUE_SCORE -> Res.string.recipes_due_score
         RecipeField.REQUIREMENTS_FULFILLED -> Res.string.recipes_requirements_fulfilled
+        RecipeField.USERFIELDS -> Res.string.product_userfields
         RecipeField.PICTURE -> Res.string.product_picture
     }
 

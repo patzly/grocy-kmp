@@ -105,6 +105,8 @@ class WebSettingsStore internal constructor(
             grouping = storage.get(STOCK_OVERVIEW_GROUPING),
             sortField = storage.get(STOCK_OVERVIEW_SORT),
             ascending = storage.get(STOCK_OVERVIEW_ASCENDING),
+            sortUserfield = storage.get(STOCK_OVERVIEW_SORT_USERFIELD),
+            groupingUserfield = storage.get(STOCK_OVERVIEW_GROUPING_USERFIELD),
         ),
     )
 
@@ -116,6 +118,8 @@ class WebSettingsStore internal constructor(
         storage.set(STOCK_OVERVIEW_GROUPING, options.grouping.name)
         storage.set(STOCK_OVERVIEW_SORT, options.sortField.name)
         storage.set(STOCK_OVERVIEW_ASCENDING, options.ascending.toString())
+        storage.set(STOCK_OVERVIEW_SORT_USERFIELD, options.sortUserfield.orEmpty())
+        storage.set(STOCK_OVERVIEW_GROUPING_USERFIELD, options.groupingUserfield.orEmpty())
         stockOverviewOptionsState.value = options
     }
 
@@ -380,6 +384,8 @@ class WebSettingsStore internal constructor(
             sortField = storage.get(RECIPES_SORT),
             ascending = storage.get(RECIPES_ASCENDING),
             view = storage.get(RECIPES_VIEW),
+            sortUserfield = storage.get(RECIPES_SORT_USERFIELD),
+            groupingUserfield = storage.get(RECIPES_GROUPING_USERFIELD),
         ),
     )
 
@@ -391,6 +397,8 @@ class WebSettingsStore internal constructor(
         storage.set(RECIPES_SORT, options.sortField.name)
         storage.set(RECIPES_ASCENDING, options.ascending.toString())
         storage.set(RECIPES_VIEW, options.view.name)
+        storage.set(RECIPES_SORT_USERFIELD, options.sortUserfield.orEmpty())
+        storage.set(RECIPES_GROUPING_USERFIELD, options.groupingUserfield.orEmpty())
         recipesOptionsState.value = options
     }
 
@@ -410,6 +418,8 @@ class WebSettingsStore internal constructor(
         const val STOCK_OVERVIEW_GROUPING = "grocy.stockOverviewGrouping"
         const val STOCK_OVERVIEW_SORT = "grocy.stockOverviewSort"
         const val STOCK_OVERVIEW_ASCENDING = "grocy.stockOverviewAscending"
+        const val STOCK_OVERVIEW_SORT_USERFIELD = "grocy.stockOverviewSortUserfield"
+        const val STOCK_OVERVIEW_GROUPING_USERFIELD = "grocy.stockOverviewGroupingUserfield"
         const val SHOPPING_LIST_FIELDS = "grocy.shoppingListFields"
         const val SHOPPING_LIST_GROUPING = "grocy.shoppingListGrouping"
         const val SHOPPING_LIST_SORT = "grocy.shoppingListSort"
@@ -432,6 +442,8 @@ class WebSettingsStore internal constructor(
         const val RECIPES_SORT = "grocy.recipesSort"
         const val RECIPES_ASCENDING = "grocy.recipesAscending"
         const val RECIPES_VIEW = "grocy.recipesView"
+        const val RECIPES_SORT_USERFIELD = "grocy.recipesSortUserfield"
+        const val RECIPES_GROUPING_USERFIELD = "grocy.recipesGroupingUserfield"
         const val SCANNER_FORMS = "grocy.scannerForms"
         const val CHORES_OVERVIEW_OPTIONS = "grocy.choresOverviewOptions"
         const val CHORES_JOURNAL_OPTIONS = "grocy.choresJournalOptions"

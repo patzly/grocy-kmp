@@ -2,6 +2,10 @@ package com.patrickzedler.grocy.feature.stock.impl.stockoverview
 
 import androidx.compose.runtime.Immutable
 import com.patrickzedler.grocy.core.forms.EntryPrice
+import com.patrickzedler.grocy.core.forms.UserfieldCell
+import com.patrickzedler.grocy.core.forms.textOf
+import com.patrickzedler.grocy.core.forms.userfieldCells
+import com.patrickzedler.grocy.core.forms.userfieldTextOrder
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -11,6 +15,8 @@ import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
@@ -58,9 +64,12 @@ internal data class StockOverviewFilter(
 /** The sort order the list applies, after leaving out fields that are not shown. */
 @Immutable
 internal data class StockOverviewSort(
-    val field: StockOverviewField = StockOverviewField.NAME,
-    val ascending: Boolean = true,
-)
+    val column: TableColumn<StockOverviewField>,
+    val ascending: Boolean,
+) {
+    constructor(field: StockOverviewField, ascending: Boolean = true) :
+        this(TableColumn.Own(field), ascending)
+}
 
 /** A row of Grocy's stock overview with every column; the screen shows the chosen ones. */
 @Immutable
@@ -101,6 +110,8 @@ internal data class StockOverviewItem(
     val defaultLocationName: String?,
     val pictureFileName: String?,
     val defaultStoreName: String?,
+    /** The userfields Grocy shows as table columns, those with a value. */
+    val userfields: List<UserfieldCell>,
     /** Grocy's quick consume amount in the consume unit, e.g. "1 Piece". */
     val quickConsume: String,
     val quickOpen: String,
@@ -148,6 +159,8 @@ internal data class StockOverviewData(
     val info: List<ProductStockInfo> = emptyList(),
     val stockLocations: List<StockLocationAmount> = emptyList(),
     val resolvedConversions: List<ResolvedQuantityUnitConversion> = emptyList(),
+    /** The products' userfields that are table columns. */
+    val userfieldColumns: List<Userfield> = emptyList(),
 )
 
 /** The rows as Grocy's page lists them, grouped, plus what its header and messages count. */
@@ -161,8 +174,14 @@ internal data class StockOverviewList(
     val totalValue: Double,
 )
 
-/** The fields the server's features allow, in Grocy's order; the name is always shown. */
-internal fun availableFields(config: ServerConfig): List<StockOverviewField> =
+/**
+ * The fields the server's features and its userfields ([hasUserfieldColumns]) allow, in Grocy's
+ * order; the name is always shown.
+ */
+internal fun availableFields(
+    config: ServerConfig,
+    hasUserfieldColumns: Boolean,
+): List<StockOverviewField> =
     StockOverviewField.entries.filter { field ->
         when (field) {
             StockOverviewField.NAME -> false
@@ -173,12 +192,16 @@ internal fun availableFields(config: ServerConfig): List<StockOverviewField> =
             -> config.stockPriceTracking
             StockOverviewField.NEXT_DUE_DATE -> config.stockBestBeforeDateTracking
             StockOverviewField.DEFAULT_LOCATION -> config.stockLocationTracking
+            StockOverviewField.USERFIELDS -> hasUserfieldColumns
             else -> true
         }
     }
 
-/** The groupings of Grocy's "Table options" the server's features allow. */
-internal fun availableGroupings(config: ServerConfig): List<StockOverviewGrouping> =
+/** The groupings of Grocy's "Table options": what the features allow and [userfieldColumns]. */
+internal fun availableGroupings(
+    config: ServerConfig,
+    userfieldColumns: List<Userfield>,
+): List<TableColumn<StockOverviewGrouping>> =
     StockOverviewGrouping.entries.filter { grouping ->
         when (grouping) {
             StockOverviewGrouping.NEXT_DUE_DATE -> config.stockBestBeforeDateTracking
@@ -186,7 +209,7 @@ internal fun availableGroupings(config: ServerConfig): List<StockOverviewGroupin
             StockOverviewGrouping.DEFAULT_STORE -> config.stockPriceTracking
             else -> true
         }
-    }
+    }.map { TableColumn.Own(it) } + userfieldColumns.map { TableColumn.OfUserfield(it.name) }
 
 /** The statuses the server's features allow, the due ones need due date tracking. */
 internal fun availableStatuses(config: ServerConfig): List<StockStatus> =
@@ -202,9 +225,19 @@ internal fun availableStatuses(config: ServerConfig): List<StockStatus> =
         }
     }
 
-/** The fields the list can be sorted by: the name and every shown field but the picture. */
-internal fun sortFields(shown: List<StockOverviewField>): List<StockOverviewField> =
-    listOf(StockOverviewField.NAME) + shown.filter { it != StockOverviewField.PICTURE }
+/**
+ * What the list can be sorted by: the name and every shown field but the picture, each of the
+ * [userfieldColumns] for itself.
+ */
+internal fun sortColumns(
+    shown: List<StockOverviewField>,
+    userfieldColumns: List<Userfield>,
+): List<TableColumn<StockOverviewField>> {
+    val own = listOf(StockOverviewField.NAME) +
+        shown.filter { it != StockOverviewField.PICTURE && it != StockOverviewField.USERFIELDS }
+    val userfields = userfieldColumns.takeIf { StockOverviewField.USERFIELDS in shown }.orEmpty()
+    return own.map { TableColumn.Own(it) } + userfields.map { TableColumn.OfUserfield(it.name) }
+}
 
 /**
  * Grocy's default order, by the next due date, or by name while the due date is not shown; the
@@ -217,13 +250,13 @@ internal fun defaultSort(shown: List<StockOverviewField>): StockOverviewSort =
         StockOverviewSort(StockOverviewField.NAME)
     }
 
-/** [field] while it can be sorted by, otherwise the [defaultSort]. */
+/** [chosen] while its column can be sorted by, otherwise the [defaultSort]. */
 internal fun effectiveSort(
-    field: StockOverviewField,
-    ascending: Boolean,
+    chosen: StockOverviewSort,
     shown: List<StockOverviewField>,
+    userfieldColumns: List<Userfield>,
 ): StockOverviewSort =
-    if (field in sortFields(shown)) StockOverviewSort(field, ascending) else defaultSort(shown)
+    if (chosen.column in sortColumns(shown, userfieldColumns)) chosen else defaultSort(shown)
 
 /**
  * Grocy's stock overview: active products not hidden there that are in stock or below their
@@ -234,7 +267,7 @@ internal fun buildStockOverview(
     data: StockOverviewData,
     filter: StockOverviewFilter,
     sort: StockOverviewSort,
-    grouping: StockOverviewGrouping,
+    grouping: TableColumn<StockOverviewGrouping>,
     query: String,
     config: ServerConfig,
     settings: UserSettings,
@@ -276,11 +309,11 @@ internal fun buildStockOverview(
     val ordered = if (query.isNotBlank()) {
         searched
     } else {
-        searched.sortedWith(comparator(sort, stockById))
+        searched.sortedWith(comparator(sort, stockById, data.userfieldColumns))
     }
 
     return StockOverviewList(
-        groups = group(ordered, grouping, productsById),
+        groups = group(ordered, grouping, productsById, data.userfieldColumns),
         statusCounts = statusCounts,
         productCount = data.stock.count { stock ->
             productsById[stock.productId]?.hideOnStockOverview == false
@@ -374,6 +407,7 @@ private class RowContext(
             pictureFileName = product.pictureFileName?.takeIf { it.isNotBlank() },
             defaultStoreName = product.storeId?.let { stores[it]?.name }
                 ?.takeIf { config.stockPriceTracking },
+            userfields = userfieldCells(data.userfieldColumns, product.userfields),
             quickConsume = amountOf(product.quickConsumeAmount / consumeFactor, consumeUnit),
             quickOpen = amountOf(product.quickOpenAmount / consumeFactor, consumeUnit),
             quickConsumeAmount = product.quickConsumeAmount,
@@ -427,7 +461,7 @@ private fun search(rows: List<Row>, query: String, barcodes: List<ProductBarcode
             row.item.defaultLocationName,
             row.item.defaultStoreName,
             row.item.parentProductName,
-        )
+        ) + row.item.userfields.map { it.text }
     }
     return rows.filter { it.product.id in barcodeMatches } +
         textMatches.filter { it.product.id !in barcodeMatches }
@@ -436,6 +470,7 @@ private fun search(rows: List<Row>, query: String, barcodes: List<ProductBarcode
 private fun comparator(
     sort: StockOverviewSort,
     stockById: Map<Int, StockAmount>,
+    userfieldColumns: List<Userfield>,
 ): Comparator<Row> {
     val byName = compareBy<Row> { it.item.name.normalizedForSearch() }
     fun directed(values: Comparator<Row>) = if (sort.ascending) values else values.reversed()
@@ -446,7 +481,17 @@ private fun comparator(
     fun text(selector: (Row) -> String?) =
         emptyLast { row -> selector(row)?.takeIf { it.isNotBlank() }?.normalizedForSearch() }
 
-    val primary: Comparator<Row> = when (sort.field) {
+    val field = when (val column = sort.column) {
+        is TableColumn.Own -> column.column
+        is TableColumn.OfUserfield -> {
+            fun value(row: Row) = row.item.userfields.textOf(column.name)
+            val texts = userfieldTextOrder(userfieldColumns.firstOrNull { it.name == column.name })
+            return compareBy<Row> { value(it) == null }
+                .then(directed(compareBy(texts) { value(it).orEmpty() }))
+                .then(byName)
+        }
+    }
+    val primary: Comparator<Row> = when (field) {
         StockOverviewField.NAME -> directed(byName)
         StockOverviewField.PRODUCT_GROUP -> text { it.item.productGroupName }
         // Grocy sorts by the aggregated amount of products without own stock
@@ -479,7 +524,8 @@ private fun comparator(
         StockOverviewField.DEFAULT_LOCATION -> text { it.item.defaultLocationName }
         StockOverviewField.AVERAGE_PRICE -> emptyLast { it.item.averagePrice?.price }
         StockOverviewField.DEFAULT_STORE -> text { it.item.defaultStoreName }
-        StockOverviewField.PICTURE -> byName
+        // Not sortable, see sortColumns
+        StockOverviewField.PICTURE, StockOverviewField.USERFIELDS -> byName
     }
     return primary.then(byName)
 }
@@ -490,13 +536,22 @@ private fun comparator(
  */
 private fun group(
     rows: List<Row>,
-    grouping: StockOverviewGrouping,
+    grouping: TableColumn<StockOverviewGrouping>,
     productsById: Map<Int, Product>,
+    userfieldColumns: List<Userfield>,
 ): List<StockOverviewGroup> {
-    if (grouping == StockOverviewGrouping.NONE) {
+    val column = when (grouping) {
+        is TableColumn.Own -> grouping.column
+        is TableColumn.OfUserfield -> return groupByUserfield(
+            rows,
+            grouping.name,
+            userfieldTextOrder(userfieldColumns.firstOrNull { it.name == grouping.name }),
+        )
+    }
+    if (column == StockOverviewGrouping.NONE) {
         return if (rows.isEmpty()) emptyList() else listOf(StockOverviewGroup(null, rows.items()))
     }
-    val keyed = rows.groupBy { row -> groupKeyOf(row, grouping, productsById) }
+    val keyed = rows.groupBy { row -> groupKeyOf(row, column, productsById) }
     return keyed.entries
         .sortedWith(
             compareBy<Map.Entry<GroupKey, List<Row>>>(
@@ -506,6 +561,23 @@ private fun group(
             ),
         )
         .map { (key, groupRows) -> StockOverviewGroup(key.title, groupRows.items()) }
+}
+
+/** Grocy groups by a userfield's text, rows without one last. */
+private fun groupByUserfield(
+    rows: List<Row>,
+    name: String,
+    order: Comparator<String>,
+): List<StockOverviewGroup> {
+    val (withValue, without) = rows.partition { it.item.userfields.textOf(name) != null }
+    return withValue.groupBy { it.item.userfields.textOf(name).orEmpty() }.entries
+        .sortedWith(compareBy(order) { it.key })
+        .map { (text, group) ->
+            StockOverviewGroup(StockOverviewGroupTitle.Text(text), group.items())
+        } + listOfNotNull(
+        without.takeIf { it.isNotEmpty() }
+            ?.let { StockOverviewGroup(StockOverviewGroupTitle.None, it.items()) },
+    )
 }
 
 private fun List<Row>.items() = map { it.item }

@@ -105,6 +105,8 @@ class AndroidSettingsStore(
                 grouping = it[STOCK_OVERVIEW_GROUPING],
                 sortField = it[STOCK_OVERVIEW_SORT],
                 ascending = it[STOCK_OVERVIEW_ASCENDING]?.toString(),
+                sortUserfield = it[STOCK_OVERVIEW_SORT_USERFIELD],
+                groupingUserfield = it[STOCK_OVERVIEW_GROUPING_USERFIELD],
             )
         }
         .distinctUntilChanged()
@@ -115,6 +117,8 @@ class AndroidSettingsStore(
             it[STOCK_OVERVIEW_GROUPING] = options.grouping.name
             it[STOCK_OVERVIEW_SORT] = options.sortField.name
             it[STOCK_OVERVIEW_ASCENDING] = options.ascending
+            it[STOCK_OVERVIEW_SORT_USERFIELD] = options.sortUserfield.orEmpty()
+            it[STOCK_OVERVIEW_GROUPING_USERFIELD] = options.groupingUserfield.orEmpty()
         }
     }
 
@@ -360,6 +364,8 @@ class AndroidSettingsStore(
                 sortField = it[RECIPES_SORT],
                 ascending = it[RECIPES_ASCENDING]?.toString(),
                 view = it[RECIPES_VIEW],
+                sortUserfield = it[RECIPES_SORT_USERFIELD],
+                groupingUserfield = it[RECIPES_GROUPING_USERFIELD],
             )
         }
         .distinctUntilChanged()
@@ -371,6 +377,8 @@ class AndroidSettingsStore(
             it[RECIPES_SORT] = options.sortField.name
             it[RECIPES_ASCENDING] = options.ascending
             it[RECIPES_VIEW] = options.view.name
+            it[RECIPES_SORT_USERFIELD] = options.sortUserfield.orEmpty()
+            it[RECIPES_GROUPING_USERFIELD] = options.groupingUserfield.orEmpty()
         }
     }
 
@@ -390,6 +398,9 @@ class AndroidSettingsStore(
         val STOCK_OVERVIEW_GROUPING = stringPreferencesKey("stock_overview_grouping")
         val STOCK_OVERVIEW_SORT = stringPreferencesKey("stock_overview_sort")
         val STOCK_OVERVIEW_ASCENDING = booleanPreferencesKey("stock_overview_ascending")
+        val STOCK_OVERVIEW_SORT_USERFIELD = stringPreferencesKey("stock_overview_sort_userfield")
+        val STOCK_OVERVIEW_GROUPING_USERFIELD =
+            stringPreferencesKey("stock_overview_grouping_userfield")
         val SHOPPING_LIST_FIELDS = stringPreferencesKey("shopping_list_fields")
         val SHOPPING_LIST_GROUPING = stringPreferencesKey("shopping_list_grouping")
         val SHOPPING_LIST_SORT = stringPreferencesKey("shopping_list_sort")
@@ -414,6 +425,9 @@ class AndroidSettingsStore(
         val RECIPES_SORT = stringPreferencesKey("recipes_sort")
         val RECIPES_ASCENDING = booleanPreferencesKey("recipes_ascending")
         val RECIPES_VIEW = stringPreferencesKey("recipes_view")
+        val RECIPES_SORT_USERFIELD = stringPreferencesKey("recipes_sort_userfield")
+        val RECIPES_GROUPING_USERFIELD =
+            stringPreferencesKey("recipes_grouping_userfield")
         val SCANNER_FORMS = stringPreferencesKey("scanner_forms")
         val CHORES_OVERVIEW_OPTIONS = stringPreferencesKey("chores_overview_options")
         val CHORES_JOURNAL_OPTIONS = stringPreferencesKey("chores_journal_options")

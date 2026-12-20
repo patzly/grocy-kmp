@@ -184,6 +184,8 @@ class WebSettingsStoreTest {
             grouping = StockOverviewGrouping.PRODUCT_GROUP,
             sortField = StockOverviewField.VALUE,
             ascending = false,
+            sortUserfield = "brand",
+            groupingUserfield = "score",
         )
 
         WebSettingsStore(storage).setStockOverviewOptions(options)
@@ -200,6 +202,8 @@ class WebSettingsStoreTest {
             sortField = RecipeField.DESIRED_SERVINGS,
             ascending = false,
             view = RecipesView.GALLERY,
+            sortUserfield = "cuisine",
+            groupingUserfield = "vegan",
         )
 
         WebSettingsStore(storage).setRecipesOptions(options)

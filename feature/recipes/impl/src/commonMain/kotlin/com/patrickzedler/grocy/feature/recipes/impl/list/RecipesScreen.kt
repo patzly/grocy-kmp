@@ -371,6 +371,7 @@ private fun groupTitleText(title: RecipeGroupTitle, decimals: Int): String = whe
     is RecipeGroupTitle.Servings -> servingsText(title.servings, decimals)
     is RecipeGroupTitle.DueScore -> stringResource(Res.string.recipes_due_score_value, title.score)
     is RecipeGroupTitle.Status -> stringResource(title.status.label)
+    is RecipeGroupTitle.Text -> title.text
     RecipeGroupTitle.None -> stringResource(Res.string.stock_overview_group_not_set)
 }
 

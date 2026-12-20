@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.model.stock
 
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -11,7 +12,11 @@ class StockOverviewOptionsTest {
 
         assertEquals(StockOverviewOptions(), options)
         assertEquals(
-            setOf(StockOverviewField.AMOUNT, StockOverviewField.NEXT_DUE_DATE),
+            setOf(
+                StockOverviewField.AMOUNT,
+                StockOverviewField.NEXT_DUE_DATE,
+                StockOverviewField.USERFIELDS,
+            ),
             options.fields,
         )
         assertEquals(StockOverviewField.NEXT_DUE_DATE, options.sortField)
@@ -55,5 +60,28 @@ class StockOverviewOptionsTest {
         assertEquals(StockOverviewGrouping.NONE, options.grouping)
         assertEquals(StockOverviewField.NEXT_DUE_DATE, options.sortField)
         assertEquals(true, options.ascending)
+    }
+
+    @Test
+    fun userfieldColumnsReplaceTheOwnOnesUntilAnotherIsChosen() {
+        val options = StockOverviewOptions()
+            .withSort(TableColumn.OfUserfield("brand"), ascending = false)
+            .withGrouping(TableColumn.OfUserfield("score"))
+
+        assertEquals(TableColumn.OfUserfield("brand"), options.sortColumn)
+        assertEquals(TableColumn.OfUserfield("score"), options.groupingColumn)
+        assertEquals(
+            StockOverviewOptions(),
+            options
+                .withSort(TableColumn.Own(StockOverviewField.NEXT_DUE_DATE), ascending = true)
+                .withGrouping(TableColumn.Own(StockOverviewGrouping.NONE)),
+        )
+    }
+
+    @Test
+    fun emptyStoredUserfieldColumnsMeanNone() {
+        val options = StockOverviewOptions.of(null, null, null, null, "", "score")
+
+        assertEquals(StockOverviewOptions(groupingUserfield = "score"), options)
     }
 }

@@ -6,6 +6,7 @@ import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.settings.StockOverviewOptionsRepository
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.forms.ChangeError
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.stock.StockOverviewField
 import com.patrickzedler.grocy.core.model.stock.StockOverviewGrouping
 import com.patrickzedler.grocy.core.model.stock.StockOverviewOptions
@@ -87,7 +88,11 @@ class StockOverviewViewModelTest {
         assertEquals(3.0, state.totalValue)
         assertEquals(1, state.statusCounts[StockStatus.BELOW_MIN_STOCK])
         assertEquals(
-            listOf(StockOverviewField.AMOUNT, StockOverviewField.NEXT_DUE_DATE),
+            listOf(
+                StockOverviewField.AMOUNT,
+                StockOverviewField.NEXT_DUE_DATE,
+                StockOverviewField.USERFIELDS,
+            ),
             state.fields,
         )
         assertTrue(state.isDefaultSort)
@@ -108,9 +113,9 @@ class StockOverviewViewModelTest {
     fun tableOptionsAreKeptForTheNextStart() = runTest(dispatcher) {
         val viewModel = viewModel()
 
-        viewModel.setGrouping(StockOverviewGrouping.PRODUCT_GROUP)
+        viewModel.setGrouping(TableColumn.Own(StockOverviewGrouping.PRODUCT_GROUP))
         viewModel.setFieldShown(StockOverviewField.VALUE, shown = true)
-        viewModel.setSort(StockOverviewField.VALUE, ascending = false)
+        viewModel.setSort(TableColumn.Own(StockOverviewField.VALUE), ascending = false)
         advanceUntilIdle()
 
         val expected = StockOverviewOptions(
@@ -121,7 +126,7 @@ class StockOverviewViewModelTest {
         )
         assertEquals(expected, settingsStore.stockOverviewOptions.value)
         val state = viewModel.state.value!!
-        assertEquals(StockOverviewGrouping.PRODUCT_GROUP, state.grouping)
+        assertEquals(TableColumn.Own(StockOverviewGrouping.PRODUCT_GROUP), state.grouping)
         assertEquals(StockOverviewSort(StockOverviewField.VALUE, ascending = false), state.sort)
         assertFalse(state.isDefaultSort)
     }
@@ -130,7 +135,7 @@ class StockOverviewViewModelTest {
     fun hidingTheSortedFieldSortsByGrocysDefaultAgain() = runTest(dispatcher) {
         val viewModel = viewModel()
         viewModel.setFieldShown(StockOverviewField.VALUE, shown = true)
-        viewModel.setSort(StockOverviewField.VALUE, ascending = false)
+        viewModel.setSort(TableColumn.Own(StockOverviewField.VALUE), ascending = false)
         advanceUntilIdle()
 
         viewModel.setFieldShown(StockOverviewField.VALUE, shown = false)
@@ -281,5 +286,23 @@ class StockOverviewViewModelTest {
         advanceUntilIdle()
 
         assertEquals(listOf("Yoghurt"), viewModel.names)
+    }
+
+    @Test
+    fun hidingTheUserfieldsWhileSortedByOneSortsByGrocysDefaultAgain() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        viewModel.setGrouping(TableColumn.OfUserfield("brand"))
+        viewModel.setSort(TableColumn.OfUserfield("brand"), ascending = false)
+        advanceUntilIdle()
+        assertEquals(TableColumn.OfUserfield("brand"), viewModel.state.value!!.sort.column)
+        assertEquals(TableColumn.OfUserfield("brand"), viewModel.state.value!!.grouping)
+
+        viewModel.setFieldShown(StockOverviewField.USERFIELDS, shown = false)
+        advanceUntilIdle()
+
+        assertEquals(null, settingsStore.stockOverviewOptions.value.sortUserfield)
+        assertTrue(viewModel.state.value!!.isDefaultSort)
+        // Grocy groups by columns that are not shown too
+        assertEquals(TableColumn.OfUserfield("brand"), viewModel.state.value!!.grouping)
     }
 }

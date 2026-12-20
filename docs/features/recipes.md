@@ -25,13 +25,17 @@ Grocy's recipes page, its recipe card and its recipe form (`feature:recipes`).
   Search; "Add" as FAB. The chips: Grocy's status filter (with the stock feature, the number
   of recipes per status in its menu), sort (the name and the shown fields but the picture),
   group by (none,
-  desired servings, due score, requirements fulfilled, also when not shown; groups in the
+  desired servings, due score, requirements fulfilled, a userfield, also when not shown; groups
+  in the
   order of their value, recipes not computed yet last as "Not set"), the shown fields
   (`MultiSelectChip`) and "Clear filter". Fields, grouping, sort and view are
   `RecipesOptions` (`core:model`) in `SettingsStore`, read at app start by
-  `RecipesOptionsRepository`, the same for list and gallery; defaults: due score, requirements
-  and the picture (`RecipeField.PICTURE`, after Grocy's columns) shown, by name.
-  The search is fuzzy over the name and the ingredients' products (Grocy's hidden column).
+  `RecipesOptionsRepository`, the same for list and gallery; defaults: due score, requirements,
+  userfields and the picture (`RecipeField.PICTURE`, after Grocy's columns) shown, by name. The
+  userfields Grocy shows as table columns are one field, but each a sort and grouping of its own,
+  like on the stock overview.
+  The search is fuzzy over the name, the ingredients' products (Grocy's hidden column) and the
+  userfields.
   The pure `buildRecipeList` sorts (requirements by status, then missing ingredients; ties by
   name), filters and groups.
 - Items: a row has the name, the shown fields as chips that wrap (servings, "Due score: 11",

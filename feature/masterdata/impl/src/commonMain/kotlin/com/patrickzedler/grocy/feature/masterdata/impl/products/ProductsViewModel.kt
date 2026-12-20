@@ -12,6 +12,7 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.forms.ignoringServerErrors
+import com.patrickzedler.grocy.core.forms.sortableUserfieldColumns
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -19,6 +20,7 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -45,6 +47,8 @@ internal data class ProductsUiState(
     val hasProducts: Boolean,
     val showLocation: Boolean,
     val showStore: Boolean,
+    /** The userfield columns the list shows and can be sorted by. */
+    val userfieldColumns: List<Userfield>,
 )
 
 /**
@@ -83,6 +87,7 @@ internal class ProductsViewModel(
         repository.stores,
         repository.productBarcodes,
         repository.stock,
+        repository.userfields(MasterDataRepository.PRODUCTS),
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         ProductListData(
@@ -93,6 +98,7 @@ internal class ProductsViewModel(
             stores = values[4] as List<Store>,
             barcodes = values[5] as List<ProductBarcode>,
             stock = values[6] as List<StockAmount>,
+            userfieldColumns = sortableUserfieldColumns(values[7] as List<Userfield>),
         )
     }
 
@@ -137,6 +143,7 @@ internal class ProductsViewModel(
             hasProducts = data.products.isNotEmpty(),
             showLocation = options.showLocation,
             showStore = options.showStore,
+            userfieldColumns = data.userfieldColumns,
         )
     }
         .flowOn(computeDispatcher)

@@ -9,7 +9,9 @@ import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
 import com.patrickzedler.grocy.core.forms.ShowDisabledChip
 import com.patrickzedler.grocy.core.forms.SortChip
+import com.patrickzedler.grocy.core.forms.label
 import com.patrickzedler.grocy.core.model.masterdata.ProductGroup
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_all
 import com.patrickzedler.grocy.core.resources.products_filter_in_stock
@@ -26,8 +28,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Grocy's filter row of the product list as chips: product group (with Grocy's "Ungrouped" of
- * its spendings report) and stock status as dropdown chips, "Show disabled" as toggle chip, the sort order, and "Clear filter" while anything is
- * filtered.
+ * its spendings report) and stock status as dropdown chips, "Show disabled" as toggle chip, the
+ * sort order, and "Clear filter" while anything is filtered.
  */
 @Composable
 internal fun ProductFilterBar(
@@ -37,6 +39,7 @@ internal fun ProductFilterBar(
     showClear: Boolean,
     showLocationSort: Boolean,
     showStoreSort: Boolean,
+    userfieldColumns: List<Userfield>,
     onFilterChange: ((ProductFilter) -> ProductFilter) -> Unit,
     onSortChange: (ProductSort) -> Unit,
     onClearClick: () -> Unit,
@@ -72,15 +75,14 @@ internal fun ProductFilterBar(
             onSelectedChange = { show -> onFilterChange { it.copy(showDisabled = show) } },
         )
         SortChip(
-            fields = ProductSortField.entries.filter {
-                (it != ProductSortField.LOCATION || showLocationSort) &&
-                    (it != ProductSortField.STORE || showStoreSort)
-            },
-            field = sort.field,
+            fields = productSortColumns(showLocationSort, showStoreSort, userfieldColumns),
+            field = sort.column,
             ascending = sort.ascending,
             isDefault = sort == ProductSort(),
-            fieldLabel = { stringResource(it.label) },
-            onSortChange = { field, ascending -> onSortChange(ProductSort(field, ascending)) },
+            fieldLabel = { column ->
+                column.label(userfieldColumns) { stringResource(it.label) }
+            },
+            onSortChange = { column, ascending -> onSortChange(ProductSort(column, ascending)) },
         )
         if (showClear) {
             ClearFilterChip(onClick = onClearClick)

@@ -16,6 +16,7 @@ import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.ignoringServerErrors
+import com.patrickzedler.grocy.core.forms.sortableUserfieldColumns
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -24,6 +25,8 @@ import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.stock.ProductStockInfo
@@ -66,11 +69,13 @@ internal data class StockOverviewUiState(
     /** The order the list has, the default one when the chosen field is hidden. */
     val sort: StockOverviewSort,
     val isDefaultSort: Boolean,
-    val grouping: StockOverviewGrouping,
+    val grouping: TableColumn<StockOverviewGrouping>,
     /** The shown fields besides the name, in Grocy's order. */
     val fields: List<StockOverviewField>,
     val availableFields: List<StockOverviewField>,
-    val availableGroupings: List<StockOverviewGrouping>,
+    val availableGroupings: List<TableColumn<StockOverviewGrouping>>,
+    /** The userfield columns the list can be sorted and grouped by. */
+    val userfieldColumns: List<Userfield>,
     val availableStatuses: List<StockStatus>,
     /** Active locations, the location filter's choices; empty without location tracking. */
     val locations: List<Location>,
@@ -155,6 +160,7 @@ internal class StockOverviewViewModel(
         masterData.stores,
         masterData.productBarcodes,
         masterData.resolvedQuantityUnitConversions,
+        masterData.userfields(MasterDataRepository.PRODUCTS),
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         StockOverviewData(
@@ -165,6 +171,7 @@ internal class StockOverviewViewModel(
             stores = values[4] as List<Store>,
             barcodes = values[5] as List<ProductBarcode>,
             resolvedConversions = values[6] as List<ResolvedQuantityUnitConversion>,
+            userfieldColumns = sortableUserfieldColumns(values[7] as List<Userfield>),
         )
     }
 
@@ -198,11 +205,17 @@ internal class StockOverviewViewModel(
 
     val state: StateFlow<StockOverviewUiState?> = combine(data, options) { data, options ->
         val config = options.config
-        val available = availableFields(config)
+        val userfieldColumns = data.userfieldColumns
+        val available = availableFields(config, userfieldColumns.isNotEmpty())
         val shown = available.filter { it in options.options.fields }
-        val sort = effectiveSort(options.options.sortField, options.options.ascending, shown)
-        val grouping = options.options.grouping.takeIf { it in availableGroupings(config) }
-            ?: StockOverviewGrouping.NONE
+        val sort = effectiveSort(
+            StockOverviewSort(options.options.sortColumn, options.options.ascending),
+            shown,
+            userfieldColumns,
+        )
+        val groupings = availableGroupings(config, userfieldColumns)
+        val grouping = options.options.groupingColumn.takeIf { it in groupings }
+            ?: TableColumn.Own(StockOverviewGrouping.NONE)
         val list = buildStockOverview(
             data = data,
             filter = options.filter,
@@ -228,7 +241,8 @@ internal class StockOverviewViewModel(
             grouping = grouping,
             fields = shown,
             availableFields = available,
-            availableGroupings = availableGroupings(config),
+            availableGroupings = groupings,
+            userfieldColumns = userfieldColumns,
             availableStatuses = availableStatuses(config),
             locations = data.locations.filter { it.active && config.stockLocationTracking },
             productGroups = data.productGroups.filter { it.active },
@@ -258,12 +272,12 @@ internal class StockOverviewViewModel(
         isSearchVisible = false
     }
 
-    fun setSort(field: StockOverviewField, ascending: Boolean) {
-        updateOptions { it.copy(sortField = field, ascending = ascending) }
+    fun setSort(column: TableColumn<StockOverviewField>, ascending: Boolean) {
+        updateOptions { it.withSort(column, ascending) }
     }
 
-    fun setGrouping(grouping: StockOverviewGrouping) {
-        updateOptions { it.copy(grouping = grouping) }
+    fun setGrouping(column: TableColumn<StockOverviewGrouping>) {
+        updateOptions { it.withGrouping(column) }
     }
 
     /**
@@ -272,15 +286,21 @@ internal class StockOverviewViewModel(
      */
     fun setFieldShown(field: StockOverviewField, shown: Boolean) {
         viewModelScope.launch {
-            val available = availableFields(masterData.serverConfig.first())
+            // Userfields never decide the default order
+            val available =
+                availableFields(masterData.serverConfig.first(), hasUserfieldColumns = false)
             optionsRepository.update { options ->
                 val fields = if (shown) options.fields + field else options.fields - field
                 val updated = options.copy(fields = fields)
-                if (shown || options.sortField != field) {
+                val sortedBy = when (val column = options.sortColumn) {
+                    is TableColumn.Own -> column.column
+                    is TableColumn.OfUserfield -> StockOverviewField.USERFIELDS
+                }
+                if (shown || sortedBy != field) {
                     updated
                 } else {
                     val fallback = defaultSort(available.filter { it in fields })
-                    updated.copy(sortField = fallback.field, ascending = fallback.ascending)
+                    updated.withSort(fallback.column, fallback.ascending)
                 }
             }
         }

@@ -14,6 +14,9 @@ import com.patrickzedler.grocy.core.data.settings.RecipesOptionsRepository
 import com.patrickzedler.grocy.core.data.util.RefreshController
 import com.patrickzedler.grocy.core.data.util.RefreshState
 import com.patrickzedler.grocy.core.forms.ignoringServerErrors
+import com.patrickzedler.grocy.core.forms.sortableUserfieldColumns
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.recipes.RecipeField
 import com.patrickzedler.grocy.core.model.recipes.RecipeGrouping
 import com.patrickzedler.grocy.core.model.recipes.RecipeStatus
@@ -43,11 +46,13 @@ internal data class RecipesUiState(
     /** The order the list has, the default one when the chosen field is hidden. */
     val sort: RecipeSort,
     val isDefaultSort: Boolean,
-    val grouping: RecipeGrouping,
+    val grouping: TableColumn<RecipeGrouping>,
     /** The shown fields besides the name, in Grocy's order. */
     val fields: List<RecipeField>,
     val availableFields: List<RecipeField>,
-    val availableGroupings: List<RecipeGrouping>,
+    val availableGroupings: List<TableColumn<RecipeGrouping>>,
+    /** The userfield columns the list can be sorted and grouped by. */
+    val userfieldColumns: List<Userfield>,
     val view: RecipesView,
     val config: ServerConfig,
     val amountDecimals: Int,
@@ -111,14 +116,21 @@ internal class RecipesViewModel(
     val state: StateFlow<RecipesUiState?> = combine(
         recipes.recipes,
         recipes.fulfillment,
+        masterData.userfields(RecipesRepository.RECIPES),
         options,
-    ) { recipeList, fulfillment, options ->
+    ) { recipeList, fulfillment, userfields, options ->
         val config = options.config
-        val available = availableFields(config)
+        val userfieldColumns = sortableUserfieldColumns(userfields)
+        val available = availableFields(config, userfieldColumns.isNotEmpty())
         val shown = available.filter { it in options.options.fields }
-        val sort = effectiveSort(options.options.sortField, options.options.ascending, shown)
-        val grouping = options.options.grouping.takeIf { it in availableGroupings(config) }
-            ?: RecipeGrouping.NONE
+        val sort = effectiveSort(
+            RecipeSort(options.options.sortColumn, options.options.ascending),
+            shown,
+            userfieldColumns,
+        )
+        val groupings = availableGroupings(config, userfieldColumns)
+        val grouping = options.options.groupingColumn.takeIf { it in groupings }
+            ?: TableColumn.Own(RecipeGrouping.NONE)
         // Grocy's status needs the stock
         val filter = options.filter.takeIf { config.stock } ?: RecipesFilter()
         val list = buildRecipeList(
@@ -128,6 +140,7 @@ internal class RecipesViewModel(
             sort = sort,
             grouping = grouping,
             query = options.query,
+            userfieldColumns = userfieldColumns,
         )
         RecipesUiState(
             groups = list.groups,
@@ -138,7 +151,8 @@ internal class RecipesViewModel(
             grouping = grouping,
             fields = shown,
             availableFields = available,
-            availableGroupings = availableGroupings(config),
+            availableGroupings = groupings,
+            userfieldColumns = userfieldColumns,
             view = options.options.view,
             config = config,
             amountDecimals = options.amountDecimals,
@@ -167,12 +181,12 @@ internal class RecipesViewModel(
         isSearchVisible = false
     }
 
-    fun setSort(field: RecipeField, ascending: Boolean) {
-        updateOptions { it.copy(sortField = field, ascending = ascending) }
+    fun setSort(column: TableColumn<RecipeField>, ascending: Boolean) {
+        updateOptions { it.withSort(column, ascending) }
     }
 
-    fun setGrouping(grouping: RecipeGrouping) {
-        updateOptions { it.copy(grouping = grouping) }
+    fun setGrouping(column: TableColumn<RecipeGrouping>) {
+        updateOptions { it.withGrouping(column) }
     }
 
     /** Grocy's tabs "List" and "Gallery". */
@@ -188,10 +202,14 @@ internal class RecipesViewModel(
         updateOptions { options ->
             val fields = if (shown) options.fields + field else options.fields - field
             val updated = options.copy(fields = fields)
-            if (shown || options.sortField != field) {
+            val sortedBy = when (val column = options.sortColumn) {
+                is TableColumn.Own -> column.column
+                is TableColumn.OfUserfield -> RecipeField.USERFIELDS
+            }
+            if (shown || sortedBy != field) {
                 updated
             } else {
-                updated.copy(sortField = DefaultSort.field, ascending = DefaultSort.ascending)
+                updated.withSort(DefaultSort.column, DefaultSort.ascending)
             }
         }
     }

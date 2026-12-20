@@ -26,7 +26,11 @@ Stock overview (`stockoverview/` of `feature:stock`, it opens the product overvi
   (the name and the shown fields but the picture), group by (Grocy's groupable columns; groups as
   group titles, rows without a value last as "Not set") and the shown fields (`MultiSelectChip`,
   never selected: it chooses the look, it filters nothing; only fields of features the server has,
-  `availableFields`). Fields, grouping and sort are kept like Grocy keeps its table options
+  `availableFields`). The products' userfields Grocy shows as table columns are one field
+  ("Userfields", shown by default like in Grocy, a chip each), but each a sort (while shown) and
+  grouping of its own (`TableColumn`), and the search finds them; files and pictures are left out.
+  Value and energy are no groupings, like in Grocy. Fields, grouping and sort are kept like Grocy
+  keeps its table options
   (`StockOverviewOptions` of `core:model` in `SettingsStore`, read at app start by
   `StockOverviewOptionsRepository`); hiding the field the list is sorted by sorts it by Grocy's
   default again (next due date, the name while that is hidden). Search like the products.

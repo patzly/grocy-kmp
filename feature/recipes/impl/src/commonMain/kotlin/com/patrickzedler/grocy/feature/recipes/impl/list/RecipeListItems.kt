@@ -51,6 +51,7 @@ import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_add_shopping_cart
+import com.patrickzedler.grocy.core.resources.ic_rounded_dataset
 import com.patrickzedler.grocy.core.resources.ic_rounded_group
 import com.patrickzedler.grocy.core.resources.ic_rounded_hourglass_empty
 import com.patrickzedler.grocy.core.resources.products_has_picture
@@ -318,6 +319,13 @@ private fun recipeChips(
             }
             RecipeField.REQUIREMENTS_FULFILLED -> item.status?.let { status ->
                 chips += recipeStatusChips(status, item.missingProductsCount, colors)
+            }
+            RecipeField.USERFIELDS -> item.userfields.forEach { (_, caption, value) ->
+                chips += FieldChip(
+                    text = value,
+                    description = labelled(caption, value),
+                    icon = Res.drawable.ic_rounded_dataset,
+                )
             }
             // The name is the title, the picture has a place of its own
             RecipeField.NAME, RecipeField.PICTURE -> Unit

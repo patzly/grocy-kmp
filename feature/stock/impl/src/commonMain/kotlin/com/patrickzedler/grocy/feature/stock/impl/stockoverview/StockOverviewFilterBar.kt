@@ -8,6 +8,8 @@ import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
 import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
 import com.patrickzedler.grocy.core.forms.SortChip
+import com.patrickzedler.grocy.core.forms.label
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
 import com.patrickzedler.grocy.core.model.stock.StockOverviewField
 import com.patrickzedler.grocy.core.model.stock.StockOverviewGrouping
 import com.patrickzedler.grocy.core.resources.Res
@@ -21,6 +23,7 @@ import com.patrickzedler.grocy.core.resources.product_overview_average_price
 import com.patrickzedler.grocy.core.resources.product_overview_last_price
 import com.patrickzedler.grocy.core.resources.product_overview_last_purchased
 import com.patrickzedler.grocy.core.resources.product_parent
+import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.resources.products_filter_status
 import com.patrickzedler.grocy.core.resources.products_sort_min_stock_amount
 import com.patrickzedler.grocy.core.resources.products_sort_name
@@ -61,8 +64,8 @@ internal fun StockOverviewFilterBar(
     state: StockOverviewUiState,
     energyUnit: String,
     onFilterChange: ((StockOverviewFilter) -> StockOverviewFilter) -> Unit,
-    onSortChange: (StockOverviewField, Boolean) -> Unit,
-    onGroupingChange: (StockOverviewGrouping) -> Unit,
+    onSortChange: (TableColumn<StockOverviewField>, Boolean) -> Unit,
+    onGroupingChange: (TableColumn<StockOverviewGrouping>) -> Unit,
     onFieldShownChange: (StockOverviewField, Boolean) -> Unit,
     onClearClick: () -> Unit,
     contentPadding: PaddingValues,
@@ -102,21 +105,28 @@ internal fun StockOverviewFilterBar(
             onSelect = { group -> onFilterChange { it.copy(productGroup = group) } },
         )
         SortChip(
-            fields = sortFields(state.fields),
-            field = state.sort.field,
+            fields = sortColumns(state.fields, state.userfieldColumns),
+            field = state.sort.column,
             ascending = state.sort.ascending,
             isDefault = state.isDefaultSort,
-            fieldLabel = { fieldLabel(it, energyUnit) },
+            fieldLabel = { column ->
+                column.label(state.userfieldColumns) { fieldLabel(it, energyUnit) }
+            },
             onSortChange = onSortChange,
         )
         DropdownFilterChip(
             label = stringResource(Res.string.stock_overview_group_by),
             optionGroups = listOf(state.availableGroupings),
             selected = state.grouping,
-            isDefault = { it == StockOverviewGrouping.NONE },
-            optionLabel = { stringResource(it.label) },
-            selectedLabel = {
-                stringResource(Res.string.stock_overview_grouped_by, stringResource(it.label))
+            isDefault = { it == TableColumn.Own(StockOverviewGrouping.NONE) },
+            optionLabel = { column ->
+                column.label(state.userfieldColumns) { stringResource(it.label) }
+            },
+            selectedLabel = { column ->
+                stringResource(
+                    Res.string.stock_overview_grouped_by,
+                    column.label(state.userfieldColumns) { stringResource(it.label) },
+                )
             },
             onSelect = onGroupingChange,
         )
@@ -191,6 +201,7 @@ private val StockOverviewField.label: StringResource?
         StockOverviewField.PICTURE -> Res.string.stock_overview_product_picture
         StockOverviewField.AVERAGE_PRICE -> Res.string.product_overview_average_price
         StockOverviewField.DEFAULT_STORE -> Res.string.products_sort_store
+        StockOverviewField.USERFIELDS -> Res.string.product_userfields
     }
 
 private val StockOverviewGrouping.label: StringResource

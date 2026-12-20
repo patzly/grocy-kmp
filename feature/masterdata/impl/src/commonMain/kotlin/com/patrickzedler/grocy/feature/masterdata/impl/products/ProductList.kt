@@ -1,6 +1,10 @@
 package com.patrickzedler.grocy.feature.masterdata.impl.products
 
 import androidx.compose.runtime.Immutable
+import com.patrickzedler.grocy.core.forms.UserfieldCell
+import com.patrickzedler.grocy.core.forms.textOf
+import com.patrickzedler.grocy.core.forms.userfieldCells
+import com.patrickzedler.grocy.core.forms.userfieldTextOrder
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -9,6 +13,8 @@ import com.patrickzedler.grocy.core.model.masterdata.ProductGroupFilter
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
@@ -39,9 +45,12 @@ internal enum class ProductSortField {
 
 @Immutable
 internal data class ProductSort(
-    val field: ProductSortField = ProductSortField.NAME,
-    val ascending: Boolean = true,
-)
+    val column: TableColumn<ProductSortField>,
+    val ascending: Boolean,
+) {
+    constructor(field: ProductSortField = ProductSortField.NAME, ascending: Boolean = true) :
+        this(TableColumn.Own(field), ascending)
+}
 
 /** A row of the product list with the columns of Grocy's table. */
 @Immutable
@@ -60,6 +69,8 @@ internal data class ProductListItem(
     val quantityUnitStockName: String?,
     val quantityUnitPurchaseName: String?,
     val storeName: String?,
+    /** The userfields Grocy shows as table columns, those with a value. */
+    val userfields: List<UserfieldCell>,
 )
 
 /** Everything the list is built from, as the database has it. */
@@ -71,7 +82,18 @@ internal data class ProductListData(
     val stores: List<Store> = emptyList(),
     val barcodes: List<ProductBarcode> = emptyList(),
     val stock: List<StockAmount> = emptyList(),
+    /** The products' userfields that are table columns. */
+    val userfieldColumns: List<Userfield> = emptyList(),
 )
+
+/** What the list can be sorted by: the columns the features offer, then [userfieldColumns]. */
+internal fun productSortColumns(
+    showLocation: Boolean,
+    showStore: Boolean,
+    userfieldColumns: List<Userfield>,
+): List<TableColumn<ProductSortField>> = ProductSortField.entries.filter {
+    (it != ProductSortField.LOCATION || showLocation) && (it != ProductSortField.STORE || showStore)
+}.map { TableColumn.Own(it) } + userfieldColumns.map { TableColumn.OfUserfield(it.name) }
 
 /**
  * The products Grocy's list shows for [filter] and [query], sorted by [sort]. Like Grocy:
@@ -125,6 +147,7 @@ internal fun buildProductList(
             quantityUnitStockName = product.quIdStock?.let { units[it]?.name },
             quantityUnitPurchaseName = product.quIdPurchase?.let { units[it]?.name },
             storeName = product.storeId?.let { stores[it]?.name }.takeIf { showStore },
+            userfields = userfieldCells(data.userfieldColumns, product.userfields),
         )
     }
 
@@ -144,7 +167,8 @@ private fun search(
     val barcodeMatches = barcodes.filter { it.barcode == code }.map { it.productId }.toSet() +
         listOfNotNull(ProductGrocycode.parse(code)?.productId)
     val textMatches = FuzzySearch.filter(items, query) { item ->
-        listOfNotNull(item.name, item.productGroupName, item.locationName, item.storeName)
+        listOfNotNull(item.name, item.productGroupName, item.locationName, item.storeName) +
+            item.userfields.map { it.text }
     }
     return items.filter { it.id in barcodeMatches } +
         textMatches.filter { it.id !in barcodeMatches }
@@ -159,7 +183,19 @@ private fun comparator(sort: ProductSort, data: ProductListData): Comparator<Pro
         val directed = if (sort.ascending) values else values.reversed()
         return compareBy<ProductListItem> { selector(it).isNullOrBlank() }.then(directed)
     }
-    val primary: Comparator<ProductListItem> = when (sort.field) {
+    val field = when (val column = sort.column) {
+        is TableColumn.Own -> column.column
+        is TableColumn.OfUserfield -> {
+            fun value(item: ProductListItem) = item.userfields.textOf(column.name)
+            val texts =
+                userfieldTextOrder(data.userfieldColumns.firstOrNull { it.name == column.name })
+            val values = compareBy<ProductListItem, String>(texts) { value(it).orEmpty() }
+            return compareBy<ProductListItem> { value(it) == null }
+                .then(if (sort.ascending) values else values.reversed())
+                .then(byName)
+        }
+    }
+    val primary: Comparator<ProductListItem> = when (field) {
         ProductSortField.NAME -> if (sort.ascending) byName else byName.reversed()
         ProductSortField.LOCATION -> text { it.locationName }
         ProductSortField.PRODUCT_GROUP -> text { it.productGroupName }

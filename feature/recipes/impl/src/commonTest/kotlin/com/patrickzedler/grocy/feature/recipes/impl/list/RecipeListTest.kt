@@ -1,6 +1,9 @@
 package com.patrickzedler.grocy.feature.recipes.impl.list
 
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.model.recipes.Recipe
 import com.patrickzedler.grocy.core.model.recipes.RecipeField
 import com.patrickzedler.grocy.core.model.recipes.RecipeFulfillment
@@ -50,7 +53,36 @@ class RecipeListTest {
         grouping: RecipeGrouping = RecipeGrouping.NONE,
         query: String = "",
         fulfillment: List<RecipeFulfillment> = computed,
-    ) = buildRecipeList(recipes, fulfillment, filter, sort, grouping, query)
+    ) = buildRecipeList(
+        recipes,
+        fulfillment,
+        filter,
+        sort,
+        TableColumn.Own(grouping),
+        query,
+        userfieldColumns = emptyList(),
+    )
+
+    private val cuisine =
+        Userfield(1, "recipes", "cuisine", "Cuisine", UserfieldType.TEXT_SINGLE_LINE, true)
+
+    private fun buildWithUserfields(
+        sort: RecipeSort = DefaultSort,
+        grouping: TableColumn<RecipeGrouping> = TableColumn.Own(RecipeGrouping.NONE),
+        query: String = "",
+    ) = buildRecipeList(
+        listOf(
+            pancakes.copy(userfields = mapOf("cuisine" to "French")),
+            soup.copy(userfields = mapOf("cuisine" to "Asian")),
+            bread,
+        ),
+        computed,
+        RecipesFilter(),
+        sort,
+        grouping,
+        query,
+        listOf(cuisine),
+    )
 
     private fun RecipeListResult.ids() = groups.flatMap { group -> group.items.map { it.id } }
 
@@ -148,10 +180,12 @@ class RecipeListTest {
 
     @Test
     fun hiddenFieldsSortByNameAgain() {
-        assertEquals(DefaultSort, effectiveSort(RecipeField.DUE_SCORE, false, shown = emptyList()))
+        val sort = RecipeSort(RecipeField.DUE_SCORE, ascending = false)
+
+        assertEquals(DefaultSort, effectiveSort(sort, emptyList(), emptyList()))
         assertEquals(
-            RecipeSort(RecipeField.DUE_SCORE, ascending = false),
-            effectiveSort(RecipeField.DUE_SCORE, false, shown = listOf(RecipeField.DUE_SCORE)),
+            sort,
+            effectiveSort(sort, listOf(RecipeField.DUE_SCORE), emptyList()),
         )
     }
 
@@ -159,8 +193,14 @@ class RecipeListTest {
     fun thePictureIsNoSortField() {
         val shown = listOf(RecipeField.DUE_SCORE, RecipeField.PICTURE)
 
-        assertEquals(listOf(RecipeField.NAME, RecipeField.DUE_SCORE), sortableFields(shown))
-        assertEquals(DefaultSort, effectiveSort(RecipeField.PICTURE, false, shown))
+        assertEquals(
+            listOf(RecipeField.NAME, RecipeField.DUE_SCORE).map { TableColumn.Own(it) },
+            sortColumns(shown, emptyList()),
+        )
+        assertEquals(
+            DefaultSort,
+            effectiveSort(RecipeSort(RecipeField.PICTURE, false), shown, emptyList()),
+        )
     }
 
     @Test
@@ -169,11 +209,12 @@ class RecipeListTest {
 
         assertEquals(
             listOf(RecipeField.DESIRED_SERVINGS, RecipeField.DUE_SCORE, RecipeField.PICTURE),
-            availableFields(withoutStock),
+            availableFields(withoutStock, hasUserfieldColumns = false),
         )
         assertEquals(
-            listOf(RecipeGrouping.NONE, RecipeGrouping.DESIRED_SERVINGS, RecipeGrouping.DUE_SCORE),
-            availableGroupings(withoutStock),
+            listOf(RecipeGrouping.NONE, RecipeGrouping.DESIRED_SERVINGS, RecipeGrouping.DUE_SCORE)
+                .map { TableColumn.Own(it) },
+            availableGroupings(withoutStock, emptyList()),
         )
     }
 
@@ -206,5 +247,43 @@ class RecipeListTest {
             assertTrue(card <= GalleryCardMaxWidth, "card of $card in $window dp")
             assertTrue(card >= GalleryCardWidth, "card of $card in $window dp")
         }
+    }
+
+    @Test
+    fun userfieldsGroupSortAndAreFound() {
+        val column = TableColumn.OfUserfield("cuisine")
+
+        assertEquals(
+            listOf(
+                RecipeGroupTitle.Text("Asian"),
+                RecipeGroupTitle.Text("French"),
+                RecipeGroupTitle.None,
+            ),
+            buildWithUserfields(grouping = column).groups.map { it.title },
+        )
+        // Recipes without a value last either way
+        assertEquals(
+            listOf(2, 1, 3),
+            buildWithUserfields(sort = RecipeSort(column, ascending = true)).ids(),
+        )
+        assertEquals(
+            listOf(1, 2, 3),
+            buildWithUserfields(sort = RecipeSort(column, ascending = false)).ids(),
+        )
+        assertEquals(listOf(1), buildWithUserfields(query = "french").ids())
+    }
+
+    @Test
+    fun userfieldColumnsAreOfferedWhileTheServerHasThem() {
+        val column = TableColumn.OfUserfield("cuisine")
+        val shown = listOf(RecipeField.USERFIELDS)
+
+        assertTrue(RecipeField.USERFIELDS in availableFields(ServerConfig(), true))
+        assertTrue(column in availableGroupings(ServerConfig(), listOf(cuisine)))
+        assertTrue(column in sortColumns(shown, listOf(cuisine)))
+        assertEquals(
+            DefaultSort,
+            effectiveSort(RecipeSort(column, ascending = false), emptyList(), listOf(cuisine)),
+        )
     }
 }

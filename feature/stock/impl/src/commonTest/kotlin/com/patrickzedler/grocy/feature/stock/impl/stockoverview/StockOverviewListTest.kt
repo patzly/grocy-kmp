@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.feature.stock.impl.stockoverview
 
 import com.patrickzedler.grocy.core.forms.EntryPrice
+import com.patrickzedler.grocy.core.forms.UserfieldCell
 import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
@@ -11,6 +12,9 @@ import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.ResolvedQuantityUnitConversion
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.masterdata.Store
+import com.patrickzedler.grocy.core.model.masterdata.TableColumn
+import com.patrickzedler.grocy.core.model.masterdata.Userfield
+import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.server.UserSettings
 import com.patrickzedler.grocy.core.model.stock.DueStatus
@@ -99,6 +103,7 @@ class StockOverviewListTest {
         filter: StockOverviewFilter = StockOverviewFilter(),
         sort: StockOverviewSort = StockOverviewSort(StockOverviewField.NEXT_DUE_DATE),
         grouping: StockOverviewGrouping = StockOverviewGrouping.NONE,
+        userfieldGrouping: String? = null,
         query: String = "",
         config: ServerConfig = ServerConfig(),
         settings: UserSettings = UserSettings(stockDecimalPlacesAmounts = 2),
@@ -107,7 +112,8 @@ class StockOverviewListTest {
         data = data,
         filter = filter,
         sort = sort,
-        grouping = grouping,
+        grouping = userfieldGrouping?.let { TableColumn.OfUserfield(it) }
+            ?: TableColumn.Own(grouping),
         query = query,
         config = config,
         settings = settings,
@@ -392,7 +398,10 @@ class StockOverviewListTest {
             StockOverviewField.AVERAGE_PRICE,
             StockOverviewField.DEFAULT_STORE,
         )
-        assertEquals(StockOverviewField.entries - withoutFeatures, availableFields(config))
+        assertEquals(
+            StockOverviewField.entries - withoutFeatures,
+            availableFields(config, hasUserfieldColumns = true),
+        )
         assertEquals(
             listOf(
                 StockOverviewGrouping.NONE,
@@ -400,8 +409,8 @@ class StockOverviewListTest {
                 StockOverviewGrouping.LAST_PURCHASED,
                 StockOverviewGrouping.MIN_STOCK_AMOUNT,
                 StockOverviewGrouping.PARENT_PRODUCT,
-            ),
-            availableGroupings(config),
+            ).map { TableColumn.Own(it) },
+            availableGroupings(config, emptyList()),
         )
         assertEquals(
             listOf(StockStatus.BELOW_MIN_STOCK, StockStatus.IN_STOCK, StockStatus.OPENED),
@@ -429,28 +438,39 @@ class StockOverviewListTest {
 
         assertEquals(
             StockOverviewSort(StockOverviewField.AMOUNT, false),
-            effectiveSort(StockOverviewField.AMOUNT, false, shown),
+            effectiveSort(StockOverviewSort(StockOverviewField.AMOUNT, false), shown, emptyList()),
         )
         assertEquals(
             StockOverviewSort(StockOverviewField.NEXT_DUE_DATE),
-            effectiveSort(StockOverviewField.VALUE, false, shown),
+            effectiveSort(StockOverviewSort(StockOverviewField.VALUE, false), shown, emptyList()),
         )
         assertEquals(
             StockOverviewSort(StockOverviewField.NAME),
-            effectiveSort(StockOverviewField.VALUE, false, listOf(StockOverviewField.AMOUNT)),
+            effectiveSort(
+                StockOverviewSort(StockOverviewField.VALUE, false),
+                listOf(StockOverviewField.AMOUNT),
+                emptyList(),
+            ),
         )
         // The name is always the title and can always sort
         assertEquals(
             StockOverviewSort(StockOverviewField.NAME, false),
-            effectiveSort(StockOverviewField.NAME, false, emptyList()),
+            effectiveSort(
+                StockOverviewSort(StockOverviewField.NAME, false),
+                emptyList(),
+                emptyList(),
+            ),
         )
     }
 
     @Test
     fun pictureCannotSort() {
         assertEquals(
-            listOf(StockOverviewField.NAME, StockOverviewField.AMOUNT),
-            sortFields(listOf(StockOverviewField.AMOUNT, StockOverviewField.PICTURE)),
+            listOf(StockOverviewField.NAME, StockOverviewField.AMOUNT).map { TableColumn.Own(it) },
+            sortColumns(
+                listOf(StockOverviewField.AMOUNT, StockOverviewField.PICTURE),
+                emptyList(),
+            ),
         )
     }
 
@@ -536,5 +556,83 @@ class StockOverviewListTest {
                 assertTrue("Orphan" in list.names(), "$grouping, $field")
             }
         }
+    }
+
+    private val score =
+        Userfield(1, "products", "score", "Score", UserfieldType.TEXT_SINGLE_LINE, true)
+    private val weight =
+        Userfield(2, "products", "weight", "Weight", UserfieldType.NUMBER_DECIMAL, true)
+    private val scored = data.copy(
+        products = listOf(
+            milk.copy(userfields = mapOf("score" to "B", "weight" to "10")),
+            cheese.copy(userfields = mapOf("score" to "a", "weight" to "9")),
+            eggs.copy(userfields = mapOf("score" to "B", "weight" to null)),
+            bread,
+        ),
+        userfieldColumns = listOf(score, weight),
+    )
+
+    @Test
+    fun rowsShowTheirUserfieldsWithAValue() {
+        val list = build(data = scored)
+
+        assertEquals(
+            listOf(UserfieldCell("score", "Score", "B"), UserfieldCell("weight", "Weight", "10")),
+            list.item("Milk").userfields,
+        )
+        assertEquals(emptyList(), list.item("Bread").userfields)
+    }
+
+    @Test
+    fun groupingByAUserfieldOrdersItsTextsWithRowsWithoutOneLast() {
+        val list = build(data = scored, userfieldGrouping = "score")
+
+        assertEquals(
+            listOf(
+                StockOverviewGroupTitle.Text("a") to listOf("Cheese"),
+                StockOverviewGroupTitle.Text("B") to listOf("Milk", "Eggs"),
+                StockOverviewGroupTitle.None to listOf("Bread"),
+            ),
+            list.groups.map { group -> group.title to group.items.map { it.name } },
+        )
+    }
+
+    @Test
+    fun userfieldWithNumbersSortsByTheirValueWithEmptyOnesLast() {
+        val column = TableColumn.OfUserfield("weight")
+
+        assertEquals(
+            listOf("Cheese", "Milk", "Bread", "Eggs"),
+            build(data = scored, sort = StockOverviewSort(column, true)).names(),
+        )
+        assertEquals(
+            listOf("Milk", "Cheese", "Bread", "Eggs"),
+            build(data = scored, sort = StockOverviewSort(column, false)).names(),
+        )
+    }
+
+    @Test
+    fun searchFindsUserfieldsLikeGrocy() {
+        val branded = milk.copy(userfields = mapOf("score" to "Hillside"))
+
+        val list = build(data = scored.copy(products = listOf(branded, eggs)), query = "hillside")
+
+        assertEquals(listOf("Milk"), list.names())
+    }
+
+    @Test
+    fun userfieldColumnsCanGroupAndSortOnlyWhileTheyExistAndShow() {
+        val column = TableColumn.OfUserfield("score")
+        val sort = StockOverviewSort(column, false)
+        val shown = listOf(StockOverviewField.USERFIELDS)
+
+        assertTrue(column in availableGroupings(ServerConfig(), listOf(score)))
+        assertEquals(sort, effectiveSort(sort, shown, listOf(score)))
+        assertEquals(defaultSort(shown), effectiveSort(sort, shown, emptyList()))
+        assertEquals(defaultSort(emptyList()), effectiveSort(sort, emptyList(), listOf(score)))
+        assertFalse(
+            StockOverviewField.USERFIELDS in
+                availableFields(ServerConfig(), hasUserfieldColumns = false),
+        )
     }
 }

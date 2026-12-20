@@ -203,9 +203,11 @@ scene, not the window (`PaneBackgroundScene` provides it).
   and no elevation in any state, one per filter: product group (`ProductGroupFilterChip`, with
   "Ungrouped" for products without group like Grocy's spendings report, not its product list) and
   status as dropdown filter chips that are selected and show the value while not "All", "Show
-  disabled" as toggle chip, a sort chip, and "Clear filter" as assist chip with a reset icon at its
-  start while a filter (not the search) is active; chips use the standard overloads with Material's
-  8.dp rounded rectangle, not the morphing `shapes` overloads whose tokens are full round). Every
+  disabled" as toggle chip, a sort chip (also by each userfield Grocy shows as table column, which
+  the items show as a line and the search finds), and "Clear filter" as assist chip with a reset
+  icon at its start while a filter (not the search) is active; chips use the standard overloads with
+  Material's 8.dp rounded rectangle, not the morphing `shapes` overloads whose tokens are full
+  round). Every
   chip, also the choices of forms (weekdays, checklist userfields), has no elevation in any state
   (`filterChipElevation`): the web draws the hover elevation of an outlined chip as a dark frame.
   Back closes an open search first (`NavigationBackHandler`, also the browser's back) and stays on

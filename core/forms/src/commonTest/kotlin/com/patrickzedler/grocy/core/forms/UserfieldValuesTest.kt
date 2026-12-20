@@ -114,4 +114,26 @@ class UserfieldValuesTest {
             listOf("Pear", "apple").sortedWith(userfieldTextOrder(text)),
         )
     }
+
+    @Test
+    fun cellsHoldTheColumnsWithAValueInTheirOrder() {
+        val brand = Userfield(1, "products", "brand", "Brand", UserfieldType.TEXT_SINGLE_LINE)
+        val organic = Userfield(2, "products", "organic", "Organic", UserfieldType.CHECKBOX)
+        val origin = Userfield(3, "products", "origin", "Origin", UserfieldType.TEXT_SINGLE_LINE)
+
+        val cells = userfieldCells(
+            listOf(brand, organic, origin),
+            mapOf("organic" to "1", "brand" to "Acme", "origin" to "", "other" to "x"),
+        )
+
+        assertEquals(
+            listOf(
+                UserfieldCell("brand", "Brand", "Acme"),
+                UserfieldCell("organic", "Organic", "Organic"),
+            ),
+            cells,
+        )
+        assertEquals("Acme", cells.textOf("brand"))
+        assertEquals(null, cells.textOf("origin"))
+    }
 }

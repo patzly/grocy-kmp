@@ -160,4 +160,15 @@ class ProductsViewModelTest {
             viewModel.state.value?.items?.map { it.name },
         )
     }
+
+    @Test
+    fun productsShowTheirUserfieldColumns() = runTest(dispatcher) {
+        val state = viewModel().state.value!!
+
+        assertEquals(listOf("brand"), state.userfieldColumns.map { it.name })
+        assertEquals(
+            listOf("Acme"),
+            state.items.flatMap { item -> item.userfields.map { it.text } },
+        )
+    }
 }

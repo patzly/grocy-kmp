@@ -106,6 +106,20 @@ fun sortableUserfieldColumns(userfields: List<Userfield>): List<Userfield> =
             it.type != UserfieldType.FILE && it.type != UserfieldType.IMAGE
     }
 
+/** An object's value of the userfield column [name] as a list shows it. */
+data class UserfieldCell(val name: String, val caption: String, val text: String)
+
+/** The [columns] an object has a value for, from its userfield [values] by field name. */
+fun userfieldCells(
+    columns: List<Userfield>,
+    values: Map<String, String?>,
+): List<UserfieldCell> = columns.mapNotNull { field ->
+    userfieldText(field, values[field.name])?.let { UserfieldCell(field.name, field.caption, it) }
+}
+
+/** The text of the userfield column [name], null without a value. */
+fun List<UserfieldCell>.textOf(name: String): String? = firstOrNull { it.name == name }?.text
+
 /** How the texts of [field]'s column order: numbers by their value, others ignoring case. */
 fun userfieldTextOrder(field: Userfield?): Comparator<String> = when (field?.type) {
     UserfieldType.NUMBER_INTEGRAL,

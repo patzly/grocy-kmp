@@ -360,6 +360,13 @@ private fun fieldChips(item: StockOverviewItem, style: StockOverviewItemStyle): 
             StockOverviewField.DEFAULT_STORE -> item.defaultStoreName?.let {
                 chips += FieldChip(it, labelled(label, it), Res.drawable.ic_rounded_storefront)
             }
+            StockOverviewField.USERFIELDS -> item.userfields.forEach { (_, caption, value) ->
+                chips += FieldChip(
+                    text = value,
+                    description = labelled(caption, value),
+                    icon = Res.drawable.ic_rounded_dataset,
+                )
+            }
             // The name is the title, the description a text, the picture a thumbnail
             StockOverviewField.NAME,
             StockOverviewField.DESCRIPTION,
