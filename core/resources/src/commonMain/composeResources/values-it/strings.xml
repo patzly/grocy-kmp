@@ -222,6 +222,8 @@
   <string name="settings_general">Generali</string>
   <string name="settings_select_hint">Scegli una categoria per mostrarne qui le impostazioni</string>
   <string name="start_scan_consume">Scansiona per consumare</string>
+  <string name="start_scan_button">Pulsante «Scansiona per consumare»</string>
+  <string name="start_scan_button_description">In fondo alla schermata iniziale</string>
   <string name="start_select_hint">Scegli una sezione per mostrarla qui</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Hai %1$d prodotto in dispensa</item>
