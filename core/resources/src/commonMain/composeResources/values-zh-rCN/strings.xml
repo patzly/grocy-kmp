@@ -222,6 +222,8 @@
   <string name="settings_general">常规</string>
   <string name="settings_select_hint">选择一个类别以在此显示其设置</string>
   <string name="start_scan_consume">扫描以消耗</string>
+  <string name="start_scan_button">“扫描以消耗”按钮</string>
+  <string name="start_scan_button_description">位于开始屏幕底部</string>
   <string name="start_select_hint">选择一个部分以在此显示</string>
   <plurals name="start_stock_in_stock">
     <item quantity="other">库存中有 %1$d 个产品</item>
