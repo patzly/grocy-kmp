@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">Geral</string>
   <string name="settings_select_hint">Escolha uma categoria para mostrar aqui as definições</string>
+  <string name="start_scan_consume">Ler para consumir</string>
   <string name="start_select_hint">Escolha uma secção para a mostrar aqui</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">Tem %1$d produto em stock</item>
@@ -743,6 +744,9 @@
   <string name="product_picture_none">Sem imagem disponível</string>
   <string name="product_picture_choose">Escolher imagem</string>
   <string name="product_picture_take">Tirar fotografia</string>
+  <string name="product_picture_paste">Colar imagem</string>
+  <string name="product_picture_paste_empty">Não há nenhuma imagem na área de transferência</string>
+  <string name="product_picture_paste_blocked">O navegador não permitiu o acesso à área de transferência</string>
   <string name="product_picture_delete">Eliminar imagem</string>
   <string name="product_picture_will_delete">A imagem atual será eliminada ao guardar</string>
   <string name="product_picture_will_upload">A nova imagem será carregada ao guardar</string>
