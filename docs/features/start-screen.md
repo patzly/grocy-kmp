@@ -52,7 +52,7 @@ both opened at once, narrower the form alone, beside the start screen once the w
 `shoppingListAddRoutes`), and the shopping mode (`storefront`, `ShoppingModeRoute`, beside the
 start screen)), and the
 objects of each master data category the server has in one line joined by commas
-(`MasterDataCount`, `start_list_join`); at the bottom end "Scan to consume" as an extended FAB
+(`MasterDataCount`, `start_list_join`); centered at the bottom "Scan to consume" as an extended FAB
 (`ScreenFab`, `scanToConsumeRoute`), which opens Consume with the camera in one tap like the old
 app's, hiding while the list scrolls down (`floatingToolbarHides`), shown with the stock feature
 unless turned off in the general settings (`BehaviorSettings.startScanButton`, on by default); the

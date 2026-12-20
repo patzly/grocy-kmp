@@ -97,8 +97,8 @@ import org.jetbrains.compose.resources.stringResource
  * the background's color that lines both bars up, the list on a rounded surface below it.
  * Without one it is a single such pane where the window is wide enough for two
  * ([LocalShowsPanes]), so its bar always has the scrolled color there.
- * [floatingToolbar] (a [FloatingToolbarWithFab], or a single [ScreenFab] with
- * [floatingToolbarAlignment] at the bottom end) floats above the bottom edge; the list ends
+ * [floatingToolbar] (a [FloatingToolbarWithFab], or a single [ScreenFab]) floats centered above
+ * the bottom edge; the list ends
  * [SegmentedListDefaults.GroupSpacing] above it. Only in windows of a compact height (a phone in
  * landscape) it hides while the list scrolls down, taller ones have room for both; with
  * [floatingToolbarHides] it does in every window, e.g. a wide extended FAB. It must
@@ -132,7 +132,6 @@ fun SegmentedListScreen(
     listState: LazyListState = rememberLazyListState(),
     snackbarHostState: SnackbarHostState? = null,
     floatingToolbar: (@Composable (FloatingToolbarScrollBehavior, Modifier) -> Unit)? = null,
-    floatingToolbarAlignment: Alignment = Alignment.BottomCenter,
     floatingToolbarHides: Boolean = false,
     itemSpacing: Dp = SegmentedListDefaults.GroupSpacing,
     isRefreshing: Boolean = false,
@@ -426,7 +425,7 @@ fun SegmentedListScreen(
                         // First for the accessibility order, so its actions are reached without the
                         // list. A direct child of this box: hiding moves it below the bottom edge.
                         val toolbarModifier = Modifier
-                            .align(floatingToolbarAlignment)
+                            .align(Alignment.BottomCenter)
                             .windowInsetsPadding(WindowInsets.navigationBars)
                             // The bar itself, not its layout, the screen offset above the
                             // bottom

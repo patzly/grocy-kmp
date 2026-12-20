@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -46,6 +47,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
+import com.patrickzedler.grocy.core.design.component.StayAtTopEffect
 import com.patrickzedler.grocy.core.model.GrocyVersions
 import com.patrickzedler.grocy.core.model.batteries.BatteriesSummary
 import com.patrickzedler.grocy.core.model.chores.ChoresSummary
@@ -292,9 +294,21 @@ private fun StartContent(
     modifier: Modifier = Modifier,
     logo: @Composable () -> Unit = { AppBarLogo() },
 ) {
+    val listState = rememberLazyListState()
+    // What is above the sections, some of it read from the database after the first frame
+    StayAtTopEffect(
+        listState = listState,
+        leadingItems = listOf(
+            isDemoServer,
+            isClientCertificateMissing,
+            outdatedGrocyVersion != null,
+            !pending.isEmpty,
+        ),
+    )
     SegmentedListScreen(
         title = stringResource(Res.string.app_name),
         modifier = modifier,
+        listState = listState,
         // No back button on the first screen, its place shows the logo
         navigationIcon = logo,
         menuItems = menuItems,
@@ -313,7 +327,6 @@ private fun StartContent(
         } else {
             null
         },
-        floatingToolbarAlignment = Alignment.BottomEnd,
         // Wide enough to cover the items' buttons
         floatingToolbarHides = true,
         isRefreshing = isRefreshing,

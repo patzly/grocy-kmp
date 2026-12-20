@@ -100,8 +100,8 @@ fun FloatingToolbarWithFab(
 
 /**
  * The screen's main action as extended FAB on its own, for the floatingToolbar slot of a
- * [SegmentedListScreen] without other actions, aligned to the bottom end. It looks and hides like
- * the FAB of a [FloatingToolbarWithFab], its [text] says what it does.
+ * [SegmentedListScreen] without other actions. It looks and hides like the FAB of a
+ * [FloatingToolbarWithFab], its [text] says what it does.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -120,7 +120,7 @@ fun ScreenFab(
         },
         modifier = modifier
             // The screen places the bar of a toolbar, which lies higher in its layout
-            .padding(end = FloatingToolbarDefaults.ScreenOffset, bottom = ToolbarBarInset)
+            .padding(bottom = ToolbarBarInset)
             .then(scrollBehavior.floatingScrollBehaviorModifier)
             .clickCursor(),
         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
