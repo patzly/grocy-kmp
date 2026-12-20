@@ -221,6 +221,7 @@
   <!-- Settings -->
   <string name="settings_general">כללי</string>
   <string name="settings_select_hint">יש לבחור קטגוריה כדי להציג כאן את ההגדרות שלה</string>
+  <string name="start_scan_consume">סריקה לצריכה</string>
   <string name="start_select_hint">יש לבחור אזור כדי להציג אותו כאן</string>
   <plurals name="start_stock_in_stock">
     <item quantity="one">יש לך %1$d מוצר במלאי</item>
@@ -743,6 +744,9 @@
   <string name="product_picture_none">אין תמונה זמינה</string>
   <string name="product_picture_choose">בחירת תמונה</string>
   <string name="product_picture_take">צילום תמונה</string>
+  <string name="product_picture_paste">הדבקת תמונה</string>
+  <string name="product_picture_paste_empty">אין תמונה בלוח</string>
+  <string name="product_picture_paste_blocked">הדפדפן לא אישר גישה ללוח</string>
   <string name="product_picture_delete">מחיקת תמונה</string>
   <string name="product_picture_will_delete">התמונה הנוכחית תימחק עם השמירה</string>
   <string name="product_picture_will_upload">התמונה החדשה תועלה עם השמירה</string>
