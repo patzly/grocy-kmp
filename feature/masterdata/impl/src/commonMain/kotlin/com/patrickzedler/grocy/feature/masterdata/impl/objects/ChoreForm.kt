@@ -290,6 +290,9 @@ internal class ChoreViewModel(
 
     override val userfieldEntity: String = MasterDataRepository.CHORES
 
+    // Back to the list like Grocy
+    override val closesWhenCreated: Boolean = true
+
     init {
         start()
     }

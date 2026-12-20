@@ -152,7 +152,8 @@ scene, not the window (`PaneBackgroundScene` provides it).
   period fields set like Grocy's JS, assignment only with `choresAssignments`, consumed product with
   stock; saving lets Grocy calculate the next assignment), `UserfieldViewModel` (entity and type
   start empty, options for preset types, "Now / today" for dates) and `UserentityViewModel`. Saved
-  objects close the form, created ones become their edit form. Forms are titled with their kind
+  and created objects close the form like in Grocy (`closesWhenCreated`); only a new quantity unit
+  becomes its edit form, for Grocy's "Save & continue to add conversions". Forms are titled with their kind
   alone, "New chore" while creating and "Chore" while editing (`<kind>_form_title(_new)`), not
   Grocy's "Create chore" / "Edit chore", which the app bar cut off; a userobject's form with its
   userentity's caption.

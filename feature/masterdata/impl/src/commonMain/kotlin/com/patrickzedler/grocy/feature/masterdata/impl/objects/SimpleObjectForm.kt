@@ -208,6 +208,10 @@ internal class SimpleObjectViewModel(
 
     override val userfieldEntity: String? = kind.userfieldEntity
 
+    // Back to the list like Grocy; a new unit stays open for Grocy's "Save & continue to add
+    // conversions"
+    override val closesWhenCreated: Boolean = kind != ObjectListKind.QUANTITY_UNITS
+
     init {
         start()
     }

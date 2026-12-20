@@ -145,6 +145,9 @@ internal class UserfieldViewModel(
         .map { list -> userfieldEntities(list.map(Userentity::name)) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, userfieldEntities(emptyList()))
 
+    // Back to the list like Grocy
+    override val closesWhenCreated: Boolean = true
+
     init {
         start()
     }

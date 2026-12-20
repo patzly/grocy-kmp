@@ -176,7 +176,7 @@ class ObjectFormViewModelTest {
     }
 
     @Test
-    fun createdObjectTurnsIntoItsEditForm() = runTest(dispatcher) {
+    fun createdObjectClosesTheFormLikeInGrocy() = runTest(dispatcher) {
         refreshed()
         environment.server.respond(
             "/api/objects/task_categories",
@@ -189,6 +189,57 @@ class ObjectFormViewModelTest {
         )
         val viewModel =
             SimpleObjectViewModel(ObjectListKind.TASK_CATEGORIES, null, environment.repository)
+        advanceUntilIdle()
+        viewModel.form.name.setTextAndPlaceCursorAtEnd("Kitchen")
+
+        viewModel.events.test {
+            viewModel.save()
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Saved, awaitItem())
+        }
+    }
+
+    @Test
+    fun createdChoreClosesTheFormLikeInGrocy() = runTest(dispatcher) {
+        refreshed()
+        environment.server.respond(
+            "/api/objects/chores",
+            body = """{"created_object_id":${MasterDataJson.CREATED_ID}}""",
+            method = HttpMethod.Post,
+        )
+        environment.server.respond(
+            "/api/objects/chores/${MasterDataJson.CREATED_ID}",
+            body = """{"id":${MasterDataJson.CREATED_ID},"name":"Sweep"}""",
+        )
+        val viewModel =
+            ChoreViewModel(null, environment.repository, now = { NOW })
+        advanceUntilIdle()
+        viewModel.form.name.setTextAndPlaceCursorAtEnd("Sweep")
+        viewModel.form.assignmentType = ChoreAssignmentType.NO_ASSIGNMENT
+
+        viewModel.events.test {
+            viewModel.save()
+            advanceUntilIdle()
+
+            assertEquals(ObjectFormEvent.Saved, awaitItem())
+        }
+    }
+
+    @Test
+    fun createdQuantityUnitStaysOpenToAddConversions() = runTest(dispatcher) {
+        refreshed()
+        environment.server.respond(
+            "/api/objects/quantity_units",
+            body = """{"created_object_id":${MasterDataJson.CREATED_ID}}""",
+            method = HttpMethod.Post,
+        )
+        environment.server.respond(
+            "/api/objects/quantity_units/${MasterDataJson.CREATED_ID}",
+            body = """{"id":${MasterDataJson.CREATED_ID},"name":"Kitchen"}""",
+        )
+        val viewModel =
+            SimpleObjectViewModel(ObjectListKind.QUANTITY_UNITS, null, environment.repository)
         advanceUntilIdle()
         viewModel.form.name.setTextAndPlaceCursorAtEnd("Kitchen")
 

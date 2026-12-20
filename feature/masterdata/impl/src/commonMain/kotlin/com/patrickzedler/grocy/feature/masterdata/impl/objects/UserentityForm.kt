@@ -72,6 +72,9 @@ internal class UserentityViewModel(
     var savedName by mutableStateOf<String?>(null)
         private set
 
+    // Back to the list like Grocy
+    override val closesWhenCreated: Boolean = true
+
     init {
         start()
     }
