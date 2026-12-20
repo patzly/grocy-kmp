@@ -8,9 +8,11 @@ import androidx.lifecycle.viewModelScope
 import com.patrickzedler.grocy.core.data.language.AppLanguageStore
 import com.patrickzedler.grocy.core.data.server.ServerState
 import com.patrickzedler.grocy.core.data.settings.AppearanceRepository
+import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.model.AppLanguages
 import com.patrickzedler.grocy.core.model.AppearanceSettings
+import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.DemoServer
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.model.demoServerFor
@@ -41,6 +43,7 @@ internal class GeneralSettingsViewModel(
     private val server: StateFlow<ServerState?>,
     private val demoServerSwitcher: DemoServerSwitcher,
     private val startLayoutRepository: StartLayoutRepository,
+    private val behaviorRepository: BehaviorSettingsRepository,
     private val serverConfig: StateFlow<ServerConfig?>,
     private val systemLanguage: () -> String? = ::systemLanguageTag,
 ) : ViewModel() {
@@ -52,6 +55,18 @@ internal class GeneralSettingsViewModel(
 
     /** Read at app start like [appearance]. */
     val startLayout: StateFlow<StartLayout?> = startLayoutRepository.layout
+
+    /** Read at app start like [appearance], for the start screen's scan button. */
+    val behavior: StateFlow<BehaviorSettings?> = behaviorRepository.settings
+
+    /** Without the stock feature the start screen never has its scan button. */
+    fun offersStartScanButton(): Boolean = serverConfig.value?.stock != false
+
+    fun setStartScanButton(enabled: Boolean) {
+        viewModelScope.launch {
+            behaviorRepository.update { it.copy(startScanButton = enabled) }
+        }
+    }
 
     /** The sections the dialog offers: what the server has. */
     fun arrangeableSections(): List<StartSection> {

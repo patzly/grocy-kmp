@@ -9,7 +9,9 @@ URL and logout; a group "Grocy" with the version and Grocy's settings, loaded fr
 (navigation, date and keyboard settings, Open Food Facts / Open Beauty Facts), Scanner (engine,
 front camera, 2D formats, barcode formats, external scanners), Notifications (per feature) and
 Shopping list (`shopping_cart`) as one group (`SettingsCategory`), then "Backup and restore" and
-"Reset all" as a second group. Built so far: the overview, General (language, theme, contrast, date format),
+"Reset all" as a second group. Built so far: the overview, General (language, theme, contrast,
+date format, the start screen's layout and whether it has the button "Scan to consume", on by
+default),
 Server, Network (the loading timeout everywhere, the proxy on Android only, see below), Behavior
 (`BehaviorSettingsRoute`: `BehaviorSettings`, kept on the device in `SettingsStore`, DataStore keys
 `behavior_*`, `grocy.behavior*` on the web, read at app start by `BehaviorSettingsRepository`; first

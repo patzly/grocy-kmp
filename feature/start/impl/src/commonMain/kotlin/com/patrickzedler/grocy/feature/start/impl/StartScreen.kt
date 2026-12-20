@@ -145,6 +145,7 @@ internal fun StartScreen(
     isClientCertificateMissing: Boolean,
     outdatedGrocyVersion: String?,
     isBesideDetail: Boolean,
+    showsScanButton: Boolean,
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
     onSettingsClick: () -> Unit,
@@ -231,6 +232,7 @@ internal fun StartScreen(
         snackbarHostState = snackbarHostState,
         onRefresh = viewModel::refresh,
         isBesideDetail = isBesideDetail,
+        showsScanButton = showsScanButton,
         shownSection = shownSection,
         onSectionClick = onSectionClick,
         onWarningClick = onWarningClick,
@@ -260,10 +262,6 @@ internal fun StartScreen(
     )
 }
 
-/** Scanning to consume belongs to the stock: without its section the button is gone as well. */
-internal fun showsScanButton(groups: List<List<StartSection>>): Boolean =
-    groups.any { StartSection.STOCK_OVERVIEW in it }
-
 @Composable
 private fun StartContent(
     groups: List<List<StartSection>>,
@@ -278,6 +276,7 @@ private fun StartContent(
     snackbarHostState: SnackbarHostState,
     onRefresh: () -> Unit,
     isBesideDetail: Boolean,
+    showsScanButton: Boolean,
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
     onWarningClick: () -> Unit,
@@ -301,12 +300,12 @@ private fun StartContent(
         menuItems = menuItems,
         pane = ScreenPane.List.takeIf { isBesideDetail },
         snackbarHostState = snackbarHostState,
-        floatingToolbar = if (showsScanButton(groups)) {
+        floatingToolbar = if (showsScanButton) {
             { scrollBehavior, fabModifier ->
                 ScreenFab(
                     scrollBehavior = scrollBehavior,
                     painter = painterResource(Res.drawable.ic_rounded_barcode_scanner),
-                    description = stringResource(Res.string.start_scan_consume),
+                    text = stringResource(Res.string.start_scan_consume),
                     onClick = onScanClick,
                     modifier = fabModifier,
                 )
@@ -315,6 +314,8 @@ private fun StartContent(
             null
         },
         floatingToolbarAlignment = Alignment.BottomEnd,
+        // Wide enough to cover the items' buttons
+        floatingToolbarHides = true,
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
     ) {
@@ -927,6 +928,7 @@ private fun StartScreenPreview() {
             snackbarHostState = remember { SnackbarHostState() },
             onRefresh = {},
             isBesideDetail = false,
+            showsScanButton = true,
             shownSection = null,
             onSectionClick = {},
             onWarningClick = {},

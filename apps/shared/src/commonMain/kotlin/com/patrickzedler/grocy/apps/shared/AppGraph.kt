@@ -591,6 +591,8 @@ class AppGraph(
     }
 
     internal val startDependencies: StartDependencies = object : StartDependencies {
+        override val behaviorSettings: BehaviorSettingsRepository
+            get() = behaviorSettingsRepository
         override val pendingRepository: PendingRepository
             get() = this@AppGraph.pendingRepository
         override val startLayoutRepository: StartLayoutRepository

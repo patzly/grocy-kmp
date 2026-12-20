@@ -149,6 +149,7 @@ class WebSettingsStore internal constructor(
             barcodeUsesAmount = storage.get(BEHAVIOR_BARCODE_AMOUNT)?.toBooleanStrictOrNull(),
             brandInProductName = storage.get(BEHAVIOR_BRAND_IN_NAME)?.toBooleanStrictOrNull(),
             launcherShortcuts = storage.get(BEHAVIOR_LAUNCHER_SHORTCUTS),
+            startScanButton = storage.get(BEHAVIOR_START_SCAN_BUTTON)?.toBooleanStrictOrNull(),
         ),
     )
 
@@ -163,6 +164,7 @@ class WebSettingsStore internal constructor(
         storage.set(BEHAVIOR_DATE_ORDER, settings.dateInputOrder.name)
         storage.set(BEHAVIOR_BARCODE_AMOUNT, settings.barcodeUsesAmount.toString())
         storage.set(BEHAVIOR_BRAND_IN_NAME, settings.brandInProductName.toString())
+        storage.set(BEHAVIOR_START_SCAN_BUTTON, settings.startScanButton.toString())
         // Nothing in browsers, kept for a backup that moves on to an Android device
         storage.set(
             BEHAVIOR_LAUNCHER_SHORTCUTS,
@@ -419,6 +421,7 @@ class WebSettingsStore internal constructor(
         const val BEHAVIOR_BARCODE_AMOUNT = "grocy.behaviorBarcodeAmount"
         const val BEHAVIOR_BRAND_IN_NAME = "grocy.behaviorBrandInName"
         const val BEHAVIOR_LAUNCHER_SHORTCUTS = "grocy.behaviorLauncherShortcuts"
+        const val BEHAVIOR_START_SCAN_BUTTON = "grocy.behaviorStartScanButton"
         const val SHOPPING_MODE_AUTO_SYNC = "grocy.shoppingModeAutoSync"
         const val SHOPPING_MODE_SYNC_INTERVAL = "grocy.shoppingModeSyncInterval"
         const val SHOPPING_MODE_KEEP_SCREEN_ON = "grocy.shoppingModeKeepScreenOn"

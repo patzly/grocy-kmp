@@ -52,9 +52,11 @@ both opened at once, narrower the form alone, beside the start screen once the w
 `shoppingListAddRoutes`), and the shopping mode (`storefront`, `ShoppingModeRoute`, beside the
 start screen)), and the
 objects of each master data category the server has in one line joined by commas
-(`MasterDataCount`, `start_list_join`); at the bottom end "Scan to consume" as a FAB on its own
+(`MasterDataCount`, `start_list_join`); at the bottom end "Scan to consume" as an extended FAB
 (`ScreenFab`, `scanToConsumeRoute`), which opens Consume with the camera in one tap like the old
-app's, shown with the stock overview's section; the settings open as their own scene from the app
+app's, hiding while the list scrolls down (`floatingToolbarHides`), shown with the stock feature
+unless turned off in the general settings (`BehaviorSettings.startScanButton`, on by default); the
+settings open as their own scene from the app
 menu like on every other screen, About only from here (Settings above About; beside the start
 screen like its sections); from
 Material's expanded width on a list-detail scene like the settings: `StartSection`, the

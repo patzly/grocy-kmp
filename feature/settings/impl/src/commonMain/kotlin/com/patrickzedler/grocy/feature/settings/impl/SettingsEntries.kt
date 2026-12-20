@@ -118,6 +118,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(
                     server = dependencies.serverRepository.server,
                     demoServerSwitcher = dependencies.demoServerSwitcher(),
                     startLayoutRepository = dependencies.startLayoutRepository,
+                    behaviorRepository = dependencies.behaviorSettings,
                     serverConfig = dependencies.serverRepository.serverConfig,
                 )
             },

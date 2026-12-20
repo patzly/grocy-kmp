@@ -37,7 +37,7 @@ interface SettingsDependencies {
     /** The user's settings on the server and the objects of their presets. */
     val masterDataRepository: MasterDataRepository
 
-    /** Product databases, date input and barcodes of new products, read at app start. */
+    /** Product databases, date input, the start screen's scan button, ..., read at app start. */
     val behaviorSettings: BehaviorSettingsRepository
 
     /** How many shortcuts the app icon can offer, 0 except on Android. */

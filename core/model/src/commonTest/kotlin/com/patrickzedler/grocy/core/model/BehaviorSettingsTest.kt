@@ -56,6 +56,15 @@ class BehaviorSettingsTest {
     }
 
     @Test
+    fun theScanButtonIsThereUntilTurnedOff() {
+        val untouched = BehaviorSettings.of(null, null, null, null)
+        val turnedOff = BehaviorSettings.of(null, null, null, null, startScanButton = false)
+
+        assertEquals(true, untouched.startScanButton)
+        assertEquals(false, turnedOff.startScanButton)
+    }
+
+    @Test
     fun storedShortcutsStayReadable() {
         val settings = BehaviorSettings.of(
             null,

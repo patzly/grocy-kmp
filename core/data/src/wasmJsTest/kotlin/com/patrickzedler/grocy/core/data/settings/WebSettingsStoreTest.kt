@@ -233,6 +233,7 @@ class WebSettingsStoreTest {
             barcodeUsesAmount = false,
             brandInProductName = true,
             launcherShortcuts = setOf(LauncherShortcut.RECIPES),
+            startScanButton = false,
         )
 
         WebSettingsStore(storage).setBehaviorSettings(settings)

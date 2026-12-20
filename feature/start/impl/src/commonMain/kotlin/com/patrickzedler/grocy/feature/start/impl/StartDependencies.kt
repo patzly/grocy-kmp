@@ -9,6 +9,7 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.data.recipes.MealPlanRepository
 import com.patrickzedler.grocy.core.data.recipes.RecipesRepository
 import com.patrickzedler.grocy.core.data.server.ServerState
+import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.CalendarOptionsRepository
 import com.patrickzedler.grocy.core.data.settings.ClientCertificateCheck
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
@@ -38,6 +39,9 @@ interface StartDependencies {
 
     /** How the user arranged the screen, read at app start. */
     val startLayoutRepository: StartLayoutRepository
+
+    /** Whether the screen has its scan button, read at app start. */
+    val behaviorSettings: BehaviorSettingsRepository
 
     /** The stored server configuration, read at app start (null for the moment until then). */
     val serverConfig: StateFlow<ServerConfig?>

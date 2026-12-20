@@ -32,6 +32,7 @@ fun SegmentedSwitchItem(
     supporting: String? = null,
     help: String? = null,
     enabled: Boolean = true,
+    leadingContent: (@Composable () -> Unit)? = null,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -50,6 +51,7 @@ fun SegmentedSwitchItem(
             .clickCursor(enabled = enabled),
         enabled = enabled,
         colors = SegmentedListDefaults.colors(),
+        leadingContent = leadingContent,
         supportingContent = supporting?.let { { Text(it) } },
         trailingContent = {
             LeadingTrailingContentWrapper {

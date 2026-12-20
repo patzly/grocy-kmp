@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.feature.start.impl
 
+import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.calendar.CalendarView
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.start.StartLayout
@@ -46,13 +47,15 @@ class StartSectionTest {
     @Test
     fun theScanButtonConsumesWithTheScannerOpen() {
         assertTrue(scanToConsumeRoute().opensScanner)
-        assertTrue(showsScanButton(StartLayout.Default.groups(null)))
+        assertTrue(showsScanButton(ServerConfig(), BehaviorSettings()))
     }
 
     @Test
-    fun withoutTheStockSectionThereIsNoScanButton() {
-        assertFalse(showsScanButton(listOf(listOf(StartSection.TASKS))))
-        assertFalse(showsScanButton(emptyList()))
+    fun withoutStockOrTurnedOffThereIsNoScanButton() {
+        assertFalse(showsScanButton(ServerConfig(stock = false), BehaviorSettings()))
+        assertFalse(showsScanButton(ServerConfig(), BehaviorSettings(startScanButton = false)))
+        // Not before the setting is read, the button would flash
+        assertFalse(showsScanButton(ServerConfig(), behavior = null))
     }
 
     @Test

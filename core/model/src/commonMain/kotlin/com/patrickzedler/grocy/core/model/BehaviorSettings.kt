@@ -22,8 +22,8 @@ enum class ProductFactsSource(val title: String, val domain: String) {
 /**
  * How the app behaves, kept on the device: the databases asked about unknown barcodes (none
  * until chosen, a barcode only leaves for them with the user's consent), typed dates instead
- * of the date picker, whether a barcode created by a purchase keeps its amount and what the app
- * icon offers.
+ * of the date picker, whether a barcode created by a purchase keeps its amount, what the app
+ * icon offers and whether the start screen has its scan button.
  */
 @Serializable
 data class BehaviorSettings(
@@ -35,6 +35,8 @@ data class BehaviorSettings(
     val brandInProductName: Boolean = false,
     /** What a long press on the app icon offers (Android). */
     val launcherShortcuts: Set<LauncherShortcut> = LauncherShortcut.DEFAULT,
+    /** Whether the start screen shows "Scan to consume" as button above its list. */
+    val startScanButton: Boolean = true,
 ) {
     companion object {
         /** Settings from their stored parts; missing or unknown values fall back to defaults. */
@@ -45,6 +47,7 @@ data class BehaviorSettings(
             barcodeUsesAmount: Boolean?,
             brandInProductName: Boolean? = null,
             launcherShortcuts: String? = null,
+            startScanButton: Boolean? = null,
         ): BehaviorSettings {
             val default = BehaviorSettings()
             return BehaviorSettings(
@@ -61,6 +64,7 @@ data class BehaviorSettings(
                     ?.mapNotNull { name -> LauncherShortcut.entries.find { it.name == name } }
                     ?.toSet()
                     ?: default.launcherShortcuts,
+                startScanButton = startScanButton ?: default.startScanButton,
             )
         }
 

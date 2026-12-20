@@ -7,7 +7,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.patrickzedler.grocy.core.design.component.DetailPlaceholder
+import com.patrickzedler.grocy.core.model.BehaviorSettings
 import com.patrickzedler.grocy.core.model.calendar.CalendarView
+import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.start.StartSection
 import com.patrickzedler.grocy.core.navigation.DetailRoute
 import com.patrickzedler.grocy.core.navigation.Navigator
@@ -70,6 +72,8 @@ fun EntryProviderScope<NavKey>.startEntry(
             onPauseOrDispose {}
         }
         val isBesideDetail = showsDetailBesideList()
+        val behavior by dependencies.behaviorSettings.settings.collectAsStateWithLifecycle()
+        val config by dependencies.serverConfig.collectAsStateWithLifecycle()
         StartScreen(
             viewModel = viewModel {
                 StartViewModel(
@@ -96,6 +100,7 @@ fun EntryProviderScope<NavKey>.startEntry(
             isClientCertificateMissing = isClientCertificateMissing,
             outdatedGrocyVersion = server?.outdatedGrocyVersion,
             isBesideDetail = isBesideDetail,
+            showsScanButton = showsScanButton(config, behavior),
             // Also while a page opened from it lies on top, e.g. the stock overview's pages
             shownSection = navigator.routeAfter(StartRoute)?.let(::startSectionOf),
             // The shopping list, the recipes and the chores are list-detail scenes of their
@@ -162,6 +167,13 @@ internal fun StartSection.route(calendarView: CalendarView? = null): Route = whe
  */
 internal fun StartSection.opensBesideStart(route: Route): Boolean =
     route is DetailRoute && (route !is CalendarRoute || !route.fillsWindow)
+
+/**
+ * Whether the screen offers scanning to consume: unless the user turned it off in [behavior] (null
+ * until it is read) or the server has no stock.
+ */
+internal fun showsScanButton(config: ServerConfig?, behavior: BehaviorSettings?): Boolean =
+    behavior?.startScanButton == true && config?.stock != false
 
 /** Consume with the camera open, one tap from the start screen (issue 14). */
 internal fun scanToConsumeRoute() = ConsumeRoute(opensScanner = true)

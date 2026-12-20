@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.feature.settings.impl.general
 
 import com.patrickzedler.grocy.core.data.server.ServerState
 import com.patrickzedler.grocy.core.data.settings.AppearanceRepository
+import com.patrickzedler.grocy.core.data.settings.BehaviorSettingsRepository
 import com.patrickzedler.grocy.core.data.settings.StartLayoutRepository
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.start.StartLayout
@@ -80,6 +81,10 @@ class GeneralSettingsViewModelTest {
             settingsStore,
             backgroundScope + UnconfinedTestDispatcher(testScheduler),
         ),
+        behaviorRepository = BehaviorSettingsRepository(
+            settingsStore,
+            backgroundScope + UnconfinedTestDispatcher(testScheduler),
+        ),
         serverConfig = serverConfig,
         systemLanguage = { systemLanguage },
     )
@@ -113,6 +118,28 @@ class GeneralSettingsViewModelTest {
         advanceUntilIdle()
 
         assertEquals(AppColor.DYNAMIC, settingsStore.appearance.value.color)
+    }
+
+    @Test
+    fun theStartScreensScanButtonCanBeTurnedOff() = runTest {
+        val viewModel = viewModel()
+        assertEquals(true, viewModel.behavior.value?.startScanButton)
+
+        viewModel.setStartScanButton(false)
+        advanceUntilIdle()
+
+        assertEquals(false, settingsStore.behaviorSettings.value.startScanButton)
+        assertEquals(false, viewModel.behavior.value?.startScanButton)
+    }
+
+    @Test
+    fun withoutStockThereIsNoScanButtonToChoose() = runTest {
+        val viewModel = viewModel()
+        assertEquals(true, viewModel.offersStartScanButton())
+
+        serverConfig.value = ServerConfig(stock = false)
+
+        assertEquals(false, viewModel.offersStartScanButton())
     }
 
     @Test

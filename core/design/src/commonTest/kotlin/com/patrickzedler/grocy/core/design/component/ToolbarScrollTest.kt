@@ -21,4 +21,9 @@ class ToolbarScrollTest {
     fun theMediumHeightClassKeepsTheToolbarFromItsFirstDp() {
         assertFalse(hidesToolbarOnScroll(windowHeight = 480.dp))
     }
+
+    @Test
+    fun aScreenCanHideItInEveryWindow() {
+        assertTrue(hidesToolbarOnScroll(windowHeight = 915.dp, always = true))
+    }
 }

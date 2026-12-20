@@ -34,6 +34,7 @@ import com.patrickzedler.grocy.core.design.component.HueSlider
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
+import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -52,6 +53,7 @@ import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.behavior_date_order_automatic
+import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_contrast
 import com.patrickzedler.grocy.core.resources.ic_rounded_dashboard_customize
 import com.patrickzedler.grocy.core.resources.ic_rounded_language
@@ -87,6 +89,8 @@ import com.patrickzedler.grocy.core.resources.settings_theme_light
 import com.patrickzedler.grocy.core.resources.settings_theme_static
 import com.patrickzedler.grocy.core.resources.start_layout
 import com.patrickzedler.grocy.core.resources.start_layout_description
+import com.patrickzedler.grocy.core.resources.start_scan_button
+import com.patrickzedler.grocy.core.resources.start_scan_button_description
 import com.patrickzedler.grocy.feature.settings.impl.QuestionDialog
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
@@ -112,6 +116,7 @@ internal fun GeneralSettingsScreen(
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var showStartLayoutDialog by rememberSaveable { mutableStateOf(false) }
     val startLayout by viewModel.startLayout.collectAsStateWithLifecycle()
+    val behavior by viewModel.behavior.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
     if (showLanguageDialog) {
@@ -178,17 +183,23 @@ internal fun GeneralSettingsScreen(
                 onLanguageClick = { showLanguageDialog = true },
                 onAppearanceChange = viewModel::updateAppearance,
                 onStartLayoutClick = { showStartLayoutDialog = true },
+                startScanButton = behavior?.startScanButton
+                    .takeIf { viewModel.offersStartScanButton() },
+                onStartScanButtonChange = viewModel::setStartScanButton,
             )
         }
     }
 }
 
+/** [startScanButton] is null where the server has no stock to consume from. */
 private fun LazyListScope.generalSettings(
     appearance: AppearanceSettings,
     language: String?,
     onLanguageClick: () -> Unit,
     onAppearanceChange: ((AppearanceSettings) -> AppearanceSettings) -> Unit,
     onStartLayoutClick: () -> Unit,
+    startScanButton: Boolean?,
+    onStartScanButtonChange: (Boolean) -> Unit,
 ) {
     segmentedGroup(key = "language") {
         LanguageItem(language = language, onClick = onLanguageClick)
@@ -214,7 +225,19 @@ private fun LazyListScope.generalSettings(
         )
     }
     segmentedGroup(key = "start_layout") {
-        StartLayoutItem(onClick = onStartLayoutClick)
+        val count = if (startScanButton == null) 1 else 2
+        StartLayoutItem(onClick = onStartLayoutClick, count = count)
+        if (startScanButton != null) {
+            SegmentedSwitchItem(
+                headline = stringResource(Res.string.start_scan_button),
+                supporting = stringResource(Res.string.start_scan_button_description),
+                checked = startScanButton,
+                onCheckedChange = onStartScanButtonChange,
+                index = 1,
+                count = count,
+                leadingContent = { SettingIcon(Res.drawable.ic_rounded_barcode_scanner) },
+            )
+        }
     }
 }
 
@@ -267,7 +290,7 @@ private fun DateFormatChoices(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun StartLayoutItem(onClick: () -> Unit) {
+private fun StartLayoutItem(onClick: () -> Unit, count: Int) {
     val haptic = LocalHapticFeedback.current
 
     SegmentedListItem(
@@ -275,7 +298,7 @@ private fun StartLayoutItem(onClick: () -> Unit) {
             haptic.confirm()
             onClick()
         },
-        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+        shapes = ListItemDefaults.segmentedShapes(index = 0, count = count),
         colors = SegmentedListDefaults.colors(),
         modifier = Modifier.fillMaxWidth().clickCursor(),
         verticalAlignment = Alignment.CenterVertically,
@@ -478,6 +501,8 @@ private fun GeneralSettingsPreview() {
                 onLanguageClick = {},
                 onAppearanceChange = {},
                 onStartLayoutClick = {},
+                startScanButton = true,
+                onStartScanButtonChange = {},
             )
         }
     }

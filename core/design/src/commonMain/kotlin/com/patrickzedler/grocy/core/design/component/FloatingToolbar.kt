@@ -2,11 +2,12 @@ package com.patrickzedler.grocy.core.design.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenuPopupPositionProvider
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
@@ -15,6 +16,7 @@ import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults
@@ -97,37 +99,36 @@ fun FloatingToolbarWithFab(
 }
 
 /**
- * The screen's main action as FAB on its own, for the floatingToolbar slot of a
+ * The screen's main action as extended FAB on its own, for the floatingToolbar slot of a
  * [SegmentedListScreen] without other actions, aligned to the bottom end. It looks and hides like
- * the FAB of a [FloatingToolbarWithFab].
+ * the FAB of a [FloatingToolbarWithFab], its [text] says what it does.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ScreenFab(
     scrollBehavior: FloatingToolbarScrollBehavior,
     painter: Painter,
-    description: String,
+    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
-    HapticTooltipBox(
-        text = description,
+    SmallExtendedFloatingActionButton(
+        onClick = {
+            haptic.confirm()
+            onClick()
+        },
         modifier = modifier
             // The screen places the bar of a toolbar, which lies higher in its layout
             .padding(end = FloatingToolbarDefaults.ScreenOffset, bottom = ToolbarBarInset)
-            .then(scrollBehavior.floatingScrollBehaviorModifier),
+            .then(scrollBehavior.floatingScrollBehaviorModifier)
+            .clickCursor(),
+        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
     ) {
-        FloatingActionButton(
-            onClick = {
-                haptic.confirm()
-                onClick()
-            },
-            modifier = Modifier.clickCursor(),
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        ) {
-            Icon(painter = painter, contentDescription = description)
-        }
+        Icon(painter = painter, contentDescription = null)
+        Spacer(Modifier.width(ExtendedFabIconSpacing))
+        Text(text)
     }
 }
 
@@ -416,6 +417,9 @@ internal fun menuPositionAboveAnchor(
         y = (anchor.top - distance - menu.height).coerceAtLeast(topMargin),
     )
 }
+
+// Material's space between icon and label of a small extended FAB
+private val ExtendedFabIconSpacing = 8.dp
 
 // From the button's touch target: the 8.dp of toolbar above it, then the 8.dp to the menu
 private val FloatingToolbarMenuDistance = 16.dp

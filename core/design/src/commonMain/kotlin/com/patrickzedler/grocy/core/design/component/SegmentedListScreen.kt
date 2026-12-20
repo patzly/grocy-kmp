@@ -100,7 +100,8 @@ import org.jetbrains.compose.resources.stringResource
  * [floatingToolbar] (a [FloatingToolbarWithFab], or a single [ScreenFab] with
  * [floatingToolbarAlignment] at the bottom end) floats above the bottom edge; the list ends
  * [SegmentedListDefaults.GroupSpacing] above it. Only in windows of a compact height (a phone in
- * landscape) it hides while the list scrolls down, taller ones have room for both. It must
+ * landscape) it hides while the list scrolls down, taller ones have room for both; with
+ * [floatingToolbarHides] it does in every window, e.g. a wide extended FAB. It must
  * apply the given modifier itself: the scroll behavior measures how far to move it within the
  * screen high box it is placed in.
  * [itemSpacing] is the space between list items, the segmented gap for long lists whose items
@@ -132,6 +133,7 @@ fun SegmentedListScreen(
     snackbarHostState: SnackbarHostState? = null,
     floatingToolbar: (@Composable (FloatingToolbarScrollBehavior, Modifier) -> Unit)? = null,
     floatingToolbarAlignment: Alignment = Alignment.BottomCenter,
+    floatingToolbarHides: Boolean = false,
     itemSpacing: Dp = SegmentedListDefaults.GroupSpacing,
     isRefreshing: Boolean = false,
     onRefresh: (() -> Unit)? = null,
@@ -155,10 +157,14 @@ fun SegmentedListScreen(
     )
     val density = LocalDensity.current
     val windowHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val hidesToolbar = hidesToolbarOnScroll(windowHeight)
-    // A window grown out of the compact height brings a hidden toolbar back
-    LaunchedEffect(hidesToolbar) {
-        if (!hidesToolbar) toolbarScrollBehavior.state.offset = 0f
+    val hidesToolbar = hidesToolbarOnScroll(windowHeight, always = floatingToolbarHides)
+    val canScroll by remember(listState) {
+        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
+    }
+    // A window grown out of the compact height brings a hidden toolbar back, as does a list that
+    // fits now: without scrolling nothing else would
+    LaunchedEffect(hidesToolbar, canScroll) {
+        if (!hidesToolbar || !canScroll) toolbarScrollBehavior.state.offset = 0f
     }
     // Content of a pane never scrolls below the bar, which keeps the scrolled color
     val scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -724,8 +730,12 @@ internal fun snackbarLift(toolbarSpace: Float, toolbarOffset: Float, offsetLimit
 // Material's compact window height class ends below 480 dp, a phone in landscape
 private val CompactHeightLimit = 480.dp
 
-/** Whether a floating toolbar hides while scrolling down: only where a phone lies sideways. */
-internal fun hidesToolbarOnScroll(windowHeight: Dp): Boolean = windowHeight < CompactHeightLimit
+/**
+ * Whether a floating toolbar hides while scrolling down: where a phone lies sideways, or [always]
+ * if the screen wants it.
+ */
+internal fun hidesToolbarOnScroll(windowHeight: Dp, always: Boolean = false): Boolean =
+    always || windowHeight < CompactHeightLimit
 
 // Material's expanded window width class starts at 840 dp, room for two panes
 private val ExpandedWidth = 840.dp
