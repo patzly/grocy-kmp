@@ -45,6 +45,7 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
 import com.patrickzedler.grocy.core.resources.drop_picture_here
 import com.patrickzedler.grocy.core.resources.ic_rounded_add_photo_alternate
+import com.patrickzedler.grocy.core.resources.ic_rounded_content_paste
 import com.patrickzedler.grocy.core.resources.ic_rounded_delete
 import com.patrickzedler.grocy.core.resources.ic_rounded_photo_camera
 import com.patrickzedler.grocy.core.resources.product_picture
@@ -53,12 +54,17 @@ import com.patrickzedler.grocy.core.resources.product_picture_choose
 import com.patrickzedler.grocy.core.resources.product_picture_delete
 import com.patrickzedler.grocy.core.resources.product_picture_load_failed
 import com.patrickzedler.grocy.core.resources.product_picture_none
+import com.patrickzedler.grocy.core.resources.product_picture_paste
+import com.patrickzedler.grocy.core.resources.product_picture_paste_blocked
+import com.patrickzedler.grocy.core.resources.product_picture_paste_empty
 import com.patrickzedler.grocy.core.resources.product_picture_take
 import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.scanner_permission_allow
 import com.patrickzedler.grocy.core.ui.CameraCapture
 import com.patrickzedler.grocy.core.ui.DropTargetState
+import com.patrickzedler.grocy.core.ui.ImagePaste
+import com.patrickzedler.grocy.core.ui.PasteProblem
 import com.patrickzedler.grocy.core.ui.PickedImage
 import com.patrickzedler.grocy.core.ui.dropHighlight
 import com.patrickzedler.grocy.core.ui.fileDragSource
@@ -66,6 +72,7 @@ import com.patrickzedler.grocy.core.ui.imageDropTarget
 import com.patrickzedler.grocy.core.ui.message
 import com.patrickzedler.grocy.core.ui.rememberCameraCapture
 import com.patrickzedler.grocy.core.ui.rememberDropTargetState
+import com.patrickzedler.grocy.core.ui.rememberImagePaste
 import com.patrickzedler.grocy.core.ui.rememberImagePicker
 import kotlin.coroutines.cancellation.CancellationException
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -93,6 +100,7 @@ fun PictureDialog(
     }
     val pickImage = rememberImagePicker(onPicked)
     val camera = rememberCameraCapture(onPicked)
+    val paste = rememberImagePaste(onPicked)
     val dropState = rememberDropTargetState()
     var saved by remember { mutableStateOf<PictureLoad>(PictureLoad.Loading) }
     LaunchedEffect(savedFileName) {
@@ -147,7 +155,8 @@ fun PictureDialog(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                     val cameraItems = if (camera != null) 1 else 0
-                    val count = 1 + cameraItems + if (hasPicture) 1 else 0
+                    val pasteItems = if (paste.canPaste) 1 else 0
+                    val count = 1 + cameraItems + pasteItems + if (hasPicture) 1 else 0
                     if (camera != null) {
                         CameraItem(camera = camera, index = 0, count = count)
                     }
@@ -166,6 +175,9 @@ fun PictureDialog(
                             pickImage()
                         },
                     )
+                    if (paste.canPaste) {
+                        PasteItem(paste = paste, index = cameraItems + 1, count = count)
+                    }
                     if (hasPicture) {
                         ActionItem(
                             text = stringResource(Res.string.product_picture_delete),
@@ -216,6 +228,27 @@ private fun CameraItem(camera: CameraCapture, index: Int, count: Int) {
         onClick = {
             haptic.confirm()
             if (camera.isDenied) camera.openSettings() else camera.capture()
+        },
+    )
+}
+
+/** Takes a picture copied in another app; says so when there was none to paste. */
+@Composable
+private fun PasteItem(paste: ImagePaste, index: Int, count: Int) {
+    val haptic = LocalHapticFeedback.current
+    ActionItem(
+        text = stringResource(Res.string.product_picture_paste),
+        supporting = when (paste.problem) {
+            PasteProblem.NO_PICTURE -> stringResource(Res.string.product_picture_paste_empty)
+            PasteProblem.BLOCKED -> stringResource(Res.string.product_picture_paste_blocked)
+            null -> null
+        },
+        icon = { Icon(painterResource(Res.drawable.ic_rounded_content_paste), null) },
+        index = index,
+        count = count,
+        onClick = {
+            haptic.confirm()
+            paste.paste()
         },
     )
 }

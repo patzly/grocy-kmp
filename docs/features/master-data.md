@@ -249,7 +249,10 @@ scene, not the window (`PaneBackgroundScene` provides it).
   writes it to the cache through the `FileProvider` of `apps/shared` (deleted once read), after
   asking for the camera permission the scanner's manifest declares, denied for good the item
   says so and opens the app's settings; browsers on touch devices use a file input with
-  `capture`, desktop browsers and devices without a camera app show no item; a picture
+  `capture`, desktop browsers and devices without a camera app show no item; "Paste picture"
+  below it (`rememberImagePaste`) takes one copied in another app, reading the clipboard only on
+  that tap, in browsers Ctrl+V too while the dialog is open (over plain HTTP, without the
+  clipboard API, only that); a picture
   dragged onto the preview from another app or the desktop replaces it like a chosen one
   (`imageDropTarget`), and on Android the shown picture drags into other apps
   (`fileDragSource`); its item

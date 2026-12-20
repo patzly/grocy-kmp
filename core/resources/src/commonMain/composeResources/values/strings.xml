@@ -749,6 +749,9 @@
   <string name="product_picture_none">No picture available</string>
   <string name="product_picture_choose">Choose picture</string>
   <string name="product_picture_take">Take photo</string>
+  <string name="product_picture_paste">Paste picture</string>
+  <string name="product_picture_paste_empty">There is no picture in the clipboard</string>
+  <string name="product_picture_paste_blocked">The browser did not allow access to the clipboard</string>
   <string name="product_picture_delete">Delete picture</string>
   <string name="product_picture_will_delete">The current picture will be deleted on save</string>
   <string name="product_picture_will_upload">The new picture will be uploaded on save</string>

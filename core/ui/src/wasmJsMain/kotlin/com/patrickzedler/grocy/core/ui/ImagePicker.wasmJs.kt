@@ -46,7 +46,8 @@ private external fun hasCoarsePointer(): Boolean
  */
 @OptIn(ExperimentalWasmJsInterop::class)
 internal fun prepareImage(file: JsAny, onPrepared: (PickedImage) -> Unit) {
-    val name = fileName(file)
+    // Pictures of the clipboard have none
+    val name = fileName(file).ifBlank { DEFAULT_PICTURE_NAME }
     val original = {
         readFileBase64(file) { base64 -> onPrepared(PickedImage(Base64.decode(base64), name)) }
     }
