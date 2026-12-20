@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
+import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
 import kotlinx.coroutines.flow.first
 
 /** What a form asks the product form for on the way through [UnknownProductFlow]. */
@@ -60,7 +61,7 @@ class UnknownProductFlow(val canCreate: Boolean = true) {
 
     /**
      * What Grocy's picker makes of text that chooses none of its products: a suggestion containing
-     * it takes it (false); the name or barcode of a product it does not offer, an inactive one,
+     * it takes it (false); the name or a code of a product it does not offer, an inactive one,
      * clears the field with Grocy's error; everything else asks the question.
      */
     fun onTextWithoutProduct(
@@ -71,8 +72,9 @@ class UnknownProductFlow(val canCreate: Boolean = true) {
     ): Boolean {
         if (hasSuggestion) return false
         val trimmed = text.trim()
+        val productId = ProductGrocycode.parse(trimmed)?.productId
         val exists = barcodes.any { it.barcode == trimmed } ||
-            allProducts.any { it.name.equals(trimmed, ignoreCase = true) }
+            allProducts.any { it.id == productId || it.name.equals(trimmed, ignoreCase = true) }
         if (exists) {
             showNotOffered()
         } else {

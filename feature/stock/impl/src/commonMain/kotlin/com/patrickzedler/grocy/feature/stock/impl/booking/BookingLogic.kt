@@ -40,7 +40,7 @@ internal sealed interface CodeMatch {
         val stockId: String? = null,
     ) : CodeMatch
 
-    /** The name or barcode of a product the page does not offer, e.g. one not in stock. */
+    /** A product the page does not offer, e.g. one not in stock, by its name or any code. */
     data object NotOffered : CodeMatch
 
     /** Nothing known, Grocy's "Create or assign product" workflow. */
@@ -50,6 +50,8 @@ internal sealed interface CodeMatch {
 /**
  * Resolves [code] like Grocy's product picker: a grocycode by its product id (and stock id), a
  * barcode by any product's barcodes; [offered] are the page's products, [all] every product.
+ * Grocy asks what the grocycode of a product is that the page does not offer, though it knows the
+ * product; here it is not offered like its name and barcodes (issue 15).
  */
 internal fun matchCode(
     code: String,
@@ -62,8 +64,10 @@ internal fun matchCode(
     val barcode = if (grocycode == null) barcodes.firstOrNull { it.barcode == trimmed } else null
     val productId = grocycode?.productId ?: barcode?.productId
     val product = offered.firstOrNull { it.id == productId }
-        // Grocy only looks for a barcode or name then, which a grocycode is neither of
-        ?: return if (barcode != null || all.any { it.name.equals(trimmed, ignoreCase = true) }) {
+        ?: return if (
+            barcode != null ||
+            all.any { it.id == productId || it.name.equals(trimmed, ignoreCase = true) }
+        ) {
             CodeMatch.NotOffered
         } else {
             CodeMatch.Unknown

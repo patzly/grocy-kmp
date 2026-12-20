@@ -72,10 +72,10 @@ class BookingLogicTest {
     }
 
     @Test
-    fun aGrocycodeOfAProductThePageDoesNotOfferIsUnknownLikeInGrocy() {
+    fun aGrocycodeOfAProductThePageDoesNotOfferIsNotOffered() {
         val offered = listOf(milk)
 
-        assertEquals(CodeMatch.Unknown, matchCode("grcy:p:3", offered, products, emptyList()))
+        assertEquals(CodeMatch.NotOffered, matchCode("grcy:p:3", offered, products, emptyList()))
     }
 
     @Test

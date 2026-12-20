@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.forms.ScannerFieldState
 import com.patrickzedler.grocy.core.forms.UnknownProductFlow
 import com.patrickzedler.grocy.core.forms.changeErrorOf
 import com.patrickzedler.grocy.core.forms.changedValues
+import com.patrickzedler.grocy.core.forms.ignoringServerErrors
 import com.patrickzedler.grocy.core.forms.productAmountUnits
 import com.patrickzedler.grocy.core.forms.savingFiles
 import com.patrickzedler.grocy.core.forms.userfieldInputs
@@ -214,6 +215,8 @@ internal class BookingViewModel(
     private var submitWhenReady = false
 
     init {
+        // What was bought or created elsewhere since the last refresh is offered here too
+        viewModelScope.launch { ignoringServerErrors { masterData.refresh() } }
         viewModelScope.launch {
             this@BookingViewModel.options.filterNotNull().collect(::chooseCreatedProduct)
         }

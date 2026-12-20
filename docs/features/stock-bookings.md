@@ -51,7 +51,10 @@ of them, from the start screen's buttons and the product overview's menu):
   `ScannerFieldState(opensScanner)`); a chosen product moves on to
   the amount; `keyboardEndField` is the field whose keyboard action books; after a booking the
   page starts over at the top. A code typed into the field (or by a barcode reader, ending with
-  Enter) works like a scanned one.
+  Enter) works like a scanned one. A product the page does not offer (not in stock, inactive)
+  says "This product is not in stock" below the field, also for its grocycode, where Grocy asks
+  what the code is; the page downloads the data when it opens, so what was just bought elsewhere
+  is offered.
 - Grocy's scan mode (user settings `scan_mode_purchase_enabled`/`_consume_enabled`, a switch
   on the page): a scanned product is booked with one unit (a barcode's amount stays) once every
   field is filled, the scanner stays open; otherwise Grocy's message.

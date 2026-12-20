@@ -375,7 +375,7 @@ class BookingViewModelTest {
     }
 
     @Test
-    fun aGrocycodeThisPageDoesNotOfferAsksLikeInGrocy() = runTest(dispatcher) {
+    fun aGrocycodeThisPageDoesNotOfferSaysSoAndScansOn() = runTest(dispatcher) {
         val viewModel = viewModel(
             BookingKind.CONSUME,
             scanner = ScannerFieldState(rememberedOpen = true),
@@ -384,8 +384,9 @@ class BookingViewModelTest {
         viewModel.onScanned("grcy:p:3")
         advanceUntilIdle()
 
-        assertEquals("grcy:p:3", viewModel.unknownProduct.input)
-        assertFalse(viewModel.scanner.isOpen)
+        assertTrue(viewModel.unknownProduct.isNotOffered)
+        assertNull(viewModel.unknownProduct.input)
+        assertTrue(viewModel.scanner.isOpen)
     }
 
     @Test

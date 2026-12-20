@@ -115,6 +115,16 @@ class UnknownProductFlowTest {
     }
 
     @Test
+    fun theGrocycodeOfAProductNotOfferedIsGrocysErrorToo() {
+        val flow = UnknownProductFlow()
+
+        assertTrue(flow.onTextWithoutProduct("grcy:p:7", false, listOf(milk, fresh), emptyList()))
+
+        assertTrue(flow.isNotOffered)
+        assertNull(flow.input)
+    }
+
+    @Test
     fun textNobodyKnowsAsksTheQuestion() {
         val flow = UnknownProductFlow()
 
