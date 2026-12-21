@@ -69,6 +69,9 @@ internal sealed interface ShoppingListEvent {
     ) : ShoppingListEvent
 
     data class Failed(val action: ShoppingListAction, val error: ChangeError) : ShoppingListEvent
+
+    /** The server's Grocy is older than [version], which the tapped action needs. */
+    data class NeedsGrocy(val version: String) : ShoppingListEvent
 }
 
 /** The questions and forms the shopping list opens over itself. */
@@ -251,16 +254,21 @@ internal class ShoppingListViewModel(
         }
     }
 
-    /** Whether the server copies lists, which Grocy does after 4.7.1. */
-    val canCopyList: StateFlow<Boolean> = masterData.systemInfo
-        .map { GrocyVersions.isAtLeast(it?.grocyVersion, GrocyVersions.SHOPPING_LIST_COPY) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    /** Grocy's "Copy" of the shown list with its items, which then shows the copy like Grocy. */
+    /**
+     * Grocy's "Copy" of the shown list with its items, which then shows the copy like Grocy.
+     * Grocy copies lists since 4.8.0; an older server tells it needs an update instead.
+     */
     fun copyList() {
         val listId = state.value?.list?.id ?: return
-        change(ShoppingListAction.COPY_LIST) {
-            shoppingLists.selectList(shoppingLists.copyList(listId))
+        viewModelScope.launch {
+            val version = masterData.systemInfo.first()?.grocyVersion
+            if (!GrocyVersions.isAtLeast(version, GrocyVersions.SHOPPING_LIST_COPY)) {
+                eventChannel.send(ShoppingListEvent.NeedsGrocy(GrocyVersions.SHOPPING_LIST_COPY))
+                return@launch
+            }
+            change(ShoppingListAction.COPY_LIST) {
+                shoppingLists.selectList(shoppingLists.copyList(listId))
+            }
         }
     }
 

@@ -24,17 +24,15 @@ enum class ObjectAction { COPY, MERGE, DELETE }
 
 /**
  * The actions Grocy offers on objects of [entity]: every object can be deleted, products
- * copied (from the [grocyVersion] whose API copies them), products and chores merged. Chores and
+ * copied (only by a server whose API copies them, see [ObjectActionEvent.NeedsGrocy]), products
+ * and chores merged. Chores and
  * batteries are copied too, which Grocy's web frontend cannot: their form opens filled in. Grocy's
  * forms of shopping lists and their items have none, the shopping list page acts on them,
  * neither has its recipe form, its recipe pages do.
  */
-fun objectActionsOf(entity: String, grocyVersion: String? = null): List<ObjectAction> =
+fun objectActionsOf(entity: String): List<ObjectAction> =
     when (entity) {
-        MasterDataRepository.PRODUCTS -> ObjectAction.entries.filter {
-            it != ObjectAction.COPY ||
-                GrocyVersions.isAtLeast(grocyVersion, GrocyVersions.PRODUCT_COPY)
-        }
+        MasterDataRepository.PRODUCTS -> ObjectAction.entries
         MasterDataRepository.CHORES ->
             listOf(ObjectAction.COPY, ObjectAction.MERGE, ObjectAction.DELETE)
         MasterDataRepository.BATTERIES -> listOf(ObjectAction.COPY, ObjectAction.DELETE)
@@ -79,6 +77,12 @@ sealed interface ObjectActionEvent {
 
     data object Offline : ObjectActionEvent
 
+    /**
+     * The server's Grocy is older than [version], which the action needs. The action stays in
+     * the menus, so tapping it tells why it does nothing instead of it missing without a reason.
+     */
+    data class NeedsGrocy(val version: String) : ObjectActionEvent
+
     data class Failed(val action: ObjectAction, val serverMessage: String?) : ObjectActionEvent
 }
 
@@ -92,23 +96,13 @@ class ObjectActionsViewModel(
     private val repository: MasterDataRepository,
 ) : ViewModel() {
 
-    /** The actions, with the server's version once it is known. */
-    var actions: List<ObjectAction> by mutableStateOf(objectActionsOf(entity))
-        private set
+    val actions: List<ObjectAction> = objectActionsOf(entity)
 
     internal var dialog by mutableStateOf<ObjectActionDialog?>(null)
         private set
 
     var isRunning by mutableStateOf(false)
         private set
-
-    init {
-        if (entity == MasterDataRepository.PRODUCTS) {
-            viewModelScope.launch {
-                repository.systemInfo.collect { actions = objectActionsOf(entity, it?.grocyVersion) }
-            }
-        }
-    }
 
     private val eventChannel = Channel<ObjectActionEvent>(Channel.BUFFERED)
     val events: Flow<ObjectActionEvent> = eventChannel.receiveAsFlow()
@@ -127,7 +121,14 @@ class ObjectActionsViewModel(
         when (action) {
             // Grocy copies products itself; other objects are copied by saving their form
             ObjectAction.COPY -> if (entity == MasterDataRepository.PRODUCTS) {
-                run(action) { ObjectActionEvent.Copied(repository.copyProduct(id)) }
+                viewModelScope.launch {
+                    val version = repository.systemInfo.first()?.grocyVersion
+                    if (GrocyVersions.isAtLeast(version, GrocyVersions.PRODUCT_COPY)) {
+                        run(action) { ObjectActionEvent.Copied(repository.copyProduct(id)) }
+                    } else {
+                        eventChannel.send(ObjectActionEvent.NeedsGrocy(GrocyVersions.PRODUCT_COPY))
+                    }
+                }
             } else {
                 eventChannel.trySend(ObjectActionEvent.CopyRequested(id))
             }

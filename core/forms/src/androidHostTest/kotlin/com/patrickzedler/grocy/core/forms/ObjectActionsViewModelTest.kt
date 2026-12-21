@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.core.forms
 
 import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
+import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.MasterDataJson
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
 import io.ktor.http.HttpMethod
@@ -131,6 +132,26 @@ class ObjectActionsViewModelTest {
 
             assertEquals(ObjectActionEvent.Copied(MasterDataJson.CREATED_ID), awaitItem())
         }
+    }
+
+    @Test
+    fun copyOfAProductOnAnOlderGrocyTellsItNeedsAnUpdate() = runTest(dispatcher) {
+        environment.server.respond(
+            FakeGrocyServer.SYSTEM_INFO_PATH,
+            body = """{"grocy_version":{"Version":"4.7.0","ReleaseDate":"2026-08-28"}}""",
+        )
+        val viewModel = viewModel(MasterDataRepository.PRODUCTS)
+
+        // Still in the menus, so tapping it can tell why nothing is copied
+        assertEquals(ObjectAction.COPY, viewModel.actions.first())
+        viewModel.events.test {
+            viewModel.request(ObjectAction.COPY, 1)
+            advanceUntilIdle()
+
+            assertEquals(ObjectActionEvent.NeedsGrocy("4.7.1"), awaitItem())
+        }
+        val copies = environment.server.requestsTo("/api/stock/products/1/copy", HttpMethod.Post)
+        assertEquals(0, copies.size)
     }
 
     @Test

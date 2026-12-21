@@ -59,9 +59,9 @@ number of objects once known.
 
 - Every list item has the narrow three dots menu, also as context menu. Actions follow Grocy's
   buttons (`ObjectActionsViewModel`): delete with Grocy's question, products copied
-  (`stock/products/{id}/copy`, Grocy 4.7.1) and merged, chores merged, chores and batteries
-  copied. Grocy has no copy endpoint for those: the form opens filled in from the original
-  (`copyOf`), unsaved until saved, without files and pictures.
+  (`stock/products/{id}/copy`, older servers say it needs Grocy 4.7.1) and merged, chores
+  merged, chores and batteries copied. Grocy has no copy endpoint for those: the form opens
+  filled in from the original (`copyOf`), unsaved until saved, without files and pictures.
 - A deleted or merged away object closes its form.
 - Every screen but About and the settings has the app menu: Settings, Help, Send feedback.
 

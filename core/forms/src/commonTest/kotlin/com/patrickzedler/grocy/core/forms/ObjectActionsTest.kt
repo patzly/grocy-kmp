@@ -16,18 +16,6 @@ class ObjectActionsTest {
     }
 
     @Test
-    fun productsAreCopiedOnlyByGrocyVersionsWhoseApiCopiesThem() {
-        assertEquals(
-            listOf(ObjectAction.MERGE, ObjectAction.DELETE),
-            objectActionsOf(MasterDataRepository.PRODUCTS, grocyVersion = "4.7.0"),
-        )
-        assertEquals(
-            ObjectAction.COPY,
-            objectActionsOf(MasterDataRepository.PRODUCTS, grocyVersion = "4.7.1").first(),
-        )
-    }
-
-    @Test
     fun choresCanBeCopiedMergedAndDeleted() {
         assertEquals(
             listOf(ObjectAction.COPY, ObjectAction.MERGE, ObjectAction.DELETE),

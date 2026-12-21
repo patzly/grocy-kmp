@@ -59,6 +59,7 @@ import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_copy
+import com.patrickzedler.grocy.core.resources.action_needs_grocy
 import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.data_save_failed
 import com.patrickzedler.grocy.core.resources.ic_rounded_add
@@ -90,6 +91,7 @@ import com.patrickzedler.grocy.core.resources.stock_overview_total_value
 import com.patrickzedler.grocy.core.ui.RefreshErrorEffect
 import com.patrickzedler.grocy.feature.shoppinglist.api.ShoppingListRoute
 import kotlinx.coroutines.flow.collectLatest
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -281,6 +283,9 @@ private fun ShoppingListEvents(
             when (event) {
                 is ShoppingListEvent.OpenPurchase ->
                     currentOnPurchase(event.purchase, event.progress)
+                is ShoppingListEvent.NeedsGrocy -> snackbarHostState.showNewestSnackbar(
+                    getString(Res.string.action_needs_grocy, event.version),
+                )
                 is ShoppingListEvent.Failed -> snackbarHostState.showNewestSnackbar(
                     event.error.actionMessage(
                         when (event.action) {
@@ -311,8 +316,7 @@ private fun subtitle(state: ShoppingListUiState): String? =
 
 /**
  * The list in a new window (e.g. beside a recipe) where the device has windows, Grocy's "List
- * actions" (with "Copy" where the server copies lists), the list's clearing, its "Stock actions"
- * and printing.
+ * actions", the list's clearing, its "Stock actions" and printing.
  */
 @Composable
 private fun actionMenuGroups(
@@ -320,7 +324,6 @@ private fun actionMenuGroups(
     viewModel: ShoppingListViewModel,
     links: ShoppingListLinks,
 ): List<List<AppBarMenuItem>> {
-    val canCopyList by viewModel.canCopyList.collectAsStateWithLifecycle()
     val list = state.list
     val config = state.config
     val hasItems = state.itemCount > 0 && !viewModel.isChanging
@@ -336,7 +339,7 @@ private fun actionMenuGroups(
                         links.onEditListClick(it.id)
                     }
                 },
-                list?.takeIf { canCopyList }?.let {
+                list?.let {
                     AppBarMenuItem(
                         stringResource(Res.string.action_copy),
                         enabled = !viewModel.isChanging,

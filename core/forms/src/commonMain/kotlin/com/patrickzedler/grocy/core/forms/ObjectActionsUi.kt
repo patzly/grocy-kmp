@@ -33,6 +33,7 @@ import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_copy
 import com.patrickzedler.grocy.core.resources.action_delete
 import com.patrickzedler.grocy.core.resources.action_merge
+import com.patrickzedler.grocy.core.resources.action_needs_grocy
 import com.patrickzedler.grocy.core.resources.data_save_failed
 import com.patrickzedler.grocy.core.resources.data_save_failed_details
 import com.patrickzedler.grocy.core.resources.merge_chore_keep
@@ -63,8 +64,8 @@ import com.patrickzedler.grocy.core.resources.objects_delete_quantity_unit
 import com.patrickzedler.grocy.core.resources.objects_delete_store
 import com.patrickzedler.grocy.core.resources.objects_delete_task
 import com.patrickzedler.grocy.core.resources.objects_delete_task_category
-import com.patrickzedler.grocy.core.resources.objects_delete_userentity
 import com.patrickzedler.grocy.core.resources.objects_delete_user
+import com.patrickzedler.grocy.core.resources.objects_delete_userentity
 import com.patrickzedler.grocy.core.resources.objects_delete_userfield
 import com.patrickzedler.grocy.core.resources.objects_delete_userobject
 import com.patrickzedler.grocy.core.resources.objects_merge_failed
@@ -110,6 +111,9 @@ fun ObjectActionsHost(
                     snackbarHostState.showNewestSnackbar(
                         getString(Res.string.objects_action_offline),
                     )
+                is ObjectActionEvent.NeedsGrocy -> snackbarHostState.showNewestSnackbar(
+                    getString(Res.string.action_needs_grocy, event.version),
+                )
                 is ObjectActionEvent.Failed -> snackbarHostState.showNewestSnackbar(
                     listOfNotNull(
                         getString(event.action.failure),

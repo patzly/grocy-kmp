@@ -32,9 +32,11 @@ requests with the key in the query use `redirect: "manual"`.
 `GrocyVersions` names the minimum, Grocy 4.4.2, the oldest version `GrocyServerTest` passes on.
 The login refuses older servers and names the version to update to; logins from before a raised
 minimum stay and get a notice. Raise it only for a reason, it locks people out; read new fields
-optionally instead. Features of newer versions are offered from their version on (`isAtLeast`);
-an unknown version counts as new enough. A major version above `NEWEST_KNOWN_MAJOR` logs in with a
-note.
+optionally instead. Features of newer versions work from their version on (`isAtLeast`); an
+unknown version counts as new enough. Their menu items stay on older servers and answer with a
+snackbar naming the version to update to (`action_needs_grocy`), so nothing is missing without a
+reason. Settings of a newer version are hidden instead. A major version above
+`NEWEST_KNOWN_MAJOR` logs in with a note.
 
 ## Home Assistant ingress (Android)
 

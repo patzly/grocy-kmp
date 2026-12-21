@@ -15,7 +15,7 @@
   included, like a click on Grocy's headers), group by (product group, default store) and the
   shown fields. The product's picture is off by default, Grocy shows it only in the stock overview.
   "Ungrouped" and "Not set" groups come last; the total counts the shown list.
-- The menu: "Open in new window", Grocy's list actions (new, edit, copy from Grocy 4.8, delete,
+- The menu: "Open in new window", Grocy's list actions (new, edit, copy (needs Grocy 4.8), delete,
   notes), clear list (asks), clear done items, the stock actions and Print.
 - Print uses Grocy's print options, saved as Grocy's user settings, and builds the page of Grocy's
   print view (every item whatever the filter, Grocy's userfield columns, then the notes). "Thermal

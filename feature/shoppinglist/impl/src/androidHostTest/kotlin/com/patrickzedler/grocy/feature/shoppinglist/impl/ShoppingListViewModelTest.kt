@@ -9,6 +9,7 @@ import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListField
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListGrouping
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingListStatus
 import com.patrickzedler.grocy.core.model.sync.SyncState
+import com.patrickzedler.grocy.core.testing.FakeGrocyServer
 import com.patrickzedler.grocy.core.testing.FakeSettingsStore
 import com.patrickzedler.grocy.core.testing.MasterDataJson
 import com.patrickzedler.grocy.core.testing.RepositoryTestEnvironment
@@ -224,6 +225,10 @@ class ShoppingListViewModelTest {
 
     @Test
     fun copiedListIsShownOnceGrocyCreatedIt() = runTest(dispatcher) {
+        environment.server.respond(
+            FakeGrocyServer.SYSTEM_INFO_PATH,
+            body = """{"grocy_version":{"Version":"4.8.0","ReleaseDate":"2026-12-18"}}""",
+        )
         val viewModel = viewModel(listId = 2)
         environment.server.respond(
             "/api/stock/shoppinglist/copy",
@@ -245,11 +250,18 @@ class ShoppingListViewModelTest {
     }
 
     @Test
-    fun copyingListsNeedsTheGrocyVersionAfter471() = runTest(dispatcher) {
-        val viewModel = viewModel()
+    fun copyingListsOnAnOlderGrocyTellsItNeedsAnUpdate() = runTest(dispatcher) {
+        val viewModel = viewModel(listId = 2)
 
-        // The fake server is Grocy 4.7.1, whose API cannot copy lists yet
-        assertFalse(viewModel.canCopyList.value)
+        viewModel.events.test {
+            viewModel.copyList()
+            advanceUntilIdle()
+
+            // The fake server is Grocy 4.7.1, whose API cannot copy lists yet
+            assertEquals(ShoppingListEvent.NeedsGrocy("4.8.0"), awaitItem())
+        }
+        val copies = environment.server.requestsTo("/api/stock/shoppinglist/copy", HttpMethod.Post)
+        assertTrue(copies.isEmpty())
     }
 
     @Test
