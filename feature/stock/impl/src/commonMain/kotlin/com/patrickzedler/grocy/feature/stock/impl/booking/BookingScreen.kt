@@ -40,8 +40,11 @@ import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
+import com.patrickzedler.grocy.core.design.component.HandedOverSnackbar
+import com.patrickzedler.grocy.core.design.component.HandedOverSnackbarEffect
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
+import com.patrickzedler.grocy.core.design.component.LocalSnackbarHandover
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -983,12 +986,30 @@ private fun BookingEvents(
     onDone: () -> Unit,
 ) {
     val language = LocalLocale.current.toLanguageTag()
+    val handover = LocalSnackbarHandover.current
+    // A purchase before this one of "Add all list items to stock" has its "Undo" here
+    HandedOverSnackbarEffect(snackbarHostState)
     LaunchedEffect(viewModel) {
         var shown: Job? = null
+        // The message and transaction of the last booking, for the page that follows
+        var lastBooking: Pair<String, String?>? = null
         viewModel.events.collect { event ->
-            // Leaving waits, so "Undo" of the booking that just led here can still be reached
+            // Leaving at once, the next page shows the booking with its "Undo"; its snackbar
+            // here would wait for it forever
             if (event == BookingEvent.Done) {
-                shown?.join()
+                shown?.cancel()
+                lastBooking?.let { (message, transactionId) ->
+                    val undo = transactionId?.let(viewModel::undoLater)
+                    val undone = getString(Res.string.booking_undone)
+                    handover.handOver(
+                        HandedOverSnackbar(
+                            message = message,
+                            actionLabel = undo?.let { getString(Res.string.action_undo) },
+                        ) {
+                            undo?.invoke()?.actionMessage(Res.string.stock_booking_failed) ?: undone
+                        },
+                    )
+                }
                 onDone()
                 return@collect
             }
@@ -997,6 +1018,7 @@ private fun BookingEvents(
             fun amount(value: Double, unit: QuantityUnit?) =
                 amountText(value, unit, decimals, language)
             suspend fun withUndo(message: String, transactionId: String?) {
+                lastBooking = message to transactionId
                 val result = snackbarHostState.showNewestSnackbar(
                     message = message,
                     actionLabel = transactionId?.let { getString(Res.string.action_undo) },

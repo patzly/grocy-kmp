@@ -33,6 +33,7 @@ import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.GroupTitle
+import com.patrickzedler.grocy.core.design.component.HandedOverSnackbarEffect
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
@@ -278,6 +279,8 @@ private fun ShoppingListEvents(
     onPurchase: (ShoppingListPurchase, PurchaseProgress?) -> Unit,
 ) {
     val currentOnPurchase by rememberUpdatedState(onPurchase)
+    // Grocy shows the message of a purchase of its items here, with "Undo"
+    HandedOverSnackbarEffect(snackbarHostState, whileShown = true)
     LaunchedEffect(viewModel) {
         viewModel.events.collectLatest { event ->
             when (event) {

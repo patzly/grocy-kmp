@@ -2,6 +2,7 @@ package com.patrickzedler.grocy.feature.stock.impl.booking
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.ui.text.TextRange
+import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
 import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.forms.ExternalLookupResult
@@ -24,6 +25,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -587,6 +589,22 @@ class BookingViewModelTest {
             assertEquals(BookingEvent.Done, awaitItem())
         }
         assertEquals(listOf(5), removedItems)
+    }
+
+    @Test
+    fun aShoppingListPurchaseCanBeUndoneAfterItsPageClosed() = runTest(dispatcher) {
+        server.respond(
+            "/api/stock/transactions/t1/undo",
+            HttpStatusCode.NoContent,
+            method = HttpMethod.Post,
+        )
+        val viewModel = viewModel(BookingKind.PURCHASE)
+        val undo = viewModel.undoLater("t1")
+        viewModel.viewModelScope.cancel()
+
+        assertNull(undo())
+        val undos = environment.server.requestsTo("/api/stock/transactions/t1/undo", HttpMethod.Post)
+        assertEquals(1, undos.size)
     }
 
     @Test

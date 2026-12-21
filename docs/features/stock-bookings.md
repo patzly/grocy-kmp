@@ -22,7 +22,10 @@ hidden by feature flag and user setting like Grocy.
   scanner open.
 - From a shopping list item the purchase opens with its amount, books itself with Grocy's
   `shopping_list_to_stock_workflow_auto_submit_when_prefilled`, removes the item and goes back, or
-  on to the next item for "Add all list items to stock" (with Grocy's "Skip").
+  on to the next item for "Add all list items to stock" (with Grocy's "Skip"). It leaves at
+  once and hands its message with "Undo" to the page that follows (`SnackbarHandover`), like
+  Grocy shows it on the shopping list; an undo snackbar stays until dismissed, so waiting for it
+  would never leave.
 - "Create or assign product": `master-data.md`. Consume and transfer only assign, like Grocy. A
   purchase updates the used barcode, and with "Use amount for barcode generation" also its amount
   and unit.

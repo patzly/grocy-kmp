@@ -429,6 +429,15 @@ internal class BookingViewModel(
         }
     }
 
+    /**
+     * The undo of [transactionId] for after the page closed, e.g. from the page a purchase of the
+     * shopping list goes on to; it needs nothing of this page then. Null when undone.
+     */
+    fun undoLater(transactionId: String): suspend () -> ChangeError? {
+        val withShoppingLists = options.value?.config?.shoppingList == true
+        return { changeErrorOf { stock.undoTransaction(transactionId, withShoppingLists) } }
+    }
+
     /** Whether "Mark as opened" can open the [amount] typed in the chosen unit now. */
     fun canOpen(options: BookingOptions): Boolean {
         val product = form.product ?: return false
