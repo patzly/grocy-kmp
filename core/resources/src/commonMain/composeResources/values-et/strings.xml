@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Lisa uue tootena</string>
   <string name="booking_add_as_barcode">Lisa vöötkoodina olemasolevale tootele</string>
   <string name="booking_add_as_new_product_with_barcode">Lisa uue tootena koos vöötkoodiga</string>
+  <string name="booking_add_as_copy_with_barcode">Lisa toote koopiana koos vöötkoodiga</string>
+  <string name="booking_copy_title">Kopeeri toode</string>
+  <string name="booking_copy_message">Uus toode saab selle toote väärtused, ilma nime, vöötkoodide ja pildita</string>
   <string name="booking_external_barcode_lookup">Väline vöötkoodi otsing</string>
   <string name="booking_external_lookup_nothing_found">Antud vöötkoodi kohta ei leitud midagi</string>
   <string name="booking_scan_again">Skanni uuesti</string>
