@@ -13,6 +13,8 @@ data class AppearanceSettings(
     val style: AppPaletteStyle = AppPaletteStyle.TONAL_SPOT,
     val contrast: AppContrast = AppContrast.STANDARD,
     val dateFormat: AppDateFormat = AppDateFormat.SYSTEM,
+    /** Dialogs grow to nearly the window's height instead of Material's 600 dp. */
+    val tallDialogs: Boolean = false,
 ) {
     companion object {
         /** Grocy green. */

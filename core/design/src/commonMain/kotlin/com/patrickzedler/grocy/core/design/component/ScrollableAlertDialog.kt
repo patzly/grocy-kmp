@@ -34,6 +34,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -74,6 +75,21 @@ internal fun tabletopDialogTop(
 // What a dialog needs at least below the fold: its title, a line and its buttons
 private val TabletopDialogMinHeight = 240.dp
 
+/**
+ * Whether dialogs may grow to nearly the window's height, the appearance setting "Tall dialogs";
+ * [GrocyTheme][com.patrickzedler.grocy.core.design.GrocyTheme] provides it.
+ */
+val LocalTallDialogs = staticCompositionLocalOf { false }
+
+/**
+ * A dialog's highest size: Material's 600 dp, or with [tall] whatever the window leaves around
+ * its margins, so long content like the product overview shows more on small phones and with
+ * large fonts. Short dialogs stay as high as their content either way.
+ */
+internal fun dialogMaxHeight(tall: Boolean): Dp = if (tall) Dp.Unspecified else DialogMaxHeight
+
+private val DialogMaxHeight = 600.dp
+
 @Composable
 fun ScrollableAlertDialog(
     onDismissRequest: () -> Unit,
@@ -86,6 +102,7 @@ fun ScrollableAlertDialog(
 ) {
     // Read in the window's composition, a dialog's own window knows no posture
     val hinge = currentWindowFold().horizontalHinge
+    val maxHeight = dialogMaxHeight(LocalTallDialogs.current)
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         val layoutDirection = LocalLayoutDirection.current
         val safePadding = WindowInsets.safeDrawing.asPaddingValues()
@@ -138,7 +155,7 @@ fun ScrollableAlertDialog(
                     .sizeIn(
                         minWidth = 280.dp,
                         maxWidth = 560.dp,
-                        maxHeight = 600.dp
+                        maxHeight = maxHeight,
                     )
                     .pointerInput(Unit) {
                         detectTapGestures { }

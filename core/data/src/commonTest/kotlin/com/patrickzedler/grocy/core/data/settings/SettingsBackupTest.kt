@@ -215,6 +215,19 @@ class SettingsBackupTest {
     }
 
     @Test
+    fun tallDialogsAreBackedUpAndRestored() = runTest {
+        val source = FakeSettingsStore()
+        source.setAppearance(AppearanceSettings(tallDialogs = true))
+        val text = SettingsBackup(source, FakeAppLanguageStore()).export()
+        val store = FakeSettingsStore()
+        val backup = SettingsBackup(store, FakeAppLanguageStore())
+
+        backup.restore(assertIs<BackupContent.Settings>(backup.read(text)))
+
+        assertEquals(true, store.appearance.value.tallDialogs)
+    }
+
+    @Test
     fun sectionsANewerVersionChangedAreSkippedAndTheOthersRestored() = runTest {
         val text = backupOf(
             """"stockOverview": {"fields": ["A_FIELD_OF_THE_FUTURE"]},""" +

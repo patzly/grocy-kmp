@@ -26,6 +26,7 @@ internal fun appearanceOf(
     contrast: String?,
     style: String? = null,
     dateFormat: String? = null,
+    tallDialogs: Boolean? = null,
 ): AppearanceSettings {
     val default = AppearanceSettings()
     return AppearanceSettings(
@@ -36,6 +37,7 @@ internal fun appearanceOf(
         contrast = AppContrast.entries.firstOrNull { it.name == contrast } ?: default.contrast,
         dateFormat = AppDateFormat.entries.firstOrNull { it.name == dateFormat }
             ?: default.dateFormat,
+        tallDialogs = tallDialogs ?: default.tallDialogs,
     )
 }
 

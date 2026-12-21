@@ -36,6 +36,12 @@ class SettingValuesTest {
     }
 
     @Test
+    fun tallDialogsAreReadAndOffWhenNeverStored() {
+        assertEquals(true, appearanceOf(null, null, null, null, tallDialogs = true).tallDialogs)
+        assertEquals(false, appearanceOf(null, null, null, null).tallDialogs)
+    }
+
+    @Test
     fun storedDateFormatIsReadAndAnUnknownOneIsTheSystems() {
         assertEquals(
             AppDateFormat.ISO,

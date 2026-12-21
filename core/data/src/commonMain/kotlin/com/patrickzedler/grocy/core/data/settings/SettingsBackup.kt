@@ -81,6 +81,7 @@ class SettingsBackup(
                 it.contrast.name,
                 it.style.name,
                 it.dateFormat.name,
+                it.tallDialogs,
             )
         },
         Section(

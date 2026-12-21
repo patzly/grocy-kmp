@@ -149,6 +149,7 @@ class WebSettingsStoreTest {
             hue = 42.5f,
             style = AppPaletteStyle.VIBRANT,
             contrast = AppContrast.HIGH,
+            tallDialogs = true,
         )
 
         WebSettingsStore(storage).setAppearance(appearance)

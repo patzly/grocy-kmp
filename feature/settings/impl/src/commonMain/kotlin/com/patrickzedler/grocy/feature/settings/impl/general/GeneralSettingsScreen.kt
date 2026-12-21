@@ -56,6 +56,7 @@ import com.patrickzedler.grocy.core.resources.behavior_date_order_automatic
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_contrast
 import com.patrickzedler.grocy.core.resources.ic_rounded_dashboard_customize
+import com.patrickzedler.grocy.core.resources.ic_rounded_height
 import com.patrickzedler.grocy.core.resources.ic_rounded_language
 import com.patrickzedler.grocy.core.resources.ic_rounded_palette
 import com.patrickzedler.grocy.core.resources.settings_contrast
@@ -79,6 +80,8 @@ import com.patrickzedler.grocy.core.resources.settings_style_neutral
 import com.patrickzedler.grocy.core.resources.settings_style_rainbow
 import com.patrickzedler.grocy.core.resources.settings_style_tonal_spot
 import com.patrickzedler.grocy.core.resources.settings_style_vibrant
+import com.patrickzedler.grocy.core.resources.settings_tall_dialogs
+import com.patrickzedler.grocy.core.resources.settings_tall_dialogs_description
 import com.patrickzedler.grocy.core.resources.settings_theme
 import com.patrickzedler.grocy.core.resources.settings_theme_auto
 import com.patrickzedler.grocy.core.resources.settings_theme_dark
@@ -209,13 +212,22 @@ private fun LazyListScope.generalSettings(
             appearance = appearance,
             onAppearanceChange = onAppearanceChange,
             index = 0,
-            count = 2,
+            count = 3,
         )
         ContrastItem(
             appearance = appearance,
             onContrastChange = { contrast -> onAppearanceChange { it.copy(contrast = contrast) } },
             index = 1,
-            count = 2,
+            count = 3,
+        )
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.settings_tall_dialogs),
+            supporting = stringResource(Res.string.settings_tall_dialogs_description),
+            checked = appearance.tallDialogs,
+            onCheckedChange = { tall -> onAppearanceChange { it.copy(tallDialogs = tall) } },
+            index = 2,
+            count = 3,
+            leadingContent = { SettingIcon(Res.drawable.ic_rounded_height) },
         )
     }
     segmentedGroup(key = "date_format", title = Res.string.settings_date_format) {
