@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Als neues Produkt hinzufügen</string>
   <string name="booking_add_as_barcode">Barcode vorhandenem Produkt zuweisen</string>
   <string name="booking_add_as_new_product_with_barcode">Neues Produkt erstellen und Barcode vorbelegen</string>
+  <string name="booking_add_as_copy_with_barcode">Als Kopie eines Produkts erstellen und Barcode vorbelegen</string>
+  <string name="booking_copy_title">Produkt kopieren</string>
+  <string name="booking_copy_message">Das neue Produkt übernimmt die Werte dieses Produkts, ohne Name, Barcodes und Bild</string>
   <string name="booking_external_barcode_lookup">Externe Barcode-Suche</string>
   <string name="booking_external_lookup_nothing_found">Für den angegebenen Barcode wurde nichts gefunden</string>
   <string name="booking_scan_again">Erneut scannen</string>
