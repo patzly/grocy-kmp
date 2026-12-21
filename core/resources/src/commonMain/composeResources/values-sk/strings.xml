@@ -50,6 +50,7 @@
   <string name="action_reload">Znova načítať</string>
   <string name="action_copy_to_clipboard">Kopírovať</string>
   <string name="action_copy">Skopírovať</string>
+  <string name="action_needs_grocy">Vyžaduje Grocy %1$s alebo novšie, aktualizujte Grocy</string>
   <string name="action_open_in_new_window">Otvoriť v novom okne</string>
   <string name="drop_picture_here">Pustite na nastavenie obrázka</string>
   <string name="drop_manual_here">Pustite PDF sem</string>
@@ -221,6 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Všeobecné</string>
   <string name="settings_select_hint">Vyberte kategóriu a zobrazte tu jej nastavenia</string>
+  <string name="start_scan_consume">Spotrebovať</string>
+  <string name="start_scan_button">Tlačidlo „Spotrebovať“</string>
   <string name="start_scan_button_description">Dole na úvodnej obrazovke</string>
   <string name="start_select_hint">Vyberte oblasť a zobrazte ju tu</string>
   <plurals name="start_stock_in_stock">
