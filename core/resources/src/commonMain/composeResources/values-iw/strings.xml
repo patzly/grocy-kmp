@@ -1142,6 +1142,9 @@
   <string name="booking_add_as_new_product">הוספה כמוצר חדש</string>
   <string name="booking_add_as_barcode">הוספה כברקוד למוצר קיים</string>
   <string name="booking_add_as_new_product_with_barcode">הוספה כמוצר חדש ומילוי מראש של הברקוד</string>
+  <string name="booking_add_as_copy_with_barcode">הוספה כעותק של מוצר ומילוי מראש של הברקוד</string>
+  <string name="booking_copy_title">העתקת מוצר</string>
+  <string name="booking_copy_message">המוצר החדש מתחיל עם הערכים של מוצר זה, ללא השם, הברקודים והתמונה</string>
   <string name="booking_external_barcode_lookup">חיפוש ברקוד חיצוני</string>
   <string name="booking_external_lookup_nothing_found">לא נמצא דבר עבור הברקוד שצוין</string>
   <string name="booking_scan_again">סריקה חוזרת</string>
