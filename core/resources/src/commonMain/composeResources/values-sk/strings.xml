@@ -1175,6 +1175,9 @@
   <string name="booking_add_as_new_product">Pridať ako nový výrobok</string>
   <string name="booking_add_as_barcode">Pridať ako čiarový kód k existujúcemu výrobku</string>
   <string name="booking_add_as_new_product_with_barcode">Pridať ako nový výrobok s čiarovým kódom</string>
+  <string name="booking_add_as_copy_with_barcode">Pridať ako kópiu výrobku s čiarovým kódom</string>
+  <string name="booking_copy_title">Skopírovať výrobok</string>
+  <string name="booking_copy_message">Nový výrobok prevezme hodnoty tohto výrobku, bez názvu, čiarových kódov a obrázka</string>
   <string name="booking_external_barcode_lookup">Externé vyhľadávanie čiarového kódu</string>
   <string name="booking_external_lookup_nothing_found">Pre zadaný čiarový kód sa nič nenašlo</string>
   <string name="booking_scan_again">Skenovať znova</string>
