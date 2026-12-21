@@ -436,6 +436,8 @@
   <string name="settings_contrast_standard">Стандартний</string>
   <string name="settings_contrast_medium">Середній</string>
   <string name="settings_contrast_high">Високий</string>
+  <string name="settings_tall_dialogs">Високі діалоги</string>
+  <string name="settings_tall_dialogs_description">Діалоги займають майже всю висоту екрана</string>
   <!-- Common data -->
   <string name="action_add">Додати</string>
   <string name="action_search">Пошук</string>
