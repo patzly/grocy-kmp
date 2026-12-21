@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Kies een voorraaditem</string>
   <string name="booking_add_barcode_hint">%1$s wordt bij het verzenden aan de barcodes van het gekozen product toegevoegd</string>
   <string name="shopping_list_add_all_to_stock">Alle items van de lijst aan de voorraad toevoegen</string>
+  <string name="shopping_list_add_done_to_stock">Afgevinkte items aan de voorraad toevoegen</string>
   <string name="shopping_list_adding_item">Item %1$s van %2$s aan voorraad toevoegen</string>
   <string name="shopping_list_add_item">Item toevoegen</string>
   <string name="shopping_list_group_done">Klaar</string>
