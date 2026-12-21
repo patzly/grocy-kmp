@@ -50,6 +50,7 @@
   <string name="action_reload">Επαναφόρτωση</string>
   <string name="action_copy_to_clipboard">Αντιγραφή</string>
   <string name="action_copy">Αντιγραφή</string>
+  <string name="action_needs_grocy">Χρειάζεται Grocy %1$s ή νεότερο, ενημερώστε το Grocy</string>
   <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
   <string name="drop_picture_here">Αφήστε για να ορίσετε την εικόνα</string>
   <string name="drop_manual_here">Αφήστε το PDF εδώ</string>
@@ -221,6 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Γενικά</string>
   <string name="settings_select_hint">Επιλέξτε μια κατηγορία για να εμφανιστούν εδώ οι ρυθμίσεις της</string>
+  <string name="start_scan_consume">Κατανάλωση</string>
+  <string name="start_scan_button">Κουμπί «Κατανάλωση»</string>
   <string name="start_scan_button_description">Στο κάτω μέρος της αρχικής οθόνης</string>
   <string name="start_select_hint">Επιλέξτε μια ενότητα για να εμφανιστεί εδώ</string>
   <plurals name="start_stock_in_stock">
