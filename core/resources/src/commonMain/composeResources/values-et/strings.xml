@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Vali varude kirje</string>
   <string name="booking_add_barcode_hint">%1$s lisatakse kinnitamisel valitud toote vöötkoodide hulka</string>
   <string name="shopping_list_add_all_to_stock">Lisa kõik kirjed lattu</string>
+  <string name="shopping_list_add_done_to_stock">Lisa tehtud kirjed lattu</string>
   <string name="shopping_list_adding_item">%1$s %2$s lisatud ostunimekirja</string>
   <string name="shopping_list_add_item">Lisa toode</string>
   <string name="shopping_list_group_done">Tehtud</string>
