@@ -436,6 +436,8 @@
   <string name="settings_contrast_standard">Štandardný</string>
   <string name="settings_contrast_medium">Stredný</string>
   <string name="settings_contrast_high">Vysoký</string>
+  <string name="settings_tall_dialogs">Vysoké dialógy</string>
+  <string name="settings_tall_dialogs_description">Dialógy využívajú takmer celú výšku obrazovky</string>
   <!-- Common data -->
   <string name="action_add">Pridať</string>
   <string name="action_search">Hľadať</string>
