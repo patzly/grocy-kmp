@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Standaard</string>
   <string name="settings_contrast_medium">Gemiddeld</string>
   <string name="settings_contrast_high">Hoog</string>
+  <string name="settings_tall_dialogs">Hoge dialogen</string>
+  <string name="settings_tall_dialogs_description">Dialogen gebruiken bijna de volledige schermhoogte</string>
   <!-- Common data -->
   <string name="action_add">Toevoegen</string>
   <string name="action_search">Zoeken</string>
