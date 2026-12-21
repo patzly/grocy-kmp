@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Yeni ürün olarak ekle</string>
   <string name="booking_add_as_barcode">Var olan ürüne barkod olarak ekle</string>
   <string name="booking_add_as_new_product_with_barcode">Yeni ürün olarak ekle ve barkodu otomatik doldur</string>
+  <string name="booking_add_as_copy_with_barcode">Bir ürünün kopyası olarak ekle ve barkodu otomatik doldur</string>
+  <string name="booking_copy_title">Ürünü kopyala</string>
+  <string name="booking_copy_message">Yeni ürün, adı, barkodları ve resmi hariç bu ürünün değerleriyle başlar</string>
   <string name="booking_external_barcode_lookup">Harici barkod arama</string>
   <string name="booking_external_lookup_nothing_found">Verilen barkod için hiçbir şey bulunamadı</string>
   <string name="booking_scan_again">Yeniden tara</string>
