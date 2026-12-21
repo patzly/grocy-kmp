@@ -409,6 +409,8 @@
   <string name="settings_contrast_standard">标准</string>
   <string name="settings_contrast_medium">中</string>
   <string name="settings_contrast_high">高</string>
+  <string name="settings_tall_dialogs">高对话框</string>
+  <string name="settings_tall_dialogs_description">对话框几乎占满屏幕高度</string>
   <!-- Common data -->
   <string name="action_add">添加</string>
   <string name="action_search">搜索</string>
