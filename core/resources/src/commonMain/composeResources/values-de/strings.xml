@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Wähle einen Bestandseintrag</string>
   <string name="booking_add_barcode_hint">%1$s wird beim Speichern zu den Barcodes des gewählten Produkts hinzugefügt</string>
   <string name="shopping_list_add_all_to_stock">Alle Einträge zum Bestand hinzufügen</string>
+  <string name="shopping_list_add_done_to_stock">Erledigte Einträge zum Bestand hinzufügen</string>
   <string name="shopping_list_adding_item">Eintrag %1$s von %2$s wird hinzugefügt</string>
   <string name="shopping_list_add_item">Eintrag hinzufügen</string>
   <string name="shopping_list_group_done">Erledigt</string>
