@@ -21,7 +21,7 @@ Help, Send feedback and the log in its menu. The app's own settings are kept on 
 - Date format: like the language (with the device's region) or a fixed one. Android writes dates
   in the app language with the device's region and its first day of the week; the web uses the
   app language only.
-- The start screen's layout and its "Scan to consume" button.
+- The start screen's layout and its "Consume" button.
 
 ## Server
 

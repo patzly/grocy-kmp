@@ -35,7 +35,7 @@ data class BehaviorSettings(
     val brandInProductName: Boolean = false,
     /** What a long press on the app icon offers (Android). */
     val launcherShortcuts: Set<LauncherShortcut> = LauncherShortcut.DEFAULT,
-    /** Whether the start screen shows "Scan to consume" as button above its list. */
+    /** Whether the start screen shows "Consume" with a scan icon as button above its list. */
     val startScanButton: Boolean = true,
 ) {
     companion object {

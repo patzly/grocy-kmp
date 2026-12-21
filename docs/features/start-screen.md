@@ -17,7 +17,8 @@ messages above its tables and opens every area.
   list's "Add item" and shopping mode; "Chore tracking", "Create task", "Battery tracking".
 - A section without data yet shows its empty text; once the start screen's download worked, lists
   it covers show their empty text at once instead of a loading indicator.
-- "Scan to consume" is a centered extended FAB that opens Consume with the camera in one tap. It
+- "Consume" with a scan icon is a centered extended FAB that opens Consume with the camera in
+  one tap. Its text stays one short word, so it fits on small phones in every language. It
   hides while scrolling down; it can be turned off in the general settings.
 
 ## Layout and windows
