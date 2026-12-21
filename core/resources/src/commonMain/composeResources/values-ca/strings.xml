@@ -50,6 +50,7 @@
   <string name="action_reload">Torna a carregar</string>
   <string name="action_copy_to_clipboard">Copia</string>
   <string name="action_copy">Copia</string>
+  <string name="action_needs_grocy">Cal Grocy %1$s o posterior; actualitza Grocy</string>
   <string name="action_open_in_new_window">Obre en una finestra nova</string>
   <string name="drop_picture_here">Deixa anar per posar la imatge</string>
   <string name="drop_manual_here">Deixa anar el PDF aquí</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">General</string>
   <string name="settings_select_hint">Tria una categoria per mostrar-ne la configuració aquí</string>
-  <string name="start_scan_consume">Escaneja per consumir</string>
-  <string name="start_scan_button">Botó «Escaneja per consumir»</string>
+  <string name="start_scan_consume">Consumeix</string>
+  <string name="start_scan_button">Botó «Consumeix»</string>
   <string name="start_scan_button_description">A la part inferior de la pantalla d’inici</string>
   <string name="start_select_hint">Tria una secció per mostrar-la aquí</string>
   <plurals name="start_stock_in_stock">
