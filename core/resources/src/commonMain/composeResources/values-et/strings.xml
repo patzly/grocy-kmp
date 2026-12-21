@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Standardne</string>
   <string name="settings_contrast_medium">Keskmine</string>
   <string name="settings_contrast_high">Kõrge</string>
+  <string name="settings_tall_dialogs">Kõrged dialoogid</string>
+  <string name="settings_tall_dialogs_description">Dialoogid kasutavad peaaegu kogu ekraani kõrgust</string>
   <!-- Common data -->
   <string name="action_add">Lisa</string>
   <string name="action_search">Otsi</string>
