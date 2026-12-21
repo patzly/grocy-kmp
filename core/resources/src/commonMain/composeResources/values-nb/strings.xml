@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Standard</string>
   <string name="settings_contrast_medium">Middels</string>
   <string name="settings_contrast_high">Høy</string>
+  <string name="settings_tall_dialogs">Høye dialoger</string>
+  <string name="settings_tall_dialogs_description">Dialoger bruker nesten hele skjermhøyden</string>
   <!-- Common data -->
   <string name="action_add">Legg til</string>
   <string name="action_search">Søk</string>
