@@ -1122,6 +1122,7 @@
   <string name="booking_entry_required">ストック項目を選択してください</string>
   <string name="booking_add_barcode_hint">%1$s 送信時に選択した物品のバーコードリストに追加されます</string>
   <string name="shopping_list_add_all_to_stock">リスト内の全項目をストックに追加</string>
+  <string name="shopping_list_add_done_to_stock">完了した項目をストックに追加</string>
   <string name="shopping_list_adding_item">買い物リストの項目 %2$s の %1$s を追加しています</string>
   <string name="shopping_list_add_item">項目を追加</string>
   <string name="shopping_list_group_done">完了</string>
