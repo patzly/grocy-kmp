@@ -15,6 +15,8 @@ import androidx.compose.material3.FloatingToolbarScrollBehavior
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.Text
@@ -58,8 +60,10 @@ import org.jetbrains.compose.resources.stringResource
  * the floatingToolbar slot of [SegmentedListScreen]. It hides while the list scrolls down.
  *
  * [content] holds [FloatingToolbarIconButton]s. [fabShortcut] is the FAB's keyboard shortcut,
- * usually [ShortcutAction.New] for adding.
+ * usually [ShortcutAction.New] for adding. While [fabLoading], e.g. while the form it saves
+ * waits for the server, the FAB shows a loading indicator in place of its icon and does nothing.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FloatingToolbarWithFab(
     scrollBehavior: FloatingToolbarScrollBehavior,
@@ -68,11 +72,17 @@ fun FloatingToolbarWithFab(
     onFabClick: () -> Unit,
     modifier: Modifier = Modifier,
     fabShortcut: ShortcutAction? = null,
+    fabLoading: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
     if (fabShortcut != null) {
-        KeyboardShortcutEffect(fabShortcut, fabDescription, onAction = onFabClick)
+        KeyboardShortcutEffect(
+            fabShortcut,
+            fabDescription,
+            enabled = !fabLoading,
+            onAction = onFabClick,
+        )
     }
 
     HorizontalFloatingToolbar(
@@ -82,12 +92,21 @@ fun FloatingToolbarWithFab(
             HapticTooltipBox(text = fabDescription) {
                 FloatingToolbarDefaults.VibrantFloatingActionButton(
                     onClick = {
-                        haptic.confirm()
-                        onFabClick()
+                        if (!fabLoading) {
+                            haptic.confirm()
+                            onFabClick()
+                        }
                     },
-                    modifier = Modifier.clickCursor(),
+                    modifier = Modifier.clickCursor(enabled = !fabLoading),
                 ) {
-                    Icon(painter = fabPainter, contentDescription = fabDescription)
+                    if (fabLoading) {
+                        LoadingIndicator(
+                            modifier = Modifier.semantics { contentDescription = fabDescription },
+                            color = LocalContentColor.current,
+                        )
+                    } else {
+                        Icon(painter = fabPainter, contentDescription = fabDescription)
+                    }
                 }
             }
         },

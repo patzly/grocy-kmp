@@ -258,6 +258,7 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
                     fabPainter = painterResource(Res.drawable.ic_rounded_save),
                     fabDescription = stringResource(Res.string.action_save),
                     onFabClick = formFocus::submit,
+                    fabLoading = viewModel.isSaving,
                 ) {
                     toolbarActions()
                     FloatingToolbarIconButton(

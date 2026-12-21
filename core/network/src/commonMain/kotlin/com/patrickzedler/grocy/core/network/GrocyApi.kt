@@ -243,17 +243,20 @@ class GrocyApi(
         get<ChoreDto>(connection, "objects", CHORES, id.toString()).toModel()
 
     /**
-     * Saves the chore and lets Grocy assign its next execution again, like its form does.
+     * Saves the chore; its form then lets Grocy assign the next execution again with
+     * [calculateNextChoreAssignment].
      */
-    suspend fun saveChore(connection: ServerConnection, chore: Chore): Int {
-        val id = saveObject(connection, CHORES, chore.id, chore.toJson())
+    suspend fun saveChore(connection: ServerConnection, chore: Chore): Int =
+        saveObject(connection, CHORES, chore.id, chore.toJson())
+
+    /** Lets Grocy assign the next execution of chore [id] again, like its chore form does. */
+    suspend fun calculateNextChoreAssignment(connection: ServerConnection, id: Int) {
         execute(
             connection,
             HttpMethod.Post,
             listOf("chores", "executions", "calculate-next-assignments"),
             body = jsonBody(buildJsonObject { put("chore_id", id) }),
         )
-        return id
     }
 
     /** Grocy's chores overview: the active chores with when they are due. */

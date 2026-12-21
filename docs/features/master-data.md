@@ -73,12 +73,14 @@ number of objects once known.
 - Saved objects close the form like in Grocy (`closesWhenCreated`). Only a new quantity unit
   becomes its edit form, for Grocy's "Save & continue to add conversions"; a created product and
   recipe too, so their related objects can be added.
+- While saving, the save FAB shows a loading indicator: a save is up to four requests (object,
+  userfields, chore assignment, reading it back), the independent ones sent at once.
 - Titles name the kind ("New chore", "Chore"), not Grocy's "Create chore", which the bar cut off.
 - Quantity units: plural forms only for languages with more than two, and only then "Test plural
   forms", which tests the typed forms without saving first. Units are named like Grocy's `__n`
   (`QuantityUnit.nameFor`).
 - Chores: Grocy's first period and assignment type, hidden period fields set like Grocy's JS;
-  saving lets Grocy calculate the next assignment.
+  saving lets Grocy calculate the next assignment, alongside the userfields.
 - Number fields are Grocy's number pickers (`NumberStepperField`), stepping within Grocy's range
   and keeping the typed decimals.
 - Date fields use Material's date picker, then its time picker for datetimes. `PickerHaptics`

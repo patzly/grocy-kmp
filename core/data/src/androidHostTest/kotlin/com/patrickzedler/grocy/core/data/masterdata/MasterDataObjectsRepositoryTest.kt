@@ -14,6 +14,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 
@@ -110,6 +111,26 @@ class MasterDataObjectsRepositoryTest {
         assertEquals(1, server.requestsTo(calculate, HttpMethod.Post).size)
         assertEquals(1, server.requestsTo("/api/objects/chores/1", HttpMethod.Put).size)
         assertEquals("Vacuum the stairs", repository.chores.first().first { it.id == 1 }.name)
+    }
+
+    @Test
+    fun choreIsReadBackOnlyAfterItsAssignmentAndUserfieldsAreSent() = runTest {
+        repository.refresh()
+        server.respond(
+            "/api/objects/chores/1",
+            body = """{"id":1,"name":"Vacuum","period_type":"daily",""" +
+                """"userfields":{"room":"Hall"}}""",
+        )
+        val chore = repository.chores.first().first { it.id == 1 }
+
+        repository.saveChore(chore, mapOf("room" to "Hall"))
+
+        val paths = server.requests.map { it.method to it.url.encodedPath }
+        val readBack = paths.lastIndexOf(HttpMethod.Get to "/api/objects/chores/1")
+        val calculate = HttpMethod.Post to "/api/chores/executions/calculate-next-assignments"
+        assertTrue(paths.indexOf(calculate) in 0..<readBack)
+        assertTrue(paths.indexOf(HttpMethod.Put to "/api/userfields/chores/1") in 0..<readBack)
+        assertEquals("Hall", repository.chores.first().first { it.id == 1 }.userfields["room"])
     }
 
     @Test

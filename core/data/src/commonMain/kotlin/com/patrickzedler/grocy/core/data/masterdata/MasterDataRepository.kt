@@ -41,6 +41,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.serialization.KSerializer
@@ -613,7 +614,12 @@ class MasterDataRepository(
         }
 
     suspend fun saveChore(chore: Chore, userfields: Map<String, String?>): Int =
-        saveObject(CHORES, userfields, { api.saveChore(it, chore) }) { connection, id ->
+        saveObject(
+            CHORES,
+            userfields,
+            save = { api.saveChore(it, chore) },
+            alongside = api::calculateNextChoreAssignment,
+        ) { connection, id ->
             dao.upsertChore(api.chore(connection, id).toEntity())
         }
 
@@ -736,17 +742,25 @@ class MasterDataRepository(
             dao.upsertUserfield(api.userfield(c, id).toEntity())
         }
 
-    /** Saves an object with [save], then its changed [userfields], then stores the result. */
+    /**
+     * Saves an object with [save], then its changed [userfields] and what [alongside] sends
+     * (both at once), then stores the result.
+     */
     private suspend fun saveObject(
         entity: String,
         userfields: Map<String, String?>,
         save: suspend (ServerConnection) -> Int,
+        alongside: (suspend (ServerConnection, id: Int) -> Unit)? = null,
         store: suspend (ServerConnection, id: Int) -> Unit,
     ): Int {
         val connection = requireConnection()
         val id = save(connection)
-        if (userfields.isNotEmpty()) {
-            api.setUserfields(connection, entity, id, userfields)
+        // The requests after saving are independent, so the form waits for one round trip less
+        coroutineScope {
+            if (alongside != null) launch { alongside(connection, id) }
+            if (userfields.isNotEmpty()) {
+                api.setUserfields(connection, entity, id, userfields)
+            }
         }
         store(connection, id)
         return id

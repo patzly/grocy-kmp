@@ -379,6 +379,7 @@ internal fun ProductScreen(
                     fabPainter = painterResource(Res.drawable.ic_rounded_save),
                     fabDescription = stringResource(Res.string.action_save),
                     onFabClick = formFocus::submit,
+                    fabLoading = viewModel.isSaving,
                 ) {
                     // They exist once the product is saved
                     FloatingToolbarIconButton(

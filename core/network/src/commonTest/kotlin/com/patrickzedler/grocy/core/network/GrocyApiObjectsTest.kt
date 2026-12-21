@@ -110,18 +110,27 @@ class GrocyApiObjectsTest {
     }
 
     @Test
-    fun savedChoreLetsGrocyAssignItsNextExecution() = runTest {
+    fun savedChoreIsOnlyItsObject() = runTest {
         val api = api { json("", HttpStatusCode.NoContent) }
 
         api.saveChore(CONNECTION, Chore(id = 3, name = "Vacuum"))
 
-        assertEquals(listOf(HttpMethod.Put, HttpMethod.Post), requests.map { it.method })
-        assertEquals("/api/objects/chores/3", requests[0].url.encodedPath)
+        assertEquals(HttpMethod.Put, requests.single().method)
+        assertEquals("/api/objects/chores/3", requests.single().url.encodedPath)
+    }
+
+    @Test
+    fun nextChoreAssignmentIsCalculatedForTheChore() = runTest {
+        val api = api { json("", HttpStatusCode.NoContent) }
+
+        api.calculateNextChoreAssignment(CONNECTION, 3)
+
+        assertEquals(HttpMethod.Post, requests.single().method)
         assertEquals(
             "/api/chores/executions/calculate-next-assignments",
-            requests[1].url.encodedPath,
+            requests.single().url.encodedPath,
         )
-        assertEquals(3, requests[1].json["chore_id"]?.jsonPrimitive?.int)
+        assertEquals(3, requests.single().json["chore_id"]?.jsonPrimitive?.int)
     }
 
     @Test
