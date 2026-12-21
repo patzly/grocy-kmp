@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Legg til som nytt produkt</string>
   <string name="booking_add_as_barcode">Legg til som strekkode for et eksisterende produkt</string>
   <string name="booking_add_as_new_product_with_barcode">Legg til som nytt produkt og fyll ut strekkode</string>
+  <string name="booking_add_as_copy_with_barcode">Legg til som kopi av et produkt og fyll ut strekkode</string>
+  <string name="booking_copy_title">Kopier produkt</string>
+  <string name="booking_copy_message">Det nye produktet starter med verdiene til dette produktet, uten navn, strekkoder og bilde</string>
   <string name="booking_external_barcode_lookup">Eksternt strekkodesøk</string>
   <string name="booking_external_lookup_nothing_found">Fant ingenting for den angitte strekkoden</string>
   <string name="booking_scan_again">Skann på nytt</string>
