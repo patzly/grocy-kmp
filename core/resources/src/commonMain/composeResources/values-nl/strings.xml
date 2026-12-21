@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Als nieuw product toevoegen</string>
   <string name="booking_add_as_barcode">Als barcode aan bestaand product toevoegen</string>
   <string name="booking_add_as_new_product_with_barcode">Nieuw product met deze barcode toevoegen</string>
+  <string name="booking_add_as_copy_with_barcode">Als kopie van een product met deze barcode toevoegen</string>
+  <string name="booking_copy_title">Product kopiëren</string>
+  <string name="booking_copy_message">Het nieuwe product begint met de waarden van dit product, zonder naam, barcodes en afbeelding</string>
   <string name="booking_external_barcode_lookup">Barcode extern opzoeken</string>
   <string name="booking_external_lookup_nothing_found">Niets gevonden voor deze barcode</string>
   <string name="booking_scan_again">Opnieuw scannen</string>
