@@ -427,6 +427,8 @@
   <string name="settings_contrast_standard">Standard</string>
   <string name="settings_contrast_medium">Medio</string>
   <string name="settings_contrast_high">Alto</string>
+  <string name="settings_tall_dialogs">Finestre di dialogo alte</string>
+  <string name="settings_tall_dialogs_description">Le finestre di dialogo occupano quasi tutta l’altezza dello schermo</string>
   <!-- Common data -->
   <string name="action_add">Aggiungi</string>
   <string name="action_search">Cerca</string>
