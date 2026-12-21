@@ -1122,6 +1122,7 @@
   <string name="booking_entry_required">选择一个库存条目</string>
   <string name="booking_add_barcode_hint">%1$s 将作为条码添加至所选产品的条码列表</string>
   <string name="shopping_list_add_all_to_stock">清单中产品全部入库</string>
+  <string name="shopping_list_add_done_to_stock">已购买的全部入库</string>
   <string name="shopping_list_adding_item">添加%2$s条购物清单的第%1$s条</string>
   <string name="shopping_list_add_item">添加产品</string>
   <string name="shopping_list_group_done">已完成</string>
