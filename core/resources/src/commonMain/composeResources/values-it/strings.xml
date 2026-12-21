@@ -50,6 +50,7 @@
   <string name="action_reload">Ricarica</string>
   <string name="action_copy_to_clipboard">Copia</string>
   <string name="action_copy">Copia</string>
+  <string name="action_needs_grocy">Richiede Grocy %1$s o successivo, aggiorna Grocy</string>
   <string name="action_open_in_new_window">Apri in una nuova finestra</string>
   <string name="drop_picture_here">Rilascia per impostare l’immagine</string>
   <string name="drop_manual_here">Rilascia qui il PDF</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Generali</string>
   <string name="settings_select_hint">Scegli una categoria per mostrarne qui le impostazioni</string>
-  <string name="start_scan_consume">Scansiona per consumare</string>
-  <string name="start_scan_button">Pulsante «Scansiona per consumare»</string>
+  <string name="start_scan_consume">Consuma</string>
+  <string name="start_scan_button">Pulsante «Consuma»</string>
   <string name="start_scan_button_description">In fondo alla schermata iniziale</string>
   <string name="start_select_hint">Scegli una sezione per mostrarla qui</string>
   <plurals name="start_stock_in_stock">
