@@ -1221,6 +1221,7 @@
   <string name="booking_entry_required">Виберіть запис запасу</string>
   <string name="booking_add_barcode_hint">%1$s буде додано до списку штрихкодів обраного продукту при збереженні</string>
   <string name="shopping_list_add_all_to_stock">Додати усі продукти у наявність</string>
+  <string name="shopping_list_add_done_to_stock">Додати виконані елементи у наявність</string>
   <string name="shopping_list_adding_item">Додано у список покупок %1$s з %2$s</string>
   <string name="shopping_list_add_item">Додати</string>
   <string name="shopping_list_group_done">Готово</string>
