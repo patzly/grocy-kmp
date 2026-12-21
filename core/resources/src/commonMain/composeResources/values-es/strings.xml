@@ -1143,6 +1143,9 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="booking_add_as_new_product">Añadir como producto nuevo</string>
   <string name="booking_add_as_barcode">Añadir como código de barras de un producto existente</string>
   <string name="booking_add_as_new_product_with_barcode">Añadir como producto nuevo con este código de barras</string>
+  <string name="booking_add_as_copy_with_barcode">Añadir como copia de un producto con este código de barras</string>
+  <string name="booking_copy_title">Copiar producto</string>
+  <string name="booking_copy_message">El producto nuevo empieza con los valores de este producto, sin su nombre, códigos de barras ni imagen</string>
   <string name="booking_external_barcode_lookup">Búsqueda externa de código de barras</string>
   <string name="booking_external_lookup_nothing_found">No se encontró nada para el código de barras indicado</string>
   <string name="booking_scan_again">Escanear de nuevo</string>
