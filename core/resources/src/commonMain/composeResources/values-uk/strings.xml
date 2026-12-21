@@ -50,6 +50,7 @@
   <string name="action_reload">Перезавантажити</string>
   <string name="action_copy_to_clipboard">Копіювати</string>
   <string name="action_copy">Копіювати</string>
+  <string name="action_needs_grocy">Потрібен Grocy %1$s або новіший, оновіть Grocy</string>
   <string name="action_open_in_new_window">Відкрити в новому вікні</string>
   <string name="drop_picture_here">Відпустіть, щоб задати зображення</string>
   <string name="drop_manual_here">Перетягніть PDF сюди</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Загальні</string>
   <string name="settings_select_hint">Оберіть категорію, щоб показати тут її налаштування</string>
-  <string name="start_scan_consume">Сканувати для вживання</string>
-  <string name="start_scan_button">Кнопка «Сканувати для вживання»</string>
+  <string name="start_scan_consume">Вжити</string>
+  <string name="start_scan_button">Кнопка «Вжити»</string>
   <string name="start_scan_button_description">Унизу головного екрана</string>
   <string name="start_select_hint">Оберіть розділ, щоб показати його тут</string>
   <plurals name="start_stock_in_stock">
