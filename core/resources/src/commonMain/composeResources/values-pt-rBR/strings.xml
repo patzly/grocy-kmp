@@ -1188,6 +1188,7 @@
   <string name="booking_entry_required">Escolha um item do estoque</string>
   <string name="booking_add_barcode_hint">%1$s será adicionado aos códigos de barras do produto escolhido ao enviar</string>
   <string name="shopping_list_add_all_to_stock">Adicionar todos os itens da lista ao estoque</string>
+  <string name="shopping_list_add_done_to_stock">Adicionar itens marcados ao estoque</string>
   <string name="shopping_list_adding_item">Adicionando item %1$s de %2$s ao estoque</string>
   <string name="shopping_list_add_item">Adicionar item</string>
   <string name="shopping_list_group_done">Concluído</string>
