@@ -39,3 +39,6 @@ shopping list, purchase, consume, chore tracking and create task. Each is one of
 They are dynamic shortcuts: none while logged out or for features the server turned off. The
 launcher shows as many as fit (usually four or five, which no launcher tells); the settings show
 the system's limit (mostly 15). A pinned shortcut keeps working when turned off in the settings.
+Their icons are fixed resources in Grocy green; each has its symbol as monochrome layer, so
+launchers with themed icons (Android 13+) color them like the app icon. Colors of the app's own
+scheme would need icons drawn at runtime, which leave that layer out.
