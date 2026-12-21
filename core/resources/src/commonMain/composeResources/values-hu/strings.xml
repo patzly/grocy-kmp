@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Új termék hozzáadása</string>
   <string name="booking_add_as_barcode">Hozzáadás vonalkódként létező termékhez</string>
   <string name="booking_add_as_new_product_with_barcode">Hozzáadás új termékként és a vonalkód kitöltése</string>
+  <string name="booking_add_as_copy_with_barcode">Hozzáadás egy termék másolataként és a vonalkód kitöltése</string>
+  <string name="booking_copy_title">Termék másolása</string>
+  <string name="booking_copy_message">Az új termék ennek a terméknek az értékeivel indul, név, vonalkódok és kép nélkül</string>
   <string name="booking_external_barcode_lookup">Külső vonalkódkeresés</string>
   <string name="booking_external_lookup_nothing_found">Nem található semmi a megadott vonalkódhoz</string>
   <string name="booking_scan_again">Újraolvasás</string>
