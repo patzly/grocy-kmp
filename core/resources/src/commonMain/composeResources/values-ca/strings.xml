@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Tria una entrada d’estoc</string>
   <string name="booking_add_barcode_hint">%1$s s’afegirà als codis de barres del producte triat en enviar</string>
   <string name="shopping_list_add_all_to_stock">Afegeix tots els elements de la llista a l’estoc</string>
+  <string name="shopping_list_add_done_to_stock">Afegeix els elements marcats a l’estoc</string>
   <string name="shopping_list_adding_item">S’està afegint l’element %1$s de %2$s a l’estoc</string>
   <string name="shopping_list_add_item">Afegeix element</string>
   <string name="shopping_list_group_done">Fet</string>
