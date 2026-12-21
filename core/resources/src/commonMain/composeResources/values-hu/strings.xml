@@ -50,6 +50,7 @@
   <string name="action_reload">Újratöltés</string>
   <string name="action_copy_to_clipboard">Másolás</string>
   <string name="action_copy">Másolás</string>
+  <string name="action_needs_grocy">Ehhez Grocy %1$s vagy újabb kell, frissítsd a Grocyt</string>
   <string name="action_open_in_new_window">Megnyitás új ablakban</string>
   <string name="drop_picture_here">Engedje el a kép beállításához</string>
   <string name="drop_manual_here">Engedje el ide a PDF-et</string>
@@ -221,6 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Általános</string>
   <string name="settings_select_hint">Válassz egy kategóriát, hogy itt lásd a beállításait</string>
+  <string name="start_scan_consume">Felhasználás</string>
+  <string name="start_scan_button">„Felhasználás” gomb</string>
   <string name="start_scan_button_description">A kezdőképernyő alján</string>
   <string name="start_select_hint">Válassz egy részt, hogy itt lásd</string>
   <plurals name="start_stock_in_stock">
