@@ -222,8 +222,6 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <!-- Settings -->
   <string name="settings_general">Général</string>
   <string name="settings_select_hint">Choisissez une catégorie pour afficher ses paramètres ici</string>
-  <string name="start_scan_consume">Scanner pour consommer</string>
-  <string name="start_scan_button">Bouton « Scanner pour consommer »</string>
   <string name="start_scan_button_description">En bas de l’écran d’accueil</string>
   <string name="start_select_hint">Choisissez une section pour l’afficher ici</string>
   <plurals name="start_stock_in_stock">
