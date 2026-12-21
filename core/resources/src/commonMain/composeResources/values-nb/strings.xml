@@ -50,6 +50,7 @@
   <string name="action_reload">Last inn på nytt</string>
   <string name="action_copy_to_clipboard">Kopier</string>
   <string name="action_copy">Kopier</string>
+  <string name="action_needs_grocy">Dette trenger Grocy %1$s eller nyere, oppdater Grocy</string>
   <string name="action_open_in_new_window">Åpne i nytt vindu</string>
   <string name="drop_picture_here">Slipp for å angi bildet</string>
   <string name="drop_manual_here">Slipp PDF-en her</string>
@@ -221,6 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Generelt</string>
   <string name="settings_select_hint">Velg en kategori for å vise innstillingene her</string>
+  <string name="start_scan_consume">Forbruk</string>
+  <string name="start_scan_button">Knappen «Forbruk»</string>
   <string name="start_scan_button_description">Nederst på startskjermen</string>
   <string name="start_select_hint">Velg en del for å vise den her</string>
   <plurals name="start_stock_in_stock">
