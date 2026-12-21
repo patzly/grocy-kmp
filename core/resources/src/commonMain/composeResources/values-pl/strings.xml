@@ -436,6 +436,8 @@
   <string name="settings_contrast_standard">Standardowy</string>
   <string name="settings_contrast_medium">Średni</string>
   <string name="settings_contrast_high">Wysoki</string>
+  <string name="settings_tall_dialogs">Wysokie okna dialogowe</string>
+  <string name="settings_tall_dialogs_description">Okna dialogowe zajmują prawie całą wysokość ekranu</string>
   <!-- Common data -->
   <string name="action_add">Dodaj</string>
   <string name="action_search">Szukaj</string>
