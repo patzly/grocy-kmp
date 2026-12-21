@@ -1143,6 +1143,9 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="booking_add_as_new_product">Ajouter comme nouveau produit</string>
   <string name="booking_add_as_barcode">Ajouter en tant que code-barres à un produit existant</string>
   <string name="booking_add_as_new_product_with_barcode">Ajouter comme nouveau produit avec ce code-barres</string>
+  <string name="booking_add_as_copy_with_barcode">Ajouter comme copie d’un produit avec ce code-barres</string>
+  <string name="booking_copy_title">Copier le produit</string>
+  <string name="booking_copy_message">Le nouveau produit reprend les valeurs de ce produit, sans son nom, ses codes-barres ni son image</string>
   <string name="booking_external_barcode_lookup">Recherche externe du code-barres</string>
   <string name="booking_external_lookup_nothing_found">Rien n’a été trouvé pour ce code-barres</string>
   <string name="booking_scan_again">Scanner à nouveau</string>
