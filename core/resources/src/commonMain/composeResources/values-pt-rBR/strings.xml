@@ -221,8 +221,6 @@
   <!-- Settings -->
   <string name="settings_general">Geral</string>
   <string name="settings_select_hint">Escolha uma categoria para mostrar as configurações aqui</string>
-  <string name="start_scan_consume">Escanear para consumir</string>
-  <string name="start_scan_button">Botão “Escanear para consumir”</string>
   <string name="start_scan_button_description">Na parte inferior da tela inicial</string>
   <string name="start_select_hint">Escolha uma seção para mostrá-la aqui</string>
   <plurals name="start_stock_in_stock">
