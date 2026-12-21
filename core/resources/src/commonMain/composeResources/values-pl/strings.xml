@@ -50,6 +50,7 @@
   <string name="action_reload">Załaduj ponownie</string>
   <string name="action_copy_to_clipboard">Kopiuj</string>
   <string name="action_copy">Kopiuj</string>
+  <string name="action_needs_grocy">Wymaga Grocy %1$s lub nowszego, zaktualizuj Grocy</string>
   <string name="action_open_in_new_window">Otwórz w nowym oknie</string>
   <string name="drop_picture_here">Upuść, aby ustawić obraz</string>
   <string name="drop_manual_here">Upuść tutaj plik PDF</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Ogólne</string>
   <string name="settings_select_hint">Wybierz kategorię, aby wyświetlić tutaj jej ustawienia</string>
-  <string name="start_scan_consume">Skanuj, aby zużyć</string>
-  <string name="start_scan_button">Przycisk „Skanuj, aby zużyć”</string>
+  <string name="start_scan_consume">Zużyj</string>
+  <string name="start_scan_button">Przycisk „Zużyj”</string>
   <string name="start_scan_button_description">Na dole ekranu startowego</string>
   <string name="start_select_hint">Wybierz sekcję, aby wyświetlić ją tutaj</string>
   <plurals name="start_stock_in_stock">
