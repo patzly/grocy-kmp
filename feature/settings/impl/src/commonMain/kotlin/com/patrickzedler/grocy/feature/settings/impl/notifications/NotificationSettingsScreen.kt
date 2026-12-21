@@ -167,6 +167,19 @@ internal fun NotificationSettingsScreen(
                 isShoppingListOn = shoppingListNotifications.appliesTo(currentConfig),
                 onRequest = ::requestAccess,
             )
+            // What applies to every kind first, below what keeps them from showing at all
+            if (access.hasCategoryIcons) {
+                segmentedGroup(key = "icons", title = Res.string.settings_general) {
+                    SegmentedSwitchItem(
+                        headline = stringResource(Res.string.notifications_category_icons),
+                        supporting = stringResource(Res.string.notifications_category_icons_hint),
+                        checked = current.categoryIcons,
+                        onCheckedChange = viewModel::setCategoryIcons,
+                        index = 0,
+                        count = 1,
+                    )
+                }
+            }
             shownNotificationKinds(currentConfig).forEach { kind ->
                 notificationGroup(
                     kind = kind,
@@ -203,18 +216,6 @@ internal fun NotificationSettingsScreen(
                                 requestAccess()
                             }
                         },
-                    )
-                }
-            }
-            if (access.hasCategoryIcons) {
-                segmentedGroup(key = "icons", title = Res.string.settings_general) {
-                    SegmentedSwitchItem(
-                        headline = stringResource(Res.string.notifications_category_icons),
-                        supporting = stringResource(Res.string.notifications_category_icons_hint),
-                        checked = current.categoryIcons,
-                        onCheckedChange = viewModel::setCategoryIcons,
-                        index = 0,
-                        count = 1,
                     )
                 }
             }

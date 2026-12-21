@@ -19,7 +19,8 @@ messages above its tables (the start screen's sentences); each opens the feature
 - Executions tracked offline count as done.
 - "Show now" removes the kind's notification first (platforms replace one silently); with nothing
   to tell it shows an example with made up names, marked "Example".
-- Category icons (Android, on by default): each notification has its feature's icon.
+- Category icons (Android, on by default, the first setting as it applies to every kind): each
+  notification has its feature's icon.
 
 ## Shopping lists
 
