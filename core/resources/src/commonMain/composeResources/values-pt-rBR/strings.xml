@@ -1142,6 +1142,9 @@
   <string name="booking_add_as_new_product">Adicionar como novo produto</string>
   <string name="booking_add_as_barcode">Adicionar código de barras a um produto existente</string>
   <string name="booking_add_as_new_product_with_barcode">Adicionar novo produto com este código de barras</string>
+  <string name="booking_add_as_copy_with_barcode">Adicionar como cópia de um produto com este código de barras</string>
+  <string name="booking_copy_title">Copiar produto</string>
+  <string name="booking_copy_message">O novo produto começa com os valores deste produto, sem nome, códigos de barras e imagem</string>
   <string name="booking_external_barcode_lookup">Busca externa de código de barras (via plugin)</string>
   <string name="booking_external_lookup_nothing_found">Nada encontrado para este código de barras</string>
   <string name="booking_scan_again">Escanear novamente</string>
