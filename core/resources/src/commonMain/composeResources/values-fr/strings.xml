@@ -1189,6 +1189,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="booking_entry_required">Choisissez une entrée de stock</string>
   <string name="booking_add_barcode_hint">%1$s sera ajouté aux codes-barres du produit sélectionné à l’envoi</string>
   <string name="shopping_list_add_all_to_stock">Ajouter toute la liste dans le stock</string>
+  <string name="shopping_list_add_done_to_stock">Ajouter les articles cochés dans le stock</string>
   <string name="shopping_list_adding_item">Ajout de l’article %1$s sur %2$s</string>
   <string name="shopping_list_add_item">Ajouter un article</string>
   <string name="shopping_list_group_done">Fait</string>
