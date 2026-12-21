@@ -50,6 +50,7 @@
   <string name="action_reload">重新載入</string>
   <string name="action_copy_to_clipboard">複製到剪貼簿</string>
   <string name="action_copy">複製</string>
+  <string name="action_needs_grocy">需要 Grocy %1$s 或更新版本，請更新 Grocy</string>
   <string name="action_open_in_new_window">在新視窗中開啟</string>
   <string name="drop_picture_here">放開以設定圖片</string>
   <string name="drop_manual_here">將 PDF 拖放到這裡</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">一般</string>
   <string name="settings_select_hint">選擇一個類別以在此顯示其設定</string>
-  <string name="start_scan_consume">掃描以消耗</string>
-  <string name="start_scan_button">「掃描以消耗」按鈕</string>
+  <string name="start_scan_consume">消耗</string>
+  <string name="start_scan_button">「消耗」按鈕</string>
   <string name="start_scan_button_description">位於開始畫面底部</string>
   <string name="start_select_hint">選擇一個部分以在此顯示</string>
   <plurals name="start_stock_in_stock">
