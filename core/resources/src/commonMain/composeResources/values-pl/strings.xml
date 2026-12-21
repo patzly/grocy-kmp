@@ -1175,6 +1175,9 @@
   <string name="booking_add_as_new_product">Dodaj jako nowy produkt</string>
   <string name="booking_add_as_barcode">Dodaj jako kod kreskowy do istniejącego produktu</string>
   <string name="booking_add_as_new_product_with_barcode">Dodaj jako nowy produkt z kodem kreskowym</string>
+  <string name="booking_add_as_copy_with_barcode">Dodaj jako kopię produktu z kodem kreskowym</string>
+  <string name="booking_copy_title">Kopiuj produkt</string>
+  <string name="booking_copy_message">Nowy produkt przejmuje wartości tego produktu, bez nazwy, kodów kreskowych i zdjęcia</string>
   <string name="booking_external_barcode_lookup">Zewnętrzne wyszukiwanie kodu kreskowego</string>
   <string name="booking_external_lookup_nothing_found">Nie znaleziono niczego dla podanego kodu kreskowego</string>
   <string name="booking_scan_again">Skanuj ponownie</string>
