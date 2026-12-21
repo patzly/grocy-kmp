@@ -221,8 +221,6 @@
   <!-- Settings -->
   <string name="settings_general">Generelt</string>
   <string name="settings_select_hint">Velg en kategori for å vise innstillingene her</string>
-  <string name="start_scan_consume">Skann for å forbruke</string>
-  <string name="start_scan_button">Knappen «Skann for å forbruke»</string>
   <string name="start_scan_button_description">Nederst på startskjermen</string>
   <string name="start_select_hint">Velg en del for å vise den her</string>
   <plurals name="start_stock_in_stock">
