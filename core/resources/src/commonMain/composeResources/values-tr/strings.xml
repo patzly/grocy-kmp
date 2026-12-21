@@ -50,6 +50,7 @@
   <string name="action_reload">Yeniden yükle</string>
   <string name="action_copy_to_clipboard">Panoya kopyala</string>
   <string name="action_copy">Kopyala</string>
+  <string name="action_needs_grocy">Bunun için Grocy %1$s veya daha yenisi gerekiyor, lütfen Grocy’yi güncelleyin</string>
   <string name="action_open_in_new_window">Yeni pencerede aç</string>
   <string name="drop_picture_here">Resmi ayarlamak için bırakın</string>
   <string name="drop_manual_here">PDF’yi buraya bırakın</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Genel</string>
   <string name="settings_select_hint">Ayarlarını burada görmek için bir kategori seçin</string>
-  <string name="start_scan_consume">Tüketmek için tara</string>
-  <string name="start_scan_button">“Tüketmek için tara” düğmesi</string>
+  <string name="start_scan_consume">Tüket</string>
+  <string name="start_scan_button">“Tüket” düğmesi</string>
   <string name="start_scan_button_description">Başlangıç ekranının altında</string>
   <string name="start_select_hint">Burada görmek için bir bölüm seçin</string>
   <plurals name="start_stock_in_stock">
