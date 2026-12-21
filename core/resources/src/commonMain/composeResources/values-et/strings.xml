@@ -50,6 +50,7 @@
   <string name="action_reload">Laadi uuesti</string>
   <string name="action_copy_to_clipboard">Kopeeri</string>
   <string name="action_copy">Kopeeri</string>
+  <string name="action_needs_grocy">Selleks on vaja Grocy versiooni %1$s või uuemat, palun uuenda Grocyt</string>
   <string name="action_open_in_new_window">Ava uues aknas</string>
   <string name="drop_picture_here">Pildi määramiseks lohista siia</string>
   <string name="drop_manual_here">Lohista PDF siia</string>
@@ -221,6 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">Üldine</string>
   <string name="settings_select_hint">Vali kategooria, et selle seadeid siin näha</string>
+  <string name="start_scan_consume">Tarbi</string>
+  <string name="start_scan_button">Nupp „Tarbi“</string>
   <string name="start_scan_button_description">Avakuva allosas</string>
   <string name="start_select_hint">Vali jaotis, et seda siin näha</string>
   <plurals name="start_stock_in_stock">
