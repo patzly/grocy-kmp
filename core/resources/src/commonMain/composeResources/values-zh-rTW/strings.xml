@@ -1076,6 +1076,9 @@
   <string name="booking_add_as_new_product">新增為新物品</string>
   <string name="booking_add_as_barcode">作為條碼附加到現有物品</string>
   <string name="booking_add_as_new_product_with_barcode">新增為新物品並預填入條碼</string>
+  <string name="booking_add_as_copy_with_barcode">新增為物品副本並預填入條碼</string>
+  <string name="booking_copy_title">複製物品</string>
+  <string name="booking_copy_message">新物品沿用此物品的數值，不含名稱、條碼和圖片</string>
   <string name="booking_external_barcode_lookup">外部條碼查詢</string>
   <string name="booking_external_lookup_nothing_found">找不到指定條碼的相關內容</string>
   <string name="booking_scan_again">重新掃描</string>
