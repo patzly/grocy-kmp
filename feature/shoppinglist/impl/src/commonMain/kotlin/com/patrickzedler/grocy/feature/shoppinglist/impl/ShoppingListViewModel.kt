@@ -386,8 +386,16 @@ internal class ShoppingListViewModel(
      * after the other. The purchase opens the next one once it is booked or skipped, leaving it
      * stops like closing Grocy's dialog.
      */
-    fun addAllToStock() {
-        val purchases = state.value?.purchases.orEmpty()
+    fun addAllToStock() = startPurchases(state.value?.purchases.orEmpty())
+
+    /**
+     * "Add all list items to stock" of the done items only, whatever the status filter shows:
+     * what was checked off while shopping goes into stock, the rest stays on the list. Grocy has
+     * no own action, its page does this with the status "Only done items".
+     */
+    fun addDoneToStock() = startPurchases(state.value?.donePurchases.orEmpty())
+
+    private fun startPurchases(purchases: List<ShoppingListPurchase>) {
         val first = purchases.firstOrNull() ?: return
         val progress = PurchaseProgress(
             position = 1,

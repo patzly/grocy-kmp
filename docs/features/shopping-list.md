@@ -23,8 +23,9 @@
 - Left out on purpose: the month calendar of `shopping_list_show_calendar` and collapsing groups
   outside the shopping mode.
 - "Add all list items to stock" goes through the purchases one by one like Grocy's dialog
-  (`stock-bookings.md`), of the items shown: with the status "Only done items" it adds the done
-  ones, which Grocy has no own action for either.
+  (`stock-bookings.md`), of the items shown. "Add done items to stock" does the same with the
+  done items, whatever is shown, for what was checked off while shopping; Grocy's page does this
+  with the status "Only done items".
 - A new item whose product is already open on the list asks: "Add amount" or "Add separately". A
   wanted difference to Grocy, which just adds a second item.
 - "Add to shopping list" keeps Grocy's merge of add-product without its two flaws: add-product

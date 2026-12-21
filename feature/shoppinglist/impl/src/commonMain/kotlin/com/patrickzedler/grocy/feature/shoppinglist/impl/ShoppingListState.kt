@@ -83,6 +83,10 @@ internal data class ShoppingListUiState(
     /** Product items shown right now, which "Add all list items to stock" books like Grocy. */
     val purchases: List<ShoppingListPurchase>
         get() = groups.flatMap { group -> group.rows.mapNotNull { it.purchase } }
+
+    /** The done product items of the list, whatever is shown, by name like [allRows]. */
+    val donePurchases: List<ShoppingListPurchase>
+        get() = allRows.filter { it.done }.mapNotNull { it.purchase }
 }
 
 /**

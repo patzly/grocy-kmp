@@ -1180,6 +1180,7 @@
   <string name="booking_entry_required">Choose a stock entry</string>
   <string name="booking_add_barcode_hint">%1$s will be added to the list of barcodes for the selected product on submit</string>
   <string name="shopping_list_add_all_to_stock">Add all list items to stock</string>
+  <string name="shopping_list_add_done_to_stock">Add done items to stock</string>
   <string name="shopping_list_adding_item">Adding shopping list item %1$s of %2$s</string>
   <string name="shopping_list_add_item">Add item</string>
   <string name="shopping_list_group_done">Done</string>

@@ -70,6 +70,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_search
 import com.patrickzedler.grocy.core.resources.ic_rounded_storefront
 import com.patrickzedler.grocy.core.resources.objects_delete_failed
 import com.patrickzedler.grocy.core.resources.shopping_list_add_all_to_stock
+import com.patrickzedler.grocy.core.resources.shopping_list_add_done_to_stock
 import com.patrickzedler.grocy.core.resources.shopping_list_add_item
 import com.patrickzedler.grocy.core.resources.shopping_list_add_missing
 import com.patrickzedler.grocy.core.resources.shopping_list_add_overdue_expired
@@ -377,6 +378,11 @@ private fun actionMenuGroups(
                     stringResource(Res.string.shopping_list_add_all_to_stock),
                     enabled = state.purchases.isNotEmpty(),
                     onClick = viewModel::addAllToStock,
+                ),
+                AppBarMenuItem(
+                    stringResource(Res.string.shopping_list_add_done_to_stock),
+                    enabled = state.donePurchases.isNotEmpty(),
+                    onClick = viewModel::addDoneToStock,
                 ),
                 // Grocy adds them by itself then
                 AppBarMenuItem(

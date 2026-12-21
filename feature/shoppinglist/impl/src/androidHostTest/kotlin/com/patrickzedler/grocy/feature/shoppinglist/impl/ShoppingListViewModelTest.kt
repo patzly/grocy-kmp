@@ -421,6 +421,33 @@ class ShoppingListViewModelTest {
     }
 
     @Test
+    fun addingDoneItemsToStockTakesOnlyTheDoneOnesWhateverIsShown() = runTest(dispatcher) {
+        environment.server.respond(
+            "/api/objects/shopping_list",
+            body = """[{"id":5,"product_id":1,"shopping_list_id":1,"amount":6,"qu_id":2,""" +
+                """"done":1},{"id":6,"product_id":2,"shopping_list_id":1,"amount":1,"qu_id":1,""" +
+                """"done":0},{"id":7,"product_id":2,"shopping_list_id":1,"amount":2,"qu_id":1,""" +
+                """"done":1}]""",
+        )
+        val viewModel = viewModel()
+        viewModel.setStatus(ShoppingListStatus.UNDONE)
+        advanceUntilIdle()
+
+        viewModel.events.test {
+            viewModel.addDoneToStock()
+            advanceUntilIdle()
+
+            // By name: Bread, then Milk; the open Bread stays on the list
+            val first = assertIs<ShoppingListEvent.OpenPurchase>(awaitItem())
+            assertEquals(7, first.purchase.itemId)
+            assertEquals(
+                PurchaseProgress(position = 1, count = 2, queue = listOf(5)),
+                first.progress,
+            )
+        }
+    }
+
+    @Test
     fun addingAllToStockOpensTheFirstPurchaseWithTheOthersQueued() = runTest(dispatcher) {
         environment.server.respond(
             "/api/objects/shopping_list",
