@@ -50,6 +50,7 @@
   <string name="action_reload">Recharger</string>
   <string name="action_copy_to_clipboard">Copier</string>
   <string name="action_copy">Copier</string>
+  <string name="action_needs_grocy">Nécessite Grocy %1$s ou une version plus récente, veuillez mettre Grocy à jour</string>
   <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
   <string name="drop_picture_here">Déposez pour définir la photo</string>
   <string name="drop_manual_here">Déposez le PDF ici</string>
@@ -222,6 +223,8 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <!-- Settings -->
   <string name="settings_general">Général</string>
   <string name="settings_select_hint">Choisissez une catégorie pour afficher ses paramètres ici</string>
+  <string name="start_scan_consume">Consommer</string>
+  <string name="start_scan_button">Bouton « Consommer »</string>
   <string name="start_scan_button_description">En bas de l’écran d’accueil</string>
   <string name="start_select_hint">Choisissez une section pour l’afficher ici</string>
   <plurals name="start_stock_in_stock">
