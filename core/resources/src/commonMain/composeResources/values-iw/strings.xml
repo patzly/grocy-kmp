@@ -1188,6 +1188,7 @@
   <string name="booking_entry_required">בחר רשומת מלאי</string>
   <string name="booking_add_barcode_hint">%1$s יתווסף לברקודים של המוצר הנבחר בשליחה</string>
   <string name="shopping_list_add_all_to_stock">להוסיף את כל פריטי הרשימה למלאי</string>
+  <string name="shopping_list_add_done_to_stock">להוסיף פריטים שהושלמו למלאי</string>
   <string name="shopping_list_adding_item">מתווסף פריט %1$s מתוך %2$s לרשימת הקניות</string>
   <string name="shopping_list_add_item">הוספת פריט</string>
   <string name="shopping_list_group_done">בוצע</string>
