@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Standard</string>
   <string name="settings_contrast_medium">Medel</string>
   <string name="settings_contrast_high">Hög</string>
+  <string name="settings_tall_dialogs">Höga dialogrutor</string>
+  <string name="settings_tall_dialogs_description">Dialogrutor använder nästan hela skärmhöjden</string>
   <!-- Common data -->
   <string name="action_add">Lägg till</string>
   <string name="action_search">Sök</string>
