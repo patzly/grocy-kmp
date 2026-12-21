@@ -1122,6 +1122,7 @@
   <string name="booking_entry_required">選擇一個庫存項目</string>
   <string name="booking_add_barcode_hint">%1$s 送出時將所選物品的條碼新增至條碼列表</string>
   <string name="shopping_list_add_all_to_stock">將所有列表項目加到庫存中</string>
+  <string name="shopping_list_add_done_to_stock">將已完成項目加到庫存中</string>
   <string name="shopping_list_adding_item">將 %2$s 的 %1$s 加到購物清單項目</string>
   <string name="shopping_list_add_item">新增項目</string>
   <string name="shopping_list_group_done">已完成</string>
