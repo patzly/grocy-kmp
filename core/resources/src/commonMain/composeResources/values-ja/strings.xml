@@ -1076,6 +1076,9 @@
   <string name="booking_add_as_new_product">新規物品として追加</string>
   <string name="booking_add_as_barcode">既存の物品にバーコードで追加</string>
   <string name="booking_add_as_new_product_with_barcode">新規物品として追加してバーコードで事前入力</string>
+  <string name="booking_add_as_copy_with_barcode">物品のコピーとして追加してバーコードで事前入力</string>
+  <string name="booking_copy_title">物品をコピー</string>
+  <string name="booking_copy_message">新しい物品はこの物品の値を引き継ぎます。名前、バーコード、画像は除きます</string>
   <string name="booking_external_barcode_lookup">外部バーコード検索</string>
   <string name="booking_external_lookup_nothing_found">指定されたバーコードは見つかりませんでした</string>
   <string name="booking_scan_again">もう一度スキャン</string>
