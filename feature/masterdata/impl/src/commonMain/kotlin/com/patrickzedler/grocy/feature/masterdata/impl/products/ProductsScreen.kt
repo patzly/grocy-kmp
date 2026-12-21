@@ -254,6 +254,8 @@ private fun ProductsContent(
             isVisible = isSearchVisible,
             state = searchState,
             onCloseClick = onCloseSearchClick,
+            // Finds barcodes, so a code can be scanned to search for
+            scannable = true,
         )
         productItems(
             state = state,

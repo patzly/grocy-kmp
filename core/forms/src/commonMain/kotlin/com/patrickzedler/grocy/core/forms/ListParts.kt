@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -25,9 +27,13 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -60,6 +66,8 @@ import com.patrickzedler.grocy.core.resources.action_search
 import com.patrickzedler.grocy.core.resources.data_load_failed
 import com.patrickzedler.grocy.core.resources.data_offline
 import com.patrickzedler.grocy.core.resources.ic_rounded_close
+import com.patrickzedler.grocy.core.scanner.BarcodeScanner
+import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -71,12 +79,16 @@ const val DisabledAlpha = 0.6f
 /**
  * The search below the filter chips, a segmented item of its own that springs open from its top
  * edge, so it can be focused (keyboard included) right away without scrolling the list.
+ *
+ * @param scannable a list of products, whose search finds barcodes: a camera button scans the code
+ *   to search for, and the codes of a hardware scanner go there while the search is open.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun LazyListScope.searchItem(
     isVisible: Boolean,
     state: TextFieldState,
     onCloseClick: () -> Unit,
+    scannable: Boolean = false,
 ) {
     insetItem(key = "search") {
         // Group spacing around the search, which springs open below the chips
@@ -98,6 +110,7 @@ fun LazyListScope.searchItem(
                 SearchField(
                     state = state,
                     onCloseClick = onCloseClick,
+                    scannable = scannable,
                     // The keyboard closes with the start of the closing, not after it
                     isClosing = transition.targetState != EnterExitState.Visible,
                     modifier = Modifier.padding(
@@ -207,15 +220,23 @@ fun LazyListScope.emptyListItem(
 private fun SearchField(
     state: TextFieldState,
     onCloseClick: () -> Unit,
+    scannable: Boolean,
     isClosing: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
+    val scan = remember(state) { SearchScan(state) }
     LaunchedEffect(isClosing) {
-        if (isClosing) focusManager.clearFocus() else focusRequester.requestFocus()
+        if (isClosing) {
+            focusManager.clearFocus()
+            scan.close()
+        } else {
+            focusRequester.requestFocus()
+        }
     }
+    ExternalScanEffect(enabled = scannable && !isClosing) { scan.onScanned(it) }
 
     SegmentedContainer(index = 0, count = 1, modifier = modifier) {
         RoundedTextField(
@@ -231,17 +252,22 @@ private fun SearchField(
                 },
             label = { Text(stringResource(Res.string.action_search)) },
             trailingIcon = {
-                IconButton(
-                    onClick = {
-                        haptic.confirm()
-                        onCloseClick()
-                    },
-                    modifier = Modifier.clickCursor(),
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_rounded_close),
-                        contentDescription = stringResource(Res.string.action_clear),
-                    )
+                Row {
+                    if (scannable) {
+                        ScannerToggleButton(isScannerOpen = scan.isOpen, onClick = scan::toggle)
+                    }
+                    IconButton(
+                        onClick = {
+                            haptic.confirm()
+                            onCloseClick()
+                        },
+                        modifier = Modifier.clickCursor(),
+                    ) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_rounded_close),
+                            contentDescription = stringResource(Res.string.action_clear),
+                        )
+                    }
                 }
             },
             keyboardOptions = KeyboardOptions(
@@ -251,6 +277,38 @@ private fun SearchField(
             // The list filters while typing, the action only makes room to see it
             onKeyboardAction = { focusManager.clearFocus() },
         )
+        if (scannable && scan.isOpen) {
+            ScannerBackHandler(onClose = scan::toggle)
+            Spacer(Modifier.height(16.dp))
+            BarcodeScanner(
+                onBarcodeScanned = { scan.onScanned(it.value) },
+                shape = MaterialTheme.shapes.small,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            )
+        }
+    }
+}
+
+/**
+ * The camera of a [searchItem] of products: a scanned code becomes the search, which finds its
+ * product, and the camera closes so the list shows it.
+ */
+@Stable
+internal class SearchScan(private val state: TextFieldState) {
+    var isOpen by mutableStateOf(false)
+        private set
+
+    fun toggle() {
+        isOpen = !isOpen
+    }
+
+    fun close() {
+        isOpen = false
+    }
+
+    fun onScanned(code: String) {
+        state.setTextAndPlaceCursorAtEnd(code.trim())
+        isOpen = false
     }
 }
 

@@ -221,6 +221,8 @@ internal fun StockOverviewScreen(
             isVisible = viewModel.isSearchVisible,
             state = viewModel.searchState,
             onCloseClick = viewModel::hideSearch,
+            // Finds barcodes, so a code can be scanned to search for
+            scannable = true,
         )
         stockItems(
             state = current,

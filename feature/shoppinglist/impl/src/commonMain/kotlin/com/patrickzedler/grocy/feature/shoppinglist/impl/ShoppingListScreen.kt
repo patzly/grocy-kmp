@@ -237,6 +237,8 @@ internal fun ShoppingListScreen(
             isVisible = viewModel.isSearchVisible,
             state = viewModel.searchState,
             onCloseClick = viewModel::hideSearch,
+            // Finds barcodes, so a code can be scanned to search for
+            scannable = true,
         )
         rows(
             state = current,

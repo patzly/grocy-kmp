@@ -49,6 +49,10 @@ number of objects once known.
   chip's hover elevation as a dark frame.
 - "Ungrouped" for products without a product group is offered like on Grocy's spendings report.
 - The search is an item of its own below the chips; back closes it first.
+- Searches that find barcodes (stock overview, shopping list, products) have a camera button
+  (`searchItem(scannable)`, issue 23): a scanned code becomes the search and the camera closes,
+  so the list shows the product without a booking. A hardware scanner's codes go there while the
+  search is open; back closes the camera first.
 - Pull to refresh on the start screen, master data and products, with "Reload" in the menu for
   keyboards and screen readers. With a mouse, pulling is off (a wheel only showed the indicator)
   and "Reload" is a button of the bar.
