@@ -50,6 +50,7 @@
   <string name="action_reload">再読み込み</string>
   <string name="action_copy_to_clipboard">クリップボードにコピー</string>
   <string name="action_copy">コピー</string>
+  <string name="action_needs_grocy">Grocy %1$s 以降が必要です。Grocy を更新してください</string>
   <string name="action_open_in_new_window">新しいウィンドウで開く</string>
   <string name="drop_picture_here">ドロップして画像を設定</string>
   <string name="drop_manual_here">ここにPDFをドロップ</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">全般</string>
   <string name="settings_select_hint">カテゴリを選択すると、ここに設定が表示されます</string>
-  <string name="start_scan_consume">スキャンして消費</string>
-  <string name="start_scan_button">「スキャンして消費」ボタン</string>
+  <string name="start_scan_consume">消費</string>
+  <string name="start_scan_button">「消費」ボタン</string>
   <string name="start_scan_button_description">スタート画面の下部に表示</string>
   <string name="start_select_hint">セクションを選択すると、ここに表示されます</string>
   <plurals name="start_stock_in_stock">
