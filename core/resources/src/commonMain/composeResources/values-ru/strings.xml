@@ -1175,6 +1175,9 @@
   <string name="booking_add_as_new_product">Добавить как новый продукт</string>
   <string name="booking_add_as_barcode">Добавить как штрихкод к существующему продукту</string>
   <string name="booking_add_as_new_product_with_barcode">Добавить как новый продукт со штрихкодом</string>
+  <string name="booking_add_as_copy_with_barcode">Добавить как копию продукта со штрихкодом</string>
+  <string name="booking_copy_title">Копировать продукт</string>
+  <string name="booking_copy_message">Новый продукт получит значения этого продукта, без названия, штрихкодов и изображения</string>
   <string name="booking_external_barcode_lookup">Внешний поиск штрихкода</string>
   <string name="booking_external_lookup_nothing_found">По этому штрихкоду ничего не найдено</string>
   <string name="booking_scan_again">Сканировать снова</string>
