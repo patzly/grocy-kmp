@@ -409,6 +409,8 @@
   <string name="settings_contrast_standard">標準</string>
   <string name="settings_contrast_medium">中</string>
   <string name="settings_contrast_high">高</string>
+  <string name="settings_tall_dialogs">縦長のダイアログ</string>
+  <string name="settings_tall_dialogs_description">ダイアログが画面のほぼ全高を使います</string>
   <!-- Common data -->
   <string name="action_add">追加</string>
   <string name="action_search">検索</string>
