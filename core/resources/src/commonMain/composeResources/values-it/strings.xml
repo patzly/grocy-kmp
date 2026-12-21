@@ -1142,6 +1142,9 @@
   <string name="booking_add_as_new_product">Aggiungi come nuovo prodotto</string>
   <string name="booking_add_as_barcode">Aggiungi come codice a barre di un prodotto esistente</string>
   <string name="booking_add_as_new_product_with_barcode">Aggiungi come nuovo prodotto con questo codice a barre</string>
+  <string name="booking_add_as_copy_with_barcode">Aggiungi come copia di un prodotto con questo codice a barre</string>
+  <string name="booking_copy_title">Copia prodotto</string>
+  <string name="booking_copy_message">Il nuovo prodotto parte dai valori di questo prodotto, senza nome, codici a barre e immagine</string>
   <string name="booking_external_barcode_lookup">Ricerca esterna del codice a barre</string>
   <string name="booking_external_lookup_nothing_found">Nessun risultato per questo codice a barre</string>
   <string name="booking_scan_again">Scansiona di nuovo</string>
