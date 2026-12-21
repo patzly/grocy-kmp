@@ -1221,6 +1221,7 @@
   <string name="booking_entry_required">Vyberte záznam zásoby</string>
   <string name="booking_add_barcode_hint">%1$s sa pri uložení pridá k čiarovým kódom vybraného výrobku</string>
   <string name="shopping_list_add_all_to_stock">Pridať všetky položky zoznamu do zásob</string>
+  <string name="shopping_list_add_done_to_stock">Pridať dokončené položky do zásob</string>
   <string name="shopping_list_adding_item">Pridáva sa položka %1$s z %2$s do zásob</string>
   <string name="shopping_list_add_item">Pridať položku</string>
   <string name="shopping_list_group_done">Hotovo</string>
