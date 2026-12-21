@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Válassz egy készletbejegyzést</string>
   <string name="booking_add_barcode_hint">%1$s hozzá lesz adva a vonalkódok listájához a kiválasztott termék esetén beküldéskor</string>
   <string name="shopping_list_add_all_to_stock">Összes tétel készletre vétele</string>
+  <string name="shopping_list_add_done_to_stock">Elkészült elemek készletre vétele</string>
   <string name="shopping_list_adding_item">%1$s készletre véve a(z) %2$s bevásárlólistán lévőből</string>
   <string name="shopping_list_add_item">Hozzáadás</string>
   <string name="shopping_list_group_done">Kész</string>
