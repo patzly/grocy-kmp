@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.LocalPointerKind
+import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
@@ -39,17 +40,23 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_cancel
+import com.patrickzedler.grocy.core.resources.action_copy
 import com.patrickzedler.grocy.core.resources.booking_add_as_barcode
+import com.patrickzedler.grocy.core.resources.booking_add_as_copy_with_barcode
 import com.patrickzedler.grocy.core.resources.booking_add_as_new_product
 import com.patrickzedler.grocy.core.resources.booking_add_as_new_product_with_barcode
+import com.patrickzedler.grocy.core.resources.booking_copy_message
+import com.patrickzedler.grocy.core.resources.booking_copy_title
 import com.patrickzedler.grocy.core.resources.booking_external_barcode_lookup
 import com.patrickzedler.grocy.core.resources.booking_scan_again
 import com.patrickzedler.grocy.core.resources.booking_unknown_code_message
 import com.patrickzedler.grocy.core.resources.booking_unknown_code_title
+import com.patrickzedler.grocy.core.resources.data_product
 import com.patrickzedler.grocy.core.resources.ic_rounded_add
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_box
+import com.patrickzedler.grocy.core.resources.ic_rounded_content_copy
 import com.patrickzedler.grocy.core.resources.ic_rounded_search
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -79,6 +86,16 @@ fun UnknownProductDialog(
     onLookUp: (() -> Unit)? = null,
 ) {
     val input = flow.input ?: return
+    // "Add as copy of a product" asks which product next, in the same dialog
+    var choosesCopy by remember(input) { mutableStateOf(false) }
+    if (choosesCopy) {
+        CopiedProductDialog(
+            products = products,
+            onCopy = { onOpenProduct(flow.newProductCopying(it)) },
+            onDismissRequest = onDismissRequest,
+        )
+        return
+    }
     val answers = buildList {
         if (flow.canCreate) {
             add(
@@ -99,6 +116,14 @@ fun UnknownProductDialog(
                     onOpenProduct(flow.newProductWithBarcode())
                 },
             )
+            // Not Grocy's: its copy, the barcode and the form in one go
+            if (products.isNotEmpty()) {
+                add(
+                    UnknownProductAnswer('O', Res.drawable.ic_rounded_content_copy) {
+                        choosesCopy = true
+                    },
+                )
+            }
         }
         if (flow.canCreate && lookupPlugin != null && onLookUp != null) {
             add(UnknownProductAnswer('E', Res.drawable.ic_rounded_search, onLookUp))
@@ -201,6 +226,77 @@ private fun answerText(letter: Char) = when (letter) {
     'P' -> Res.string.booking_add_as_new_product
     'B' -> Res.string.booking_add_as_barcode
     'A' -> Res.string.booking_add_as_new_product_with_barcode
+    'O' -> Res.string.booking_add_as_copy_with_barcode
     'E' -> Res.string.booking_external_barcode_lookup
     else -> Res.string.booking_scan_again
+}
+
+/** Which product a new one copies: its values fill the product form, the code is its barcode. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CopiedProductDialog(
+    products: List<Product>,
+    onCopy: (productId: Int) -> Unit,
+    onDismissRequest: () -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    var productId by remember { mutableStateOf<Int?>(null) }
+    var isUnmatched by remember { mutableStateOf(false) }
+    val options = remember(products) {
+        products.sortedBy { it.name.lowercase() }.map { DropdownOption(it.id, it.name) }
+    }
+    fun copy() {
+        productId?.takeIf { !isUnmatched }?.let(onCopy)
+    }
+
+    ScrollableAlertDialog(onDismissRequest = onDismissRequest) {
+        ScrollableAlertDialogContent(
+            title = { Text(stringResource(Res.string.booking_copy_title)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        haptic.confirm()
+                        copy()
+                    },
+                    enabled = productId != null && !isUnmatched,
+                    modifier = Modifier.clickCursor(),
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Text(stringResource(Res.string.action_copy))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        haptic.confirm()
+                        onDismissRequest()
+                    },
+                    modifier = Modifier.clickCursor(),
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Text(stringResource(Res.string.action_cancel))
+                }
+            },
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(
+                    text = stringResource(Res.string.booking_copy_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                DropdownItem(
+                    label = stringResource(Res.string.data_product),
+                    options = options,
+                    selectedId = productId,
+                    onSelectedIdChange = { productId = it },
+                    onUnmatchedChange = { isUnmatched = it },
+                    index = 0,
+                    count = 1,
+                    autoFocus = true,
+                    searchable = true,
+                    onKeyboardNext = ::copy,
+                )
+            }
+        }
+    }
 }

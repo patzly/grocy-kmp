@@ -163,6 +163,7 @@ fun EntryProviderScope<NavKey>.masterDataEntries(
                     repository = repository,
                     barcode = route.barcode,
                     presetName = route.name,
+                    copyOf = route.copyOf,
                     appliesPresets = route.appliesPresets,
                     returnsWhenSaved = route.returnsWhenSaved,
                     productFacts = dependencies.productFactsRepository,

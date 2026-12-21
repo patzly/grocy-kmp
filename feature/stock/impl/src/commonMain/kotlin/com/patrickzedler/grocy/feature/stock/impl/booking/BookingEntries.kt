@@ -189,6 +189,7 @@ private fun BookingEntry(
                     productId = request.productId,
                     barcode = request.barcode,
                     name = request.name,
+                    copyOf = request.copyOf,
                     returnsWhenSaved = true,
                     // Only the server's barcode lookup names a product
                     appliesPresets = request.productId != null,

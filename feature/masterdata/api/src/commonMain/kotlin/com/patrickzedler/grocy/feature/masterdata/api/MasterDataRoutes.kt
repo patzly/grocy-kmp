@@ -36,6 +36,8 @@ data class ProductRoute(
     val returnsWhenSaved: Boolean = false,
     /** The product comes from the server's barcode lookup, the user's presets go over it. */
     val appliesPresets: Boolean = false,
+    /** A new product starts with the values of this one, without name, barcodes and picture. */
+    val copyOf: Int? = null,
 ) : DetailRoute
 
 @Serializable

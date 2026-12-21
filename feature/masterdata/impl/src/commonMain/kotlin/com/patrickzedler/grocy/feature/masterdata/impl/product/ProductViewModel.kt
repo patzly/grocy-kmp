@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.data.productfacts.ProductFactsResult
 import com.patrickzedler.grocy.core.data.productfacts.isLookupBarcode
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.UserfieldError
+import com.patrickzedler.grocy.core.forms.UserfieldFileTypes
 import com.patrickzedler.grocy.core.forms.UserfieldInput
 import com.patrickzedler.grocy.core.forms.defaultUserfieldValue
 import com.patrickzedler.grocy.core.forms.ignoringServerErrors
@@ -106,6 +107,11 @@ internal class ProductViewModel(
     barcode: String? = null,
     /** The text a new product is named after, Grocy's "Add as new product". */
     private val presetName: String? = null,
+    /**
+     * A product the new one starts with, Grocy's copy without the server: unsaved until saved,
+     * without its name, barcodes, picture and files.
+     */
+    private val copyOf: Int? = null,
     /** The server's barcode lookup just created the product, the user's presets go over it. */
     private val appliesPresets: Boolean = false,
     /** Goes back once the product is created, like Grocy's `returnto`. */
@@ -147,6 +153,9 @@ internal class ProductViewModel(
     var pictureChange by mutableStateOf<PictureChange>(PictureChange.Keep)
 
     private var original: Product? = null
+
+    // The copied product: what the form does not show (and its description's HTML) comes from it
+    private var template: Product? = null
     private var originalDescriptionText = ""
 
     // What the form showed when it was loaded or last saved, to tell unsaved changes
@@ -222,21 +231,37 @@ internal class ProductViewModel(
         val features = ProductFormFeatures.of(config)
         val decimals = settings.stockDecimalPlacesAmounts
         val stored = product?.toFormValues(decimals, decimalSeparator)
+        val copied = copyOf.takeIf { isNew }
+            ?.let { repository.product(it).first() }
+            ?.copy(id = productId, name = "", pictureFileName = null)
+        val new = newProductValues(settings.productPresets, features)
         val values = stored
-            ?: newProductValues(settings.productPresets, features)
-                .let { new -> presetName?.let { new.copy(name = it) } ?: new }
+            ?: (copied?.toFormValues(decimals, decimalSeparator) ?: new)
+                .let { values -> presetName?.let { values.copy(name = it) } ?: values }
         original = product
+        template = copied
         originalDescriptionText = values.description
         val userfields = repository.userfields(MasterDataRepository.PRODUCTS).first().map { field ->
-            val value = if (product != null) {
-                product.userfields[field.name]
-            } else {
-                defaultUserfieldValue(field)
+            val default = defaultUserfieldValue(field)
+            val value = when {
+                product != null -> product.userfields[field.name]
+                // A copy gets no files: they belong to the copied product on the server
+                copied != null && field.type !in UserfieldFileTypes -> copied.userfields[field.name]
+                else -> default
             }
-            UserfieldInput(field, value, filesEditable = true)
+            // The server has none of a copy's values yet, so they are sent like typed ones
+            UserfieldInput(
+                userfield = field,
+                initial = value,
+                filesEditable = true,
+                stored = if (copied != null) default else value,
+            )
         }
-        savedValues = values
-        savedUserfields = userfields.associate { it.userfield.name to it.value }
+        // A copy is unsaved, like a new product typed in
+        savedValues = if (copied != null) new else values
+        savedUserfields = userfields.associate {
+            it.userfield.name to if (copied != null) defaultUserfieldValue(it.userfield) else it.value
+        }
         loadState = ProductLoadState.Ready(
             // Not saved yet, so they count as changes
             form = ProductFormState(
@@ -350,7 +375,12 @@ internal class ProductViewModel(
             return false
         }
 
-        val product = values.toProduct(productId, original, originalDescriptionText, state.features)
+        val product = values.toProduct(
+            id = productId,
+            original = original ?: template,
+            originalDescriptionText = originalDescriptionText,
+            features = state.features,
+        )
         val changedUserfields = state.userfields.filter { it.isChanged }
             .associate { it.userfield.name to it.value }
         isSaving = true
@@ -364,6 +394,7 @@ internal class ProductViewModel(
                 if (wasNew && saved != null) {
                     productId = id
                     original = saved
+                    template = null
                     originalDescriptionText = values.description
                     pictureChange = PictureChange.Keep
                     savedValues = values

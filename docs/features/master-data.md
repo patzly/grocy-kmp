@@ -113,13 +113,14 @@ Grocy's product picker asks what to do with text or a code that names no product
 field, unless a suggestion contains the text, so a new name never silently becomes a similar
 product.
 
-P is "Add as new product", B "Add as barcode", A both ("... and prefill barcode").
+P is "Add as new product", B "Add as barcode", A both ("... and prefill barcode"). O, "Add as
+copy of a product and prefill barcode", is the app's own: wherever Grocy offers A.
 
 | Form | Answers |
 | --- | --- |
-| Purchase, inventory, shopping list item | P, B, A, external lookup (E), scan again (C) |
+| Purchase, inventory, shopping list item | P, B, A, O, external lookup (E), scan again (C) |
 | Consume, transfer | B, scan again |
-| Recipe ingredient | P, B, A, scan again |
+| Recipe ingredient | P, B, A, O, scan again |
 | Meal plan product | B, scan again (Grocy's B does nothing there; the app saves it) |
 | Product form's parent | none |
 
@@ -127,6 +128,12 @@ P is "Add as new product", B "Add as barcode", A both ("... and prefill barcode"
   is not in stock" shows below the field.
 - "Add as new product" opens the product form and returns with the new product chosen, like
   Grocy's `returnto`. "Add as barcode" saves the code with the next chosen product.
+- "Add as copy of a product" asks for the product in the same dialog, then opens the product form
+  with its values (`copyOf`), an empty name and the code as barcode, so a new variant of a known
+  product needs only its name and picture (issue 23, grocy-android did this). Grocy's web only
+  copies saved products; the server's copy would create the product before it has a name, so the
+  form copies on its own, on every Grocy version: unsaved until saved, without barcodes, picture
+  and files, hidden fields included.
 - "External barcode lookup" is the server's plugin; its product form opens with the user's presets
   for new products over it, like Grocy 4.8. The app's own lookup: `product-facts.md`.
 - Grocy's letters answer on a hardware keyboard and are shown then.

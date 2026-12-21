@@ -16,6 +16,8 @@ data class ProductFormRequest(
     val productId: Int? = null,
     val name: String? = null,
     val barcode: String? = null,
+    /** A product whose values the new one starts with. */
+    val copyOf: Int? = null,
 )
 
 /** The answer of [UnknownProductFlow.lookUpExternally]. */
@@ -122,6 +124,13 @@ class UnknownProductFlow(val canCreate: Boolean = true) {
         input = null
         return ProductFormRequest(barcode = code)
     }
+
+    /**
+     * "Add as copy of a product and prefill barcode": a new product with the values of
+     * [productId] and the code as barcode, chosen once that barcode exists.
+     */
+    fun newProductCopying(productId: Int): ProductFormRequest =
+        newProductWithBarcode().copy(copyOf = productId)
 
     /** The scanner's turn again, the camera button of Grocy's dialog. */
     fun scanAgain() {

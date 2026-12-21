@@ -206,7 +206,7 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
             val initial = when {
                 values == null -> default
                 // A copy gets no files: they belong to the copied object on the server
-                copied != null && field.type in FILE_TYPES -> default
+                copied != null && field.type in UserfieldFileTypes -> default
                 else -> values[field.name]
             }
             UserfieldInput(
@@ -281,4 +281,5 @@ abstract class ObjectFormViewModel<V : Any, F : ObjectFormState<V>>(
     }
 }
 
-private val FILE_TYPES = setOf(UserfieldType.FILE, UserfieldType.IMAGE)
+/** Userfields whose files a copy does not take: they belong to the copied object. */
+val UserfieldFileTypes = setOf(UserfieldType.FILE, UserfieldType.IMAGE)
