@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Normál</string>
   <string name="settings_contrast_medium">Közepes</string>
   <string name="settings_contrast_high">Magas</string>
+  <string name="settings_tall_dialogs">Magas párbeszédablakok</string>
+  <string name="settings_tall_dialogs_description">A párbeszédablakok szinte a teljes képernyőmagasságot kihasználják</string>
   <!-- Common data -->
   <string name="action_add">Hozzáadás</string>
   <string name="action_search">Keresés</string>
