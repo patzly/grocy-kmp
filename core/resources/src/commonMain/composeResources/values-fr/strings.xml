@@ -428,6 +428,8 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="settings_contrast_standard">Standard</string>
   <string name="settings_contrast_medium">Moyen</string>
   <string name="settings_contrast_high">Élevé</string>
+  <string name="settings_tall_dialogs">Dialogues hauts</string>
+  <string name="settings_tall_dialogs_description">Les dialogues occupent presque toute la hauteur de l’écran</string>
   <!-- Common data -->
   <string name="action_add">Ajouter</string>
   <string name="action_search">Rechercher</string>
