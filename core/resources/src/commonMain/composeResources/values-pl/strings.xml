@@ -1221,6 +1221,7 @@
   <string name="booking_entry_required">Wybierz pozycję zapasu</string>
   <string name="booking_add_barcode_hint">%1$s zostanie przy zapisie dodany do kodów kreskowych wybranego produktu</string>
   <string name="shopping_list_add_all_to_stock">Dodaj wszystkie pozycje z listy do zapasów</string>
+  <string name="shopping_list_add_done_to_stock">Dodaj odhaczone pozycje do zapasów</string>
   <string name="shopping_list_adding_item">Dodawanie pozycji %1$s z %2$s do zapasów</string>
   <string name="shopping_list_add_item">Dodaj pozycję</string>
   <string name="shopping_list_group_done">Zrobione</string>
