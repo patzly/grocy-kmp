@@ -221,8 +221,6 @@
   <!-- Settings -->
   <string name="settings_general">Általános</string>
   <string name="settings_select_hint">Válassz egy kategóriát, hogy itt lásd a beállításait</string>
-  <string name="start_scan_consume">Beolvasás felhasználáshoz</string>
-  <string name="start_scan_button">„Beolvasás felhasználáshoz” gomb</string>
   <string name="start_scan_button_description">A kezdőképernyő alján</string>
   <string name="start_select_hint">Válassz egy részt, hogy itt lásd</string>
   <plurals name="start_stock_in_stock">
