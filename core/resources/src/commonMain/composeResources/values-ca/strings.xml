@@ -1109,6 +1109,9 @@
   <string name="booking_add_as_new_product">Afegeix com a producte nou</string>
   <string name="booking_add_as_barcode">Afegeix el codi de barres a un producte existent</string>
   <string name="booking_add_as_new_product_with_barcode">Afegeix un producte nou amb aquest codi de barres</string>
+  <string name="booking_add_as_copy_with_barcode">Afegeix com a còpia d’un producte amb aquest codi de barres</string>
+  <string name="booking_copy_title">Copia el producte</string>
+  <string name="booking_copy_message">El producte nou comença amb els valors d’aquest producte, sense el nom, els codis de barres ni la imatge</string>
   <string name="booking_external_barcode_lookup">Cerca externa de codis de barres</string>
   <string name="booking_external_lookup_nothing_found">No s’ha trobat res per a aquest codi de barres</string>
   <string name="booking_scan_again">Torna a escanejar</string>
