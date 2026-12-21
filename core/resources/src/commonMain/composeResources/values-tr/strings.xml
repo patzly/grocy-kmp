@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Standart</string>
   <string name="settings_contrast_medium">Orta</string>
   <string name="settings_contrast_high">Yüksek</string>
+  <string name="settings_tall_dialogs">Uzun iletişim kutuları</string>
+  <string name="settings_tall_dialogs_description">İletişim kutuları ekran yüksekliğinin neredeyse tamamını kullanır</string>
   <!-- Common data -->
   <string name="action_add">Ekle</string>
   <string name="action_search">Ara</string>
