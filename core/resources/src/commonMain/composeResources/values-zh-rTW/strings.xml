@@ -409,6 +409,8 @@
   <string name="settings_contrast_standard">標準</string>
   <string name="settings_contrast_medium">中</string>
   <string name="settings_contrast_high">高</string>
+  <string name="settings_tall_dialogs">高對話框</string>
+  <string name="settings_tall_dialogs_description">對話框幾乎佔滿螢幕高度</string>
   <!-- Common data -->
   <string name="action_add">新增</string>
   <string name="action_search">搜尋</string>
