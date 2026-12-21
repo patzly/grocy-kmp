@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Velg en beholdningsoppføring</string>
   <string name="booking_add_barcode_hint">%1$s legges til strekkodene for det valgte produktet når du lagrer</string>
   <string name="shopping_list_add_all_to_stock">Legg alle varer i listen inn i beholdningen</string>
+  <string name="shopping_list_add_done_to_stock">Legg ferdige varer inn i beholdningen</string>
   <string name="shopping_list_adding_item">Legger inn vare %1$s av %2$s</string>
   <string name="shopping_list_add_item">Legg til vare</string>
   <string name="shopping_list_group_done">Ferdig</string>
