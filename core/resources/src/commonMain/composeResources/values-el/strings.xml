@@ -418,6 +418,8 @@
   <string name="settings_contrast_standard">Τυπική</string>
   <string name="settings_contrast_medium">Μέτρια</string>
   <string name="settings_contrast_high">Υψηλή</string>
+  <string name="settings_tall_dialogs">Ψηλά παράθυρα διαλόγου</string>
+  <string name="settings_tall_dialogs_description">Τα παράθυρα διαλόγου καλύπτουν σχεδόν όλο το ύψος της οθόνης</string>
   <!-- Common data -->
   <string name="action_add">Προσθήκη</string>
   <string name="action_search">Αναζήτηση</string>
