@@ -1155,6 +1155,7 @@
   <string name="booking_entry_required">Välj en lagerpost</string>
   <string name="booking_add_barcode_hint">%1$s läggs till i listan över streckkoder för den valda produkten när du sparar</string>
   <string name="shopping_list_add_all_to_stock">Lägg till alla listposter i lagret</string>
+  <string name="shopping_list_add_done_to_stock">Lägg till klara poster i lagret</string>
   <string name="shopping_list_adding_item">Lägger till %1$s av %2$s i lagret</string>
   <string name="shopping_list_add_item">Lägg till vara</string>
   <string name="shopping_list_group_done">Klart</string>
