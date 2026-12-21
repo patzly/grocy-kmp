@@ -50,6 +50,7 @@
   <string name="action_reload">טעינה מחדש</string>
   <string name="action_copy_to_clipboard">העתקה ללוח</string>
   <string name="action_copy">העתקה</string>
+  <string name="action_needs_grocy">נדרש Grocy %1$s ומעלה, יש לעדכן את Grocy</string>
   <string name="action_open_in_new_window">פתיחה בחלון חדש</string>
   <string name="drop_picture_here">שחררו כדי להגדיר את התמונה</string>
   <string name="drop_manual_here">שחררו את קובץ ה־PDF כאן</string>
@@ -221,8 +222,8 @@
   <!-- Settings -->
   <string name="settings_general">כללי</string>
   <string name="settings_select_hint">יש לבחור קטגוריה כדי להציג כאן את ההגדרות שלה</string>
-  <string name="start_scan_consume">סריקה לצריכה</string>
-  <string name="start_scan_button">כפתור „סריקה לצריכה”</string>
+  <string name="start_scan_consume">צריכה</string>
+  <string name="start_scan_button">כפתור „צריכה”</string>
   <string name="start_scan_button_description">בתחתית מסך הבית</string>
   <string name="start_select_hint">יש לבחור אזור כדי להציג אותו כאן</string>
   <plurals name="start_stock_in_stock">
