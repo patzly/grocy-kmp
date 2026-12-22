@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_shopping_list">Listă de cumpărături</string>
+  <string name="widget_shopping_list_description">Ce a mai rămas pe lista de cumpărături</string>
+  <string name="widget_chores_and_tasks">Activități și sarcini</string>
+  <string name="widget_chores_and_tasks_description">Activitățile și sarcinile depășite și cele scadente azi</string>
+  <string name="widget_chores">Activități</string>
+  <string name="widget_chores_description">Activitățile scadente</string>
+  <string name="widget_tasks">Sarcini</string>
+  <string name="widget_tasks_description">Sarcinile scadente</string>
+  <string name="widget_batteries">Baterii</string>
+  <string name="widget_batteries_description">Bateriile scadente</string>
+  <string name="widget_stock">Stoc</string>
+  <string name="widget_stock_description">Produse expirate, depășite și scadente în curând</string>
+  <string name="widget_meal_plan">Plan de masă</string>
+  <string name="widget_meal_plan_description">Planul de masă de azi</string>
+</resources>
