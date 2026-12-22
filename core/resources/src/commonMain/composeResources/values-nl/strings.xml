@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Product kopiëren</string>
   <string name="booking_copy_message">Het nieuwe product begint met de waarden van dit product, zonder naam, barcodes en afbeelding</string>
   <string name="booking_external_barcode_lookup">Barcode extern opzoeken</string>
+  <string name="booking_external_lookup_failed">Het extern opzoeken van de barcode door je Grocy-server is mislukt.</string>
   <string name="booking_external_lookup_nothing_found">Niets gevonden voor deze barcode</string>
   <string name="booking_scan_again">Opnieuw scannen</string>
   <string name="product_picker_workflow_hint">Typ de naam of barcode van een nieuw product en druk op Enter of verlaat het veld om een workflow te starten</string>
