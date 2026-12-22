@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Αντιγραφή προϊόντος</string>
   <string name="booking_copy_message">Το νέο προϊόν ξεκινά με τις τιμές αυτού του προϊόντος, χωρίς όνομα, barcodes και εικόνα</string>
   <string name="booking_external_barcode_lookup">Εξωτερική αναζήτηση barcode</string>
+  <string name="booking_external_lookup_failed">Η εξωτερική αναζήτηση barcode του διακομιστή Grocy σας απέτυχε.</string>
   <string name="booking_external_lookup_nothing_found">Δεν βρέθηκε τίποτα για τον συγκεκριμένο barcode</string>
   <string name="booking_scan_again">Νέα σάρωση</string>
   <string name="product_picker_workflow_hint">Πληκτρολογήστε όνομα νέου προϊόντος ή barcode και πατήστε Enter ή βγείτε από το πεδίο για να ξεκινήσει μια ροή εργασίας</string>
