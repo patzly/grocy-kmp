@@ -1179,6 +1179,7 @@
   <string name="booking_copy_title">Skopírovať výrobok</string>
   <string name="booking_copy_message">Nový výrobok prevezme hodnoty tohto výrobku, bez názvu, čiarových kódov a obrázka</string>
   <string name="booking_external_barcode_lookup">Externé vyhľadávanie čiarového kódu</string>
+  <string name="booking_external_lookup_failed">Externé vyhľadávanie čiarového kódu na vašom serveri Grocy zlyhalo.</string>
   <string name="booking_external_lookup_nothing_found">Pre zadaný čiarový kód sa nič nenašlo</string>
   <string name="booking_scan_again">Skenovať znova</string>
   <string name="product_picker_workflow_hint">Zadajte názov nového výrobku alebo čiarový kód a stlačte Enter alebo opustite pole na spustenie postupu</string>
