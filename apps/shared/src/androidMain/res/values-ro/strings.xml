@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The widgets in the launcher's picker -->
+  <string name="widget_tasks_label">Lista de sarcini</string>
+  <string name="widget_tasks_description">Sarcinile de făcut după data scadentă, cele depășite evidențiate</string>
+  <string name="widget_error">Acest widget nu a putut fi încărcat</string>
+  <string name="widget_month_label">Calendar, vizualizare lunară</string>
+  <string name="widget_month_description">Luna cu ce este scadent în fiecare zi</string>
+  <string name="widget_schedule_label">Listă calendar</string>
+  <string name="widget_schedule_description">Ce este scadent de azi încolo</string>
+  <!-- What the widgets show in the picker -->
+  <string name="widget_sample_mow_lawn">Tunde gazonul</string>
+  <string name="widget_sample_buy_seeds">Cumpără semințe</string>
+  <string name="widget_sample_water_plants">Udă plantele</string>
+  <string name="widget_sample_descale">Detartrează espressorul</string>
+  <string name="widget_sample_milk">Lapte</string>
+  <string name="widget_sample_vacuum">Aspiră în sufragerie</string>
+  <string name="widget_sample_spaghetti">Spaghete bolognese</string>
+  <string name="widget_sample_lunch">Prânz</string>
+  <string name="widget_sample_smoke_detector">Detector de fum</string>
+  <string name="widget_sample_month">Noiembrie</string>
+  <string name="widget_preview_tasks">Sarcini</string>
+  <string name="widget_preview_calendar">Calendar</string>
+  <string name="widget_shopping_label">Listă de cumpărături</string>
+  <string name="widget_shopping_description">Ce a mai rămas de cumpărat pe o listă de cumpărături</string>
+  <string name="widget_sample_groceries">Cumpărături</string>
+  <string name="widget_sample_bread">Pâine</string>
+  <string name="widget_sample_eggs">Ouă</string>
+  <string name="widget_sample_apples">Mere</string>
+  <!-- The share sheet target that imports a shared recipe page -->
+  <string name="share_import_recipe">Importă rețetă</string>
+</resources>
