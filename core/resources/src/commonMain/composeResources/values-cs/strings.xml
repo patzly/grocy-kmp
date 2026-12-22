@@ -440,6 +440,7 @@
   <string name="settings_tall_dialogs_description">Dialogy využívají téměř celou výšku obrazovky</string>
   <!-- Common data -->
   <string name="action_add">Přidat</string>
+  <string name="action_add_typed_text">Přidat „%1$s“…</string>
   <string name="action_search">Hledat</string>
   <string name="action_clear">Vymazat</string>
   <string name="action_save">Uložit</string>
