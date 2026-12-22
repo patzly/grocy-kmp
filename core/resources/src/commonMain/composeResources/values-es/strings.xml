@@ -432,6 +432,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="settings_tall_dialogs_description">Los diálogos ocupan casi toda la altura de la pantalla</string>
   <!-- Common data -->
   <string name="action_add">Añadir</string>
+  <string name="action_add_typed_text">Añadir «%1$s»…</string>
   <string name="action_search">Buscar</string>
   <string name="action_clear">Borrar</string>
   <string name="action_save">Guardar</string>
