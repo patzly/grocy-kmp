@@ -7,7 +7,7 @@ package com.patrickzedler.grocy.core.model
  */
 val AppLanguages: List<String> = listOf(
     "en", "ca", "cs", "de", "el", "es", "et", "fr", "he", "hu", "it", "ja", "nb", "nl", "pl",
-    "pt-BR", "pt-PT", "ru", "sk", "sv", "tr", "uk", "zh-CN", "zh-TW",
+    "pt-BR", "pt-PT", "ro", "ru", "sk", "sv", "tr", "uk", "zh-CN", "zh-TW",
 )
 
 /**

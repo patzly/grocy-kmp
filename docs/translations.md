@@ -2,8 +2,8 @@
 
 ## Languages
 
-English (`values/`) plus ca, cs, de, el, es, et, fr, he, hu, it, ja, nb, nl, pl, pt-BR, pt-PT, ru,
-sk, sv, tr, uk, zh-CN and zh-TW (regions as `values-pt-rBR`).
+English (`values/`) plus ca, cs, de, el, es, et, fr, he, hu, it, ja, nb, nl, pl, pt-BR, pt-PT, ro,
+ru, sk, sv, tr, uk, zh-CN and zh-TW (regions as `values-pt-rBR`).
 
 - Hebrew is kept as `values-iw`, the code Android still reports. Browsers ask for `he`, so
   `core:resources` builds an identical `values-he` in the build, never in the repository.
@@ -32,7 +32,8 @@ sk, sv, tr, uk, zh-CN and zh-TW (regions as `values-pt-rBR`).
 - Address the user informally where apps in that language do (German "du", also Dutch, Swedish,
   Norwegian, Catalan, Spanish, Italian, Portuguese, Polish, Hungarian, Estonian, Chinese "你").
   Keep the formal form where it is the convention (French "vous", Czech, Slovak, Greek, Russian,
-  Ukrainian, Turkish). Hebrew and Japanese use impersonal phrasing.
+  Ukrainian, Turkish, Romanian like Grocy's "Adăugați"; Romanian buttons and menu items use the
+  short form like Grocy's "Salvează"). Hebrew and Japanese use impersonal phrasing.
 - Precise and compact, one term per thing in the whole file. Chores and batteries are
   "recorded", never "followed"; overdue, expired and spoiled stay three distinct words.
 - The slogan "ERP beyond your fridge" stays English. Home Assistant's "Long-lived access token"

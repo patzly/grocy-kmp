@@ -94,7 +94,7 @@ class LocalesConfigTest {
             "cs" to "few many one other", "es" to "many one other", "fr" to "many one other",
             "iw" to "one other two", "it" to "many one other", "ja" to "other",
             "pl" to "few many one other", "pt-rBR" to "many one other",
-            "pt-rPT" to "many one other", "ru" to "few many one other",
+            "pt-rPT" to "many one other", "ro" to "few one other", "ru" to "few many one other",
             "sk" to "few many one other", "uk" to "few many one other", "zh-rCN" to "other",
             "zh-rTW" to "other",
         )
