@@ -1146,6 +1146,7 @@
   <string name="booking_copy_title">העתקת מוצר</string>
   <string name="booking_copy_message">המוצר החדש מתחיל עם הערכים של מוצר זה, ללא השם, הברקודים והתמונה</string>
   <string name="booking_external_barcode_lookup">חיפוש ברקוד חיצוני</string>
+  <string name="booking_external_lookup_failed">חיפוש הברקוד החיצוני בשרת Grocy נכשל.</string>
   <string name="booking_external_lookup_nothing_found">לא נמצא דבר עבור הברקוד שצוין</string>
   <string name="booking_scan_again">סריקה חוזרת</string>
   <string name="product_picker_workflow_hint">יש להקליד שם מוצר חדש או ברקוד וללחוץ על Enter או לצאת מהשדה כדי להתחיל תהליך</string>
