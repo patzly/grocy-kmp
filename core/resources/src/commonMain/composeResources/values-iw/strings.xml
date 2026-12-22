@@ -431,6 +431,7 @@
   <string name="settings_tall_dialogs_description">חלונות דו־שיח תופסים כמעט את כל גובה המסך</string>
   <!-- Common data -->
   <string name="action_add">הוספה</string>
+  <string name="action_add_typed_text">הוספת „%1$s”…</string>
   <string name="action_search">חיפוש</string>
   <string name="action_clear">לרוקן</string>
   <string name="action_save">שמירה</string>
