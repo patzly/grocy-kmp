@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Copia el producte</string>
   <string name="booking_copy_message">El producte nou comença amb els valors d’aquest producte, sense el nom, els codis de barres ni la imatge</string>
   <string name="booking_external_barcode_lookup">Cerca externa de codis de barres</string>
+  <string name="booking_external_lookup_failed">Ha fallat la cerca externa de codis de barres del teu servidor Grocy.</string>
   <string name="booking_external_lookup_nothing_found">No s’ha trobat res per a aquest codi de barres</string>
   <string name="booking_scan_again">Torna a escanejar</string>
   <string name="product_picker_workflow_hint">Escriu el nom o el codi de barres d’un producte nou i prem Retorn o surt del camp per iniciar un flux</string>
