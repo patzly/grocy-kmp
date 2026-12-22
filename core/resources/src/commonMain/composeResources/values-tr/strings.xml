@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">İletişim kutuları ekran yüksekliğinin neredeyse tamamını kullanır</string>
   <!-- Common data -->
   <string name="action_add">Ekle</string>
+  <string name="action_add_typed_text">“%1$s” ekle…</string>
   <string name="action_search">Ara</string>
   <string name="action_clear">Temizle</string>
   <string name="action_save">Kaydet</string>
