@@ -1179,6 +1179,7 @@
   <string name="booking_copy_title">Kopírovat produkt</string>
   <string name="booking_copy_message">Nový produkt převezme hodnoty tohoto produktu, bez názvu, čárových kódů a obrázku</string>
   <string name="booking_external_barcode_lookup">Externí vyhledání čárového kódu</string>
+  <string name="booking_external_lookup_failed">Externí vyhledání čárového kódu na vašem serveru Grocy selhalo.</string>
   <string name="booking_external_lookup_nothing_found">Pro tento čárový kód nebylo nic nalezeno</string>
   <string name="booking_scan_again">Skenovat znovu</string>
   <string name="product_picker_workflow_hint">Zadejte název nového produktu nebo čárový kód a stiskněte Enter nebo opusťte pole pro spuštění postupu</string>
