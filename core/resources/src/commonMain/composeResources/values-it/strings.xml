@@ -431,6 +431,7 @@
   <string name="settings_tall_dialogs_description">Le finestre di dialogo occupano quasi tutta l’altezza dello schermo</string>
   <!-- Common data -->
   <string name="action_add">Aggiungi</string>
+  <string name="action_add_typed_text">Aggiungi «%1$s»…</string>
   <string name="action_search">Cerca</string>
   <string name="action_clear">Svuota</string>
   <string name="action_save">Salva</string>
