@@ -66,10 +66,13 @@ class GrocyTlsTest {
             arrayOf(clientCertificate.certificate)
     }
 
-    private fun request(): Int {
+    private val options = TlsOptions(keys, { settings }, {})
+
+    private fun client(): OkHttpClient =
+        OkHttpClient.Builder().also { GrocyTls(options).applyTo(it) }.build()
+
+    private fun request(client: OkHttpClient = client()): Int {
         serve()
-        val options = TlsOptions(keys, { settings }, {})
-        val client = OkHttpClient.Builder().also { GrocyTls(options).applyTo(it) }.build()
         val url = "https://${loopback.hostAddress}:${socket.localPort}/"
         return client.newCall(Request.Builder().url(url).build()).execute().use { it.code }
     }
@@ -118,6 +121,22 @@ class GrocyTlsTest {
         )
 
         request()
+
+        assertEquals(clientCertificate.certificate, assertNotNull(peer))
+    }
+
+    @Test
+    fun aChangedCertificateCountsAtTheNextConnectionInsteadOfAResumedSession() {
+        settings = CertificateSettings(
+            trusted = listOf(TrustedCertificate(loopback.hostAddress!!, leaf)),
+        )
+        val client = client()
+        request(client)
+        assertNull(peer)
+
+        settings = settings.copy(clientAlias = "phone")
+        options.notifyChanged()
+        request(client)
 
         assertEquals(clientCertificate.certificate, assertNotNull(peer))
     }

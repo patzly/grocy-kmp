@@ -82,6 +82,10 @@ reason. Settings of a newer version are hidden instead. A major version above
   first, the classical groups still offered, read by Conscrypt at every connection. The switch
   reads the ClientHello the device would send, so it is only enabled where it changes something
   (Conscrypt knows the group from Android 17 on).
+- A change of these settings replaces the `SSLContext` behind OkHttp's socket factory and
+  empties the pool: a resumed session would skip a new client certificate. Conscrypt refuses to
+  invalidate its cached sessions one by one (`UnsupportedOperationException`), so the cache goes
+  with the old context.
 
 ## Local network (Android 17)
 

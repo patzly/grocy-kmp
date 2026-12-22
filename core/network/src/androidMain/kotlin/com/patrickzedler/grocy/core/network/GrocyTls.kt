@@ -5,6 +5,7 @@ import android.security.KeyChain
 import android.security.KeyChainException
 import com.patrickzedler.grocy.core.model.network.CertificateSettings
 import com.patrickzedler.grocy.core.model.network.ServerCertificate
+import java.net.InetAddress
 import java.net.Socket
 import java.security.KeyStore
 import java.security.MessageDigest
@@ -17,6 +18,7 @@ import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLEngine
 import javax.net.ssl.SSLPeerUnverifiedException
 import javax.net.ssl.SSLSession
+import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509ExtendedKeyManager
 import javax.net.ssl.X509TrustManager
@@ -61,16 +63,24 @@ internal class UntrustedCertificateException(
 internal class GrocyTls(private val options: TlsOptions) {
 
     private val trustManager = PinningTrustManager(systemTrustManager(), ::settings)
-    private val context = SSLContext.getInstance("TLS").apply {
+
+    // Replaced at every change: its cache of sessions to resume goes with it. Conscrypt refuses
+    // to invalidate cached sessions one by one (UnsupportedOperationException).
+    @Volatile
+    private var context = newContext()
+
+    private fun newContext(): SSLContext = SSLContext.getInstance("TLS").apply {
         init(arrayOf(ClientKeyManager(options.clientKeys, ::settings)), arrayOf(trustManager), null)
     }
 
     private fun settings(): CertificateSettings = options.settings() ?: CertificateSettings()
 
     fun applyTo(builder: OkHttpClient.Builder) {
-        val pool = builder.build().connectionPool
-        builder.sslSocketFactory(context.socketFactory, trustManager)
-        builder.hostnameVerifier(PinningHostnameVerifier(builder.build().hostnameVerifier, ::settings))
+        val defaults = builder.build()
+        val pool = defaults.connectionPool
+        val sockets = CurrentContextSocketFactory { context.socketFactory }
+        builder.sslSocketFactory(sockets, trustManager)
+        builder.hostnameVerifier(PinningHostnameVerifier(defaults.hostnameVerifier, ::settings))
         builder.addInterceptor(
             Interceptor { chain ->
                 // OkHttp's own threads may wait for the settings at app start
@@ -81,12 +91,44 @@ internal class GrocyTls(private val options: TlsOptions) {
         )
         options.onChanged = {
             PostQuantum.setEnabled(settings().postQuantum)
-            pool.evictAll()
             // A resumed session would skip the new choice of certificates
-            val sessions = context.clientSessionContext
-            sessions.ids.asSequence().forEach { sessions.getSession(it)?.invalidate() }
+            context = newContext()
+            pool.evictAll()
         }
     }
+}
+
+/**
+ * Creates every socket with the factory [current] returns at that moment. OkHttp keeps one
+ * factory per client (and per pooled address), so the context behind it can change.
+ */
+internal class CurrentContextSocketFactory(
+    private val current: () -> SSLSocketFactory,
+) : SSLSocketFactory() {
+
+    override fun getDefaultCipherSuites(): Array<String> = current().defaultCipherSuites
+
+    override fun getSupportedCipherSuites(): Array<String> = current().supportedCipherSuites
+
+    override fun createSocket(): Socket = current().createSocket()
+
+    override fun createSocket(socket: Socket, host: String, port: Int, autoClose: Boolean): Socket =
+        current().createSocket(socket, host, port, autoClose)
+
+    override fun createSocket(host: String, port: Int): Socket = current().createSocket(host, port)
+
+    override fun createSocket(host: String, port: Int, localHost: InetAddress, localPort: Int) =
+        current().createSocket(host, port, localHost, localPort)
+
+    override fun createSocket(host: InetAddress, port: Int): Socket =
+        current().createSocket(host, port)
+
+    override fun createSocket(
+        address: InetAddress,
+        port: Int,
+        localAddress: InetAddress,
+        localPort: Int,
+    ): Socket = current().createSocket(address, port, localAddress, localPort)
 }
 
 private fun systemTrustManager(): X509TrustManager =
