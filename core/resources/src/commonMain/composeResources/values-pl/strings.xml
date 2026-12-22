@@ -440,6 +440,7 @@
   <string name="settings_tall_dialogs_description">Okna dialogowe zajmują prawie całą wysokość ekranu</string>
   <!-- Common data -->
   <string name="action_add">Dodaj</string>
+  <string name="action_add_typed_text">Dodaj „%1$s”…</string>
   <string name="action_search">Szukaj</string>
   <string name="action_clear">Wyczyść</string>
   <string name="action_save">Zapisz</string>
