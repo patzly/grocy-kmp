@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Ürünü kopyala</string>
   <string name="booking_copy_message">Yeni ürün, adı, barkodları ve resmi hariç bu ürünün değerleriyle başlar</string>
   <string name="booking_external_barcode_lookup">Harici barkod arama</string>
+  <string name="booking_external_lookup_failed">Grocy sunucunuzun harici barkod araması başarısız oldu.</string>
   <string name="booking_external_lookup_nothing_found">Verilen barkod için hiçbir şey bulunamadı</string>
   <string name="booking_scan_again">Yeniden tara</string>
   <string name="product_picker_workflow_hint">Bir iş akışı başlatmak için yeni bir ürün adı veya barkod yazın ve Enter\'a basın ya da alandan çıkın</string>
