@@ -1179,6 +1179,7 @@
   <string name="booking_copy_title">Kopiuj produkt</string>
   <string name="booking_copy_message">Nowy produkt przejmuje wartości tego produktu, bez nazwy, kodów kreskowych i zdjęcia</string>
   <string name="booking_external_barcode_lookup">Zewnętrzne wyszukiwanie kodu kreskowego</string>
+  <string name="booking_external_lookup_failed">Zewnętrzne wyszukiwanie kodu kreskowego na Twoim serwerze Grocy nie powiodło się.</string>
   <string name="booking_external_lookup_nothing_found">Nie znaleziono niczego dla podanego kodu kreskowego</string>
   <string name="booking_scan_again">Skanuj ponownie</string>
   <string name="product_picker_workflow_hint">Wpisz nazwę nowego produktu lub kod kreskowy i naciśnij Enter albo opuść pole, aby rozpocząć proces</string>
