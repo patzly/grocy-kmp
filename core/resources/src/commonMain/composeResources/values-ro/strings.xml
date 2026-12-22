@@ -1612,4 +1612,212 @@
   <!-- Notifications -->
   <string name="notifications_daily">Notificare zilnică</string>
   <string name="notifications_time">Oră</string>
+  <string name="notifications_names_and">%1$s și %2$s</string>
+  <plurals name="notifications_names_more">
+    <item quantity="one">%1$s și încă %2$d</item>
+    <item quantity="few">%1$s și încă %2$d</item>
+    <item quantity="other">%1$s și încă %2$d</item>
+  </plurals>
+  <string name="notifications_sentence_names">%1$s: %2$s.</string>
+  <string name="notifications_only_mine">Doar ce îmi este atribuit</string>
+  <string name="notifications_show_now">Afișează acum</string>
+  <string name="notifications_show_now_hint">Afișează ce spune notificarea chiar acum sau un exemplu când nu este nimic de comunicat</string>
+  <string name="notifications_show_failed">Notificarea nu a putut fi afișată. Verificați dacă notificările sunt permise.</string>
+  <string name="notifications_stale">Ultima stare cunoscută, serverul nu a putut fi accesat</string>
+  <string name="notifications_example">Exemplu, acum nu este nimic de comunicat</string>
+  <string-array name="notifications_example_products">
+    <item>Lapte</item>
+    <item>Iaurt</item>
+    <item>Ouă</item>
+    <item>Cremă de brânză</item>
+    <item>Carne tocată</item>
+    <item>Cafea</item>
+    <item>Unt</item>
+  </string-array>
+  <string-array name="notifications_example_chores">
+    <item>Curăță baia</item>
+    <item>Udă plantele</item>
+    <item>Aspiră</item>
+    <item>Scoate gunoiul</item>
+  </string-array>
+  <string-array name="notifications_example_tasks">
+    <item>Plătește factura la curent</item>
+    <item>Sună instalatorul</item>
+    <item>Returnează cărțile la bibliotecă</item>
+  </string-array>
+  <string-array name="notifications_example_batteries">
+    <item>Detector de fum</item>
+    <item>Telecomanda TV</item>
+    <item>Lumina bicicletei</item>
+  </string-array>
+  <string-array name="notifications_example_meals">
+    <item>Clătite</item>
+    <item>Spaghete bolognese</item>
+    <item>Supă de legume</item>
+  </string-array>
+  <string name="notifications_category_icons">Pictogramele funcțiilor</string>
+  <string name="notifications_category_icons_hint">Fiecare notificare afișează pictograma funcției sale, cum ar fi cea a sarcinilor. Altfel, pictograma Grocy.</string>
+  <string name="notifications_blocked">Notificările sunt blocate</string>
+  <string name="notifications_blocked_settings">Atingeți pentru a le permite în setările sistemului.</string>
+  <string name="notifications_blocked_browser">Permiteți-le în setările site-ului din browser.</string>
+  <string name="notifications_blocked_request">Atingeți pentru a le permite.</string>
+  <string name="notifications_exact">Notificările pot întârzia</string>
+  <string name="notifications_exact_hint">Atingeți pentru a permite alarmele și mementourile Grocy, ca să sosească exact la timp.</string>
+  <string name="notifications_battery">Optimizarea bateriei este activă</string>
+  <string name="notifications_battery_hint">Poate împiedica notificările să obțină la timp starea actuală. Atingeți pentru a o dezactiva pentru Grocy.</string>
+  <string name="notifications_browser">Notificări în browser</string>
+  <string name="notifications_browser_hint">Browserele le afișează doar cât timp Grocy este deschis, și în fundal. Dacă era închis la ora aleasă, ele sosesc data viitoare când îl deschideți.</string>
+  <plurals name="notifications_meal_plan_today">
+    <item quantity="one">%1$d intrare este planificată pentru azi.</item>
+    <item quantity="few">%1$d intrări sunt planificate pentru azi.</item>
+    <item quantity="other">%1$d de intrări sunt planificate pentru azi.</item>
+  </plurals>
+
+  <!-- Batteries -->
+  <string name="batteries_overview_title">Vizualizare baterii</string>
+  <string name="battery_tracking_title">Înregistrare baterie</string>
+  <string name="batteries_journal_title">Jurnalul bateriilor</string>
+  <string name="battery_journal">Jurnalul bateriei</string>
+  <string name="battery_overview">Prezentare baterie</string>
+  <string name="batteries_track">Înregistrează ciclul de încărcare</string>
+  <string name="batteries_last_charged">Ultima încărcare</string>
+  <string name="batteries_next_charge">Următorul ciclu de încărcare planificat</string>
+  <string name="batteries_status_overdue">Depășită</string>
+  <string name="batteries_status_due_today">Scadentă azi</string>
+  <string name="batteries_status_due_soon">Scadentă în curând</string>
+  <string name="batteries_tracked">Ciclul de încărcare al bateriei %1$s pe %2$s a fost înregistrat</string>
+  <string name="batteries_undone">Ciclul de încărcare a fost anulat</string>
+  <string name="batteries_track_failed">Ciclul de încărcare nu a putut fi înregistrat</string>
+  <string name="batteries_detail_hint">Înregistrați un ciclu de încărcare sau deschideți jurnalul pentru a-l vedea aici</string>
+  <string name="battery_field">Baterie</string>
+  <string name="battery_required">Trebuie să selectați o baterie</string>
+  <string name="battery_charge_cycles_count">Număr de cicluri de încărcare</string>
+  <string name="battery_undo">Anulează ciclul de încărcare</string>
+  <string name="battery_undo_failed">Ciclul de încărcare nu a putut fi anulat</string>
+  <string name="battery_code_unknown">Nu s-a găsit nicio baterie pentru acest cod</string>
+  <string name="grocycode_battery">Baterie</string>
+  <string name="data_not_before_now">Poate fi doar înainte de acum</string>
+  <plurals name="start_batteries_overdue">
+    <item quantity="one">%1$d baterie trebuia deja încărcată.</item>
+    <item quantity="few">%1$d baterii trebuiau deja încărcate.</item>
+    <item quantity="other">%1$d de baterii trebuiau deja încărcate.</item>
+  </plurals>
+  <plurals name="start_batteries_due_today">
+    <item quantity="one">%1$d baterie trebuie încărcată azi.</item>
+    <item quantity="few">%1$d baterii trebuie încărcate azi.</item>
+    <item quantity="other">%1$d de baterii trebuie încărcate azi.</item>
+  </plurals>
+  <plurals name="start_batteries_due_soon">
+    <item quantity="one">%1$d baterie trebuie încărcată %2$s.</item>
+    <item quantity="few">%1$d baterii trebuie încărcate %2$s.</item>
+    <item quantity="other">%1$d de baterii trebuie încărcate %2$s.</item>
+  </plurals>
+
+  <!-- Equipment -->
+  <string name="equipment_title">Echipamente</string>
+  <string name="equipment_create">Creează echipament</string>
+  <string name="equipment_edit">Editează echipamentul</string>
+  <string name="equipment_form_title">Echipament</string>
+  <string name="equipment_form_title_new">Echipament nou</string>
+  <string name="equipment_notes">Note</string>
+  <string name="equipment_manual">Manual de utilizare</string>
+  <string name="equipment_no_manual">Echipamentul selectat nu are manual de utilizare</string>
+  <string name="equipment_no_notes">Echipamentul selectat nu are note</string>
+  <string name="equipment_no_file">Niciun fișier selectat</string>
+  <string name="equipment_no_preview">Acest fișier nu poate fi afișat aici, dar îl puteți descărca.</string>
+  <string name="equipment_download">Descarcă fișierul</string>
+  <string name="equipment_open_with">Deschide cu</string>
+  <string name="equipment_open_failed">Nicio aplicație nu poate deschide acest fișier</string>
+  <string name="equipment_save_failed">Fișierul nu a putut fi salvat</string>
+  <string name="equipment_fullscreen">Extinde pe tot ecranul</string>
+  <string name="equipment_fullscreen_exit">Ieși din ecranul complet</string>
+  <string name="equipment_choose_file">Alege un fișier PDF</string>
+  <string name="equipment_manual_none">Niciun fișier selectat</string>
+  <string name="equipment_manual_will_delete">Fișierul actual va fi șters la salvare</string>
+  <string name="equipment_detail_hint">Alegeți un echipament din listă pentru a-l vedea aici</string>
+  <string name="objects_delete_equipment">Sigur doriți să ștergeți echipamentul „%1$s”\?</string>
+  <string name="pdf_page">Pagina %1$d din %2$d</string>
+  <plurals name="equipment_count">
+    <item quantity="one">%1$d echipament</item>
+    <item quantity="few">%1$d echipamente</item>
+    <item quantity="other">%1$d de echipamente</item>
+  </plurals>
+  <string name="date_typed_invalid">Introduceți o dată în formatul %1$s</string>
+  <string name="behavior_product_databases">Baze de date de produse</string>
+  <string name="behavior_product_databases_hint">Când adăugați un produs cu un cod de bare necunoscut, codul este trimis bazelor de date activate aici, iar ce știu ele completează formularul: nume, imagine, energie, descriere și altele. Datele lor sunt licențiate sub ODbL, imaginile sub CC BY-SA.</string>
+  <string name="behavior_source_food">Alimente și băuturi</string>
+  <string name="behavior_source_beauty">Cosmetice și îngrijire personală</string>
+  <string name="behavior_source_pet_food">Hrană pentru animale</string>
+  <string name="behavior_source_products">Alte produse, cum ar fi articole de uz casnic</string>
+  <string name="behavior_input">Introducere</string>
+  <string name="behavior_date_keyboard">Introdu datele cu tastatura</string>
+  <string name="behavior_date_keyboard_hint">În locul selectorului de dată</string>
+  <string name="behavior_date_order">Ordinea datelor tastate</string>
+  <string name="behavior_date_order_automatic">Ca limba (%1$s)</string>
+  <string name="behavior_barcode_amount">Folosește cantitatea la generarea codului de bare</string>
+  <string name="behavior_barcode_amount_hint">La crearea unui produs în timpul unei cumpărări, cantitatea introdusă este folosită la generarea codului de bare</string>
+  <string name="behavior_brand_in_name">Marca în numele produsului</string>
+  <string name="behavior_brand_in_name_hint">Pune marca înaintea numelui unui produs completat dintr-o bază de date, de ex. „Barilla Spaghete”</string>
+  <string name="behavior_shortcuts">Comenzi rapide ale pictogramei aplicației</string>
+  <string name="behavior_shortcuts_hint">Țineți apăsat pe pictograma aplicației pentru a deschide direct una dintre aceste pagini. Majoritatea lansatoarelor afișează doar primele patru sau cinci activate, în această ordine.</string>
+  <string name="behavior_shortcuts_selected">%1$d din %2$d selectate</string>
+  <string name="product_facts_look_up">Caută codul de bare</string>
+  <string name="product_facts_look_up_action">Caută</string>
+  <string name="product_facts_look_up_hint">Completează formularul din bazele de date de produse</string>
+  <string name="product_facts_looking_up">Se caută %1$s…</string>
+  <string name="product_facts_filled">Completat din %1$s, verificați valorile</string>
+  <string name="product_facts_not_found">Bazele de date activate nu cunosc codul de bare %1$s</string>
+  <string name="product_facts_failed">Bazele de date de produse nu au putut fi accesate</string>
+  <string name="product_facts_barcode_invalid">Introduceți cifrele unui cod de bare</string>
+  <string name="product_facts_per">Per %1$s</string>
+  <string name="product_facts_fat">Grăsimi</string>
+  <string name="product_facts_saturated_fat">Grăsimi saturate</string>
+  <string name="product_facts_carbohydrates">Carbohidrați</string>
+  <string name="product_facts_sugars">Zaharuri</string>
+  <string name="product_facts_fiber">Fibre</string>
+  <string name="product_facts_protein">Proteine</string>
+  <string name="product_facts_salt">Sare</string>
+  <string name="wear_login_waiting">Deschideți Grocy pe telefon și acest ceas se conectează singur</string>
+  <string name="wear_login_manual">Introdu serverul</string>
+  <string name="wear_login_server">Adresa serverului</string>
+  <string name="wear_login_api_key">Cheie API</string>
+  <string name="wear_login_connect">Conectează</string>
+  <string name="wear_login_failed">Nu s-a putut conecta la server</string>
+  <string name="wear_list_empty">Lista de cumpărături este goală</string>
+  <plurals name="wear_overdue">
+    <item quantity="one">%1$d depășit</item>
+    <item quantity="few">%1$d depășite</item>
+    <item quantity="other">%1$d depășite</item>
+  </plurals>
+  <plurals name="wear_due_today">
+    <item quantity="one">%1$d azi</item>
+    <item quantity="few">%1$d azi</item>
+    <item quantity="other">%1$d azi</item>
+  </plurals>
+  <plurals name="wear_due_soon">
+    <item quantity="one">%1$d în curând</item>
+    <item quantity="few">%1$d în curând</item>
+    <item quantity="other">%1$d în curând</item>
+  </plurals>
+  <plurals name="wear_expired">
+    <item quantity="one">%1$d expirat</item>
+    <item quantity="few">%1$d expirate</item>
+    <item quantity="other">%1$d expirate</item>
+  </plurals>
+  <string name="wear_nothing_due">Nimic scadent</string>
+  <plurals name="wear_meal_plan_left">
+    <item quantity="one">%1$d rămas pentru azi</item>
+    <item quantity="few">%1$d rămase pentru azi</item>
+    <item quantity="other">%1$d rămase pentru azi</item>
+  </plurals>
+  <string name="wear_meal_plan_done">Totul e gata pentru azi</string>
+  <string name="wear_due_later">Mai târziu</string>
+  <string name="wear_show_all">Afișează tot</string>
+  <string name="wear_chore_done">Gata</string>
+  <string name="wear_battery_charged">Încărcată</string>
+  <string name="wear_undone">Anulat</string>
+  <string name="wear_track_failed">Neînregistrat</string>
+  <string name="wear_undo_failed">Neanulat</string>
+  <string name="wear_no_due_date">Fără dată scadentă</string>
+  <string name="wear_show_details">Afișează detaliile</string>
   </resources>
