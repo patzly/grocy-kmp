@@ -1179,6 +1179,7 @@
   <string name="booking_copy_title">Копіювати продукт</string>
   <string name="booking_copy_message">Новий продукт отримає значення цього продукту, без назви, штрихкодів і зображення</string>
   <string name="booking_external_barcode_lookup">Зовнішній пошук штрихкоду</string>
+  <string name="booking_external_lookup_failed">Зовнішній пошук штрихкоду на вашому сервері Grocy не вдався.</string>
   <string name="booking_external_lookup_nothing_found">Для вказаного штрихкоду нічого не знайдено</string>
   <string name="booking_scan_again">Сканувати знову</string>
   <string name="product_picker_workflow_hint">Введіть назву нового продукту або штрихкод і натисніть Enter або вийдіть із поля, щоб розпочати процес</string>
