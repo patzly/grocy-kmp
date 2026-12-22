@@ -1146,6 +1146,7 @@
   <string name="booking_copy_title">Copiar produto</string>
   <string name="booking_copy_message">O novo produto começa com os valores deste produto, sem nome, códigos de barras e imagem</string>
   <string name="booking_external_barcode_lookup">Busca externa de código de barras (via plugin)</string>
+  <string name="booking_external_lookup_failed">A busca externa de código de barras do seu servidor Grocy falhou.</string>
   <string name="booking_external_lookup_nothing_found">Nada encontrado para este código de barras</string>
   <string name="booking_scan_again">Escanear novamente</string>
   <string name="product_picker_workflow_hint">Digite o nome ou código de barras de um produto novo e tecle Enter ou saia do campo para iniciar um fluxo</string>
