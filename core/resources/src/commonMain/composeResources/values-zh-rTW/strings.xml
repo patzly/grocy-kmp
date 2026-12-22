@@ -413,6 +413,7 @@
   <string name="settings_tall_dialogs_description">對話框幾乎佔滿螢幕高度</string>
   <!-- Common data -->
   <string name="action_add">新增</string>
+  <string name="action_add_typed_text">新增「%1$s」…</string>
   <string name="action_search">搜尋</string>
   <string name="action_clear">清除</string>
   <string name="action_save">儲存</string>
