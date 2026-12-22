@@ -1147,6 +1147,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="booking_copy_title">Copiar producto</string>
   <string name="booking_copy_message">El producto nuevo empieza con los valores de este producto, sin su nombre, códigos de barras ni imagen</string>
   <string name="booking_external_barcode_lookup">Búsqueda externa de código de barras</string>
+  <string name="booking_external_lookup_failed">Falló la búsqueda externa de código de barras de tu servidor Grocy.</string>
   <string name="booking_external_lookup_nothing_found">No se encontró nada para el código de barras indicado</string>
   <string name="booking_scan_again">Escanear de nuevo</string>
   <string name="product_picker_workflow_hint">Escribe un nombre de producto nuevo o un código de barras y pulsa Intro o sal del campo para continuar</string>
