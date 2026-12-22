@@ -86,6 +86,8 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - A picker is a combobox: arrow down opens and moves through the suggestions, arrow up back,
   Home and End jump, Enter takes one, Escape closes them. The focus stays in the field.
 - Escape and back close an open camera first, then leave the form. Escape closes the search.
+  Unlike the camera button, that is no choice of the keyboard: the field stays closed and the
+  form still opens with the camera next time.
 - List and detail beside each other are one focus group each: F6 or Shift+F6 moves between them.
 
 ### Shortcuts

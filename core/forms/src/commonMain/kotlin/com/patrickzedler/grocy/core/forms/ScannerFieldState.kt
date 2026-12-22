@@ -84,6 +84,15 @@ class ScannerFieldState(
         isOpen = false
     }
 
+    /**
+     * Back closes the camera on the way out of the form: no choice of the keyboard, so nothing is
+     * remembered and the keyboard stays closed, and the next back leaves the form.
+     */
+    fun onBack() {
+        isOpen = false
+        focusTarget = null
+    }
+
     /** Tapping into the field while scanning means typing instead. */
     fun onFieldFocusChange(isFocused: Boolean) {
         isFieldFocused = isFocused

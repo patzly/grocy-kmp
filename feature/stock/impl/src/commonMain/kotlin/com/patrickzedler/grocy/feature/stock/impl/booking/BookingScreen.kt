@@ -425,7 +425,7 @@ private fun productItem(
         onFocusChange = scanner::onFieldFocusChange,
         below = if (scanner.isOpen) {
             {
-                ScannerBackHandler(onClose = scanner::toggle)
+                ScannerBackHandler(onClose = scanner::onBack)
                 BarcodeScanner(
                     onBarcodeScanned = { barcode -> viewModel.onScanned(barcode.value) },
                     shape = MaterialTheme.shapes.small,

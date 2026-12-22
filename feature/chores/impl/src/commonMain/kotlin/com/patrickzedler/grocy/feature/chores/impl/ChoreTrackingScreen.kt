@@ -197,7 +197,7 @@ internal fun ChoreTrackingScreen(
                             onFocusChange = scanner::onFieldFocusChange,
                             below = if (scanner.isOpen) {
                                 {
-                                    ScannerBackHandler(onClose = scanner::toggle)
+                                    ScannerBackHandler(onClose = scanner::onBack)
                                     BarcodeScanner(
                                         onBarcodeScanned = { viewModel.onScanned(it.value) },
                                         shape = MaterialTheme.shapes.small,

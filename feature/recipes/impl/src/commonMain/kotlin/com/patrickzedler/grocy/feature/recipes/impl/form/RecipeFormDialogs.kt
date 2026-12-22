@@ -133,7 +133,7 @@ internal fun IngredientDialog(
                         textResetKey = state.unknownProduct.fieldResetKey,
                         below = if (scanner.isOpen) {
                             {
-                                ScannerBackHandler(onClose = scanner::toggle)
+                                ScannerBackHandler(onClose = scanner::onBack)
                                 BarcodeScanner(
                                     onBarcodeScanned = { state.onScanned(it.value) },
                                     shape = MaterialTheme.shapes.small,

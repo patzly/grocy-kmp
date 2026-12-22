@@ -74,6 +74,28 @@ class ScannerFieldStateTest {
     }
 
     @Test
+    fun backClosesTheScannerWithoutKeyboardAndIsNotRemembered() {
+        val state = state(rememberedOpen = true)
+
+        state.onBack()
+
+        assertFalse(state.isOpen)
+        assertNull(state.focusTarget)
+        assertTrue(remembered.isEmpty())
+    }
+
+    @Test
+    fun openedToScanBackKeepsWhatIsRemembered() {
+        val state = state(rememberedOpen = false, opensScanner = true)
+
+        state.onBack()
+
+        assertFalse(state.isOpen)
+        assertNull(state.focusTarget)
+        assertTrue(remembered.isEmpty())
+    }
+
+    @Test
     fun scanClosesTheScannerButTheNextObjectIsScannedAgain() {
         val state = state(rememberedOpen = true)
 

@@ -95,7 +95,7 @@ internal fun BarcodeDialog(
                         },
                         below = if (scanner.isOpen) {
                             {
-                                ScannerBackHandler(onClose = scanner::toggle)
+                                ScannerBackHandler(onClose = scanner::onBack)
                                 BarcodeScanner(
                                     onBarcodeScanned = { barcode ->
                                         state.barcode.setTextAndPlaceCursorAtEnd(barcode.value)
