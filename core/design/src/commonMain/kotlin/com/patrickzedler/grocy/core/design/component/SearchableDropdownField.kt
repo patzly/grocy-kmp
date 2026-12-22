@@ -43,12 +43,15 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -62,7 +65,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.PopupProperties
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_show_choices
@@ -282,7 +284,7 @@ fun SearchableDropdownField(
     val showUnmatched = showsUnmatchedError(isUnmatched, isMenuShown, submitsTextOnLeave)
     // Material's ExposedDropdownMenuBox focuses the field whenever its menu opens, which opened
     // the keyboard for a tap on the arrow, and the menu jumped up once it was there
-    var fieldWidth by remember { mutableIntStateOf(0) }
+    var fieldBounds by remember { mutableStateOf(Rect.Zero) }
     var trailingWidth by remember { mutableIntStateOf(0) }
     val ownFocusRequester = remember { FocusRequester() }
     fun toggleMenu() {
@@ -298,7 +300,7 @@ fun SearchableDropdownField(
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focusRequester ?: ownFocusRequester)
-                .onSizeChanged { fieldWidth = it.width }
+                .onGloballyPositioned { fieldBounds = it.boundsInWindow() }
                 // A combobox: the arrows move through the suggestions, the focus stays here
                 .onPreviewKeyEvent { event ->
                     if (event.key == Key.Escape && event.type == KeyEventType.KeyUp) {
@@ -438,21 +440,34 @@ fun SearchableDropdownField(
         // the padding of the old menus outside the scrolling, which cuts them off and breaks
         // the group's concentric corners. Not focusable, so the keyboard stays for typing; a tap
         // beside it (also on the field) closes it.
+        val density = LocalDensity.current
+        val visibleBounds = visibleWindowBounds()
+        // Only as high as the room the keyboard leaves, which also fits a dialog's menu
+        val menuMaxHeight = with(density) {
+            fieldMenuMaxHeight(
+                fieldTop = fieldBounds.top,
+                fieldBottom = fieldBounds.bottom,
+                visible = visibleBounds,
+                margin = MenuWindowMargin.toPx(),
+                minHeight = MenuMinHeight.toPx(),
+                maxHeight = MenuMaxHeight.toPx(),
+            ).toDp()
+        }
         DropdownMenuPopup(
             expanded = isMenuShown,
             onDismissRequest = { close() },
-            modifier = Modifier.width(with(LocalDensity.current) { fieldWidth.toDp() }),
+            modifier = Modifier.width(with(density) { fieldBounds.width.toDp() }),
             popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
                 MenuAnchorPosition.Below,
             ),
-            properties = PopupProperties(focusable = false),
+            properties = fieldMenuPopupProperties(),
         ) {
             val menuScrollState = rememberScrollState()
             DropdownMenuGroup(
                 shapes = MenuDefaults.groupShape(index = 0, count = 1),
                 // Scrolls inside the group, so the group's padding scrolls with the items
                 modifier = Modifier
-                    .heightIn(max = MenuMaxHeight)
+                    .heightIn(max = menuMaxHeight)
                     .verticalScrollbar(menuScrollState)
                     .verticalScroll(menuScrollState),
             ) {
@@ -621,6 +636,12 @@ internal const val NoMatch = Int.MIN_VALUE
 private const val MAX_SHOWN_OPTIONS = 50
 
 private val MenuMaxHeight = 320.dp
+
+// Below the field while about three suggestions fit there
+private val MenuMinHeight = 160.dp
+
+// Material's menu keeps this to the window's edges and moves above the field to keep it
+private val MenuWindowMargin = 48.dp
 
 // Material's state layer of a focused element
 private const val FOCUS_ALPHA = 0.1f

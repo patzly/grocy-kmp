@@ -18,7 +18,10 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   save, the menu only suggests (fuzzy). Typing only for Grocy's comboboxes (products, recipes,
   the chore and battery to track, pickers taking codes); Grocy's selects (users, locations, units,
   ...) are read only and open all options on a tap. It is no `ExposedDropdownMenuBox`, which
-  focuses the field whenever the menu opens.
+  focuses the field whenever the menu opens. Its menu window is not focusable, so the keyboard
+  stays; on Android it also declares it works with the keyboard, else it would lie over the
+  keys. The menu is only as high as the room the keyboard leaves (also in a dialog's window) and
+  opens above the field when about three suggestions don't fit below.
 - `TextItem`, `DropdownItem`, `DateTextItem` (dates are never plain text fields),
   `TimePickerButton`, `SegmentedSwitchItem`, `ChoiceItem`, `NumberStepperField` (Grocy's number
   pickers), `PasswordItem`, `TextFieldActions` for several buttons at a field's end.
