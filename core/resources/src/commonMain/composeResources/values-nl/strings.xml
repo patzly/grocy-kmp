@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">Dialogen gebruiken bijna de volledige schermhoogte</string>
   <!-- Common data -->
   <string name="action_add">Toevoegen</string>
+  <string name="action_add_typed_text">“%1$s” toevoegen…</string>
   <string name="action_search">Zoeken</string>
   <string name="action_clear">Wissen</string>
   <string name="action_save">Opslaan</string>
