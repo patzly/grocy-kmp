@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">Τα παράθυρα διαλόγου καλύπτουν σχεδόν όλο το ύψος της οθόνης</string>
   <!-- Common data -->
   <string name="action_add">Προσθήκη</string>
+  <string name="action_add_typed_text">Προσθήκη «%1$s»…</string>
   <string name="action_search">Αναζήτηση</string>
   <string name="action_clear">Εκκαθάριση</string>
   <string name="action_save">Αποθήκευση</string>
