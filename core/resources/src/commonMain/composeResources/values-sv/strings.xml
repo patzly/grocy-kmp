@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">Dialogrutor använder nästan hela skärmhöjden</string>
   <!-- Common data -->
   <string name="action_add">Lägg till</string>
+  <string name="action_add_typed_text">Lägg till ”%1$s”…</string>
   <string name="action_search">Sök</string>
   <string name="action_clear">Töm</string>
   <string name="action_save">Spara</string>
