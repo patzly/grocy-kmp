@@ -413,6 +413,7 @@
   <string name="settings_tall_dialogs_description">对话框几乎占满屏幕高度</string>
   <!-- Common data -->
   <string name="action_add">添加</string>
+  <string name="action_add_typed_text">添加“%1$s”…</string>
   <string name="action_search">搜索</string>
   <string name="action_clear">清除</string>
   <string name="action_save">保存</string>
