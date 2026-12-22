@@ -431,6 +431,7 @@
   <string name="settings_tall_dialogs_description">Dialogurile folosesc aproape toată înălțimea ecranului</string>
   <!-- Common data -->
   <string name="action_add">Adaugă</string>
+  <string name="action_add_typed_text">Adaugă „%1$s”…</string>
   <string name="action_search">Caută</string>
   <string name="action_clear">Șterge textul</string>
   <string name="action_save">Salvează</string>
