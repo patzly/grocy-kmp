@@ -33,14 +33,14 @@ class DropdownTextMatchTest {
 
     @Test
     fun textNamingNoOptionIsAnErrorOnceNoSuggestionIsLeft() {
-        assertTrue(showsUnmatchedError(isUnmatched = true, isMenuShown = false, asksAboutText = false))
-        assertFalse(showsUnmatchedError(isUnmatched = true, isMenuShown = true, asksAboutText = false))
-        assertFalse(showsUnmatchedError(isUnmatched = false, isMenuShown = false, asksAboutText = false))
+        assertTrue(showsUnmatchedError(isUnmatched = true, isMenuShown = false, false))
+        assertFalse(showsUnmatchedError(isUnmatched = true, isMenuShown = true, false))
+        assertFalse(showsUnmatchedError(isUnmatched = false, isMenuShown = false, false))
     }
 
     @Test
     fun aFieldThatAsksAboutItsTextShowsNoError() {
-        assertFalse(showsUnmatchedError(isUnmatched = true, isMenuShown = false, asksAboutText = true))
+        assertFalse(showsUnmatchedError(isUnmatched = true, isMenuShown = false, true))
     }
 
     @Test
@@ -71,5 +71,24 @@ class DropdownTextMatchTest {
         // Found by forgiving a typo: a new name, not this product
         assertFalse(hasLiteralSuggestion(listOf(milk), "Milh"))
         assertFalse(hasLiteralSuggestion(emptyList(), "Milk"))
+    }
+
+    @Test
+    fun textContainedInASuggestionGetsItsOwnEntryWhereTheFormAsksAboutIt() {
+        // "Zwiebeln" with "Röstzwiebeln" known: Grocy would never ask about it
+        assertTrue(offersTypedText(true, isUnmatched = true, "Zwiebeln", hasMatches = true))
+    }
+
+    @Test
+    fun theTypedTextHasNoEntryWithoutSuggestionsOrQuestion() {
+        // Without suggestions leaving the field asks already
+        assertFalse(offersTypedText(true, isUnmatched = true, "Zwiebeln", hasMatches = false))
+        assertFalse(offersTypedText(false, isUnmatched = true, "Zwiebeln", hasMatches = true))
+    }
+
+    @Test
+    fun textNamingAnOptionOrNothingHasNoEntry() {
+        assertFalse(offersTypedText(true, isUnmatched = false, text = "Milk", hasMatches = true))
+        assertFalse(offersTypedText(true, isUnmatched = true, text = "", hasMatches = true))
     }
 }

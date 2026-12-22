@@ -447,6 +447,7 @@
   <string name="settings_tall_dialogs_description">Dialogs use nearly the full screen height</string>
   <!-- Common data -->
   <string name="action_add">Add</string>
+  <string name="action_add_typed_text">Add “%1$s”…</string>
   <string name="action_search">Search</string>
   <string name="action_clear">Clear</string>
   <string name="action_save">Save</string>

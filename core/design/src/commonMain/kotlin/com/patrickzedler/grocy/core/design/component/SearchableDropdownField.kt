@@ -67,12 +67,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.model.text.FuzzySearch
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.action_add_typed_text
 import com.patrickzedler.grocy.core.resources.action_show_choices
+import com.patrickzedler.grocy.core.resources.ic_rounded_add
 import com.patrickzedler.grocy.core.resources.ic_rounded_arrow_drop_down
 import com.patrickzedler.grocy.core.resources.msg_choose_from_list
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -213,7 +216,14 @@ fun SearchableDropdownField(
         searchIndex.filter(query).take(MAX_SHOWN_OPTIONS)
     }
     val showNone = noneLabel != null && query.isBlank()
-    val suggestionCount = matches.size + if (showNone) 1 else 0
+    val typedText = query.trim()
+    val offersTypedText = offersTypedText(
+        asksAboutText = submitsTextOnLeave && onSubmitText != null,
+        isUnmatched = isUnmatched,
+        text = typedText,
+        hasMatches = matches.isNotEmpty(),
+    )
+    val suggestionCount = matches.size + (if (showNone) 1 else 0) + if (offersTypedText) 1 else 0
     // The suggestion the arrow keys moved to, -1 for none; new text or a closed menu start over
     var highlighted by remember(query, expanded) { mutableIntStateOf(-1) }
     // Esc closed the menu on its key down, its key up must not go back either
@@ -260,6 +270,14 @@ fun SearchableDropdownField(
         }
     }
 
+    // The typed text's own entry: the form asks what it means, like on leaving the field
+    fun submitTypedText() {
+        haptic.confirm()
+        close()
+        // Without a suggestion the form asks, so leaving the field must not ask again
+        if (onSubmitText?.invoke(typedText, false) == true) submittedText = typedText
+    }
+
     // A suggestion tapped while typing goes on to the next field, the keyboard stays open for it
     fun chooseFromMenu(id: Int?) {
         choose(id)
@@ -269,6 +287,8 @@ fun SearchableDropdownField(
     }
 
     val unmatchedText = stringResource(Res.string.msg_choose_from_list)
+    val typedTextLabel = stringResource(Res.string.action_add_typed_text, typedText)
+    val typedTextIndex = suggestionCount - 1
     val isMenuShown = expanded && enabled && (matches.isNotEmpty() || showNone)
     // The id of a highlighted suggestion, null for "None"
     fun highlightedId(): Int? = if (showNone && highlighted == 0) {
@@ -279,6 +299,7 @@ fun SearchableDropdownField(
     val highlightedLabel = when {
         !isMenuShown || highlighted !in 0 until suggestionCount -> null
         showNone && highlighted == 0 -> noneLabel
+        offersTypedText && highlighted == typedTextIndex -> typedTextLabel
         else -> matches[highlighted - if (showNone) 1 else 0].label
     }
     val showUnmatched = showsUnmatchedError(isUnmatched, isMenuShown, submitsTextOnLeave)
@@ -328,7 +349,11 @@ fun SearchableDropdownField(
                             true
                         }
                         SuggestionKeyAction.Choose -> {
-                            choose(highlightedId())
+                            if (offersTypedText && highlighted == typedTextIndex) {
+                                submitTypedText()
+                            } else {
+                                choose(highlightedId())
+                            }
                             true
                         }
                         is SuggestionKeyAction.Highlight -> {
@@ -471,7 +496,7 @@ fun SearchableDropdownField(
                     .verticalScrollbar(menuScrollState)
                     .verticalScroll(menuScrollState),
             ) {
-                val count = matches.size + if (showNone) 1 else 0
+                val count = suggestionCount
                 if (showNone) {
                     OptionItem(
                         text = noneLabel,
@@ -491,6 +516,17 @@ fun SearchableDropdownField(
                         count = count,
                         highlighted = highlighted == index + offset,
                         onClick = { chooseFromMenu(option.id) },
+                    )
+                }
+                if (offersTypedText) {
+                    OptionItem(
+                        text = typedTextLabel,
+                        supporting = null,
+                        index = typedTextIndex,
+                        count = count,
+                        highlighted = highlighted == typedTextIndex,
+                        onClick = ::submitTypedText,
+                        leadingIcon = Res.drawable.ic_rounded_add,
                     )
                 }
             }
@@ -526,6 +562,7 @@ private fun OptionItem(
     count: Int,
     highlighted: Boolean,
     onClick: () -> Unit,
+    leadingIcon: DrawableResource? = null,
 ) {
     val shape = menuItemShape(index = index, count = count)
     val bringIntoView = remember { BringIntoViewRequester() }
@@ -551,6 +588,7 @@ private fun OptionItem(
         text = { Text(text) },
         shape = shape,
         supportingText = supporting?.let { { Text(it) } },
+        leadingIcon = leadingIcon?.let { { Icon(painterResource(it), contentDescription = null) } },
     )
 }
 
@@ -575,6 +613,18 @@ internal fun typedChoice(
     text: CharSequence,
     matches: List<DropdownOption>,
 ): Int? = if (isTyped && text.isNotBlank()) matches.firstOrNull()?.id else null
+
+/**
+ * Whether the suggestions end with an entry for the typed [text] itself: in a field that asks
+ * what text naming no product means ([asksAboutText]), where suggestions containing it would
+ * otherwise keep the question from coming (Grocy asks only when no option contains the text).
+ */
+internal fun offersTypedText(
+    asksAboutText: Boolean,
+    isUnmatched: Boolean,
+    text: String,
+    hasMatches: Boolean,
+): Boolean = asksAboutText && isUnmatched && text.isNotBlank() && hasMatches
 
 /** Whether one of the [matches] contains [text], unlike those only found by forgiving a typo. */
 internal fun hasLiteralSuggestion(matches: List<DropdownOption>, text: String): Boolean =
