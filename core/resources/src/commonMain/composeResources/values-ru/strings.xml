@@ -440,6 +440,7 @@
   <string name="settings_tall_dialogs_description">Диалоги занимают почти всю высоту экрана</string>
   <!-- Common data -->
   <string name="action_add">Добавить</string>
+  <string name="action_add_typed_text">Добавить «%1$s»…</string>
   <string name="action_search">Поиск</string>
   <string name="action_clear">Очистить</string>
   <string name="action_save">Сохранить</string>
