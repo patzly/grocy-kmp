@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Kopiera produkt</string>
   <string name="booking_copy_message">Den nya produkten får värdena från den här produkten, utan namn, streckkoder och bild</string>
   <string name="booking_external_barcode_lookup">Extern streckkodssökning</string>
+  <string name="booking_external_lookup_failed">Den externa streckkodssökningen på din Grocy-server misslyckades.</string>
   <string name="booking_external_lookup_nothing_found">Inget hittades för den angivna streckkoden</string>
   <string name="booking_scan_again">Skanna igen</string>
   <string name="product_picker_workflow_hint">Skriv ett nytt produktnamn eller en streckkod och tryck på Enter eller lämna fältet för att starta ett arbetsflöde</string>
