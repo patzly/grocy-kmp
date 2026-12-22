@@ -1113,6 +1113,7 @@
   <string name="booking_copy_title">Produkt kopieren</string>
   <string name="booking_copy_message">Das neue Produkt übernimmt die Werte dieses Produkts, ohne Name, Barcodes und Bild</string>
   <string name="booking_external_barcode_lookup">Externe Barcode-Suche</string>
+  <string name="booking_external_lookup_failed">Die externe Barcode-Suche deines Grocy-Servers ist fehlgeschlagen.</string>
   <string name="booking_external_lookup_nothing_found">Für den angegebenen Barcode wurde nichts gefunden</string>
   <string name="booking_scan_again">Erneut scannen</string>
   <string name="product_picker_workflow_hint">Gib einen neuen Produktnamen oder Barcode ein und drücke die Eingabetaste oder verlasse das Feld, um einen Workflow zu starten</string>
