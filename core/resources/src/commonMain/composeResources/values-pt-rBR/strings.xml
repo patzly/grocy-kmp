@@ -431,6 +431,7 @@
   <string name="settings_tall_dialogs_description">Os diálogos usam quase toda a altura da tela</string>
   <!-- Common data -->
   <string name="action_add">Adicionar</string>
+  <string name="action_add_typed_text">Adicionar “%1$s”…</string>
   <string name="action_search">Procurar</string>
   <string name="action_clear">Limpar</string>
   <string name="action_save">Salvar</string>
