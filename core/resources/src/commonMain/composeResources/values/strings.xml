@@ -1138,6 +1138,7 @@
   <string name="booking_copy_title">Copy product</string>
   <string name="booking_copy_message">The new product starts with the values of this product, without its name, barcodes and picture</string>
   <string name="booking_external_barcode_lookup">External barcode lookup</string>
+  <string name="booking_external_lookup_failed">The external barcode lookup of your Grocy server failed.</string>
   <string name="booking_external_lookup_nothing_found">Nothing was found for the given barcode</string>
   <string name="booking_scan_again">Scan again</string>
   <string name="product_picker_workflow_hint">Type a new product name or barcode and press Enter or leave the field to start a workflow</string>

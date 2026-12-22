@@ -9,7 +9,10 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
+import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.booking_external_lookup_failed
 import kotlinx.coroutines.flow.first
+import org.jetbrains.compose.resources.StringResource
 
 /** What a form asks the product form for on the way through [UnknownProductFlow]. */
 data class ProductFormRequest(
@@ -27,7 +30,15 @@ sealed interface ExternalLookupResult {
 
     data object NotFound : ExternalLookupResult
 
-    data class Failed(val error: ChangeError) : ExternalLookupResult
+    /**
+     * The server's lookup failed, mostly because the server could not reach the database: the
+     * message names the server's lookup, so its own message below reads as the server's.
+     */
+    data class Failed(val error: ChangeError) : ExternalLookupResult {
+        val failure: StringResource get() = Res.string.booking_external_lookup_failed
+
+        suspend fun message(): String = error.actionMessage(failure)
+    }
 }
 
 /**

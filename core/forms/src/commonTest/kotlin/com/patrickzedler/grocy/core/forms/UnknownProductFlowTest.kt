@@ -2,9 +2,13 @@ package com.patrickzedler.grocy.core.forms
 
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
+import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.booking_external_lookup_failed
+import com.patrickzedler.grocy.core.resources.data_load_failed
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -152,5 +156,13 @@ class UnknownProductFlowTest {
         flow.stopWaiting()
 
         assertFalse(flow.isNotOffered)
+    }
+
+    @Test
+    fun aFailedLookupNamesTheServersLookupNotTheData() {
+        val failed = ExternalLookupResult.Failed(ChangeError.Failed("cURL error 7"))
+
+        assertEquals(Res.string.booking_external_lookup_failed, failed.failure)
+        assertNotEquals(Res.string.data_load_failed, failed.failure)
     }
 }

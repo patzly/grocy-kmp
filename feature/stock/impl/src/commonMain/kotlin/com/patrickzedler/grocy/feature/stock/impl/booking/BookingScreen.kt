@@ -1086,7 +1086,7 @@ private fun BookingEvents(
                             getString(Res.string.booking_external_lookup_nothing_found),
                         )
                         is ExternalLookupResult.Failed -> snackbarHostState.showNewestSnackbar(
-                            result.error.actionMessage(Res.string.data_load_failed),
+                            result.message(),
                         )
                     }
                     BookingEvent.ScanModeIncomplete -> snackbarHostState.showNewestSnackbar(

@@ -140,6 +140,8 @@ copy of a product and prefill barcode", is the app's own: wherever Grocy offers 
   and files, hidden fields included.
 - "External barcode lookup" is the server's plugin; its product form opens with the user's presets
   for new products over it, like Grocy 4.8. The app's own lookup: `product-facts.md`.
+  Its failures are mostly the server not reaching the database (cURL errors), so the message
+  names the server's lookup with Grocy's message below, not the app's connection.
 - Grocy's letters answer on a hardware keyboard and are shown then.
 
 ## Objects of userentities

@@ -24,14 +24,12 @@ import com.patrickzedler.grocy.core.forms.ProductFormRequest
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
-import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.productcard.ShoppingListItemFields
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
 import com.patrickzedler.grocy.core.resources.booking_external_lookup_nothing_found
 import com.patrickzedler.grocy.core.resources.booking_not_in_stock
-import com.patrickzedler.grocy.core.resources.data_load_failed
 import com.patrickzedler.grocy.core.resources.data_product
 import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.shopping_list_item_form_title
@@ -64,7 +62,7 @@ internal fun ShoppingListItemScreen(
                     getString(Res.string.booking_external_lookup_nothing_found),
                 )
                 is ExternalLookupResult.Failed -> snackbarHostState.showNewestSnackbar(
-                    result.error.actionMessage(Res.string.data_load_failed),
+                    result.message(),
                 )
             }
         }
