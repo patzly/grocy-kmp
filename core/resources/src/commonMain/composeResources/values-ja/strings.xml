@@ -413,6 +413,7 @@
   <string name="settings_tall_dialogs_description">ダイアログが画面のほぼ全高を使います</string>
   <!-- Common data -->
   <string name="action_add">追加</string>
+  <string name="action_add_typed_text">「%1$s」を追加…</string>
   <string name="action_search">検索</string>
   <string name="action_clear">消去</string>
   <string name="action_save">保存</string>
