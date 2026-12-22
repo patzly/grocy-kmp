@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">Dialoger bruker nesten hele skjermhøyden</string>
   <!-- Common data -->
   <string name="action_add">Legg til</string>
+  <string name="action_add_typed_text">Legg til «%1$s»…</string>
   <string name="action_search">Søk</string>
   <string name="action_clear">Slett</string>
   <string name="action_save">Lagre</string>
