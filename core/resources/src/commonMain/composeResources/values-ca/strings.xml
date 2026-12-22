@@ -422,6 +422,7 @@
   <string name="settings_tall_dialogs_description">Els diàlegs ocupen gairebé tota l’alçada de la pantalla</string>
   <!-- Common data -->
   <string name="action_add">Afegeix</string>
+  <string name="action_add_typed_text">Afegeix «%1$s»…</string>
   <string name="action_search">Cerca</string>
   <string name="action_clear">Neteja</string>
   <string name="action_save">Desa</string>
