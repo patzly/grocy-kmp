@@ -1080,6 +1080,7 @@
   <string name="booking_copy_title">复制产品</string>
   <string name="booking_copy_message">新产品沿用此产品的数值，不含名称、条码和图片</string>
   <string name="booking_external_barcode_lookup">外部条码查询</string>
+  <string name="booking_external_lookup_failed">你的 Grocy 服务器的外部条码查询失败。</string>
   <string name="booking_external_lookup_nothing_found">没有找到指定条码的相关内容</string>
   <string name="booking_scan_again">重新扫描</string>
   <string name="product_picker_workflow_hint">输入新产品名称或条码，然后按 Enter 键或离开此字段以开始工作流程</string>
