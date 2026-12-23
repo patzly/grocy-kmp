@@ -16,12 +16,14 @@ import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.KeyboardPass
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItem
 import com.patrickzedler.grocy.core.forms.destinationAmount
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.text.formatDecimal
@@ -73,6 +75,8 @@ internal fun BarcodeDialog(
             scanner.onScanned()
         }
         SegmentedGroup {
+            // The keyboard goes from the amount past a chosen unit, it rarely changes
+            val unitPass = rememberKeyboardPass()
             GroupItems(
                 { index, count ->
                     TextItem(
@@ -111,10 +115,11 @@ internal fun BarcodeDialog(
                         },
                     )
                 },
-                { index, count -> AmountItem(state, errors, index, count) },
+                { index, count -> AmountItem(state, errors, unitPass, index, count) },
                 { index, count ->
                     DropdownItem(
                         label = stringResource(Res.string.data_quantity_unit),
+                        keyboardPass = unitPass,
                         options = state.units.map { DropdownOption(it.unit.id, it.unit.name) },
                         selectedId = state.quId,
                         onSelectedIdChange = { state.quId = it },
@@ -174,6 +179,7 @@ internal fun BarcodeDialog(
 private fun AmountItem(
     state: BarcodeDialogState,
     errors: Map<BarcodeField, FieldError>,
+    unitPass: KeyboardPass,
     index: Int,
     count: Int,
 ) {
@@ -195,6 +201,7 @@ private fun AmountItem(
         },
         keyboardType = KeyboardType.Decimal,
         stepper = NumberStepper.Positive,
+        keyboardPass = unitPass,
         index = index,
         count = count,
     )

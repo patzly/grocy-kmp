@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -33,6 +34,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -106,6 +108,8 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  *   right away, see `docs/focus.md`.
  * @param isLastField the keyboard's action submits the form instead of going on, outside of a
  *   form it closes the keyboard.
+ * @param keyboardPass the keyboard's action goes past the fields this passes, e.g. a unit after an
+ *   amount that is already chosen.
  * @param autoCorrect off for what is no language, like codes.
  * @param onFieldClick makes the field a button instead of an input, e.g. for a date picker: it
  *   shows its value, tapping it calls this, and the keyboard's way through the form passes it.
@@ -139,6 +143,7 @@ fun TextItem(
     focusRequester: FocusRequester? = null,
     autoFocus: Boolean = false,
     isLastField: Boolean = false,
+    keyboardPass: KeyboardPass? = null,
     autoCorrect: Boolean = true,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
@@ -148,7 +153,10 @@ fun TextItem(
     calculates: Boolean = stepper != null,
 ) {
     val form = LocalFormFocus.current
+    val focusManager = LocalFocusManager.current
     val isDone = isLastField && !multiLine
+    // The keyboard's action goes past fields only where it goes on
+    val pass = keyboardPass?.takeIf { !isDone && !multiLine }
     val haptic = LocalHapticFeedback.current
     // The text whose calculation is wrong, the error goes once the user changes it
     var invalidCalculation by remember(state) { mutableStateOf<String?>(null) }
@@ -286,10 +294,16 @@ fun TextItem(
                         when {
                             calculateText(true) -> Unit
                             isDone && form != null -> form.submit()
+                            pass != null -> pass.pass {
+                                focusManager.moveFocus(FocusDirection.Next)
+                            }
                             else -> performDefaultAction()
                         }
                     }
                     isDone && form != null -> KeyboardActionHandler { form.submit() }
+                    pass != null -> KeyboardActionHandler {
+                        pass.pass { focusManager.moveFocus(FocusDirection.Next) }
+                    }
                     else -> null
                 },
                 onEnterKey = if (calculates) ({ calculateText(true) }) else null,
@@ -431,7 +445,8 @@ private fun HintText(hint: String?) {
  * A choice of objects as segmented item [index] of [count], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
  * option, so the form can refuse to save; [focusRequester] focuses the field for typing. [help]
- * is like [TextItem]'s. The other focus parameters and [searchable] are
+ * is like [TextItem]'s. [keyboardPass] lets the keyboard's action of a field before it go past it
+ * while a choice is made. The other focus parameters and [searchable] are
  * [SearchableDropdownField]'s.
  */
 @Composable
@@ -461,14 +476,23 @@ fun DropdownItem(
     onFocusChange: (Boolean) -> Unit = {},
     onUnmatchedTextChange: (String) -> Unit = {},
     searchable: Boolean = onSubmitText != null,
+    keyboardPass: KeyboardPass? = null,
 ) {
+    var isUnmatched by remember { mutableStateOf(false) }
     SegmentedContainer(index = index, count = count, modifier = modifier) {
         SearchableDropdownField(
             label = label,
             options = options,
             selectedId = selectedId,
             onSelectedIdChange = onSelectedIdChange,
-            onUnmatchedChange = onUnmatchedChange,
+            modifier = Modifier.passedBy(
+                keyboardPass,
+                isChoiceMade(selectedId, options, isUnmatched, hasError = error != null),
+            ),
+            onUnmatchedChange = {
+                isUnmatched = it
+                onUnmatchedChange(it)
+            },
             enabled = enabled,
             isError = error != null,
             supportingText = error,

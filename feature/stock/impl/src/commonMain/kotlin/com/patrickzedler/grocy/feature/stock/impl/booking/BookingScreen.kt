@@ -64,6 +64,7 @@ import com.patrickzedler.grocy.core.forms.ExternalLookupResult
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.KeyboardPass
 import com.patrickzedler.grocy.core.forms.ProductFormRequest
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
@@ -71,6 +72,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItem
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.stock.BookingKind
@@ -327,11 +329,13 @@ private fun LazyListScope.bookingForm(
         }
     }
     segmentedGroup(key = "product") {
+        // The keyboard goes from the amount past a chosen unit, it rarely changes
+        val unitPass = rememberKeyboardPass()
         GroupItems(
             productItem(viewModel, options),
             exactAmountItem(viewModel),
-            amountItem(viewModel, options),
-            unitItem(viewModel),
+            amountItem(viewModel, options, unitPass),
+            unitItem(viewModel, unitPass),
         )
     }
     when (kind) {
@@ -460,7 +464,11 @@ private fun exactAmountItem(viewModel: BookingViewModel): GroupItem? {
     }
 }
 
-private fun amountItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem =
+private fun amountItem(
+    viewModel: BookingViewModel,
+    options: BookingOptions,
+    unitPass: KeyboardPass,
+): GroupItem =
     { index, count ->
         val form = viewModel.form
         val limits = viewModel.limits(options)
@@ -521,28 +529,31 @@ private fun amountItem(viewModel: BookingViewModel, options: BookingOptions): Gr
             stepper = NumberStepper(min = limits?.min, max = limits?.max),
             focusRequester = focusRequester,
             isLastField = keyboardEndField(viewModel.kind, options.config) == BookingField.AMOUNT,
+            keyboardPass = unitPass,
             index = index,
             count = count,
         )
     }
 
-private fun unitItem(viewModel: BookingViewModel): GroupItem = { index, count ->
-    val form = viewModel.form
-    DropdownItem(
-        label = stringResource(Res.string.data_quantity_unit),
-        options = form.units.map { DropdownOption(it.unit.id, it.unit.name) },
-        selectedId = form.quId,
-        onSelectedIdChange = viewModel::setUnit,
-        onUnmatchedChange = { form.isUnitUnmatched = it },
-        error = form.errors[BookingField.UNIT]?.let {
-            stringResource(Res.string.booking_unit_required)
-        },
-        // Tare weight handling weighs in the stock unit, a single unit leaves no choice
-        enabled = form.units.size > 1 && form.product?.enableTareWeightHandling != true,
-        index = index,
-        count = count,
-    )
-}
+private fun unitItem(viewModel: BookingViewModel, unitPass: KeyboardPass): GroupItem =
+    { index, count ->
+        val form = viewModel.form
+        DropdownItem(
+            label = stringResource(Res.string.data_quantity_unit),
+            options = form.units.map { DropdownOption(it.unit.id, it.unit.name) },
+            selectedId = form.quId,
+            onSelectedIdChange = viewModel::setUnit,
+            onUnmatchedChange = { form.isUnitUnmatched = it },
+            error = form.errors[BookingField.UNIT]?.let {
+                stringResource(Res.string.booking_unit_required)
+            },
+            // Tare weight handling weighs in the stock unit, a single unit leaves no choice
+            enabled = form.units.size > 1 && form.product?.enableTareWeightHandling != true,
+            keyboardPass = unitPass,
+            index = index,
+            count = count,
+        )
+    }
 
 private fun sourceLocationItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockLocationTracking) return null

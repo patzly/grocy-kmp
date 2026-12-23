@@ -16,12 +16,14 @@ import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.KeyboardPass
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.TimePickerButton
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
 import com.patrickzedler.grocy.core.model.recipes.MealPlanSection
@@ -123,6 +125,8 @@ private fun MealPlanEntryDialog(
     ) {
         // One group whatever the type, a note alone would leave groups of single items
         SegmentedGroup {
+            // The keyboard goes from the amount past a chosen unit, it rarely changes
+            val unitPass = rememberKeyboardPass()
             val day: GroupItem = { index, count ->
                 DateTextItem(
                     state = state.day,
@@ -147,7 +151,7 @@ private fun MealPlanEntryDialog(
             }
             val typeItems = when (state.type) {
                 MealPlanEntryType.RECIPE -> recipeItems(state)
-                MealPlanEntryType.PRODUCT -> productItems(state)
+                MealPlanEntryType.PRODUCT -> productItems(state, unitPass)
                 MealPlanEntryType.NOTE -> listOf(noteItem(state))
             }
             GroupItems(day, *typeItems.toTypedArray(), section)
@@ -189,7 +193,10 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
 )
 
 /** The product, its amount and the unit of the amount, the stock unit at first. */
-private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = listOf(
+private fun productItems(
+    state: MealPlanEntryDialogState,
+    unitPass: KeyboardPass,
+): List<GroupItem> = listOf(
     { index, count ->
         val scanner = state.scanner
         UnknownProductDialog(
@@ -266,6 +273,7 @@ private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = lis
             error = fieldErrorText(state.errors[MealPlanEntryField.AMOUNT]),
             keyboardType = KeyboardType.Decimal,
             stepper = NumberStepper.Positive,
+            keyboardPass = unitPass,
             index = index,
             count = count,
         )
@@ -274,6 +282,7 @@ private fun productItems(state: MealPlanEntryDialogState): List<GroupItem> = lis
         val units = state.units
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),
+            keyboardPass = unitPass,
             options = units.map { DropdownOption(it.unit.id, it.unit.name) },
             selectedId = state.quId,
             onSelectedIdChange = { state.quId = it },

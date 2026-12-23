@@ -21,6 +21,7 @@ import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
@@ -175,6 +176,8 @@ internal fun IngredientDialog(
             )
         }
         SegmentedGroup {
+            // The keyboard goes from the amount past a chosen unit, it rarely changes
+            val unitPass = rememberKeyboardPass()
             GroupItems(
                 { index, count ->
                     TextItem(
@@ -185,6 +188,7 @@ internal fun IngredientDialog(
                         error = fieldErrorText(errors[IngredientField.AMOUNT]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper(min = 0.0),
+                        keyboardPass = unitPass,
                         index = index,
                         count = count,
                     )
@@ -192,6 +196,7 @@ internal fun IngredientDialog(
                 { index, count ->
                     DropdownItem(
                         label = stringResource(Res.string.data_quantity_unit),
+                        keyboardPass = unitPass,
                         options = units.map { DropdownOption(it.unit.id, it.unit.name) },
                         selectedId = state.quId,
                         onSelectedIdChange = { state.quId = it },

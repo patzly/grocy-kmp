@@ -60,6 +60,9 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - A picker's keyboard action takes the best suggestion and goes on. A suggestion tapped while the
   field has the focus goes on too; a choice through the arrow leaves the keyboard closed.
 - A chosen product moves on to the amount; without a product the focus stays in the field.
+- The keyboard's action of an amount goes past its unit while one is chosen, which rarely
+  changes (`KeyboardPass`): stock bookings, recipe ingredient, meal plan product, barcode. Tab
+  and taps still reach the unit. The shopping list item's amount is its last field anyway.
 - A barcode reader types like a keyboard and ends with Enter: pickers taking codes handle it
   like a scan (`onSubmitText`). Built-in scanners sending broadcasts reach the field through
   `ExternalScanEffect` (`docs/architecture/scanner.md`).
