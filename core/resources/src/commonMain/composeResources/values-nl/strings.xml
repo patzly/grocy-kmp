@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Dagelijkse melding</string>
   <string name="notifications_time">Tijd</string>
+  <string name="notifications_features">Onderdelen</string>
+  <string name="notifications_off">Uit</string>
+  <string name="notifications_daily_at">Dagelijks om %1$s</string>
   <string name="notifications_names_and">%1$s en %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s en nog %2$d</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Standaard herstellen</string>
   <string name="notifications_shopping_when_added">Als er items worden toegevoegd</string>
   <string name="notifications_shopping_when_checked_off">Als er items worden afgevinkt</string>
+  <string name="notifications_shopping_when_both">Als er items worden toegevoegd of afgevinkt</string>
   <string name="notifications_shopping_hint">Grocy kan de app niet zelf waarschuwen, dus de app zoekt regelmatig naar wijzigingen. Een melding kan een paar minuten duren.</string>
   <string name="notifications_shopping_added">Toegevoegd: %1$s</string>
   <string name="notifications_shopping_checked_off">Afgevinkt: %1$s</string>
