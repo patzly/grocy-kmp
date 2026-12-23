@@ -104,8 +104,16 @@ fun rememberFormFocus(
 }
 
 /**
- * Focuses [focusRequester] while [isRequested], once its window has the focus: the keyboard does
- * not open for a window that is still appearing, like a dialog. [onFocused] ends the request.
+ * Whether the screen around is still moving in. A field focused meanwhile showed its selection
+ * and its handles, which Android draws in windows of their own that do not follow the screen's
+ * scaling, jumping on every frame of it.
+ */
+val LocalIsScreenEntering = staticCompositionLocalOf<() -> Boolean> { { false } }
+
+/**
+ * Focuses [focusRequester] while [isRequested], once its window has the focus and its screen
+ * stands still ([LocalIsScreenEntering]): the keyboard does not open for a window that is still
+ * appearing, like a dialog, and a selected number does not flicker. [onFocused] ends the request.
  */
 @Composable
 fun FocusRequestEffect(
@@ -115,9 +123,13 @@ fun FocusRequestEffect(
 ) {
     if (!isRequested) return
     val windowInfo = LocalWindowInfo.current
+    val isScreenEntering = LocalIsScreenEntering.current
     LaunchedEffect(Unit) {
         withTimeoutOrNull(WindowFocusTimeout) {
             snapshotFlow { windowInfo.isWindowFocused }.first { it }
+        }
+        withTimeoutOrNull(ScreenEnterTimeout) {
+            snapshotFlow { isScreenEntering() }.first { !it }
         }
         withFrameNanos {}
         focusRequester.requestFocus()
@@ -162,3 +174,6 @@ internal fun Modifier.submitOnEnter(
 private const val SEEK_PAGE = 0.75f
 
 private val WindowFocusTimeout = 500.milliseconds
+
+// Longer than the slow spatial spring of a screen change
+private val ScreenEnterTimeout = 1500.milliseconds

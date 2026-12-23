@@ -1,9 +1,11 @@
 package com.patrickzedler.grocy.core.navigation
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.Transition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -26,7 +28,9 @@ import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
+import com.patrickzedler.grocy.core.design.component.LocalIsScreenEntering
 import com.patrickzedler.grocy.core.design.component.LocalShowsPanes
 
 private const val SMALLER_SCALE = 0.9f
@@ -90,6 +94,8 @@ fun GrocyNavDisplay(
                 rememberViewModelStoreNavEntryDecorator(),
                 // Keeps each entry's layout intact while it moves between scenes
                 rememberLookaheadNavEntryDecorator(),
+                // Fields wait with their focus until the screen stands still
+                rememberEnteringNavEntryDecorator(),
             ),
             // Lists and their details side by side where the window is wide enough
             sceneStrategies = listOf(rememberListDetailStrategy(paneLayout)),
@@ -116,6 +122,23 @@ fun GrocyNavDisplay(
 private fun rememberLookaheadNavEntryDecorator(): NavEntryDecorator<NavKey> = remember {
     NavEntryDecorator { entry -> LookaheadScope { entry.Content() } }
 }
+
+/** Tells an entry's fields ([LocalIsScreenEntering]) whether its scene is still moving in. */
+@Composable
+private fun rememberEnteringNavEntryDecorator(): NavEntryDecorator<NavKey> = remember {
+    NavEntryDecorator { entry ->
+        val transition = LocalNavAnimatedContentScope.current.transition
+        val isEntering = remember(transition) { { isEntering(transition) } }
+        CompositionLocalProvider(LocalIsScreenEntering provides isEntering) { entry.Content() }
+    }
+}
+
+/** A transition of a scene that has not arrived yet where it is going: visible. */
+internal fun isEntering(transition: Transition<EnterExitState>): Boolean =
+    isEntering(transition.currentState, transition.targetState)
+
+internal fun isEntering(current: EnterExitState, target: EnterExitState): Boolean =
+    target == EnterExitState.Visible && current != EnterExitState.Visible
 
 private val NoTransition = EnterTransition.None togetherWith ExitTransition.None
 

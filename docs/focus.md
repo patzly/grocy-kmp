@@ -22,7 +22,10 @@ The pieces: `FormFocus`, `rememberFormFocus`, `AutoFocusEffect` (`core:design`),
   takes no focus.
 
 `autoFocus` acts once per opened form, across scrolling and rotation, and waits for the window's
-focus, without which a dialog would not get its keyboard.
+focus, without which a dialog would not get its keyboard. Every focus a form asks for
+(`FocusRequestEffect`) also waits until its screen has scaled in (`LocalIsScreenEntering`, set by
+`GrocyNavDisplay`): Android draws the handles of a selected number in windows of their own, which
+do not follow the screen's scaling and flickered on every frame of it.
 
 ## Scanner or keyboard
 
