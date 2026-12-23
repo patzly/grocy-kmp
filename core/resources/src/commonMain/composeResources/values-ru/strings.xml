@@ -1246,7 +1246,6 @@
   <string name="shopping_mode_show_when_locked_hint">Открывается без разблокировки, остальное приложение остаётся заблокированным</string>
   <string name="shopping_mode_done_last">Показывать отмеченные позиции внизу</string>
   <string name="shopping_mode_smaller_text">Использовать мелкий текст</string>
-  <string name="shopping_mode_smaller_text_hint">Строки как в списке покупок, чтобы видеть больше товаров сразу</string>
   <string name="shopping_list_add_missing">Добавить продукты ниже минимального запаса</string>
   <string name="shopping_list_add_overdue_expired">Добавить просроченные продукты и продукты с истёкшим сроком</string>
   <string name="shopping_list_add_to_stock">Добавить позицию в запас</string>
