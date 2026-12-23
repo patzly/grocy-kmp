@@ -1214,7 +1214,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="shopping_mode_show_when_locked_hint">S’ouvre sans déverrouiller, le reste de l’application reste verrouillé</string>
   <string name="shopping_mode_done_last">Afficher les produits cochés en bas</string>
   <string name="shopping_mode_smaller_text">Utiliser un texte plus petit</string>
-  <string name="shopping_mode_smaller_text_hint">Des lignes comme dans la liste de courses, pour voir plus d’articles à la fois</string>
+  <string name="shopping_mode_smaller_text_hint">Pour voir plus d’articles à la fois</string>
   <string name="shopping_list_add_missing">Ajouter les produits sous leur stock minimum</string>
   <string name="shopping_list_add_overdue_expired">Ajouter les produits dépassés ou périmés</string>
   <string name="shopping_list_add_to_stock">Ajouter cet article au stock</string>
