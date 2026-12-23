@@ -1213,7 +1213,6 @@
   <string name="shopping_mode_show_when_locked_hint">Abre sem desbloquear; o resto da aplicação continua bloqueado</string>
   <string name="shopping_mode_done_last">Mostrar itens marcados no fim</string>
   <string name="shopping_mode_smaller_text">Usar texto mais pequeno</string>
-  <string name="shopping_mode_smaller_text_hint">Linhas como na lista de compras, para ver mais itens de uma vez</string>
   <string name="shopping_list_add_missing">Adicionar produtos abaixo do stock mínimo</string>
   <string name="shopping_list_add_overdue_expired">Adicionar produtos com data ultrapassada ou expirados</string>
   <string name="shopping_list_add_to_stock">Adicionar este item ao stock</string>
