@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Daglig varsel</string>
   <string name="notifications_time">Klokkeslett</string>
+  <string name="notifications_features">Områder</string>
+  <string name="notifications_off">Av</string>
+  <string name="notifications_daily_at">Daglig kl. %1$s</string>
   <string name="notifications_names_and">%1$s og %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s og %2$d til</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Tilbakestill til standard</string>
   <string name="notifications_shopping_when_added">Når varer legges til</string>
   <string name="notifications_shopping_when_checked_off">Når varer krysses av</string>
+  <string name="notifications_shopping_when_both">Når varer legges til eller krysses av</string>
   <string name="notifications_shopping_hint">Grocy kan ikke varsle appen selv, så appen ser etter endringer jevnlig. Et varsel kan ta noen minutter.</string>
   <string name="notifications_shopping_added">Lagt til: %1$s</string>
   <string name="notifications_shopping_checked_off">Krysset av: %1$s</string>
