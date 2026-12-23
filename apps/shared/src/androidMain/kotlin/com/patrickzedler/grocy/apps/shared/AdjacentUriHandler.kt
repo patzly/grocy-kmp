@@ -9,7 +9,8 @@ import com.patrickzedler.grocy.core.ui.viewIntentFlags
 
 /**
  * Compose's [UriHandler] of the window that opens links beside the app while it shares the
- * screen ([viewIntentFlags]); like Compose's own it throws [IllegalArgumentException] when no app opens the link (`tryOpenUri`).
+ * screen ([viewIntentFlags]); like Compose's own it throws [IllegalArgumentException] when no
+ * app opens the link (`tryOpenUri`).
  */
 internal class AdjacentUriHandler(
     private val activity: Activity,

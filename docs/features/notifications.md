@@ -40,6 +40,11 @@ notification grows instead of a second coming.
 - Permissions are asked for when the user turns a kind on. The page warns only once something is
   on: notifications blocked, exact alarms not allowed, battery optimization on (a link to the list;
   asking directly needs a permission Play restricts).
+- All notifications, the shopping list's too, are one group of the app with a summary from two on,
+  which carries Grocy's notification icon. Android's own group of mixed icons would show the
+  monochrome launcher icon in the status bar. The summary is only the group's head, built from
+  what is shown (channel and color of the first); swiping (a delete intent to
+  `NotificationGroupReceiver`), a tap and cancelling update it, removing it below two.
 
 ## Web
 

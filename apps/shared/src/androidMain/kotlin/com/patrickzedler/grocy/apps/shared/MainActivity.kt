@@ -109,6 +109,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPageOf(intent: Intent) {
+        AndroidNotifier.onOpened(this, intent)
         openHandedOverPage(intent)
         openBackupOf(intent)
         requests.openPageOf(

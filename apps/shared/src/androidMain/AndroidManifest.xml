@@ -158,6 +158,11 @@
       </intent-filter>
     </receiver>
 
+    <!-- Swiped notifications, so the summary of their group follows -->
+    <receiver
+      android:name="com.patrickzedler.grocy.apps.shared.NotificationGroupReceiver"
+      android:exported="false" />
+
     <!-- The home screen widgets; the system's broadcasts to them are protected -->
     <receiver
       android:name="com.patrickzedler.grocy.apps.shared.widget.TaskListWidgetReceiver"

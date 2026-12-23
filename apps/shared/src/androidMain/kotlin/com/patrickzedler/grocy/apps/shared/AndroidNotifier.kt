@@ -39,6 +39,8 @@ internal class AndroidNotifier(
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.details))
             .setSubText(text.note)
             .setContentIntent(openIntent(summary.kind))
+            .setDeleteIntent(swipedIntent(context, summary.kind.notificationId))
+            .setGroup(GROUP)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
@@ -46,6 +48,7 @@ internal class AndroidNotifier(
             .build()
         return try {
             manager.notify(summary.kind.notificationId, notification)
+            updateGroupSummary(context)
             true
         } catch (_: SecurityException) {
             // The permission was revoked just now; the settings page tells the user
@@ -55,6 +58,7 @@ internal class AndroidNotifier(
 
     override suspend fun cancel(kind: NotificationKind) {
         manager.cancel(kind.notificationId)
+        updateGroupSummary(context, goneId = kind.notificationId)
     }
 
     override suspend fun isShowing(kind: NotificationKind): Boolean =
@@ -80,12 +84,15 @@ internal class AndroidNotifier(
             .setContentText(lines.joinToString(" "))
             .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
             .setContentIntent(shoppingListIntent())
+            .setDeleteIntent(swipedIntent(context, SHOPPING_NOTIFICATION_ID))
+            .setGroup(GROUP)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .build()
         return try {
             manager.notify(SHOPPING_NOTIFICATION_ID, notification)
+            updateGroupSummary(context)
             true
         } catch (_: SecurityException) {
             false
@@ -102,6 +109,7 @@ internal class AndroidNotifier(
 
     override suspend fun cancelShoppingListChanges() {
         manager.cancel(SHOPPING_NOTIFICATION_ID)
+        updateGroupSummary(context, goneId = SHOPPING_NOTIFICATION_ID)
     }
 
     override suspend fun isShowingShoppingListChanges(): Boolean =
@@ -112,6 +120,7 @@ internal class AndroidNotifier(
         SHOPPING_NOTIFICATION_ID,
         Intent(context, MainActivity::class.java)
             .putExtra(WIDGET_LINK_EXTRA, WidgetLinks.shoppingList())
+            .putExtra(EXTRA_ID, SHOPPING_NOTIFICATION_ID)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
@@ -131,6 +140,7 @@ internal class AndroidNotifier(
     private fun openIntent(kind: NotificationKind): PendingIntent {
         val intent = Intent(context, MainActivity::class.java)
             .putExtra(EXTRA_KIND, kind.name)
+            .putExtra(EXTRA_ID, kind.notificationId)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return PendingIntent.getActivity(
             context,
@@ -145,7 +155,89 @@ internal class AndroidNotifier(
 
         // Beyond the ids of the kinds, one per enum entry
         private const val SHOPPING_NOTIFICATION_ID = 1000
+        private const val SUMMARY_NOTIFICATION_ID = 1001
         private const val EXTRA_KIND = "com.patrickzedler.grocy.NOTIFICATION_KIND"
+        private const val EXTRA_ID = "com.patrickzedler.grocy.NOTIFICATION_ID"
+
+        // Grouped by the app: Android's own groups of mixed icons show the launcher icon instead
+        private const val GROUP = "com.patrickzedler.grocy.NOTIFICATIONS"
+
+        /** The id of the notification [intent] comes from, null for every other intent. */
+        fun notificationIdOf(intent: Intent): Int? =
+            intent.getIntExtra(EXTRA_ID, 0).takeIf { it != 0 }
+
+        /**
+         * Shows the summary of the app's group for the notifications shown, without the one of
+         * [goneId] that the system may still list, or removes it below two. The summary only
+         * heads the group: Android shows no notification of its own for it.
+         */
+        fun updateGroupSummary(context: Context, goneId: Int? = null) {
+            val system = context.getSystemService(NotificationManager::class.java)
+            val shown = system.activeNotifications
+                .filter { it.id != SUMMARY_NOTIFICATION_ID && it.notification.group == GROUP }
+                .map {
+                    ShownNotification(
+                        id = it.id,
+                        channelId = NotificationCompat.getChannelId(it.notification).orEmpty(),
+                        title = NotificationCompat.getContentTitle(it.notification)?.toString()
+                            .orEmpty(),
+                        color = it.notification.color,
+                    )
+                }
+            val manager = NotificationManagerCompat.from(context)
+            val summary = groupSummaryOf(shown, goneId)
+            if (summary == null) {
+                manager.cancel(SUMMARY_NOTIFICATION_ID)
+                return
+            }
+            val notification = NotificationCompat.Builder(context, summary.channelId)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setColor(summary.color)
+                .setContentText(summary.titles.joinToString(", "))
+                .setStyle(
+                    NotificationCompat.InboxStyle().also { style ->
+                        summary.titles.forEach(style::addLine)
+                    },
+                )
+                .setContentIntent(appIntent(context))
+                .setGroup(GROUP)
+                .setGroupSummary(true)
+                // Its notifications ring, the summary never does
+                .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+                .setOnlyAlertOnce(true)
+                .setAutoCancel(true)
+                .setCategory(NotificationCompat.CATEGORY_REMINDER)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .build()
+            try {
+                manager.notify(SUMMARY_NOTIFICATION_ID, notification)
+            } catch (_: SecurityException) {
+                // The permission was revoked just now, its notifications go as well
+            }
+        }
+
+        /** A tap on a notification removes it, which the system may not list as gone yet. */
+        fun onOpened(context: Context, intent: Intent) {
+            val id = notificationIdOf(intent) ?: return
+            intent.removeExtra(EXTRA_ID)
+            updateGroupSummary(context, goneId = id)
+        }
+
+        private fun swipedIntent(context: Context, id: Int): PendingIntent =
+            PendingIntent.getBroadcast(
+                context,
+                id,
+                Intent(context, NotificationGroupReceiver::class.java).putExtra(EXTRA_ID, id),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+
+        private fun appIntent(context: Context): PendingIntent = PendingIntent.getActivity(
+            context,
+            SUMMARY_NOTIFICATION_ID,
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
 
         /** The kind of the notification that opened [intent], null for every other start. */
         fun openedKindOf(intent: Intent): NotificationKind? {
