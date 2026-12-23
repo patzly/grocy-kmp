@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Ημερήσια ειδοποίηση</string>
   <string name="notifications_time">Ώρα</string>
+  <string name="notifications_features">Ενότητες</string>
+  <string name="notifications_off">Ανενεργή</string>
+  <string name="notifications_daily_at">Καθημερινά στις %1$s</string>
   <string name="notifications_names_and">%1$s και %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s και %2$d ακόμα</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Επαναφορά προεπιλογής</string>
   <string name="notifications_shopping_when_added">Όταν προστίθενται είδη</string>
   <string name="notifications_shopping_when_checked_off">Όταν τσεκάρονται είδη</string>
+  <string name="notifications_shopping_when_both">Όταν προστίθενται ή τσεκάρονται είδη</string>
   <string name="notifications_shopping_hint">Το Grocy δεν μπορεί να ειδοποιήσει μόνο του την εφαρμογή, οπότε η εφαρμογή ελέγχει τακτικά για αλλαγές. Μια ειδοποίηση μπορεί να καθυστερήσει λίγα λεπτά.</string>
   <string name="notifications_shopping_added">Προστέθηκαν: %1$s</string>
   <string name="notifications_shopping_checked_off">Τσεκαρίστηκαν: %1$s</string>
