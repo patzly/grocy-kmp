@@ -1212,6 +1212,8 @@
   <string name="shopping_mode_show_when_locked">Afișează pe ecranul de blocare</string>
   <string name="shopping_mode_show_when_locked_hint">Se deschide fără deblocare, restul aplicației rămâne blocat</string>
   <string name="shopping_mode_done_last">Afișează articolele bifate la final</string>
+  <string name="shopping_mode_smaller_text">Folosește text mai mic</string>
+  <string name="shopping_mode_smaller_text_hint">Rânduri ca în lista de cumpărături, pentru a vedea mai multe articole deodată</string>
   <string name="shopping_list_add_missing">Adaugă produsele aflate sub stocul minim definit</string>
   <string name="shopping_list_add_overdue_expired">Adaugă produsele depășite/expirate</string>
   <string name="shopping_list_add_to_stock">Adaugă acest articol în stoc</string>
