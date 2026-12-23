@@ -1245,6 +1245,8 @@
   <string name="shopping_mode_show_when_locked">Показувати на екрані блокування</string>
   <string name="shopping_mode_show_when_locked_hint">Відкривається без розблокування, решта застосунку залишається заблокованою</string>
   <string name="shopping_mode_done_last">Показувати позначені елементи внизу</string>
+  <string name="shopping_mode_smaller_text">Використовувати менший текст</string>
+  <string name="shopping_mode_smaller_text_hint">Рядки як у списку покупок, щоб бачити більше товарів одночасно</string>
   <string name="shopping_list_add_missing">Додати продукти, кількість яких в наявності недостатня</string>
   <string name="shopping_list_add_overdue_expired">Додати прострочені продукти й продукти з минулим терміном</string>
   <string name="shopping_list_add_to_stock">Додати у наявність</string>
