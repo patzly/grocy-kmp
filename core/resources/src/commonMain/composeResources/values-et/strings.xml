@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Igapäevane teavitus</string>
   <string name="notifications_time">Kellaaeg</string>
+  <string name="notifications_features">Valdkonnad</string>
+  <string name="notifications_off">Väljas</string>
+  <string name="notifications_daily_at">Iga päev kell %1$s</string>
   <string name="notifications_names_and">%1$s ja %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s ja veel %2$d</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Lähtesta vaikeväärtusele</string>
   <string name="notifications_shopping_when_added">Kui kirjeid lisatakse</string>
   <string name="notifications_shopping_when_checked_off">Kui kirjeid märgitakse tehtuks</string>
+  <string name="notifications_shopping_when_both">Kui kirjeid lisatakse või märgitakse tehtuks</string>
   <string name="notifications_shopping_hint">Grocy ei saa rakendust ise teavitada, seega otsib rakendus muudatusi regulaarselt. Teavitus võib võtta paar minutit.</string>
   <string name="notifications_shopping_added">Lisatud: %1$s</string>
   <string name="notifications_shopping_checked_off">Märgitud: %1$s</string>
