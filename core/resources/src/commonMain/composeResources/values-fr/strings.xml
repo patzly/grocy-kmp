@@ -1616,6 +1616,9 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <!-- Notifications -->
   <string name="notifications_daily">Notification quotidienne</string>
   <string name="notifications_time">Heure</string>
+  <string name="notifications_features">Rubriques</string>
+  <string name="notifications_off">Désactivée</string>
+  <string name="notifications_daily_at">Tous les jours à %1$s</string>
   <string name="notifications_names_and">%1$s et %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s et %2$d autre</item>
@@ -1948,6 +1951,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="start_layout_reset">Rétablir la valeur par défaut</string>
   <string name="notifications_shopping_when_added">Quand des articles sont ajoutés</string>
   <string name="notifications_shopping_when_checked_off">Quand des articles sont cochés</string>
+  <string name="notifications_shopping_when_both">Quand des articles sont ajoutés ou cochés</string>
   <string name="notifications_shopping_hint">Grocy ne peut pas prévenir l’application tout seul : l’application vérifie donc régulièrement les changements. Une notification peut prendre quelques minutes.</string>
   <string name="notifications_shopping_added">Ajouté : %1$s</string>
   <string name="notifications_shopping_checked_off">Coché : %1$s</string>
