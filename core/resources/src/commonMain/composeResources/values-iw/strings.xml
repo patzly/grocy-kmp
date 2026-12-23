@@ -1615,6 +1615,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">התראה יומית</string>
   <string name="notifications_time">שעה</string>
+  <string name="notifications_features">תחומים</string>
+  <string name="notifications_off">כבויה</string>
+  <string name="notifications_daily_at">כל יום ב־%1$s</string>
   <string name="notifications_names_and">%1$s ו%2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s ועוד %2$d</item>
@@ -1947,6 +1950,7 @@
   <string name="start_layout_reset">איפוס לברירת המחדל</string>
   <string name="notifications_shopping_when_added">כשמוסיפים פריטים</string>
   <string name="notifications_shopping_when_checked_off">כשמסמנים פריטים</string>
+  <string name="notifications_shopping_when_both">כשמוסיפים או מסמנים פריטים</string>
   <string name="notifications_shopping_hint">Grocy לא יכול להודיע לאפליקציה בעצמו, ולכן האפליקציה בודקת שינויים באופן קבוע. התראה עשויה להתעכב כמה דקות.</string>
   <string name="notifications_shopping_added">נוספו: %1$s</string>
   <string name="notifications_shopping_checked_off">סומנו: %1$s</string>
