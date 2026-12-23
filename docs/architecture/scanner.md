@@ -39,7 +39,9 @@ rounded with CSS and Compose cannot draw over it. Frames are decoded every 120 m
 
 The cameras are listed like the platform's defaults (one back, one front, then every external
 one). A switch button goes round them; the kind is kept for the next scanner, external camera ids
-are not stored. Plugged cameras update the list at once. The front camera shows mirrored, its
+are not stored. Plugged cameras update the list at once. On Android the next camera is bound
+only once the former is unbound (`CameraStartEffect`): binding both at once fails in CameraX,
+which showed as an error at every other switch. The front camera shows mirrored, its
 frames are decoded unmirrored. "Sound on scan" beeps on the notification stream, so silent phones
 stay quiet.
 

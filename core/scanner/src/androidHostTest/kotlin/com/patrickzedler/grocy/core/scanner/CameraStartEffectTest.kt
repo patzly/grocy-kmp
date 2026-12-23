@@ -16,10 +16,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CameraStartEffectTest {
@@ -28,6 +31,10 @@ class CameraStartEffectTest {
     private val front = CameraOption("1", CameraLens.FRONT)
     private val selection = CameraSelection()
     private val started = mutableListOf<CameraOption?>()
+    private val events = mutableListOf<String>()
+
+    // Finishes the cleanup of a stopped camera, which comes later like CameraX's on the main thread
+    private val cleanedUp = CompletableDeferred<Unit>()
 
     /** Opens a scanner whose provider arrives once [provider] completes. */
     @Composable
@@ -64,6 +71,34 @@ class CameraStartEffectTest {
         compose { Scanner(CompletableDeferred(emptyList())) }
 
         assertEquals(listOf<CameraOption?>(null), started)
+    }
+
+    @Composable
+    private fun RunningScanner() {
+        CameraStartEffect(listOf(back, front), selection, CameraLens.BACK) { _, camera ->
+            events += "start ${camera?.id}"
+            try {
+                awaitCancellation()
+            } finally {
+                withContext(NonCancellable) { cleanedUp.await() }
+                events += "stop ${camera?.id}"
+            }
+        }
+    }
+
+    @Test
+    fun theNextCameraStartsOnlyOnceTheFormerIsCleanedUp() = runTest {
+        selection.cameras = listOf(back, front)
+        val recompose = compose { RunningScanner() }
+
+        selection.chosenId = front.id
+        recompose()
+        assertEquals(listOf("start 0"), events)
+
+        cleanedUp.complete(Unit)
+        recompose()
+
+        assertEquals(listOf("start 0", "stop 0", "start 1"), events)
     }
 
     @Test
