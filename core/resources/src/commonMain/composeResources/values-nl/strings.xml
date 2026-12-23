@@ -1179,6 +1179,8 @@
   <string name="shopping_mode_show_when_locked">Tonen op vergrendelscherm</string>
   <string name="shopping_mode_show_when_locked_hint">Opent zonder ontgrendelen, de rest van de app blijft vergrendeld</string>
   <string name="shopping_mode_done_last">Afgevinkte items onderaan tonen</string>
+  <string name="shopping_mode_smaller_text">Kleinere tekst gebruiken</string>
+  <string name="shopping_mode_smaller_text_hint">Rijen zoals in de boodschappenlijst, om meer items tegelijk te zien</string>
   <string name="shopping_list_add_missing">Producten onder de minimale voorraad toevoegen</string>
   <string name="shopping_list_add_overdue_expired">Producten over datum of verlopen toevoegen</string>
   <string name="shopping_list_add_to_stock">Dit item aan de voorraad toevoegen</string>
