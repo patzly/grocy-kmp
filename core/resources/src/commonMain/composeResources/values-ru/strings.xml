@@ -1670,6 +1670,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Ежедневное уведомление</string>
   <string name="notifications_time">Время</string>
+  <string name="notifications_features">Разделы</string>
+  <string name="notifications_off">Выключено</string>
+  <string name="notifications_daily_at">Ежедневно в %1$s</string>
   <string name="notifications_names_and">%1$s и %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s и ещё %2$d</item>
@@ -2015,6 +2018,7 @@
   <string name="start_layout_reset">Сбросить по умолчанию</string>
   <string name="notifications_shopping_when_added">Когда добавляют позиции</string>
   <string name="notifications_shopping_when_checked_off">Когда отмечают позиции</string>
+  <string name="notifications_shopping_when_both">Когда добавляют или отмечают позиции</string>
   <string name="notifications_shopping_hint">Grocy не может сам уведомить приложение, поэтому приложение регулярно проверяет изменения. Уведомление может прийти через несколько минут.</string>
   <string name="notifications_shopping_added">Добавлено: %1$s</string>
   <string name="notifications_shopping_checked_off">Отмечено: %1$s</string>
