@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Notificació diària</string>
   <string name="notifications_time">Hora</string>
+  <string name="notifications_features">Seccions</string>
+  <string name="notifications_off">Desactivada</string>
+  <string name="notifications_daily_at">Cada dia a les %1$s</string>
   <string name="notifications_names_and">%1$s i %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s i %2$d més</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Restableix el valor predeterminat</string>
   <string name="notifications_shopping_when_added">Quan s’afegeixen elements</string>
   <string name="notifications_shopping_when_checked_off">Quan es marquen elements</string>
+  <string name="notifications_shopping_when_both">Quan s’afegeixen o es marquen elements</string>
   <string name="notifications_shopping_hint">Grocy no pot avisar l’aplicació per si sol, així que l’aplicació comprova els canvis regularment. Una notificació pot trigar uns minuts.</string>
   <string name="notifications_shopping_added">Afegit: %1$s</string>
   <string name="notifications_shopping_checked_off">Marcat: %1$s</string>
