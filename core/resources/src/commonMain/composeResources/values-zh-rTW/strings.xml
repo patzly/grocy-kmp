@@ -1147,7 +1147,6 @@
   <string name="shopping_mode_show_when_locked_hint">無須解鎖即可開啟，應用程式的其餘部分保持鎖定</string>
   <string name="shopping_mode_done_last">在底部顯示已勾選的項目</string>
   <string name="shopping_mode_smaller_text">使用較小的文字</string>
-  <string name="shopping_mode_smaller_text_hint">與購物清單相同的列，一次可看到更多品項</string>
   <string name="shopping_list_add_missing">加入小於最低庫存數量的物品</string>
   <string name="shopping_list_add_overdue_expired">加入逾期/過期物品</string>
   <string name="shopping_list_add_to_stock">將此物品加入庫存</string>
