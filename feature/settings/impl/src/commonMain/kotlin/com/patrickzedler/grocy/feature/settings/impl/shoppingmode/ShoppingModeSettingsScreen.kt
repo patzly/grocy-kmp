@@ -23,6 +23,8 @@ import com.patrickzedler.grocy.core.resources.shopping_mode_keep_screen_on_hint
 import com.patrickzedler.grocy.core.resources.shopping_mode_settings
 import com.patrickzedler.grocy.core.resources.shopping_mode_show_when_locked
 import com.patrickzedler.grocy.core.resources.shopping_mode_show_when_locked_hint
+import com.patrickzedler.grocy.core.resources.shopping_mode_smaller_text
+import com.patrickzedler.grocy.core.resources.shopping_mode_smaller_text_hint
 import com.patrickzedler.grocy.core.resources.shopping_mode_sync_interval
 import com.patrickzedler.grocy.core.ui.isShowWhenLockedSupported
 import com.patrickzedler.grocy.feature.settings.impl.SettingNumberItem
@@ -34,7 +36,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The shopping mode's settings: auto sync with its interval in seconds, then keeping the screen
- * on, showing it above the lock screen (Android) and the place of done items. Each change is saved at once.
+ * on, showing it above the lock screen (Android), the place of done items and the smaller text.
+ * Each change is saved at once.
  */
 @Composable
 internal fun ShoppingModeSettingsScreen(
@@ -86,7 +89,7 @@ private fun LazyListScope.shoppingModeSettings(
     }
     segmentedGroup(key = "shopping_mode", title = Res.string.shopping_mode.takeIf { inSettings }) {
         // Above the lock screen only where Android allows it without deprecated window flags
-        val count = if (isShowWhenLockedSupported) 5 else 4
+        val count = if (isShowWhenLockedSupported) 6 else 5
         SegmentedSwitchItem(
             headline = stringResource(Res.string.shopping_mode_auto_sync),
             supporting = stringResource(Res.string.shopping_mode_auto_sync_hint),
@@ -126,6 +129,14 @@ private fun LazyListScope.shoppingModeSettings(
             headline = stringResource(Res.string.shopping_mode_done_last),
             checked = settings.doneItemsLast,
             onCheckedChange = viewModel::setDoneItemsLast,
+            index = count - 2,
+            count = count,
+        )
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.shopping_mode_smaller_text),
+            supporting = stringResource(Res.string.shopping_mode_smaller_text_hint),
+            checked = settings.smallerText,
+            onCheckedChange = viewModel::setSmallerText,
             index = count - 1,
             count = count,
         )

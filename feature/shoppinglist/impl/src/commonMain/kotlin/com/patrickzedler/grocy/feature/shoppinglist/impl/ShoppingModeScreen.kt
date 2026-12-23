@@ -22,6 +22,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonDefaults.IconButtonWidthOption
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.SegmentedListItem
@@ -48,6 +49,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntOffset
@@ -81,6 +83,7 @@ import com.patrickzedler.grocy.core.forms.ProductThumbnailButton
 import com.patrickzedler.grocy.core.forms.emptyListItem
 import com.patrickzedler.grocy.core.forms.filterGapItem
 import com.patrickzedler.grocy.core.forms.showsPullIndicator
+import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
 import com.patrickzedler.grocy.core.model.sync.SyncState
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.resources.Res
@@ -129,6 +132,7 @@ internal fun ShoppingModeScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refresh by viewModel.refresh.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val size = ShoppingModeSize.of(settings)
     val snackbarHostState = remember { SnackbarHostState() }
 
     KeepScreenOn(enabled = settings?.keepScreenOn == true)
@@ -192,7 +196,7 @@ internal fun ShoppingModeScreen(
     ) {
         if (current == null) return@SegmentedListScreen
         edgeToEdgeItem(key = "filters") { contentPadding ->
-            CompositionLocalProvider(LocalChipSize provides ChipSize.LARGE) {
+            CompositionLocalProvider(LocalChipSize provides size.chips) {
                 ShoppingListFilterBar(
                     state = current,
                     onListSelect = viewModel::selectList,
@@ -209,6 +213,7 @@ internal fun ShoppingModeScreen(
         filterGapItem()
         shoppingModeRows(
             state = current,
+            size = size,
             refresh = refresh,
             collapsedGroups = viewModel.collapsedGroups,
             toggle = toggle,
@@ -228,7 +233,7 @@ internal fun ShoppingModeScreen(
                         Res.string.stock_overview_total_value,
                         formatCurrency(value, current.currency, current.priceDecimals),
                     ),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = size.totalStyle,
                     modifier = Modifier.padding(top = GroupTitleTopPadding),
                 )
             }
@@ -238,6 +243,7 @@ internal fun ShoppingModeScreen(
 
 private fun LazyListScope.shoppingModeRows(
     state: ShoppingListUiState,
+    size: ShoppingModeSize,
     refresh: RefreshState,
     collapsedGroups: Set<ShoppingListGroupTitle>,
     toggle: GroupToggle?,
@@ -279,6 +285,7 @@ private fun LazyListScope.shoppingModeRows(
             ) {
                 ShoppingModeGroupTitle(
                     text = groupTitleText(title),
+                    size = size,
                     expanded = !collapsed,
                     onToggle = { onToggleGroup(title) },
                     isFirst = groupIndex == 0,
@@ -296,6 +303,7 @@ private fun LazyListScope.shoppingModeRows(
             ShoppingModeRowItem(
                 row = row,
                 style = style,
+                size = size,
                 sync = state.syncStates[row.id],
                 index = index,
                 count = group.rows.size,
@@ -347,6 +355,7 @@ private const val GROUP_FADE_MILLIS = 150
 @Composable
 private fun ShoppingModeGroupTitle(
     text: String,
+    size: ShoppingModeSize,
     expanded: Boolean,
     onToggle: () -> Unit,
     isFirst: Boolean,
@@ -388,7 +397,7 @@ private fun ShoppingModeGroupTitle(
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.titleLargeEmphasized,
+            style = size.groupTitleStyle,
             color = MaterialTheme.colorScheme.secondary,
             modifier = Modifier
                 .weight(1f)
@@ -448,12 +457,14 @@ private const val TAP_INDICATION_DELAY_MILLIS = 100L
  * A row of the shopping mode: the checkbox shows whether the item is done, a tap anywhere checks
  * it off or on again; the title in headline small wraps instead of being cut off, struck
  * through once done; note and chips large below it. Only the picture at its end, if shown, does
- * something else: a tap on it shows it large.
+ * something else: a tap on it shows it large. In [ShoppingModeSize.LIST] it has the shopping
+ * list's sizes and no checkbox, the struck through title shows what is done.
  */
 @Composable
 private fun ShoppingModeRowItem(
     row: ShoppingListRow,
     style: ShoppingListRowStyle,
+    size: ShoppingModeSize,
     sync: SyncState?,
     index: Int,
     count: Int,
@@ -478,20 +489,29 @@ private fun ShoppingModeRowItem(
                 toggleableState = ToggleableState(row.done)
             }
             .clickCursor(),
-        leadingContent = {
-            LeadingTrailingContentWrapper {
-                // The item handles the tap, the checkbox only shows the state
-                Checkbox(checked = row.done, onCheckedChange = null)
+        leadingContent = if (size.hasCheckbox) {
+            {
+                LeadingTrailingContentWrapper {
+                    // The item handles the tap, the checkbox only shows the state
+                    Checkbox(checked = row.done, onCheckedChange = null)
+                }
             }
+        } else {
+            null
         },
         trailingContent = style.pictureOf(row)?.let { fileName ->
             { ProductThumbnailButton(fileName, loadThumbnail, onShowPicture) }
         },
         supportingContent = supportingContent?.let { content ->
-            {
-                CompositionLocalProvider(LocalChipSize provides ChipSize.LARGE) {
-                    ProvideTextStyle(MaterialTheme.typography.titleMedium, content)
+            when (size) {
+                ShoppingModeSize.LARGE -> {
+                    {
+                        CompositionLocalProvider(LocalChipSize provides ChipSize.LARGE) {
+                            ProvideTextStyle(MaterialTheme.typography.titleMedium, content)
+                        }
+                    }
                 }
+                ShoppingModeSize.LIST -> content
             }
         },
     ) {
@@ -499,7 +519,7 @@ private fun ShoppingModeRowItem(
             Text(
                 text = row.title,
                 modifier = Modifier.weight(1f, fill = false),
-                style = MaterialTheme.typography.headlineSmall,
+                style = size.titleStyle,
                 // Grocy writes notes in italics
                 fontStyle = if (row.productId == null) FontStyle.Italic else null,
                 textDecoration = if (row.done) TextDecoration.LineThrough else null,
@@ -509,7 +529,10 @@ private fun ShoppingModeRowItem(
                     LocalContentColor.current
                 },
             )
-            SyncIndicator(sync, iconSize = SyncIconSize)
+            when (size) {
+                ShoppingModeSize.LARGE -> SyncIndicator(sync, iconSize = SyncIconSize)
+                ShoppingModeSize.LIST -> SyncIndicator(sync)
+            }
         }
     }
 }
@@ -523,3 +546,38 @@ private val GroupTitleVerticalPadding = 4.dp
 
 // As large as the icons of the larger text
 private val SyncIconSize = 24.dp
+
+/**
+ * The sizes of the shopping mode: [LARGE] to read at arm's length, [LIST] the shopping list's
+ * ("Use smaller text"), without checkboxes, to see more items at once.
+ */
+internal enum class ShoppingModeSize(val chips: ChipSize, val hasCheckbox: Boolean) {
+    LARGE(ChipSize.LARGE, hasCheckbox = true),
+    LIST(ChipSize.DEFAULT, hasCheckbox = false),
+    ;
+
+    companion object {
+        /** Large until the settings are read, which is how most open it. */
+        fun of(settings: ShoppingModeSettings?): ShoppingModeSize =
+            if (settings?.smallerText == true) LIST else LARGE
+    }
+}
+
+// The list's title is the item's default text, its group titles are GroupTitle's
+private val ShoppingModeSize.titleStyle: TextStyle
+    @Composable get() = when (this) {
+        ShoppingModeSize.LARGE -> MaterialTheme.typography.headlineSmall
+        ShoppingModeSize.LIST -> LocalTextStyle.current
+    }
+
+private val ShoppingModeSize.groupTitleStyle: TextStyle
+    @Composable get() = when (this) {
+        ShoppingModeSize.LARGE -> MaterialTheme.typography.titleLargeEmphasized
+        ShoppingModeSize.LIST -> MaterialTheme.typography.titleSmall
+    }
+
+private val ShoppingModeSize.totalStyle: TextStyle
+    @Composable get() = when (this) {
+        ShoppingModeSize.LARGE -> MaterialTheme.typography.titleLarge
+        ShoppingModeSize.LIST -> MaterialTheme.typography.titleSmall
+    }

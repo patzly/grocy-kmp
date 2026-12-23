@@ -71,6 +71,8 @@ internal class ShoppingModeSettingsViewModel(
 
     fun setDoneItemsLast(doneItemsLast: Boolean) = update { it.copy(doneItemsLast = doneItemsLast) }
 
+    fun setSmallerText(smallerText: Boolean) = update { it.copy(smallerText = smallerText) }
+
     fun setUnknownProductAsNote(asNote: Boolean) = update { it.copy(unknownProductAsNote = asNote) }
 
     private fun update(transform: (ShoppingModeSettings) -> ShoppingModeSettings) {

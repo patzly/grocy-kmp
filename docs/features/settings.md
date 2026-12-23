@@ -67,8 +67,8 @@ external), "Sound on scan", and on Android "Built-in scanner" with its broadcast
 ## Notifications and shopping list
 
 Notifications: `notifications.md`. Shopping list: auto sync of the shopping mode with its
-interval, keep screen on, checked items at the bottom, show on lock screen, and "Save unknown
-products as notes" (a new item's text that names no product becomes its note).
+interval, keep screen on, show on lock screen, checked items at the bottom, smaller text, and
+"Save unknown products as notes" (a new item's text that names no product becomes its note).
 
 ## Backup and restore
 

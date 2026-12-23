@@ -1204,6 +1204,8 @@
   <string name="shopping_mode_show_when_locked">Show on lock screen</string>
   <string name="shopping_mode_show_when_locked_hint">Opens without unlocking, the rest of the app stays locked</string>
   <string name="shopping_mode_done_last">Show checked items at the bottom</string>
+  <string name="shopping_mode_smaller_text">Use smaller text</string>
+  <string name="shopping_mode_smaller_text_hint">Rows like in the shopping list, to see more items at once</string>
   <string name="shopping_list_add_missing">Add products that are below defined min. stock amount</string>
   <string name="shopping_list_add_overdue_expired">Add overdue/expired products</string>
   <string name="shopping_list_add_to_stock">Add this item to stock</string>

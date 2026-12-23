@@ -50,7 +50,9 @@
 
 - Opened from the start screen and the list's toolbar, beside the list. Large type
   (`ChipSize.LARGE`), a tap anywhere on a row checks it off, no swiping or menu. With the
-  setting, done items move into a last "Done" group.
+  setting, done items move into a last "Done" group. "Use smaller text" (off by default, like
+  the former app's "Use smaller font") gives the rows the shopping list's sizes, chips included,
+  and leaves out the checkboxes: the struck through title shows what is done, the tap stays.
 - Group titles collapse their rows (kept until the mode closes); expanding makes room first, then
   fades the rows in, so nothing is cut off.
 - Auto sync downloads only the items every interval while shown, so several people can shop

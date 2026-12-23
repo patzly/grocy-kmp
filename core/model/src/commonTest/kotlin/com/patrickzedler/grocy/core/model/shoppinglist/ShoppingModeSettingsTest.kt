@@ -20,8 +20,9 @@ class ShoppingModeSettingsTest {
                 doneItemsLast = false,
                 unknownProductAsNote = true,
                 showWhenLocked = true,
+                smallerText = true,
             ),
-            ShoppingModeSettings.of(false, 60, false, false, true, true),
+            ShoppingModeSettings.of(false, 60, false, false, true, true, true),
         )
     }
 

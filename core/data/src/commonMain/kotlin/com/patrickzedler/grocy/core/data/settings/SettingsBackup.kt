@@ -191,6 +191,7 @@ class SettingsBackup(
                 doneItemsLast = it.doneItemsLast,
                 unknownProductAsNote = it.unknownProductAsNote,
                 showWhenLocked = it.showWhenLocked,
+                smallerText = it.smallerText,
             )
         },
         Section(

@@ -254,6 +254,7 @@ class WebSettingsStoreTest {
             syncIntervalSeconds = 45,
             keepScreenOn = false,
             doneItemsLast = false,
+            smallerText = true,
         )
 
         WebSettingsStore(storage).setShoppingModeSettings(settings)

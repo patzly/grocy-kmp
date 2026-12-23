@@ -187,6 +187,7 @@ class WebSettingsStore internal constructor(
             doneItemsLast = storage.get(SHOPPING_MODE_DONE_LAST)?.toBooleanStrictOrNull(),
             unknownProductAsNote = storage.get(SHOPPING_LIST_UNKNOWN_AS_NOTE)
                 ?.toBooleanStrictOrNull(),
+            smallerText = storage.get(SHOPPING_MODE_SMALLER_TEXT)?.toBooleanStrictOrNull(),
         ),
     )
 
@@ -199,6 +200,7 @@ class WebSettingsStore internal constructor(
         storage.set(SHOPPING_MODE_KEEP_SCREEN_ON, settings.keepScreenOn.toString())
         storage.set(SHOPPING_MODE_DONE_LAST, settings.doneItemsLast.toString())
         storage.set(SHOPPING_LIST_UNKNOWN_AS_NOTE, settings.unknownProductAsNote.toString())
+        storage.set(SHOPPING_MODE_SMALLER_TEXT, settings.smallerText.toString())
         shoppingModeSettingsState.value = settings
     }
 
@@ -439,6 +441,7 @@ class WebSettingsStore internal constructor(
         const val SHOPPING_MODE_SYNC_INTERVAL = "grocy.shoppingModeSyncInterval"
         const val SHOPPING_MODE_KEEP_SCREEN_ON = "grocy.shoppingModeKeepScreenOn"
         const val SHOPPING_MODE_DONE_LAST = "grocy.shoppingModeDoneLast"
+        const val SHOPPING_MODE_SMALLER_TEXT = "grocy.shoppingModeSmallerText"
         const val SHOPPING_LIST_UNKNOWN_AS_NOTE = "grocy.shoppingListUnknownAsNote"
         const val RECIPES_FIELDS = "grocy.recipesFields"
         const val RECIPES_GROUPING = "grocy.recipesGrouping"

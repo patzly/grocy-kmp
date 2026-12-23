@@ -40,7 +40,7 @@ class SettingsBackupTest {
             fields = setOf(StockOverviewField.VALUE),
             grouping = StockOverviewGrouping.PRODUCT_GROUP,
         ),
-        shoppingModeSettings = ShoppingModeSettings(syncIntervalSeconds = 30),
+        shoppingModeSettings = ShoppingModeSettings(syncIntervalSeconds = 30, smallerText = true),
         behaviorSettings = BehaviorSettings(productFactsSources = setOf(ProductFactsSource.FOOD)),
         scannerForms = setOf(ScannerForm.PURCHASE),
         choresOverviewOptions = ChoresOverviewOptions(ascending = false, sortUserfield = "room"),

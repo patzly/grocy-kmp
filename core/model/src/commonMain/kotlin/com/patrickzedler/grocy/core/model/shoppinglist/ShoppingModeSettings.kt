@@ -6,8 +6,9 @@ import kotlinx.serialization.Serializable
  * How the shopping mode behaves, kept on the device: whether it downloads the list by itself
  * every [syncIntervalSeconds] so several people can shop together, whether it keeps the screen
  * on, whether it shows above the lock screen ([showWhenLocked], Android only) and whether done
- * items move to the end of their group; and whether what is typed as the product of a new item
- * and names none becomes its note ([unknownProductAsNote]).
+ * items move to the end of their group; whether its rows are as small as the shopping list's
+ * ([smallerText]); and whether what is typed as the product of a new item and names none becomes
+ * its note ([unknownProductAsNote]).
  */
 @Serializable
 data class ShoppingModeSettings(
@@ -17,6 +18,7 @@ data class ShoppingModeSettings(
     val doneItemsLast: Boolean = true,
     val unknownProductAsNote: Boolean = false,
     val showWhenLocked: Boolean = false,
+    val smallerText: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_SYNC_INTERVAL_SECONDS = 10
@@ -32,6 +34,7 @@ data class ShoppingModeSettings(
             doneItemsLast: Boolean?,
             unknownProductAsNote: Boolean? = null,
             showWhenLocked: Boolean? = null,
+            smallerText: Boolean? = null,
         ): ShoppingModeSettings {
             val default = ShoppingModeSettings()
             return ShoppingModeSettings(
@@ -43,6 +46,7 @@ data class ShoppingModeSettings(
                 doneItemsLast = doneItemsLast ?: default.doneItemsLast,
                 unknownProductAsNote = unknownProductAsNote ?: default.unknownProductAsNote,
                 showWhenLocked = showWhenLocked ?: default.showWhenLocked,
+                smallerText = smallerText ?: default.smallerText,
             )
         }
     }

@@ -87,6 +87,7 @@ class ShoppingModeSettingsViewModelTest {
         viewModel.setKeepScreenOn(false)
         viewModel.setShowWhenLocked(true)
         viewModel.setDoneItemsLast(false)
+        viewModel.setSmallerText(true)
         advanceUntilIdle()
 
         val settings = settingsStore.shoppingModeSettings.value
@@ -94,6 +95,7 @@ class ShoppingModeSettingsViewModelTest {
         assertFalse(settings.keepScreenOn)
         assertTrue(settings.showWhenLocked)
         assertFalse(settings.doneItemsLast)
+        assertTrue(settings.smallerText)
         assertEquals(20, settings.syncIntervalSeconds)
     }
 }

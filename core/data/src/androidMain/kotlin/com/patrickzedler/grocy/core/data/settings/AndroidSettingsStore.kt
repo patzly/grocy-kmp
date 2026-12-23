@@ -190,6 +190,7 @@ class AndroidSettingsStore(
                 doneItemsLast = it[SHOPPING_MODE_DONE_LAST],
                 unknownProductAsNote = it[SHOPPING_LIST_UNKNOWN_AS_NOTE],
                 showWhenLocked = it[SHOPPING_MODE_SHOW_WHEN_LOCKED],
+                smallerText = it[SHOPPING_MODE_SMALLER_TEXT],
             )
         }
         .distinctUntilChanged()
@@ -202,6 +203,7 @@ class AndroidSettingsStore(
             it[SHOPPING_MODE_DONE_LAST] = settings.doneItemsLast
             it[SHOPPING_LIST_UNKNOWN_AS_NOTE] = settings.unknownProductAsNote
             it[SHOPPING_MODE_SHOW_WHEN_LOCKED] = settings.showWhenLocked
+            it[SHOPPING_MODE_SMALLER_TEXT] = settings.smallerText
         }
     }
 
@@ -429,6 +431,7 @@ class AndroidSettingsStore(
         val SHOPPING_MODE_SHOW_WHEN_LOCKED =
             booleanPreferencesKey("shopping_mode_show_when_locked")
         val SHOPPING_MODE_DONE_LAST = booleanPreferencesKey("shopping_mode_done_last")
+        val SHOPPING_MODE_SMALLER_TEXT = booleanPreferencesKey("shopping_mode_smaller_text")
         val SHOPPING_LIST_UNKNOWN_AS_NOTE = booleanPreferencesKey("shopping_list_unknown_as_note")
         val RECIPES_FIELDS = stringPreferencesKey("recipes_fields")
         val RECIPES_GROUPING = stringPreferencesKey("recipes_grouping")
