@@ -1179,6 +1179,8 @@
   <string name="shopping_mode_show_when_locked">Kilit ekranında göster</string>
   <string name="shopping_mode_show_when_locked_hint">Kilit açmadan açılır, uygulamanın geri kalanı kilitli kalır</string>
   <string name="shopping_mode_done_last">İşaretlenen ürünleri en altta göster</string>
+  <string name="shopping_mode_smaller_text">Daha küçük metin kullan</string>
+  <string name="shopping_mode_smaller_text_hint">Aynı anda daha fazla ürün görmek için alışveriş listesindeki gibi satırlar</string>
   <string name="shopping_list_add_missing">Min. stok miktarının altındaki ürünleri ekle</string>
   <string name="shopping_list_add_overdue_expired">Tarihi geçmiş ve son kullanma tarihi dolmuş ürünleri ekle</string>
   <string name="shopping_list_add_to_stock">Bu öğeyi stoğa ekle</string>
