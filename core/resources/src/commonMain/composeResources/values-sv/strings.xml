@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Daglig avisering</string>
   <string name="notifications_time">Tid</string>
+  <string name="notifications_features">Områden</string>
+  <string name="notifications_off">Av</string>
+  <string name="notifications_daily_at">Dagligen kl. %1$s</string>
   <string name="notifications_names_and">%1$s och %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s och %2$d till</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Återställ standard</string>
   <string name="notifications_shopping_when_added">När varor läggs till</string>
   <string name="notifications_shopping_when_checked_off">När varor bockas av</string>
+  <string name="notifications_shopping_when_both">När varor läggs till eller bockas av</string>
   <string name="notifications_shopping_hint">Grocy kan inte meddela appen själv, så appen letar regelbundet efter ändringar. En avisering kan ta några minuter.</string>
   <string name="notifications_shopping_added">Tillagt: %1$s</string>
   <string name="notifications_shopping_checked_off">Avbockat: %1$s</string>
