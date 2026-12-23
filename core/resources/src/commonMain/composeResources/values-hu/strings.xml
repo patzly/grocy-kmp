@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Napi értesítés</string>
   <string name="notifications_time">Időpont</string>
+  <string name="notifications_features">Területek</string>
+  <string name="notifications_off">Ki</string>
+  <string name="notifications_daily_at">Naponta %1$s-kor</string>
   <string name="notifications_names_and">%1$s és %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s és még %2$d</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Alapértelmezés visszaállítása</string>
   <string name="notifications_shopping_when_added">Amikor tételeket adnak hozzá</string>
   <string name="notifications_shopping_when_checked_off">Amikor tételeket kipipálnak</string>
+  <string name="notifications_shopping_when_both">Amikor tételeket adnak hozzá vagy kipipálnak</string>
   <string name="notifications_shopping_hint">A Grocy magától nem tudja értesíteni az alkalmazást, ezért az alkalmazás rendszeresen keresi a változásokat. Egy értesítés néhány percig is tarthat.</string>
   <string name="notifications_shopping_added">Hozzáadva: %1$s</string>
   <string name="notifications_shopping_checked_off">Kipipálva: %1$s</string>
