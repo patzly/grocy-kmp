@@ -1180,7 +1180,6 @@
   <string name="shopping_mode_show_when_locked_hint">Öppnas utan att låsa upp, resten av appen förblir låst</string>
   <string name="shopping_mode_done_last">Visa avbockade varor längst ned</string>
   <string name="shopping_mode_smaller_text">Använd mindre text</string>
-  <string name="shopping_mode_smaller_text_hint">Rader som i inköpslistan, så att du ser fler varor på en gång</string>
   <string name="shopping_list_add_missing">Lägg till produkter som understiger det angivna minsta lagersaldot</string>
   <string name="shopping_list_add_overdue_expired">Lägg till produkter vars bäst före-datum eller sista förbrukningsdag har passerat</string>
   <string name="shopping_list_add_to_stock">Lägg till den här varan i lagret</string>
