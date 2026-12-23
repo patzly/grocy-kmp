@@ -1213,6 +1213,8 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="shopping_mode_show_when_locked">Mostrar en la pantalla de bloqueo</string>
   <string name="shopping_mode_show_when_locked_hint">Se abre sin desbloquear; el resto de la aplicación sigue bloqueada</string>
   <string name="shopping_mode_done_last">Mostrar los artículos marcados al final</string>
+  <string name="shopping_mode_smaller_text">Usar texto más pequeño</string>
+  <string name="shopping_mode_smaller_text_hint">Filas como en la lista de la compra, para ver más artículos a la vez</string>
   <string name="shopping_list_add_missing">Añadir los productos por debajo de su stock mínimo</string>
   <string name="shopping_list_add_overdue_expired">Añadir productos con fecha límite superada o caducados</string>
   <string name="shopping_list_add_to_stock">Añadir este artículo al stock</string>
