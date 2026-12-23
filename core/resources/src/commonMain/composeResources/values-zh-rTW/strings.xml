@@ -1505,6 +1505,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">每日通知</string>
   <string name="notifications_time">時間</string>
+  <string name="notifications_features">功能</string>
+  <string name="notifications_off">關閉</string>
+  <string name="notifications_daily_at">每天 %1$s</string>
   <string name="notifications_names_and">%1$s和%2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="other">%1$s及另外 %2$d 個</item>
@@ -1811,6 +1814,7 @@
   <string name="start_layout_reset">還原預設值</string>
   <string name="notifications_shopping_when_added">新增項目時</string>
   <string name="notifications_shopping_when_checked_off">勾選項目時</string>
+  <string name="notifications_shopping_when_both">新增或勾選項目時</string>
   <string name="notifications_shopping_hint">Grocy 無法主動通知應用程式，因此應用程式會定期檢查變更。通知可能需要幾分鐘。</string>
   <string name="notifications_shopping_added">已新增：%1$s</string>
   <string name="notifications_shopping_checked_off">已勾選：%1$s</string>
