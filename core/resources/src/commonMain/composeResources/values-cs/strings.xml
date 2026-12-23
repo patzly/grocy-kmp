@@ -1246,6 +1246,7 @@
   <string name="shopping_mode_show_when_locked_hint">Otevře se bez odemknutí, zbytek aplikace zůstane zamčený</string>
   <string name="shopping_mode_done_last">Zobrazit odškrtnuté položky dole</string>
   <string name="shopping_mode_smaller_text">Použít menší text</string>
+  <string name="shopping_mode_smaller_text_hint">Abyste viděli více položek najednou</string>
   <string name="shopping_list_add_missing">Přidat produkty se stavem pod minimální zásobou</string>
   <string name="shopping_list_add_overdue_expired">Přidat prošlé produkty</string>
   <string name="shopping_list_add_to_stock">Přidat tuto položku do zásob</string>
