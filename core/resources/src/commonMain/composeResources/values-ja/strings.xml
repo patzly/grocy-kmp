@@ -1147,6 +1147,7 @@
   <string name="shopping_mode_show_when_locked_hint">ロックを解除せずに開きます。アプリのほかの部分はロックされたままです</string>
   <string name="shopping_mode_done_last">チェック済みの項目を下に表示</string>
   <string name="shopping_mode_smaller_text">小さい文字を使う</string>
+  <string name="shopping_mode_smaller_text_hint">一度に多くのアイテムを表示します</string>
   <string name="shopping_list_add_missing">最低数量未満の物品をリストに追加</string>
   <string name="shopping_list_add_overdue_expired">期限切れ物品をリストに追加</string>
   <string name="shopping_list_add_to_stock">この項目をストックに追加</string>
