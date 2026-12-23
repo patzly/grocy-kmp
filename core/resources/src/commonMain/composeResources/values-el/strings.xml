@@ -1179,6 +1179,8 @@
   <string name="shopping_mode_show_when_locked">Εμφάνιση στην οθόνη κλειδώματος</string>
   <string name="shopping_mode_show_when_locked_hint">Ανοίγει χωρίς ξεκλείδωμα, η υπόλοιπη εφαρμογή μένει κλειδωμένη</string>
   <string name="shopping_mode_done_last">Εμφάνιση των τσεκαρισμένων ειδών στο τέλος</string>
+  <string name="shopping_mode_smaller_text">Χρήση μικρότερου κειμένου</string>
+  <string name="shopping_mode_smaller_text_hint">Γραμμές όπως στη λίστα αγορών, για να βλέπετε περισσότερα είδη ταυτόχρονα</string>
   <string name="shopping_list_add_missing">Προσθήκη προϊόντων κάτω από το ελάχιστο απόθεμα</string>
   <string name="shopping_list_add_overdue_expired">Προσθήκη εκπρόθεσμων και ληγμένων προϊόντων</string>
   <string name="shopping_list_add_to_stock">Προσθήκη αυτού του στοιχείου στο απόθεμα</string>
