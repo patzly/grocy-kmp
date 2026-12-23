@@ -18,13 +18,14 @@ Help, Send feedback and the log in its menu. The app's own settings are kept on 
 - Appearance: theme, dynamic color (Android 12+, its contrast follows the system from Android 14),
   hue (`HueSlider`, one tick per step), palette style, contrast. Changes fade the whole app into
   the new colors; hue changes apply at once.
+- One group in this order: the start screen's layout, the date format, "Tall dialogs" and the
+  start screen's "Consume" button.
+- Date format, chosen in a dialog: like the language (with the device's region) or a fixed one.
+  Android writes dates in the app language with the device's region and its first day of the
+  week; the web uses the app language only.
 - "Tall dialogs": dialogs grow to nearly the window's height instead of Material's 600 dp, for
   small phones and large fonts (`LocalTallDialogs`, `ScrollableAlertDialog`). Short dialogs stay
   as high as their content.
-- Date format: like the language (with the device's region) or a fixed one. Android writes dates
-  in the app language with the device's region and its first day of the week; the web uses the
-  app language only.
-- The start screen's layout and its "Consume" button.
 
 ## Server
 
@@ -55,7 +56,8 @@ network permission. Browsers always use their own proxy.
 
 Product databases (each off, `product-facts.md`), "Brand in product name", "Enter dates with
 keyboard" with the order of typed dates, "Use amount for barcode generation" (on), and on Android
-"App icon shortcuts" (`deep-links.md`).
+"App icon shortcuts" (`deep-links.md`). The shortcuts are many switches, so one item with how many
+are on opens them in a dialog, which keeps the page short.
 
 ## Scanner
 

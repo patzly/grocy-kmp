@@ -40,6 +40,9 @@ notification grows instead of a second coming.
 - Permissions are asked for when the user turns a kind on. The page warns only once something is
   on: notifications blocked, exact alarms not allowed, battery optimization on (a link to the list;
   asking directly needs a permission Play restricts).
+- The settings page lists the features, the shopping list right below the stock, each with
+  whether and when its notification comes; its time, topics, "Only what is assigned to me" and
+  "Show now" are in the feature's dialog. Changes count at once, the dialog only closes.
 - All notifications, the shopping list's too, are one group of the app with a summary from two on,
   which carries Grocy's notification icon. Android's own group of mixed icons would show the
   monochrome launcher icon in the status bar. The summary is only the group's head, built from

@@ -7,21 +7,21 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
@@ -54,21 +54,16 @@ import com.patrickzedler.grocy.core.resources.behavior_input
 import com.patrickzedler.grocy.core.resources.behavior_product_databases
 import com.patrickzedler.grocy.core.resources.behavior_product_databases_hint
 import com.patrickzedler.grocy.core.resources.behavior_shortcuts
-import com.patrickzedler.grocy.core.resources.behavior_shortcuts_hint
-import com.patrickzedler.grocy.core.resources.behavior_shortcuts_selected
 import com.patrickzedler.grocy.core.resources.behavior_source_beauty
 import com.patrickzedler.grocy.core.resources.behavior_source_food
 import com.patrickzedler.grocy.core.resources.behavior_source_pet_food
 import com.patrickzedler.grocy.core.resources.behavior_source_products
 import com.patrickzedler.grocy.core.resources.settings_behavior
-import com.patrickzedler.grocy.core.ui.label
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffoldContent
 import org.jetbrains.compose.resources.stringResource
-
-private val ShortcutCountSpacing = 8.dp
 
 /**
  * The open product databases first, off until the user turns them on because barcodes then leave
@@ -85,6 +80,16 @@ internal fun BehaviorSettingsScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val shortcuts by viewModel.shortcuts.collectAsStateWithLifecycle()
+    var showsShortcuts by rememberSaveable { mutableStateOf(false) }
+
+    val shownShortcuts = shortcuts
+    if (showsShortcuts && shownShortcuts != null) {
+        ShortcutsDialog(
+            selection = shownShortcuts,
+            onChange = viewModel::setShortcut,
+            onDismissRequest = { showsShortcuts = false },
+        )
+    }
 
     SettingsScaffold(
         title = stringResource(Res.string.settings_behavior),
@@ -104,7 +109,7 @@ internal fun BehaviorSettingsScreen(
                 onBarcodeUsesAmountChange = viewModel::setBarcodeUsesAmount,
                 onBrandInNameChange = viewModel::setBrandInProductName,
             )
-            shortcuts?.let { shortcutSettings(it, onChange = viewModel::setShortcut) }
+            shortcuts?.let { shortcutSettings(it, onClick = { showsShortcuts = true }) }
         }
     }
 }
@@ -173,46 +178,34 @@ private fun LazyListScope.behaviorSettings(
     }
 }
 
-/** Grouped like the master data, in the order of the launcher, which the note refers to. */
-private fun LazyListScope.shortcutSettings(
-    selection: ShortcutSelection,
-    onChange: (LauncherShortcut, Boolean) -> Unit,
-) {
-    segmentedGroup(key = "shortcuts", title = Res.string.behavior_shortcuts) {
-        SegmentedContainer(index = 0, count = 1) {
-            Column(verticalArrangement = Arrangement.spacedBy(ShortcutCountSpacing)) {
-                Text(
-                    text = stringResource(Res.string.behavior_shortcuts_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                // Read out when it changes, it also tells why the other switches are off limits
-                Text(
-                    text = stringResource(
-                        Res.string.behavior_shortcuts_selected,
-                        selection.selected.size,
-                        selection.max,
-                    ),
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.titleSmall.withTabularNumbers(),
-                )
-            }
-        }
+/** One item for the app icon's shortcuts, they choose in their dialog. */
+private fun LazyListScope.shortcutSettings(selection: ShortcutSelection, onClick: () -> Unit) {
+    segmentedGroup(key = "shortcuts") {
+        ShortcutsItem(selection, onClick)
     }
-    selection.groups.forEach { shortcuts ->
-        segmentedGroup(key = "shortcuts_${shortcuts.first().group.name}") {
-            shortcuts.forEachIndexed { index, shortcut ->
-                SegmentedSwitchItem(
-                    headline = stringResource(shortcut.label),
-                    checked = shortcut in selection.selected,
-                    onCheckedChange = { onChange(shortcut, it) },
-                    index = index,
-                    count = shortcuts.size,
-                    enabled = selection.canChange(shortcut),
-                )
-            }
-        }
-    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ShortcutsItem(selection: ShortcutSelection, onClick: () -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    SegmentedListItem(
+        onClick = {
+            haptic.confirm()
+            onClick()
+        },
+        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+        colors = SegmentedListDefaults.colors(),
+        modifier = Modifier.fillMaxWidth().clickCursor(),
+        verticalAlignment = Alignment.CenterVertically,
+        supportingContent = {
+            Text(
+                text = shortcutCountText(selection),
+                style = LocalTextStyle.current.withTabularNumbers(),
+            )
+        },
+        content = { Text(stringResource(Res.string.behavior_shortcuts)) },
+    )
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -299,7 +292,7 @@ private fun BehaviorSettingsPreview() {
                     chosen = LauncherShortcut.DEFAULT,
                     max = 15,
                 ),
-                onChange = { _, _ -> },
+                onClick = {},
             )
         }
     }

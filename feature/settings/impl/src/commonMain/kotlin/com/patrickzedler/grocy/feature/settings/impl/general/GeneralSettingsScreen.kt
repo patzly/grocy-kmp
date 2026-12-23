@@ -4,13 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -44,15 +42,11 @@ import com.patrickzedler.grocy.core.design.dynamicColorFollowsSystemContrast
 import com.patrickzedler.grocy.core.design.isDynamicColorAvailable
 import com.patrickzedler.grocy.core.model.AppColor
 import com.patrickzedler.grocy.core.model.AppContrast
-import com.patrickzedler.grocy.core.model.AppDateFormat
 import com.patrickzedler.grocy.core.model.AppPaletteStyle
 import com.patrickzedler.grocy.core.model.AppTheme
 import com.patrickzedler.grocy.core.model.AppearanceSettings
 import com.patrickzedler.grocy.core.model.resolveAppLanguage
-import com.patrickzedler.grocy.core.model.text.formatDate
-import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.behavior_date_order_automatic
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode_scanner
 import com.patrickzedler.grocy.core.resources.ic_rounded_contrast
 import com.patrickzedler.grocy.core.resources.ic_rounded_dashboard_customize
@@ -66,7 +60,6 @@ import com.patrickzedler.grocy.core.resources.settings_contrast_dynamic_unsuppor
 import com.patrickzedler.grocy.core.resources.settings_contrast_high
 import com.patrickzedler.grocy.core.resources.settings_contrast_medium
 import com.patrickzedler.grocy.core.resources.settings_contrast_standard
-import com.patrickzedler.grocy.core.resources.settings_date_format
 import com.patrickzedler.grocy.core.resources.settings_general
 import com.patrickzedler.grocy.core.resources.settings_language
 import com.patrickzedler.grocy.core.resources.settings_language_system
@@ -118,6 +111,7 @@ internal fun GeneralSettingsScreen(
     val language by viewModel.language.collectAsStateWithLifecycle()
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var showStartLayoutDialog by rememberSaveable { mutableStateOf(false) }
+    var showDateFormatDialog by rememberSaveable { mutableStateOf(false) }
     val startLayout by viewModel.startLayout.collectAsStateWithLifecycle()
     val behavior by viewModel.behavior.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -140,6 +134,18 @@ internal fun GeneralSettingsScreen(
                     viewModel.saveStartLayout(edited)
                 },
                 onDismissRequest = { showStartLayoutDialog = false },
+            )
+        }
+    }
+
+    if (showDateFormatDialog) {
+        appearance?.let { current ->
+            DateFormatDialog(
+                selected = current.dateFormat,
+                onSelect = { format ->
+                    viewModel.updateAppearance { it.copy(dateFormat = format) }
+                },
+                onDismissRequest = { showDateFormatDialog = false },
             )
         }
     }
@@ -186,6 +192,7 @@ internal fun GeneralSettingsScreen(
                 onLanguageClick = { showLanguageDialog = true },
                 onAppearanceChange = viewModel::updateAppearance,
                 onStartLayoutClick = { showStartLayoutDialog = true },
+                onDateFormatClick = { showDateFormatDialog = true },
                 startScanButton = behavior?.startScanButton
                     .takeIf { viewModel.offersStartScanButton() },
                 onStartScanButtonChange = viewModel::setStartScanButton,
@@ -201,6 +208,7 @@ private fun LazyListScope.generalSettings(
     onLanguageClick: () -> Unit,
     onAppearanceChange: ((AppearanceSettings) -> AppearanceSettings) -> Unit,
     onStartLayoutClick: () -> Unit,
+    onDateFormatClick: () -> Unit,
     startScanButton: Boolean?,
     onStartScanButtonChange: (Boolean) -> Unit,
 ) {
@@ -212,13 +220,24 @@ private fun LazyListScope.generalSettings(
             appearance = appearance,
             onAppearanceChange = onAppearanceChange,
             index = 0,
-            count = 3,
+            count = 2,
         )
         ContrastItem(
             appearance = appearance,
             onContrastChange = { contrast -> onAppearanceChange { it.copy(contrast = contrast) } },
             index = 1,
-            count = 3,
+            count = 2,
+        )
+    }
+    // What the pages show and how: the start screen, dates, dialogs, the start screen's button
+    segmentedGroup(key = "start_layout") {
+        val count = if (startScanButton == null) 3 else 4
+        StartLayoutItem(onClick = onStartLayoutClick, count = count)
+        DateFormatItem(
+            selected = appearance.dateFormat,
+            onClick = onDateFormatClick,
+            index = 1,
+            count = count,
         )
         SegmentedSwitchItem(
             headline = stringResource(Res.string.settings_tall_dialogs),
@@ -226,75 +245,18 @@ private fun LazyListScope.generalSettings(
             checked = appearance.tallDialogs,
             onCheckedChange = { tall -> onAppearanceChange { it.copy(tallDialogs = tall) } },
             index = 2,
-            count = 3,
+            count = count,
             leadingContent = { SettingIcon(Res.drawable.ic_rounded_height) },
         )
-    }
-    segmentedGroup(key = "date_format", title = Res.string.settings_date_format) {
-        DateFormatChoices(
-            selected = appearance.dateFormat,
-            onSelect = { format -> onAppearanceChange { it.copy(dateFormat = format) } },
-        )
-    }
-    segmentedGroup(key = "start_layout") {
-        val count = if (startScanButton == null) 1 else 2
-        StartLayoutItem(onClick = onStartLayoutClick, count = count)
         if (startScanButton != null) {
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.start_scan_button),
                 supporting = stringResource(Res.string.start_scan_button_description),
                 checked = startScanButton,
                 onCheckedChange = onStartScanButtonChange,
-                index = 1,
+                index = 3,
                 count = count,
                 leadingContent = { SettingIcon(Res.drawable.ic_rounded_barcode_scanner) },
-            )
-        }
-    }
-}
-
-/** The date formats, each shown with today's date, the system one as the language writes it. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun DateFormatChoices(
-    selected: AppDateFormat,
-    onSelect: (AppDateFormat) -> Unit,
-) {
-    val haptic = LocalHapticFeedback.current
-    val today = remember { todayEpochDay() }
-    val formats = AppDateFormat.entries
-    // Announced together as one choice
-    Column(
-        modifier = Modifier.selectableGroup(),
-        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-    ) {
-        formats.forEachIndexed { index, format ->
-            SegmentedListItem(
-                selected = format == selected,
-                onClick = {
-                    haptic.confirm()
-                    onSelect(format)
-                },
-                shapes = ListItemDefaults.segmentedShapes(index = index, count = formats.size),
-                colors = SegmentedListDefaults.colors(),
-                modifier = Modifier.fillMaxWidth().clickCursor(),
-                verticalAlignment = Alignment.CenterVertically,
-                leadingContent = {
-                    LeadingTrailingContentWrapper {
-                        // The item handles the click, the radio button only shows the choice
-                        RadioButton(selected = format == selected, onClick = null)
-                    }
-                },
-                content = {
-                    val example = formatDate(today, format)
-                    Text(
-                        if (format == AppDateFormat.SYSTEM) {
-                            stringResource(Res.string.behavior_date_order_automatic, example)
-                        } else {
-                            example
-                        },
-                    )
-                },
             )
         }
     }
@@ -487,7 +449,7 @@ private fun ControlItem(
 }
 
 @Composable
-private fun SettingIcon(icon: DrawableResource) {
+internal fun SettingIcon(icon: DrawableResource) {
     LeadingTrailingContentWrapper {
         Icon(painter = painterResource(icon), contentDescription = null)
     }
@@ -513,6 +475,7 @@ private fun GeneralSettingsPreview() {
                 onLanguageClick = {},
                 onAppearanceChange = {},
                 onStartLayoutClick = {},
+                onDateFormatClick = {},
                 startScanButton = true,
                 onStartScanButtonChange = {},
             )

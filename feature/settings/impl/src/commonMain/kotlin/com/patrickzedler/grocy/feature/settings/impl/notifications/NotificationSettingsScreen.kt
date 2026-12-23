@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.notifications.ShowNowResult
-import com.patrickzedler.grocy.core.design.withTabularNumbers
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -38,18 +37,15 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.PickTimeDialog
-import com.patrickzedler.grocy.core.forms.clockTimeText
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.notifications.NotificationSettings
 import com.patrickzedler.grocy.core.model.notifications.NotificationTopic
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListNotificationSettings
 import com.patrickzedler.grocy.core.model.notifications.ShoppingListNotificationType
-import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.chores_status_due_soon
 import com.patrickzedler.grocy.core.resources.chores_status_due_today
 import com.patrickzedler.grocy.core.resources.chores_status_overdue
-import com.patrickzedler.grocy.core.resources.ic_rounded_schedule
 import com.patrickzedler.grocy.core.resources.ic_rounded_warning
 import com.patrickzedler.grocy.core.resources.masterdata_batteries
 import com.patrickzedler.grocy.core.resources.masterdata_chores
@@ -64,17 +60,15 @@ import com.patrickzedler.grocy.core.resources.notifications_browser
 import com.patrickzedler.grocy.core.resources.notifications_browser_hint
 import com.patrickzedler.grocy.core.resources.notifications_category_icons
 import com.patrickzedler.grocy.core.resources.notifications_category_icons_hint
-import com.patrickzedler.grocy.core.resources.notifications_daily
+import com.patrickzedler.grocy.core.resources.notifications_daily_at
 import com.patrickzedler.grocy.core.resources.notifications_exact
 import com.patrickzedler.grocy.core.resources.notifications_exact_hint
-import com.patrickzedler.grocy.core.resources.notifications_only_mine
-import com.patrickzedler.grocy.core.resources.notifications_shopping_hint
+import com.patrickzedler.grocy.core.resources.notifications_features
+import com.patrickzedler.grocy.core.resources.notifications_off
 import com.patrickzedler.grocy.core.resources.notifications_shopping_when_added
+import com.patrickzedler.grocy.core.resources.notifications_shopping_when_both
 import com.patrickzedler.grocy.core.resources.notifications_shopping_when_checked_off
 import com.patrickzedler.grocy.core.resources.notifications_show_failed
-import com.patrickzedler.grocy.core.resources.notifications_show_now
-import com.patrickzedler.grocy.core.resources.notifications_show_now_hint
-import com.patrickzedler.grocy.core.resources.notifications_time
 import com.patrickzedler.grocy.core.resources.product_group_stock
 import com.patrickzedler.grocy.core.resources.settings_general
 import com.patrickzedler.grocy.core.resources.settings_notifications
@@ -119,6 +113,8 @@ internal fun NotificationSettingsScreen(
         mutableStateOf<ShoppingListNotificationType?>(null)
     }
     var timePickerKind by rememberSaveable { mutableStateOf<NotificationKind?>(null) }
+    var openKind by rememberSaveable { mutableStateOf<NotificationKind?>(null) }
+    var isShoppingListOpen by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(access.permission, pendingKind, pendingShowNow, pendingShoppingList) {
         if (access.permission != NotificationPermission.Granted) return@LaunchedEffect
@@ -180,46 +176,64 @@ internal fun NotificationSettingsScreen(
                     )
                 }
             }
-            shownNotificationKinds(currentConfig).forEach { kind ->
-                notificationGroup(
-                    kind = kind,
-                    settings = current,
-                    config = currentConfig,
-                    viewModel = viewModel,
-                    onEnable = {
-                        if (access.permission == NotificationPermission.Granted) {
-                            viewModel.setEnabled(kind, true)
-                        } else {
-                            pendingKind = kind
-                            requestAccess()
-                        }
-                    },
-                    onShowNow = {
-                        if (access.permission == NotificationPermission.Granted) {
-                            viewModel.showNow(kind)
-                        } else {
-                            pendingShowNow = kind
-                            requestAccess()
-                        }
-                    },
-                    onTimeClick = { timePickerKind = kind },
-                )
-                // Right below the stock, like on the start screen
-                if (kind == NotificationKind.STOCK && currentConfig.shoppingList) {
-                    shoppingListGroup(
-                        settings = shoppingListNotifications,
-                        onChange = { type, enabled ->
-                            if (!enabled || access.permission == NotificationPermission.Granted) {
-                                viewModel.setShoppingList(type, enabled)
-                            } else {
-                                pendingShoppingList = type
-                                requestAccess()
-                            }
-                        },
-                    )
-                }
-            }
+            featureItems(
+                kinds = shownNotificationKinds(currentConfig),
+                settings = current,
+                shoppingList = shoppingListNotifications.takeIf { currentConfig.shoppingList },
+                onKindClick = { openKind = it },
+                onShoppingListClick = { isShoppingListOpen = true },
+            )
         }
+    }
+
+    val dialogKind = openKind
+    val dialogSettings = settings
+    val dialogConfig = config
+    if (dialogKind != null && dialogSettings != null && dialogConfig != null) {
+        NotificationKindDialog(
+            kind = dialogKind,
+            settings = dialogSettings[dialogKind],
+            topics = shownNotificationTopics(dialogKind, dialogConfig),
+            canOnlyMine = canNotifyOnlyMine(dialogKind, dialogConfig),
+            isShowingNow = viewModel.showingNow == dialogKind,
+            onEnabledChange = { enabled ->
+                when {
+                    !enabled -> viewModel.setEnabled(dialogKind, false)
+                    access.permission == NotificationPermission.Granted ->
+                        viewModel.setEnabled(dialogKind, true)
+                    else -> {
+                        pendingKind = dialogKind
+                        requestAccess()
+                    }
+                }
+            },
+            onTimeClick = { timePickerKind = dialogKind },
+            onTopicChange = viewModel::setTopic,
+            onOnlyMineChange = { viewModel.setOnlyMine(dialogKind, it) },
+            onShowNow = {
+                if (access.permission == NotificationPermission.Granted) {
+                    viewModel.showNow(dialogKind)
+                } else {
+                    pendingShowNow = dialogKind
+                    requestAccess()
+                }
+            },
+            onDismissRequest = { openKind = null },
+        )
+    }
+    if (isShoppingListOpen) {
+        ShoppingListNotificationDialog(
+            settings = shoppingList ?: ShoppingListNotificationSettings(),
+            onChange = { type, enabled ->
+                if (!enabled || access.permission == NotificationPermission.Granted) {
+                    viewModel.setShoppingList(type, enabled)
+                } else {
+                    pendingShoppingList = type
+                    requestAccess()
+                }
+            },
+            onDismissRequest = { isShoppingListOpen = false },
+        )
     }
 
     val pickerKind = timePickerKind
@@ -306,95 +320,80 @@ private fun LazyListScope.notificationNotices(
     }
 }
 
-/** What others do on the shopping lists; there is nothing that gets due, so no time either. */
-private fun LazyListScope.shoppingListGroup(
-    settings: ShoppingListNotificationSettings,
-    onChange: (ShoppingListNotificationType, Boolean) -> Unit,
+/**
+ * An item per feature, the shopping lists right below the stock like on the start screen; each
+ * opens its dialog and tells whether and when its notification comes.
+ */
+private fun LazyListScope.featureItems(
+    kinds: List<NotificationKind>,
+    settings: NotificationSettings,
+    shoppingList: ShoppingListNotificationSettings?,
+    onKindClick: (NotificationKind) -> Unit,
+    onShoppingListClick: () -> Unit,
 ) {
-    segmentedGroup(key = "shopping_list", title = Res.string.shopping_list_list) {
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.notifications_shopping_when_added),
-            supporting = stringResource(Res.string.notifications_shopping_hint),
-            checked = ShoppingListNotificationType.ADDED in settings,
-            onCheckedChange = { onChange(ShoppingListNotificationType.ADDED, it) },
-            index = 0,
-            count = 2,
-        )
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.notifications_shopping_when_checked_off),
-            checked = ShoppingListNotificationType.CHECKED_OFF in settings,
-            onCheckedChange = { onChange(ShoppingListNotificationType.CHECKED_OFF, it) },
-            index = 1,
-            count = 2,
-        )
+    val entries = featureEntries(kinds, hasShoppingList = shoppingList != null)
+    segmentedGroup(key = "features", title = Res.string.notifications_features) {
+        entries.forEachIndexed { index, entry ->
+            if (entry == null) {
+                FeatureItem(
+                    title = Res.string.shopping_list_list,
+                    summary = stringResource(
+                        shoppingListSummary(shoppingList ?: ShoppingListNotificationSettings()),
+                    ),
+                    index = index,
+                    count = entries.size,
+                    onClick = onShoppingListClick,
+                )
+            } else {
+                val current = settings[entry]
+                FeatureItem(
+                    title = entry.title,
+                    summary = if (current.enabled) {
+                        stringResource(
+                            Res.string.notifications_daily_at,
+                            minuteOfDayText(current.minuteOfDay),
+                        )
+                    } else {
+                        stringResource(Res.string.notifications_off)
+                    },
+                    index = index,
+                    count = entries.size,
+                    onClick = { onKindClick(entry) },
+                )
+            }
+        }
     }
 }
 
-private fun LazyListScope.notificationGroup(
-    kind: NotificationKind,
-    settings: NotificationSettings,
-    config: ServerConfig,
-    viewModel: NotificationSettingsViewModel,
-    onEnable: () -> Unit,
-    onShowNow: () -> Unit,
-    onTimeClick: () -> Unit,
-) {
-    segmentedGroup(key = kind.name, title = kind.title) {
-        val current = settings[kind]
-        val topics = shownNotificationTopics(kind, config)
-        val canOnlyMine = canNotifyOnlyMine(kind, config)
-        // Time, topics, assigned and showing now follow only while it is on
-        val count = if (current.enabled) {
-            topics.size + if (canOnlyMine) FIXED_ITEMS + 1 else FIXED_ITEMS
-        } else {
-            1
-        }
-        var index = 0
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.notifications_daily),
-            checked = current.enabled,
-            onCheckedChange = { enabled ->
-                if (enabled) onEnable() else viewModel.setEnabled(kind, false)
-            },
-            index = index++,
-            count = count,
-        )
-        if (current.enabled) {
-            TimeItem(current.minuteOfDay, index++, count, onTimeClick)
-            topics.forEach { topic ->
-                SegmentedSwitchItem(
-                    headline = stringResource(topic.label),
-                    checked = topic in current.topics,
-                    onCheckedChange = { viewModel.setTopic(topic, it) },
-                    index = index++,
-                    count = count,
-                )
-            }
-            if (canOnlyMine) {
-                SegmentedSwitchItem(
-                    headline = stringResource(Res.string.notifications_only_mine),
-                    checked = current.onlyMine,
-                    onCheckedChange = { viewModel.setOnlyMine(kind, it) },
-                    index = index++,
-                    count = count,
-                )
-            }
-            NoticeItem(
-                title = Res.string.notifications_show_now,
-                text = Res.string.notifications_show_now_hint,
-                index = index,
-                count = count,
-                icon = false,
-                isLoading = viewModel.showingNow == kind,
-                onClick = onShowNow,
-            )
-        }
+/** The [kinds] in their order with null for the shopping lists, right below the stock. */
+internal fun featureEntries(
+    kinds: List<NotificationKind>,
+    hasShoppingList: Boolean,
+): List<NotificationKind?> = kinds.flatMap { kind ->
+    if (kind == NotificationKind.STOCK && hasShoppingList) listOf(kind, null) else listOf(kind)
+}
+
+/** What the shopping lists' item tells about their notifications. */
+internal fun shoppingListSummary(settings: ShoppingListNotificationSettings): StringResource {
+    val added = ShoppingListNotificationType.ADDED in settings
+    val checkedOff = ShoppingListNotificationType.CHECKED_OFF in settings
+    return when {
+        added && checkedOff -> Res.string.notifications_shopping_when_both
+        added -> Res.string.notifications_shopping_when_added
+        checkedOff -> Res.string.notifications_shopping_when_checked_off
+        else -> Res.string.notifications_off
     }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun TimeItem(minuteOfDay: Int, index: Int, count: Int, onClick: () -> Unit) {
+private fun FeatureItem(
+    title: StringResource,
+    summary: String,
+    index: Int,
+    count: Int,
+    onClick: () -> Unit,
+) {
     val haptic = LocalHapticFeedback.current
     SegmentedListItem(
         onClick = {
@@ -402,30 +401,18 @@ private fun TimeItem(minuteOfDay: Int, index: Int, count: Int, onClick: () -> Un
             onClick()
         },
         shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = SegmentedListDefaults.colors(),
         modifier = Modifier.fillMaxWidth().clickCursor(),
         verticalAlignment = Alignment.CenterVertically,
-        leadingContent = {
-            LeadingTrailingContentWrapper {
-                Icon(painterResource(Res.drawable.ic_rounded_schedule), contentDescription = null)
-            }
-        },
-        supportingContent = {
-            Text(
-                text = clockTimeText(
-                    minuteOfDay / MINUTES_PER_HOUR,
-                    minuteOfDay % MINUTES_PER_HOUR,
-                ),
-                style = MaterialTheme.typography.bodyMedium.withTabularNumbers(),
-            )
-        },
-        content = { Text(stringResource(Res.string.notifications_time)) },
+        supportingContent = { Text(summary) },
+        content = { Text(stringResource(title)) },
     )
 }
 
 /** A note or, with [onClick], something to do about it; [isError] in the error colors. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun NoticeItem(
+internal fun NoticeItem(
     title: StringResource,
     text: StringResource,
     index: Int,
@@ -496,7 +483,7 @@ private fun NoticeItem(
     }
 }
 
-private val NotificationKind.title: StringResource
+internal val NotificationKind.title: StringResource
     get() = when (this) {
         NotificationKind.STOCK -> Res.string.product_group_stock
         NotificationKind.CHORES -> Res.string.masterdata_chores
@@ -505,7 +492,7 @@ private val NotificationKind.title: StringResource
         NotificationKind.MEAL_PLAN -> Res.string.meal_plan_title
     }
 
-private val NotificationTopic.label: StringResource
+internal val NotificationTopic.label: StringResource
     get() = when (this) {
         NotificationTopic.STOCK_DUE_SOON -> Res.string.stock_entry_due_soon
         NotificationTopic.STOCK_OVERDUE -> Res.string.stock_entry_overdue
@@ -526,6 +513,4 @@ private val NotificationTopic.label: StringResource
         NotificationTopic.MEAL_PLAN_TODAY -> Res.string.meal_plan_title
     }
 
-// The switch, the time and showing now
-private const val FIXED_ITEMS = 3
 private const val MINUTES_PER_HOUR = 60
