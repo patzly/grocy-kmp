@@ -1246,7 +1246,7 @@
   <string name="shopping_mode_show_when_locked_hint">Otwiera się bez odblokowania, reszta aplikacji pozostaje zablokowana</string>
   <string name="shopping_mode_done_last">Pokazuj odhaczone pozycje na dole</string>
   <string name="shopping_mode_smaller_text">Użyj mniejszego tekstu</string>
-  <string name="shopping_mode_smaller_text_hint">Wiersze jak na liście zakupów, aby widzieć więcej pozycji naraz</string>
+  <string name="shopping_mode_smaller_text_hint">Aby widzieć więcej pozycji naraz</string>
   <string name="shopping_list_add_missing">Dodaj produkty poniżej min. zapasu</string>
   <string name="shopping_list_add_overdue_expired">Dodaj produkty po terminie i przeterminowane</string>
   <string name="shopping_list_add_to_stock">Dodaj tę pozycję do zapasów</string>
