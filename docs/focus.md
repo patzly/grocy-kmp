@@ -117,6 +117,9 @@ text fields keep Ctrl+Z, C, V and A; redo stays with them, Grocy has no redo of 
 - Dates use `DateTextItem`: a button for Material's date picker by default, Tab stops on it and
   a refused submit opens its picker. With "Enter dates with keyboard" it takes digits only, the
   separators are shown, not typed. Due dates also have a scan button (`scanDueDate`).
+- Like Grocy's "MMDD" shorthand, four digits in a date without time are day and month in the
+  language's order (month first where the year is), the next such date from today on; leaving
+  the field shows its year. Unlike Grocy, today counts as coming, not as passed.
 - Secrets use `RoundedSecureTextField` with `ContentType.Password`, new passwords
   `ContentType.NewPassword`, so password managers help.
 - Stylus handwriting (Android 14+) works in every Compose text field. To keep it, input always

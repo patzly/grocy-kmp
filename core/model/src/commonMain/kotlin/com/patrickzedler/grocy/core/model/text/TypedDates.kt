@@ -36,10 +36,17 @@ fun typedDatePattern(order: DateFieldOrder, withTime: Boolean): String =
 /**
  * Grocy's date (with its time for [withTime], midnight when none is typed) of typed [digits] in
  * [order], with a two or four-digit year; "" for nothing typed, null while it names no date.
+ * Without time, day and month alone are their next date from [today] on, like Grocy's shorthand.
  */
-fun grocyDateOfTyped(digits: String, order: DateFieldOrder, withTime: Boolean): String? {
+fun grocyDateOfTyped(
+    digits: String,
+    order: DateFieldOrder,
+    withTime: Boolean,
+    today: Long = todayEpochDay(),
+): String? {
     if (digits.isEmpty()) return ""
     if (!digits.all { it.isDigit() }) return null
+    if (!withTime && digits.length == DAY_MONTH_DIGITS) return nextDateOf(digits, order, today)
     val dateLength = dateLengthOf(digits.length, withTime) ?: return null
     val date = isoDateOfTyped(digits.take(dateLength), order) ?: return null
     if (!withTime) return date
@@ -92,6 +99,26 @@ private fun dateLengthOf(length: Int, withTime: Boolean): Int? = when {
     else -> null
 }
 
+/** Whether [digits] are a day and month alone, which leaving the field shows with their year. */
+fun isDayAndMonthOnly(digits: String, withTime: Boolean): Boolean =
+    !withTime && digits.length == DAY_MONTH_DIGITS
+
+/**
+ * The next date from [today] on with the day and month of [digits] in [order]; year first types
+ * the month first, like Grocy's "MMDD". A 29 February waits for the next leap year.
+ */
+private fun nextDateOf(digits: String, order: DateFieldOrder, today: Long): String? {
+    val (month, day) = when (order) {
+        DateFieldOrder.DAY_MONTH_YEAR -> digits.substring(2, 4) to digits.take(2)
+        DateFieldOrder.MONTH_DAY_YEAR, DateFieldOrder.YEAR_MONTH_DAY ->
+            digits.take(2) to digits.substring(2, 4)
+    }
+    val year = yearOfDay(today)
+    return (year..year + LEAP_YEAR_SEARCH).firstNotNullOfOrNull { candidate ->
+        "$candidate-$month-$day".takeIf { date -> epochDayOf(date)?.let { it >= today } == true }
+    }
+}
+
 private fun isoDateOfTyped(digits: String, order: DateFieldOrder): String? {
     val yearLength = digits.length - 4
     val (year, month, day) = when (order) {
@@ -117,3 +144,7 @@ private const val CENTURY = "20"
 private const val ISO_DATE_LENGTH = 10
 private const val SHORT_DATE_DIGITS = 6
 private const val TIME_DIGITS = 4
+private const val DAY_MONTH_DIGITS = 4
+
+// Leap years are at most eight years apart, e.g. 2096 and 2104
+private const val LEAP_YEAR_SEARCH = 8

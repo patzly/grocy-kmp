@@ -58,6 +58,7 @@ import com.patrickzedler.grocy.core.model.text.MAX_TYPED_DATE_DIGITS
 import com.patrickzedler.grocy.core.model.text.MAX_TYPED_DATE_TIME_DIGITS
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.grocyDateOfTyped
+import com.patrickzedler.grocy.core.model.text.isDayAndMonthOnly
 import com.patrickzedler.grocy.core.model.text.isoDateOf
 import com.patrickzedler.grocy.core.model.text.timeOfDayOf
 import com.patrickzedler.grocy.core.model.text.todayEpochDay
@@ -659,7 +660,16 @@ private fun TypedDateItem(
         autoCorrect = false,
         inputTransformation = remember(withTime) { TypedDateInput(withTime) },
         outputTransformation = remember(order, withTime) { TypedDateOutput(order, withTime) },
-        onFocusChange = onFocusChange,
+        onFocusChange = { focused ->
+            // Day and month alone show the year they got once the field is left
+            val shortened = digits.text.toString()
+            if (!focused && isDayAndMonthOnly(shortened, withTime)) {
+                grocyDateOfTyped(shortened, order, withTime)?.let { date ->
+                    digits.setTextAndPlaceCursorAtEnd(typedDateOf(date, order, withTime))
+                }
+            }
+            onFocusChange(focused)
+        },
         trailingAction = scanButton,
         below = scanner,
     )
