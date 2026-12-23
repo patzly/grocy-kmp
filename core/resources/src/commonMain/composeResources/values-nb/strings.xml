@@ -1180,6 +1180,7 @@
   <string name="shopping_mode_show_when_locked_hint">Åpnes uten å låse opp, resten av appen forblir låst</string>
   <string name="shopping_mode_done_last">Vis avkryssede produkter nederst</string>
   <string name="shopping_mode_smaller_text">Bruk mindre tekst</string>
+  <string name="shopping_mode_smaller_text_hint">For å se flere varer om gangen</string>
   <string name="shopping_list_add_missing">Legg til produkter under min. beholdning</string>
   <string name="shopping_list_add_overdue_expired">Legg til forfalte og utgåtte produkter</string>
   <string name="shopping_list_add_to_stock">Legg denne varen inn i beholdningen</string>
