@@ -1213,6 +1213,7 @@
   <string name="shopping_mode_show_when_locked_hint">Si apre senza sbloccare, il resto dell’app resta bloccato</string>
   <string name="shopping_mode_done_last">Mostra gli articoli spuntati in fondo</string>
   <string name="shopping_mode_smaller_text">Usa testo più piccolo</string>
+  <string name="shopping_mode_smaller_text_hint">Per vedere più articoli alla volta</string>
   <string name="shopping_list_add_missing">Aggiungi i prodotti sotto la scorta minima</string>
   <string name="shopping_list_add_overdue_expired">Aggiungi prodotti scaduti</string>
   <string name="shopping_list_add_to_stock">Aggiungi questo articolo alla dispensa</string>
