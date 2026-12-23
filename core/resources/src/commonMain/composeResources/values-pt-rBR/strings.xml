@@ -1615,6 +1615,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Notificação diária</string>
   <string name="notifications_time">Horário</string>
+  <string name="notifications_features">Áreas</string>
+  <string name="notifications_off">Desativada</string>
+  <string name="notifications_daily_at">Diariamente às %1$s</string>
   <string name="notifications_names_and">%1$s e %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s e mais %2$d</item>
@@ -1947,6 +1950,7 @@
   <string name="start_layout_reset">Restaurar padrão</string>
   <string name="notifications_shopping_when_added">Quando itens são adicionados</string>
   <string name="notifications_shopping_when_checked_off">Quando itens são marcados</string>
+  <string name="notifications_shopping_when_both">Quando itens são adicionados ou marcados</string>
   <string name="notifications_shopping_hint">O Grocy não consegue avisar o app sozinho, então o app procura alterações regularmente. Uma notificação pode levar alguns minutos.</string>
   <string name="notifications_shopping_added">Adicionado: %1$s</string>
   <string name="notifications_shopping_checked_off">Marcado: %1$s</string>
