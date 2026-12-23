@@ -1560,6 +1560,9 @@
   <!-- Notifications -->
   <string name="notifications_daily">Günlük bildirim</string>
   <string name="notifications_time">Saat</string>
+  <string name="notifications_features">Bölümler</string>
+  <string name="notifications_off">Kapalı</string>
+  <string name="notifications_daily_at">Her gün %1$s</string>
   <string name="notifications_names_and">%1$s ve %2$s</string>
   <plurals name="notifications_names_more">
     <item quantity="one">%1$s ve %2$d tane daha</item>
@@ -1879,6 +1882,7 @@
   <string name="start_layout_reset">Varsayılana sıfırla</string>
   <string name="notifications_shopping_when_added">Öğeler eklendiğinde</string>
   <string name="notifications_shopping_when_checked_off">Öğeler işaretlendiğinde</string>
+  <string name="notifications_shopping_when_both">Öğeler eklendiğinde veya işaretlendiğinde</string>
   <string name="notifications_shopping_hint">Grocy uygulamayı kendisi bilgilendiremez, bu yüzden uygulama düzenli olarak değişiklikleri kontrol eder. Bildirim birkaç dakika sürebilir.</string>
   <string name="notifications_shopping_added">Eklendi: %1$s</string>
   <string name="notifications_shopping_checked_off">İşaretlendi: %1$s</string>
