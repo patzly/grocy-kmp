@@ -1180,7 +1180,6 @@
   <string name="shopping_mode_show_when_locked_hint">Feloldás nélkül nyílik meg, az alkalmazás többi része zárolva marad</string>
   <string name="shopping_mode_done_last">Kipipált tételek megjelenítése alul</string>
   <string name="shopping_mode_smaller_text">Kisebb szöveg használata</string>
-  <string name="shopping_mode_smaller_text_hint">Sorok, mint a bevásárlólistában, hogy egyszerre több tételt láss</string>
   <string name="shopping_list_add_missing">A megadott min. készlet alatti termékek hozzáadása</string>
   <string name="shopping_list_add_overdue_expired">Lejárt/megromlott termékek hozzáadása</string>
   <string name="shopping_list_add_to_stock">Tétel készletre vétele</string>
