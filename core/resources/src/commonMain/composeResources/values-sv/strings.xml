@@ -1887,6 +1887,4 @@
   <string name="notifications_shopping_added">Tillagt: %1$s</string>
   <string name="notifications_shopping_checked_off">Avbockat: %1$s</string>
   <string name="settings_server_grocy_newer">Nyare än de Grocy-versioner som appen känner till. Rapportera gärna om något inte fungerar.</string>
-  <string name="form_required_note">* Obligatorisk</string>
-  <string name="form_field_required">%1$s, obligatorisk</string>
-</resources>
+  </resources>
