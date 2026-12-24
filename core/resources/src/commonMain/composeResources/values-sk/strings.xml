@@ -2023,6 +2023,4 @@
   <string name="notifications_shopping_added">Pridané: %1$s</string>
   <string name="notifications_shopping_checked_off">Odškrtnuté: %1$s</string>
   <string name="settings_server_grocy_newer">Novšia ako verzie Grocy, ktoré táto aplikácia pozná. Ak niečo nefunguje, nahláste to.</string>
-  <string name="form_required_note">* Povinné</string>
-  <string name="form_field_required">%1$s, povinné</string>
-</resources>
+  </resources>
