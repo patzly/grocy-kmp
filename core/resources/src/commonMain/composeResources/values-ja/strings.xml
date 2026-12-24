@@ -1819,4 +1819,6 @@
   <string name="notifications_shopping_added">追加: %1$s</string>
   <string name="notifications_shopping_checked_off">チェック済み: %1$s</string>
   <string name="settings_server_grocy_newer">このアプリが認識している Grocy のバージョンより新しいです。動作しない点があれば報告してください。</string>
-  </resources>
+  <string name="form_required_note">* 必須</string>
+  <string name="form_field_required">%1$s、必須</string>
+</resources>
