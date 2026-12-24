@@ -42,6 +42,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.filterChipElevation
+import com.patrickzedler.grocy.core.forms.filterChipShapes
 import com.patrickzedler.grocy.core.model.masterdata.ChoreAssignmentType
 import com.patrickzedler.grocy.core.model.masterdata.ChorePeriodType
 import com.patrickzedler.grocy.core.model.masterdata.Weekday
@@ -450,6 +451,7 @@ private fun <T> ChipsItem(
                     val isSelected = option in selected
                     FilterChip(
                         selected = isSelected,
+                        shapes = filterChipShapes(),
                         modifier = Modifier.clickCursor(),
                         onClick = {
                             haptic.confirm()

@@ -10,6 +10,8 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   the list from 840 dp (`SplitColumns`, a drag handle like list and detail).
 - `InsetLazyColumn` with `insetItem`/`insetItems(animate = true)` (640 dp max width, items move
   and fade with Material's springs), `edgeToEdgeItem` for filter chip rows.
+- Filter chips use Material's expressive overload with `shapes = filterChipShapes()`
+  (`core:forms`): they morph when pressed and selected; `ChipShapesTest` checks every call.
 - `FloatingToolbarWithFab`, `FloatingToolbarWithFabMenu` (Material's FAB menu),
   `FloatingToolbarIconButton`. The toolbar hides while scrolling down only in windows below
   480 dp height; snackbars lie above it and follow it.

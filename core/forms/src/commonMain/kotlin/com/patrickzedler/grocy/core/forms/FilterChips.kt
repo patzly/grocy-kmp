@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CheckableDropdownMenuItem
+import androidx.compose.material3.ChipShapes
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.FilterChip
@@ -108,6 +109,7 @@ fun ToggleFilterChip(label: String, selected: Boolean, onSelectedChange: (Boolea
     val haptic = LocalHapticFeedback.current
     FilterChip(
         selected = selected,
+        shapes = filterChipShapes(),
         modifier = Modifier.chipMinHeight().clickCursor(),
         onClick = {
             haptic.confirm()
@@ -205,6 +207,7 @@ fun <T> DropdownFilterChip(
     Box {
         FilterChip(
             selected = active,
+            shapes = filterChipShapes(),
             onClick = {
                 haptic.confirm()
                 expanded = true
@@ -269,6 +272,7 @@ fun <T> MultiSelectChip(
     Box {
         FilterChip(
             selected = false,
+            shapes = filterChipShapes(),
             onClick = {
                 haptic.confirm()
                 expanded = true
@@ -441,6 +445,7 @@ fun <F> SortChip(
     Box {
         FilterChip(
             selected = !isDefault,
+            shapes = filterChipShapes(),
             onClick = {
                 haptic.confirm()
                 expanded = true
@@ -541,6 +546,10 @@ private fun <F> SortDirectionItems(
 private fun filterChipColors() = FilterChipDefaults.filterChipColors(
     containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
 )
+
+/** Material's expressive shapes, which morph as the chip is pressed and selected. */
+@Composable
+fun filterChipShapes(): ChipShapes = FilterChipDefaults.shapes()
 
 /**
  * No elevation in any state: chips are outlined with a transparent or flat container, and the

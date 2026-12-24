@@ -118,6 +118,7 @@ fun UserfieldItem(
                     val selected = option in input.checklist
                     FilterChip(
                         selected = selected,
+                        shapes = filterChipShapes(),
                         modifier = Modifier.clickCursor(),
                         onClick = {
                             haptic.confirm()
