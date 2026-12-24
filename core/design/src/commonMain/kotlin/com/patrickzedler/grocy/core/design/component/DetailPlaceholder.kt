@@ -11,10 +11,13 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,8 +27,10 @@ import androidx.compose.ui.unit.dp
 
 /**
  * The detail pane beside a list before an item is chosen: [text] with [icon] directly on the
- * pane's surfaceContainer surface.
+ * pane's surfaceContainer surface, the icon in one of Material 3 Expressive's shapes like the
+ * empty states of Google's apps.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DetailPlaceholder(
     icon: Painter,
@@ -50,12 +55,23 @@ fun DetailPlaceholder(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(IconSize),
-            )
+            // Decorative like the icon in it, nothing to tap
+            Box(
+                modifier = Modifier
+                    .size(ShapeSize)
+                    .background(
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        shape = MaterialShapes.Cookie9Sided.toShape(),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(IconSize),
+                )
+            }
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge,
@@ -68,3 +84,6 @@ fun DetailPlaceholder(
 
 private val PlaceholderMaxWidth = 360.dp
 private val IconSize = 48.dp
+
+// Room around the icon, so the shape's waves show
+private val ShapeSize = 96.dp
