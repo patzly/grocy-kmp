@@ -8,12 +8,12 @@
 - `nightly.yml` (daily 02:00 UTC, skipped without new commits): signed FOSS and Play nightly APKs,
   the web app on `grocy-nightly.patrickzedler.com`, a reproducibility check that builds the
   unsigned FOSS release twice and compares the bytes, then it replaces the `nightly` release.
-- `release.yml` (a tag `v*` equal to `v` + `grocy.versionName`): `allTests`, the signed FOSS APK,
-  `Grocy-web-<tag>.zip` and `SHA256SUMS` on the GitHub release, the Play and Wear bundles as
-  artifacts, the Docker image `ghcr.io/<owner>/grocy-kmp-web` (amd64 and arm64; `1.2.3`, `1.2`,
-  `latest`) and the web app on `grocy.patrickzedler.com`. A tag with a suffix (`v1.0.0-rc1`) is a
-  pre-release: not deployed to the web, skipped by the update check, older than the release of
-  its numbers.
+- `release.yml` (a tag `v*` equal to `v` + `grocy.versionName`): `allTests`, the signed FOSS and
+  Play APKs, `Grocy-web-<tag>.zip` and `SHA256SUMS` on the GitHub release, the Play and Wear
+  bundles as artifacts, the Docker image `ghcr.io/<owner>/grocy-kmp-web` (amd64 and arm64;
+  `1.2.3`, `1.2`, `latest`) and the web app on `grocy.patrickzedler.com`. A tag with a suffix
+  (`v1.0.0-rc1`) is a pre-release: not deployed to the web, skipped by the update check, older
+  than the release of its numbers.
 - `privacy.yml` (changes of `privacy/` on `main`): publishes the privacy policy at
   `grocy.patrickzedler.com/privacy/` (English, `de/` German), independent of releases. A
   Cloudflare Worker passes `/privacy*` to its own Pages project while the web app keeps the rest
@@ -24,7 +24,10 @@
 ## Signing
 
 Signing reads `RELEASE_*` and `NIGHTLY_*` variables (`KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
-`KEY_ALIAS`, `KEY_PASSWORD`). Without them builds are unsigned, never debug-signed.
+`KEY_ALIAS`, `KEY_PASSWORD`). Without them builds are unsigned, never debug-signed. FOSS and Play
+share the application id and the release key, and Play App Signing uses that key too (uploaded
+as the app signing key, not one Google created): the Play Store's app, the Play APK and the FOSS
+APK install over each other with their data.
 
 ## Web hosting
 

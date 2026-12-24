@@ -79,6 +79,7 @@ jobs:
           ./gradlew --no-build-cache
           allTests
           :apps:android-foss:assembleRelease
+          :apps:android-play:assembleRelease
           :apps:android-play:bundleRelease
           :apps:wear:bundleRelease
 
@@ -90,12 +91,17 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir release bundles
-          cp apps/android-foss/build/outputs/apk/release/android-foss-release.apk "release/Grocy-foss-$GITHUB_REF_NAME.apk"
+          tag="$GITHUB_REF_NAME"
+          foss=apps/android-foss/build/outputs
+          play=apps/android-play/build/outputs
+          cp "$foss/apk/release/android-foss-release.apk" "release/Grocy-foss-$tag.apk"
+          # Signed with the same key as the Play Store's app, so each installs over the other
+          cp "$play/apk/release/android-play-release.apk" "release/Grocy-play-$tag.apk"
           # The web app for any static web server, without the source maps
-          (cd web && zip -qr "../release/Grocy-web-$GITHUB_REF_NAME.zip" . -x '*.map')
+          (cd web && zip -qr "../release/Grocy-web-$tag.zip" . -x '*.map')
           (cd release && sha256sum *.apk *.zip > SHA256SUMS)
-          cp apps/android-play/build/outputs/bundle/release/android-play-release.aab "bundles/Grocy-play-$GITHUB_REF_NAME.aab"
-          cp apps/wear/build/outputs/bundle/release/wear-release.aab "bundles/Grocy-wear-$GITHUB_REF_NAME.aab"
+          cp "$play/bundle/release/android-play-release.aab" "bundles/Grocy-play-$tag.aab"
+          cp apps/wear/build/outputs/bundle/release/wear-release.aab "bundles/Grocy-wear-$tag.aab"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
