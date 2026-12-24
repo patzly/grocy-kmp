@@ -1887,4 +1887,6 @@
   <string name="notifications_shopping_added">Lisatud: %1$s</string>
   <string name="notifications_shopping_checked_off">Märgitud: %1$s</string>
   <string name="settings_server_grocy_newer">Uuem kui Grocy versioonid, mida see rakendus tunneb. Kui miski ei tööta, anna sellest teada.</string>
-  </resources>
+  <string name="form_required_note">* Kohustuslik</string>
+  <string name="form_field_required">%1$s, kohustuslik</string>
+</resources>
