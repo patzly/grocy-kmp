@@ -29,7 +29,6 @@ import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NumberStepper
-import com.patrickzedler.grocy.core.design.component.RequiredFieldEffect
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -39,7 +38,6 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
-import com.patrickzedler.grocy.core.design.component.requiredLabel
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
@@ -104,24 +102,16 @@ private fun userfieldItem(
 ): GroupItem {
     val field = input.userfield
     val required = field.isRequired
-    // The caption of a segmented item, which has no field label
-    val caption: @Composable () -> String = {
-        if (required) {
-            RequiredFieldEffect()
-            requiredLabel(field.caption)
-        } else {
-            field.caption
-        }
-    }
     return when (field.type) {
         UserfieldType.CHECKBOX -> rowItem { index, count ->
             SegmentedSwitchItem(
-                headline = caption(),
+                headline = field.caption,
                 supporting = userfieldErrorText(error),
                 checked = input.checked,
                 onCheckedChange = { input.checked = it },
                 index = index,
                 count = count,
+                required = required,
             )
         }
 
@@ -141,7 +131,7 @@ private fun userfieldItem(
         }
 
         UserfieldType.PRESET_CHECKLIST -> rowItem { index, count ->
-            ChecklistItem(input, caption(), userfieldErrorText(error), index, count)
+            ChecklistItem(input, userfieldErrorText(error), index, count, required)
         }
 
         // Grocy's two inputs below one caption, the error below the link
@@ -172,11 +162,11 @@ private fun userfieldItem(
 
         UserfieldType.FILE, UserfieldType.IMAGE -> rowItem { index, count ->
             if (input.filesEditable) {
-                UserfieldFileItem(input, caption(), userfieldErrorText(error), index, count)
+                UserfieldFileItem(input, field.caption, userfieldErrorText(error), index, count)
             } else {
                 SegmentedContainer(index, count) {
                     SegmentedTexts(
-                        headline = caption(),
+                        headline = field.caption,
                         supporting = stringResource(Res.string.product_userfield_file),
                     )
                 }
@@ -230,14 +220,18 @@ private fun userfieldErrorText(error: UserfieldError?): String? = when (error) {
 @Composable
 private fun ChecklistItem(
     input: UserfieldInput,
-    caption: String,
     errorText: String?,
     index: Int,
     count: Int,
+    required: Boolean,
 ) {
     val haptic = LocalHapticFeedback.current
     SegmentedContainer(index = index, count = count) {
-        SegmentedTexts(headline = caption, supporting = errorText)
+        SegmentedTexts(
+            headline = input.userfield.caption,
+            supporting = errorText,
+            required = required,
+        )
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             input.userfield.options.forEach { option ->

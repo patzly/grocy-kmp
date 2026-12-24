@@ -60,11 +60,11 @@ form. `TextFieldsTest` checks the rules that the sources show.
 - Number fields of Grocy's number pickers have minus and plus as their last actions, narrow icon
   buttons without a container, and step with the arrow keys (`NumberStepperActions`).
 - Required fields, those Grocy's validation needs while they are shown, carry Material's asterisk
-  after their label (`required = true`, `FieldLabel`, also a chips headline); screen readers say
-  "Name, required". The form explains it once at its top, a dialog like its message
-  (`RequiredFieldsNote`), only while a required field is shown. A userfield is required when it
-  is mandatory. Settings save at once and have no asterisk; neither has "product or note" of a
-  shopping list item, one of which is enough.
+  after their label (`required = true`, `FieldLabel`, also the headline of chips or a switch);
+  screen readers say "Name, required". The form explains it once at its top, a dialog like its
+  message (`RequiredFieldsNote`), only while a required field is shown. A userfield is required
+  when it is mandatory. Settings save at once and have no asterisk; neither has "product or
+  note" of a shopping list item, one of which is enough.
 
 ## Dialogs
 

@@ -38,11 +38,11 @@ fun requiredDescription(label: String): String =
     stringResource(Res.string.form_field_required, label)
 
 /** The shown label of a required field: the asterisk after it, like Material's guidelines. */
-fun requiredLabel(label: String): String = "$label $REQUIRED_MARK"
+internal fun requiredLabel(label: String): String = "$label $REQUIRED_MARK"
 
 /** Counts a required field shown in the form of [LocalFormFocus] while it is in the composition. */
 @Composable
-fun RequiredFieldEffect() {
+internal fun RequiredFieldEffect() {
     val form = LocalFormFocus.current ?: return
     DisposableEffect(form) {
         form.requiredFieldCount++

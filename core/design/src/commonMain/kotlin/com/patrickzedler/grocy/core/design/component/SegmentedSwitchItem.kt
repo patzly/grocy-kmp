@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * A segmented item that toggles a setting with a switch at its end; the whole item is the
- * touch target. [help] explains it in the tooltip of a [HelpButton] before the switch.
+ * touch target. [help] explains it in the tooltip of a [HelpButton] before the switch; a
+ * [required] one, a mandatory checkbox, gets the asterisk of required fields ([FieldLabel]).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -33,6 +34,7 @@ fun SegmentedSwitchItem(
     help: String? = null,
     enabled: Boolean = true,
     leadingContent: (@Composable () -> Unit)? = null,
+    required: Boolean = false,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -69,7 +71,7 @@ fun SegmentedSwitchItem(
             }
         },
     ) {
-        Text(headline)
+        FieldLabel(text = headline, required = required)
     }
 }
 

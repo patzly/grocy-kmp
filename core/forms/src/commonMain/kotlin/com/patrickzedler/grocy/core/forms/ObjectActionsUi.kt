@@ -2,8 +2,6 @@ package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
@@ -26,9 +24,9 @@ import com.patrickzedler.grocy.core.data.masterdata.MasterDataRepository
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.RequiredFieldsNote
-import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
@@ -327,49 +325,50 @@ private fun MergeDialog(
                 }
             },
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                // Like the dialog's message: both choices are required
+            // Like the message of a form dialog: both choices are required
+            Column(verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing)) {
                 RequiredFieldsNote(always = true)
-                Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
-                // One choice of two objects, connected like Material's fields
-                GroupItems(
-                    connectedFields(
-                        fieldItem {
-                            DropdownItem(
-                                label = stringResource(texts.keep),
-                                required = true,
-                                searchable = true,
-                                options = options,
-                                selectedId = keepId,
-                                onSelectedIdChange = { keepId = it },
-                                onUnmatchedChange = { keepUnmatched = it },
-                                help = stringResource(texts.keepHint),
-                                error = required.takeIf {
-                                    tried && keepId == null && !keepUnmatched
-                                },
-                            )
-                        },
-                        fieldItem {
-                            DropdownItem(
-                                label = stringResource(texts.remove),
-                                required = true,
-                                searchable = true,
-                                options = options,
-                                selectedId = removeId,
-                                onSelectedIdChange = { removeId = it },
-                                onUnmatchedChange = { removeUnmatched = it },
-                                help = stringResource(texts.removeHint),
-                                error = when {
-                                    !tried || removeUnmatched -> null
-                                    removeId == null -> required
-                                    error == MergeError.SAME ->
-                                        stringResource(Res.string.merge_same, keepName)
-                                    else -> null
-                                },
-                            )
-                        },
-                    ),
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                    // One choice of two objects, connected like Material's fields
+                    GroupItems(
+                        connectedFields(
+                            fieldItem {
+                                DropdownItem(
+                                    label = stringResource(texts.keep),
+                                    required = true,
+                                    searchable = true,
+                                    options = options,
+                                    selectedId = keepId,
+                                    onSelectedIdChange = { keepId = it },
+                                    onUnmatchedChange = { keepUnmatched = it },
+                                    help = stringResource(texts.keepHint),
+                                    error = required.takeIf {
+                                        tried && keepId == null && !keepUnmatched
+                                    },
+                                )
+                            },
+                            fieldItem {
+                                DropdownItem(
+                                    label = stringResource(texts.remove),
+                                    required = true,
+                                    searchable = true,
+                                    options = options,
+                                    selectedId = removeId,
+                                    onSelectedIdChange = { removeId = it },
+                                    onUnmatchedChange = { removeUnmatched = it },
+                                    help = stringResource(texts.removeHint),
+                                    error = when {
+                                        !tried || removeUnmatched -> null
+                                        removeId == null -> required
+                                        error == MergeError.SAME ->
+                                            stringResource(Res.string.merge_same, keepName)
+                                        else -> null
+                                    },
+                                )
+                            },
+                        ),
+                    )
+                }
             }
         }
     }
