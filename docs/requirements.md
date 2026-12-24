@@ -113,5 +113,5 @@ the web.
   `apps/shared/src/androidMain/res`.
 - Icons are Material Symbols Rounded, outlined only (`FILL 0`, the `<name>_24px.svg`), as vectors
   in the 960 viewport shifted by 960 like the existing files.
-- URLs and names are `translatable="false"`. Only English is edited in the repository
-  (`docs/translations.md`).
+- URLs and names are `translatable="false"`. A new or changed English string comes with its
+  translation into every language, in the repository and on Transifex (`docs/translations.md`).

@@ -21,7 +21,7 @@ Binding, with their details in `docs/requirements.md`:
   policy in both languages.
 - Every change comes with tests, and all tests pass before it is done.
 - Stable dependencies, except the design stack, which uses the newest pre-releases.
-- Only English strings are edited here; other languages come from Transifex.
+- New or changed English strings come with translations into every language, also on Transifex.
 - Lines of at most 100 characters, no compiler warnings.
 
 ## Build and test

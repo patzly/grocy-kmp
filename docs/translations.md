@@ -15,13 +15,16 @@ ru, sk, sv, tr, uk, zh-CN and zh-TW (regions as `values-pt-rBR`).
 
 ## Workflow
 
-- New or changed strings are written in English only: `core:resources` and the Android resources
-  of `apps/shared` and `apps/wear`. Transifex picks them up.
-- Every other language is edited only on Transifex
-  (https://app.transifex.com/patzly/grocy-kmp/), which pushes a language into the repository once
-  more than 80 % are translated. Edits in the repository are overwritten by the next sync.
-- Changing an English string keeps its key; Transifex marks it untranslated everywhere. Until
-  then the app shows English for it.
+- Strings live in `core:resources` and the Android resources of `apps/shared` and `apps/wear`.
+- A new or changed English string comes with its translation into every language in the same
+  change, by the rules below: in each `values-<tag>/strings.xml` and uploaded to Transifex
+  (https://app.transifex.com/patzly/grocy-kmp/) with the English source, so the next sync keeps
+  it. Translators there refine existing translations instead of starting from nothing.
+- Transifex pushes a language into the repository once more than 80 % are translated; edits only
+  in the repository are overwritten by that sync.
+- Changing an English string keeps its key; Transifex marks it untranslated everywhere, old
+  translations no longer apply. The change therefore uploads new translations for all languages
+  too.
 - Every file is in Android's format, also those of `core:resources`: `'` and `"` are escaped, or
   Transifex rejects the file. The build removes the escapes in the copy Compose reads.
 
