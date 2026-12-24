@@ -1887,6 +1887,4 @@
   <string name="notifications_shopping_added">Afegit: %1$s</string>
   <string name="notifications_shopping_checked_off">Marcat: %1$s</string>
   <string name="settings_server_grocy_newer">Més nova que les versions de Grocy que coneix aquesta aplicació. Si alguna cosa no funciona, informa’n.</string>
-  <string name="form_required_note">* Obligatori</string>
-  <string name="form_field_required">%1$s, obligatori</string>
-</resources>
+  </resources>
