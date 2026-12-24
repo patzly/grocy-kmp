@@ -1887,4 +1887,6 @@
   <string name="notifications_shopping_added">Hozzáadva: %1$s</string>
   <string name="notifications_shopping_checked_off">Kipipálva: %1$s</string>
   <string name="settings_server_grocy_newer">Újabb, mint az alkalmazás által ismert Grocy-verziók. Ha valami nem működik, kérlek, jelentsd.</string>
-  </resources>
+  <string name="form_required_note">* Kötelező</string>
+  <string name="form_field_required">%1$s, kötelező</string>
+</resources>
