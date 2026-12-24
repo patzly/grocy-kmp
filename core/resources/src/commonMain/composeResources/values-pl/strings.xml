@@ -2023,4 +2023,6 @@
   <string name="notifications_shopping_added">Dodano: %1$s</string>
   <string name="notifications_shopping_checked_off">Odhaczono: %1$s</string>
   <string name="settings_server_grocy_newer">Nowsza niż wersje Grocy znane tej aplikacji. Jeśli coś nie działa, zgłoś to.</string>
-  </resources>
+  <string name="form_required_note">* Obowiązkowe</string>
+  <string name="form_field_required">%1$s, obowiązkowe</string>
+</resources>
