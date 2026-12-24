@@ -81,7 +81,7 @@ class DialogButtonsTest {
 
         // Calls of a dialog; the match ends at the opening parenthesis
         val DIALOG = Regex("""(?<![\w.])(ScrollableAlertDialogContent|DatePickerDialog|""" +
-            """TimePickerDialog|AlertDialog)\(""")
+            """TimePickerDialog|VibrantTimePickerDialog|AlertDialog)\(""")
 
         // An icon button is no choice of action, e.g. the time picker's switch to the keyboard
         val BUTTON = Regex("""(?<![\w.])(?!\w*IconButton\()\w*Button\(""")

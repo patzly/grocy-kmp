@@ -36,6 +36,8 @@ import com.patrickzedler.grocy.core.forms.DateInputSettings
 import com.patrickzedler.grocy.core.forms.LocalDateInput
 import com.patrickzedler.grocy.core.forms.LocalDueDateUnlockOffer
 import com.patrickzedler.grocy.core.forms.LocalEverythingDownloaded
+import com.patrickzedler.grocy.core.forms.LocalTimeInput
+import com.patrickzedler.grocy.core.forms.TimeInputChoice
 import com.patrickzedler.grocy.core.model.notifications.NotificationKind
 import com.patrickzedler.grocy.core.model.text.languageDateOrder
 import com.patrickzedler.grocy.core.navigation.GrocyNavDisplay
@@ -146,6 +148,15 @@ fun GrocyApp(
         val unlockState by graph.unlockRepository.unlockState.collectAsStateWithLifecycle()
         val behavior by graph.behaviorSettingsRepository.settings.collectAsStateWithLifecycle()
         val languageOrder = remember { languageDateOrder() }
+        val scope = rememberCoroutineScope()
+        val timeInput = remember(behavior?.timeInput) {
+            TimeInputChoice(isInput = behavior?.timeInput == true) { isInput ->
+                // In the app's scope: the time picker closes right after
+                scope.launch {
+                    graph.behaviorSettingsRepository.update { it.copy(timeInput = isInput) }
+                }
+            }
+        }
         var showsShortcuts by rememberSaveable { mutableStateOf(false) }
         ShortcutHelpEffect(shortcuts, onShowShortcuts ?: { showsShortcuts = true })
         val isEverythingDownloaded by graph.serverRepository.isEverythingDownloaded
@@ -170,6 +181,7 @@ fun GrocyApp(
                 keyboard = behavior?.dateKeyboard == true,
                 order = behavior?.dateInputOrder?.fixed ?: languageOrder,
             ),
+            LocalTimeInput provides timeInput,
         ) {
             // Screen transitions fade, this keeps the window or page behind them out of sight
             Box(

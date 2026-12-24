@@ -2,7 +2,6 @@ package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
@@ -21,15 +20,14 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
-import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TimePickerLayoutType
+import androidx.compose.material3.VibrantTimePickerDialog
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -334,7 +332,10 @@ private fun PickDateDialog(
     }
 }
 
-/** Material's time picker dialog, opening at [initial] (hour and minute). */
+/**
+ * Material's vibrant time picker dialog, opening at [initial] (hour and minute) with the dial or
+ * the text input, whichever the user switched to last anywhere in the app ([LocalTimeInput]).
+ */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PickTimeDialog(
@@ -346,14 +347,15 @@ fun PickTimeDialog(
     val (hour, minute) = initial ?: (0 to 0)
     val pickerState = rememberTimePickerState(initialHour = hour, initialMinute = minute)
     // The dial or, e.g. for keyboards, two text fields
-    var showInput by rememberSaveable { mutableStateOf(false) }
+    val timeInput = LocalTimeInput.current
+    var showInput by rememberSaveable { mutableStateOf(timeInput.isInput) }
     val toggleDescription = stringResource(
         if (showInput) Res.string.time_picker_dial else Res.string.time_picker_input,
     )
 
     val layoutType = TimePickerDefaults.layoutType()
 
-    TimePickerDialog(
+    VibrantTimePickerDialog(
         onDismissRequest = onDismissRequest,
         // Material's dialog fills the window's height beside its dial, e.g. in desktop browsers;
         // the specified landscape dialog is at most 384.dp high
@@ -361,14 +363,6 @@ fun PickTimeDialog(
             Modifier.heightIn(max = LandscapeTimeDialogMaxHeight)
         } else {
             Modifier
-        },
-        title = {
-            // Material's own title keeps 20.dp to the time below it
-            Text(
-                text = stringResource(Res.string.time_picker_title),
-                modifier = Modifier.padding(bottom = 20.dp),
-                style = MaterialTheme.typography.labelMedium,
-            )
         },
         confirmButton = {
             TextButton(
@@ -400,6 +394,7 @@ fun PickTimeDialog(
                     onClick = {
                         haptic.confirm()
                         showInput = !showInput
+                        timeInput.onChange(showInput)
                     },
                     modifier = Modifier.clickCursor(),
                     shapes = IconButtonDefaults.shapes(),
@@ -426,10 +421,14 @@ fun PickTimeDialog(
                 modifier = Modifier.widthIn(min = TimeInputMinWidth),
                 contentAlignment = Alignment.Center,
             ) {
-                TimeInput(state = pickerState)
+                TimeInput(state = pickerState, shapes = TimePickerDefaults.shapes())
             }
         } else {
-            TimePicker(state = pickerState, layoutType = layoutType)
+            TimePicker(
+                state = pickerState,
+                shapes = TimePickerDefaults.shapes(),
+                layoutType = layoutType,
+            )
         }
     }
 }
@@ -708,3 +707,16 @@ data class DateInputSettings(
 
 /** Provided by the app from the behavior settings. */
 val LocalDateInput = compositionLocalOf { DateInputSettings() }
+
+/**
+ * Whether time pickers open with their text input instead of the dial, and how a switch is
+ * remembered: the user's last choice, for every time picker of the app.
+ */
+@Immutable
+class TimeInputChoice(
+    val isInput: Boolean = false,
+    val onChange: (isInput: Boolean) -> Unit = {},
+)
+
+/** Provided by the app from the behavior settings. */
+val LocalTimeInput = compositionLocalOf { TimeInputChoice() }

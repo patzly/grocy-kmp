@@ -65,6 +65,15 @@ class BehaviorSettingsTest {
     }
 
     @Test
+    fun timePickersOpenWithTheDialUntilTheInputWasChosen() {
+        val untouched = BehaviorSettings.of(null, null, null, null)
+        val input = BehaviorSettings.of(null, null, null, null, timeInput = true)
+
+        assertEquals(false, untouched.timeInput)
+        assertEquals(true, input.timeInput)
+    }
+
+    @Test
     fun storedShortcutsStayReadable() {
         val settings = BehaviorSettings.of(
             null,

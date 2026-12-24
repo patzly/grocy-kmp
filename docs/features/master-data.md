@@ -87,8 +87,10 @@ number of objects once known.
   saving lets Grocy calculate the next assignment, alongside the userfields.
 - Number fields are Grocy's number pickers (`NumberStepperField`), stepping within Grocy's range
   and keeping the typed decimals.
-- Date fields use Material's date picker, then its time picker for datetimes. `PickerHaptics`
-  adds the vibration Material's pickers lack. The product's due days fields also take a date (the
+- Date fields use Material's date picker, then its vibrant time picker for datetimes, which
+  opens with the dial or the text input as the user switched any time picker of the app last
+  (`LocalTimeInput`, stored in the behavior settings). `PickerHaptics` adds the vibration
+  Material's pickers lack. The product's due days fields also take a date (the
   days until it) and the default due days scan the printed date.
 - Related objects (barcodes, conversions, ingredients) are Grocy's popup forms as `FormDialog`s,
   online only.
