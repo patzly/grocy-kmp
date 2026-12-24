@@ -69,4 +69,27 @@ class LazyListScrollIndicatorTest {
     fun anEmptyListIsItsPadding() {
         assertEquals(32, ItemSizes().positionOf(0, emptyList(), 0, 16, 16).contentSize)
     }
+
+    @Test
+    fun aDraggedScrollbarJumpsToTheItemAtItsOffset() {
+        val sizes = ItemSizes()
+        // 100, 50 and 400 high with 10 between them
+        sizes.positionOf(3, listOf(item(0, 100, 0), item(1, 50, 110), item(2, 400, 170)), 10, 0, 0)
+
+        assertEquals(0 to 0, sizes.itemAt(0, 10, 3))
+        assertEquals(0 to 109, sizes.itemAt(109, 10, 3))
+        assertEquals(1 to 0, sizes.itemAt(110, 10, 3))
+        assertEquals(2 to 30, sizes.itemAt(200, 10, 3))
+        // Past the end, the list stops at its last item itself
+        assertEquals(2 to 830, sizes.itemAt(1000, 10, 3))
+    }
+
+    @Test
+    fun itemsNeverLaidOutAreFoundByTheAverageSize() {
+        val sizes = ItemSizes()
+        sizes.positionOf(100, listOf(item(0, 100, 0), item(1, 100, 100)), 0, 0, 0)
+
+        assertEquals(50 to 20, sizes.itemAt(5_020, 0, 100))
+        assertEquals(0 to 0, ItemSizes().itemAt(300, 0, 0))
+    }
 }

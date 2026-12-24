@@ -74,9 +74,14 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
 
 ## Scrollbars
 
-Every vertically scrolling list, form, dialog and menu shows Material's non-interactive scrollbar
-(`Modifier.verticalScrollbar`), by design not draggable. Lazy lists measure items they laid out
-(`LazyListScrollIndicatorState`), so the thumb does not jump with items of other heights. Filter
+Every vertically scrolling list, form, dialog and menu shows Material's interactive scrollbar
+(`Modifier.verticalScrollbar`): dragging the thumb scrolls, pressing beside it jumps there. At
+rest it is as thin as the non-interactive one (4dp); hovered, pressed or dragged it grows to
+Material's 8dp. Material only takes pointers on the drawn thumb, so it suits a mouse, touchpad or
+stylus best; on phones the system's back gesture covers the edge. Lazy lists measure items they
+laid out (`LazyListScrollIndicatorState`), so the thumb does not jump with items of other
+heights, and a drag jumps straight to the item there (`ItemSizes.itemAt`) instead of laying out
+every item on the way. Filter
 chip rows have none: it distracts right below them.
 
 ## Snackbars

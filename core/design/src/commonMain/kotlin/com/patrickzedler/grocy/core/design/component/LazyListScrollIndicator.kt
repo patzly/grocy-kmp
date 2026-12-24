@@ -53,6 +53,21 @@ internal class ItemSizes {
         return (known + (index - knownCount) * averageSize + index.toLong() * spacing).toInt()
     }
 
+    /**
+     * The item at [scrollOffset] pixels into the list of [totalCount] items, and how far into it,
+     * by the same sizes as [sizeBefore]: where to scroll the list to for that offset.
+     */
+    fun itemAt(scrollOffset: Int, spacing: Int, totalCount: Int): Pair<Int, Int> {
+        if (totalCount <= 0) return 0 to 0
+        var low = 0
+        var high = totalCount - 1
+        while (low < high) {
+            val middle = (low + high + 1) / 2
+            if (sizeBefore(middle, spacing) <= scrollOffset) low = middle else high = middle - 1
+        }
+        return low to (scrollOffset - sizeBefore(low, spacing)).coerceAtLeast(0)
+    }
+
     /** All items with the [spacing] between them. */
     fun totalSize(spacing: Int): Int {
         if (itemCount <= 0) return 0
@@ -112,4 +127,18 @@ internal class LazyListScrollIndicatorState(
 
     override val viewportSize: Int
         get() = state.layoutInfo.viewportSize.height
+
+    /**
+     * Scrolls to [fraction] of the way to the end, to the item there by [ItemSizes.itemAt]: one
+     * jump, instead of laying out every item on the way.
+     */
+    suspend fun scrollTo(fraction: Float) {
+        val info = state.layoutInfo
+        val (index, offset) = sizes.itemAt(
+            scrollOffset = scrollOffset + scrollDeltaTo(fraction),
+            spacing = info.mainAxisItemSpacing,
+            totalCount = info.totalItemsCount,
+        )
+        state.scrollToItem(index, offset)
+    }
 }
