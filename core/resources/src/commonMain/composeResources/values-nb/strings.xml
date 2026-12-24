@@ -1887,6 +1887,4 @@
   <string name="notifications_shopping_added">Lagt til: %1$s</string>
   <string name="notifications_shopping_checked_off">Krysset av: %1$s</string>
   <string name="settings_server_grocy_newer">Nyere enn Grocy-versjonene denne appen kjenner. Hvis noe ikke fungerer, meld fra om det.</string>
-  <string name="form_required_note">* Påkrevd</string>
-  <string name="form_field_required">%1$s, påkrevd</string>
-</resources>
+  </resources>
