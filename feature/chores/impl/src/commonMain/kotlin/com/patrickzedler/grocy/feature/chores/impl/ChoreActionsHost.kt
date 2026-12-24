@@ -24,9 +24,10 @@ import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FormDialog
-import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.User
 import com.patrickzedler.grocy.core.model.sync.TrackedExecution
@@ -136,29 +137,32 @@ private fun RescheduleDialog(
         saveText = stringResource(Res.string.action_ok),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-            val count = if (hasUsers) 2 else 1
-            DateTextItem(
-                withTime = !form.chore.trackDateOnly,
-                state = form.date,
-                label = stringResource(Res.string.chores_next_tracking),
-                error = fieldErrorText(form.dateError, Res.string.chore_date_required),
-                isLastField = !hasUsers,
-                index = 0,
-                count = count,
+            GroupItems(
+                fieldItem {
+                    DateTextItem(
+                        withTime = !form.chore.trackDateOnly,
+                        state = form.date,
+                        label = stringResource(Res.string.chores_next_tracking),
+                        error = fieldErrorText(form.dateError, Res.string.chore_date_required),
+                        isLastField = !hasUsers,
+                    )
+                },
+                if (hasUsers) {
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.chores_assigned_to),
+                            options = users.map { DropdownOption(it.id, it.displayName) },
+                            selectedId = form.assignedUserId,
+                            onSelectedIdChange = { form.assignedUserId = it },
+                            onUnmatchedChange = { form.isUserUnmatched = it },
+                            optional = true,
+                            isLastField = true,
+                        )
+                    }
+                } else {
+                    null
+                },
             )
-            if (hasUsers) {
-                DropdownItem(
-                    label = stringResource(Res.string.chores_assigned_to),
-                    options = users.map { DropdownOption(it.id, it.displayName) },
-                    selectedId = form.assignedUserId,
-                    onSelectedIdChange = { form.assignedUserId = it },
-                    onUnmatchedChange = { form.isUserUnmatched = it },
-                    optional = true,
-                    isLastField = true,
-                    index = 1,
-                    count = count,
-                )
-            }
         }
         if (form.canReset) {
             SegmentedListItem(

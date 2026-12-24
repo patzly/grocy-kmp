@@ -32,10 +32,10 @@ import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
-import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_ok
 import com.patrickzedler.grocy.core.resources.action_scroll_to_top
@@ -178,7 +178,7 @@ internal fun ChoreTrackingScreen(
                 ExternalScanEffect { viewModel.onScanned(it) }
                 val hasUserfields = viewModel.userfields.isNotEmpty()
                 GroupItems(
-                    { index, count ->
+                    fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.chore_field),
                             options = current.chores.map { DropdownOption(it.id, it.name) },
@@ -189,8 +189,6 @@ internal fun ChoreTrackingScreen(
                                 viewModel.errors[ChoreTrackingField.CHORE],
                                 Res.string.chore_required,
                             ),
-                            index = index,
-                            count = count,
                             focusRequester = choreFocus,
                             onSubmitText = { text, _ -> viewModel.onTextSubmitted(text) },
                             onKeyboardNext = viewModel::goToTrackedTime,
@@ -216,7 +214,7 @@ internal fun ChoreTrackingScreen(
                             },
                         )
                     },
-                    { index, count ->
+                    fieldItem {
                         DateTextItem(
                             withTime = !viewModel.trackDateOnly,
                             state = viewModel.trackedTime,
@@ -227,13 +225,11 @@ internal fun ChoreTrackingScreen(
                             ),
                             // Who did it is prefilled, what is left are the userfields
                             isLastField = !hasUserfields,
-                            index = index,
-                            count = count,
                             focusRequester = timeFocus,
                         )
                     },
                     if (current.users.isNotEmpty()) {
-                        { index, count ->
+                        fieldItem {
                             DropdownItem(
                                 label = stringResource(Res.string.chore_done_by),
                                 options = current.users
@@ -242,8 +238,6 @@ internal fun ChoreTrackingScreen(
                                 onSelectedIdChange = { viewModel.doneByUserId = it },
                                 onUnmatchedChange = { viewModel.isDoneByUnmatched = it },
                                 isLastField = !hasUserfields,
-                                index = index,
-                                count = count,
                             )
                         }
                     } else {
@@ -253,15 +247,10 @@ internal fun ChoreTrackingScreen(
             }
             if (viewModel.userfields.isNotEmpty()) {
                 segmentedGroup(key = "userfields", title = Res.string.product_userfields) {
-                    viewModel.userfields.forEachIndexed { index, input ->
-                        UserfieldItem(
-                            input = input,
-                            error = viewModel.userfieldErrors[input.userfield.name],
-                            index = index,
-                            count = viewModel.userfields.size,
-                            isLastField = index == viewModel.userfields.lastIndex,
-                        )
-                    }
+                    UserfieldItems(
+                        userfields = viewModel.userfields,
+                        errors = viewModel.userfieldErrors,
+                    )
                 }
             }
         }

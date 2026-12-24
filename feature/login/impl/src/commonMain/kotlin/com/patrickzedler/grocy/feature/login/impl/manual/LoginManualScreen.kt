@@ -1,8 +1,5 @@
 package com.patrickzedler.grocy.feature.login.impl.manual
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,7 +19,6 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
@@ -50,6 +46,10 @@ import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
+import com.patrickzedler.grocy.core.forms.GroupItem
+import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.network.RequestHeaderError
 import com.patrickzedler.grocy.core.network.ServerUrl
 import com.patrickzedler.grocy.core.network.areCertificatesSupported
@@ -236,73 +236,83 @@ private fun LazyListScope.grocyGroup(
     onCreateKeyClick: () -> Unit,
 ) {
     segmentedGroup(key = "grocy", title = Res.string.login_manual_group_grocy) {
-        AddressItem(
-            state = viewModel.grocyUrl,
-            label = stringResource(Res.string.login_manual_server_url),
-            isInvalid = viewModel.grocyUrl.text.isNotBlank() &&
-                viewModel.normalizedGrocyUrl == null,
-            scheme = viewModel.scheme,
-            onSchemeChange = viewModel::selectScheme,
-            enabled = enabled,
-            index = 0,
-            count = 3,
-        )
-        SegmentedContainer(index = 1, count = 3) {
-            SecretField(
-                state = viewModel.apiKey,
-                label = stringResource(Res.string.login_manual_api_key),
-                enabled = enabled,
-                // The headers below come next when there are any
-                imeAction = if (viewModel.headers.isEmpty()) ImeAction.Done else ImeAction.Next,
-                onDone = viewModel::connect,
-            )
-        }
-        LinkItem(
-            title = stringResource(Res.string.login_manual_create_key),
-            description = stringResource(Res.string.login_manual_create_key_description),
-            icon = Res.drawable.ic_rounded_key,
-            enabled = enabled && viewModel.normalizedGrocyUrl != null,
-            index = 2,
-            count = 3,
-            onClick = onCreateKeyClick,
+        GroupItems(
+            schemeItem(viewModel.scheme, viewModel::selectScheme, enabled),
+            fieldItem {
+                AddressField(
+                    state = viewModel.grocyUrl,
+                    label = stringResource(Res.string.login_manual_server_url),
+                    isInvalid = viewModel.grocyUrl.text.isNotBlank() &&
+                        viewModel.normalizedGrocyUrl == null,
+                    enabled = enabled,
+                )
+            },
+            fieldItem {
+                SecretField(
+                    state = viewModel.apiKey,
+                    label = stringResource(Res.string.login_manual_api_key),
+                    enabled = enabled,
+                    // The headers below come next when there are any
+                    imeAction = if (viewModel.headers.isEmpty()) ImeAction.Done else ImeAction.Next,
+                    onDone = viewModel::connect,
+                )
+            },
+            rowItem { index, count ->
+                LinkItem(
+                    title = stringResource(Res.string.login_manual_create_key),
+                    description = stringResource(Res.string.login_manual_create_key_description),
+                    icon = Res.drawable.ic_rounded_key,
+                    enabled = enabled && viewModel.normalizedGrocyUrl != null,
+                    index = index,
+                    count = count,
+                    onClick = onCreateKeyClick,
+                )
+            },
         )
     }
 }
 
 /**
- * Headers for a proxy in front of Grocy that asks for a login of its own, one item each with name
- * and secret value, and an item that adds one.
+ * Headers for a proxy in front of Grocy that asks for a login of its own, each a name and a
+ * secret value, and an item that adds one.
  */
 private fun LazyListScope.headersGroup(viewModel: LoginManualViewModel, enabled: Boolean) {
     segmentedGroup(key = "headers", title = Res.string.login_manual_group_headers) {
         val headers = viewModel.headers
-        val browserItems = if (viewModel.isBrowserLoginSupported) 1 else 0
-        val count = browserItems + headers.size + 1
-        if (viewModel.isBrowserLoginSupported) {
-            BrowserLoginItem(viewModel = viewModel, enabled = enabled, count = count)
-        }
-        headers.forEachIndexed { index, header ->
-            key(header) {
-                HeaderItem(
+        GroupItems(
+            if (viewModel.isBrowserLoginSupported) {
+                rowItem { index, count ->
+                    BrowserLoginItem(
+                        viewModel = viewModel,
+                        enabled = enabled,
+                        index = index,
+                        count = count,
+                    )
+                }
+            } else {
+                null
+            },
+            *headers.flatMapIndexed { index, header ->
+                headerItems(
                     header = header,
                     error = viewModel.headerErrors.getOrNull(index),
                     isLast = index == headers.lastIndex,
                     enabled = enabled,
-                    index = browserItems + index,
-                    count = count,
                     onRemove = { viewModel.removeHeader(header) },
                     onDone = viewModel::connect,
                 )
-            }
-        }
-        LinkItem(
-            title = stringResource(Res.string.login_manual_add_header),
-            description = stringResource(Res.string.login_manual_add_header_description),
-            icon = Res.drawable.ic_rounded_add,
-            enabled = enabled,
-            index = count - 1,
-            count = count,
-            onClick = viewModel::addHeader,
+            }.toTypedArray(),
+            rowItem { index, count ->
+                LinkItem(
+                    title = stringResource(Res.string.login_manual_add_header),
+                    description = stringResource(Res.string.login_manual_add_header_description),
+                    icon = Res.drawable.ic_rounded_add,
+                    enabled = enabled,
+                    index = index,
+                    count = count,
+                    onClick = viewModel::addHeader,
+                )
+            },
         )
     }
 }
@@ -312,7 +322,12 @@ private fun LazyListScope.headersGroup(viewModel: LoginManualViewModel, enabled:
  * be removed again.
  */
 @Composable
-private fun BrowserLoginItem(viewModel: LoginManualViewModel, enabled: Boolean, count: Int) {
+private fun BrowserLoginItem(
+    viewModel: LoginManualViewModel,
+    enabled: Boolean,
+    index: Int,
+    count: Int,
+) {
     val isDone = viewModel.hasBrowserLogin
     LinkItem(
         title = stringResource(
@@ -327,7 +342,7 @@ private fun BrowserLoginItem(viewModel: LoginManualViewModel, enabled: Boolean, 
         ),
         icon = if (isDone) Res.drawable.ic_rounded_check else Res.drawable.ic_rounded_language,
         enabled = enabled && viewModel.grocyAddress != null,
-        index = 0,
+        index = index,
         count = count,
         onClick = viewModel::openBrowserLogin,
         trailing = if (isDone) {
@@ -351,18 +366,18 @@ private fun BrowserLoginItem(viewModel: LoginManualViewModel, enabled: Boolean, 
     }
 }
 
-/** Name and value of a header; an added one takes the focus for its name. */
-@Composable
-private fun HeaderItem(
+/**
+ * Name and value of a header as two fields, the name's last action removes the header; an added
+ * one takes the focus for its name.
+ */
+private fun headerItems(
     header: HeaderInput,
     error: RequestHeaderError?,
     isLast: Boolean,
     enabled: Boolean,
-    index: Int,
-    count: Int,
     onRemove: () -> Unit,
     onDone: () -> Unit,
-) {
+): List<GroupItem> {
     val nameError = when (error) {
         RequestHeaderError.InvalidName -> Res.string.login_manual_header_invalid_name
         RequestHeaderError.Reserved -> Res.string.login_manual_header_reserved
@@ -371,47 +386,49 @@ private fun HeaderItem(
     }
     val valueError = Res.string.login_manual_header_invalid_value
         .takeIf { error == RequestHeaderError.InvalidValue }
-    SegmentedContainer(index = index, count = count) {
-        Row(verticalAlignment = Alignment.Top) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.weight(1f),
-            ) {
-                RoundedTextField(
-                    state = header.name,
-                    label = { Text(stringResource(Res.string.login_manual_header_name)) },
-                    supportingText = nameError?.let { { Text(stringResource(it)) } },
-                    isError = nameError != null,
-                    enabled = enabled,
-                    autoFocus = true,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Ascii,
-                        autoCorrectEnabled = false,
-                        imeAction = ImeAction.Next,
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                SecretField(
-                    state = header.value,
-                    label = stringResource(Res.string.login_manual_header_value),
-                    enabled = enabled,
-                    isError = valueError != null,
-                    supportingText = valueError?.let { stringResource(it) },
-                    imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
-                    onDone = onDone,
-                    // A proxy's secret, not the password of an account
-                    isPassword = false,
-                )
-            }
-            AppBarIconButton(
-                painter = painterResource(Res.drawable.ic_rounded_delete),
-                contentDescription = stringResource(Res.string.login_manual_header_remove),
-                onClick = onRemove,
-                modifier = Modifier.padding(start = 4.dp),
+    return listOf(
+        fieldItem(key = header to HeaderPart.NAME) {
+            RoundedTextField(
+                state = header.name,
+                label = { Text(stringResource(Res.string.login_manual_header_name)) },
+                trailingIcon = {
+                    AppBarIconButton(
+                        painter = painterResource(Res.drawable.ic_rounded_delete),
+                        contentDescription =
+                            stringResource(Res.string.login_manual_header_remove),
+                        onClick = onRemove,
+                    )
+                },
+                supportingText = nameError?.let { { Text(stringResource(it)) } },
+                isError = nameError != null,
+                enabled = enabled,
+                autoFocus = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Ascii,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Next,
+                ),
+                modifier = Modifier.fillMaxWidth(),
             )
-        }
-    }
+        },
+        fieldItem(key = header to HeaderPart.VALUE) {
+            SecretField(
+                state = header.value,
+                label = stringResource(Res.string.login_manual_header_value),
+                enabled = enabled,
+                isError = valueError != null,
+                supportingText = valueError?.let { stringResource(it) },
+                imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
+                onDone = onDone,
+                // A proxy's secret, not the password of an account
+                isPassword = false,
+            )
+        },
+    )
 }
+
+/** The two fields of a header, which keep their state when one before them is removed. */
+private enum class HeaderPart { NAME, VALUE }
 
 private fun LazyListScope.homeAssistantGroups(
     viewModel: LoginManualViewModel,
@@ -422,59 +439,67 @@ private fun LazyListScope.homeAssistantGroups(
         key = "home_assistant",
         title = Res.string.login_manual_type_home_assistant,
     ) {
-        AddressItem(
-            state = viewModel.homeAssistantUrl,
-            label = stringResource(Res.string.login_manual_ha_url),
-            hint = stringResource(Res.string.login_manual_ha_url_hint),
-            isInvalid = viewModel.homeAssistantUrl.text.isNotBlank() &&
-                viewModel.normalizedHomeAssistantUrl == null,
-            scheme = viewModel.scheme,
-            onSchemeChange = viewModel::selectScheme,
-            enabled = enabled,
-            index = 0,
-            count = 3,
-        )
-        SegmentedContainer(index = 1, count = 3) {
-            SecretField(
-                state = viewModel.homeAssistantToken,
-                label = stringResource(Res.string.login_manual_ha_token),
-                enabled = enabled,
-            )
-        }
-        LinkItem(
-            title = stringResource(Res.string.login_manual_ha_create_token),
-            description = stringResource(Res.string.login_manual_ha_create_token_description),
-            icon = Res.drawable.ic_rounded_key,
-            enabled = enabled && viewModel.normalizedHomeAssistantUrl != null,
-            index = 2,
-            count = 3,
-            onClick = onCreateTokenClick,
+        GroupItems(
+            schemeItem(viewModel.scheme, viewModel::selectScheme, enabled),
+            fieldItem {
+                AddressField(
+                    state = viewModel.homeAssistantUrl,
+                    label = stringResource(Res.string.login_manual_ha_url),
+                    hint = stringResource(Res.string.login_manual_ha_url_hint),
+                    isInvalid = viewModel.homeAssistantUrl.text.isNotBlank() &&
+                        viewModel.normalizedHomeAssistantUrl == null,
+                    enabled = enabled,
+                )
+            },
+            fieldItem {
+                SecretField(
+                    state = viewModel.homeAssistantToken,
+                    label = stringResource(Res.string.login_manual_ha_token),
+                    enabled = enabled,
+                )
+            },
+            rowItem { index, count ->
+                LinkItem(
+                    title = stringResource(Res.string.login_manual_ha_create_token),
+                    description =
+                        stringResource(Res.string.login_manual_ha_create_token_description),
+                    icon = Res.drawable.ic_rounded_key,
+                    enabled = enabled && viewModel.normalizedHomeAssistantUrl != null,
+                    index = index,
+                    count = count,
+                    onClick = onCreateTokenClick,
+                )
+            },
         )
     }
     segmentedGroup(key = "addon", title = Res.string.login_manual_group_addon) {
-        SegmentedContainer(index = 0, count = 2) {
-            RoundedTextField(
-                state = viewModel.addonSlug,
-                label = { Text(stringResource(Res.string.login_manual_addon_slug)) },
-                supportingText = { Text(stringResource(Res.string.login_manual_addon_slug_hint)) },
-                enabled = enabled,
-                lineLimits = TextFieldLineLimits.SingleLine,
-                keyboardOptions = KeyboardOptions(
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Next,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        SegmentedContainer(index = 1, count = 2) {
-            SecretField(
-                state = viewModel.apiKey,
-                label = stringResource(Res.string.login_manual_api_key),
-                enabled = enabled,
-                imeAction = ImeAction.Done,
-                onDone = viewModel::connect,
-            )
-        }
+        GroupItems(
+            fieldItem {
+                RoundedTextField(
+                    state = viewModel.addonSlug,
+                    label = { Text(stringResource(Res.string.login_manual_addon_slug)) },
+                    supportingText = {
+                        Text(stringResource(Res.string.login_manual_addon_slug_hint))
+                    },
+                    enabled = enabled,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    keyboardOptions = KeyboardOptions(
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Next,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            fieldItem {
+                SecretField(
+                    state = viewModel.apiKey,
+                    label = stringResource(Res.string.login_manual_api_key),
+                    enabled = enabled,
+                    imeAction = ImeAction.Done,
+                    onDone = viewModel::connect,
+                )
+            },
+        )
     }
 }
 
@@ -501,51 +526,52 @@ private fun LazyListScope.homeAssistantUnsupportedGroup(onUseGrocyClick: () -> U
     }
 }
 
-/** Scheme buttons and address field in one item, the scheme applies to the address. */
-@Composable
-private fun AddressItem(
-    state: TextFieldState,
-    label: String,
-    isInvalid: Boolean,
+/** The scheme buttons above the address, the scheme applies to it. */
+private fun schemeItem(
     scheme: ServerUrl.Scheme,
     onSchemeChange: (ServerUrl.Scheme) -> Unit,
     enabled: Boolean,
-    index: Int,
-    count: Int,
+): GroupItem = rowItem { index, count ->
+    SegmentedContainer(index = index, count = count) {
+        ConnectedButtonGroup(
+            options = ServerUrl.Scheme.entries,
+            checked = scheme,
+            onCheckedChange = onSchemeChange,
+            enabled = enabled,
+            // Protocol names, not translated
+            label = { it.name.uppercase() },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/** The server's address, without the scheme of the buttons above. */
+@Composable
+private fun AddressField(
+    state: TextFieldState,
+    label: String,
+    isInvalid: Boolean,
+    enabled: Boolean,
     hint: String? = null,
 ) {
     val invalidText = stringResource(Res.string.login_manual_url_invalid)
     val supportingText = if (isInvalid) invalidText else hint
-
-    SegmentedContainer(index = index, count = count) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ConnectedButtonGroup(
-                options = ServerUrl.Scheme.entries,
-                checked = scheme,
-                onCheckedChange = onSchemeChange,
-                enabled = enabled,
-                // Protocol names, not translated
-                label = { it.name.uppercase() },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            RoundedTextField(
-                state = state,
-                label = { Text(label) },
-                supportingText = supportingText?.let { { Text(it) } },
-                isError = isInvalid,
-                enabled = enabled,
-                lineLimits = TextFieldLineLimits.SingleLine,
-                // The first thing to enter, unless the address came with the link or scan
-                autoFocus = state.text.isEmpty(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Uri,
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Next,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
+    RoundedTextField(
+        state = state,
+        label = { Text(label) },
+        supportingText = supportingText?.let { { Text(it) } },
+        isError = isInvalid,
+        enabled = enabled,
+        lineLimits = TextFieldLineLimits.SingleLine,
+        // The first thing to enter, unless the address came with the link or scan
+        autoFocus = state.text.isEmpty(),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Uri,
+            autoCorrectEnabled = false,
+            imeAction = ImeAction.Next,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable

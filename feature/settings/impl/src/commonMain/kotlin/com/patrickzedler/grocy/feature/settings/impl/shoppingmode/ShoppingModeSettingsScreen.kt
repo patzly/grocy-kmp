@@ -9,6 +9,9 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingModeSettings
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.shopping_list_list
@@ -88,57 +91,70 @@ private fun LazyListScope.shoppingModeSettings(
         }
     }
     segmentedGroup(key = "shopping_mode", title = Res.string.shopping_mode.takeIf { inSettings }) {
-        // Above the lock screen only where Android allows it without deprecated window flags
-        val count = if (isShowWhenLockedSupported) 6 else 5
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.shopping_mode_auto_sync),
-            supporting = stringResource(Res.string.shopping_mode_auto_sync_hint),
-            checked = settings.autoSync,
-            onCheckedChange = viewModel::setAutoSync,
-            index = 0,
-            count = count,
-        )
-        SettingNumberItem(
-            label = stringResource(Res.string.shopping_mode_sync_interval),
-            state = viewModel.syncInterval,
-            stepper = NumberStepper(min = MinSyncInterval),
-            error = viewModel.syncIntervalError,
-            index = 1,
-            count = count,
-            enabled = settings.autoSync,
-        )
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.shopping_mode_keep_screen_on),
-            supporting = stringResource(Res.string.shopping_mode_keep_screen_on_hint),
-            checked = settings.keepScreenOn,
-            onCheckedChange = viewModel::setKeepScreenOn,
-            index = 2,
-            count = count,
-        )
-        if (isShowWhenLockedSupported) {
-            SegmentedSwitchItem(
-                headline = stringResource(Res.string.shopping_mode_show_when_locked),
-                supporting = stringResource(Res.string.shopping_mode_show_when_locked_hint),
-                checked = settings.showWhenLocked,
-                onCheckedChange = viewModel::setShowWhenLocked,
-                index = 3,
-                count = count,
-            )
-        }
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.shopping_mode_done_last),
-            checked = settings.doneItemsLast,
-            onCheckedChange = viewModel::setDoneItemsLast,
-            index = count - 2,
-            count = count,
-        )
-        SegmentedSwitchItem(
-            headline = stringResource(Res.string.shopping_mode_smaller_text),
-            supporting = stringResource(Res.string.shopping_mode_smaller_text_hint),
-            checked = settings.smallerText,
-            onCheckedChange = viewModel::setSmallerText,
-            index = count - 1,
-            count = count,
+        GroupItems(
+            rowItem { index, count ->
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.shopping_mode_auto_sync),
+                    supporting = stringResource(Res.string.shopping_mode_auto_sync_hint),
+                    checked = settings.autoSync,
+                    onCheckedChange = viewModel::setAutoSync,
+                    index = index,
+                    count = count,
+                )
+            },
+            fieldItem {
+                SettingNumberItem(
+                    label = stringResource(Res.string.shopping_mode_sync_interval),
+                    state = viewModel.syncInterval,
+                    stepper = NumberStepper(min = MinSyncInterval),
+                    error = viewModel.syncIntervalError,
+                    enabled = settings.autoSync,
+                )
+            },
+            rowItem { index, count ->
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.shopping_mode_keep_screen_on),
+                    supporting = stringResource(Res.string.shopping_mode_keep_screen_on_hint),
+                    checked = settings.keepScreenOn,
+                    onCheckedChange = viewModel::setKeepScreenOn,
+                    index = index,
+                    count = count,
+                )
+            },
+            // Above the lock screen only where Android allows it without deprecated window flags
+            if (isShowWhenLockedSupported) {
+                rowItem { index, count ->
+                    SegmentedSwitchItem(
+                        headline = stringResource(Res.string.shopping_mode_show_when_locked),
+                        supporting = stringResource(Res.string.shopping_mode_show_when_locked_hint),
+                        checked = settings.showWhenLocked,
+                        onCheckedChange = viewModel::setShowWhenLocked,
+                        index = index,
+                        count = count,
+                    )
+                }
+            } else {
+                null
+            },
+            rowItem { index, count ->
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.shopping_mode_done_last),
+                    checked = settings.doneItemsLast,
+                    onCheckedChange = viewModel::setDoneItemsLast,
+                    index = index,
+                    count = count,
+                )
+            },
+            rowItem { index, count ->
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.shopping_mode_smaller_text),
+                    supporting = stringResource(Res.string.shopping_mode_smaller_text_hint),
+                    checked = settings.smallerText,
+                    onCheckedChange = viewModel::setSmallerText,
+                    index = index,
+                    count = count,
+                )
+            },
         )
     }
 }

@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
@@ -73,7 +72,9 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.PictureViewerDialog
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rememberPicture
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDecimal
@@ -423,9 +424,9 @@ private fun LazyListScope.overviewGroup(
         val fulfillment = state.fulfillment
         val config = state.config
         GroupItems(
-            { index, count -> NameItem(state, viewModel.isSavingServings, index, count) },
-            { index, count ->
-                if (editsServings) {
+            rowItem { index, count -> NameItem(state, viewModel.isSavingServings, index, count) },
+            if (editsServings) {
+                fieldItem {
                     TextItem(
                         state = viewModel.servings,
                         // Only this field: Done closes the keyboard and shows the changed amounts
@@ -433,15 +434,15 @@ private fun LazyListScope.overviewGroup(
                         label = stringResource(Res.string.recipes_desired_servings),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,
-                        index = index,
-                        count = count,
                     )
-                } else {
+                }
+            } else {
+                rowItem { index, count ->
                     ServingsItem(viewModel.servings.text.toString(), index, count)
                 }
             },
             if (fulfillment != null && (fulfillment.calories > 0 || config.stockPriceTracking)) {
-                { index, count ->
+                rowItem { index, count ->
                     EnergyAndCostsItem(state, viewModel::showCosts, index, count)
                 }
             } else {

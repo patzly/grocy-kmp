@@ -41,8 +41,10 @@ import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.filterChipElevation
 import com.patrickzedler.grocy.core.forms.filterChipShapes
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.ChoreAssignmentType
 import com.patrickzedler.grocy.core.model.masterdata.ChorePeriodType
 import com.patrickzedler.grocy.core.model.masterdata.Weekday
@@ -150,7 +152,7 @@ internal fun ChoreScreen(
 
         segmentedGroup(key = "general") {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.name,
                         autoFocus = viewModel.isNew,
@@ -159,11 +161,9 @@ internal fun ChoreScreen(
                             errors[ObjectField.NAME],
                             Res.string.product_name_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.product_active),
                         checked = form.active,
@@ -172,13 +172,11 @@ internal fun ChoreScreen(
                         count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.description,
                         label = stringResource(Res.string.product_description),
                         multiLine = true,
-                        index = index,
-                        count = count,
                     )
                 },
             )
@@ -187,7 +185,7 @@ internal fun ChoreScreen(
         segmentedGroup(key = "schedule", title = Res.string.chore_group_schedule) {
             val periodType = form.periodType
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.chore_period_type),
                         options = ChorePeriodType.entries.map {
@@ -199,27 +197,23 @@ internal fun ChoreScreen(
                         },
                         onUnmatchedChange = { form.setUnmatched(ChoreChoice.PERIOD_TYPE, it) },
                         hint = scheduleInfo(periodType, form.periodInterval.text.toString()),
-                        index = index,
-                        count = count,
                     )
                 },
                 if (periodType == ChorePeriodType.MONTHLY) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.periodDays,
                             label = stringResource(Res.string.chore_day_of_month),
                             error = fieldErrorText(errors[ObjectField.PERIOD_DAYS]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 1.0, max = 31.0),
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
                 if (periodType == ChorePeriodType.WEEKLY) {
-                    { index, count ->
+                    rowItem { index, count ->
                         ChipsItem(
                             label = stringResource(Res.string.chore_weekdays),
                             options = Weekday.entries,
@@ -234,21 +228,19 @@ internal fun ChoreScreen(
                     null
                 },
                 if (periodType.hasInterval) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.periodInterval,
                             label = stringResource(Res.string.chore_period_interval),
                             error = fieldErrorText(errors[ObjectField.PERIOD_INTERVAL]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 1.0),
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
-                { index, count ->
+                fieldItem {
                     DateTextItem(
                         withTime = !form.trackDateOnly,
                         state = form.startDate,
@@ -258,11 +250,9 @@ internal fun ChoreScreen(
                             errors[ObjectField.START_DATE],
                             Res.string.chore_start_date_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.chore_track_date_only),
                         help = stringResource(Res.string.chore_track_date_only_hint),
@@ -272,7 +262,7 @@ internal fun ChoreScreen(
                         count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.chore_rollover),
                         help = stringResource(Res.string.chore_rollover_hint),
@@ -290,7 +280,7 @@ internal fun ChoreScreen(
                 val assignmentType = form.assignmentType
                 val users = options.users
                 GroupItems(
-                    { index, count ->
+                    fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.chore_assignment_type),
                             options = ChoreAssignmentType.entries.map {
@@ -304,12 +294,10 @@ internal fun ChoreScreen(
                                 form.setUnmatched(ChoreChoice.ASSIGNMENT_TYPE, it)
                             },
                             hint = stringResource(assignmentType.info),
-                            index = index,
-                            count = count,
                         )
                     },
                     if (assignmentType != ChoreAssignmentType.NO_ASSIGNMENT) {
-                        { index, count ->
+                        rowItem { index, count ->
                             ChipsItem(
                                 label = stringResource(Res.string.chore_assign_to),
                                 options = users.map { it.id },
@@ -340,7 +328,7 @@ internal fun ChoreScreen(
                 val product = options.products.firstOrNull { it.id == form.productId }
                 val stockUnit = options.quantityUnits.firstOrNull { it.id == product?.quIdStock }
                 GroupItems(
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.chore_consume_product),
                             checked = consume,
@@ -349,7 +337,7 @@ internal fun ChoreScreen(
                             count = count,
                         )
                     },
-                    { index, count ->
+                    fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.chore_product),
                             searchable = true,
@@ -362,11 +350,9 @@ internal fun ChoreScreen(
                             onUnmatchedChange = { form.setUnmatched(ChoreChoice.PRODUCT, it) },
                             optional = true,
                             enabled = consume,
-                            index = index,
-                            count = count,
                         )
                     },
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.productAmount,
                             isLastField = !viewModel.hasUserfields,
@@ -376,8 +362,6 @@ internal fun ChoreScreen(
                             enabled = consume,
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper.Positive,
-                            index = index,
-                            count = count,
                         )
                     },
                 )

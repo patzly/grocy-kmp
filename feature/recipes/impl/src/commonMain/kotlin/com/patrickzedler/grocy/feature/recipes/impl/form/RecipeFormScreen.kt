@@ -52,6 +52,8 @@ import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.recipes.recipeGrocycode
 import com.patrickzedler.grocy.core.productcard.GrocycodeItem
 import com.patrickzedler.grocy.core.productcard.rememberGrocycodeDownload
@@ -195,7 +197,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
     segmentedGroup(key = "general") {
         val errors = viewModel.errors
         GroupItems(
-            { index, count ->
+            fieldItem {
                 TextItem(
                     state = form.name,
                     autoFocus = viewModel.isNew,
@@ -204,11 +206,9 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                         errors[ObjectField.NAME],
                         Res.string.product_name_required,
                     ),
-                    index = index,
-                    count = count,
                 )
             },
-            { index, count ->
+            fieldItem {
                 TextItem(
                     state = form.baseServings,
                     label = stringResource(Res.string.recipe_servings),
@@ -216,12 +216,10 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                     error = fieldErrorText(errors[ObjectField.AMOUNT]),
                     keyboardType = KeyboardType.Decimal,
                     stepper = NumberStepper.Positive,
-                    index = index,
-                    count = count,
                 )
             },
             if (viewModel.config.shoppingList) {
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.recipe_not_check_shopping_list),
                         help = stringResource(Res.string.recipe_not_check_shopping_list_hint),
@@ -235,7 +233,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                 null
             },
             if (viewModel.config.stock) {
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.recipe_produces_product),
                         searchable = true,
@@ -245,20 +243,16 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                         onUnmatchedChange = { form.isProductUnmatched = it },
                         help = stringResource(Res.string.recipe_produces_product_hint),
                         optional = true,
-                        index = index,
-                        count = count,
                     )
                 }
             } else {
                 null
             },
-            { index, count ->
+            fieldItem {
                 TextItem(
                     state = form.preparation,
                     label = stringResource(Res.string.recipe_preparation),
                     multiLine = true,
-                    index = index,
-                    count = count,
                 )
             },
         )

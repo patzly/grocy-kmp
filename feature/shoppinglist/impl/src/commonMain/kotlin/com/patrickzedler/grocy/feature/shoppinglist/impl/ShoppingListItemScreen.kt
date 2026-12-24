@@ -25,6 +25,7 @@ import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.productcard.ShoppingListItemFields
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
@@ -107,12 +108,10 @@ internal fun ShoppingListItemScreen(
             ShoppingListItemFields(
                 inputs = form.inputs,
                 errors = viewModel.errors,
-                product = { index, count ->
+                product = fieldItem {
                     ProductItem(
                         form = form,
                         error = viewModel.errors[ObjectField.PRODUCT],
-                        index = index,
-                        count = count,
                     )
                 },
                 amountFocusRequester = amountFocus,
@@ -126,8 +125,6 @@ internal fun ShoppingListItemScreen(
 private fun ProductItem(
     form: ShoppingListItemFormState,
     error: FieldError?,
-    index: Int,
-    count: Int,
 ) {
     val scanner = form.scanner
     val focusRequester = remember { FocusRequester() }
@@ -154,8 +151,6 @@ private fun ProductItem(
         help = stringResource(Res.string.product_picker_workflow_hint),
         // A note alone is an item too
         optional = true,
-        index = index,
-        count = count,
         focusRequester = focusRequester,
         onSubmitText = form::onTextSubmitted,
         submitsTextOnLeave = true,

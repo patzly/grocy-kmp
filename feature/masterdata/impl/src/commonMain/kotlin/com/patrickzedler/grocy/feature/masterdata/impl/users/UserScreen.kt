@@ -20,7 +20,10 @@ import com.patrickzedler.grocy.core.forms.PasswordItem
 import com.patrickzedler.grocy.core.forms.PictureDialog
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
 import com.patrickzedler.grocy.core.resources.ic_rounded_image
@@ -58,7 +61,9 @@ internal fun UserScreen(
     var showPictureDialog by rememberSaveable { mutableStateOf(false) }
 
     ObjectFormScreen(
-        title = stringResource(if (viewModel.isNew) Res.string.user_form_title_new else Res.string.user_form_title),
+        title = stringResource(
+            if (viewModel.isNew) Res.string.user_form_title_new else Res.string.user_form_title,
+        ),
         viewModel = viewModel,
         frame = frame,
         modifier = modifier,
@@ -84,7 +89,7 @@ internal fun UserScreen(
         val showsPassword = viewModel.isNew || form.changePassword
         segmentedGroup(key = "general") {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.username,
                         autoFocus = viewModel.isNew,
@@ -94,27 +99,23 @@ internal fun UserScreen(
                             Res.string.user_username_required,
                         ),
                         autoCorrect = false,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
-                    TextItem(
-                        state = form.firstName,
-                        label = stringResource(Res.string.user_first_name),
-                        index = index,
-                        count = count,
-                    )
-                },
-                { index, count ->
-                    TextItem(
-                        state = form.lastName,
-                        label = stringResource(Res.string.user_last_name),
-                        isLastField = !showsPassword && !viewModel.hasUserfields,
-                        index = index,
-                        count = count,
-                    )
-                },
+                connectedFields(
+                    fieldItem {
+                        TextItem(
+                            state = form.firstName,
+                            label = stringResource(Res.string.user_first_name),
+                        )
+                    },
+                    fieldItem {
+                        TextItem(
+                            state = form.lastName,
+                            label = stringResource(Res.string.user_last_name),
+                            isLastField = !showsPassword && !viewModel.hasUserfields,
+                        )
+                    },
+                ),
             )
         }
         segmentedGroup(key = "password") {
@@ -123,7 +124,7 @@ internal fun UserScreen(
                 if (viewModel.isNew) {
                     null
                 } else {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.user_change_password),
                             checked = form.changePassword,
@@ -134,7 +135,7 @@ internal fun UserScreen(
                     }
                 },
                 if (showsPassword) {
-                    { index, count ->
+                    fieldItem {
                         PasswordItem(
                             state = form.password,
                             label = stringResource(Res.string.user_password),
@@ -144,15 +145,13 @@ internal fun UserScreen(
                             ),
                             requestFocus = viewModel.focusPassword,
                             onFocused = viewModel::onPasswordFocused,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
                 if (showsPassword) {
-                    { index, count ->
+                    fieldItem {
                         PasswordItem(
                             state = form.passwordConfirm,
                             label = stringResource(Res.string.user_password_confirm),
@@ -161,8 +160,6 @@ internal fun UserScreen(
                                 Res.string.user_passwords_mismatch,
                             ),
                             isLastField = !viewModel.hasUserfields,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {

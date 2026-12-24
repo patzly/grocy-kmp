@@ -290,8 +290,6 @@ private fun CopiedProductDialog(
                     selectedId = productId,
                     onSelectedIdChange = { productId = it },
                     onUnmatchedChange = { isUnmatched = it },
-                    index = 0,
-                    count = 1,
                     autoFocus = true,
                     searchable = true,
                     onKeyboardNext = ::copy,

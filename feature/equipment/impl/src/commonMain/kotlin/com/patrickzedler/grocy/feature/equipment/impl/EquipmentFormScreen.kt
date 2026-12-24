@@ -34,6 +34,7 @@ import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
 import com.patrickzedler.grocy.core.resources.drop_manual_here
@@ -73,7 +74,11 @@ internal fun EquipmentFormScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.equipment_form_title_new else Res.string.equipment_form_title,
+            if (viewModel.isNew) {
+                Res.string.equipment_form_title_new
+            } else {
+                Res.string.equipment_form_title
+            },
         ),
         viewModel = viewModel,
         frame = frame,
@@ -90,7 +95,7 @@ internal fun EquipmentFormScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.name,
                         autoFocus = viewModel.isNew,
@@ -99,17 +104,13 @@ internal fun EquipmentFormScreen(
                             errors[ObjectField.NAME],
                             Res.string.product_name_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.notes,
                         label = stringResource(Res.string.equipment_notes),
                         multiLine = true,
-                        index = index,
-                        count = count,
                     )
                 },
             )

@@ -20,6 +20,9 @@ import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_location
@@ -108,182 +111,131 @@ private fun LazyListScope.stockSettings(
     viewModel: StockSettingsViewModel,
 ) {
     val config = options.config
+    fun preset(label: StringResource, setting: StockPresetSetting, choices: List<DropdownOption>) =
+        fieldItem { PresetItem(label, choices, setting, form, viewModel) }
+    fun number(label: StringResource, setting: StockNumberSetting, enabled: Boolean = true) =
+        fieldItem { NumberItem(label, setting, form, enabled) }
+    fun switch(label: StringResource, setting: StockSwitchSetting, help: StringResource? = null) =
+        rowItem { index, count -> SwitchItem(label, setting, form, viewModel, index, count, help) }
+
     segmentedGroup(key = "presets", title = Res.string.products_presets) {
-        val items = buildList<@Composable (Int, Int) -> Unit> {
+        GroupItems(
             if (config.stockLocationTracking) {
-                add { index, count ->
-                    PresetItem(
-                        label = Res.string.data_location,
-                        options = options.locations.map { DropdownOption(it.id, it.name) },
-                        setting = StockPresetSetting.LOCATION,
-                        form = form,
-                        viewModel = viewModel,
-                        index = index,
-                        count = count,
-                    )
-                }
-            }
-            add { index, count ->
-                PresetItem(
-                    label = Res.string.data_product_group,
-                    options = options.productGroups.map { DropdownOption(it.id, it.name) },
-                    setting = StockPresetSetting.PRODUCT_GROUP,
-                    form = form,
-                    viewModel = viewModel,
-                    index = index,
-                    count = count,
+                preset(
+                    Res.string.data_location,
+                    StockPresetSetting.LOCATION,
+                    options.locations.map { DropdownOption(it.id, it.name) },
                 )
-            }
-            add { index, count ->
-                PresetItem(
-                    label = Res.string.data_quantity_unit,
-                    options = options.quantityUnits.map { DropdownOption(it.id, it.name) },
-                    setting = StockPresetSetting.QUANTITY_UNIT,
-                    form = form,
-                    viewModel = viewModel,
-                    index = index,
-                    count = count,
-                )
-            }
-            add { index, count ->
-                NumberItem(
-                    label = Res.string.stock_settings_default_due_days,
-                    setting = StockNumberSetting.PRESET_DUE_DAYS,
-                    form = form,
-                    index = index,
-                    count = count,
-                )
-            }
+            } else {
+                null
+            },
+            preset(
+                Res.string.data_product_group,
+                StockPresetSetting.PRODUCT_GROUP,
+                options.productGroups.map { DropdownOption(it.id, it.name) },
+            ),
+            preset(
+                Res.string.data_quantity_unit,
+                StockPresetSetting.QUANTITY_UNIT,
+                options.quantityUnits.map { DropdownOption(it.id, it.name) },
+            ),
+            number(Res.string.stock_settings_default_due_days, StockNumberSetting.PRESET_DUE_DAYS),
             if (config.stockProductOpenedTracking) {
-                add { index, count ->
-                    SwitchItem(
-                        label = Res.string.product_treat_opened_as_out_of_stock,
-                        setting = StockSwitchSetting.TREAT_OPENED_AS_OUT_OF_STOCK,
-                        form = form,
-                        viewModel = viewModel,
-                        index = index,
-                        count = count,
-                    )
-                }
-            }
+                switch(
+                    Res.string.product_treat_opened_as_out_of_stock,
+                    StockSwitchSetting.TREAT_OPENED_AS_OUT_OF_STOCK,
+                )
+            } else {
+                null
+            },
             if (config.stockBestBeforeDateTracking && options.hasDueTypePreset) {
-                add { index, count -> DueTypeItem(form, viewModel, index, count) }
-            }
+                rowItem { index, count -> DueTypeItem(form, viewModel, index, count) }
+            } else {
+                null
+            },
             if (config.labelPrinter) {
-                add { index, count -> LabelTypeItem(form, viewModel, index, count) }
-            }
-        }
-        items.forEachIndexed { index, item -> item(index, items.size) }
+                rowItem { index, count -> LabelTypeItem(form, viewModel, index, count) }
+            } else {
+                null
+            },
+        )
     }
 
     segmentedGroup(key = "overview", title = Res.string.stock_settings_overview) {
-        NumberItem(
-            label = Res.string.stock_settings_due_soon_days,
-            setting = StockNumberSetting.DUE_SOON_DAYS,
-            form = form,
-            index = 0,
-            count = 3,
-        )
-        SwitchItem(
-            label = Res.string.stock_settings_show_icon,
-            setting = StockSwitchSetting.SHOW_ICON_ON_SHOPPING_LIST,
-            form = form,
-            viewModel = viewModel,
-            index = 1,
-            count = 3,
-        )
-        SwitchItem(
-            label = Res.string.stock_settings_show_all_out_of_stock,
-            help = Res.string.stock_settings_show_all_out_of_stock_hint,
-            setting = StockSwitchSetting.SHOW_ALL_OUT_OF_STOCK,
-            form = form,
-            viewModel = viewModel,
-            index = 2,
-            count = 3,
+        GroupItems(
+            number(Res.string.stock_settings_due_soon_days, StockNumberSetting.DUE_SOON_DAYS),
+            switch(
+                Res.string.stock_settings_show_icon,
+                StockSwitchSetting.SHOW_ICON_ON_SHOPPING_LIST,
+            ),
+            switch(
+                Res.string.stock_settings_show_all_out_of_stock,
+                StockSwitchSetting.SHOW_ALL_OUT_OF_STOCK,
+                help = Res.string.stock_settings_show_all_out_of_stock_hint,
+            ),
         )
     }
 
     segmentedGroup(key = "purchase", title = Res.string.stock_settings_purchase) {
-        NumberItem(
-            label = Res.string.stock_settings_purchase_amount,
-            setting = StockNumberSetting.PURCHASE_AMOUNT,
-            form = form,
-            index = 0,
-            count = 3,
-        )
-        SwitchItem(
-            label = Res.string.stock_settings_show_purchased_date,
-            help = Res.string.stock_settings_show_purchased_date_hint,
-            setting = StockSwitchSetting.SHOW_PURCHASED_DATE,
-            form = form,
-            viewModel = viewModel,
-            index = 1,
-            count = 3,
-        )
-        SwitchItem(
-            label = Res.string.stock_settings_due_date_warning,
-            setting = StockSwitchSetting.SHOW_DUE_DATE_WARNING,
-            form = form,
-            viewModel = viewModel,
-            index = 2,
-            count = 3,
+        GroupItems(
+            number(Res.string.stock_settings_purchase_amount, StockNumberSetting.PURCHASE_AMOUNT),
+            switch(
+                Res.string.stock_settings_show_purchased_date,
+                StockSwitchSetting.SHOW_PURCHASED_DATE,
+                help = Res.string.stock_settings_show_purchased_date_hint,
+            ),
+            switch(
+                Res.string.stock_settings_due_date_warning,
+                StockSwitchSetting.SHOW_DUE_DATE_WARNING,
+            ),
         )
     }
 
     segmentedGroup(key = "consume", title = Res.string.stock_settings_consume) {
-        NumberItem(
-            label = Res.string.stock_settings_consume_amount,
-            setting = StockNumberSetting.CONSUME_AMOUNT,
-            form = form,
-            index = 0,
-            count = 2,
-            // The product's quick consume amount takes its place
-            enabled = form.switches[StockSwitchSetting.USE_QUICK_CONSUME_AMOUNT] != true,
-        )
-        SwitchItem(
-            label = Res.string.stock_settings_use_quick_consume,
-            setting = StockSwitchSetting.USE_QUICK_CONSUME_AMOUNT,
-            form = form,
-            viewModel = viewModel,
-            index = 1,
-            count = 2,
+        GroupItems(
+            number(
+                Res.string.stock_settings_consume_amount,
+                StockNumberSetting.CONSUME_AMOUNT,
+                // The product's quick consume amount takes its place
+                enabled = form.switches[StockSwitchSetting.USE_QUICK_CONSUME_AMOUNT] != true,
+            ),
+            switch(
+                Res.string.stock_settings_use_quick_consume,
+                StockSwitchSetting.USE_QUICK_CONSUME_AMOUNT,
+            ),
         )
     }
 
     segmentedGroup(key = "common", title = Res.string.stock_settings_common) {
-        val count = if (config.stockPriceTracking) 4 else 1
-        NumberItem(
-            label = Res.string.stock_settings_decimals_amounts,
-            setting = StockNumberSetting.DECIMALS_AMOUNTS,
-            form = form,
-            index = 0,
-            count = count,
+        val prices = config.stockPriceTracking
+        GroupItems(
+            number(Res.string.stock_settings_decimals_amounts, StockNumberSetting.DECIMALS_AMOUNTS),
+            if (prices) {
+                number(
+                    Res.string.stock_settings_decimals_prices_input,
+                    StockNumberSetting.DECIMALS_PRICES_INPUT,
+                )
+            } else {
+                null
+            },
+            if (prices) {
+                number(
+                    Res.string.stock_settings_decimals_prices_display,
+                    StockNumberSetting.DECIMALS_PRICES_DISPLAY,
+                )
+            } else {
+                null
+            },
+            if (prices) {
+                switch(
+                    Res.string.stock_settings_auto_decimal_separator,
+                    StockSwitchSetting.AUTO_DECIMAL_SEPARATOR,
+                    help = Res.string.stock_settings_auto_decimal_separator_hint,
+                )
+            } else {
+                null
+            },
         )
-        if (config.stockPriceTracking) {
-            NumberItem(
-                label = Res.string.stock_settings_decimals_prices_input,
-                setting = StockNumberSetting.DECIMALS_PRICES_INPUT,
-                form = form,
-                index = 1,
-                count = count,
-            )
-            NumberItem(
-                label = Res.string.stock_settings_decimals_prices_display,
-                setting = StockNumberSetting.DECIMALS_PRICES_DISPLAY,
-                form = form,
-                index = 2,
-                count = count,
-            )
-            SwitchItem(
-                label = Res.string.stock_settings_auto_decimal_separator,
-                help = Res.string.stock_settings_auto_decimal_separator_hint,
-                setting = StockSwitchSetting.AUTO_DECIMAL_SEPARATOR,
-                form = form,
-                viewModel = viewModel,
-                index = 3,
-                count = count,
-            )
-        }
     }
 }
 
@@ -294,18 +246,15 @@ private fun PresetItem(
     setting: StockPresetSetting,
     form: StockSettingsForm,
     viewModel: StockSettingsViewModel,
-    index: Int,
-    count: Int,
 ) {
-    SegmentedContainer(index = index, count = count) {
-        SearchableDropdownField(
-            label = stringResource(label),
-            options = options,
-            selectedId = form.presets[setting],
-            onSelectedIdChange = { viewModel.setPreset(setting, it) },
-            noneLabel = stringResource(Res.string.data_none),
-        )
-    }
+    SearchableDropdownField(
+        label = stringResource(label),
+        options = options,
+        selectedId = form.presets[setting],
+        onSelectedIdChange = { viewModel.setPreset(setting, it) },
+        modifier = Modifier.fillMaxWidth(),
+        noneLabel = stringResource(Res.string.data_none),
+    )
 }
 
 @Composable
@@ -313,17 +262,13 @@ private fun NumberItem(
     label: StringResource,
     setting: StockNumberSetting,
     form: StockSettingsForm,
-    index: Int,
-    count: Int,
-    enabled: Boolean = true,
+    enabled: Boolean,
 ) {
     SettingNumberItem(
         label = stringResource(label),
         state = form.numbers.getValue(setting),
         stepper = NumberStepper(min = setting.min, max = setting.max),
         error = form.errors[setting],
-        index = index,
-        count = count,
         enabled = enabled,
     )
 }
@@ -336,7 +281,7 @@ private fun SwitchItem(
     viewModel: StockSettingsViewModel,
     index: Int,
     count: Int,
-    help: StringResource? = null,
+    help: StringResource?,
 ) {
     SegmentedSwitchItem(
         headline = stringResource(label),

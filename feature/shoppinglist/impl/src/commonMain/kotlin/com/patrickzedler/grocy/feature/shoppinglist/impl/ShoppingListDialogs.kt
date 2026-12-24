@@ -171,8 +171,6 @@ private fun NotesDialog(
                 label = title,
                 multiLine = true,
                 autoFocus = true,
-                index = 0,
-                count = 1,
             )
         }
     }

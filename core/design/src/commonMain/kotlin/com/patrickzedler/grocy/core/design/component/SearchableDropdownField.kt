@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.design.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -35,7 +36,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusDirection
@@ -440,27 +440,32 @@ fun SearchableDropdownField(
                     true
                 } == true
             },
+            overlay = if (!searchable && enabled) {
+                { shape ->
+                    // The whole field opens the choices; the field takes the focus without a
+                    // keyboard, so one being typed into elsewhere closes. Screen readers use the
+                    // field's actions.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .padding(end = with(LocalDensity.current) { trailingWidth.toDp() })
+                            .focusProperties { canFocus = false }
+                            .clearAndSetSemantics {}
+                            .clickCursor()
+                            .clickable(
+                                interactionSource = null,
+                                // Hover and press like a field that opens a date picker
+                                indication = ripple(focusRingShape = shape),
+                            ) {
+                                (focusRequester ?: ownFocusRequester).requestFocus()
+                                toggleMenu()
+                            },
+                    )
+                }
+            } else {
+                null
+            },
         )
-        if (!searchable && enabled) {
-            // The whole field opens the choices; the field takes the focus without a keyboard,
-            // so one being typed into elsewhere closes. Screen readers use the field's actions.
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .padding(end = with(LocalDensity.current) { trailingWidth.toDp() })
-                    .focusProperties { canFocus = false }
-                    .clearAndSetSemantics {}
-                    .clickCursor()
-                    .clickable(
-                        interactionSource = null,
-                        // Hover and press like a field that opens a date picker
-                        indication = ripple(focusRingShape = RoundedTextFieldDefaults.shape),
-                    ) {
-                        (focusRequester ?: ownFocusRequester).requestFocus()
-                        toggleMenu()
-                    },
-            )
-        }
         // An expressive menu group instead of ExposedDropdownMenu: that one wraps its items in
         // the padding of the old menus outside the scrolling, which cuts them off and breaks
         // the group's concentric corners. Not focusable, so the keyboard stays for typing; a tap

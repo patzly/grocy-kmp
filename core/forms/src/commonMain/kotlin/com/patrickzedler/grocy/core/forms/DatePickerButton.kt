@@ -439,7 +439,7 @@ private val LandscapeTimeDialogMaxHeight = 384.dp
 private val TimeInputMinWidth = 280.dp
 
 /**
- * A date as segmented item [index] of [count], in [state] always in Grocy's format as far as it
+ * A date as a field on its own like [TextItem], in [state] always in Grocy's format as far as it
  * is complete. By default the field opens Material's date picker (for [withTime] followed by its
  * time picker) with a way to clear it; with the setting "Enter dates with keyboard" digits are
  * typed in the order of [LocalDateInput].
@@ -452,8 +452,6 @@ private val TimeInputMinWidth = 280.dp
 fun DateTextItem(
     state: TextFieldState,
     label: String,
-    index: Int,
-    count: Int,
     modifier: Modifier = Modifier,
     withTime: Boolean = false,
     hint: String? = null,
@@ -510,8 +508,6 @@ fun DateTextItem(
             state = state,
             order = input.order,
             label = label,
-            index = index,
-            count = count,
             modifier = modifier,
             withTime = withTime,
             hint = hint,
@@ -529,8 +525,6 @@ fun DateTextItem(
         PickedDateItem(
             state = state,
             label = label,
-            index = index,
-            count = count,
             modifier = modifier,
             withTime = withTime,
             hint = hint,
@@ -547,8 +541,6 @@ fun DateTextItem(
 private fun PickedDateItem(
     state: TextFieldState,
     label: String,
-    index: Int,
-    count: Int,
     modifier: Modifier,
     withTime: Boolean,
     hint: String?,
@@ -569,8 +561,6 @@ private fun PickedDateItem(
     TextItem(
         state = state,
         label = label,
-        index = index,
-        count = count,
         modifier = modifier,
         hint = hint,
         help = help,
@@ -601,8 +591,6 @@ private fun TypedDateItem(
     state: TextFieldState,
     order: DateFieldOrder,
     label: String,
-    index: Int,
-    count: Int,
     modifier: Modifier,
     withTime: Boolean,
     hint: String?,
@@ -638,8 +626,6 @@ private fun TypedDateItem(
     TextItem(
         state = digits,
         label = label,
-        index = index,
-        count = count,
         modifier = modifier,
         hint = hint,
         help = help,

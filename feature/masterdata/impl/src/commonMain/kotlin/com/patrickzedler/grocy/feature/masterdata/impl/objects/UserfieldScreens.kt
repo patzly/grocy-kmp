@@ -19,6 +19,8 @@ import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_none
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
@@ -64,7 +66,11 @@ internal fun UserfieldScreen(
 
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.userfield_form_title_new else Res.string.userfield_form_title,
+            if (viewModel.isNew) {
+                Res.string.userfield_form_title_new
+            } else {
+                Res.string.userfield_form_title
+            },
         ),
         viewModel = viewModel,
         frame = frame,
@@ -76,7 +82,7 @@ internal fun UserfieldScreen(
             // An entity of a link stays choosable even when it is unknown here
             val entityOptions = (entities + listOfNotNull(form.entity)).distinct().sorted()
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.userfield_entity),
                         options = entityOptions.mapIndexed { i, it -> DropdownOption(i, it) },
@@ -87,11 +93,9 @@ internal fun UserfieldScreen(
                             errors[ObjectField.ENTITY],
                             Res.string.userfield_entity_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.name,
                         autoFocus = viewModel.isNew,
@@ -102,11 +106,9 @@ internal fun UserfieldScreen(
                             Res.string.userfield_name_invalid,
                         ),
                         keyboardType = KeyboardType.Ascii,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.caption,
                         label = stringResource(Res.string.userfield_caption),
@@ -115,11 +117,9 @@ internal fun UserfieldScreen(
                             errors[ObjectField.CAPTION],
                             Res.string.userfield_caption_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.sortNumber,
                         label = stringResource(Res.string.userfield_sort_number),
@@ -127,11 +127,9 @@ internal fun UserfieldScreen(
                         error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
                         keyboardType = KeyboardType.Number,
                         stepper = NumberStepper(min = 0.0),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.userfield_type),
                         options = GrocyUserfieldTypes.map {
@@ -146,26 +144,22 @@ internal fun UserfieldScreen(
                             errors[ObjectField.TYPE],
                             Res.string.userfield_type_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
                 if (type?.hasOptions == true) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.config,
                             label = stringResource(Res.string.userfield_config),
                             hint = stringResource(Res.string.userfield_config_hint),
                             multiLine = true,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
                 if (type?.hasDefaultValue == true) {
-                    { index, count ->
+                    rowItem { index, count ->
                         ChoiceItem(
                             label = stringResource(Res.string.userfield_default_value),
                             options = listOf(null, USERFIELD_DEFAULT_NOW),
@@ -187,7 +181,7 @@ internal fun UserfieldScreen(
                 } else {
                     null
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.userfield_show_as_column),
                         checked = form.showAsColumnInTables,
@@ -196,7 +190,7 @@ internal fun UserfieldScreen(
                         count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.userfield_mandatory),
                         help = stringResource(Res.string.userfield_mandatory_hint),
@@ -221,7 +215,11 @@ internal fun UserentityScreen(
 ) {
     ObjectFormScreen(
         title = stringResource(
-            if (viewModel.isNew) Res.string.userentity_form_title_new else Res.string.userentity_form_title,
+            if (viewModel.isNew) {
+                Res.string.userentity_form_title_new
+            } else {
+                Res.string.userentity_form_title
+            },
         ),
         viewModel = viewModel,
         frame = frame,
@@ -244,7 +242,7 @@ internal fun UserentityScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.name,
                         autoFocus = viewModel.isNew,
@@ -254,11 +252,9 @@ internal fun UserentityScreen(
                             Res.string.userfield_name_invalid,
                         ),
                         keyboardType = KeyboardType.Ascii,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.caption,
                         label = stringResource(Res.string.userfield_caption),
@@ -266,20 +262,16 @@ internal fun UserentityScreen(
                             errors[ObjectField.CAPTION],
                             Res.string.userfield_caption_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.description,
                         label = stringResource(Res.string.product_description),
                         multiLine = true,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.userentity_show_in_sidebar),
                         checked = form.showInSidebarMenu,
@@ -288,15 +280,13 @@ internal fun UserentityScreen(
                         count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.iconCssClass,
                         isLastField = true,
                         label = stringResource(Res.string.userentity_icon),
                         hint = stringResource(Res.string.userentity_icon_hint),
                         keyboardType = KeyboardType.Ascii,
-                        index = index,
-                        count = count,
                     )
                 },
             )

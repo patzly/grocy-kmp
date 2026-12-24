@@ -87,8 +87,6 @@ private fun PluralTestContent(
                 // The dialog's only input, like Grocy's page
                 autoFocus = true,
                 isLastField = true,
-                index = 0,
-                count = 1,
             )
             ListItem(
                 modifier = Modifier

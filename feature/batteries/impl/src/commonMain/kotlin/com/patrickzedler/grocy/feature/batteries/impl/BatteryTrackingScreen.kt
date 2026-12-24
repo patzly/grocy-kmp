@@ -30,10 +30,10 @@ import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
-import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_ok
 import com.patrickzedler.grocy.core.resources.action_scroll_to_top
@@ -159,7 +159,7 @@ internal fun BatteryTrackingScreen(
                 ExternalScanEffect { viewModel.onScanned(it) }
                 val hasUserfields = viewModel.userfields.isNotEmpty()
                 GroupItems(
-                    { index, count ->
+                    fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.battery_field),
                             options = current.map { DropdownOption(it.id, it.name) },
@@ -170,8 +170,6 @@ internal fun BatteryTrackingScreen(
                                 viewModel.errors[BatteryTrackingField.BATTERY],
                                 Res.string.battery_required,
                             ),
-                            index = index,
-                            count = count,
                             focusRequester = batteryFocus,
                             onSubmitText = { text, _ -> viewModel.onTextSubmitted(text) },
                             onKeyboardNext = viewModel::goToTrackedTime,
@@ -197,7 +195,7 @@ internal fun BatteryTrackingScreen(
                             },
                         )
                     },
-                    { index, count ->
+                    fieldItem {
                         DateTextItem(
                             withTime = true,
                             state = viewModel.trackedTime,
@@ -207,8 +205,6 @@ internal fun BatteryTrackingScreen(
                                 Res.string.chore_date_required,
                             ),
                             isLastField = !hasUserfields,
-                            index = index,
-                            count = count,
                             focusRequester = timeFocus,
                         )
                     },
@@ -216,15 +212,10 @@ internal fun BatteryTrackingScreen(
             }
             if (viewModel.userfields.isNotEmpty()) {
                 segmentedGroup(key = "userfields", title = Res.string.product_userfields) {
-                    viewModel.userfields.forEachIndexed { index, input ->
-                        UserfieldItem(
-                            input = input,
-                            error = viewModel.userfieldErrors[input.userfield.name],
-                            index = index,
-                            count = viewModel.userfields.size,
-                            isLastField = index == viewModel.userfields.lastIndex,
-                        )
-                    }
+                    UserfieldItems(
+                        userfields = viewModel.userfields,
+                        errors = viewModel.userfieldErrors,
+                    )
                 }
             }
         }

@@ -21,7 +21,9 @@ import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
@@ -109,7 +111,7 @@ internal fun IngredientDialog(
         ExternalScanEffect(onScanned = state::onScanned)
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.data_product),
                         focusRequester = productFocus,
@@ -151,12 +153,10 @@ internal fun IngredientDialog(
                                 onClick = scanner::toggle,
                             )
                         },
-                        index = index,
-                        count = count,
                     )
                 },
                 if (state.showsStockOptions) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(
                                 Res.string.recipe_ingredient_only_check_single_unit,
@@ -179,7 +179,7 @@ internal fun IngredientDialog(
             // The keyboard goes from the amount past a chosen unit, it rarely changes
             val unitPass = rememberKeyboardPass()
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.amount,
                         focusRequester = amountFocus,
@@ -189,11 +189,9 @@ internal fun IngredientDialog(
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper(min = 0.0),
                         keyboardPass = unitPass,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.data_quantity_unit),
                         keyboardPass = unitPass,
@@ -207,20 +205,16 @@ internal fun IngredientDialog(
                         ),
                         // Grocy's picker is fixed while the product has only one unit
                         enabled = units.size > 1,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.variableAmount,
                         label = stringResource(Res.string.recipe_ingredient_variable_amount),
                         help = stringResource(Res.string.recipe_ingredient_variable_amount_hint),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.shopping_list_settings_round_up),
                         checked = state.roundUp,
@@ -230,7 +224,7 @@ internal fun IngredientDialog(
                     )
                 },
                 if (state.showsStockOptions) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(
                                 Res.string.recipe_ingredient_not_check_stock_fulfillment,
@@ -248,26 +242,22 @@ internal fun IngredientDialog(
         }
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.group,
                         label = stringResource(Res.string.recipe_ingredient_group),
                         help = stringResource(Res.string.recipe_ingredient_group_hint),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.note,
                         label = stringResource(Res.string.data_note),
                         multiLine = true,
-                        index = index,
-                        count = count,
                     )
                 },
                 if (state.showsPriceFactor) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = state.priceFactor,
                             isLastField = true,
@@ -276,8 +266,6 @@ internal fun IngredientDialog(
                             error = fieldErrorText(errors[IngredientField.PRICE_FACTOR]),
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper.Positive,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
@@ -308,7 +296,7 @@ internal fun NestingDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.recipe_nesting_recipe),
                         searchable = true,
@@ -321,11 +309,9 @@ internal fun NestingDialog(
                             errors[ObjectField.NAME],
                             Res.string.recipe_nesting_recipe_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.servings,
                         autoFocus = !state.isNew,
@@ -334,8 +320,6 @@ internal fun NestingDialog(
                         error = fieldErrorText(errors[ObjectField.AMOUNT]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,
-                        index = index,
-                        count = count,
                     )
                 },
             )

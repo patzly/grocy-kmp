@@ -23,6 +23,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.TimePickerButton
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
@@ -127,7 +128,7 @@ private fun MealPlanEntryDialog(
         SegmentedGroup {
             // The keyboard goes from the amount past a chosen unit, it rarely changes
             val unitPass = rememberKeyboardPass()
-            val day: GroupItem = { index, count ->
+            val day: GroupItem = fieldItem {
                 DateTextItem(
                     state = state.day,
                     label = stringResource(Res.string.meal_plan_day),
@@ -135,18 +136,14 @@ private fun MealPlanEntryDialog(
                         errors[MealPlanEntryField.DAY],
                         Res.string.meal_plan_day_required,
                     ),
-                    index = index,
-                    count = count,
                 )
             }
-            val section: GroupItem = { index, count ->
+            val section: GroupItem = fieldItem {
                 SectionItem(
                     sections = state.choices.sections,
                     selectedId = state.sectionId,
                     onSelectedIdChange = { state.sectionId = it ?: MealPlanSection.DEFAULT_ID },
                     onUnmatchedChange = { state.isSectionUnmatched = it },
-                    index = index,
-                    count = count,
                 )
             }
             val typeItems = when (state.type) {
@@ -161,7 +158,7 @@ private fun MealPlanEntryDialog(
 
 /** The recipe, which brings its servings like Grocy's picker, and the servings. */
 private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = listOf(
-    { index, count ->
+    fieldItem {
         DropdownItem(
             label = stringResource(Res.string.recipe_nesting_recipe),
             searchable = true,
@@ -174,11 +171,9 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
                 state.errors[MealPlanEntryField.RECIPE],
                 Res.string.recipe_nesting_recipe_required,
             ),
-            index = index,
-            count = count,
         )
     },
-    { index, count ->
+    fieldItem {
         TextItem(
             state = state.servings,
             autoFocus = !state.isNew,
@@ -186,8 +181,6 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
             error = fieldErrorText(state.errors[MealPlanEntryField.SERVINGS]),
             keyboardType = KeyboardType.Decimal,
             stepper = NumberStepper.Positive,
-            index = index,
-            count = count,
         )
     },
 )
@@ -197,7 +190,7 @@ private fun productItems(
     state: MealPlanEntryDialogState,
     unitPass: KeyboardPass,
 ): List<GroupItem> = listOf(
-    { index, count ->
+    fieldItem {
         val scanner = state.scanner
         UnknownProductDialog(
             flow = state.unknownProduct,
@@ -254,11 +247,9 @@ private fun productItems(
                     onClick = scanner::toggle,
                 )
             },
-            index = index,
-            count = count,
         )
     },
-    { index, count ->
+    fieldItem {
         val amountFocus = remember { FocusRequester() }
         FocusRequestEffect(
             state.scanner.focusTarget == FormFocusTarget.NEXT_FIELD,
@@ -274,11 +265,9 @@ private fun productItems(
             keyboardType = KeyboardType.Decimal,
             stepper = NumberStepper.Positive,
             keyboardPass = unitPass,
-            index = index,
-            count = count,
         )
     },
-    { index, count ->
+    fieldItem {
         val units = state.units
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),
@@ -293,20 +282,16 @@ private fun productItems(
             ),
             // Grocy's picker is fixed while the product has only one unit
             enabled = units.size > 1,
-            index = index,
-            count = count,
         )
     },
 )
 
-private fun noteItem(state: MealPlanEntryDialogState): GroupItem = { index, count ->
+private fun noteItem(state: MealPlanEntryDialogState): GroupItem = fieldItem {
     TextItem(
         state = state.note,
         autoFocus = true,
         label = stringResource(Res.string.data_note),
         multiLine = true,
-        index = index,
-        count = count,
     )
 }
 
@@ -317,8 +302,6 @@ private fun SectionItem(
     selectedId: Int,
     onSelectedIdChange: (Int?) -> Unit,
     onUnmatchedChange: (Boolean) -> Unit,
-    index: Int,
-    count: Int,
 ) {
     val none = stringResource(Res.string.data_none)
     DropdownItem(
@@ -330,8 +313,6 @@ private fun SectionItem(
         selectedId = selectedId,
         onSelectedIdChange = onSelectedIdChange,
         onUnmatchedChange = onUnmatchedChange,
-        index = index,
-        count = count,
     )
 }
 
@@ -353,15 +334,13 @@ private fun CopyDayDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DateTextItem(
                         state = state.toDay,
                         autoFocus = true,
                         isLastField = true,
                         label = stringResource(Res.string.meal_plan_day),
                         error = fieldErrorText(state.error, Res.string.meal_plan_day_required),
-                        index = index,
-                        count = count,
                     )
                 },
             )
@@ -391,35 +370,29 @@ internal fun MealPlanSectionDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.name,
                         autoFocus = state.isNew,
                         label = stringResource(Res.string.product_name),
                         error = fieldErrorText(state.nameError, Res.string.product_name_required),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.sortNumber,
                         label = stringResource(Res.string.objects_column_sort_number),
                         help = stringResource(Res.string.meal_plan_section_sort_hint),
                         error = fieldErrorText(state.sortNumberError),
                         keyboardType = KeyboardType.Number,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.timeInfo,
                         isLastField = true,
                         label = stringResource(Res.string.meal_plan_section_time),
                         trailingAction = { TimePickerButton(state.timeInfo) },
-                        index = index,
-                        count = count,
                     )
                 },
             )

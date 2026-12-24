@@ -85,8 +85,8 @@ number of objects once known.
   (`QuantityUnit.nameFor`).
 - Chores: Grocy's first period and assignment type, hidden period fields set like Grocy's JS;
   saving lets Grocy calculate the next assignment, alongside the userfields.
-- Number fields are Grocy's number pickers (`NumberStepperField`), stepping within Grocy's range
-  and keeping the typed decimals.
+- Number fields are Grocy's number pickers (`NumberStepperActions` in the field, and the arrow
+  keys), stepping within Grocy's range and keeping the typed decimals.
 - Date fields use Material's date picker, then its vibrant time picker for datetimes, which
   opens with the dial or the text input as the user switched any time picker of the app last
   (`LocalTimeInput`, stored in the behavior settings). `PickerHaptics` adds the vibration

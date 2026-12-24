@@ -45,8 +45,6 @@ internal fun RecipeImportDialog(
             TextItem(
                 state = url,
                 label = stringResource(Res.string.recipe_import_url),
-                index = 0,
-                count = 1,
                 hint = stringResource(Res.string.recipe_import_url_hint),
                 error = stringResource(Res.string.recipe_import_url_invalid).takeIf { showsError },
                 keyboardType = KeyboardType.Uri,

@@ -20,10 +20,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.RoundedSecureTextField
-import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 
 /**
- * A field for a new password as segmented item [index] of [count], hidden while typed; password
+ * A field for a new password on its own like [TextItem], hidden while typed; password
  * managers offer to generate and keep it.
  *
  * @param requestFocus takes the focus, e.g. when "Change password" turns the field on;
@@ -34,8 +33,6 @@ import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 fun PasswordItem(
     state: TextFieldState,
     label: String,
-    index: Int,
-    count: Int,
     modifier: Modifier = Modifier,
     error: String? = null,
     requestFocus: Boolean = false,
@@ -45,34 +42,32 @@ fun PasswordItem(
     val form = LocalFormFocus.current
     val focusRequester = remember { FocusRequester() }
     FocusRequestEffect(requestFocus, focusRequester, onFocused)
-    SegmentedContainer(index = index, count = count, modifier = modifier) {
-        RoundedSecureTextField(
-            state = state,
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(focusRequester)
-                .semantics { contentType = ContentType.NewPassword },
-            label = { Text(label) },
-            supportingText = error?.let { text ->
-                {
-                    Text(
-                        text = text,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
-            },
-            isError = error != null,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password,
-                autoCorrectEnabled = false,
-                imeAction = if (isLastField) ImeAction.Done else ImeAction.Next,
-            ),
-            // Outside of a form Done only closes the keyboard, its default
-            onKeyboardAction = if (isLastField && form != null) {
-                KeyboardActionHandler { form.submit() }
-            } else {
-                null
-            },
-        )
-    }
+    RoundedSecureTextField(
+        state = state,
+        modifier = modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester)
+            .semantics { contentType = ContentType.NewPassword },
+        label = { Text(label) },
+        supportingText = error?.let { text ->
+            {
+                Text(
+                    text = text,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+        },
+        isError = error != null,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            autoCorrectEnabled = false,
+            imeAction = if (isLastField) ImeAction.Done else ImeAction.Next,
+        ),
+        // Outside of a form Done only closes the keyboard, its default
+        onKeyboardAction = if (isLastField && form != null) {
+            KeyboardActionHandler { form.submit() }
+        } else {
+            null
+        },
+    )
 }

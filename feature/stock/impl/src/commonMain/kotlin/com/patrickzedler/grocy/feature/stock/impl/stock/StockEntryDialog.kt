@@ -13,8 +13,11 @@ import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_amount
@@ -62,7 +65,7 @@ internal fun StockEntryDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.amount,
                         autoFocus = true,
@@ -71,34 +74,30 @@ internal fun StockEntryDialog(
                         suffix = state.stockUnitName,
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
-                    DateItem(
-                        state = state,
-                        field = StockEntryField.PURCHASED_DATE,
-                        label = stringResource(Res.string.data_purchased_date),
-                        index = index,
-                        count = count,
-                    )
-                },
-                if (config.stockBestBeforeDateTracking) {
-                    { index, count ->
+                connectedFields(
+                    fieldItem {
                         DateItem(
                             state = state,
-                            field = StockEntryField.DUE_DATE,
-                            label = stringResource(Res.string.data_due_date),
-                            index = index,
-                            count = count,
+                            field = StockEntryField.PURCHASED_DATE,
+                            label = stringResource(Res.string.data_purchased_date),
                         )
-                    }
-                } else {
-                    null
-                },
+                    },
+                    if (config.stockBestBeforeDateTracking) {
+                        fieldItem {
+                            DateItem(
+                                state = state,
+                                field = StockEntryField.DUE_DATE,
+                                label = stringResource(Res.string.data_due_date),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
                 if (config.stockBestBeforeDateTracking) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.data_never_overdue),
                             checked = state.neverOverdue,
@@ -115,7 +114,7 @@ internal fun StockEntryDialog(
         SegmentedGroup {
             GroupItems(
                 if (config.stockPriceTracking) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = state.price,
                             label = stringResource(Res.string.data_price),
@@ -123,59 +122,53 @@ internal fun StockEntryDialog(
                             error = fieldErrorText(errors[StockEntryField.PRICE]),
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper(min = 0.0),
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
-                if (config.stockPriceTracking) {
-                    { index, count ->
-                        DropdownItem(
-                            label = stringResource(Res.string.data_store),
-                            options = state.stores.map { DropdownOption(it.id, it.name) },
-                            selectedId = state.storeId,
-                            onSelectedIdChange = { state.storeId = it },
-                            onUnmatchedChange = { state.isStoreUnmatched = it },
-                            optional = true,
-                            index = index,
-                            count = count,
-                        )
-                    }
-                } else {
-                    null
-                },
-                if (config.stockLocationTracking) {
-                    { index, count ->
-                        DropdownItem(
-                            label = stringResource(Res.string.data_location),
-                            options = state.locations.map { DropdownOption(it.id, it.name) },
-                            selectedId = state.locationId,
-                            onSelectedIdChange = { state.locationId = it },
-                            onUnmatchedChange = { state.isLocationUnmatched = it },
-                            error = fieldErrorText(
-                                errors[StockEntryField.LOCATION],
-                                Res.string.product_location_required,
-                            ),
-                            index = index,
-                            count = count,
-                        )
-                    }
-                } else {
-                    null
-                },
-                { index, count ->
+                connectedFields(
+                    if (config.stockPriceTracking) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.data_store),
+                                options = state.stores.map { DropdownOption(it.id, it.name) },
+                                selectedId = state.storeId,
+                                onSelectedIdChange = { state.storeId = it },
+                                onUnmatchedChange = { state.isStoreUnmatched = it },
+                                optional = true,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (config.stockLocationTracking) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.data_location),
+                                options = state.locations.map { DropdownOption(it.id, it.name) },
+                                selectedId = state.locationId,
+                                onSelectedIdChange = { state.locationId = it },
+                                onUnmatchedChange = { state.isLocationUnmatched = it },
+                                error = fieldErrorText(
+                                    errors[StockEntryField.LOCATION],
+                                    Res.string.product_location_required,
+                                ),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
+                fieldItem {
                     TextItem(
                         state = state.note,
                         isLastField = true,
                         label = stringResource(Res.string.data_note),
-                        index = index,
-                        count = count,
                     )
                 },
                 if (config.stockProductOpenedTracking) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.stock_entry_opened),
                             checked = state.open,
@@ -188,7 +181,7 @@ internal fun StockEntryDialog(
                     null
                 },
                 if (state.canPrintLabel) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.stock_entry_reprint_label),
                             checked = state.reprintLabel,
@@ -204,14 +197,11 @@ internal fun StockEntryDialog(
         }
         if (state.userfields.isNotEmpty()) {
             SegmentedGroup(title = stringResource(Res.string.product_userfields)) {
-                state.userfields.forEachIndexed { index, input ->
-                    UserfieldItem(
-                        input = input,
-                        error = state.userfieldErrors[input.userfield.name],
-                        index = index,
-                        count = state.userfields.size,
-                    )
-                }
+                UserfieldItems(
+                    userfields = state.userfields,
+                    errors = state.userfieldErrors,
+                    lastIsLastField = false,
+                )
             }
         }
     }
@@ -223,8 +213,6 @@ private fun DateItem(
     state: StockEntryDialogState,
     field: StockEntryField,
     label: String,
-    index: Int,
-    count: Int,
 ) {
     val isDue = field == StockEntryField.DUE_DATE
     val text = if (isDue) state.dueDate else state.purchasedDate
@@ -241,8 +229,6 @@ private fun DateItem(
             },
         ).takeIf { enabled },
         enabled = enabled,
-        index = index,
-        count = count,
         scanDueDate = isDue,
     )
 }

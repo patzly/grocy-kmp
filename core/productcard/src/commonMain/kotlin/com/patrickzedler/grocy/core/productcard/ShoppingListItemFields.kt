@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.destinationAmount
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
@@ -105,7 +106,7 @@ fun ShoppingListItemFields(
     val converted = destinationAmount(inputs.amount.text.toString(), inputs.unit)
     GroupItems(
         if (inputs.lists.isNotEmpty()) {
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.shopping_list_list),
                     options = inputs.lists.map { DropdownOption(it.id, it.name) },
@@ -116,15 +117,13 @@ fun ShoppingListItemFields(
                         errors[ObjectField.SHOPPING_LIST],
                         Res.string.shopping_list_required,
                     ),
-                    index = index,
-                    count = count,
                 )
             }
         } else {
             null
         },
         product,
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = inputs.amount,
                 focusRequester = amountFocusRequester,
@@ -144,12 +143,10 @@ fun ShoppingListItemFields(
                 keyboardType = KeyboardType.Decimal,
                 // Grocy allows zero
                 stepper = NumberStepper(min = 0.0),
-                index = index,
-                count = count,
             )
         },
         if (inputs.units.isNotEmpty()) {
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.data_quantity_unit),
                     options = inputs.units.map { DropdownOption(it.unit.id, it.unit.name) },
@@ -159,14 +156,12 @@ fun ShoppingListItemFields(
                     optional = true,
                     // Grocy disables a choice of one
                     enabled = inputs.units.size > 1,
-                    index = index,
-                    count = count,
                 )
             }
         } else {
             null
         },
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = inputs.note,
                 label = stringResource(Res.string.data_note),
@@ -175,8 +170,6 @@ fun ShoppingListItemFields(
                     Res.string.shopping_list_product_or_note_required,
                 ),
                 multiLine = true,
-                index = index,
-                count = count,
             )
         },
     )

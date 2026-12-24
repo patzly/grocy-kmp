@@ -114,8 +114,6 @@ internal fun ShoppingListFormScreen(
                     viewModel.errors[ObjectField.NAME],
                     Res.string.product_name_required,
                 ),
-                index = 0,
-                count = 1,
             )
         }
     }

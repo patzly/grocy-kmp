@@ -79,10 +79,13 @@ import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnsavedChangesDialog
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.objectActionItems
 import com.patrickzedler.grocy.core.forms.rememberDueDaysScan
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
@@ -356,7 +359,11 @@ internal fun ProductScreen(
     CompositionLocalProvider(LocalFormFocus provides formFocus) {
         SegmentedListScreen(
             title = stringResource(
-                if (viewModel.isNew) Res.string.product_form_title_new else Res.string.product_form_title,
+                if (viewModel.isNew) {
+                    Res.string.product_form_title_new
+                } else {
+                    Res.string.product_form_title
+                },
             ),
             modifier = modifier,
             navigationIcon = {
@@ -548,46 +555,46 @@ private fun LazyListScope.productForm(
     if (features.locations || features.stores) {
         segmentedGroup(key = "location", title = Res.string.product_group_location) {
             GroupItems(
-                if (features.locations) {
-                    { index, count ->
-                        DropdownItem(
-                            label = stringResource(Res.string.product_location),
-                            options = locations,
-                            selectedId = form.locationId,
-                            onSelectedIdChange = { form.locationId = it },
-                            onUnmatchedChange = { form.setUnmatched(ProductChoice.LOCATION, it) },
-                            error = fieldErrorText(
-                                errors[ProductField.LOCATION],
-                                Res.string.product_location_required,
-                            ),
-                            index = index,
-                            count = count,
-                        )
-                    }
-                } else {
-                    null
-                },
-                if (features.locations) {
-                    { index, count ->
-                        DropdownItem(
-                            label = stringResource(Res.string.product_consume_location),
-                            options = locations,
-                            selectedId = form.defaultConsumeLocationId,
-                            onSelectedIdChange = { form.defaultConsumeLocationId = it },
-                            onUnmatchedChange = {
-                                form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
-                            },
-                            help = stringResource(Res.string.product_consume_location_hint),
-                            optional = true,
-                            index = index,
-                            count = count,
-                        )
-                    }
-                } else {
-                    null
-                },
+                connectedFields(
+                    if (features.locations) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.product_location),
+                                options = locations,
+                                selectedId = form.locationId,
+                                onSelectedIdChange = { form.locationId = it },
+                                onUnmatchedChange = {
+                                    form.setUnmatched(ProductChoice.LOCATION, it)
+                                },
+                                error = fieldErrorText(
+                                    errors[ProductField.LOCATION],
+                                    Res.string.product_location_required,
+                                ),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (features.locations) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.product_consume_location),
+                                options = locations,
+                                selectedId = form.defaultConsumeLocationId,
+                                onSelectedIdChange = { form.defaultConsumeLocationId = it },
+                                onUnmatchedChange = {
+                                    form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
+                                },
+                                help = stringResource(Res.string.product_consume_location_hint),
+                                optional = true,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
                 if (features.locations && features.opening) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.product_move_on_open),
                             help = stringResource(Res.string.product_move_on_open_hint),
@@ -601,7 +608,7 @@ private fun LazyListScope.productForm(
                     null
                 },
                 if (features.stores) {
-                    { index, count ->
+                    fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.product_store),
                             options = options.stores.toOptions(form.storeId) { it.id to it.name },
@@ -609,8 +616,6 @@ private fun LazyListScope.productForm(
                             onSelectedIdChange = { form.storeId = it },
                             onUnmatchedChange = { form.setUnmatched(ProductChoice.STORE, it) },
                             optional = true,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
@@ -623,7 +628,7 @@ private fun LazyListScope.productForm(
     segmentedGroup(key = "stock", title = Res.string.product_group_stock) {
         val stockUnit = units.firstOrNull { it.id == form.quIdStock }
         GroupItems(
-            { index, count ->
+            fieldItem {
                 TextItem(
                     state = form.minStockAmount,
                     label = stringResource(Res.string.product_min_stock_amount),
@@ -632,11 +637,9 @@ private fun LazyListScope.productForm(
                     enabled = viewModel.isMinStockEditable(options, form.parentProductId),
                     keyboardType = KeyboardType.Decimal,
                     stepper = NumberStepper(min = 0.0),
-                    index = index,
-                    count = count,
                 )
             },
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_cumulate_min_stock),
                     help = stringResource(Res.string.product_cumulate_min_stock_hint),
@@ -647,7 +650,7 @@ private fun LazyListScope.productForm(
                 )
             },
             if (features.opening) {
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.product_treat_opened_as_out_of_stock),
                         help =
@@ -676,7 +679,7 @@ private fun LazyListScope.productForm(
         ) { it.id to it.name }
         val required = Res.string.product_qu_required
         GroupItems(
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_stock),
                     options = unitOptions,
@@ -685,11 +688,9 @@ private fun LazyListScope.productForm(
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_STOCK, it) },
                     help = stringResource(Res.string.product_qu_stock_hint),
                     error = fieldErrorText(errors[ProductField.QU_STOCK], required),
-                    index = index,
-                    count = count,
                 )
             },
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_purchase),
                     options = unitOptions,
@@ -698,11 +699,9 @@ private fun LazyListScope.productForm(
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PURCHASE, it) },
                     help = stringResource(Res.string.product_qu_purchase_hint),
                     error = fieldErrorText(errors[ProductField.QU_PURCHASE], required),
-                    index = index,
-                    count = count,
                 )
             },
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_consume),
                     options = unitOptions,
@@ -711,11 +710,9 @@ private fun LazyListScope.productForm(
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_CONSUME, it) },
                     help = stringResource(Res.string.product_qu_consume_hint),
                     error = fieldErrorText(errors[ProductField.QU_CONSUME], required),
-                    index = index,
-                    count = count,
                 )
             },
-            { index, count ->
+            fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_price),
                     options = unitOptions,
@@ -724,8 +721,6 @@ private fun LazyListScope.productForm(
                     onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PRICE, it) },
                     help = stringResource(Res.string.product_qu_price_hint),
                     error = fieldErrorText(errors[ProductField.QU_PRICE], required),
-                    index = index,
-                    count = count,
                 )
             },
         )
@@ -733,7 +728,7 @@ private fun LazyListScope.productForm(
 
     segmentedGroup(key = "tare", title = Res.string.product_group_tare_weight) {
         GroupItems(
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_tare_weight_handling),
                     help = stringResource(Res.string.product_tare_weight_handling_hint),
@@ -743,7 +738,7 @@ private fun LazyListScope.productForm(
                     count = count,
                 )
             },
-            { index, count ->
+            fieldItem {
                 TextItem(
                     state = form.tareWeight,
                     label = stringResource(Res.string.product_tare_weight),
@@ -752,8 +747,6 @@ private fun LazyListScope.productForm(
                     enabled = form.enableTareWeightHandling,
                     keyboardType = KeyboardType.Decimal,
                     stepper = NumberStepper(min = 0.0),
-                    index = index,
-                    count = count,
                 )
             },
         )
@@ -766,15 +759,10 @@ private fun LazyListScope.productForm(
     if (state.userfields.isNotEmpty()) {
         segmentedGroup(key = "userfields", title = Res.string.product_userfields) {
             val userfieldErrors = viewModel.userfieldErrors
-            state.userfields.forEachIndexed { index, input ->
-                UserfieldItem(
-                    input = input,
-                    error = userfieldErrors[input.userfield.name],
-                    index = index,
-                    count = state.userfields.size,
-                    isLastField = index == state.userfields.lastIndex,
-                )
-            }
+            UserfieldItems(
+                userfields = state.userfields,
+                errors = userfieldErrors,
+            )
         }
     }
 }
@@ -893,7 +881,7 @@ private fun GeneralItems(
     ExternalScanEffect(enabled = showScanner && !hasSubProducts, onScanned = onParentScanned)
 
     GroupItems(
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = form.name,
                 autoFocus = viewModel.isNew,
@@ -902,11 +890,9 @@ private fun GeneralItems(
                     viewModel.errors[ProductField.NAME],
                     Res.string.product_name_required,
                 ),
-                index = index,
-                count = count,
             )
         },
-        { index, count ->
+        rowItem { index, count ->
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.product_active),
                 checked = form.active,
@@ -915,7 +901,7 @@ private fun GeneralItems(
                 count = count,
             )
         },
-        { index, count ->
+        fieldItem {
             DropdownItem(
                 label = stringResource(Res.string.product_parent),
                 searchable = true,
@@ -926,8 +912,6 @@ private fun GeneralItems(
                 hint = stringResource(Res.string.product_parent_disabled).takeIf { hasSubProducts },
                 optional = true,
                 enabled = !hasSubProducts,
-                index = index,
-                count = count,
                 below = if (showScanner && !hasSubProducts) {
                     {
                         ScannerBackHandler(onClose = { showScanner = false })
@@ -949,16 +933,14 @@ private fun GeneralItems(
                 },
             )
         },
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = form.description,
                 label = stringResource(Res.string.product_description),
                 multiLine = true,
-                index = index,
-                count = count,
             )
         },
-        { index, count ->
+        fieldItem {
             DropdownItem(
                 label = stringResource(Res.string.product_product_group),
                 options = options.productGroups
@@ -968,8 +950,6 @@ private fun GeneralItems(
                 onSelectedIdChange = { form.productGroupId = it },
                 onUnmatchedChange = { form.setUnmatched(ProductChoice.PRODUCT_GROUP, it) },
                 optional = true,
-                index = index,
-                count = count,
             )
         },
     )
@@ -984,7 +964,7 @@ private fun DueDateItems(
     val features = state.features
     GroupItems(
         if (features.dueDates) {
-            { index, count ->
+            rowItem { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_due_type),
                     // Grocy explains each type at its own radio button
@@ -1021,15 +1001,13 @@ private fun DueDateItems(
             null
         },
         if (features.dueDates) {
-            { index, count ->
+            fieldItem {
                 DaysItem(
                     state = form.defaultDueDays,
                     label = Res.string.product_due_days,
                     help = Res.string.product_due_days_hint,
                     error = errors[ProductField.DUE_DAYS],
                     min = -1.0,
-                    index = index,
-                    count = count,
                     // The date printed on a package is its due date, not one after opening
                     scannable = true,
                 )
@@ -1038,52 +1016,46 @@ private fun DueDateItems(
             null
         },
         if (features.dueDates && features.opening) {
-            { index, count ->
+            fieldItem {
                 DaysItem(
                     state = form.defaultDueDaysAfterOpen,
                     label = Res.string.product_due_days_after_open,
                     help = Res.string.product_due_days_after_open_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
                     min = 0.0,
-                    index = index,
-                    count = count,
                 )
             }
         } else {
             null
         },
         if (features.freezing) {
-            { index, count ->
+            fieldItem {
                 DaysItem(
                     state = form.defaultDueDaysAfterFreezing,
                     label = Res.string.product_due_days_after_freezing,
                     help = Res.string.product_due_days_after_freezing_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
                     min = -1.0,
-                    index = index,
-                    count = count,
                 )
             }
         } else {
             null
         },
         if (features.freezing) {
-            { index, count ->
+            fieldItem {
                 DaysItem(
                     state = form.defaultDueDaysAfterThawing,
                     label = Res.string.product_due_days_after_thawing,
                     help = Res.string.product_due_days_after_thawing_hint,
                     error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
                     min = 0.0,
-                    index = index,
-                    count = count,
                 )
             }
         } else {
             null
         },
         if (features.freezing) {
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_should_not_be_frozen),
                     help = stringResource(Res.string.product_should_not_be_frozen_hint),
@@ -1106,8 +1078,6 @@ private fun DaysItem(
     help: StringResource,
     error: FieldError?,
     min: Double,
-    index: Int,
-    count: Int,
     scannable: Boolean = false,
 ) {
     val scan = if (scannable) rememberDueDaysScan(state) else null
@@ -1117,8 +1087,6 @@ private fun DaysItem(
         help = stringResource(help),
         error = fieldErrorText(error),
         keyboardType = KeyboardType.Number,
-        index = index,
-        count = count,
         trailingAction = {
             if (scan != null) {
                 TextFieldActions {
@@ -1145,7 +1113,7 @@ private fun MoreItems(
     val stockUnit = units.firstOrNull { it.id == form.quIdStock }
     GroupItems(
         if (features.recipes) {
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_not_check_stock_fulfillment),
                     help =
@@ -1159,7 +1127,7 @@ private fun MoreItems(
         } else {
             null
         },
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = form.calories,
                 label = stringResource(Res.string.product_energy),
@@ -1168,11 +1136,9 @@ private fun MoreItems(
                 suffix = listOfNotNull(state.energyUnit, stockUnit?.name).joinToString(" / "),
                 keyboardType = KeyboardType.Decimal,
                 stepper = NumberStepper(min = 0.0),
-                index = index,
-                count = count,
             )
         },
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = form.quickConsumeAmount,
                 label = stringResource(Res.string.product_quick_consume_amount),
@@ -1181,11 +1147,9 @@ private fun MoreItems(
                 suffix = stockUnit?.pluralName,
                 keyboardType = KeyboardType.Decimal,
                 stepper = NumberStepper.Positive,
-                index = index,
-                count = count,
             )
         },
-        { index, count ->
+        fieldItem {
             TextItem(
                 state = form.quickOpenAmount,
                 isLastField = state.userfields.isEmpty(),
@@ -1195,12 +1159,10 @@ private fun MoreItems(
                 suffix = stockUnit?.pluralName,
                 keyboardType = KeyboardType.Decimal,
                 stepper = NumberStepper.Positive,
-                index = index,
-                count = count,
             )
         },
         if (features.labelPrinter) {
-            { index, count ->
+            rowItem { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_stock_label),
                     help = stringResource(Res.string.product_stock_label_hint),
@@ -1224,7 +1186,7 @@ private fun MoreItems(
             null
         },
         if (features.labelPrinter) {
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_auto_reprint_label),
                     help = stringResource(Res.string.product_auto_reprint_label_hint),
@@ -1238,7 +1200,7 @@ private fun MoreItems(
             null
         },
         if (features.stores) {
-            { index, count ->
+            rowItem { index, count ->
                 ChoiceItem(
                     label = stringResource(Res.string.product_price_type),
                     help = stringResource(Res.string.product_price_type_hint),
@@ -1264,7 +1226,7 @@ private fun MoreItems(
             null
         },
         if (features.opening) {
-            { index, count ->
+            rowItem { index, count ->
                 SegmentedSwitchItem(
                     headline = stringResource(Res.string.product_disable_open),
                     checked = form.disableOpen,
@@ -1276,7 +1238,7 @@ private fun MoreItems(
         } else {
             null
         },
-        { index, count ->
+        rowItem { index, count ->
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.product_hide_on_stock_overview),
                 help = stringResource(Res.string.product_hide_on_stock_overview_hint),
@@ -1286,7 +1248,7 @@ private fun MoreItems(
                 count = count,
             )
         },
-        { index, count ->
+        rowItem { index, count ->
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.product_no_own_stock),
                 help = stringResource(Res.string.product_no_own_stock_hint),

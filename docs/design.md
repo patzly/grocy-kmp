@@ -6,9 +6,9 @@ those instead of raw Material components.
 
 ## Screens
 
-- The background is `surfaceContainer`. Nothing but group titles sits directly on it; all
-  content (text, values, fields, buttons, switches) lives in Material 3 Expressive segmented list
-  items, grouped logically, 16 dp between groups.
+- The background is `surfaceContainer`. Nothing but group titles and text fields with their
+  supporting text sits directly on it; all other content (text, values, buttons, switches) lives
+  in Material 3 Expressive segmented list items, grouped logically, 16 dp between groups.
   Exceptions: the header of the login choice (logo and welcome text), a primary button that ends
   a form at full width, filter chip rows, the calendar's hour labels and weekdays.
 - Group titles: `titleSmall` in `secondary`, a heading for screen readers. A heading or
@@ -29,6 +29,36 @@ those instead of raw Material components.
   background with a small bar and a rounded `surfaceContainer` surface below it
   (`docs/features/master-data.md`). A single screen keeps the same look with margins on both
   sides.
+
+## Text fields
+
+Material 3 Expressive's text fields (`RoundedTextField` of `core:design`), one variant for every
+form. `TextFieldsTest` checks the rules that the sources show.
+
+- Filled look: Material's rounded shape (12 dp), the label inside, the item color `surface`
+  (Material's own container color would vanish on our background), no line. Focused a 2 dp
+  `primary` border, in an error the `errorContainer` with border, label and icons in
+  `onErrorContainer` (`error` is too weak there in higher contrasts) and Material's error icon as
+  the field's first action; the error's text below stays `error`. Technically an
+  `OutlinedTextField` whose border only shows then; `RoundedTextFieldTest` keeps the borders at
+  3:1 in every appearance.
+- A field stands on its own, never in a `SegmentedContainer`; only the group's other items
+  (switches, choices, chips, list items) are segmented, each run of them on its own. Forms build
+  their groups with `GroupItems` of `core:forms`: `fieldItem`, `rowItem` and `connectedFields`.
+- At least 20 dp from a field to what follows: the field keeps the line of its supporting text
+  free even while empty (`FieldPlacement.reservesSupportingLine`), so a hint or an error fills it
+  instead of moving the form; rows keep the same distance to a field after them.
+- Hint and error are Material's supporting text below the field, an error replaces the hint.
+- What belongs to a field (a camera, the price's per unit or total) is a container of its own
+  right below it.
+- Connected fields: 2 or 3 that belong together and follow each other, 4 dp corners between
+  them, a hint only on the last and errors of one line. Errors of numbers, dates with time and
+  the login's headers are too long, such fields stay on their own. Connected are first and last
+  name (user), the units of a conversion, a product's default and consume location, store and
+  location (purchase, stock entry), purchased and due date (stock entry), due, category and
+  assignee (task), a unit's name and plural, the two objects of a merge, a proxy's host and port.
+- Number fields of Grocy's number pickers have minus and plus as their last actions, narrow icon
+  buttons without a container, and step with the arrow keys (`NumberStepperActions`).
 
 ## Dialogs
 

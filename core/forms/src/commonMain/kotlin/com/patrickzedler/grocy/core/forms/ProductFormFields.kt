@@ -2,8 +2,10 @@ package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -49,9 +52,10 @@ import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.HelpButton
+import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NumberStepper
-import com.patrickzedler.grocy.core.design.component.NumberStepperField
+import com.patrickzedler.grocy.core.design.component.NumberStepperActions
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
@@ -60,6 +64,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.stepsWithArrowKeys
 import com.patrickzedler.grocy.core.model.text.CALCULATION_DECIMALS
 import com.patrickzedler.grocy.core.model.text.Calculation
 import com.patrickzedler.grocy.core.model.text.calculate
@@ -76,16 +81,6 @@ import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One item of a group; it gets its position for the segmented shape. */
-typealias GroupItem = @Composable (index: Int, count: Int) -> Unit
-
-/** Renders the [items] that are not null as one segmented group. */
-@Composable
-fun GroupItems(vararg items: GroupItem?) {
-    val visible = items.filterNotNull()
-    visible.forEachIndexed { index, item -> item(index, visible.size) }
-}
-
 /** The message of [error], with [requiredMessage] for a missing value. */
 @Composable
 fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null): String? =
@@ -100,9 +95,9 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
     }
 
 /**
- * A text field as segmented item [index] of [count]: [error] below it, then [hint], and [below]
- * for what belongs to the field (e.g. the scanner of [trailingAction]). With [stepper] it gets
- * buttons to count up and down.
+ * A text field on its own (see [GroupItems]): [error] below it, else [hint], and [below] for what
+ * belongs to the field in a container of its own (e.g. the scanner of [trailingAction]). With
+ * [stepper] it gets buttons to count up and down as its last actions, and the arrow keys do so too.
  *
  * @param autoFocus takes the focus once when the form opens; for fields the user types into
  *   right away, see `docs/focus.md`.
@@ -127,8 +122,6 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
 fun TextItem(
     state: TextFieldState,
     label: String,
-    index: Int,
-    count: Int,
     modifier: Modifier = Modifier,
     hint: String? = null,
     help: String? = null,
@@ -193,6 +186,7 @@ fun TextItem(
         hasHelp = help != null,
         hasAction = trailingAction != null,
         hasButton = trailingButton != null,
+        hasStepper = stepper != null,
         isFieldButton = onFieldClick != null,
     )
     val parts = end.parts.map<FieldEndPart, @Composable () -> Unit> { part ->
@@ -200,6 +194,9 @@ fun TextItem(
             FieldEndPart.HELP -> { { HelpButton(title = label, text = help.orEmpty()) } }
             FieldEndPart.ACTION -> trailingAction ?: {}
             FieldEndPart.BUTTON -> trailingButton ?: {}
+            FieldEndPart.STEPPER -> {
+                { stepper?.let { NumberStepperActions(state, it, enabled) } }
+            }
         }
         when {
             part == end.measured -> {
@@ -227,146 +224,165 @@ fun TextItem(
             else -> content
         }
     }
-    val trailing: (@Composable () -> Unit)? = when (parts.size) {
-        0 -> null
-        1 -> parts.single()
+    val trailing: (@Composable () -> Unit)? = when {
+        parts.isEmpty() -> null
+        // The stepper's two buttons are a group of actions on their own
+        parts.size == 1 && stepper == null -> parts.single()
         else -> {
             { TextFieldActions { parts.forEach { it() } } }
         }
     }
-    SegmentedContainer(index = index, count = count, modifier = modifier) {
-        val field: @Composable (Modifier) -> Unit = { fieldModifier ->
-            RoundedTextField(
-                state = state,
-                modifier = fieldModifier
-                    .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
-                    .then(
-                        if (onFieldClick != null) {
-                            // The button above it takes focus and semantics
-                            Modifier
-                                .focusProperties { canFocus = false }
-                                .clearAndSetSemantics {}
+    val supporting = supportingTextOf(shownError, hint)
+    FieldWithBelow(below = below, modifier = modifier) {
+        val description = listOfNotNull(
+            label,
+            state.text.toString().ifEmpty { null },
+            shownError,
+        )
+            .joinToString(", ")
+        RoundedTextField(
+            state = state,
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
+                .then(
+                    if (onFieldClick != null) {
+                        // The button above it takes focus and semantics
+                        Modifier
+                            .focusProperties { canFocus = false }
+                            .clearAndSetSemantics {}
+                    } else {
+                        Modifier
+                    },
+                )
+                .stepsWithArrowKeys(state, stepper.takeIf { !multiLine }, enabled)
+                .onFocusChanged {
+                    if (wasFocused && !it.isFocused) {
+                        val _ = calculateText(false)
+                    }
+                    wasFocused = it.isFocused
+                    onFocusChange(it.isFocused)
+                },
+            enabled = enabled,
+            readOnly = onFieldClick != null,
+            inputTransformation = inputTransformation,
+            outputTransformation = outputTransformation,
+            label = { Text(label) },
+            trailingIcon = trailing,
+            suffix = suffix?.let { { Text(it) } },
+            supportingText = supporting?.let { text ->
+                {
+                    Text(
+                        text = text,
+                        modifier = if (shownError != null) {
+                            Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                         } else {
                             Modifier
                         },
                     )
-                    .onFocusChanged {
-                        if (wasFocused && !it.isFocused) {
-                            val _ = calculateText(false)
-                        }
-                        wasFocused = it.isFocused
-                        onFocusChange(it.isFocused)
-                    },
-                enabled = enabled,
-                readOnly = onFieldClick != null,
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                label = { Text(label) },
-                trailingIcon = trailing,
-                suffix = suffix?.let { { Text(it) } },
-                // The stepper shows it below its buttons too, so they stay centered on the field
-                supportingText = shownError?.takeIf { stepper == null }?.let { text ->
-                    {
-                        Text(
-                            text = text,
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                    }
-                },
-                isError = shownError != null,
-                keyboardOptions = KeyboardOptions(
-                    capitalization = if (keyboardType == KeyboardType.Text && autoCorrect) {
-                        KeyboardCapitalization.Sentences
-                    } else {
-                        KeyboardCapitalization.None
-                    },
-                    autoCorrectEnabled = autoCorrect,
-                    keyboardType = keyboardType,
-                    imeAction = when {
-                        multiLine -> ImeAction.Default
-                        isDone -> ImeAction.Done
-                        else -> ImeAction.Next
-                    },
-                ),
-                // Outside of a form Done only closes the keyboard, its default
-                onKeyboardAction = when {
-                    calculates -> KeyboardActionHandler { performDefaultAction ->
-                        when {
-                            calculateText(true) -> Unit
-                            isDone && form != null -> form.submit()
-                            pass != null -> pass.pass {
-                                focusManager.moveFocus(FocusDirection.Next)
-                            }
-                            else -> performDefaultAction()
-                        }
-                    }
-                    isDone && form != null -> KeyboardActionHandler { form.submit() }
-                    pass != null -> KeyboardActionHandler {
-                        pass.pass { focusManager.moveFocus(FocusDirection.Next) }
-                    }
-                    else -> null
-                },
-                onEnterKey = if (calculates) ({ calculateText(true) }) else null,
-                autoFocus = autoFocus,
-                // Multi-line fields start as high as the others and grow with their paragraphs
-                lineLimits = if (multiLine) {
-                    TextFieldLineLimits.MultiLine(minHeightInLines = 1)
+                }
+            },
+            isError = shownError != null,
+            keyboardOptions = KeyboardOptions(
+                capitalization = if (keyboardType == KeyboardType.Text && autoCorrect) {
+                    KeyboardCapitalization.Sentences
                 } else {
-                    TextFieldLineLimits.SingleLine
+                    KeyboardCapitalization.None
                 },
-            )
+                autoCorrectEnabled = autoCorrect,
+                keyboardType = keyboardType,
+                imeAction = when {
+                    multiLine -> ImeAction.Default
+                    isDone -> ImeAction.Done
+                    else -> ImeAction.Next
+                },
+            ),
+            // Outside of a form Done only closes the keyboard, its default
+            onKeyboardAction = when {
+                calculates -> KeyboardActionHandler { performDefaultAction ->
+                    when {
+                        calculateText(true) -> Unit
+                        isDone && form != null -> form.submit()
+                        pass != null -> pass.pass {
+                            focusManager.moveFocus(FocusDirection.Next)
+                        }
+                        else -> performDefaultAction()
+                    }
+                }
+                isDone && form != null -> KeyboardActionHandler { form.submit() }
+                pass != null -> KeyboardActionHandler {
+                    pass.pass { focusManager.moveFocus(FocusDirection.Next) }
+                }
+                else -> null
+            },
+            onEnterKey = if (calculates) ({ calculateText(true) }) else null,
+            autoFocus = autoFocus,
+            // Multi-line fields start as high as the others and grow with their paragraphs
+            lineLimits = if (multiLine) {
+                TextFieldLineLimits.MultiLine(minHeightInLines = 1)
+            } else {
+                TextFieldLineLimits.SingleLine
+            },
+            overlay = onFieldClick?.let { onClick ->
+                { shape ->
+                    val excludedEnd = with(LocalDensity.current) { buttonArea.endWidth.toDp() }
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .onGloballyPositioned(buttonArea::onFieldPlaced)
+                            .padding(end = excludedEnd)
+                            .clickCursor(enabled)
+                            .semantics { contentDescription = description }
+                            .clickable(
+                                enabled = enabled,
+                                role = Role.Button,
+                                interactionSource = null,
+                                // Hover and the keyboard's focus ring in the field's shape
+                                indication = ripple(focusRingShape = shape),
+                            ) {
+                                haptic.confirm()
+                                onClick()
+                            },
+                    )
+                }
+            },
+        )
+    }
+}
+
+/**
+ * A field from [field] and, when there is [below], its own container below it: the field keeps
+ * its supporting line before it, and the container keeps the room after it that the field would
+ * have kept.
+ */
+@Composable
+private fun FieldWithBelow(
+    below: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
+    field: @Composable () -> Unit,
+) {
+    if (below == null) {
+        Box(modifier.fillMaxWidth()) { field() }
+        return
+    }
+    val placement = LocalFieldPlacement.current
+    Column(modifier.fillMaxWidth()) {
+        CompositionLocalProvider(
+            LocalFieldPlacement provides placement.copy(reservesSupportingLine = true),
+        ) {
+            field()
         }
-        if (onFieldClick != null) {
-            val description = listOfNotNull(
-                label,
-                state.text.toString().ifEmpty { null },
-                shownError,
-            )
-                .joinToString(", ")
-            Box(Modifier.fillMaxWidth().onGloballyPositioned(buttonArea::onFieldPlaced)) {
-                field(Modifier.fillMaxWidth())
-                val excludedEnd = with(LocalDensity.current) { buttonArea.endWidth.toDp() }
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .padding(end = excludedEnd)
-                        .clickCursor(enabled)
-                        .semantics { contentDescription = description }
-                        .clickable(
-                            enabled = enabled,
-                            role = Role.Button,
-                            interactionSource = null,
-                            // Hover and the keyboard's focus ring in the field's shape
-                            indication = ripple(focusRingShape = RoundedTextFieldDefaults.shape),
-                        ) {
-                            haptic.confirm()
-                            onFieldClick()
-                        },
-                )
-            }
-        } else if (stepper == null) {
-            field(Modifier.fillMaxWidth())
-        } else {
-            NumberStepperField(
-                state = state,
-                stepper = stepper,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = enabled,
-                error = shownError,
-                field = field,
-            )
-        }
-        HintText(hint)
-        // Belongs to the field, e.g. the scanner of its scan action
-        if (below != null) {
-            Spacer(Modifier.height(16.dp))
+        SegmentedContainer(index = 0, count = 1) {
             below()
+        }
+        if (placement.reservesSupportingLine) {
+            Spacer(Modifier.height(RoundedTextFieldDefaults.FieldSpacing))
         }
     }
 }
 
 /** What a [TextItem] shows at its end, in this order. */
-internal enum class FieldEndPart { HELP, ACTION, BUTTON }
+internal enum class FieldEndPart { HELP, ACTION, BUTTON, STEPPER }
 
 /**
  * The [parts] at the end of a [TextItem]. A field that is a button keeps its click away from
@@ -384,11 +400,13 @@ internal fun fieldEndOf(
     hasAction: Boolean,
     hasButton: Boolean,
     isFieldButton: Boolean,
+    hasStepper: Boolean = false,
 ): FieldEnd {
     val parts = listOfNotNull(
         FieldEndPart.HELP.takeIf { hasHelp },
         FieldEndPart.ACTION.takeIf { hasAction },
         FieldEndPart.BUTTON.takeIf { hasButton },
+        FieldEndPart.STEPPER.takeIf { hasStepper },
     )
     // The first part with its own click; the field's button covers everything before it
     val measured = if (isFieldButton) {
@@ -429,20 +447,8 @@ private class TrailingButtonArea {
     }
 }
 
-/** Explanation below a field, styled like the supporting text of a list item. */
-@Composable
-private fun HintText(hint: String?) {
-    if (hint == null) return
-    Text(
-        text = hint,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp),
-    )
-}
-
 /**
- * A choice of objects as segmented item [index] of [count], Grocy's combobox picker: the text
+ * A choice of objects as a field on its own like [TextItem], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
  * option, so the form can refuse to save; [focusRequester] focuses the field for typing. [help]
  * is like [TextItem]'s. [keyboardPass] lets the keyboard's action of a field before it go past it
@@ -456,8 +462,6 @@ fun DropdownItem(
     selectedId: Int?,
     onSelectedIdChange: (Int?) -> Unit,
     onUnmatchedChange: (Boolean) -> Unit,
-    index: Int,
-    count: Int,
     modifier: Modifier = Modifier,
     hint: String? = null,
     help: String? = null,
@@ -479,7 +483,7 @@ fun DropdownItem(
     keyboardPass: KeyboardPass? = null,
 ) {
     var isUnmatched by remember { mutableStateOf(false) }
-    SegmentedContainer(index = index, count = count, modifier = modifier) {
+    FieldWithBelow(below = below, modifier = modifier) {
         SearchableDropdownField(
             label = label,
             options = options,
@@ -495,7 +499,7 @@ fun DropdownItem(
             },
             enabled = enabled,
             isError = error != null,
-            supportingText = error,
+            supportingText = supportingTextOf(error, hint),
             noneLabel = if (optional) stringResource(Res.string.data_none) else null,
             help = help,
             trailingAction = trailingAction,
@@ -510,12 +514,6 @@ fun DropdownItem(
             onUnmatchedTextChange = onUnmatchedTextChange,
             searchable = searchable,
         )
-        HintText(hint)
-        // Belongs to the field, e.g. the scanner of its scan action
-        if (below != null) {
-            Spacer(Modifier.height(16.dp))
-            below()
-        }
     }
 }
 

@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -46,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
@@ -277,7 +280,7 @@ private fun CalendarColorDialog(
             },
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                SegmentedContainer(index = 0, count = 2) {
+                SegmentedContainer(index = 0, count = 1) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -295,25 +298,24 @@ private fun CalendarColorDialog(
                         }
                     }
                 }
-                SegmentedContainer(index = 1, count = 2) {
-                    RoundedTextField(
-                        state = text,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text(stringResource(Res.string.calendar_color_code)) },
-                        leadingIcon = { ColorMark(chosen.orEmpty()) },
-                        isError = showsError && chosen == null,
-                        supportingText = if (showsError && chosen == null) {
-                            { Text(stringResource(Res.string.calendar_color_invalid)) }
-                        } else {
-                            null
-                        },
-                        keyboardOptions = KeyboardOptions(
-                            autoCorrectEnabled = false,
-                            imeAction = ImeAction.Done,
-                        ),
-                        onKeyboardAction = { confirm() },
-                    )
-                }
+                Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
+                RoundedTextField(
+                    state = text,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(Res.string.calendar_color_code)) },
+                    leadingIcon = { ColorMark(chosen.orEmpty()) },
+                    isError = showsError && chosen == null,
+                    supportingText = if (showsError && chosen == null) {
+                        { Text(stringResource(Res.string.calendar_color_invalid)) }
+                    } else {
+                        null
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Done,
+                    ),
+                    onKeyboardAction = { confirm() },
+                )
             }
         }
     }

@@ -8,9 +8,12 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FormDialog
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -58,69 +61,73 @@ internal fun ConversionDialog(
         onDismissRequest = onDismissRequest,
     ) {
         SegmentedGroup {
-            DropdownItem(
-                label = stringResource(Res.string.conversion_from),
-                options = options,
-                selectedId = state.fromQuId,
-                onSelectedIdChange = { state.fromQuId = it },
-                onUnmatchedChange = { state.isFromUnmatched = it },
-                error = state.errors[ConversionField.FROM]?.let { errorText(it, null) },
-                enabled = !state.isFromFixed,
-                index = 0,
-                count = 3,
-            )
-            DropdownItem(
-                label = stringResource(Res.string.conversion_to),
-                options = options,
-                selectedId = state.toQuId,
-                onSelectedIdChange = { state.toQuId = it },
-                onUnmatchedChange = { state.isToUnmatched = it },
-                error = state.errors[ConversionField.TO]?.let { errorText(it, from?.name) },
-                index = 1,
-                count = 3,
-            )
-            TextItem(
-                state = state.factor,
-                // The units come first; with both chosen only the factor is left to type
-                autoFocus = state.fromQuId != null && state.toQuId != null,
-                isLastField = state.userfields.isEmpty(),
-                label = stringResource(Res.string.conversion_factor),
-                error = state.errors[ConversionField.FACTOR]?.let { errorText(it, null) },
-                // Grocy explains the factor both ways once both units are chosen
-                hint = if (from != null && to != null && factor != null && from.id != to.id) {
-                    val separator = platformDecimalSeparator()
-                    val language = LocalLocale.current.toLanguageTag()
-                    listOf(false, true).map { inverse ->
-                        val meaning = conversionMeaning(
-                            from, to, factor, state.decimals, separator, language, inverse,
+            GroupItems(
+                // Both units of the conversion, connected like Material's fields
+                connectedFields(
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.conversion_from),
+                            options = options,
+                            selectedId = state.fromQuId,
+                            onSelectedIdChange = { state.fromQuId = it },
+                            onUnmatchedChange = { state.isFromUnmatched = it },
+                            error = state.errors[ConversionField.FROM]?.let { errorText(it, null) },
+                            enabled = !state.isFromFixed,
                         )
-                        stringResource(
-                            Res.string.conversion_means,
-                            meaning.from,
-                            meaning.amount,
-                            meaning.to,
+                    },
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.conversion_to),
+                            options = options,
+                            selectedId = state.toQuId,
+                            onSelectedIdChange = { state.toQuId = it },
+                            onUnmatchedChange = { state.isToUnmatched = it },
+                            error = state.errors[ConversionField.TO]?.let {
+                                errorText(it, from?.name)
+                            },
                         )
-                    }.joinToString("\n")
-                } else {
-                    null
+                    },
+                ),
+                fieldItem {
+                    TextItem(
+                        state = state.factor,
+                        // The units come first; with both chosen only the factor is left to type
+                        autoFocus = state.fromQuId != null && state.toQuId != null,
+                        isLastField = state.userfields.isEmpty(),
+                        label = stringResource(Res.string.conversion_factor),
+                        error = state.errors[ConversionField.FACTOR]?.let { errorText(it, null) },
+                        // Grocy explains the factor both ways once both units are chosen
+                        hint = if (
+                            from != null && to != null && factor != null && from.id != to.id
+                        ) {
+                            val separator = platformDecimalSeparator()
+                            val language = LocalLocale.current.toLanguageTag()
+                            listOf(false, true).map { inverse ->
+                                val meaning = conversionMeaning(
+                                    from, to, factor, state.decimals, separator, language, inverse,
+                                )
+                                stringResource(
+                                    Res.string.conversion_means,
+                                    meaning.from,
+                                    meaning.amount,
+                                    meaning.to,
+                                )
+                            }.joinToString("\n")
+                        } else {
+                            null
+                        },
+                        keyboardType = KeyboardType.Decimal,
+                        stepper = NumberStepper.Positive,
+                    )
                 },
-                keyboardType = KeyboardType.Decimal,
-                stepper = NumberStepper.Positive,
-                index = 2,
-                count = 3,
             )
         }
         if (state.userfields.isNotEmpty()) {
             SegmentedGroup(title = stringResource(Res.string.product_userfields)) {
-                state.userfields.forEachIndexed { index, input ->
-                    UserfieldItem(
-                        input = input,
-                        error = state.userfieldErrors[input.userfield.name],
-                        index = index,
-                        count = state.userfields.size,
-                        isLastField = index == state.userfields.lastIndex,
-                    )
-                }
+                UserfieldItems(
+                    userfields = state.userfields,
+                    errors = state.userfieldErrors,
+                )
             }
         }
     }

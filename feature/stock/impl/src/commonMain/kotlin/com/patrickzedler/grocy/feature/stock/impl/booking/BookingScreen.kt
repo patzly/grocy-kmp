@@ -23,7 +23,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -70,9 +69,12 @@ import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.connectedFields
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.stock.BookingKind
@@ -88,7 +90,6 @@ import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
 import com.patrickzedler.grocy.core.productcard.title
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.action_cancel
 import com.patrickzedler.grocy.core.resources.action_scroll_to_top
 import com.patrickzedler.grocy.core.resources.action_undo
 import com.patrickzedler.grocy.core.resources.booking_add_barcode_hint
@@ -358,23 +359,20 @@ private fun LazyListScope.bookingForm(
                     dueDateItem(viewModel, options),
                     neverOverdueItem(viewModel, options),
                     priceItem(viewModel, options),
-                    storeItem(viewModel, options),
-                    locationItem(viewModel, options),
+                    connectedFields(
+                        storeItem(viewModel, options),
+                        locationItem(viewModel, options),
+                    ),
                     labelTypeItem(viewModel, options),
                     noteItem(viewModel),
                 )
             }
             if (form.userfields.isNotEmpty()) {
                 segmentedGroup(key = "userfields", title = Res.string.product_userfields) {
-                    form.userfields.forEachIndexed { index, input ->
-                        UserfieldItem(
-                            input = input,
-                            error = form.userfieldErrors[input.userfield.name],
-                            index = index,
-                            count = form.userfields.size,
-                            isLastField = index == form.userfields.lastIndex,
-                        )
-                    }
+                    UserfieldItems(
+                        userfields = form.userfields,
+                        errors = form.userfieldErrors,
+                    )
                 }
             }
         }
@@ -384,7 +382,7 @@ private fun LazyListScope.bookingForm(
 private fun productItem(
     viewModel: BookingViewModel,
     options: BookingOptions,
-): GroupItem = { index, count ->
+): GroupItem = fieldItem {
     val form = viewModel.form
     val scanner = viewModel.scanner
     val context = form.context
@@ -418,8 +416,6 @@ private fun productItem(
                 stringResource(Res.string.booking_product_required)
             else -> null
         },
-        index = index,
-        count = count,
         focusRequester = focusRequester,
         onSubmitText = viewModel::onTextSubmitted,
         submitsTextOnLeave = true,
@@ -453,7 +449,7 @@ private fun exactAmountItem(viewModel: BookingViewModel): GroupItem? {
     if (viewModel.kind != BookingKind.CONSUME || product?.enableTareWeightHandling != true) {
         return null
     }
-    return { index, count ->
+    return rowItem { index, count ->
         SegmentedSwitchItem(
             headline = stringResource(Res.string.booking_exact_amount),
             checked = viewModel.form.exactAmount,
@@ -469,7 +465,7 @@ private fun amountItem(
     options: BookingOptions,
     unitPass: KeyboardPass,
 ): GroupItem =
-    { index, count ->
+    fieldItem {
         val form = viewModel.form
         val limits = viewModel.limits(options)
         val language = LocalLocale.current.toLanguageTag()
@@ -530,13 +526,11 @@ private fun amountItem(
             focusRequester = focusRequester,
             isLastField = keyboardEndField(viewModel.kind, options.config) == BookingField.AMOUNT,
             keyboardPass = unitPass,
-            index = index,
-            count = count,
         )
     }
 
 private fun unitItem(viewModel: BookingViewModel, unitPass: KeyboardPass): GroupItem =
-    { index, count ->
+    fieldItem {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),
@@ -550,14 +544,12 @@ private fun unitItem(viewModel: BookingViewModel, unitPass: KeyboardPass): Group
             // Tare weight handling weighs in the stock unit, a single unit leaves no choice
             enabled = form.units.size > 1 && form.product?.enableTareWeightHandling != true,
             keyboardPass = unitPass,
-            index = index,
-            count = count,
         )
     }
 
 private fun sourceLocationItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockLocationTracking) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         val product = form.product
         val amounts = (form.context as? ProductContext.Ready)?.locationAmounts.orEmpty()
@@ -586,15 +578,13 @@ private fun sourceLocationItem(viewModel: BookingViewModel, options: BookingOpti
                 stringResource(Res.string.booking_location_required)
             },
             enabled = product != null,
-            index = index,
-            count = count,
         )
     }
 }
 
 private fun toLocationItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (viewModel.kind != BookingKind.TRANSFER) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.booking_to_location),
@@ -609,28 +599,27 @@ private fun toLocationItem(viewModel: BookingViewModel, options: BookingOptions)
                 stringResource(Res.string.booking_location_required)
             },
             enabled = form.product != null,
-            index = index,
-            count = count,
         )
     }
 }
 
-private fun specificEntrySwitchItem(viewModel: BookingViewModel): GroupItem = { index, count ->
-    SegmentedSwitchItem(
-        headline = stringResource(Res.string.booking_use_specific_entry),
-        help = stringResource(Res.string.booking_use_specific_entry_hint),
-        checked = viewModel.form.useSpecificEntry,
-        onCheckedChange = viewModel::setUseSpecificEntry,
-        enabled = viewModel.form.context is ProductContext.Ready,
-        index = index,
-        count = count,
-    )
-}
+private fun specificEntrySwitchItem(viewModel: BookingViewModel): GroupItem =
+    rowItem { index, count ->
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.booking_use_specific_entry),
+            help = stringResource(Res.string.booking_use_specific_entry_hint),
+            checked = viewModel.form.useSpecificEntry,
+            onCheckedChange = viewModel::setUseSpecificEntry,
+            enabled = viewModel.form.context is ProductContext.Ready,
+            index = index,
+            count = count,
+        )
+    }
 
 private fun specificEntryItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     val form = viewModel.form
     if (!form.useSpecificEntry) return null
-    return { index, count ->
+    return fieldItem {
         val ready = form.context as? ProductContext.Ready
         val trackLocations = options.config.stockLocationTracking
         val entries = ready?.entries.orEmpty()
@@ -646,8 +635,6 @@ private fun specificEntryItem(viewModel: BookingViewModel, options: BookingOptio
             error = form.errors[BookingField.STOCK_ENTRY]?.let {
                 stringResource(Res.string.booking_entry_required)
             },
-            index = index,
-            count = count,
         )
     }
 }
@@ -679,7 +666,7 @@ private fun entryText(entry: StockEntry, options: BookingOptions): String {
 
 private fun spoiledItem(viewModel: BookingViewModel): GroupItem? {
     if (viewModel.kind != BookingKind.CONSUME) return null
-    return { index, count ->
+    return rowItem { index, count ->
         SegmentedSwitchItem(
             headline = stringResource(Res.string.stock_entry_spoiled),
             checked = viewModel.form.spoiled,
@@ -692,7 +679,7 @@ private fun spoiledItem(viewModel: BookingViewModel): GroupItem? {
 
 private fun recipeItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (viewModel.kind != BookingKind.CONSUME || !options.config.recipes) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.booking_recipe),
@@ -705,15 +692,13 @@ private fun recipeItem(viewModel: BookingViewModel, options: BookingOptions): Gr
             onUnmatchedChange = { form.isRecipeUnmatched = it },
             help = stringResource(Res.string.booking_recipe_hint),
             optional = true,
-            index = index,
-            count = count,
         )
     }
 }
 
 private fun purchasedDateItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.settings.showPurchasedDateOnPurchase) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         DateTextItem(
             state = form.purchasedDate,
@@ -721,15 +706,13 @@ private fun purchasedDateItem(viewModel: BookingViewModel, options: BookingOptio
             error = form.errors[BookingField.PURCHASED_DATE]?.let {
                 dateErrorText(it, Res.string.booking_purchased_date_required)
             },
-            index = index,
-            count = count,
         )
     }
 }
 
 private fun dueDateItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockBestBeforeDateTracking) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         val date = form.dueDate.text.toString()
         val neverOverdue = date == NEVER_OVERDUE_DATE
@@ -743,8 +726,6 @@ private fun dueDateItem(viewModel: BookingViewModel, options: BookingOptions): G
                 dateErrorText(it, Res.string.booking_due_date_required)
             },
             enabled = !neverOverdue,
-            index = index,
-            count = count,
             scanDueDate = true,
         )
     }
@@ -752,7 +733,7 @@ private fun dueDateItem(viewModel: BookingViewModel, options: BookingOptions): G
 
 private fun neverOverdueItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockBestBeforeDateTracking) return null
-    return { index, count ->
+    return rowItem { index, count ->
         SegmentedSwitchItem(
             headline = stringResource(Res.string.data_never_overdue),
             checked = viewModel.form.dueDate.text.toString() == NEVER_OVERDUE_DATE,
@@ -765,7 +746,7 @@ private fun neverOverdueItem(viewModel: BookingViewModel, options: BookingOption
 
 private fun priceItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockPriceTracking) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         val decimals = options.settings.stockDecimalPlacesPricesInput
         val price = parseNumberInput(form.price.text.toString())
@@ -808,8 +789,6 @@ private fun priceItem(viewModel: BookingViewModel, options: BookingOptions): Gro
             },
             suffix = options.config.currency,
             keyboardType = KeyboardType.Decimal,
-            index = index,
-            count = count,
             // Whether the price is per unit or the total belongs to the field
             below = if (viewModel.kind == BookingKind.PURCHASE) {
                 { PriceTypeButtons(viewModel.form) }
@@ -837,7 +816,7 @@ private fun PriceTypeButtons(form: BookingForm) {
 
 private fun storeItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockPriceTracking) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_store),
@@ -848,15 +827,13 @@ private fun storeItem(viewModel: BookingViewModel, options: BookingOptions): Gro
             onSelectedIdChange = { form.storeId = it },
             onUnmatchedChange = { form.isStoreUnmatched = it },
             optional = true,
-            index = index,
-            count = count,
         )
     }
 }
 
 private fun locationItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.stockLocationTracking) return null
-    return { index, count ->
+    return fieldItem {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_location),
@@ -871,8 +848,6 @@ private fun locationItem(viewModel: BookingViewModel, options: BookingOptions): 
             },
             // Grocy's purchase takes the product's default location without one
             optional = viewModel.kind == BookingKind.PURCHASE,
-            index = index,
-            count = count,
         )
     }
 }
@@ -947,7 +922,7 @@ private fun ShoppingListItemHint(item: ShoppingListItemPurchase, onSkip: (() -> 
 
 private fun labelTypeItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.labelPrinter) return null
-    return { index, count ->
+    return rowItem { index, count ->
         SegmentedContainer(index = index, count = count) {
             SegmentedTexts(headline = stringResource(Res.string.booking_label))
             Spacer(Modifier.height(12.dp))
@@ -970,12 +945,10 @@ private fun labelTypeItem(viewModel: BookingViewModel, options: BookingOptions):
     }
 }
 
-private fun noteItem(viewModel: BookingViewModel): GroupItem = { index, count ->
+private fun noteItem(viewModel: BookingViewModel): GroupItem = fieldItem {
     TextItem(
         state = viewModel.form.note,
         label = stringResource(Res.string.data_note),
-        index = index,
-        count = count,
     )
 }
 

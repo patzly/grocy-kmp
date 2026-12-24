@@ -7,7 +7,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,6 +22,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,10 +35,12 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
+import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScreenPane
-import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -194,14 +199,13 @@ private fun LazyListScope.scannerOptions(
     }
     if (hardwareFields == null) return
     segmentedGroup(key = "hardware", title = Res.string.scanner_hardware) {
-        val count = if (options.hardwareScanner) 3 else 1
         SegmentedSwitchItem(
             headline = stringResource(Res.string.scanner_hardware_builtin),
             supporting = stringResource(Res.string.scanner_hardware_builtin_description),
             checked = options.hardwareScanner,
             onCheckedChange = actions.onHardwareScannerChange,
             index = 0,
-            count = count,
+            count = 1,
         )
         val motionScheme = MaterialTheme.motionScheme
         AnimatedVisibility(
@@ -216,17 +220,20 @@ private fun LazyListScope.scannerOptions(
             ) + fadeOut(motionScheme.defaultEffectsSpec()),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                BroadcastField(
-                    state = hardwareFields.action,
-                    label = stringResource(Res.string.scanner_hardware_action),
-                    index = 1,
-                    imeAction = ImeAction.Next,
-                )
+                Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
+                CompositionLocalProvider(
+                    LocalFieldPlacement provides FieldPlacement(reservesSupportingLine = true),
+                ) {
+                    BroadcastField(
+                        state = hardwareFields.action,
+                        label = stringResource(Res.string.scanner_hardware_action),
+                        imeAction = ImeAction.Next,
+                    )
+                }
                 // The last field of the page: done closes the keyboard
                 BroadcastField(
                     state = hardwareFields.extra,
                     label = stringResource(Res.string.scanner_hardware_extra),
-                    index = 2,
                     imeAction = ImeAction.Done,
                 )
             }
@@ -238,21 +245,18 @@ private fun LazyListScope.scannerOptions(
 private fun BroadcastField(
     state: TextFieldState,
     label: String,
-    index: Int,
     imeAction: ImeAction,
 ) {
-    SegmentedContainer(index = index, count = 3) {
-        RoundedTextField(
-            state = state,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(label) },
-            keyboardOptions = KeyboardOptions(
-                autoCorrectEnabled = false,
-                keyboardType = KeyboardType.Uri,
-                imeAction = imeAction,
-            ),
-        )
-    }
+    RoundedTextField(
+        state = state,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(label) },
+        keyboardOptions = KeyboardOptions(
+            autoCorrectEnabled = false,
+            keyboardType = KeyboardType.Uri,
+            imeAction = imeAction,
+        ),
+    )
 }
 
 private fun LazyListScope.scannerSettings(

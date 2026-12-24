@@ -27,6 +27,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
@@ -53,6 +54,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.data.util.RefreshState
+import com.patrickzedler.grocy.core.design.component.FieldPlacement
+import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -238,53 +241,59 @@ private fun SearchField(
     }
     ExternalScanEffect(enabled = scannable && !isClosing) { scan.onScanned(it) }
 
-    SegmentedContainer(index = 0, count = 1, modifier = modifier) {
-        RoundedTextField(
-            state = state,
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(focusRequester)
-                .onPreviewKeyEvent { event ->
-                    // Escape leaves the search like closing it with its button
-                    val isEscape = event.key == Key.Escape
-                    if (isEscape && event.type == KeyEventType.KeyDown) onCloseClick()
-                    isEscape
+    Column(modifier = modifier.fillMaxWidth()) {
+        // The camera below is a container of its own, with the field's room before it
+        CompositionLocalProvider(
+            LocalFieldPlacement provides FieldPlacement(reservesSupportingLine = scan.isOpen),
+        ) {
+            RoundedTextField(
+                state = state,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester)
+                    .onPreviewKeyEvent { event ->
+                        // Escape leaves the search like closing it with its button
+                        val isEscape = event.key == Key.Escape
+                        if (isEscape && event.type == KeyEventType.KeyDown) onCloseClick()
+                        isEscape
+                    },
+                label = { Text(stringResource(Res.string.action_search)) },
+                trailingIcon = {
+                    Row {
+                        if (scannable) {
+                            ScannerToggleButton(isScannerOpen = scan.isOpen, onClick = scan::toggle)
+                        }
+                        IconButton(
+                            onClick = {
+                                haptic.confirm()
+                                onCloseClick()
+                            },
+                            modifier = Modifier.clickCursor(),
+                        ) {
+                            Icon(
+                                painter = painterResource(Res.drawable.ic_rounded_close),
+                                contentDescription = stringResource(Res.string.action_clear),
+                            )
+                        }
+                    }
                 },
-            label = { Text(stringResource(Res.string.action_search)) },
-            trailingIcon = {
-                Row {
-                    if (scannable) {
-                        ScannerToggleButton(isScannerOpen = scan.isOpen, onClick = scan::toggle)
-                    }
-                    IconButton(
-                        onClick = {
-                            haptic.confirm()
-                            onCloseClick()
-                        },
-                        modifier = Modifier.clickCursor(),
-                    ) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_rounded_close),
-                            contentDescription = stringResource(Res.string.action_clear),
-                        )
-                    }
-                }
-            },
-            keyboardOptions = KeyboardOptions(
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Search,
-            ),
-            // The list filters while typing, the action only makes room to see it
-            onKeyboardAction = { focusManager.clearFocus() },
-        )
+                keyboardOptions = KeyboardOptions(
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Search,
+                ),
+                // The list filters while typing, the action only makes room to see it
+                onKeyboardAction = { focusManager.clearFocus() },
+            )
+        }
         if (scannable && scan.isOpen) {
             ScannerBackHandler(onClose = scan::toggle)
-            Spacer(Modifier.height(16.dp))
-            BarcodeScanner(
-                onBarcodeScanned = { scan.onScanned(it.value) },
-                shape = MaterialTheme.shapes.small,
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            )
+            SegmentedContainer(index = 0, count = 1) {
+                BarcodeScanner(
+                    onBarcodeScanned = { scan.onScanned(it.value) },
+                    shape = MaterialTheme.shapes.small,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                )
+            }
         }
     }
 }

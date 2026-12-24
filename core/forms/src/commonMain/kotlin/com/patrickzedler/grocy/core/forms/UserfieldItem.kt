@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -67,134 +68,180 @@ import com.patrickzedler.grocy.core.ui.rememberImagePicker
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** The input of one userfield by its type, used by the forms of every object with userfields. */
+/**
+ * The inputs of [userfields] as one group, used by the forms of every object with userfields:
+ * each by its type, a field or a segmented item. The last one submits the form when
+ * [lastIsLastField]; [autoFocusFirst] focuses the first, e.g. in a form of userfields only.
+ */
 @Composable
-fun UserfieldItem(
+fun UserfieldItems(
+    userfields: List<UserfieldInput>,
+    errors: Map<String, UserfieldError>,
+    lastIsLastField: Boolean = true,
+    autoFocusFirst: Boolean = false,
+) {
+    GroupItems(
+        *userfields.mapIndexed { index, input ->
+            userfieldItem(
+                input = input,
+                error = errors[input.userfield.name],
+                isLastField = lastIsLastField && index == userfields.lastIndex,
+                autoFocus = autoFocusFirst && index == 0,
+            )
+        }.toTypedArray(),
+    )
+}
+
+/** The input of one userfield by its type. */
+private fun userfieldItem(
     input: UserfieldInput,
     error: UserfieldError?,
-    index: Int,
-    count: Int,
-    isLastField: Boolean = false,
-    autoFocus: Boolean = false,
-) {
-    val haptic = LocalHapticFeedback.current
+    isLastField: Boolean,
+    autoFocus: Boolean,
+): GroupItem {
     val field = input.userfield
-    val errorText = when (error) {
-        null -> null
-        UserfieldError.REQUIRED -> stringResource(Res.string.product_userfield_required)
-        UserfieldError.INVALID_NUMBER -> stringResource(Res.string.data_number_invalid, "0", "4")
-        UserfieldError.INVALID_DATE -> stringResource(Res.string.data_date_invalid)
-        UserfieldError.INVALID_DATETIME -> stringResource(Res.string.data_datetime_invalid)
-    }
-    when (field.type) {
-        UserfieldType.CHECKBOX -> SegmentedSwitchItem(
-            headline = field.caption,
-            supporting = errorText,
-            checked = input.checked,
-            onCheckedChange = { input.checked = it },
-            index = index,
-            count = count,
-        )
+    return when (field.type) {
+        UserfieldType.CHECKBOX -> rowItem { index, count ->
+            SegmentedSwitchItem(
+                headline = field.caption,
+                supporting = userfieldErrorText(error),
+                checked = input.checked,
+                onCheckedChange = { input.checked = it },
+                index = index,
+                count = count,
+            )
+        }
 
-        UserfieldType.PRESET_LIST -> DropdownItem(
-            label = field.caption,
-            options = field.options.mapIndexed { optionIndex, option ->
-                DropdownOption(optionIndex, option)
+        UserfieldType.PRESET_LIST -> fieldItem {
+            DropdownItem(
+                label = field.caption,
+                options = field.options.mapIndexed { optionIndex, option ->
+                    DropdownOption(optionIndex, option)
+                },
+                selectedId = field.options.indexOf(input.selectedOption).takeIf { it >= 0 },
+                onSelectedIdChange = { id -> input.selectedOption = id?.let { field.options[it] } },
+                onUnmatchedChange = { input.isUnmatched = it },
+                error = userfieldErrorText(error),
+                optional = true,
+            )
+        }
+
+        UserfieldType.PRESET_CHECKLIST -> rowItem { index, count ->
+            ChecklistItem(input, userfieldErrorText(error), index, count)
+        }
+
+        // Grocy's two inputs below one caption, the error below the link
+        UserfieldType.LINK_WITH_TITLE -> connectedFields(
+            fieldItem {
+                RoundedTextField(
+                    state = input.title,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(field.caption) },
+                    placeholder = { Text(stringResource(Res.string.product_userfield_title)) },
+                )
             },
-            selectedId = field.options.indexOf(input.selectedOption).takeIf { it >= 0 },
-            onSelectedIdChange = { id -> input.selectedOption = id?.let { field.options[it] } },
-            onUnmatchedChange = { input.isUnmatched = it },
-            error = errorText,
-            optional = true,
-            index = index,
-            count = count,
-        )
+            fieldItem {
+                val errorText = userfieldErrorText(error)
+                RoundedTextField(
+                    state = input.link,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(Res.string.product_userfield_link)) },
+                    supportingText = errorText?.let { { Text(it) } },
+                    isError = errorText != null,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Uri,
+                        autoCorrectEnabled = false,
+                    ),
+                )
+            },
+        ) ?: error("Two fields connect")
 
-        UserfieldType.PRESET_CHECKLIST -> SegmentedContainer(index = index, count = count) {
-            SegmentedTexts(headline = field.caption, supporting = errorText)
-            Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                field.options.forEach { option ->
-                    val selected = option in input.checklist
-                    FilterChip(
-                        selected = selected,
-                        shapes = filterChipShapes(),
-                        modifier = Modifier.clickCursor(),
-                        onClick = {
-                            haptic.confirm()
-                            input.checklist = if (selected) {
-                                input.checklist - option
-                            } else {
-                                input.checklist + option
-                            }
-                        },
-                        label = { Text(option) },
-                        elevation = filterChipElevation(),
-                        leadingIcon = if (selected) {
-                            { ChipIcon(Res.drawable.ic_rounded_check) }
-                        } else {
-                            null
-                        },
+        UserfieldType.FILE, UserfieldType.IMAGE -> rowItem { index, count ->
+            if (input.filesEditable) {
+                UserfieldFileItem(input, userfieldErrorText(error), index, count)
+            } else {
+                SegmentedContainer(index, count) {
+                    SegmentedTexts(
+                        headline = field.caption,
+                        supporting = stringResource(Res.string.product_userfield_file),
                     )
                 }
             }
         }
 
-        UserfieldType.LINK_WITH_TITLE -> SegmentedContainer(index = index, count = count) {
-            SegmentedTexts(headline = field.caption, supporting = errorText)
-            Spacer(Modifier.height(8.dp))
-            RoundedTextField(
-                state = input.title,
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(Res.string.product_userfield_title)) },
-            )
-            Spacer(Modifier.height(8.dp))
-            RoundedTextField(
-                state = input.link,
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(Res.string.product_userfield_link)) },
+        UserfieldType.DATE, UserfieldType.DATETIME -> fieldItem {
+            DateTextItem(
+                state = input.text,
+                label = field.caption,
+                withTime = field.type == UserfieldType.DATETIME,
+                error = userfieldErrorText(error),
+                autoFocus = autoFocus,
+                isLastField = isLastField,
             )
         }
 
-        UserfieldType.FILE, UserfieldType.IMAGE -> if (input.filesEditable) {
-            UserfieldFileItem(input, errorText, index, count)
-        } else {
-            SegmentedContainer(index, count) {
-                SegmentedTexts(
-                    headline = field.caption,
-                    supporting = stringResource(Res.string.product_userfield_file),
+        else -> fieldItem {
+            TextItem(
+                state = input.text,
+                label = field.caption,
+                error = userfieldErrorText(error),
+                keyboardType = when (field.type) {
+                    UserfieldType.NUMBER_INTEGRAL -> KeyboardType.Number
+                    UserfieldType.NUMBER_DECIMAL, UserfieldType.NUMBER_CURRENCY ->
+                        KeyboardType.Decimal
+                    UserfieldType.LINK -> KeyboardType.Uri
+                    else -> KeyboardType.Text
+                },
+                multiLine = field.type == UserfieldType.TEXT_MULTI_LINE,
+                autoFocus = autoFocus,
+                isLastField = isLastField,
+                stepper = if (field.type in NumberTypes) NumberStepper() else null,
+            )
+        }
+    }
+}
+
+@Composable
+private fun userfieldErrorText(error: UserfieldError?): String? = when (error) {
+    null -> null
+    UserfieldError.REQUIRED -> stringResource(Res.string.product_userfield_required)
+    UserfieldError.INVALID_NUMBER -> stringResource(Res.string.data_number_invalid, "0", "4")
+    UserfieldError.INVALID_DATE -> stringResource(Res.string.data_date_invalid)
+    UserfieldError.INVALID_DATETIME -> stringResource(Res.string.data_datetime_invalid)
+}
+
+/** Grocy's checklist of a userfield, a chip for each of its options. */
+@Composable
+private fun ChecklistItem(input: UserfieldInput, errorText: String?, index: Int, count: Int) {
+    val haptic = LocalHapticFeedback.current
+    SegmentedContainer(index = index, count = count) {
+        SegmentedTexts(headline = input.userfield.caption, supporting = errorText)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            input.userfield.options.forEach { option ->
+                val selected = option in input.checklist
+                FilterChip(
+                    selected = selected,
+                    shapes = filterChipShapes(),
+                    modifier = Modifier.clickCursor(),
+                    onClick = {
+                        haptic.confirm()
+                        input.checklist = if (selected) {
+                            input.checklist - option
+                        } else {
+                            input.checklist + option
+                        }
+                    },
+                    label = { Text(option) },
+                    elevation = filterChipElevation(),
+                    leadingIcon = if (selected) {
+                        { ChipIcon(Res.drawable.ic_rounded_check) }
+                    } else {
+                        null
+                    },
                 )
             }
         }
-
-        UserfieldType.DATE, UserfieldType.DATETIME -> DateTextItem(
-            state = input.text,
-            label = field.caption,
-            withTime = field.type == UserfieldType.DATETIME,
-            error = errorText,
-            autoFocus = autoFocus,
-            isLastField = isLastField,
-            index = index,
-            count = count,
-        )
-
-        else -> TextItem(
-            state = input.text,
-            label = field.caption,
-            error = errorText,
-            keyboardType = when (field.type) {
-                UserfieldType.NUMBER_INTEGRAL -> KeyboardType.Number
-                UserfieldType.NUMBER_DECIMAL, UserfieldType.NUMBER_CURRENCY -> KeyboardType.Decimal
-                UserfieldType.LINK -> KeyboardType.Uri
-                else -> KeyboardType.Text
-            },
-            multiLine = field.type == UserfieldType.TEXT_MULTI_LINE,
-            autoFocus = autoFocus,
-            isLastField = isLastField,
-            stepper = if (field.type in NumberTypes) NumberStepper() else null,
-            index = index,
-            count = count,
-        )
     }
 }
 

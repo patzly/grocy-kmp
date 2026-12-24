@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.LocalLocale
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.FormDialog
-import com.patrickzedler.grocy.core.forms.UserfieldItem
+import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
@@ -75,15 +75,10 @@ private fun AddToShoppingListDialog(
         }
         if (state.userfields.isNotEmpty()) {
             SegmentedGroup(title = stringResource(Res.string.product_userfields)) {
-                state.userfields.forEachIndexed { index, input ->
-                    UserfieldItem(
-                        input = input,
-                        error = state.userfieldErrors[input.userfield.name],
-                        index = index,
-                        count = state.userfields.size,
-                        isLastField = index == state.userfields.lastIndex,
-                    )
-                }
+                UserfieldItems(
+                    userfields = state.userfields,
+                    errors = state.userfieldErrors,
+                )
             }
         }
     }

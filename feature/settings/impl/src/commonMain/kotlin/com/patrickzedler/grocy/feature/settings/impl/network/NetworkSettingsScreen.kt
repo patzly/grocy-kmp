@@ -7,7 +7,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -18,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,8 +33,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
+import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
+import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -52,12 +58,12 @@ import com.patrickzedler.grocy.core.resources.settings_network
 import com.patrickzedler.grocy.core.resources.settings_network_connection
 import com.patrickzedler.grocy.core.resources.settings_network_custom_proxy
 import com.patrickzedler.grocy.core.resources.settings_network_custom_proxy_hint
+import com.patrickzedler.grocy.core.resources.settings_network_loading_timeout
+import com.patrickzedler.grocy.core.resources.settings_network_loading_timeout_hint
 import com.patrickzedler.grocy.core.resources.settings_network_local
 import com.patrickzedler.grocy.core.resources.settings_network_local_access
 import com.patrickzedler.grocy.core.resources.settings_network_local_denied
 import com.patrickzedler.grocy.core.resources.settings_network_local_granted
-import com.patrickzedler.grocy.core.resources.settings_network_loading_timeout
-import com.patrickzedler.grocy.core.resources.settings_network_loading_timeout_hint
 import com.patrickzedler.grocy.core.resources.settings_network_local_hint
 import com.patrickzedler.grocy.core.resources.settings_network_proxy
 import com.patrickzedler.grocy.core.resources.settings_network_proxy_host
@@ -212,7 +218,7 @@ private fun LazyListScope.networkSettings(
 
 @Composable
 private fun ProxyItems(settings: NetworkSettings, fields: ProxyFields, actions: ProxyActions) {
-    val count = if (settings.httpProxyEnabled) PROXY_ITEMS_OPEN else 2
+    val count = if (settings.httpProxyEnabled) PROXY_ROWS_OPEN else 2
     SegmentedSwitchItem(
         headline = stringResource(Res.string.settings_network_tor),
         supporting = stringResource(Res.string.settings_network_tor_hint),
@@ -249,42 +255,46 @@ private fun ProxyItems(settings: NetworkSettings, fields: ProxyFields, actions: 
                 onTypeChange = actions.onProxyTypeChange,
                 enabled = !settings.useTor,
             )
-            ProxyHostField(
-                fields = fields,
-                storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
-                enabled = !settings.useTor,
-            )
-            ProxyPortField(fields = fields, enabled = !settings.useTor)
+            Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
+            // Where the proxy is, connected like Material's fields
+            CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(0, 2)) {
+                ProxyHostField(
+                    fields = fields,
+                    storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
+                    enabled = !settings.useTor,
+                )
+            }
+            CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(1, 2)) {
+                ProxyPortField(fields = fields, enabled = !settings.useTor)
+            }
         }
     }
 }
 
-/** Tor, the proxy's switch, its type, host and port. */
-private const val PROXY_ITEMS_OPEN = 5
+/** Tor, the proxy's switch and its type; host and port are fields below them. */
+private const val PROXY_ROWS_OPEN = 3
 
 @Composable
 private fun LoadingTimeoutField(timeout: TimeoutField) {
     val error = timeout.error?.let { settingErrorText(it) }
-    SegmentedContainer(index = 0, count = 1) {
-        RoundedTextField(
-            state = timeout.state,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(Res.string.settings_network_loading_timeout)) },
-            supportingText = {
-                Text(error ?: stringResource(Res.string.settings_network_loading_timeout_hint))
-            },
-            isError = error != null,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Number,
-                imeAction = ImeAction.Done,
-            ),
-        )
-    }
+    RoundedTextField(
+        state = timeout.state,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(stringResource(Res.string.settings_network_loading_timeout)) },
+        supportingText = {
+            Text(error ?: stringResource(Res.string.settings_network_loading_timeout_hint))
+        },
+        isError = error != null,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number,
+            imeAction = ImeAction.Done,
+        ),
+    )
 }
 
 @Composable
 private fun ProxyTypeItem(type: ProxyType, onTypeChange: (ProxyType) -> Unit, enabled: Boolean) {
-    SegmentedContainer(index = 2, count = PROXY_ITEMS_OPEN) {
+    SegmentedContainer(index = 2, count = PROXY_ROWS_OPEN) {
         ConnectedButtonGroup(
             options = ProxyType.entries,
             checked = type,
@@ -311,42 +321,38 @@ private fun ProxyHostField(fields: ProxyFields, storedHostMissing: Boolean, enab
         storedHostMissing -> stringResource(Res.string.settings_network_proxy_host_missing)
         else -> null
     }
-    SegmentedContainer(index = 3, count = PROXY_ITEMS_OPEN) {
-        RoundedTextField(
-            state = fields.host,
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            label = { Text(stringResource(Res.string.settings_network_proxy_host)) },
-            supportingText = supporting?.let { { Text(it) } },
-            isError = fields.hostInvalid,
-            keyboardOptions = KeyboardOptions(
-                autoCorrectEnabled = false,
-                keyboardType = KeyboardType.Uri,
-                imeAction = ImeAction.Next,
-            ),
-            autoFocus = fields.focusesHost,
-        )
-    }
+    RoundedTextField(
+        state = fields.host,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+        label = { Text(stringResource(Res.string.settings_network_proxy_host)) },
+        supportingText = supporting?.let { { Text(it) } },
+        isError = fields.hostInvalid,
+        keyboardOptions = KeyboardOptions(
+            autoCorrectEnabled = false,
+            keyboardType = KeyboardType.Uri,
+            imeAction = ImeAction.Next,
+        ),
+        autoFocus = fields.focusesHost,
+    )
 }
 
 @Composable
 private fun ProxyPortField(fields: ProxyFields, enabled: Boolean) {
     val error = fields.portError?.let { settingErrorText(it) }
-    SegmentedContainer(index = 4, count = PROXY_ITEMS_OPEN) {
-        RoundedTextField(
-            state = fields.port,
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            label = { Text(stringResource(Res.string.settings_network_proxy_port)) },
-            supportingText = error?.let { { Text(it) } },
-            isError = error != null,
-            // The last field of the page: done closes the keyboard
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Number,
-                imeAction = ImeAction.Done,
-            ),
-        )
-    }
+    RoundedTextField(
+        state = fields.port,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+        label = { Text(stringResource(Res.string.settings_network_proxy_port)) },
+        supportingText = error?.let { { Text(it) } },
+        isError = error != null,
+        // The last field of the page: done closes the keyboard
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number,
+            imeAction = ImeAction.Done,
+        ),
+    )
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

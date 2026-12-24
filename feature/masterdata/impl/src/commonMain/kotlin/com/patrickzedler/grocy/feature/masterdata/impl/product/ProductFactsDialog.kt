@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.barcode_barcode
 import com.patrickzedler.grocy.core.resources.product_facts_barcode_invalid
@@ -61,7 +62,7 @@ internal fun ProductFactsDialog(
         }
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = barcode,
                         autoFocus = remember { !isScannerOpen },
@@ -71,8 +72,6 @@ internal fun ProductFactsDialog(
                         label = stringResource(Res.string.barcode_barcode),
                         error = stringResource(Res.string.product_facts_barcode_invalid)
                             .takeIf { showsError },
-                        index = index,
-                        count = count,
                         trailingAction = {
                             ScannerToggleButton(
                                 isScannerOpen = isScannerOpen,

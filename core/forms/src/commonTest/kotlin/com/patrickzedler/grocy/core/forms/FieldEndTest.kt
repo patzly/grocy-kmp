@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.forms
 import com.patrickzedler.grocy.core.forms.FieldEndPart.ACTION
 import com.patrickzedler.grocy.core.forms.FieldEndPart.BUTTON
 import com.patrickzedler.grocy.core.forms.FieldEndPart.HELP
+import com.patrickzedler.grocy.core.forms.FieldEndPart.STEPPER
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -57,5 +58,26 @@ class FieldEndTest {
 
         assertEquals(listOf(ACTION), end.parts)
         assertNull(end.measured)
+    }
+
+    @Test
+    fun theStepperComesLastAfterTheFieldsOwnActions() {
+        val end = fieldEndOf(
+            hasHelp = true,
+            hasAction = true,
+            hasButton = false,
+            isFieldButton = false,
+            hasStepper = true,
+        )
+
+        assertEquals(listOf(HELP, ACTION, STEPPER), end.parts)
+        assertNull(end.measured)
+    }
+
+    @Test
+    fun aFieldWithoutStepperHasNone() {
+        val end = end(help = false, action = false, button = false, fieldButton = false)
+
+        assertEquals(emptyList(), end.parts)
     }
 }

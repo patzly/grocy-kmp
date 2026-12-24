@@ -24,9 +24,12 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   stays; on Android it also declares it works with the keyboard, else it would lie over the
   keys. The menu is only as high as the room the keyboard leaves (also in a dialog's window) and
   opens above the field when about three suggestions don't fit below.
+- `GroupItems` with `fieldItem`, `rowItem` and `connectedFields` lays out a form's group
+  (`docs/design.md`); a `key` keeps an item's state when items before it go.
 - `TextItem`, `DropdownItem`, `DateTextItem` (dates are never plain text fields),
-  `TimePickerButton`, `SegmentedSwitchItem`, `ChoiceItem`, `NumberStepperField` (Grocy's number
-  pickers), `PasswordItem`, `TextFieldActions` for several buttons at a field's end.
+  `TimePickerButton`, `SegmentedSwitchItem`, `ChoiceItem`, `PasswordItem`, `UserfieldItems`,
+  `TextFieldActions` for several buttons at a field's end. A `stepper` gives a number field
+  Grocy's number picker buttons (`NumberStepperActions`).
 - `HelpButton`: Grocy's question mark help texts as a rich tooltip, passed as `help` of the form
   items. `help` explains what a field does; `hint` is for what the user must see without asking
   (what a value means, why a field is off, warnings). The app's own settings use supporting text

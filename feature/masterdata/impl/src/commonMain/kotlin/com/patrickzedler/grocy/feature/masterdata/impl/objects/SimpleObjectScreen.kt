@@ -19,7 +19,10 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.battery_charge_interval
 import com.patrickzedler.grocy.core.resources.battery_charge_interval_hint
@@ -129,39 +132,37 @@ internal fun SimpleObjectScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                { index, count ->
-                    TextItem(
-                        state = form.name,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(
-                            if (kind == ObjectListKind.QUANTITY_UNITS) {
-                                Res.string.quantity_unit_name
-                            } else {
-                                Res.string.product_name
-                            },
-                        ),
-                        error = fieldErrorText(
-                            errors[ObjectField.NAME],
-                            Res.string.product_name_required,
-                        ),
-                        index = index,
-                        count = count,
-                    )
-                },
-                if (kind == ObjectListKind.QUANTITY_UNITS) {
-                    { index, count ->
+                connectedFields(
+                    fieldItem {
                         TextItem(
-                            state = form.namePlural,
-                            label = stringResource(Res.string.quantity_unit_name_plural),
-                            index = index,
-                            count = count,
+                            state = form.name,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(
+                                if (kind == ObjectListKind.QUANTITY_UNITS) {
+                                    Res.string.quantity_unit_name
+                                } else {
+                                    Res.string.product_name
+                                },
+                            ),
+                            error = fieldErrorText(
+                                errors[ObjectField.NAME],
+                                Res.string.product_name_required,
+                            ),
                         )
-                    }
-                } else {
-                    null
-                },
+                    },
+                    if (kind == ObjectListKind.QUANTITY_UNITS) {
+                        fieldItem {
+                            TextItem(
+                                state = form.namePlural,
+                                label = stringResource(Res.string.quantity_unit_name_plural),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
                 if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.pluralForms,
                             label = stringResource(Res.string.quantity_unit_plural_forms),
@@ -170,14 +171,12 @@ internal fun SimpleObjectScreen(
                                 viewModel.pluralFormCount,
                             ),
                             multiLine = true,
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
-                { index, count ->
+                rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.product_active),
                         checked = form.active,
@@ -186,17 +185,15 @@ internal fun SimpleObjectScreen(
                         count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = form.description,
                         label = stringResource(Res.string.product_description),
                         multiLine = true,
-                        index = index,
-                        count = count,
                     )
                 },
                 if (kind == ObjectListKind.LOCATIONS && viewModel.showFreezer) {
-                    { index, count ->
+                    rowItem { index, count ->
                         SegmentedSwitchItem(
                             headline = stringResource(Res.string.location_is_freezer),
                             help = stringResource(Res.string.location_is_freezer_hint),
@@ -210,19 +207,17 @@ internal fun SimpleObjectScreen(
                     null
                 },
                 if (kind == ObjectListKind.BATTERIES) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.usedIn,
                             label = stringResource(Res.string.battery_used_in),
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {
                     null
                 },
                 if (kind == ObjectListKind.BATTERIES) {
-                    { index, count ->
+                    fieldItem {
                         TextItem(
                             state = form.chargeIntervalDays,
                             isLastField = !viewModel.hasUserfields,
@@ -231,8 +226,6 @@ internal fun SimpleObjectScreen(
                             error = fieldErrorText(errors[ObjectField.CHARGE_INTERVAL]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 0.0),
-                            index = index,
-                            count = count,
                         )
                     }
                 } else {

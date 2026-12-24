@@ -8,6 +8,7 @@ kotlin {
             // AuthRepository is part of LoginDependencies
             api(projects.core.data)
             implementation(projects.core.design)
+            implementation(projects.core.forms)
             implementation(projects.core.resources)
             implementation(projects.core.scanner)
             implementation(projects.core.ui)

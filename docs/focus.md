@@ -86,6 +86,8 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - Amount fields with a stepper calculate: "2 × 1,5 + 3" (plus, minus, times, divided by,
   brackets, either decimal separator) becomes its result on Enter, the keyboard action or leaving
   the field; saving reads a calculation still in a field as its result (`parseNumberInput`).
+- Arrow up and down step a number field with a stepper like its minus and plus, within Grocy's
+  range; with Shift, Ctrl, Alt or Meta they keep their usual meaning.
 - In multi-line fields Ctrl or Cmd with Enter submits.
 - Tab reaches every control in order. Never make a control unfocusable to skip it; touch input
   skips buttons by itself.

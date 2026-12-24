@@ -324,34 +324,42 @@ private fun MergeDialog(
             },
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                DropdownItem(
-                    label = stringResource(texts.keep),
-                    searchable = true,
-                    options = options,
-                    selectedId = keepId,
-                    onSelectedIdChange = { keepId = it },
-                    onUnmatchedChange = { keepUnmatched = it },
-                    index = 0,
-                    count = 2,
-                    help = stringResource(texts.keepHint),
-                    error = required.takeIf { tried && keepId == null && !keepUnmatched },
-                )
-                DropdownItem(
-                    label = stringResource(texts.remove),
-                    searchable = true,
-                    options = options,
-                    selectedId = removeId,
-                    onSelectedIdChange = { removeId = it },
-                    onUnmatchedChange = { removeUnmatched = it },
-                    index = 1,
-                    count = 2,
-                    help = stringResource(texts.removeHint),
-                    error = when {
-                        !tried || removeUnmatched -> null
-                        removeId == null -> required
-                        error == MergeError.SAME -> stringResource(Res.string.merge_same, keepName)
-                        else -> null
-                    },
+                // One choice of two objects, connected like Material's fields
+                GroupItems(
+                    connectedFields(
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(texts.keep),
+                                searchable = true,
+                                options = options,
+                                selectedId = keepId,
+                                onSelectedIdChange = { keepId = it },
+                                onUnmatchedChange = { keepUnmatched = it },
+                                help = stringResource(texts.keepHint),
+                                error = required.takeIf {
+                                    tried && keepId == null && !keepUnmatched
+                                },
+                            )
+                        },
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(texts.remove),
+                                searchable = true,
+                                options = options,
+                                selectedId = removeId,
+                                onSelectedIdChange = { removeId = it },
+                                onUnmatchedChange = { removeUnmatched = it },
+                                help = stringResource(texts.removeHint),
+                                error = when {
+                                    !tried || removeUnmatched -> null
+                                    removeId == null -> required
+                                    error == MergeError.SAME ->
+                                        stringResource(Res.string.merge_same, keepName)
+                                    else -> null
+                                },
+                            )
+                        },
+                    ),
                 )
             }
         }

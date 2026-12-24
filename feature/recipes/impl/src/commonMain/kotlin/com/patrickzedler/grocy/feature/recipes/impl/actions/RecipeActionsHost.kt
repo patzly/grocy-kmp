@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.recipeGrocycode
@@ -197,7 +198,7 @@ private fun MealPlanDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                { index, count ->
+                fieldItem {
                     DateTextItem(
                         state = state.day,
                         label = stringResource(Res.string.meal_plan_day),
@@ -205,22 +206,18 @@ private fun MealPlanDialog(
                             errors[MealPlanField.DAY],
                             Res.string.meal_plan_day_required,
                         ),
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     TextItem(
                         state = state.servings,
                         label = stringResource(Res.string.meal_plan_servings),
                         error = fieldErrorText(errors[MealPlanField.SERVINGS]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,
-                        index = index,
-                        count = count,
                     )
                 },
-                { index, count ->
+                fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.meal_plan_section),
                         isLastField = true,
@@ -233,8 +230,6 @@ private fun MealPlanDialog(
                             state.sectionId = it ?: MealPlanDialogState.DEFAULT_SECTION_ID
                         },
                         onUnmatchedChange = { state.isSectionUnmatched = it },
-                        index = index,
-                        count = count,
                     )
                 },
             )

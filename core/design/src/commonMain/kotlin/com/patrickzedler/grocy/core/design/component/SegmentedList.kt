@@ -130,8 +130,8 @@ fun GroupTitle(
 }
 
 /**
- * A non-clickable segmented item for content that is no list item, e.g. text fields, buttons or a
- * camera preview. Use `SegmentedListItem` for clickable rows.
+ * A non-clickable segmented item for content that is no list item, e.g. buttons or a camera
+ * preview. Use `SegmentedListItem` for clickable rows; text fields stand on their own.
  */
 @Composable
 fun SegmentedContainer(

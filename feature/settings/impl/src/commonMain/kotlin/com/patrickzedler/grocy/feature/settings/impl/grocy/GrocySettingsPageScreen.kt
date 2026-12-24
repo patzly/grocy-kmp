@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.feature.settings.impl.grocy
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -11,9 +12,12 @@ import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
-import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.forms.GroupItem
+import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.settings_due_soon_days_hint
 import com.patrickzedler.grocy.core.resources.shopping_list_list
@@ -69,31 +73,23 @@ private fun LazyListScope.settingsPage(
 ) {
     viewModel.page.groups(options.config).forEachIndexed { groupIndex, group ->
         segmentedGroup(key = groupIndex, title = group.title) {
-            group.settings.forEachIndexed { index, setting ->
-                SettingItem(
-                    setting = setting,
-                    viewModel = viewModel,
-                    form = form,
-                    options = options,
-                    index = index,
-                    count = group.settings.size,
-                )
-            }
+            GroupItems(
+                *group.settings.map { setting ->
+                    settingItem(setting, viewModel, form, options)
+                }.toTypedArray(),
+            )
         }
     }
 }
 
-@Composable
-private fun SettingItem(
+private fun settingItem(
     setting: GrocySetting,
     viewModel: GrocySettingsPageViewModel,
     form: GrocySettingsForm,
     options: GrocySettingsPageOptions,
-    index: Int,
-    count: Int,
-) {
-    when (setting) {
-        is GrocySetting.Switch -> SegmentedSwitchItem(
+): GroupItem = when (setting) {
+    is GrocySetting.Switch -> rowItem { index, count ->
+        SegmentedSwitchItem(
             headline = stringResource(setting.setting.label),
             help = setting.setting.help?.let { stringResource(it) },
             checked = form.switches[setting.setting] == true,
@@ -101,26 +97,27 @@ private fun SettingItem(
             index = index,
             count = count,
         )
+    }
 
-        is GrocySetting.DueSoonDays -> SettingNumberItem(
+    is GrocySetting.DueSoonDays -> fieldItem {
+        SettingNumberItem(
             label = stringResource(Res.string.stock_settings_due_soon_days),
             help = stringResource(Res.string.settings_due_soon_days_hint),
             state = form.dueSoonDays.getValue(setting.setting),
             stepper = NumberStepper(min = 0.0),
             error = form.errors[setting.setting],
-            index = index,
-            count = count,
         )
+    }
 
-        GrocySetting.AutoAddList -> SegmentedContainer(index = index, count = count) {
-            SearchableDropdownField(
-                label = stringResource(Res.string.shopping_list_list),
-                options = options.shoppingLists.map { DropdownOption(it.id, it.name) },
-                selectedId = form.autoAddListId,
-                onSelectedIdChange = viewModel::setAutoAddList,
-                // Like Grocy's choice, which is disabled while products are not added
-                enabled = form.switches[GrocySwitchSetting.AUTO_ADD_BELOW_MIN_STOCK] == true,
-            )
-        }
+    GrocySetting.AutoAddList -> fieldItem {
+        SearchableDropdownField(
+            label = stringResource(Res.string.shopping_list_list),
+            options = options.shoppingLists.map { DropdownOption(it.id, it.name) },
+            selectedId = form.autoAddListId,
+            onSelectedIdChange = viewModel::setAutoAddList,
+            modifier = Modifier.fillMaxWidth(),
+            // Like Grocy's choice, which is disabled while products are not added
+            enabled = form.switches[GrocySwitchSetting.AUTO_ADD_BELOW_MIN_STOCK] == true,
+        )
     }
 }

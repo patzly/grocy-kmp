@@ -276,16 +276,11 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
                     if (load.userfields.isNotEmpty()) {
                         segmentedGroup(key = "userfields", title = userfieldsTitle) {
                             val errors = viewModel.userfieldErrors
-                            load.userfields.forEachIndexed { index, input ->
-                                UserfieldItem(
-                                    input = input,
-                                    error = errors[input.userfield.name],
-                                    index = index,
-                                    count = load.userfields.size,
-                                    isLastField = index == load.userfields.lastIndex,
-                                    autoFocus = focusFirstUserfield && index == 0,
-                                )
-                            }
+                            UserfieldItems(
+                                userfields = load.userfields,
+                                errors = errors,
+                                autoFocusFirst = focusFirstUserfield,
+                            )
                         }
                     }
                     trailingContent(load.form)
