@@ -25,9 +25,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.AppBarMenuItem
 import com.patrickzedler.grocy.core.design.component.DropdownOption
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NumberStepper
+import com.patrickzedler.grocy.core.design.component.RequiredFieldEffect
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -37,6 +39,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.contextMenu
 import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
+import com.patrickzedler.grocy.core.design.component.requiredLabel
 import com.patrickzedler.grocy.core.model.masterdata.UserfieldType
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_delete
@@ -100,10 +103,20 @@ private fun userfieldItem(
     autoFocus: Boolean,
 ): GroupItem {
     val field = input.userfield
+    val required = field.isRequired
+    // The caption of a segmented item, which has no field label
+    val caption: @Composable () -> String = {
+        if (required) {
+            RequiredFieldEffect()
+            requiredLabel(field.caption)
+        } else {
+            field.caption
+        }
+    }
     return when (field.type) {
         UserfieldType.CHECKBOX -> rowItem { index, count ->
             SegmentedSwitchItem(
-                headline = field.caption,
+                headline = caption(),
                 supporting = userfieldErrorText(error),
                 checked = input.checked,
                 onCheckedChange = { input.checked = it },
@@ -115,6 +128,7 @@ private fun userfieldItem(
         UserfieldType.PRESET_LIST -> fieldItem {
             DropdownItem(
                 label = field.caption,
+                required = required,
                 options = field.options.mapIndexed { optionIndex, option ->
                     DropdownOption(optionIndex, option)
                 },
@@ -127,7 +141,7 @@ private fun userfieldItem(
         }
 
         UserfieldType.PRESET_CHECKLIST -> rowItem { index, count ->
-            ChecklistItem(input, userfieldErrorText(error), index, count)
+            ChecklistItem(input, caption(), userfieldErrorText(error), index, count)
         }
 
         // Grocy's two inputs below one caption, the error below the link
@@ -136,7 +150,7 @@ private fun userfieldItem(
                 RoundedTextField(
                     state = input.title,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(field.caption) },
+                    label = { FieldLabel(field.caption, required) },
                     placeholder = { Text(stringResource(Res.string.product_userfield_title)) },
                 )
             },
@@ -158,11 +172,11 @@ private fun userfieldItem(
 
         UserfieldType.FILE, UserfieldType.IMAGE -> rowItem { index, count ->
             if (input.filesEditable) {
-                UserfieldFileItem(input, userfieldErrorText(error), index, count)
+                UserfieldFileItem(input, caption(), userfieldErrorText(error), index, count)
             } else {
                 SegmentedContainer(index, count) {
                     SegmentedTexts(
-                        headline = field.caption,
+                        headline = caption(),
                         supporting = stringResource(Res.string.product_userfield_file),
                     )
                 }
@@ -173,6 +187,7 @@ private fun userfieldItem(
             DateTextItem(
                 state = input.text,
                 label = field.caption,
+                required = required,
                 withTime = field.type == UserfieldType.DATETIME,
                 error = userfieldErrorText(error),
                 autoFocus = autoFocus,
@@ -184,6 +199,7 @@ private fun userfieldItem(
             TextItem(
                 state = input.text,
                 label = field.caption,
+                required = required,
                 error = userfieldErrorText(error),
                 keyboardType = when (field.type) {
                     UserfieldType.NUMBER_INTEGRAL -> KeyboardType.Number
@@ -212,10 +228,16 @@ private fun userfieldErrorText(error: UserfieldError?): String? = when (error) {
 
 /** Grocy's checklist of a userfield, a chip for each of its options. */
 @Composable
-private fun ChecklistItem(input: UserfieldInput, errorText: String?, index: Int, count: Int) {
+private fun ChecklistItem(
+    input: UserfieldInput,
+    caption: String,
+    errorText: String?,
+    index: Int,
+    count: Int,
+) {
     val haptic = LocalHapticFeedback.current
     SegmentedContainer(index = index, count = count) {
-        SegmentedTexts(headline = input.userfield.caption, supporting = errorText)
+        SegmentedTexts(headline = caption, supporting = errorText)
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             input.userfield.options.forEach { option ->
@@ -259,6 +281,7 @@ private val NumberTypes = setOf(
 @Composable
 private fun UserfieldFileItem(
     input: UserfieldInput,
+    caption: String,
     errorText: String?,
     index: Int,
     count: Int,
@@ -324,7 +347,7 @@ private fun UserfieldFileItem(
                 )
             }
         },
-        overlineContent = { Text(input.userfield.caption) },
+        overlineContent = { Text(caption) },
         supportingContent = {
             Text(
                 text = dropMessage ?: errorText ?: text,

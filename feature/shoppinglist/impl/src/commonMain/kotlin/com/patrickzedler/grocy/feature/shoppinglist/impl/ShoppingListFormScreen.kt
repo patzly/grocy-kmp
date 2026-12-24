@@ -110,6 +110,7 @@ internal fun ShoppingListFormScreen(
                 autoFocus = viewModel.isNew,
                 isLastField = !viewModel.hasUserfields,
                 label = stringResource(Res.string.product_name),
+                required = true,
                 error = fieldErrorText(
                     viewModel.errors[ObjectField.NAME],
                     Res.string.product_name_required,

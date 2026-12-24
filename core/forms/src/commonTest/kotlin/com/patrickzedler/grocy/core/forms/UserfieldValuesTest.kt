@@ -24,6 +24,15 @@ class UserfieldValuesTest {
     }
 
     @Test
+    fun onlyMandatoryFieldsTheUserFillsInAreMarkedRequired() {
+        assertTrue(field(UserfieldType.TEXT_SINGLE_LINE, required = true).isRequired)
+        assertTrue(field(UserfieldType.CHECKBOX, required = true).isRequired)
+        assertFalse(field(UserfieldType.TEXT_SINGLE_LINE).isRequired)
+        assertFalse(field(UserfieldType.FILE, required = true).isRequired)
+        assertFalse(field(UserfieldType.IMAGE, required = true).isRequired)
+    }
+
+    @Test
     fun filesAreNeverRequiredInTheApp() {
         assertNull(validateUserfield(field(UserfieldType.FILE, required = true), null))
     }

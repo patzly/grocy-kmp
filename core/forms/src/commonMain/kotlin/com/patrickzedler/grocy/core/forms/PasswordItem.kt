@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.RoundedSecureTextField
@@ -34,6 +35,7 @@ fun PasswordItem(
     state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
+    required: Boolean = false,
     error: String? = null,
     requestFocus: Boolean = false,
     onFocused: () -> Unit = {},
@@ -48,7 +50,7 @@ fun PasswordItem(
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .semantics { contentType = ContentType.NewPassword },
-        label = { Text(label) },
+        label = { FieldLabel(label, required) },
         supportingText = error?.let { text ->
             {
                 Text(

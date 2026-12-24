@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
+import com.patrickzedler.grocy.core.design.component.RequiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -111,6 +112,8 @@ fun FormDialog(
                     )
                 }
                 CompositionLocalProvider(LocalFormFocus provides formFocus) {
+                    // Like the dialog's message, while one of its fields is required
+                    RequiredFieldsNote()
                     content()
                 }
             }

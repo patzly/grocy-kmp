@@ -109,6 +109,7 @@ fun ShoppingListItemFields(
             fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.shopping_list_list),
+                    required = true,
                     options = inputs.lists.map { DropdownOption(it.id, it.name) },
                     selectedId = inputs.listId,
                     onSelectedIdChange = { inputs.listId = it },

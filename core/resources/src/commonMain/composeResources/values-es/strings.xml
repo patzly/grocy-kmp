@@ -1956,4 +1956,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="notifications_shopping_added">Añadido: %1$s</string>
   <string name="notifications_shopping_checked_off">Marcado: %1$s</string>
   <string name="settings_server_grocy_newer">Más reciente que las versiones de Grocy que conoce esta aplicación. Si algo no funciona, avísame.</string>
+  <string name="form_required_note">* Obligatorio</string>
+  <string name="form_field_required">%1$s, obligatorio</string>
 </resources>

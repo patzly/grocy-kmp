@@ -67,6 +67,7 @@ internal fun ConversionDialog(
                     fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.conversion_from),
+                            required = true,
                             options = options,
                             selectedId = state.fromQuId,
                             onSelectedIdChange = { state.fromQuId = it },
@@ -78,6 +79,7 @@ internal fun ConversionDialog(
                     fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.conversion_to),
+                            required = true,
                             options = options,
                             selectedId = state.toQuId,
                             onSelectedIdChange = { state.toQuId = it },
@@ -95,6 +97,7 @@ internal fun ConversionDialog(
                         autoFocus = state.fromQuId != null && state.toQuId != null,
                         isLastField = state.userfields.isEmpty(),
                         label = stringResource(Res.string.conversion_factor),
+                        required = true,
                         error = state.errors[ConversionField.FACTOR]?.let { errorText(it, null) },
                         // Grocy explains the factor both ways once both units are chosen
                         hint = if (

@@ -1887,4 +1887,6 @@
   <string name="notifications_shopping_added">Toegevoegd: %1$s</string>
   <string name="notifications_shopping_checked_off">Afgevinkt: %1$s</string>
   <string name="settings_server_grocy_newer">Nieuwer dan de Grocy-versies die deze app kent. Als iets niet werkt, meld het dan.</string>
+  <string name="form_required_note">* Verplicht</string>
+  <string name="form_field_required">%1$s, verplicht</string>
 </resources>

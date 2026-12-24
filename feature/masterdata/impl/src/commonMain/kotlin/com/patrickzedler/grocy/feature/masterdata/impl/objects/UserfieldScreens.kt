@@ -85,6 +85,7 @@ internal fun UserfieldScreen(
                 fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.userfield_entity),
+                        required = true,
                         options = entityOptions.mapIndexed { i, it -> DropdownOption(i, it) },
                         selectedId = entityOptions.indexOf(form.entity).takeIf { it >= 0 },
                         onSelectedIdChange = { id -> form.entity = id?.let(entityOptions::get) },
@@ -100,6 +101,7 @@ internal fun UserfieldScreen(
                         state = form.name,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.product_name),
+                        required = true,
                         help = stringResource(Res.string.userfield_name_hint),
                         error = fieldErrorText(
                             errors[ObjectField.NAME],
@@ -112,6 +114,7 @@ internal fun UserfieldScreen(
                     TextItem(
                         state = form.caption,
                         label = stringResource(Res.string.userfield_caption),
+                        required = true,
                         help = stringResource(Res.string.userfield_caption_hint),
                         error = fieldErrorText(
                             errors[ObjectField.CAPTION],
@@ -132,6 +135,7 @@ internal fun UserfieldScreen(
                 fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.userfield_type),
+                        required = true,
                         options = GrocyUserfieldTypes.map {
                             DropdownOption(it.ordinal, stringResource(it.label))
                         },
@@ -247,6 +251,7 @@ internal fun UserentityScreen(
                         state = form.name,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.product_name),
+                        required = true,
                         error = fieldErrorText(
                             errors[ObjectField.NAME],
                             Res.string.userfield_name_invalid,
@@ -258,6 +263,7 @@ internal fun UserentityScreen(
                     TextItem(
                         state = form.caption,
                         label = stringResource(Res.string.userfield_caption),
+                        required = true,
                         error = fieldErrorText(
                             errors[ObjectField.CAPTION],
                             Res.string.userfield_caption_required,

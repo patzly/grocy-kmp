@@ -101,6 +101,7 @@ data class DropdownOption(
  * it is a plain choice like Grocy's selects: no cursor or keyboard, a tap anywhere on the field
  * opens all options.
  *
+ * @param required marks a choice the form needs with an asterisk ([FieldLabel]).
  * @param noneLabel makes the choice optional: offered as first suggestion, it clears the field.
  * @param help explains the field in the tooltip of a [HelpButton], the first of its actions.
  * @param trailingAction e.g. a scan button, placed before the dropdown arrow.
@@ -126,6 +127,7 @@ fun SearchableDropdownField(
     selectedId: Int?,
     onSelectedIdChange: (Int?) -> Unit,
     modifier: Modifier = Modifier,
+    required: Boolean = false,
     onUnmatchedChange: (Boolean) -> Unit = {},
     enabled: Boolean = true,
     isError: Boolean = false,
@@ -397,7 +399,7 @@ fun SearchableDropdownField(
                 },
             enabled = enabled,
             readOnly = !searchable,
-            label = { Text(label) },
+            label = { FieldLabel(label, required) },
             trailingIcon = {
                 val arrow = @Composable {
                     DropdownArrow(

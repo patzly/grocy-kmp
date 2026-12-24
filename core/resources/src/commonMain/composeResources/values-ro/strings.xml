@@ -1955,4 +1955,6 @@
   <string name="notifications_shopping_added">Adăugate: %1$s</string>
   <string name="notifications_shopping_checked_off">Bifate: %1$s</string>
   <string name="settings_server_grocy_newer">Mai nou decât versiunile Grocy pe care le cunoaște această aplicație. Dacă ceva nu funcționează, vă rugăm să raportați.</string>
+  <string name="form_required_note">* Obligatoriu</string>
+  <string name="form_field_required">%1$s, obligatoriu</string>
 </resources>

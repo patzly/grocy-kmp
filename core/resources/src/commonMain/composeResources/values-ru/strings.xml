@@ -2023,4 +2023,6 @@
   <string name="notifications_shopping_added">Добавлено: %1$s</string>
   <string name="notifications_shopping_checked_off">Отмечено: %1$s</string>
   <string name="settings_server_grocy_newer">Новее версий Grocy, известных этому приложению. Если что-то не работает, сообщите об этом.</string>
+  <string name="form_required_note">* Обязательно</string>
+  <string name="form_field_required">%1$s, обязательно</string>
 </resources>

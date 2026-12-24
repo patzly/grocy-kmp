@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -42,6 +43,13 @@ class FormFocus(private val onSubmit: () -> Boolean) {
 
     /** Whether Ctrl+S submits the form, also from its fields. */
     internal var savesOnShortcut = true
+
+    /** The required fields shown now, which [RequiredFieldEffect] counts. */
+    internal var requiredFieldCount by mutableIntStateOf(0)
+
+    /** Whether a required field is shown, so the form explains its asterisk. */
+    val hasRequiredFields: Boolean
+        get() = requiredFieldCount > 0
 
     /** True from a refused submit until a field with an error took the focus. */
     var isSeekingError by mutableStateOf(false)

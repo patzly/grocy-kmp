@@ -1887,4 +1887,6 @@
   <string name="notifications_shopping_added">Προστέθηκαν: %1$s</string>
   <string name="notifications_shopping_checked_off">Τσεκαρίστηκαν: %1$s</string>
   <string name="settings_server_grocy_newer">Νεότερη από τις εκδόσεις Grocy που γνωρίζει αυτή η εφαρμογή. Αν κάτι δεν λειτουργεί, αναφέρετέ το.</string>
+  <string name="form_required_note">* Υποχρεωτικό</string>
+  <string name="form_field_required">%1$s, υποχρεωτικό</string>
 </resources>

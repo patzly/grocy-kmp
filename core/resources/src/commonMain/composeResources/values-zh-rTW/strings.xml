@@ -1819,4 +1819,6 @@
   <string name="notifications_shopping_added">已新增：%1$s</string>
   <string name="notifications_shopping_checked_off">已勾選：%1$s</string>
   <string name="settings_server_grocy_newer">比本應用程式已知的 Grocy 版本更新。如果有功能無法使用，請回報。</string>
+  <string name="form_required_note">* 必填</string>
+  <string name="form_field_required">%1$s，必填</string>
 </resources>

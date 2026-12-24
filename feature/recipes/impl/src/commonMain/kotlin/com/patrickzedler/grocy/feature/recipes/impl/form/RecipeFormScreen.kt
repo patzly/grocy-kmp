@@ -202,6 +202,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                     state = form.name,
                     autoFocus = viewModel.isNew,
                     label = stringResource(Res.string.product_name),
+                    required = true,
                     error = fieldErrorText(
                         errors[ObjectField.NAME],
                         Res.string.product_name_required,
@@ -212,6 +213,7 @@ private fun LazyListScope.generalGroup(form: RecipeFormState, viewModel: RecipeF
                 TextItem(
                     state = form.baseServings,
                     label = stringResource(Res.string.recipe_servings),
+                    required = true,
                     help = stringResource(Res.string.recipe_servings_hint),
                     error = fieldErrorText(errors[ObjectField.AMOUNT]),
                     keyboardType = KeyboardType.Decimal,

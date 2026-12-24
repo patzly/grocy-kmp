@@ -60,6 +60,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ChoiceItem
@@ -408,6 +409,7 @@ internal fun ProductScreen(
             val currentOptions = options
             when {
                 state is ProductLoadState.Ready && currentOptions != null -> {
+                    requiredFieldsNote(formFocus)
                     if (viewModel.canLookUpFacts) {
                         segmentedGroup(key = "facts") {
                             ProductFactsItem(
@@ -560,6 +562,7 @@ private fun LazyListScope.productForm(
                         fieldItem {
                             DropdownItem(
                                 label = stringResource(Res.string.product_location),
+                                required = true,
                                 options = locations,
                                 selectedId = form.locationId,
                                 onSelectedIdChange = { form.locationId = it },
@@ -632,6 +635,7 @@ private fun LazyListScope.productForm(
                 TextItem(
                     state = form.minStockAmount,
                     label = stringResource(Res.string.product_min_stock_amount),
+                    required = true,
                     error = fieldErrorText(errors[ProductField.MIN_STOCK_AMOUNT]),
                     suffix = stockUnit?.pluralName,
                     enabled = viewModel.isMinStockEditable(options, form.parentProductId),
@@ -682,6 +686,7 @@ private fun LazyListScope.productForm(
             fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_stock),
+                    required = true,
                     options = unitOptions,
                     selectedId = form.quIdStock,
                     onSelectedIdChange = form::changeStockUnit,
@@ -693,6 +698,7 @@ private fun LazyListScope.productForm(
             fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_purchase),
+                    required = true,
                     options = unitOptions,
                     selectedId = form.quIdPurchase,
                     onSelectedIdChange = { form.quIdPurchase = it },
@@ -704,6 +710,7 @@ private fun LazyListScope.productForm(
             fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_consume),
+                    required = true,
                     options = unitOptions,
                     selectedId = form.quIdConsume,
                     onSelectedIdChange = { form.quIdConsume = it },
@@ -715,6 +722,7 @@ private fun LazyListScope.productForm(
             fieldItem {
                 DropdownItem(
                     label = stringResource(Res.string.product_qu_price),
+                    required = true,
                     options = unitOptions,
                     selectedId = form.quIdPrice,
                     onSelectedIdChange = { form.quIdPrice = it },
@@ -742,6 +750,7 @@ private fun LazyListScope.productForm(
                 TextItem(
                     state = form.tareWeight,
                     label = stringResource(Res.string.product_tare_weight),
+                    required = true,
                     error = fieldErrorText(errors[ProductField.TARE_WEIGHT]),
                     suffix = units.firstOrNull { it.id == form.quIdStock }?.pluralName,
                     enabled = form.enableTareWeightHandling,
@@ -886,6 +895,7 @@ private fun GeneralItems(
                 state = form.name,
                 autoFocus = viewModel.isNew,
                 label = stringResource(Res.string.product_name),
+                required = true,
                 error = fieldErrorText(
                     viewModel.errors[ProductField.NAME],
                     Res.string.product_name_required,
@@ -1084,6 +1094,7 @@ private fun DaysItem(
     TextItem(
         state = state,
         label = stringResource(label),
+        required = true,
         help = stringResource(help),
         error = fieldErrorText(error),
         keyboardType = KeyboardType.Number,
@@ -1142,6 +1153,7 @@ private fun MoreItems(
             TextItem(
                 state = form.quickConsumeAmount,
                 label = stringResource(Res.string.product_quick_consume_amount),
+                required = true,
                 help = stringResource(Res.string.product_quick_consume_amount_hint),
                 error = fieldErrorText(errors[ProductField.QUICK_CONSUME_AMOUNT]),
                 suffix = stockUnit?.pluralName,
@@ -1154,6 +1166,7 @@ private fun MoreItems(
                 state = form.quickOpenAmount,
                 isLastField = state.userfields.isEmpty(),
                 label = stringResource(Res.string.product_quick_open_amount),
+                required = true,
                 help = stringResource(Res.string.product_quick_open_amount_hint),
                 error = fieldErrorText(errors[ProductField.QUICK_OPEN_AMOUNT]),
                 suffix = stockUnit?.pluralName,

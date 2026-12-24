@@ -64,6 +64,27 @@ class TextFieldsTest {
     }
 
     @Test
+    fun settingsMarkNoFieldRequired() {
+        // Settings save at once, there is no submit for an asterisk to explain
+        val marked = sources
+            .filter { "/feature/settings/" in it.invariantSeparatorsPath }
+            .flatMap { file ->
+                val text = file.readText()
+                REQUIRED.findAll(text)
+                    .map { "${file.relativeTo(root).path}:${line(text, it.range.first)}" }
+            }
+
+        assertEquals(emptyList(), marked)
+    }
+
+    @Test
+    fun formsMarkTheirRequiredFields() {
+        val count = sources.sumOf { REQUIRED.findAll(it.readText()).count() }
+
+        assertTrue(count >= REQUIRED_PLACES)
+    }
+
+    @Test
     fun aFieldInAContainerIsFound() {
         val call = """
             SegmentedContainer(index = 0, count = 1) {
@@ -159,5 +180,10 @@ class TextFieldsTest {
         )
 
         val CONNECTED = Regex("""(?<![\w.])connectedFields\(""")
+
+        val REQUIRED = Regex("""\brequired = true\b""")
+
+        // Far fewer than the forms mark, so a lost parameter shows
+        const val REQUIRED_PLACES = 60
     }
 }

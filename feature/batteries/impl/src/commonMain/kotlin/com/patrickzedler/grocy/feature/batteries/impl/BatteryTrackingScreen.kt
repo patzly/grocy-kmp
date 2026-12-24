@@ -22,6 +22,7 @@ import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.DateTextItem
@@ -143,6 +144,7 @@ internal fun BatteryTrackingScreen(
             },
         ) {
             val current = options ?: return@SegmentedListScreen
+            requiredFieldsNote(formFocus)
             segmentedGroup(key = "form") {
                 val batteryFocus = remember { FocusRequester() }
                 val timeFocus = remember { FocusRequester() }
@@ -162,6 +164,7 @@ internal fun BatteryTrackingScreen(
                     fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.battery_field),
+                            required = true,
                             options = current.map { DropdownOption(it.id, it.name) },
                             selectedId = viewModel.batteryId,
                             onSelectedIdChange = viewModel::selectBattery,
@@ -200,6 +203,7 @@ internal fun BatteryTrackingScreen(
                             withTime = true,
                             state = viewModel.trackedTime,
                             label = stringResource(Res.string.chore_tracked_time),
+                            required = true,
                             error = fieldErrorText(
                                 viewModel.errors[BatteryTrackingField.TRACKED_TIME],
                                 Res.string.chore_date_required,

@@ -94,6 +94,7 @@ internal fun UserScreen(
                         state = form.username,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.user_username),
+                        required = true,
                         error = fieldErrorText(
                             errors[ObjectField.USERNAME],
                             Res.string.user_username_required,
@@ -139,6 +140,7 @@ internal fun UserScreen(
                         PasswordItem(
                             state = form.password,
                             label = stringResource(Res.string.user_password),
+                            required = true,
                             error = fieldErrorText(
                                 errors[ObjectField.PASSWORD],
                                 Res.string.user_password_required,
@@ -155,6 +157,7 @@ internal fun UserScreen(
                         PasswordItem(
                             state = form.passwordConfirm,
                             label = stringResource(Res.string.user_password_confirm),
+                            required = true,
                             error = fieldErrorText(
                                 errors[ObjectField.PASSWORD_CONFIRM],
                                 Res.string.user_passwords_mismatch,

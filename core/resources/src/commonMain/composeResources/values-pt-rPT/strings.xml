@@ -1955,4 +1955,6 @@
   <string name="notifications_shopping_added">Adicionado: %1$s</string>
   <string name="notifications_shopping_checked_off">Assinalado: %1$s</string>
   <string name="settings_server_grocy_newer">Mais recente do que as versões do Grocy que esta aplicação conhece. Se algo não funcionar, comunique-o.</string>
+  <string name="form_required_note">* Obrigatório</string>
+  <string name="form_field_required">%1$s, obrigatório</string>
 </resources>

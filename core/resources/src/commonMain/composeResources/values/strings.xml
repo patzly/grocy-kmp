@@ -1915,4 +1915,6 @@
   <string name="notifications_shopping_added">Added: %1$s</string>
   <string name="notifications_shopping_checked_off">Checked off: %1$s</string>
   <string name="settings_server_grocy_newer">Newer than the Grocy versions this app knows. If something does not work, please report it.</string>
+  <string name="form_required_note">* Required</string>
+  <string name="form_field_required">%1$s, required</string>
 </resources>

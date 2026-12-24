@@ -54,6 +54,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.ChangeError
@@ -271,6 +272,7 @@ internal fun BookingScreen(
             },
         ) {
             if (currentOptions == null) return@SegmentedListScreen
+            requiredFieldsNote(formFocus)
             bookingForm(viewModel = viewModel, options = currentOptions, onSkip = onSkip)
         }
 
@@ -395,6 +397,7 @@ private fun productItem(
     ExternalScanEffect(onScanned = viewModel::onScanned)
     DropdownItem(
         label = stringResource(Res.string.data_product),
+        required = true,
         options = viewModel.offeredProducts(options).map { DropdownOption(it.id, it.name) },
         selectedId = form.product?.id,
         onSelectedIdChange = viewModel::selectProduct,
@@ -518,6 +521,7 @@ private fun amountItem(
                     Res.string.data_amount
                 },
             ),
+            required = true,
             hint = hint,
             error = form.errors[BookingField.AMOUNT]?.let { bookingErrorText(it, decimals) },
             enabled = form.product != null,
@@ -534,6 +538,7 @@ private fun unitItem(viewModel: BookingViewModel, unitPass: KeyboardPass): Group
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),
+            required = true,
             options = form.units.map { DropdownOption(it.unit.id, it.unit.name) },
             selectedId = form.quId,
             onSelectedIdChange = viewModel::setUnit,
@@ -563,6 +568,7 @@ private fun sourceLocationItem(viewModel: BookingViewModel, options: BookingOpti
                     Res.string.data_location
                 },
             ),
+            required = true,
             options = amounts.map {
                 val name = if (it.locationId == default) {
                     "${it.locationName} ($defaultSuffix)"
@@ -588,6 +594,7 @@ private fun toLocationItem(viewModel: BookingViewModel, options: BookingOptions)
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.booking_to_location),
+            required = true,
             options = options.locations
                 .filter { it.active && it.id != form.locationId }
                 .map { DropdownOption(it.id, it.name) },
@@ -626,6 +633,7 @@ private fun specificEntryItem(viewModel: BookingViewModel, options: BookingOptio
             .filter { !trackLocations || it.locationId == form.locationId }
         DropdownItem(
             label = stringResource(Res.string.grocycode_stock_entry),
+            required = true,
             options = entries.map { DropdownOption(it.id, entryText(it, options)) },
             selectedId = entries.firstOrNull { it.stockId == form.stockId }?.id,
             onSelectedIdChange = { id ->
@@ -703,6 +711,7 @@ private fun purchasedDateItem(viewModel: BookingViewModel, options: BookingOptio
         DateTextItem(
             state = form.purchasedDate,
             label = stringResource(Res.string.data_purchased_date),
+            required = true,
             error = form.errors[BookingField.PURCHASED_DATE]?.let {
                 dateErrorText(it, Res.string.booking_purchased_date_required)
             },
@@ -720,6 +729,7 @@ private fun dueDateItem(viewModel: BookingViewModel, options: BookingOptions): G
             state = form.dueDate,
             isLastField = keyboardEndField(viewModel.kind, options.config) == BookingField.DUE_DATE,
             label = stringResource(Res.string.data_due_date),
+            required = true,
             hint = stringResource(Res.string.booking_date_before_today)
                 .takeIf { viewModel.isBeforeToday(date) },
             error = form.errors[BookingField.DUE_DATE]?.let {
@@ -837,6 +847,7 @@ private fun locationItem(viewModel: BookingViewModel, options: BookingOptions): 
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_location),
+            required = true,
             options = options.locations
                 .filter { it.active || it.id == form.locationId }
                 .map { DropdownOption(it.id, it.name) },

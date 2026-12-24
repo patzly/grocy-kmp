@@ -143,6 +143,7 @@ private fun RescheduleDialog(
                         withTime = !form.chore.trackDateOnly,
                         state = form.date,
                         label = stringResource(Res.string.chores_next_tracking),
+                        required = true,
                         error = fieldErrorText(form.dateError, Res.string.chore_date_required),
                         isLastField = !hasUsers,
                     )

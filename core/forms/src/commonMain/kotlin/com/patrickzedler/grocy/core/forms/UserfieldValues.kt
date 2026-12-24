@@ -19,7 +19,7 @@ enum class UserfieldError { REQUIRED, INVALID_NUMBER, INVALID_DATE, INVALID_DATE
 /** Checks a userfield value as Grocy stores it; null when it is fine. */
 fun validateUserfield(field: Userfield, value: String?): UserfieldError? {
     if (value.isNullOrBlank()) {
-        return if (field.inputRequired && field.type.isEditable) UserfieldError.REQUIRED else null
+        return if (field.isRequired) UserfieldError.REQUIRED else null
     }
     return when (field.type) {
         UserfieldType.NUMBER_INTEGRAL ->
@@ -32,6 +32,10 @@ fun validateUserfield(field: Userfield, value: String?): UserfieldError? {
         else -> null
     }
 }
+
+/** Whether the form needs a value, Grocy's "Mandatory" of a field the user can fill in. */
+val Userfield.isRequired: Boolean
+    get() = inputRequired && type.isEditable
 
 /** Files and images are no text, their inputs choose files ([UserfieldInput.fileChange]). */
 val UserfieldType.isEditable: Boolean

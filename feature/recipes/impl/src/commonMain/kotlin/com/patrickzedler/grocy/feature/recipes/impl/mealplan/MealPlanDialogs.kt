@@ -132,6 +132,7 @@ private fun MealPlanEntryDialog(
                 DateTextItem(
                     state = state.day,
                     label = stringResource(Res.string.meal_plan_day),
+                    required = true,
                     error = fieldErrorText(
                         errors[MealPlanEntryField.DAY],
                         Res.string.meal_plan_day_required,
@@ -161,6 +162,7 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
     fieldItem {
         DropdownItem(
             label = stringResource(Res.string.recipe_nesting_recipe),
+            required = true,
             searchable = true,
             autoFocus = state.isNew,
             options = state.choices.recipes.map { DropdownOption(it.id, it.name) },
@@ -178,6 +180,7 @@ private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = list
             state = state.servings,
             autoFocus = !state.isNew,
             label = stringResource(Res.string.meal_plan_servings),
+            required = true,
             error = fieldErrorText(state.errors[MealPlanEntryField.SERVINGS]),
             keyboardType = KeyboardType.Decimal,
             stepper = NumberStepper.Positive,
@@ -209,6 +212,7 @@ private fun productItems(
         ExternalScanEffect(onScanned = state::onScanned)
         DropdownItem(
             label = stringResource(Res.string.data_product),
+            required = true,
             focusRequester = productFocus,
             onFocusChange = scanner::onFieldFocusChange,
             options = state.choices.products.map { DropdownOption(it.id, it.name) },
@@ -261,6 +265,7 @@ private fun productItems(
             focusRequester = amountFocus,
             autoFocus = !state.isNew,
             label = stringResource(Res.string.data_amount),
+            required = true,
             error = fieldErrorText(state.errors[MealPlanEntryField.AMOUNT]),
             keyboardType = KeyboardType.Decimal,
             stepper = NumberStepper.Positive,
@@ -271,6 +276,7 @@ private fun productItems(
         val units = state.units
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),
+            required = true,
             keyboardPass = unitPass,
             options = units.map { DropdownOption(it.unit.id, it.unit.name) },
             selectedId = state.quId,
@@ -340,6 +346,7 @@ private fun CopyDayDialog(
                         autoFocus = true,
                         isLastField = true,
                         label = stringResource(Res.string.meal_plan_day),
+                        required = true,
                         error = fieldErrorText(state.error, Res.string.meal_plan_day_required),
                     )
                 },
@@ -375,6 +382,7 @@ internal fun MealPlanSectionDialog(
                         state = state.name,
                         autoFocus = state.isNew,
                         label = stringResource(Res.string.product_name),
+                        required = true,
                         error = fieldErrorText(state.nameError, Res.string.product_name_required),
                     )
                 },

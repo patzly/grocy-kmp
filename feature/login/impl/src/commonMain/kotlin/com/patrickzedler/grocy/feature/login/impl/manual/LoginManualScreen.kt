@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
@@ -44,6 +45,7 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.forms.GroupItem
@@ -127,6 +129,7 @@ internal fun LoginManualScreen(
             modifier = modifier,
             navigationIcon = { NavigateBackButton(onClick = onBackClick) },
         ) {
+            requiredFieldsNote(formFocus)
             segmentedGroup(key = "type") {
                 SegmentedContainer(index = 0, count = 1) {
                     SegmentedTexts(
@@ -251,6 +254,7 @@ private fun LazyListScope.grocyGroup(
                 SecretField(
                     state = viewModel.apiKey,
                     label = stringResource(Res.string.login_manual_api_key),
+                    required = true,
                     enabled = enabled,
                     // The headers below come next when there are any
                     imeAction = if (viewModel.headers.isEmpty()) ImeAction.Done else ImeAction.Next,
@@ -455,6 +459,7 @@ private fun LazyListScope.homeAssistantGroups(
                 SecretField(
                     state = viewModel.homeAssistantToken,
                     label = stringResource(Res.string.login_manual_ha_token),
+                    required = true,
                     enabled = enabled,
                 )
             },
@@ -477,7 +482,9 @@ private fun LazyListScope.homeAssistantGroups(
             fieldItem {
                 RoundedTextField(
                     state = viewModel.addonSlug,
-                    label = { Text(stringResource(Res.string.login_manual_addon_slug)) },
+                    label = {
+                        FieldLabel(stringResource(Res.string.login_manual_addon_slug), true)
+                    },
                     supportingText = {
                         Text(stringResource(Res.string.login_manual_addon_slug_hint))
                     },
@@ -494,6 +501,7 @@ private fun LazyListScope.homeAssistantGroups(
                 SecretField(
                     state = viewModel.apiKey,
                     label = stringResource(Res.string.login_manual_api_key),
+                    required = true,
                     enabled = enabled,
                     imeAction = ImeAction.Done,
                     onDone = viewModel::connect,
@@ -558,7 +566,8 @@ private fun AddressField(
     val supportingText = if (isInvalid) invalidText else hint
     RoundedTextField(
         state = state,
-        label = { Text(label) },
+        // Every address is needed to connect
+        label = { FieldLabel(label, required = true) },
         supportingText = supportingText?.let { { Text(it) } },
         isError = isInvalid,
         enabled = enabled,
@@ -585,10 +594,11 @@ private fun SecretField(
     isError: Boolean = false,
     supportingText: String? = null,
     isPassword: Boolean = true,
+    required: Boolean = false,
 ) {
     RoundedSecureTextField(
         state = state,
-        label = { Text(label) },
+        label = { FieldLabel(label, required) },
         supportingText = supportingText?.let { { Text(it) } },
         isError = isError,
         enabled = enabled,

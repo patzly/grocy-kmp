@@ -114,6 +114,7 @@ internal fun IngredientDialog(
                 fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.data_product),
+                        required = true,
                         focusRequester = productFocus,
                         onFocusChange = scanner::onFieldFocusChange,
                         options = state.products.map { DropdownOption(it.id, it.name) },
@@ -185,6 +186,7 @@ internal fun IngredientDialog(
                         focusRequester = amountFocus,
                         autoFocus = !state.isNew,
                         label = stringResource(Res.string.data_amount),
+                        required = true,
                         error = fieldErrorText(errors[IngredientField.AMOUNT]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper(min = 0.0),
@@ -194,6 +196,7 @@ internal fun IngredientDialog(
                 fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.data_quantity_unit),
+                        required = true,
                         keyboardPass = unitPass,
                         options = units.map { DropdownOption(it.unit.id, it.unit.name) },
                         selectedId = state.quId,
@@ -262,6 +265,7 @@ internal fun IngredientDialog(
                             state = state.priceFactor,
                             isLastField = true,
                             label = stringResource(Res.string.recipe_ingredient_price_factor),
+                            required = true,
                             help = stringResource(Res.string.recipe_ingredient_price_factor_hint),
                             error = fieldErrorText(errors[IngredientField.PRICE_FACTOR]),
                             keyboardType = KeyboardType.Decimal,
@@ -299,6 +303,7 @@ internal fun NestingDialog(
                 fieldItem {
                     DropdownItem(
                         label = stringResource(Res.string.recipe_nesting_recipe),
+                        required = true,
                         searchable = true,
                         autoFocus = state.isNew,
                         options = state.recipes.map { DropdownOption(it.id, it.name) },
@@ -317,6 +322,7 @@ internal fun NestingDialog(
                         autoFocus = !state.isNew,
                         isLastField = true,
                         label = stringResource(Res.string.meal_plan_servings),
+                        required = true,
                         error = fieldErrorText(errors[ObjectField.AMOUNT]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,

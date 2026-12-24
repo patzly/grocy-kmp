@@ -86,6 +86,7 @@ internal fun BarcodeDialog(
                         onFocusChange = scanner::onFieldFocusChange,
                         autoCorrect = false,
                         label = stringResource(Res.string.barcode_barcode),
+                        required = true,
                         error = fieldErrorText(
                             errors[BarcodeField.BARCODE],
                             Res.string.barcode_required,

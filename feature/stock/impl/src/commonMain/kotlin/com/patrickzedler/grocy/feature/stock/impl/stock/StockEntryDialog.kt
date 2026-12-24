@@ -70,6 +70,7 @@ internal fun StockEntryDialog(
                         state = state.amount,
                         autoFocus = true,
                         label = stringResource(Res.string.data_amount),
+                        required = true,
                         error = fieldErrorText(errors[StockEntryField.AMOUNT]),
                         suffix = state.stockUnitName,
                         keyboardType = KeyboardType.Decimal,
@@ -146,6 +147,7 @@ internal fun StockEntryDialog(
                         fieldItem {
                             DropdownItem(
                                 label = stringResource(Res.string.data_location),
+                                required = true,
                                 options = state.locations.map { DropdownOption(it.id, it.name) },
                                 selectedId = state.locationId,
                                 onSelectedIdChange = { state.locationId = it },
@@ -220,6 +222,7 @@ private fun DateItem(
     DateTextItem(
         state = text,
         label = label,
+        required = enabled,
         error = fieldErrorText(
             state.errors[field],
             if (isDue) {

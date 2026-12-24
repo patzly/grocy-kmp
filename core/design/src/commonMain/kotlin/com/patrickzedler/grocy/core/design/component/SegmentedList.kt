@@ -11,10 +11,13 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -155,24 +158,27 @@ fun SegmentedContainer(
 
 /**
  * Headline and supporting text of a [SegmentedContainer], styled like the texts of a list item,
- * e.g. above a button group or below a scanner.
+ * e.g. above a button group or below a scanner; a [required] headline, e.g. above chips, gets
+ * the asterisk of required fields ([FieldLabel]).
  */
 @Composable
 fun SegmentedTexts(
     modifier: Modifier = Modifier,
     headline: String? = null,
     supporting: String? = null,
+    required: Boolean = false,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         if (headline != null) {
-            Text(
-                text = headline,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            CompositionLocalProvider(
+                LocalContentColor provides MaterialTheme.colorScheme.onSurface,
+                LocalTextStyle provides MaterialTheme.typography.bodyLarge,
+            ) {
+                FieldLabel(text = headline, required = required)
+            }
         }
         if (supporting != null) {
             Text(

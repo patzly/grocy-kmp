@@ -51,6 +51,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
@@ -64,6 +65,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.design.component.requiredDescription
 import com.patrickzedler.grocy.core.design.component.stepsWithArrowKeys
 import com.patrickzedler.grocy.core.model.text.CALCULATION_DECIMALS
 import com.patrickzedler.grocy.core.model.text.Calculation
@@ -114,6 +116,7 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  *   keyboard's action replaces by its result before going on with the next press, and so does
  *   leaving the field; a wrong one shows an error. Saving reads a calculation as its result too
  *   (`parseNumberInput`). On for number fields with a [stepper].
+ * @param required marks a field the form needs with an asterisk ([FieldLabel]).
  * @param help explains the field like Grocy's question mark: the tooltip of a [HelpButton], the
  *   first of the field's actions. [hint] stays for what the user should see without asking, e.g.
  *   what an entered value means.
@@ -123,6 +126,7 @@ fun TextItem(
     state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
+    required: Boolean = false,
     hint: String? = null,
     help: String? = null,
     error: String? = null,
@@ -235,7 +239,7 @@ fun TextItem(
     val supporting = supportingTextOf(shownError, hint)
     FieldWithBelow(below = below, modifier = modifier) {
         val description = listOfNotNull(
-            label,
+            if (required) requiredDescription(label) else label,
             state.text.toString().ifEmpty { null },
             shownError,
         )
@@ -267,7 +271,7 @@ fun TextItem(
             readOnly = onFieldClick != null,
             inputTransformation = inputTransformation,
             outputTransformation = outputTransformation,
-            label = { Text(label) },
+            label = { FieldLabel(label, required) },
             trailingIcon = trailing,
             suffix = suffix?.let { { Text(it) } },
             supportingText = supporting?.let { text ->
@@ -450,10 +454,10 @@ private class TrailingButtonArea {
 /**
  * A choice of objects as a field on its own like [TextItem], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
- * option, so the form can refuse to save; [focusRequester] focuses the field for typing. [help]
- * is like [TextItem]'s. [keyboardPass] lets the keyboard's action of a field before it go past it
- * while a choice is made. The other focus parameters and [searchable] are
- * [SearchableDropdownField]'s.
+ * option, so the form can refuse to save; [focusRequester] focuses the field for typing.
+ * [required] and [help] are like [TextItem]'s. [keyboardPass] lets the keyboard's action of a
+ * field before it go past it while a choice is made. The other focus parameters and
+ * [searchable] are [SearchableDropdownField]'s.
  */
 @Composable
 fun DropdownItem(
@@ -463,6 +467,7 @@ fun DropdownItem(
     onSelectedIdChange: (Int?) -> Unit,
     onUnmatchedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    required: Boolean = false,
     hint: String? = null,
     help: String? = null,
     error: String? = null,
@@ -486,6 +491,7 @@ fun DropdownItem(
     FieldWithBelow(below = below, modifier = modifier) {
         SearchableDropdownField(
             label = label,
+            required = required,
             options = options,
             selectedId = selectedId,
             onSelectedIdChange = onSelectedIdChange,

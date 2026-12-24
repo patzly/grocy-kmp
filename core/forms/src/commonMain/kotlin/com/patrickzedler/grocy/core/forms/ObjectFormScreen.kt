@@ -39,6 +39,7 @@ import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.navigation.DetailRoute
@@ -272,6 +273,7 @@ fun <F : ObjectFormState<*>> ObjectFormScreen(
         ) {
             when (val load = viewModel.load) {
                 is ObjectFormLoad.Ready -> {
+                    requiredFieldsNote(formFocus)
                     content(load.form)
                     if (load.userfields.isNotEmpty()) {
                         segmentedGroup(key = "userfields", title = userfieldsTitle) {

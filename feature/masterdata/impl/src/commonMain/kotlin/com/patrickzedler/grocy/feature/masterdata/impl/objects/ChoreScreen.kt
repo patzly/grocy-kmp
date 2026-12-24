@@ -157,6 +157,7 @@ internal fun ChoreScreen(
                         state = form.name,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.product_name),
+                        required = true,
                         error = fieldErrorText(
                             errors[ObjectField.NAME],
                             Res.string.product_name_required,
@@ -204,6 +205,7 @@ internal fun ChoreScreen(
                         TextItem(
                             state = form.periodDays,
                             label = stringResource(Res.string.chore_day_of_month),
+                            required = true,
                             error = fieldErrorText(errors[ObjectField.PERIOD_DAYS]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 1.0, max = 31.0),
@@ -232,6 +234,7 @@ internal fun ChoreScreen(
                         TextItem(
                             state = form.periodInterval,
                             label = stringResource(Res.string.chore_period_interval),
+                            required = true,
                             error = fieldErrorText(errors[ObjectField.PERIOD_INTERVAL]),
                             keyboardType = KeyboardType.Number,
                             stepper = NumberStepper(min = 1.0),
@@ -245,6 +248,7 @@ internal fun ChoreScreen(
                         withTime = !form.trackDateOnly,
                         state = form.startDate,
                         label = stringResource(Res.string.chore_start_date),
+                        required = true,
                         help = stringResource(Res.string.chore_start_date_hint),
                         error = fieldErrorText(
                             errors[ObjectField.START_DATE],
@@ -300,6 +304,7 @@ internal fun ChoreScreen(
                         rowItem { index, count ->
                             ChipsItem(
                                 label = stringResource(Res.string.chore_assign_to),
+                                required = true,
                                 options = users.map { it.id },
                                 selected = form.assignedUserIds,
                                 optionLabel = { id ->
@@ -423,11 +428,12 @@ private fun <T> ChipsItem(
     count: Int,
     hint: String? = null,
     error: String? = null,
+    required: Boolean = false,
 ) {
     val haptic = LocalHapticFeedback.current
 
     SegmentedContainer(index = index, count = count) {
-        SegmentedTexts(headline = label, supporting = hint)
+        SegmentedTexts(headline = label, supporting = hint, required = required)
         if (options.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -144,6 +144,7 @@ internal fun SimpleObjectScreen(
                                     Res.string.product_name
                                 },
                             ),
+                            required = true,
                             error = fieldErrorText(
                                 errors[ObjectField.NAME],
                                 Res.string.product_name_required,
@@ -222,6 +223,7 @@ internal fun SimpleObjectScreen(
                             state = form.chargeIntervalDays,
                             isLastField = !viewModel.hasUserfields,
                             label = stringResource(Res.string.battery_charge_interval),
+                            required = true,
                             help = stringResource(Res.string.battery_charge_interval_hint),
                             error = fieldErrorText(errors[ObjectField.CHARGE_INTERVAL]),
                             keyboardType = KeyboardType.Number,

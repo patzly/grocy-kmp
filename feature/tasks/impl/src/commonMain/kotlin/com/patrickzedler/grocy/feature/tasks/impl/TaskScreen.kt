@@ -84,6 +84,7 @@ internal fun TaskScreen(
                         state = form.name,
                         autoFocus = viewModel.isNew,
                         label = stringResource(Res.string.product_name),
+                        required = true,
                         error = fieldErrorText(
                             errors[ObjectField.NAME],
                             Res.string.product_name_required,

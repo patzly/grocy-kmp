@@ -202,6 +202,7 @@ private fun MealPlanDialog(
                     DateTextItem(
                         state = state.day,
                         label = stringResource(Res.string.meal_plan_day),
+                        required = true,
                         error = fieldErrorText(
                             errors[MealPlanField.DAY],
                             Res.string.meal_plan_day_required,
@@ -212,6 +213,7 @@ private fun MealPlanDialog(
                     TextItem(
                         state = state.servings,
                         label = stringResource(Res.string.meal_plan_servings),
+                        required = true,
                         error = fieldErrorText(errors[MealPlanField.SERVINGS]),
                         keyboardType = KeyboardType.Decimal,
                         stepper = NumberStepper.Positive,
