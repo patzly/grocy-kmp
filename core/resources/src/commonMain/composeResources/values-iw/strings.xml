@@ -1955,4 +1955,6 @@
   <string name="notifications_shopping_added">נוספו: %1$s</string>
   <string name="notifications_shopping_checked_off">סומנו: %1$s</string>
   <string name="settings_server_grocy_newer">חדשה יותר מגרסאות Grocy שהאפליקציה מכירה. אם משהו לא עובד, נא לדווח על כך.</string>
-  </resources>
+  <string name="form_required_note">* חובה</string>
+  <string name="form_field_required">%1$s, חובה</string>
+</resources>
