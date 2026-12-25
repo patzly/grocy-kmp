@@ -652,7 +652,6 @@
   <string name="scanner_scan_due_dates">Lejárati idők beolvasása</string>
   <string name="scanner_scan_due_dates_description">ML Kittel olvassa be a csomagolásra nyomtatott lejárati időt</string>
   <string name="scanner_camera">Kamera</string>
-  <string name="scanner_camera_used">Használt kamera</string>
   <string name="scanner_front_camera">Előlapi kamera</string>
   <string name="scanner_front_camera_description">A kijelző oldali kamerával szkennel, pl. egy falra szerelt táblagépen</string>
   <string name="scanner_back_camera">Hátsó kamera</string>
@@ -1704,7 +1703,6 @@
   <string name="behavior_barcode_amount_hint">Ha a termék vásárlás közben jön létre, a megadott mennyiség a vonalkód létrehozásához is felhasználásra kerül</string>
   <string name="behavior_brand_in_name">Márka a termék nevében</string>
   <string name="behavior_brand_in_name_hint">Az adatbázisból kitöltött termék neve elé teszi a márkát, pl. „Barilla Spaghetti”</string>
-  <string name="behavior_shortcuts">Alkalmazás-parancsikonok</string>
   <string name="behavior_shortcuts_hint">Tartsd nyomva az alkalmazás ikonját, hogy közvetlenül megnyiss egyet ezek közül az oldalak közül. A legtöbb indító csak az első négy vagy öt bekapcsoltat mutatja, ebben a sorrendben.</string>
   <string name="behavior_shortcuts_selected">%1$d / %2$d kiválasztva</string>
   <string name="product_facts_look_up">Vonalkód keresése</string>
