@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.selectAll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
@@ -75,25 +74,9 @@ object RoundedTextFieldDefaults {
         )
     }
 
-    /**
-     * Material's tonal colors, its surfaceContainer on the item's surface; in an error label and
-     * icons in onErrorContainer, error itself is too weak on the error container in higher
-     * contrasts.
-     */
+    /** Material's tonal colors, unchanged: its surfaceContainer on the item's surface. */
     @Composable
-    fun colors(): TextFieldColors {
-        val scheme = MaterialTheme.colorScheme
-        return TextFieldDefaults.tonalColors().copy(
-            errorTextColor = scheme.onErrorContainer,
-            errorLabelColor = scheme.onErrorContainer,
-            errorLeadingIconColor = scheme.onErrorContainer,
-            errorTrailingIconColor = scheme.onErrorContainer,
-            errorCursorColor = scheme.onErrorContainer,
-            errorPrefixColor = scheme.onErrorContainer,
-            errorSuffixColor = scheme.onErrorContainer,
-            errorPlaceholderColor = scheme.onErrorContainer,
-        )
-    }
+    fun colors(): TextFieldColors = TextFieldDefaults.tonalColors()
 
 }
 

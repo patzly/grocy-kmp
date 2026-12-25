@@ -38,7 +38,8 @@ class TextFieldsTest {
         val field = sources.single { it.name == ROUNDED_TEXT_FIELD }.readText()
 
         assertTrue("Outlined" !in field)
-        assertTrue("TextFieldDefaults.tonalColors()" in field)
+        // Material's standard of the expressive filled field, nothing changed
+        assertTrue("= TextFieldDefaults.tonalColors()\n" in field)
     }
 
     @Test

@@ -43,7 +43,7 @@ class RoundedTextFieldTest {
     }
 
     @Test
-    fun theFocusAndTheErrorStandOutInEveryAppearance() {
+    fun theFocusStandsOutInEveryAppearance() {
         for (hue in listOf(0f, 60f, 154f, 220f, 300f)) {
             for (style in AppPaletteStyle.entries) {
                 for (contrast in AppContrast.entries) {
@@ -54,14 +54,9 @@ class RoundedTextFieldTest {
                         )
                         val case = "hue $hue $style $contrast dark $isDark"
 
-                        // WCAG 1.4.11: the focused label and cursor on the field, the error's
-                        // label and icons on the error container
+                        // WCAG 1.4.11: the focused label and cursor on the field
                         assertTrue(
                             contrast(scheme.primary, scheme.surfaceContainer) >= 3f,
-                            case,
-                        )
-                        assertTrue(
-                            contrast(scheme.onErrorContainer, scheme.errorContainer) >= 3f,
                             case,
                         )
                     }
