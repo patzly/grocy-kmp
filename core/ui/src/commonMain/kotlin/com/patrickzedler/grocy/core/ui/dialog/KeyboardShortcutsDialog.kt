@@ -7,19 +7,24 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -27,19 +32,25 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.GroupTitle
+import com.patrickzedler.grocy.core.design.component.KeyCapPart
 import com.patrickzedler.grocy.core.design.component.KeyChord
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.ShortcutEntry
 import com.patrickzedler.grocy.core.design.component.ShortcutGroup
+import com.patrickzedler.grocy.core.design.component.chordParts
 import com.patrickzedler.grocy.core.design.component.chordText
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.dialogListScrollbar
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
+import com.patrickzedler.grocy.core.resources.ic_rounded_keyboard_command_key
+import com.patrickzedler.grocy.core.resources.ic_rounded_shift
 import com.patrickzedler.grocy.core.resources.shortcuts_title
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -112,6 +123,7 @@ private fun KeyboardShortcutsContent(
 @Composable
 private fun ShortcutItem(entry: ShortcutEntry, index: Int, count: Int, isApple: Boolean) {
     val keys = entry.chords.map { chordText(it, isApple) }
+    val caps = entry.chords.map { chordParts(it, isApple) }
     SegmentedContainer(
         index = index,
         count = count,
@@ -131,26 +143,51 @@ private fun ShortcutItem(entry: ShortcutEntry, index: Int, count: Int, isApple: 
                 modifier = Modifier.weight(1f),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                keys.forEach { KeyCap(it) }
+                caps.forEach { KeyCap(it) }
             }
         }
     }
 }
 
-/** Keys like on a key cap, set apart from the text by their own container. */
+/**
+ * Keys like on a key cap, set apart from the text by their own container; macOS's modifiers as
+ * icons of the text's line height.
+ */
 @Composable
-private fun KeyCap(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSecondaryContainer,
-        modifier = Modifier
-            .background(
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = MaterialTheme.shapes.small,
-            )
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-    )
+private fun KeyCap(parts: List<KeyCapPart>) {
+    val style = MaterialTheme.typography.labelLarge
+    val iconSize = with(LocalDensity.current) { style.lineHeight.toDp() }
+    CompositionLocalProvider(
+        LocalContentColor provides MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Row(
+            modifier = Modifier
+                .background(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = MaterialTheme.shapes.small,
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            parts.forEachIndexed { index, part ->
+                if (index > 0) Text(text = " + ", style = style)
+                when (part) {
+                    is KeyCapPart.Name -> Text(text = part.text, style = style)
+                    is KeyCapPart.Symbol -> Icon(
+                        painter = painterResource(part.icon()),
+                        // The item reads its keys as one line
+                        contentDescription = null,
+                        modifier = Modifier.size(iconSize),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun KeyCapPart.Symbol.icon(): DrawableResource = when (this) {
+    KeyCapPart.Symbol.Command -> Res.drawable.ic_rounded_keyboard_command_key
+    KeyCapPart.Symbol.Shift -> Res.drawable.ic_rounded_shift
 }
 
 @Preview

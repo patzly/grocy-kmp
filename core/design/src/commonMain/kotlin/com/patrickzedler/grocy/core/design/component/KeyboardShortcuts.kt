@@ -233,12 +233,33 @@ fun shortcutGroups(
     ),
 )
 
-/** How the keyboard labels [chord], e.g. "Ctrl + F"; [isApple] names Ctrl "⌘" like macOS. */
-fun chordText(chord: KeyChord, isApple: Boolean = false): String = buildList {
-    if (chord.ctrl) add(if (isApple) "⌘" else "Ctrl")
-    if (chord.shift) add(if (isApple) "⇧" else "Shift")
-    add(keyName(chord.key))
-}.joinToString(" + ")
+/** A part of how a key cap shows a chord: a key's [Name] or the [Symbol] of a modifier. */
+sealed interface KeyCapPart {
+
+    data class Name(val text: String) : KeyCapPart
+
+    /**
+     * macOS's modifier symbols, as icons: the browser's font has no ⌘ and ⇧. [spoken] is what
+     * screen readers say for it.
+     */
+    enum class Symbol(val spoken: String) : KeyCapPart { Command("Command"), Shift("Shift") }
+}
+
+/** The parts of [chord] on a key cap, e.g. Ctrl and F; [isApple] shows macOS's symbols. */
+fun chordParts(chord: KeyChord, isApple: Boolean = false): List<KeyCapPart> = buildList {
+    if (chord.ctrl) add(if (isApple) KeyCapPart.Symbol.Command else KeyCapPart.Name("Ctrl"))
+    if (chord.shift) add(if (isApple) KeyCapPart.Symbol.Shift else KeyCapPart.Name("Shift"))
+    add(KeyCapPart.Name(keyName(chord.key)))
+}
+
+/** How [chord] reads, e.g. "Ctrl + F"; [isApple] says Command for Ctrl like macOS. */
+fun chordText(chord: KeyChord, isApple: Boolean = false): String =
+    chordParts(chord, isApple).joinToString(" + ") { part ->
+        when (part) {
+            is KeyCapPart.Name -> part.text
+            is KeyCapPart.Symbol -> part.spoken
+        }
+    }
 
 /** The name on the key cap of the keys shortcuts use. */
 internal fun keyName(key: Key): String = when (key) {

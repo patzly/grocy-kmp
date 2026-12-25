@@ -195,8 +195,21 @@ class KeyboardShortcutsTest {
     fun chordsReadLikeTheirKeys() {
         assertEquals("Ctrl + F", chordText(KeyChord(Key.F, ctrl = true)))
         assertEquals("Shift + F6", chordText(KeyChord(Key.F6, shift = true)))
-        assertEquals("⌘ + /", chordText(KeyChord(Key.Slash, ctrl = true), isApple = true))
+        assertEquals("Command + /", chordText(KeyChord(Key.Slash, ctrl = true), isApple = true))
         assertEquals("Esc", chordText(KeyChord(Key.Escape)))
+    }
+
+    @Test
+    fun applesModifiersAreSymbolsTheFontNeedNotHave() {
+        // Google Sans Flex has no ⌘ and ⇧, the browser no font to fall back to
+        assertEquals(
+            listOf(KeyCapPart.Symbol.Command, KeyCapPart.Symbol.Shift, KeyCapPart.Name("F6")),
+            chordParts(KeyChord(Key.F6, ctrl = true, shift = true), isApple = true),
+        )
+        assertEquals(
+            listOf(KeyCapPart.Name("Ctrl"), KeyCapPart.Name("Shift"), KeyCapPart.Name("F6")),
+            chordParts(KeyChord(Key.F6, ctrl = true, shift = true)),
+        )
     }
 
     @Test
