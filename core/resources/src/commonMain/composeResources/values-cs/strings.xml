@@ -692,6 +692,7 @@
   <string name="scanner_scan_due_dates">Skenovat data min. trvanlivosti</string>
   <string name="scanner_scan_due_dates_description">Čte datum vytištěné na obalech pomocí ML Kit</string>
   <string name="scanner_camera">Fotoaparát</string>
+  <string name="scanner_camera_used">Použitý fotoaparát</string>
   <string name="scanner_front_camera">Přední fotoaparát</string>
   <string name="scanner_front_camera_description">Skenuje fotoaparátem na straně displeje, např. tabletu na zdi</string>
   <string name="scanner_back_camera">Zadní kamera</string>
@@ -1825,6 +1826,7 @@
   <string name="behavior_barcode_amount_hint">Při vytváření produktu během nákupu se zadané množství použije pro vytvoření čárového kódu</string>
   <string name="behavior_brand_in_name">Značka v názvu produktu</string>
   <string name="behavior_brand_in_name_hint">Doplní značku před název produktu vyplněného z databáze, např. „Barilla Spaghetti“</string>
+  <string name="behavior_shortcuts">Zkratky aplikace</string>
   <string name="behavior_shortcuts_hint">Podržením ikony aplikace otevřete přímo jednu z těchto stránek. Většina spouštěčů zobrazuje jen první čtyři nebo pět zapnutých, v tomto pořadí.</string>
   <string name="behavior_shortcuts_selected">Vybráno %1$d z %2$d</string>
   <string name="product_facts_look_up">Vyhledat čárový kód</string>
