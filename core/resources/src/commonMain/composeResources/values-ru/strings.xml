@@ -692,6 +692,7 @@
   <string name="scanner_scan_due_dates">Сканировать сроки годности</string>
   <string name="scanner_scan_due_dates_description">Считывает с помощью ML Kit дату, напечатанную на упаковке</string>
   <string name="scanner_camera">Камера</string>
+  <string name="scanner_camera_used">Используемая камера</string>
   <string name="scanner_front_camera">Фронтальная камера</string>
   <string name="scanner_front_camera_description">Сканирует камерой со стороны экрана, например планшета на стене</string>
   <string name="scanner_back_camera">Основная камера</string>
@@ -1825,6 +1826,7 @@
   <string name="behavior_barcode_amount_hint">При создании продукта во время покупки введённое количество используется для создания штрихкода</string>
   <string name="behavior_brand_in_name">Бренд в названии продукта</string>
   <string name="behavior_brand_in_name_hint">Ставит бренд перед названием продукта, заполненного из базы данных, например «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Ярлыки приложения</string>
   <string name="behavior_shortcuts_hint">Удерживайте значок приложения, чтобы сразу открыть одну из этих страниц. Большинство лаунчеров показывает только первые четыре или пять из включённых, в этом порядке.</string>
   <string name="behavior_shortcuts_selected">Выбрано %1$d из %2$d</string>
   <string name="product_facts_look_up">Найти штрихкод</string>
