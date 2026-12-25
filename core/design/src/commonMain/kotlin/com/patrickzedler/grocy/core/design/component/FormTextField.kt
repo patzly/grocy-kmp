@@ -11,11 +11,11 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.selectAll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,7 +35,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_error
@@ -51,9 +50,10 @@ object FormTextFieldDefaults {
 }
 
 /**
- * Material's outlined text field, unchanged: its shape, colors and label on the outline, and the
- * error icon before the [trailingIcon] in an error. Without a hint or error it keeps the room of
- * one ([reservesSupportingLine]), Material's least spacing to the next field. A number's text is
+ * Material's outlined text field in its Expressive style, as Material ships it: its rounded
+ * shape, its tonal colors and the label inside the field they go with, and the error icon before
+ * the [trailingIcon] in an error. Without a hint or error it keeps the room of one
+ * ([reservesSupportingLine]), Material's least spacing to the next field. A number's text is
  * selected when it takes the focus, so typing replaces it like in Grocy's forms; in a form
  * ([LocalFormFocus]) it takes part in Enter and in finding the first invalid field.
  *
@@ -88,7 +88,7 @@ fun FormTextField(
     overlay: (@Composable BoxScope.(shape: Shape) -> Unit)? = null,
 ) {
     val form = LocalFormFocus.current
-    val shape = OutlinedTextFieldDefaults.shape
+    val shape = OutlinedTextFieldDefaults.roundedShape
     val focusRequester = remember { FocusRequester() }
     AutoFocusEffect(autoFocus, focusRequester)
     InvalidFieldFocusEffect(form, isError, focusRequester)
@@ -105,7 +105,6 @@ fun FormTextField(
         supportingText = supportingText ?: ReservedSupportingLine.takeIf { reservesSupportingLine },
         onHeightChange = if (overlay != null) ({ supportingHeight = it }) else null,
     )
-    val labelTop = if (label != null) labelCutoutHeight() else 0.dp
     Box {
         OutlinedTextField(
             state = state,
@@ -114,6 +113,7 @@ fun FormTextField(
                 .onFocusChanged { isFocused = it.isFocused }
                 .submitOnEnter(form, lineLimits != TextFieldLineLimits.SingleLine, onEnterKey),
             enabled = enabled,
+            labelPosition = TextFieldLabelPosition.Inside(),
             label = label,
             placeholder = placeholder,
             leadingIcon = leadingIcon,
@@ -127,16 +127,15 @@ fun FormTextField(
             keyboardOptions = keyboardOptions,
             onKeyboardAction = onKeyboardAction,
             lineLimits = lineLimits,
+            shape = shape,
+            colors = OutlinedTextFieldDefaults.tonalColors(),
         )
         if (overlay != null) {
             val bottom = with(LocalDensity.current) { supportingHeight.toDp() }
             Box(
                 Modifier
                     .matchParentSize()
-                    .padding(
-                        top = labelTop,
-                        bottom = if (supporting == null) 0.dp else bottom + SupportingTop,
-                    ),
+                    .padding(bottom = if (supporting == null) 0.dp else bottom + SupportingTop),
             ) {
                 overlay(shape)
             }
@@ -171,12 +170,15 @@ fun FormSecureTextField(
             .focusRequester(focusRequester)
             .submitOnEnter(form, isMultiLine = false, onEnter = null),
         enabled = enabled,
+        labelPosition = TextFieldLabelPosition.Inside(),
         label = label,
         trailingIcon = withErrorIcon(isError, null),
         supportingText = supportingText ?: ReservedSupportingLine,
         isError = isError,
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
+        shape = OutlinedTextFieldDefaults.roundedShape,
+        colors = OutlinedTextFieldDefaults.tonalColors(),
     )
 }
 
@@ -187,11 +189,6 @@ fun FormSecureTextField(
 private val ReservedSupportingLine: @Composable () -> Unit = {
     Text(text = "", modifier = Modifier.clearAndSetSemantics {})
 }
-
-/** The room Material keeps above an outlined field for its label on the outline. */
-@Composable
-private fun labelCutoutHeight(): Dp =
-    with(LocalDensity.current) { MaterialTheme.typography.bodySmall.lineHeight.toDp() / 2 }
 
 /** The supporting text, with its height to [onHeightChange]. */
 private fun supportingLine(

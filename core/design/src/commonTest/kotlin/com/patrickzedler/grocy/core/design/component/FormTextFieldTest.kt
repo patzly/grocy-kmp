@@ -23,7 +23,7 @@ class FormTextFieldTest {
     }
 
     @Test
-    fun theFocusStandsOutInEveryAppearance() {
+    fun theFieldsReadWellInEveryAppearance() {
         for (hue in listOf(0f, 60f, 154f, 220f, 300f)) {
             for (style in AppPaletteStyle.entries) {
                 for (contrast in AppContrast.entries) {
@@ -34,14 +34,17 @@ class FormTextFieldTest {
                         )
                         val case = "hue $hue $style $contrast dark $isDark"
 
-                        // WCAG 1.4.11: the focused outline, label and cursor, and the outline
-                        // without the focus, on the screen's and the dialog's background
+                        // Material's tonal colors on the screen's and the dialog's background:
+                        // text and label (WCAG 1.4.3), the cursor and an error's outline and
+                        // icon (1.4.11)
                         for (background in listOf(
                             scheme.surfaceContainer,
                             scheme.surfaceContainerHigh,
                         )) {
+                            assertTrue(contrast(scheme.onSurface, background) >= 4.5f, case)
+                            assertTrue(contrast(scheme.onSurfaceVariant, background) >= 4.5f, case)
                             assertTrue(contrast(scheme.primary, background) >= 3f, case)
-                            assertTrue(contrast(scheme.outline, background) >= 3f, case)
+                            assertTrue(contrast(scheme.error, background) >= 3f, case)
                         }
                     }
                 }

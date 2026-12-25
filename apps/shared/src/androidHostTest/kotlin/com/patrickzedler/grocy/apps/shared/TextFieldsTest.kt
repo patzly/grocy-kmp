@@ -6,8 +6,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Text fields are Material's outlined fields of `core:design`, unchanged, standing on their own
- * with Material's spacing (`docs/design.md`).
+ * Text fields are Material's outlined fields of `core:design` in its Expressive style, standing on
+ * their own with Material's spacing (`docs/design.md`).
  */
 class TextFieldsTest {
 
@@ -33,15 +33,28 @@ class TextFieldsTest {
     }
 
     @Test
-    fun theFormFieldsAreMaterialsOutlinedFieldsUnchanged() {
+    fun theFormFieldsAreMaterialsOutlinedFieldsInItsExpressiveStyle() {
         val field = sources.single { it.name == FORM_TEXT_FIELD }.readText()
 
         assertTrue("OutlinedTextField(" in field)
         assertTrue("OutlinedSecureTextField(" in field)
-        // Material's shape, colors and label position, nothing changed
-        val arguments = Regex("""^\s+(colors|shape|labelPosition) =""", RegexOption.MULTILINE)
-        assertEquals(emptyList(), arguments.findAll(field).map { it.value.trim() }.toList())
-        assertTrue("tonalColors" !in field)
+        // Material's Expressive shape, colors and label position in both, nothing of our own
+        val argument = Regex("""^\s+(colors|shape|labelPosition) = (.+)$""", RegexOption.MULTILINE)
+        val arguments = argument.findAll(field)
+            .map { it.groupValues[1] to it.groupValues[2].trimEnd(',') }
+            .toSet()
+        assertEquals(
+            setOf(
+                "colors" to "OutlinedTextFieldDefaults.tonalColors()",
+                "shape" to "shape",
+                "shape" to "OutlinedTextFieldDefaults.roundedShape",
+                "labelPosition" to "TextFieldLabelPosition.Inside()",
+            ),
+            arguments,
+        )
+        assertTrue("val shape = OutlinedTextFieldDefaults.roundedShape" in field)
+        assertEquals(2, Regex("""TextFieldLabelPosition\.Inside\(\)""").findAll(field).count())
+        assertEquals(2, Regex("""tonalColors\(\)""").findAll(field).count())
     }
 
     @Test

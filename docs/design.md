@@ -32,12 +32,15 @@ those instead of raw Material components.
 
 ## Text fields
 
-Material 3's outlined text fields (`FormTextField` of `core:design`), one variant for every
-form. `TextFieldsTest` checks the rules that the sources show.
+Material 3's outlined text fields in their Expressive style (`FormTextField` of `core:design`),
+one variant for every form. `TextFieldsTest` checks the rules that the sources show.
 
-- Material's `OutlinedTextField` and `OutlinedSecureTextField`, not changed in any state: its
-  shape, colors and label on the outline; in an error Material's error colors and its error icon
-  as the field's first action.
+- Material's `OutlinedTextField` and `OutlinedSecureTextField` with Material's Expressive
+  settings and nothing of our own: `OutlinedTextFieldDefaults.roundedShape`, `tonalColors()` and
+  the label inside the field (`TextFieldLabelPosition.Inside`), which the tonal colors go with.
+  The outline stays `outlineVariant` with the focus too, which Material marks with the thicker
+  outline and the cursor; in an error Material's error colors and its error icon as the field's
+  first action.
 - Fields stand on their own on the background, never in a segmented item. Forms build their
   groups with `GroupItems` of `core:forms`: `fieldItem` (a field), `fieldRow` (two side by side)
   and `rowItem` (a segmented item, e.g. a switch). Items that follow each other form one
