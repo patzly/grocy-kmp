@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Fälligkeitsdaten scannen</string>
   <string name="scanner_scan_due_dates_description">Liest das auf Verpackungen gedruckte Fälligkeitsdatum mit ML Kit</string>
   <string name="scanner_camera">Kamera</string>
+  <string name="scanner_camera_used">Verwendete Kamera</string>
   <string name="scanner_front_camera">Frontkamera</string>
   <string name="scanner_front_camera_description">Scannt mit der Kamera auf der Seite des Bildschirms, z. B. eines Tablets an der Wand</string>
   <string name="scanner_back_camera">Rückkamera</string>
@@ -1703,6 +1704,7 @@
   <string name="behavior_barcode_amount_hint">Wird ein Produkt beim Einkauf angelegt, wird die eingegebene Menge für die Barcode-Erstellung verwendet</string>
   <string name="behavior_brand_in_name">Marke im Produktnamen</string>
   <string name="behavior_brand_in_name_hint">Setzt die Marke vor den Namen eines Produkts, das aus einer Datenbank ausgefüllt wird, z. B. „Barilla Spaghetti“</string>
+  <string name="behavior_shortcuts">App-Verknüpfungen</string>
   <string name="behavior_shortcuts_hint">Halte das App-Symbol gedrückt, um eine dieser Seiten direkt zu öffnen. Die meisten Launcher zeigen nur die ersten vier oder fünf der eingeschalteten, in dieser Reihenfolge.</string>
   <string name="behavior_shortcuts_selected">%1$d von %2$d ausgewählt</string>
   <string name="product_facts_look_up">Barcode nachschlagen</string>
