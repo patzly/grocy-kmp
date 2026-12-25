@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.feature.settings.impl.notifications
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -19,6 +21,7 @@ import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapp
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
+import com.patrickzedler.grocy.core.design.component.SegmentedHint
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -46,8 +49,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The daily notification of one feature: whether it comes, then while it does its time, what it
- * tells, whether only what is assigned to the user ([canOnlyMine]) and showing it now. Every
+ * The daily notification of one feature in groups: whether it comes, then while it does its time;
+ * what it tells and whether only what is assigned to the user ([canOnlyMine]); showing it now. Every
  * change counts at once, the dialog only closes.
  */
 @Composable
@@ -99,41 +102,48 @@ private fun NotificationKindContent(
         title = { Text(stringResource(kind.title)) },
         confirmButton = { CloseButton(onCloseClick) },
     ) {
-        SegmentedGroup {
-            val count = kindItemCount(settings.enabled, topics.size, canOnlyMine)
-            var index = 0
-            SegmentedSwitchItem(
-                headline = stringResource(Res.string.notifications_daily),
-                checked = settings.enabled,
-                onCheckedChange = onEnabledChange,
-                index = index++,
-                count = count,
-            )
+        val groups = kindGroupSizes(settings.enabled, topics.size, canOnlyMine)
+        Column(verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing)) {
+            // Whether and when it comes
+            SegmentedGroup {
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.notifications_daily),
+                    checked = settings.enabled,
+                    onCheckedChange = onEnabledChange,
+                    index = 0,
+                    count = groups[0],
+                )
+                if (settings.enabled) TimeItem(settings.minuteOfDay, 1, groups[0], onTimeClick)
+            }
             if (settings.enabled) {
-                TimeItem(settings.minuteOfDay, index++, count, onTimeClick)
-                topics.forEach { topic ->
-                    SegmentedSwitchItem(
-                        headline = stringResource(topic.label),
-                        checked = topic in settings.topics,
-                        onCheckedChange = { onTopicChange(topic, it) },
-                        index = index++,
-                        count = count,
-                    )
-                }
-                if (canOnlyMine) {
-                    SegmentedSwitchItem(
-                        headline = stringResource(Res.string.notifications_only_mine),
-                        checked = settings.onlyMine,
-                        onCheckedChange = onOnlyMineChange,
-                        index = index++,
-                        count = count,
-                    )
+                // What it tells
+                if (groups[1] > 0) {
+                    SegmentedGroup {
+                        topics.forEachIndexed { index, topic ->
+                            SegmentedSwitchItem(
+                                headline = stringResource(topic.label),
+                                checked = topic in settings.topics,
+                                onCheckedChange = { onTopicChange(topic, it) },
+                                index = index,
+                                count = groups[1],
+                            )
+                        }
+                        if (canOnlyMine) {
+                            SegmentedSwitchItem(
+                                headline = stringResource(Res.string.notifications_only_mine),
+                                checked = settings.onlyMine,
+                                onCheckedChange = onOnlyMineChange,
+                                index = topics.size,
+                                count = groups[1],
+                            )
+                        }
+                    }
                 }
                 NoticeItem(
                     title = Res.string.notifications_show_now,
                     text = Res.string.notifications_show_now_hint,
-                    index = index,
-                    count = count,
+                    index = 0,
+                    count = 1,
                     icon = false,
                     isLoading = isShowingNow,
                     onClick = onShowNow,
@@ -163,24 +173,26 @@ private fun ShoppingListNotificationContent(
 ) {
     ScrollableAlertDialogContent(
         title = { Text(stringResource(Res.string.shopping_list_list)) },
-        subtitle = { Text(stringResource(Res.string.notifications_shopping_hint)) },
         confirmButton = { CloseButton(onCloseClick) },
     ) {
-        SegmentedGroup {
-            SegmentedSwitchItem(
-                headline = stringResource(Res.string.notifications_shopping_when_added),
-                checked = ShoppingListNotificationType.ADDED in settings,
-                onCheckedChange = { onChange(ShoppingListNotificationType.ADDED, it) },
-                index = 0,
-                count = 2,
-            )
-            SegmentedSwitchItem(
-                headline = stringResource(Res.string.notifications_shopping_when_checked_off),
-                checked = ShoppingListNotificationType.CHECKED_OFF in settings,
-                onCheckedChange = { onChange(ShoppingListNotificationType.CHECKED_OFF, it) },
-                index = 1,
-                count = 2,
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing)) {
+            SegmentedHint(stringResource(Res.string.notifications_shopping_hint))
+            SegmentedGroup {
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.notifications_shopping_when_added),
+                    checked = ShoppingListNotificationType.ADDED in settings,
+                    onCheckedChange = { onChange(ShoppingListNotificationType.ADDED, it) },
+                    index = 0,
+                    count = 2,
+                )
+                SegmentedSwitchItem(
+                    headline = stringResource(Res.string.notifications_shopping_when_checked_off),
+                    checked = ShoppingListNotificationType.CHECKED_OFF in settings,
+                    onCheckedChange = { onChange(ShoppingListNotificationType.CHECKED_OFF, it) },
+                    index = 1,
+                    count = 2,
+                )
+            }
         }
     }
 }
@@ -233,12 +245,12 @@ private fun TimeItem(minuteOfDay: Int, index: Int, count: Int, onClick: () -> Un
 internal fun minuteOfDayText(minuteOfDay: Int): String =
     clockTimeText(minuteOfDay / MINUTES_PER_HOUR, minuteOfDay % MINUTES_PER_HOUR)
 
-/** The switch alone while off; then the time, the [topics], assigned and showing now too. */
-internal fun kindItemCount(enabled: Boolean, topics: Int, canOnlyMine: Boolean): Int =
-    if (enabled) topics + if (canOnlyMine) FIXED_ITEMS + 1 else FIXED_ITEMS else 1
-
-// The switch, the time and showing now
-private const val FIXED_ITEMS = 3
+/**
+ * The items of the dialog's groups: the switch alone while off; then with its time, the
+ * [topics] with "only mine" ([canOnlyMine]), and showing now on its own.
+ */
+internal fun kindGroupSizes(enabled: Boolean, topics: Int, canOnlyMine: Boolean): List<Int> =
+    if (enabled) listOf(2, topics + if (canOnlyMine) 1 else 0, 1) else listOf(1)
 private const val MINUTES_PER_HOUR = 60
 
 @Preview

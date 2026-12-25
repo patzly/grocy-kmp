@@ -158,6 +158,17 @@ fun SegmentedContainer(
 }
 
 /**
+ * A dialog's explanation as an item of its own above its content: as the subtitle, a long text
+ * would leave the content little room to scroll.
+ */
+@Composable
+fun SegmentedHint(text: String, modifier: Modifier = Modifier) {
+    SegmentedContainer(index = 0, count = 1, modifier = modifier) {
+        SegmentedTexts(supporting = text)
+    }
+}
+
+/**
  * Headline and supporting text of a [SegmentedContainer], styled like the texts of a list item,
  * e.g. above a button group or below a scanner; a [required] headline, e.g. above chips, gets
  * the asterisk of required fields ([FieldLabel]).

@@ -672,6 +672,7 @@
   <string name="scanner_scan_due_dates">סריקת תאריכי סיום תוקף</string>
   <string name="scanner_scan_due_dates_description">קורא בעזרת ML Kit את התאריך המודפס על האריזות</string>
   <string name="scanner_camera">מצלמה</string>
+  <string name="scanner_camera_used">המצלמה שבשימוש</string>
   <string name="scanner_front_camera">מצלמה קדמית</string>
   <string name="scanner_front_camera_description">סורק עם המצלמה שבצד המסך, למשל של טאבלט על הקיר</string>
   <string name="scanner_back_camera">מצלמה אחורית</string>
@@ -1764,7 +1765,7 @@
   <string name="behavior_barcode_amount_hint">ביצירת מוצר במהלך רכישה, הכמות שהוזנה משמשת ליצירת הברקוד</string>
   <string name="behavior_brand_in_name">מותג בשם המוצר</string>
   <string name="behavior_brand_in_name_hint">מוסיף את המותג לפני שם מוצר שמולא ממסד נתונים, למשל „Barilla Spaghetti”</string>
-  <string name="behavior_shortcuts">קיצורי דרך של סמל האפליקציה</string>
+  <string name="behavior_shortcuts">קיצורי דרך לאפליקציה</string>
   <string name="behavior_shortcuts_hint">לחיצה ארוכה על סמל האפליקציה פותחת ישירות אחד מהדפים האלה. רוב מסכי הבית מציגים רק את ארבעת או חמשת הראשונים מבין המופעלים, לפי הסדר הזה.</string>
   <string name="behavior_shortcuts_selected">נבחרו %1$d מתוך %2$d</string>
   <string name="product_facts_look_up">חיפוש ברקוד</string>

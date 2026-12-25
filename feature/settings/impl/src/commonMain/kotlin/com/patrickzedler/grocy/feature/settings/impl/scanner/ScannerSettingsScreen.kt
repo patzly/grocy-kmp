@@ -22,6 +22,9 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -54,6 +57,7 @@ import com.patrickzedler.grocy.core.resources.msg_unlock_description
 import com.patrickzedler.grocy.core.resources.scanner_back_camera
 import com.patrickzedler.grocy.core.resources.scanner_back_camera_description
 import com.patrickzedler.grocy.core.resources.scanner_camera
+import com.patrickzedler.grocy.core.resources.scanner_camera_used
 import com.patrickzedler.grocy.core.resources.scanner_due_dates
 import com.patrickzedler.grocy.core.resources.scanner_engine
 import com.patrickzedler.grocy.core.resources.scanner_engine_ml_kit
@@ -76,6 +80,8 @@ import com.patrickzedler.grocy.core.resources.scanner_sound
 import com.patrickzedler.grocy.core.resources.scanner_sound_description
 import com.patrickzedler.grocy.core.resources.scanner_unlock_ml_kit
 import com.patrickzedler.grocy.core.resources.settings_scanner
+import com.patrickzedler.grocy.feature.settings.impl.ChoiceDialog
+import com.patrickzedler.grocy.feature.settings.impl.SettingDialogItem
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuActions
 import com.patrickzedler.grocy.feature.settings.impl.SettingsMenuViewModel
 import com.patrickzedler.grocy.feature.settings.impl.SettingsScaffold
@@ -104,6 +110,20 @@ internal fun ScannerSettingsScreen(
     val options by viewModel.options.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val appVendingKey = stringResource(Res.string.app_vending_key)
+    var showsCamera by rememberSaveable { mutableStateOf(false) }
+
+    val shownOptions = options
+    if (showsCamera && shownOptions != null) {
+        ChoiceDialog(
+            title = stringResource(Res.string.scanner_camera_used),
+            options = CameraLens.entries,
+            selected = shownOptions.camera,
+            label = { stringResource(it.title) },
+            description = { stringResource(it.description) },
+            onSelect = viewModel::setCamera,
+            onDismissRequest = { showsCamera = false },
+        )
+    }
 
     // The user comes back from Google Play with the key installed
     LifecycleResumeEffect(viewModel) {
@@ -135,7 +155,7 @@ internal fun ScannerSettingsScreen(
             scannerOptions(
                 options = currentOptions,
                 actions = ScannerOptionActions(
-                    onCameraChange = viewModel::setCamera,
+                    onCameraClick = { showsCamera = true },
                     onScanSoundChange = viewModel::setScanSound,
                     onHardwareScannerChange = viewModel::setHardwareScanner,
                 ),
@@ -148,9 +168,9 @@ internal fun ScannerSettingsScreen(
     }
 }
 
-/** What the switches of camera, sound and hardware scanner change. */
+/** What the items of camera, sound and hardware scanner change. */
 private class ScannerOptionActions(
-    val onCameraChange: (CameraLens) -> Unit,
+    val onCameraClick: () -> Unit,
     val onScanSoundChange: (Boolean) -> Unit,
     val onHardwareScannerChange: (Boolean) -> Unit,
 )
@@ -159,7 +179,7 @@ private class ScannerOptionActions(
 private class HardwareScannerFields(val action: TextFieldState, val extra: TextFieldState)
 
 /**
- * The camera's switches, then the hardware scanner where the platform has one ([hardwareFields]
+ * The camera used, chosen in its dialog, and the sound, then the hardware scanner where the platform has one ([hardwareFields]
  * not null), whose broadcast fields show below its switch while it is on.
  */
 private fun LazyListScope.scannerOptions(
@@ -168,30 +188,20 @@ private fun LazyListScope.scannerOptions(
     hardwareFields: HardwareScannerFields?,
 ) {
     segmentedGroup(key = "camera", title = Res.string.scanner_camera) {
-        val lenses = CameraLens.entries
-        // Announced together as one choice
-        Column(
-            modifier = Modifier.selectableGroup(),
-            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-        ) {
-            lenses.forEachIndexed { index, lens ->
-                ScannerChoiceItem(
-                    title = stringResource(lens.title),
-                    description = stringResource(lens.description),
-                    selected = lens == options.camera,
-                    index = index,
-                    count = lenses.size + 1,
-                    onClick = { actions.onCameraChange(lens) },
-                )
-            }
-        }
+        SettingDialogItem(
+            headline = stringResource(Res.string.scanner_camera_used),
+            supporting = stringResource(options.camera.title),
+            onClick = actions.onCameraClick,
+            index = 0,
+            count = 2,
+        )
         SegmentedSwitchItem(
             headline = stringResource(Res.string.scanner_sound),
             supporting = stringResource(Res.string.scanner_sound_description),
             checked = options.scanSound,
             onCheckedChange = actions.onScanSoundChange,
-            index = lenses.size,
-            count = lenses.size + 1,
+            index = 1,
+            count = 2,
         )
     }
     if (hardwareFields == null) return
@@ -324,7 +334,7 @@ private fun ScannerEngineChoices(
     }
 }
 
-/** One of the options of a single choice, e.g. the engine or the camera. */
+/** One of the options of the engine's single choice. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ScannerChoiceItem(

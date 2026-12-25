@@ -632,6 +632,7 @@
   <string name="scanner_scan_due_dates">掃描到期日</string>
   <string name="scanner_scan_due_dates_description">使用 ML Kit 讀取包裝上印製的到期日</string>
   <string name="scanner_camera">相機</string>
+  <string name="scanner_camera_used">使用的相機</string>
   <string name="scanner_front_camera">前置相機</string>
   <string name="scanner_front_camera_description">使用螢幕那一側的相機掃描,例如掛在牆上的平板電腦</string>
   <string name="scanner_back_camera">後置相機</string>
@@ -1642,7 +1643,7 @@
   <string name="behavior_barcode_amount_hint">在購買過程中建立物品時，輸入的數量會用於產生條碼</string>
   <string name="behavior_brand_in_name">在物品名稱中加入品牌</string>
   <string name="behavior_brand_in_name_hint">在從資料庫填寫的物品名稱前加上品牌，例如「Barilla Spaghetti」</string>
-  <string name="behavior_shortcuts">應用程式圖示捷徑</string>
+  <string name="behavior_shortcuts">應用程式捷徑</string>
   <string name="behavior_shortcuts_hint">長按應用程式圖示即可直接開啟其中一個頁面。大多數啟動器只會依此順序顯示已開啟的前四個或五個。</string>
   <string name="behavior_shortcuts_selected">已選取 %1$d/%2$d</string>
   <string name="product_facts_look_up">查詢條碼</string>

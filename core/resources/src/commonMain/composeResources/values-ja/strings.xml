@@ -632,6 +632,7 @@
   <string name="scanner_scan_due_dates">期限をスキャン</string>
   <string name="scanner_scan_due_dates_description">パッケージに印字された期限を ML Kit で読み取ります</string>
   <string name="scanner_camera">カメラ</string>
+  <string name="scanner_camera_used">使用するカメラ</string>
   <string name="scanner_front_camera">フロントカメラ</string>
   <string name="scanner_front_camera_description">画面側のカメラでスキャンします(壁に設置したタブレットなど)</string>
   <string name="scanner_back_camera">背面カメラ</string>
@@ -1642,7 +1643,7 @@
   <string name="behavior_barcode_amount_hint">購入の途中で物品を作成するときに、入力した数量をバーコード作成に使用します</string>
   <string name="behavior_brand_in_name">物品名にブランドを含める</string>
   <string name="behavior_brand_in_name_hint">データベースから入力された物品の名前の前にブランドを付けます（例：「Barilla Spaghetti」）</string>
-  <string name="behavior_shortcuts">アプリアイコンのショートカット</string>
+  <string name="behavior_shortcuts">アプリのショートカット</string>
   <string name="behavior_shortcuts_hint">アプリアイコンを長押しすると、これらのページを直接開けます。ほとんどのランチャーでは、オンにしたもののうち最初の4～5件だけがこの順序で表示されます。</string>
   <string name="behavior_shortcuts_selected">%1$d / %2$d 件を選択中</string>
   <string name="product_facts_look_up">バーコードを検索</string>

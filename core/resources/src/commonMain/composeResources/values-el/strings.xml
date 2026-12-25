@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Σάρωση ημερομηνιών λήξης</string>
   <string name="scanner_scan_due_dates_description">Διαβάζει με το ML Kit την ημερομηνία που είναι τυπωμένη στις συσκευασίες</string>
   <string name="scanner_camera">Κάμερα</string>
+  <string name="scanner_camera_used">Κάμερα που χρησιμοποιείται</string>
   <string name="scanner_front_camera">Μπροστινή κάμερα</string>
   <string name="scanner_front_camera_description">Σαρώνει με την κάμερα της πλευράς της οθόνης, π.χ. ενός tablet στον τοίχο</string>
   <string name="scanner_back_camera">Πίσω κάμερα</string>
@@ -1703,7 +1704,7 @@
   <string name="behavior_barcode_amount_hint">Κατά τη δημιουργία προϊόντος σε μια αγορά, η ποσότητα που δόθηκε χρησιμοποιείται για τη δημιουργία barcode</string>
   <string name="behavior_brand_in_name">Μάρκα στο όνομα προϊόντος</string>
   <string name="behavior_brand_in_name_hint">Βάζει τη μάρκα πριν από το όνομα ενός προϊόντος που συμπληρώνεται από βάση δεδομένων, π.χ. «Barilla Spaghetti»</string>
-  <string name="behavior_shortcuts">Συντομεύσεις εικονιδίου εφαρμογής</string>
+  <string name="behavior_shortcuts">Συντομεύσεις εφαρμογής</string>
   <string name="behavior_shortcuts_hint">Πατήστε παρατεταμένα το εικονίδιο της εφαρμογής για να ανοίξετε απευθείας μία από αυτές τις σελίδες. Οι περισσότερες εφαρμογές εκκίνησης εμφανίζουν μόνο τις πρώτες τέσσερις ή πέντε από τις ενεργές, με αυτή τη σειρά.</string>
   <string name="behavior_shortcuts_selected">Επιλεγμένες %1$d από %2$d</string>
   <string name="product_facts_look_up">Αναζήτηση barcode</string>

@@ -673,6 +673,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="scanner_scan_due_dates">Escanear fechas límite</string>
   <string name="scanner_scan_due_dates_description">Lee con ML Kit la fecha impresa en los envases</string>
   <string name="scanner_camera">Cámara</string>
+  <string name="scanner_camera_used">Cámara utilizada</string>
   <string name="scanner_front_camera">Cámara frontal</string>
   <string name="scanner_front_camera_description">Escanea con la cámara del lado de la pantalla, p. ej. de una tableta en la pared</string>
   <string name="scanner_back_camera">Cámara trasera</string>
@@ -1765,7 +1766,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="behavior_barcode_amount_hint">Al crear un producto durante una compra, la cantidad introducida se usa para generar el código de barras</string>
   <string name="behavior_brand_in_name">Marca en el nombre del producto</string>
   <string name="behavior_brand_in_name_hint">Pone la marca delante del nombre de un producto rellenado desde una base de datos, p. ej. «Barilla Spaghetti»</string>
-  <string name="behavior_shortcuts">Accesos directos del icono de la aplicación</string>
+  <string name="behavior_shortcuts">Accesos directos de la aplicación</string>
   <string name="behavior_shortcuts_hint">Mantén pulsado el icono de la aplicación para abrir directamente una de estas páginas. La mayoría de los launchers solo muestran los cuatro o cinco primeros de los activados, en este orden.</string>
   <string name="behavior_shortcuts_selected">%1$d de %2$d seleccionados</string>
   <string name="product_facts_look_up">Buscar código de barras</string>

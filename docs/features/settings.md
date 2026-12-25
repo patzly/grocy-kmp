@@ -56,16 +56,18 @@ network permission. Browsers always use their own proxy.
 
 Product databases (each off, `product-facts.md`) with "Brand in product name", "Enter dates with
 keyboard" with the order of typed dates, "Use amount for barcode generation" (on), and on Android
-"App icon shortcuts" (`deep-links.md`). The databases and the shortcuts are many switches, so one
-item each opens them in a dialog, which keeps the page short: the databases' item names those
-turned on (or "None"), the shortcuts' item how many are on.
+"App shortcuts" (`deep-links.md`). The databases and the shortcuts are many switches, so one item
+each opens them in a dialog, which keeps the page short: the databases' item names those turned
+on (or "None"), the shortcuts' item how many are on. The order of typed dates is an item right
+below its switch, disabled while dates are picked, and opens its choice in a dialog; the page
+never gains or loses items by a switch.
 
 ## Scanner
 
 Engine (ZXing; ML Kit in the Play app once unlocked, else disabled with a link to the unlock
-app; a key bought meanwhile enables it on return), "Scan due dates", camera (back, front,
-external), "Sound on scan", and on Android "Built-in scanner" with its broadcast action and extra
-(`docs/architecture/scanner.md`).
+app; a key bought meanwhile enables it on return), "Scan due dates", "Camera used" (back,
+front, external, chosen in a dialog like the order of typed dates), "Sound on scan", and on
+Android "Built-in scanner" with its broadcast action and extra (`docs/architecture/scanner.md`).
 
 ## Notifications and shopping list
 

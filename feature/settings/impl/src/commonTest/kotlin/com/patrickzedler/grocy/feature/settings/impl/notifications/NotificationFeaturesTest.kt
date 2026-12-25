@@ -61,9 +61,19 @@ class NotificationFeaturesTest {
 
     @Test
     fun aDialogShowsTheSwitchAloneWhileTheNotificationIsOff() {
-        assertEquals(1, kindItemCount(enabled = false, topics = 4, canOnlyMine = true))
-        // The switch, the time, the topics and showing now
-        assertEquals(7, kindItemCount(enabled = true, topics = 4, canOnlyMine = false))
-        assertEquals(6, kindItemCount(enabled = true, topics = 2, canOnlyMine = true))
+        assertEquals(listOf(1), kindGroupSizes(enabled = false, topics = 4, canOnlyMine = true))
+    }
+
+    @Test
+    fun aDialogGroupsTimeTopicsAndShowingNow() {
+        // The switch with its time, the topics with "only mine", showing now on its own
+        assertEquals(
+            listOf(2, 4, 1),
+            kindGroupSizes(enabled = true, topics = 4, canOnlyMine = false),
+        )
+        assertEquals(
+            listOf(2, 3, 1),
+            kindGroupSizes(enabled = true, topics = 2, canOnlyMine = true),
+        )
     }
 }

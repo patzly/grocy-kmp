@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Skanni tähtaegu</string>
   <string name="scanner_scan_due_dates_description">Loeb ML Kitiga pakenditele trükitud tähtaja</string>
   <string name="scanner_camera">Kaamera</string>
+  <string name="scanner_camera_used">Kasutatav kaamera</string>
   <string name="scanner_front_camera">Esikaamera</string>
   <string name="scanner_front_camera_description">Skannib ekraanipoolse kaameraga, nt seinal oleva tahvelarvuti puhul</string>
   <string name="scanner_back_camera">Tagakaamera</string>
@@ -1703,7 +1704,7 @@
   <string name="behavior_barcode_amount_hint">Kui toode luuakse ostu käigus, kasutatakse vöötkoodi loomisel sisestatud kogust</string>
   <string name="behavior_brand_in_name">Kaubamärk toote nimes</string>
   <string name="behavior_brand_in_name_hint">Lisab andmebaasist täidetud toote nime ette kaubamärgi, nt „Barilla Spaghetti“</string>
-  <string name="behavior_shortcuts">Rakenduse ikooni otseteed</string>
+  <string name="behavior_shortcuts">Rakenduse otseteed</string>
   <string name="behavior_shortcuts_hint">Hoia rakenduse ikooni all, et avada mõni neist lehtedest otse. Enamik käivitajaid näitab sisselülitatutest ainult nelja või viit esimest, selles järjekorras.</string>
   <string name="behavior_shortcuts_selected">Valitud %1$d/%2$d</string>
   <string name="product_facts_look_up">Otsi vöötkoodi</string>

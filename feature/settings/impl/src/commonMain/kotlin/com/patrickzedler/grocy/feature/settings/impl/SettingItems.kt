@@ -3,9 +3,15 @@ package com.patrickzedler.grocy.feature.settings.impl
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -15,8 +21,12 @@ import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
+import com.patrickzedler.grocy.core.design.component.clickCursor
+import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.stepsWithArrowKeys
+import com.patrickzedler.grocy.core.design.withTabularNumbers
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_number_invalid
 import com.patrickzedler.grocy.core.resources.data_number_range_invalid
@@ -78,4 +88,36 @@ internal fun settingErrorText(error: SettingError): String = when (error) {
             error.decimals.toString(),
         )
     }
+}
+
+/**
+ * An item that opens a dialog of switches or a choice, [supporting] telling which are on or the
+ * chosen one; item [index] of [count] in its group, alone by default.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun SettingDialogItem(
+    headline: String,
+    supporting: String,
+    onClick: () -> Unit,
+    index: Int = 0,
+    count: Int = 1,
+    enabled: Boolean = true,
+) {
+    val haptic = LocalHapticFeedback.current
+    SegmentedListItem(
+        onClick = {
+            haptic.confirm()
+            onClick()
+        },
+        enabled = enabled,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = SegmentedListDefaults.colors(),
+        modifier = Modifier.fillMaxWidth().clickCursor(enabled = enabled),
+        verticalAlignment = Alignment.CenterVertically,
+        supportingContent = {
+            Text(text = supporting, style = LocalTextStyle.current.withTabularNumbers())
+        },
+        content = { Text(headline) },
+    )
 }

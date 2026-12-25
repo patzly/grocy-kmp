@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -15,11 +15,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
+import com.patrickzedler.grocy.core.design.component.SegmentedHint
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -37,7 +37,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The app icon's shortcuts, grouped like the master data, in the order of the launcher, which
- * the note refers to. Every switch counts at once, the dialog only closes.
+ * the hint above them refers to. Every switch counts at once, the dialog only closes.
  */
 @Composable
 internal fun ShortcutsDialog(
@@ -61,16 +61,12 @@ private fun ShortcutsContent(
     ScrollableAlertDialogContent(
         title = { Text(stringResource(Res.string.behavior_shortcuts)) },
         subtitle = {
-            Column(verticalArrangement = Arrangement.spacedBy(ShortcutCountSpacing)) {
-                Text(stringResource(Res.string.behavior_shortcuts_hint))
-                // Read out when it changes, it also tells why the other switches are off limits
-                Text(
-                    text = shortcutCountText(selection),
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.titleSmall.withTabularNumbers(),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
+            // Read out when it changes, it also tells why the other switches are off limits
+            Text(
+                text = shortcutCountText(selection),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = LocalTextStyle.current.withTabularNumbers(),
+            )
         },
         confirmButton = {
             TextButton(
@@ -89,6 +85,7 @@ private fun ShortcutsContent(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing),
         ) {
+            SegmentedHint(stringResource(Res.string.behavior_shortcuts_hint))
             selection.groups.forEach { shortcuts ->
                 SegmentedGroup {
                     shortcuts.forEachIndexed { index, shortcut ->
@@ -111,8 +108,6 @@ private fun ShortcutsContent(
 @Composable
 internal fun shortcutCountText(selection: ShortcutSelection): String =
     stringResource(Res.string.behavior_shortcuts_selected, selection.selected.size, selection.max)
-
-private val ShortcutCountSpacing = 8.dp
 
 @Preview
 @Composable

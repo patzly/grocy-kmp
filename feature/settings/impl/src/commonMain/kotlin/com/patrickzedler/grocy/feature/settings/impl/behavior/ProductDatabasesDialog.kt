@@ -1,5 +1,7 @@
 package com.patrickzedler.grocy.feature.settings.impl.behavior
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
@@ -12,6 +14,8 @@ import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
+import com.patrickzedler.grocy.core.design.component.SegmentedHint
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -65,7 +69,6 @@ private fun ProductDatabasesContent(
     val haptic = LocalHapticFeedback.current
     ScrollableAlertDialogContent(
         title = { Text(stringResource(Res.string.behavior_product_databases)) },
-        subtitle = { Text(stringResource(Res.string.behavior_product_databases_hint)) },
         confirmButton = {
             TextButton(
                 onClick = {
@@ -81,27 +84,30 @@ private fun ProductDatabasesContent(
     ) {
         val all = ProductFactsSource.entries
         val count = all.size + 1
-        SegmentedGroup {
-            all.forEachIndexed { index, source ->
+        Column(verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing)) {
+            SegmentedHint(stringResource(Res.string.behavior_product_databases_hint))
+            SegmentedGroup {
+                all.forEachIndexed { index, source ->
+                    SegmentedSwitchItem(
+                        headline = source.title,
+                        supporting = stringResource(source.description),
+                        checked = source in sources,
+                        onCheckedChange = { onSourceChange(source, it) },
+                        index = index,
+                        count = count,
+                    )
+                }
+                // Only what a database filled in gets the brand, so it waits for one
                 SegmentedSwitchItem(
-                    headline = source.title,
-                    supporting = stringResource(source.description),
-                    checked = source in sources,
-                    onCheckedChange = { onSourceChange(source, it) },
-                    index = index,
+                    headline = stringResource(Res.string.behavior_brand_in_name),
+                    supporting = stringResource(Res.string.behavior_brand_in_name_hint),
+                    checked = brandInProductName,
+                    onCheckedChange = onBrandInNameChange,
+                    index = count - 1,
                     count = count,
+                    enabled = sources.isNotEmpty(),
                 )
             }
-            // Only what a database filled in gets the brand, so it waits for one
-            SegmentedSwitchItem(
-                headline = stringResource(Res.string.behavior_brand_in_name),
-                supporting = stringResource(Res.string.behavior_brand_in_name_hint),
-                checked = brandInProductName,
-                onCheckedChange = onBrandInNameChange,
-                index = count - 1,
-                count = count,
-                enabled = sources.isNotEmpty(),
-            )
         }
     }
 }

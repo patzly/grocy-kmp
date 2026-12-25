@@ -81,6 +81,9 @@ form. `TextFieldsTest` checks the rules that the sources show.
 - Dialogs are segmented lists too: `ScrollableAlertDialog` + `ScrollableAlertDialogContent`, an
   optional short `bodyMedium` message in `onSurfaceVariant`, then groups of segmented items in
   `surface`, 16 dp between groups. Only the plain text dialog (`TextDialog`) has none.
+- A dialog's subtitle is short (a name, a count, one line of context): a longer explanation
+  is an item of its own above the content (`SegmentedHint`), or the subtitle leaves the content
+  little room to scroll. `DialogSubtitleTest` checks the subtitles of strings.
 - A dialog has at most two buttons. With two actions (Save and Discard), the second takes the
   place of Cancel; tapping outside or back cancels. `DialogButtonsTest` checks every dialog.
 - On a foldable in tabletop posture `ScrollableAlertDialog` lies in the lower half, where the

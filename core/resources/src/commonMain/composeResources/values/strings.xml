@@ -677,6 +677,7 @@
   <string name="scanner_scan_due_dates">Scan due dates</string>
   <string name="scanner_scan_due_dates_description">Reads the due date printed on packages with ML Kit</string>
   <string name="scanner_camera">Camera</string>
+  <string name="scanner_camera_used">Camera used</string>
   <string name="scanner_front_camera">Front camera</string>
   <string name="scanner_front_camera_description">Scans with the camera on the screen side, e.g. of a tablet on the wall</string>
   <string name="scanner_back_camera">Back camera</string>
@@ -1729,7 +1730,7 @@
   <string name="behavior_barcode_amount_hint">When creating a product as part of a purchase, the entered amount is used for barcode generation</string>
   <string name="behavior_brand_in_name">Brand in product name</string>
   <string name="behavior_brand_in_name_hint">Puts the brand before the name of a product filled in from a database, e.g. “Barilla Spaghetti”</string>
-  <string name="behavior_shortcuts">App icon shortcuts</string>
+  <string name="behavior_shortcuts">App shortcuts</string>
   <string name="behavior_shortcuts_hint">Hold the app icon to open one of these pages directly. Most launchers only show the first four or five of those turned on, in this order.</string>
   <string name="behavior_shortcuts_selected">%1$d of %2$d selected</string>
   <string name="product_facts_look_up">Look up barcode</string>

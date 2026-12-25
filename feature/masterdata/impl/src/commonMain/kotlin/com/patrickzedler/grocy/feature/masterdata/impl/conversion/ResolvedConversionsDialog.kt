@@ -18,6 +18,7 @@ import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
+import com.patrickzedler.grocy.core.design.component.SegmentedHint
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -59,7 +60,6 @@ private fun ResolvedConversionsContent(
 ) {
     ScrollableAlertDialogContent(
         title = { Text(stringResource(Res.string.conversion_resolved)) },
-        subtitle = { Text(stringResource(Res.string.conversion_show_resolved_hint)) },
         confirmButton = {
             TextButton(
                 onClick = onCloseClick,
@@ -74,6 +74,7 @@ private fun ResolvedConversionsContent(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing),
         ) {
+            SegmentedHint(stringResource(Res.string.conversion_show_resolved_hint))
             if (groups.isEmpty()) {
                 ListItem(
                     modifier = Modifier.fillMaxWidth(),
