@@ -556,8 +556,8 @@ private fun <F> SortDirectionItems(
 fun filterChipShapes(): ChipShapes = FilterChipDefaults.shapes()
 
 /**
- * No elevation in any state: chips are outlined with a transparent or flat container, and the
- * web draws the hover elevation's shadow of such a chip as a dark frame around it.
+ * No elevation in any state, as Material's expressive guidelines show chips; Compose's default
+ * raises a selected chip on hover, a shadow the web draws as a dark frame around it.
  */
 @Composable
 fun filterChipElevation() = FilterChipDefaults.filterChipElevation(

@@ -45,8 +45,9 @@ number of objects once known.
 - Userfields filter by entity (Grocy's entity list); every "Configure userfields" opens them.
 - Filter chips (`FilterChipRow`, `DropdownFilterChip`, `ShowDisabledChip`, `SortChip`) and
   `ClearFilterButton` lie directly on the background, centered while they fit, else scrolling
-  sideways to the screen's edges. Chips keep Material's expressive tonal colors but have no
-  elevation in any state: the web draws an outlined chip's hover elevation as a dark frame.
+  sideways to the screen's edges. Chips keep Material's expressive tonal colors and have no
+  elevation in any state, like the guidelines show them (Compose's default raises a selected
+  chip on hover, which the web draws as a dark frame).
   "Clear filter" is an action, and the expressive migration replaces assist chips with square
   buttons: Material's outlined button in extra small with its square shape, else unchanged
   (small beside the shopping mode's large chips).
