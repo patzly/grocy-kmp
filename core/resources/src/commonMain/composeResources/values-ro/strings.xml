@@ -672,7 +672,6 @@
   <string name="scanner_scan_due_dates">Scanează datele scadente</string>
   <string name="scanner_scan_due_dates_description">Citește cu ML Kit data scadentă tipărită pe ambalaje</string>
   <string name="scanner_camera">Cameră</string>
-  <string name="scanner_camera_used">Camera folosită</string>
   <string name="scanner_front_camera">Camera frontală</string>
   <string name="scanner_front_camera_description">Scanează cu camera de pe partea ecranului, de ex. a unei tablete pe perete</string>
   <string name="scanner_back_camera">Camera din spate</string>
@@ -1765,7 +1764,6 @@
   <string name="behavior_barcode_amount_hint">La crearea unui produs în timpul unei cumpărări, cantitatea introdusă este folosită la generarea codului de bare</string>
   <string name="behavior_brand_in_name">Marca în numele produsului</string>
   <string name="behavior_brand_in_name_hint">Pune marca înaintea numelui unui produs completat dintr-o bază de date, de ex. „Barilla Spaghete”</string>
-  <string name="behavior_shortcuts">Comenzi rapide ale aplicației</string>
   <string name="behavior_shortcuts_hint">Țineți apăsat pe pictograma aplicației pentru a deschide direct una dintre aceste pagini. Majoritatea lansatoarelor afișează doar primele patru sau cinci activate, în această ordine.</string>
   <string name="behavior_shortcuts_selected">%1$d din %2$d selectate</string>
   <string name="product_facts_look_up">Caută codul de bare</string>
