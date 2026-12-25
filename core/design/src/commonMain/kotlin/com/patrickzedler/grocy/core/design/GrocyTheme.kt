@@ -83,7 +83,6 @@ fun GrocyTheme(
         MaterialExpressiveTheme(
             colorScheme = shownColorScheme,
             typography = grocyTypography(),
-            shapes = GrocyShapes,
             content = content,
         )
     }

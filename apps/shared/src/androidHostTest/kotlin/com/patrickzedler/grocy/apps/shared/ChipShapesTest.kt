@@ -74,6 +74,25 @@ class ChipShapesTest {
     }
 
     @Test
+    fun theThemeKeepsMaterialsShapes() {
+        // Own theme shapes change the chips': a medium of 16 dp rounds a 32 dp chip fully
+        val own = sources().flatMap { file ->
+            val text = file.readText()
+            THEME_SHAPES.findAll(text)
+                .map { "${file.relativeTo(root).path}:${line(text, it.range.first)}" }
+        }
+
+        assertEquals(emptyList(), own)
+    }
+
+    @Test
+    fun ownThemeShapesAreFound() {
+        assertTrue(THEME_SHAPES.containsMatchIn("val shapes = Shapes(medium = shape)"))
+        assertTrue(THEME_SHAPES.containsMatchIn("MaterialExpressiveTheme(shapes = shapes)"))
+        assertTrue(!THEME_SHAPES.containsMatchIn("ChipShapes(shape, selected, pressed)"))
+    }
+
+    @Test
     fun aRetiredChipIsFound() {
         assertTrue(RETIRED_CHIP.containsMatchIn("ElevatedAssistChip(onClick = {})"))
         assertTrue(RETIRED_CHIP.containsMatchIn("SuggestionChip(onClick = {})"))
@@ -125,6 +144,7 @@ class ChipShapesTest {
         const val SHAPES = "shapes = filterChipShapes()"
 
         // The expressive migration replaces assist and suggestion chips with buttons
+        val THEME_SHAPES = Regex("""(?<![\w.])Shapes\(|Theme\([^)]*\bshapes =""")
         val RETIRED_CHIP = Regex("""(?<![\w.])(Elevated)?(Assist|Suggestion)Chip\(""")
     }
 }

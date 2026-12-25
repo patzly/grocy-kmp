@@ -11,7 +11,9 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
 - `InsetLazyColumn` with `insetItem`/`insetItems(animate = true)` (640 dp max width, items move
   and fade with Material's springs), `edgeToEdgeItem` for filter chip rows.
 - Filter chips use Material's expressive overload with `shapes = filterChipShapes()`
-  (`core:forms`): they morph when pressed and selected; `ChipShapesTest` checks every call.
+  (`core:forms`): they morph when pressed and selected (12 dp, round when selected);
+  `ChipShapesTest` checks every call. The theme keeps Material's shapes: those of components come
+  from them, an own medium of 16 dp made the 32 dp chips round in every state.
 - `FloatingToolbarWithFab`, `FloatingToolbarWithFabMenu` (Material's FAB menu),
   `FloatingToolbarIconButton`. The toolbar hides while scrolling down only in windows below
   480 dp height; snackbars lie above it and follow it.
