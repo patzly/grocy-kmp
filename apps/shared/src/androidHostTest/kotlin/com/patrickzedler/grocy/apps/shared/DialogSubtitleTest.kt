@@ -57,7 +57,8 @@ class DialogSubtitleTest {
 
     private companion object {
         const val STRINGS = "core/resources/src/commonMain/composeResources/values/strings.xml"
-        const val MAX_LENGTH = 100
+        // The language's note on its translations (125) fits, the shopping list's hint (151) not
+        const val MAX_LENGTH = 130
         const val SUBTITLES = 3
         val STRING = Regex("""<string name="(\w+)">([^<]*)</string>""")
         val SUBTITLE = Regex(

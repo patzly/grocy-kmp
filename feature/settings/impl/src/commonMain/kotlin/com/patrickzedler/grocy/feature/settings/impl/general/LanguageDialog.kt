@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.feature.settings.impl.general
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -27,7 +26,6 @@ import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
-import com.patrickzedler.grocy.core.design.component.SegmentedHint
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -64,7 +62,7 @@ internal fun LanguageDialog(
             languages = AppLanguages,
             // The system language may be regional ("de-CH"), its translation is the selected one
             selectedLanguage = resolveAppLanguage(selectedLanguage) ?: selectedLanguage,
-            hint = stringResource(Res.string.settings_language_info),
+            subtitle = stringResource(Res.string.settings_language_info),
             defaultName = stringResource(Res.string.settings_language_system),
             defaultDescription = stringResource(Res.string.settings_language_system_description),
             onLanguageClick = { tag ->
@@ -123,11 +121,10 @@ internal fun GrocyLanguageDialog(
 private fun LanguageDialogContent(
     languages: List<String>,
     selectedLanguage: String?,
+    subtitle: String,
     defaultName: String,
     defaultDescription: String,
     modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    hint: String? = null,
     onLanguageClick: (String?) -> Unit = {},
     onLearnMoreClick: (() -> Unit)? = {},
     onCloseClick: () -> Unit = {},
@@ -135,7 +132,7 @@ private fun LanguageDialogContent(
     ScrollableAlertDialogContent(
         modifier = modifier,
         title = { Text(stringResource(Res.string.settings_language)) },
-        subtitle = subtitle?.let { { Text(it) } },
+        subtitle = { Text(subtitle) },
         confirmButton = {
             TextButton(
                 onClick = onCloseClick,
@@ -172,9 +169,8 @@ private fun LanguageDialogContent(
             initialFirstVisibleItemIndex = if (selectedLanguage == null) {
                 0
             } else {
-                // Behind the hint and the system language, the first choice
-                namedLanguages.indexOfFirst { (tag, _) -> tag == selectedLanguage } + 1 +
-                    if (hint != null) 1 else 0
+                // Behind the system language, the first item
+                namedLanguages.indexOfFirst { (tag, _) -> tag == selectedLanguage } + 1
             },
         )
 
@@ -186,15 +182,6 @@ private fun LanguageDialogContent(
             contentPadding = PaddingValues(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
-            if (hint != null) {
-                item(key = "hint") {
-                    // A group of its own above the choices
-                    SegmentedHint(
-                        text = hint,
-                        modifier = Modifier.padding(bottom = HintSpacing),
-                    )
-                }
-            }
             item(key = "system") {
                 LanguageItem(
                     name = defaultName,
@@ -253,9 +240,6 @@ private fun LanguageItem(
     )
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val HintSpacing = SegmentedListDefaults.GroupSpacing - ListItemDefaults.SegmentedGap
-
 @Preview
 @Composable
 private fun LanguageDialogPreview() {
@@ -263,7 +247,7 @@ private fun LanguageDialogPreview() {
         LanguageDialogContent(
             languages = listOf("de", "en"),
             selectedLanguage = "en",
-            hint = stringResource(Res.string.settings_language_info),
+            subtitle = stringResource(Res.string.settings_language_info),
             defaultName = stringResource(Res.string.settings_language_system),
             defaultDescription = stringResource(Res.string.settings_language_system_description),
         )
