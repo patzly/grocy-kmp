@@ -363,9 +363,9 @@ private fun FieldWithBelow(
     Column(modifier.fillMaxWidth()) {
         field()
         if (below != null) {
-            // Below the field's hint line, then Material's spacing to what follows
+            // Below the field's hint line, then the space above a field to what follows
             SegmentedContainer(index = 0, count = 1) { below() }
-            Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
+            Spacer(Modifier.height(FormTextFieldDefaults.SpacingAbove))
         }
     }
 }

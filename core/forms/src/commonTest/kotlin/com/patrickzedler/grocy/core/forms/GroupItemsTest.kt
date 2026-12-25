@@ -39,8 +39,9 @@ class GroupItemsTest {
     }
 
     @Test
-    fun aFieldAfterAnItemKeepsMaterialsSpacing() {
-        assertEquals(20.dp, gapBefore(previousIsRow = true, isRow = false))
+    fun aFieldAfterAnItemKeeps16Dp() {
+        // Only below a field Material's 20 dp, for a hint that appears
+        assertEquals(16.dp, gapBefore(previousIsRow = true, isRow = false))
     }
 
     @Test

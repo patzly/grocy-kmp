@@ -47,6 +47,12 @@ object FormTextFieldDefaults {
      * error fits in it without moving what follows ([ReservedSupportingLine]).
      */
     val Spacing = 20.dp
+
+    /**
+     * The space between an item and a field below it. Only below a field Material's [Spacing]
+     * matters, for a hint or error that appears; above it the room of 16 dp is enough.
+     */
+    val SpacingAbove = 16.dp
 }
 
 /**

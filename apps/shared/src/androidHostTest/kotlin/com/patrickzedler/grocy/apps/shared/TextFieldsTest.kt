@@ -65,8 +65,9 @@ class TextFieldsTest {
         // The room of a hint line below every field, so a hint or error moves nothing
         assertTrue("val Spacing = 20.dp" in field)
         assertTrue("supportingText ?: ReservedSupportingLine" in field)
-        // Between an item and the field after it the same spacing
-        assertTrue("else -> FormTextFieldDefaults.Spacing" in groups)
+        // Above a field after an item less, no hint appears there
+        assertTrue("val SpacingAbove = 16.dp" in field)
+        assertTrue("else -> FormTextFieldDefaults.SpacingAbove" in groups)
     }
 
     @Test

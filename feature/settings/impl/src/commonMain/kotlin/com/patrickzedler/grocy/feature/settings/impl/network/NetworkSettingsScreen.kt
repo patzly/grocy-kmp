@@ -252,7 +252,7 @@ private fun ProxyItems(settings: NetworkSettings, fields: ProxyFields, actions: 
                 enabled = !settings.useTor,
             )
             // Where the proxy is, on their own below the items like a form's fields
-            Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
+            Spacer(Modifier.height(FormTextFieldDefaults.SpacingAbove))
             ProxyHostField(
                 fields = fields,
                 storedHostMissing = !isValidProxyHost(settings.httpProxyHost),

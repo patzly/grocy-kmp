@@ -175,13 +175,13 @@ internal fun segmentPlaces(isRow: List<Boolean>): List<SegmentPlace?> {
 /**
  * The space above an item after the one before it ([previousIsRow], null for the first): none
  * after a field, whose reserved hint line is Material's spacing, the segmented gap between two
- * items and Material's spacing between an item and a field.
+ * items and [FormTextFieldDefaults.SpacingAbove] between an item and a field.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal fun gapBefore(previousIsRow: Boolean?, isRow: Boolean): Dp = when {
     previousIsRow == null || !previousIsRow -> 0.dp
     isRow -> ListItemDefaults.SegmentedGap
-    else -> FormTextFieldDefaults.Spacing
+    else -> FormTextFieldDefaults.SpacingAbove
 }
 
 @Composable

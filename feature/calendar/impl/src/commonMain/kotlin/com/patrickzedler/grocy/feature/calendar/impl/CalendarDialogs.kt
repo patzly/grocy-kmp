@@ -277,7 +277,8 @@ private fun CalendarColorDialog(
                 }
             },
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(FormTextFieldDefaults.Spacing)) {
+            val spacing = Arrangement.spacedBy(FormTextFieldDefaults.SpacingAbove)
+            Column(verticalArrangement = spacing) {
                 SegmentedContainer(index = 0, count = 1) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

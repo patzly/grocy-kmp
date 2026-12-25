@@ -227,8 +227,8 @@ private fun LazyListScope.scannerOptions(
             ) + fadeOut(motionScheme.defaultEffectsSpec()),
         ) {
             // Below the switch, on their own like a form's fields: the group's segmented gap
-            // and this make Material's spacing
-            val top = FormTextFieldDefaults.Spacing - ListItemDefaults.SegmentedGap
+            // and this make the space above a field
+            val top = FormTextFieldDefaults.SpacingAbove - ListItemDefaults.SegmentedGap
             Column(Modifier.padding(top = top)) {
                 BroadcastField(
                     state = hardwareFields.action,
