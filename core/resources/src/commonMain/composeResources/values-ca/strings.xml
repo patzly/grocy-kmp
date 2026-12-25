@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Escaneja dates de consum preferent</string>
   <string name="scanner_scan_due_dates_description">Llegeix amb ML Kit la data impresa als envasos</string>
   <string name="scanner_camera">Càmera</string>
+  <string name="scanner_camera_used">Càmera utilitzada</string>
   <string name="scanner_front_camera">Càmera frontal</string>
   <string name="scanner_front_camera_description">Escaneja amb la càmera del costat de la pantalla, p. ex. d’una tauleta a la paret</string>
   <string name="scanner_back_camera">Càmera posterior</string>
@@ -1703,6 +1704,7 @@
   <string name="behavior_barcode_amount_hint">En crear un producte durant una compra, la quantitat introduïda s’usa per generar el codi de barres</string>
   <string name="behavior_brand_in_name">Marca al nom del producte</string>
   <string name="behavior_brand_in_name_hint">Posa la marca davant del nom d’un producte omplert des d’una base de dades, p. ex. «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Dreceres de l’aplicació</string>
   <string name="behavior_shortcuts_hint">Mantén premuda la icona de l’aplicació per obrir directament una d’aquestes pàgines. La majoria de llançadors només mostren les quatre o cinc primeres de les activades, en aquest ordre.</string>
   <string name="behavior_shortcuts_selected">%1$d de %2$d seleccionades</string>
   <string name="product_facts_look_up">Cerca el codi de barres</string>
