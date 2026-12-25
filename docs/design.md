@@ -49,7 +49,9 @@ one variant for every form. `TextFieldsTest` checks the rules that the sources s
   fits without moving what follows. Every field keeps the room of one line of supporting text
   below it (4 dp and a `bodySmall` line, `FormTextFieldDefaults.Spacing`), which is the space to
   the next field or item. Above a field only 16 dp to the item before it
-  (`FormTextFieldDefaults.SpacingAbove`): no hint appears there. Only the list's search,
+  (`FormTextFieldDefaults.SpacingAbove`): no hint appears there. A list's group that ends in a
+  field leaves its group spacing to the field's hint line, so the next group follows after 20 dp
+  too; dialogs keep it, there the line would be cut off at their end. Only the list's search,
   which never shows a hint, leaves it out.
 - Two short fields that belong together stand side by side (`fieldRow`), 16 dp apart, when each
   gets its least width at the font size, else one below the other. `MinFieldWidth` (156 dp) is

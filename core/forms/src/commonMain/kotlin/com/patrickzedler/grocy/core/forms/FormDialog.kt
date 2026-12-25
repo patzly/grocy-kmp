@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
+import com.patrickzedler.grocy.core.design.component.LocalGroupSpacingFollows
 import com.patrickzedler.grocy.core.design.component.RequiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogContent
@@ -111,7 +112,11 @@ fun FormDialog(
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                CompositionLocalProvider(LocalFormFocus provides formFocus) {
+                // A dialog opened from a list's group is no part of that list
+                CompositionLocalProvider(
+                    LocalFormFocus provides formFocus,
+                    LocalGroupSpacingFollows provides false,
+                ) {
                     // Like the dialog's message, while one of its fields is required
                     RequiredFieldsNote()
                     content()

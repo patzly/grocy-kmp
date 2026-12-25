@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -84,7 +85,8 @@ object SegmentedListDefaults {
 
 /**
  * A group of segmented items with an optional [title] above it, as one item of an
- * [InsetLazyColumn].
+ * [InsetLazyColumn]. Below it always follows [SegmentedListDefaults.GroupSpacing] or more
+ * ([LocalGroupSpacingFollows]).
  */
 fun LazyListScope.segmentedGroup(
     key: Any? = null,
@@ -92,9 +94,17 @@ fun LazyListScope.segmentedGroup(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     insetItem(key = key) {
-        SegmentedGroup(title = title?.let { stringResource(it) }, content = content)
+        CompositionLocalProvider(LocalGroupSpacingFollows provides true) {
+            SegmentedGroup(title = title?.let { stringResource(it) }, content = content)
+        }
     }
 }
+
+/**
+ * Whether at least [SegmentedListDefaults.GroupSpacing] follows the group, so its end may lie in
+ * it without being cut off: a group ending in a field leaves that spacing to the field's hint line.
+ */
+val LocalGroupSpacingFollows = staticCompositionLocalOf { false }
 
 /** Items of one group with the segmented gap between them, optionally below a [title]. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

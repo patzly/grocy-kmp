@@ -45,6 +45,15 @@ class GroupItemsTest {
     }
 
     @Test
+    fun aGroupEndingInAFieldLeavesItsSpacingToTheHintLine() {
+        // 20 dp from the field to the next group, not 20 and the group's 16
+        assertEquals(16.dp, endOverlap(lastIsField = true, spacingFollows = true))
+        assertEquals(0.dp, endOverlap(lastIsField = false, spacingFollows = true))
+        // At a dialog's end the hint line would be cut off
+        assertEquals(0.dp, endOverlap(lastIsField = true, spacingFollows = false))
+    }
+
+    @Test
     fun itemsKeepTheSegmentedGap() {
         assertEquals(2.dp, gapBefore(previousIsRow = true, isRow = true))
         assertEquals(0.dp, gapBefore(previousIsRow = null, isRow = true))

@@ -14,10 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
+import com.patrickzedler.grocy.core.design.component.LocalGroupSpacingFollows
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 
 /**
  * One part of a group: text fields standing on their own ([fieldItem], [fieldRow]) or a segmented
@@ -117,13 +120,18 @@ fun fieldRow(
 /**
  * Renders the [items] that are not null as one group: fields on their own, Material's outlined
  * fields keeping the room of a hint below them ([FormTextFieldDefaults.Spacing]), and the
- * segmented items that follow each other as one segmented run.
+ * segmented items that follow each other as one segmented run. Ending in a field in a list, the
+ * group leaves out its spacing to the next one ([endOverlap]): the field's hint line is it.
  */
 @Composable
 fun GroupItems(vararg items: GroupItem?) {
     val visible = items.filterNotNull()
     val places = segmentPlaces(visible.map { it is GroupItem.Row })
-    Column(Modifier.fillMaxWidth()) {
+    val overlap = endOverlap(
+        lastIsField = visible.lastOrNull() is GroupItem.Fields,
+        spacingFollows = LocalGroupSpacingFollows.current,
+    )
+    Column(Modifier.fillMaxWidth().overlapEnd(overlap)) {
         visible.forEachIndexed { index, item ->
             key(item.key ?: index) {
                 val gap = gapBefore(
@@ -147,6 +155,25 @@ fun GroupItems(vararg items: GroupItem?) {
                 }
             }
         }
+    }
+}
+
+/**
+ * How far the next group may come up into the end of one ending in a field ([lastIsField]):
+ * the group spacing, so the field's hint line alone keeps Material's spacing to it. A hint that
+ * appears stays in that line, a longer one makes the group taller. Only where the spacing
+ * follows ([spacingFollows]), elsewhere, e.g. at a dialog's end, the line would be cut off.
+ */
+internal fun endOverlap(lastIsField: Boolean, spacingFollows: Boolean): Dp =
+    if (lastIsField && spacingFollows) SegmentedListDefaults.GroupSpacing else 0.dp
+
+/** Measures as [overlap] shorter, so what follows comes up by it. */
+private fun Modifier.overlapEnd(overlap: Dp): Modifier {
+    if (overlap == 0.dp) return this
+    return layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val height = (placeable.height - overlap.roundToPx()).coerceAtLeast(0)
+        layout(placeable.width, height) { placeable.place(0, 0) }
     }
 }
 
