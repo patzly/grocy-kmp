@@ -47,7 +47,7 @@ import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.withTabularNumbers
 import com.patrickzedler.grocy.core.forms.ChangeError
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DateRangePickerHaptics
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
@@ -224,7 +224,7 @@ private fun SpendingsFilterBar(
                 onSelect = onProductGroupChange,
             )
         }
-        if (!state.isDefaultFilter) ClearFilterChip(onClick = onClearClick)
+        if (!state.isDefaultFilter) ClearFilterButton(onClick = onClearClick)
     }
 }
 

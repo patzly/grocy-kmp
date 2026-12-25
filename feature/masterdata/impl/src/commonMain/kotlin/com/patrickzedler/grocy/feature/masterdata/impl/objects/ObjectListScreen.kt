@@ -57,7 +57,7 @@ import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.smallIconButtonSize
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
@@ -315,7 +315,7 @@ private fun ObjectFilterBar(
             },
         )
         if (filter.isActive) {
-            ClearFilterChip(onClick = actions.onClearFilterClick)
+            ClearFilterButton(onClick = actions.onClearFilterClick)
         }
     }
 }

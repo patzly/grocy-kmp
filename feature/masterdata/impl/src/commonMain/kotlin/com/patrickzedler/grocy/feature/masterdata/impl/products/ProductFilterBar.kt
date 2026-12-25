@@ -3,7 +3,7 @@ package com.patrickzedler.grocy.feature.masterdata.impl.products
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.ProductGroupFilterChip
@@ -85,7 +85,7 @@ internal fun ProductFilterBar(
             onSortChange = { column, ascending -> onSortChange(ProductSort(column, ascending)) },
         )
         if (showClear) {
-            ClearFilterChip(onClick = onClearClick)
+            ClearFilterButton(onClick = onClearClick)
         }
     }
 }

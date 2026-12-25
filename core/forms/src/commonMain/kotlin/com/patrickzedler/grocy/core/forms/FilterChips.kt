@@ -10,11 +10,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.ChipShapes
 import androidx.compose.material3.DropdownMenuGroup
@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuItemShapes
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -128,38 +129,40 @@ fun ToggleFilterChip(label: String, selected: Boolean, onSelectedChange: (Boolea
     )
 }
 
-/** "Clear filter": an action, not an input to remove, so an assist chip with the reset icon. */
+/**
+ * "Clear filter": an action, so Material's outlined button in extra small (the expressive
+ * migration replaces assist chips with it), unchanged, with the reset icon. Small in large chips.
+ */
 @Composable
-fun ClearFilterChip(onClick: () -> Unit) {
+fun ClearFilterButton(onClick: () -> Unit) {
     val haptic = LocalHapticFeedback.current
-    AssistChip(
+    val height = clearFilterButtonHeight(LocalChipSize.current)
+    OutlinedButton(
         onClick = {
             haptic.confirm()
             onClick()
         },
-        modifier = Modifier.chipMinHeight().clickCursor(),
-        label = {
-            Text(stringResource(Res.string.products_filter_clear), style = chipTextStyle())
-        },
-        colors = AssistChipDefaults.assistChipColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        elevation = AssistChipDefaults.assistChipElevation(
-            elevation = 0.dp,
-            pressedElevation = 0.dp,
-            focusedElevation = 0.dp,
-            hoveredElevation = 0.dp,
-            draggedElevation = 0.dp,
-            disabledElevation = 0.dp,
-        ),
-        leadingIcon = {
-            Icon(
-                painter = painterResource(Res.drawable.ic_rounded_filter_list_off),
-                contentDescription = null,
-                modifier = Modifier.size(chipIconSize(AssistChipDefaults.IconSize)),
-            )
-        },
-    )
+        shapes = ButtonDefaults.shapesFor(height),
+        modifier = Modifier.heightIn(min = height).clickCursor(),
+        contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
+    ) {
+        Icon(
+            painter = painterResource(Res.drawable.ic_rounded_filter_list_off),
+            contentDescription = null,
+            modifier = Modifier.size(ButtonDefaults.iconSizeFor(height)),
+        )
+        Spacer(Modifier.width(ButtonDefaults.iconSpacingFor(height)))
+        Text(
+            stringResource(Res.string.products_filter_clear),
+            style = ButtonDefaults.textStyleFor(height),
+        )
+    }
+}
+
+/** Material's extra small button beside default chips, its small one beside large chips. */
+internal fun clearFilterButtonHeight(size: ChipSize): Dp = when (size) {
+    ChipSize.DEFAULT -> ButtonDefaults.ExtraSmallContainerHeight
+    ChipSize.LARGE -> ButtonDefaults.MinHeight
 }
 
 /**

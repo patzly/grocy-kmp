@@ -5,7 +5,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Every filter chip morphs its shape like Material's expressive chips (`docs/ui.md`). */
+/**
+ * Every filter chip morphs its shape like Material's expressive chips (`docs/ui.md`), and no
+ * assist or suggestion chip is left.
+ */
 class ChipShapesTest {
 
     // Gradle runs host tests in the module directory
@@ -13,10 +16,7 @@ class ChipShapesTest {
 
     @Test
     fun everyFilterChipHasTheExpressiveShapes() {
-        val sources = listOf("apps", "core", "feature")
-            .flatMap { File(root, it).walk().filter { file -> file.isSource() }.toList() }
-
-        val plain = sources.flatMap { file ->
+        val plain = sources().flatMap { file ->
             val text = file.readText()
             CHIP.findAll(text)
                 .filterNot { SHAPES in arguments(text, it.range.last) }
@@ -33,6 +33,35 @@ class ChipShapesTest {
             .sumOf { CHIP.findAll(it.readText()).count() }
 
         assertTrue(chips > 0)
+    }
+
+    @Test
+    fun noAssistOrSuggestionChipIsLeft() {
+        val chips = sources().flatMap { file ->
+            val text = file.readText()
+            RETIRED_CHIP.findAll(text)
+                .map { "${file.relativeTo(root).path}:${line(text, it.range.first)}" }
+        }
+
+        assertEquals(emptyList(), chips)
+    }
+
+    @Test
+    fun clearFilterIsMaterialsOutlinedButtonUnchanged() {
+        val text = File(root, FILTER_CHIPS).readText()
+        val open = text.indexOf("OutlinedButton(", text.indexOf("fun ClearFilterButton("))
+        val arguments = arguments(text, open + "OutlinedButton".length)
+
+        assertTrue("shapes = ButtonDefaults.shapesFor(height)" in arguments)
+        assertTrue("colors =" !in arguments && "border =" !in arguments)
+        assertTrue("elevation =" !in arguments)
+    }
+
+    @Test
+    fun aRetiredChipIsFound() {
+        assertTrue(RETIRED_CHIP.containsMatchIn("ElevatedAssistChip(onClick = {})"))
+        assertTrue(RETIRED_CHIP.containsMatchIn("SuggestionChip(onClick = {})"))
+        assertTrue(!RETIRED_CHIP.containsMatchIn("FilterChip(selected = true)"))
     }
 
     @Test
@@ -61,6 +90,9 @@ class ChipShapesTest {
         return text.substring(open)
     }
 
+    private fun sources(): List<File> = listOf("apps", "core", "feature")
+        .flatMap { File(root, it).walk().filter { file -> file.isSource() }.toList() }
+
     private fun line(text: String, index: Int): Int = text.take(index).count { it == '\n' } + 1
 
     private fun File.isSource(): Boolean =
@@ -68,10 +100,15 @@ class ChipShapesTest {
 
     private companion object {
         const val THIS_FILE = "ChipShapesTest.kt"
+        const val FILTER_CHIPS =
+            "core/forms/src/commonMain/kotlin/com/patrickzedler/grocy/core/forms/FilterChips.kt"
 
         // Calls of Material's filter chip; the match ends at the opening parenthesis
         val CHIP = Regex("""(?<![\w.])(Elevated)?FilterChip\(""")
 
         const val SHAPES = "shapes = filterChipShapes()"
+
+        // The expressive migration replaces assist and suggestion chips with buttons
+        val RETIRED_CHIP = Regex("""(?<![\w.])(Elevated)?(Assist|Suggestion)Chip\(""")
     }
 }

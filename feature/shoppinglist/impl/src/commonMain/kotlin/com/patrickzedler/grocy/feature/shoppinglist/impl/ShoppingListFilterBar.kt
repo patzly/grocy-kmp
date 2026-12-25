@@ -2,7 +2,7 @@ package com.patrickzedler.grocy.feature.shoppinglist.impl
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
@@ -118,7 +118,7 @@ internal fun ShoppingListFilterBar(
             onCheckedChange = onFieldShownChange,
         )
         if (state.status != null) {
-            ClearFilterChip(onClick = onClearClick)
+            ClearFilterButton(onClick = onClearClick)
         }
     }
 }

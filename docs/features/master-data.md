@@ -43,10 +43,12 @@ number of objects once known.
   where objects can be disabled). `buildObjectList` filters, sorts (empty values last, ties by
   name) and searches every column.
 - Userfields filter by entity (Grocy's entity list); every "Configure userfields" opens them.
-- Filter chips (`FilterChipRow`, `DropdownFilterChip`, `ShowDisabledChip`, `SortChip`,
-  `ClearFilterChip`) lie directly on the background, centered while they fit, else scrolling
+- Filter chips (`FilterChipRow`, `DropdownFilterChip`, `ShowDisabledChip`, `SortChip`) and
+  `ClearFilterButton` lie directly on the background, centered while they fit, else scrolling
   sideways to the screen's edges. Chips have no elevation in any state: the web draws an outlined
-  chip's hover elevation as a dark frame.
+  chip's hover elevation as a dark frame. "Clear filter" is an action, and the expressive
+  migration replaces assist chips with buttons: Material's outlined button in extra small,
+  unchanged (small beside the shopping mode's large chips).
 - "Ungrouped" for products without a product group is offered like on Grocy's spendings report.
 - The search is an item of its own below the chips; back closes it first.
 - Searches that find barcodes (stock overview, shopping list, products) have a camera button

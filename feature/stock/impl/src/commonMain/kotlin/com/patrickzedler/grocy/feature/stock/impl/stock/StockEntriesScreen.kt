@@ -38,7 +38,7 @@ import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.ItemButton
@@ -267,7 +267,7 @@ private fun StockEntryFilterBar(
             )
         }
         if (filter.isActive) {
-            ClearFilterChip(onClick = viewModel::clearFilter)
+            ClearFilterButton(onClick = viewModel::clearFilter)
         }
     }
 }

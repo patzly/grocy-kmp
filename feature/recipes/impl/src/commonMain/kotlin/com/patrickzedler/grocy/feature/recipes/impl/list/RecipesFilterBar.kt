@@ -2,7 +2,7 @@ package com.patrickzedler.grocy.feature.recipes.impl.list
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
@@ -102,7 +102,7 @@ internal fun RecipesFilterBar(
             onCheckedChange = onFieldShownChange,
         )
         if (state.filter.isActive) {
-            ClearFilterChip(onClick = onClearClick)
+            ClearFilterButton(onClick = onClearClick)
         }
     }
 }

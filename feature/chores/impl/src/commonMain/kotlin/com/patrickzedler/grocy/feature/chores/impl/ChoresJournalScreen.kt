@@ -46,7 +46,7 @@ import com.patrickzedler.grocy.core.design.component.insetItems
 import com.patrickzedler.grocy.core.design.component.rememberContextMenuState
 import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DisabledAlpha
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FieldChip
@@ -307,7 +307,7 @@ private fun ChoresJournalFilterBar(
             onCheckedChange = viewModel::setFieldShown,
         )
         if (state.filter.isActive) {
-            ClearFilterChip(onClick = viewModel::clearFilter)
+            ClearFilterButton(onClick = viewModel::clearFilter)
         }
     }
 }

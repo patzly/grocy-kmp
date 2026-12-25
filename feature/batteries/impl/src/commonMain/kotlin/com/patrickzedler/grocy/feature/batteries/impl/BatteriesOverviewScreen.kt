@@ -34,7 +34,7 @@ import com.patrickzedler.grocy.core.design.component.ShortcutAction
 import com.patrickzedler.grocy.core.design.component.edgeToEdgeItem
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.insetItems
-import com.patrickzedler.grocy.core.forms.ClearFilterChip
+import com.patrickzedler.grocy.core.forms.ClearFilterButton
 import com.patrickzedler.grocy.core.forms.DropdownFilterChip
 import com.patrickzedler.grocy.core.forms.FilterChipRow
 import com.patrickzedler.grocy.core.forms.MultiSelectChip
@@ -292,7 +292,7 @@ private fun BatteriesFilterBar(
             onCheckedChange = viewModel::setFieldShown,
         )
         if (state.status != null) {
-            ClearFilterChip(onClick = viewModel::clearFilter)
+            ClearFilterButton(onClick = viewModel::clearFilter)
         }
     }
 }
