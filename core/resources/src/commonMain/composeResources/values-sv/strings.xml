@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Skanna förfallodatum</string>
   <string name="scanner_scan_due_dates_description">Läser datumet som är tryckt på förpackningar med ML Kit</string>
   <string name="scanner_camera">Kamera</string>
+  <string name="scanner_camera_used">Kamera som används</string>
   <string name="scanner_front_camera">Frontkamera</string>
   <string name="scanner_front_camera_description">Skannar med kameran på skärmsidan, t.ex. på en surfplatta på väggen</string>
   <string name="scanner_back_camera">Bakre kamera</string>
@@ -1703,6 +1704,7 @@
   <string name="behavior_barcode_amount_hint">När en produkt skapas under ett köp används den angivna mängden när streckkoden skapas</string>
   <string name="behavior_brand_in_name">Märke i produktnamnet</string>
   <string name="behavior_brand_in_name_hint">Sätter märket före namnet på en produkt som fylls i från en databas, t.ex. ”Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">Appgenvägar</string>
   <string name="behavior_shortcuts_hint">Håll ned appikonen för att öppna en av de här sidorna direkt. De flesta startskärmsappar visar bara de fyra eller fem första av dem som är påslagna, i den här ordningen.</string>
   <string name="behavior_shortcuts_selected">%1$d av %2$d valda</string>
   <string name="product_facts_look_up">Slå upp streckkod</string>
