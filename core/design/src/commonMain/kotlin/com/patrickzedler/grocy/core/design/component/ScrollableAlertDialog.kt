@@ -163,7 +163,13 @@ fun ScrollableAlertDialog(
                     .semantics { this.paneTitle = paneTitle },
                 propagateMinConstraints = true,
             ) {
-                content()
+                // Expressive's dialogs have outlined fields, none connected
+                CompositionLocalProvider(
+                    LocalFormFieldStyle provides FormFieldStyle.Outlined,
+                    LocalFieldConnection provides null,
+                ) {
+                    content()
+                }
             }
         }
     }

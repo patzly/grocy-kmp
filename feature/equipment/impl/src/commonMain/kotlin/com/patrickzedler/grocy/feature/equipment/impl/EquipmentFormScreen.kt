@@ -33,6 +33,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
@@ -95,25 +96,28 @@ internal fun EquipmentFormScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                fieldItem {
-                    TextItem(
-                        state = form.name,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(Res.string.product_name),
-                        required = true,
-                        error = fieldErrorText(
-                            errors[ObjectField.NAME],
-                            Res.string.product_name_required,
-                        ),
-                    )
-                },
-                fieldItem {
-                    TextItem(
-                        state = form.notes,
-                        label = stringResource(Res.string.equipment_notes),
-                        multiLine = true,
-                    )
-                },
+                // The name and the notes of the equipment belong together
+                connectedFields(
+                    fieldItem {
+                        TextItem(
+                            state = form.name,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(Res.string.product_name),
+                            required = true,
+                            error = fieldErrorText(
+                                errors[ObjectField.NAME],
+                                Res.string.product_name_required,
+                            ),
+                        )
+                    },
+                    fieldItem {
+                        TextItem(
+                            state = form.notes,
+                            label = stringResource(Res.string.equipment_notes),
+                            multiLine = true,
+                        )
+                    },
+                ),
             )
         }
         segmentedGroup(key = "manual", title = Res.string.equipment_manual) {

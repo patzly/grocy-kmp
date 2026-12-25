@@ -495,6 +495,7 @@ fun SearchableDropdownField(
             supportingText = (if (showUnmatched) unmatchedText else supportingText)
                 ?.let { { Text(it) } },
             isError = isError || showUnmatched,
+            errorMessage = if (showUnmatched) unmatchedText else supportingText.takeIf { isError },
             // Names are chosen from the suggestions, autocorrect would only change what they find
             keyboardOptions = KeyboardOptions(
                 autoCorrectEnabled = false,

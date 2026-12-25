@@ -152,6 +152,7 @@ private fun userfieldItem(
                     label = { Text(stringResource(Res.string.product_userfield_link)) },
                     supportingText = errorText?.let { { Text(it) } },
                     isError = errorText != null,
+                    errorMessage = errorText,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,
                         autoCorrectEnabled = false,

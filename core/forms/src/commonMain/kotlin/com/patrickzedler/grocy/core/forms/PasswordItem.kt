@@ -60,6 +60,7 @@ fun PasswordItem(
             }
         },
         isError = error != null,
+        errorMessage = error,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password,
             autoCorrectEnabled = false,

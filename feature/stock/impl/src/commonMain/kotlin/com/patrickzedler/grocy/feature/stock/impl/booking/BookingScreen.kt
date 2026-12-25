@@ -73,6 +73,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
@@ -348,8 +349,11 @@ private fun LazyListScope.bookingForm(
     when (kind) {
         BookingKind.CONSUME, BookingKind.TRANSFER -> segmentedGroup(key = "source") {
             GroupItems(
-                sourceLocationItem(viewModel, options),
-                toLocationItem(viewModel, options),
+                // A transfer's from and to belong together
+                connectedFields(
+                    sourceLocationItem(viewModel, options),
+                    toLocationItem(viewModel, options),
+                ),
                 specificEntrySwitchItem(viewModel),
                 specificEntryItem(viewModel, options),
                 spoiledItem(viewModel),

@@ -282,6 +282,7 @@ private fun TimeoutTextField(timeout: TimeoutField, error: String?) {
             Text(error ?: stringResource(Res.string.settings_network_loading_timeout_hint))
         },
         isError = error != null,
+        errorMessage = error,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number,
             imeAction = ImeAction.Done,
@@ -325,6 +326,7 @@ private fun ProxyHostField(fields: ProxyFields, storedHostMissing: Boolean, enab
         label = { Text(stringResource(Res.string.settings_network_proxy_host)) },
         supportingText = supporting?.let { { Text(it) } },
         isError = fields.hostInvalid,
+        errorMessage = supporting,
         keyboardOptions = KeyboardOptions(
             autoCorrectEnabled = false,
             keyboardType = KeyboardType.Uri,
@@ -344,6 +346,7 @@ private fun ProxyPortField(fields: ProxyFields, enabled: Boolean) {
         label = { Text(stringResource(Res.string.settings_network_proxy_port)) },
         supportingText = error?.let { { Text(it) } },
         isError = error != null,
+        errorMessage = error,
         // The last field of the page: done closes the keyboard
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number,

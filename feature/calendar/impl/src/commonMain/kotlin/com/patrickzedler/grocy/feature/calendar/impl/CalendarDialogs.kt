@@ -297,17 +297,16 @@ private fun CalendarColorDialog(
                         }
                     }
                 }
+                val invalid = stringResource(Res.string.calendar_color_invalid)
+                    .takeIf { showsError && chosen == null }
                 FormTextField(
                     state = text,
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(Res.string.calendar_color_code)) },
                     leadingIcon = { ColorMark(chosen.orEmpty()) },
-                    isError = showsError && chosen == null,
-                    supportingText = if (showsError && chosen == null) {
-                        { Text(stringResource(Res.string.calendar_color_invalid)) }
-                    } else {
-                        null
-                    },
+                    isError = invalid != null,
+                    errorMessage = invalid,
+                    supportingText = invalid?.let { { Text(it) } },
                     keyboardOptions = KeyboardOptions(
                         autoCorrectEnabled = false,
                         imeAction = ImeAction.Done,

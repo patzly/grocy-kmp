@@ -19,6 +19,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
@@ -98,75 +99,81 @@ internal fun UserfieldScreen(
                         ),
                     )
                 },
-                fieldItem {
-                    TextItem(
-                        state = form.name,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(Res.string.product_name),
-                        required = true,
-                        help = stringResource(Res.string.userfield_name_hint),
-                        error = fieldErrorText(
-                            errors[ObjectField.NAME],
-                            Res.string.userfield_name_invalid,
-                        ),
-                        keyboardType = KeyboardType.Ascii,
-                    )
-                },
-                fieldItem {
-                    TextItem(
-                        state = form.caption,
-                        label = stringResource(Res.string.userfield_caption),
-                        required = true,
-                        help = stringResource(Res.string.userfield_caption_hint),
-                        error = fieldErrorText(
-                            errors[ObjectField.CAPTION],
-                            Res.string.userfield_caption_required,
-                        ),
-                    )
-                },
-                fieldRow(
+                // The name and the caption users see belong together
+                connectedFields(
                     fieldItem {
                         TextItem(
-                            state = form.sortNumber,
-                            label = stringResource(Res.string.userfield_sort_number),
-                            help = stringResource(Res.string.userfield_sort_number_hint),
-                            error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
-                            keyboardType = KeyboardType.Number,
-                            stepper = NumberStepper(min = 0.0),
+                            state = form.name,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(Res.string.product_name),
+                            required = true,
+                            help = stringResource(Res.string.userfield_name_hint),
+                            error = fieldErrorText(
+                                errors[ObjectField.NAME],
+                                Res.string.userfield_name_invalid,
+                            ),
+                            keyboardType = KeyboardType.Ascii,
                         )
                     },
                     fieldItem {
-                        DropdownItem(
-                            label = stringResource(Res.string.userfield_type),
+                        TextItem(
+                            state = form.caption,
+                            label = stringResource(Res.string.userfield_caption),
                             required = true,
-                            options = GrocyUserfieldTypes.map {
-                                DropdownOption(it.ordinal, stringResource(it.label))
-                            },
-                            selectedId = type?.ordinal,
-                            onSelectedIdChange = { id ->
-                                form.type = GrocyUserfieldTypes.firstOrNull { it.ordinal == id }
-                            },
-                            onUnmatchedChange = { form.setUnmatched(UserfieldChoice.TYPE, it) },
+                            help = stringResource(Res.string.userfield_caption_hint),
                             error = fieldErrorText(
-                                errors[ObjectField.TYPE],
-                                Res.string.userfield_type_required,
+                                errors[ObjectField.CAPTION],
+                                Res.string.userfield_caption_required,
                             ),
                         )
                     },
-                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
                 ),
-                if (type?.hasOptions == true) {
-                    fieldItem {
-                        TextItem(
-                            state = form.config,
-                            label = stringResource(Res.string.userfield_config),
-                            hint = stringResource(Res.string.userfield_config_hint),
-                            multiLine = true,
-                        )
-                    }
-                } else {
-                    null
-                },
+                // The options belong to the type
+                connectedFields(
+                    fieldRow(
+                        fieldItem {
+                            TextItem(
+                                state = form.sortNumber,
+                                label = stringResource(Res.string.userfield_sort_number),
+                                help = stringResource(Res.string.userfield_sort_number_hint),
+                                error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
+                                keyboardType = KeyboardType.Number,
+                                stepper = NumberStepper(min = 0.0),
+                            )
+                        },
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.userfield_type),
+                                required = true,
+                                options = GrocyUserfieldTypes.map {
+                                    DropdownOption(it.ordinal, stringResource(it.label))
+                                },
+                                selectedId = type?.ordinal,
+                                onSelectedIdChange = { id ->
+                                    form.type = GrocyUserfieldTypes.firstOrNull { it.ordinal == id }
+                                },
+                                onUnmatchedChange = { form.setUnmatched(UserfieldChoice.TYPE, it) },
+                                error = fieldErrorText(
+                                    errors[ObjectField.TYPE],
+                                    Res.string.userfield_type_required,
+                                ),
+                            )
+                        },
+                        minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    ),
+                    if (type?.hasOptions == true) {
+                        fieldItem {
+                            TextItem(
+                                state = form.config,
+                                label = stringResource(Res.string.userfield_config),
+                                hint = stringResource(Res.string.userfield_config_hint),
+                                multiLine = true,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
                 if (type?.hasDefaultValue == true) {
                     rowItem { index, count ->
                         ChoiceItem(
@@ -251,30 +258,33 @@ internal fun UserentityScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                fieldItem {
-                    TextItem(
-                        state = form.name,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(Res.string.product_name),
-                        required = true,
-                        error = fieldErrorText(
-                            errors[ObjectField.NAME],
-                            Res.string.userfield_name_invalid,
-                        ),
-                        keyboardType = KeyboardType.Ascii,
-                    )
-                },
-                fieldItem {
-                    TextItem(
-                        state = form.caption,
-                        label = stringResource(Res.string.userfield_caption),
-                        required = true,
-                        error = fieldErrorText(
-                            errors[ObjectField.CAPTION],
-                            Res.string.userfield_caption_required,
-                        ),
-                    )
-                },
+                // The name and the caption users see belong together
+                connectedFields(
+                    fieldItem {
+                        TextItem(
+                            state = form.name,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(Res.string.product_name),
+                            required = true,
+                            error = fieldErrorText(
+                                errors[ObjectField.NAME],
+                                Res.string.userfield_name_invalid,
+                            ),
+                            keyboardType = KeyboardType.Ascii,
+                        )
+                    },
+                    fieldItem {
+                        TextItem(
+                            state = form.caption,
+                            label = stringResource(Res.string.userfield_caption),
+                            required = true,
+                            error = fieldErrorText(
+                                errors[ObjectField.CAPTION],
+                                Res.string.userfield_caption_required,
+                            ),
+                        )
+                    },
+                ),
                 fieldItem {
                     TextItem(
                         state = form.description,

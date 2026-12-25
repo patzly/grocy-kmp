@@ -34,18 +34,17 @@ class FormTextFieldTest {
                         )
                         val case = "hue $hue $style $contrast dark $isDark"
 
-                        // Material's tonal colors on the screen's and the dialog's background:
-                        // text and label (WCAG 1.4.3), the cursor and an error's outline and
-                        // icon (1.4.11)
-                        for (background in listOf(
-                            scheme.surfaceContainer,
-                            scheme.surfaceContainerHigh,
-                        )) {
-                            assertTrue(contrast(scheme.onSurface, background) >= 4.5f, case)
-                            assertTrue(contrast(scheme.onSurfaceVariant, background) >= 4.5f, case)
-                            assertTrue(contrast(scheme.primary, background) >= 3f, case)
-                            assertTrue(contrast(scheme.error, background) >= 3f, case)
-                        }
+                        // Filled on a page: text and label on the fill (WCAG 1.4.3), the cursor
+                        val fill = scheme.surfaceContainerHighest
+                        assertTrue(contrast(scheme.onSurface, fill) >= 4.5f, case)
+                        assertTrue(contrast(scheme.onSurfaceVariant, fill) >= 4.5f, case)
+                        assertTrue(contrast(scheme.primary, fill) >= 3f, case)
+                        // Outlined in a dialog: text, label, the cursor and an error's outline
+                        val dialog = scheme.surfaceContainerHigh
+                        assertTrue(contrast(scheme.onSurface, dialog) >= 4.5f, case)
+                        assertTrue(contrast(scheme.onSurfaceVariant, dialog) >= 4.5f, case)
+                        assertTrue(contrast(scheme.primary, dialog) >= 3f, case)
+                        assertTrue(contrast(scheme.error, dialog) >= 3f, case)
                     }
                 }
             }

@@ -69,6 +69,7 @@ internal fun SettingNumberItem(
             }
         },
         isError = errorText != null,
+        errorMessage = errorText,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Decimal,
             imeAction = ImeAction.Next,

@@ -17,6 +17,7 @@ import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
@@ -78,60 +79,66 @@ internal fun TaskScreen(
         segmentedGroup(key = "general-${viewModel.generation}") {
             val categories = taskCategoryChoices(options.categories, form.initialCategoryId)
             GroupItems(
-                fieldItem {
-                    TextItem(
-                        state = form.name,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(Res.string.product_name),
-                        required = true,
-                        error = fieldErrorText(
-                            errors[ObjectField.NAME],
-                            Res.string.product_name_required,
-                        ),
-                    )
-                },
-                fieldItem {
-                    TextItem(
-                        state = form.description,
-                        label = stringResource(Res.string.product_description),
-                        multiLine = true,
-                    )
-                },
-                fieldItem {
-                    DateTextItem(
-                        state = form.dueDate,
-                        label = stringResource(Res.string.task_due),
-                        error = fieldErrorText(errors[ObjectField.DUE_DATE]),
-                    )
-                },
-                fieldItem {
-                    DropdownItem(
-                        label = stringResource(Res.string.task_category),
-                        options = categories.map { DropdownOption(it.id, it.name) },
-                        selectedId = form.categoryId,
-                        onSelectedIdChange = { form.categoryId = it },
-                        onUnmatchedChange = { form.isCategoryUnmatched = it },
-                        optional = true,
-                        isLastField = !viewModel.hasUserfields && options.users.isEmpty(),
-                    )
-                },
-                if (options.users.isNotEmpty()) {
+                // What the task is: its name and description
+                connectedFields(
+                    fieldItem {
+                        TextItem(
+                            state = form.name,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(Res.string.product_name),
+                            required = true,
+                            error = fieldErrorText(
+                                errors[ObjectField.NAME],
+                                Res.string.product_name_required,
+                            ),
+                        )
+                    },
+                    fieldItem {
+                        TextItem(
+                            state = form.description,
+                            label = stringResource(Res.string.product_description),
+                            multiLine = true,
+                        )
+                    },
+                ),
+                // When, in which category and for whom: how the task is planned
+                connectedFields(
+                    fieldItem {
+                        DateTextItem(
+                            state = form.dueDate,
+                            label = stringResource(Res.string.task_due),
+                            error = fieldErrorText(errors[ObjectField.DUE_DATE]),
+                        )
+                    },
                     fieldItem {
                         DropdownItem(
-                            label = stringResource(Res.string.chores_assigned_to),
-                            options = options.users.map {
-                                DropdownOption(it.id, it.displayName)
-                            },
-                            selectedId = form.assignedUserId,
-                            onSelectedIdChange = { form.assignedUserId = it },
-                            onUnmatchedChange = { form.isUserUnmatched = it },
+                            label = stringResource(Res.string.task_category),
+                            options = categories.map { DropdownOption(it.id, it.name) },
+                            selectedId = form.categoryId,
+                            onSelectedIdChange = { form.categoryId = it },
+                            onUnmatchedChange = { form.isCategoryUnmatched = it },
                             optional = true,
-                            isLastField = !viewModel.hasUserfields,
+                            isLastField = !viewModel.hasUserfields && options.users.isEmpty(),
                         )
-                    }
-                } else {
-                    null
-                },
+                    },
+                    if (options.users.isNotEmpty()) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.chores_assigned_to),
+                                options = options.users.map {
+                                    DropdownOption(it.id, it.displayName)
+                                },
+                                selectedId = form.assignedUserId,
+                                onSelectedIdChange = { form.assignedUserId = it },
+                                onUnmatchedChange = { form.isUserUnmatched = it },
+                                optional = true,
+                                isLastField = !viewModel.hasUserfields,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
             )
         }
     }

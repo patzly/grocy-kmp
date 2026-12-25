@@ -81,6 +81,7 @@ import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnsavedChangesDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.objectActionItems
@@ -556,43 +557,46 @@ private fun LazyListScope.productForm(
     if (features.locations || features.stores) {
         segmentedGroup(key = "location", title = Res.string.product_group_location) {
             GroupItems(
-                if (features.locations) {
-                    fieldItem {
-                        DropdownItem(
-                            label = stringResource(Res.string.product_location),
-                            required = true,
-                            options = locations,
-                            selectedId = form.locationId,
-                            onSelectedIdChange = { form.locationId = it },
-                            onUnmatchedChange = {
-                                form.setUnmatched(ProductChoice.LOCATION, it)
-                            },
-                            error = fieldErrorText(
-                                errors[ProductField.LOCATION],
-                                Res.string.product_location_required,
-                            ),
-                        )
-                    }
-                } else {
-                    null
-                },
-                if (features.locations) {
-                    fieldItem {
-                        DropdownItem(
-                            label = stringResource(Res.string.product_consume_location),
-                            options = locations,
-                            selectedId = form.defaultConsumeLocationId,
-                            onSelectedIdChange = { form.defaultConsumeLocationId = it },
-                            onUnmatchedChange = {
-                                form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
-                            },
-                            help = stringResource(Res.string.product_consume_location_hint),
-                            optional = true,
-                        )
-                    }
-                } else {
-                    null
-                },
+                // Where the product is stored and where it is consumed from belong together
+                connectedFields(
+                    if (features.locations) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.product_location),
+                                required = true,
+                                options = locations,
+                                selectedId = form.locationId,
+                                onSelectedIdChange = { form.locationId = it },
+                                onUnmatchedChange = {
+                                    form.setUnmatched(ProductChoice.LOCATION, it)
+                                },
+                                error = fieldErrorText(
+                                    errors[ProductField.LOCATION],
+                                    Res.string.product_location_required,
+                                ),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (features.locations) {
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.product_consume_location),
+                                options = locations,
+                                selectedId = form.defaultConsumeLocationId,
+                                onSelectedIdChange = { form.defaultConsumeLocationId = it },
+                                onUnmatchedChange = {
+                                    form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
+                                },
+                                help = stringResource(Res.string.product_consume_location_hint),
+                                optional = true,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
                 if (features.locations && features.opening) {
                     rowItem { index, count ->
                         SegmentedSwitchItem(
@@ -692,42 +696,45 @@ private fun LazyListScope.productForm(
                     error = fieldErrorText(errors[ProductField.QU_STOCK], required),
                 )
             },
-            fieldItem {
-                DropdownItem(
-                    label = stringResource(Res.string.product_qu_purchase),
-                    required = true,
-                    options = unitOptions,
-                    selectedId = form.quIdPurchase,
-                    onSelectedIdChange = { form.quIdPurchase = it },
-                    onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PURCHASE, it) },
-                    help = stringResource(Res.string.product_qu_purchase_hint),
-                    error = fieldErrorText(errors[ProductField.QU_PURCHASE], required),
-                )
-            },
-            fieldItem {
-                DropdownItem(
-                    label = stringResource(Res.string.product_qu_consume),
-                    required = true,
-                    options = unitOptions,
-                    selectedId = form.quIdConsume,
-                    onSelectedIdChange = { form.quIdConsume = it },
-                    onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_CONSUME, it) },
-                    help = stringResource(Res.string.product_qu_consume_hint),
-                    error = fieldErrorText(errors[ProductField.QU_CONSUME], required),
-                )
-            },
-            fieldItem {
-                DropdownItem(
-                    label = stringResource(Res.string.product_qu_price),
-                    required = true,
-                    options = unitOptions,
-                    selectedId = form.quIdPrice,
-                    onSelectedIdChange = { form.quIdPrice = it },
-                    onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PRICE, it) },
-                    help = stringResource(Res.string.product_qu_price_hint),
-                    error = fieldErrorText(errors[ProductField.QU_PRICE], required),
-                )
-            },
+            // The default units of purchases, consumption and prices belong together
+            connectedFields(
+                fieldItem {
+                    DropdownItem(
+                        label = stringResource(Res.string.product_qu_purchase),
+                        required = true,
+                        options = unitOptions,
+                        selectedId = form.quIdPurchase,
+                        onSelectedIdChange = { form.quIdPurchase = it },
+                        onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PURCHASE, it) },
+                        help = stringResource(Res.string.product_qu_purchase_hint),
+                        error = fieldErrorText(errors[ProductField.QU_PURCHASE], required),
+                    )
+                },
+                fieldItem {
+                    DropdownItem(
+                        label = stringResource(Res.string.product_qu_consume),
+                        required = true,
+                        options = unitOptions,
+                        selectedId = form.quIdConsume,
+                        onSelectedIdChange = { form.quIdConsume = it },
+                        onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_CONSUME, it) },
+                        help = stringResource(Res.string.product_qu_consume_hint),
+                        error = fieldErrorText(errors[ProductField.QU_CONSUME], required),
+                    )
+                },
+                fieldItem {
+                    DropdownItem(
+                        label = stringResource(Res.string.product_qu_price),
+                        required = true,
+                        options = unitOptions,
+                        selectedId = form.quIdPrice,
+                        onSelectedIdChange = { form.quIdPrice = it },
+                        onUnmatchedChange = { form.setUnmatched(ProductChoice.QU_PRICE, it) },
+                        help = stringResource(Res.string.product_qu_price_hint),
+                        error = fieldErrorText(errors[ProductField.QU_PRICE], required),
+                    )
+                },
+            ),
         )
     }
 
@@ -1022,45 +1029,48 @@ private fun DueDateItems(
         } else {
             null
         },
-        if (features.dueDates && features.opening) {
-            fieldItem {
-                DaysItem(
-                    state = form.defaultDueDaysAfterOpen,
-                    label = Res.string.product_due_days_after_open,
-                    help = Res.string.product_due_days_after_open_hint,
-                    error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
-                    min = 0.0,
-                )
-            }
-        } else {
-            null
-        },
-        if (features.freezing) {
-            fieldItem {
-                DaysItem(
-                    state = form.defaultDueDaysAfterFreezing,
-                    label = Res.string.product_due_days_after_freezing,
-                    help = Res.string.product_due_days_after_freezing_hint,
-                    error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
-                    min = -1.0,
-                )
-            }
-        } else {
-            null
-        },
-        if (features.freezing) {
-            fieldItem {
-                DaysItem(
-                    state = form.defaultDueDaysAfterThawing,
-                    label = Res.string.product_due_days_after_thawing,
-                    help = Res.string.product_due_days_after_thawing_hint,
-                    error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
-                    min = 0.0,
-                )
-            }
-        } else {
-            null
-        },
+        // The due days after opening, freezing and thawing belong together
+        connectedFields(
+            if (features.dueDates && features.opening) {
+                fieldItem {
+                    DaysItem(
+                        state = form.defaultDueDaysAfterOpen,
+                        label = Res.string.product_due_days_after_open,
+                        help = Res.string.product_due_days_after_open_hint,
+                        error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
+                        min = 0.0,
+                    )
+                }
+            } else {
+                null
+            },
+            if (features.freezing) {
+                fieldItem {
+                    DaysItem(
+                        state = form.defaultDueDaysAfterFreezing,
+                        label = Res.string.product_due_days_after_freezing,
+                        help = Res.string.product_due_days_after_freezing_hint,
+                        error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
+                        min = -1.0,
+                    )
+                }
+            } else {
+                null
+            },
+            if (features.freezing) {
+                fieldItem {
+                    DaysItem(
+                        state = form.defaultDueDaysAfterThawing,
+                        label = Res.string.product_due_days_after_thawing,
+                        help = Res.string.product_due_days_after_thawing_hint,
+                        error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
+                        min = 0.0,
+                    )
+                }
+            } else {
+                null
+            },
+        ),
         if (features.freezing) {
             rowItem { index, count ->
                 SegmentedSwitchItem(
@@ -1146,31 +1156,34 @@ private fun MoreItems(
                 stepper = NumberStepper(min = 0.0),
             )
         },
-        fieldItem {
-            TextItem(
-                state = form.quickConsumeAmount,
-                label = stringResource(Res.string.product_quick_consume_amount),
-                required = true,
-                help = stringResource(Res.string.product_quick_consume_amount_hint),
-                error = fieldErrorText(errors[ProductField.QUICK_CONSUME_AMOUNT]),
-                suffix = stockUnit?.pluralName,
-                keyboardType = KeyboardType.Decimal,
-                stepper = NumberStepper.Positive,
-            )
-        },
-        fieldItem {
-            TextItem(
-                state = form.quickOpenAmount,
-                isLastField = state.userfields.isEmpty(),
-                label = stringResource(Res.string.product_quick_open_amount),
-                required = true,
-                help = stringResource(Res.string.product_quick_open_amount_hint),
-                error = fieldErrorText(errors[ProductField.QUICK_OPEN_AMOUNT]),
-                suffix = stockUnit?.pluralName,
-                keyboardType = KeyboardType.Decimal,
-                stepper = NumberStepper.Positive,
-            )
-        },
+        // The quick consume and open amounts belong together
+        connectedFields(
+            fieldItem {
+                TextItem(
+                    state = form.quickConsumeAmount,
+                    label = stringResource(Res.string.product_quick_consume_amount),
+                    required = true,
+                    help = stringResource(Res.string.product_quick_consume_amount_hint),
+                    error = fieldErrorText(errors[ProductField.QUICK_CONSUME_AMOUNT]),
+                    suffix = stockUnit?.pluralName,
+                    keyboardType = KeyboardType.Decimal,
+                    stepper = NumberStepper.Positive,
+                )
+            },
+            fieldItem {
+                TextItem(
+                    state = form.quickOpenAmount,
+                    isLastField = state.userfields.isEmpty(),
+                    label = stringResource(Res.string.product_quick_open_amount),
+                    required = true,
+                    help = stringResource(Res.string.product_quick_open_amount_hint),
+                    error = fieldErrorText(errors[ProductField.QUICK_OPEN_AMOUNT]),
+                    suffix = stockUnit?.pluralName,
+                    keyboardType = KeyboardType.Decimal,
+                    stepper = NumberStepper.Positive,
+                )
+            },
+        ),
         if (features.labelPrinter) {
             rowItem { index, count ->
                 ChoiceItem(

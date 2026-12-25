@@ -286,6 +286,7 @@ fun TextItem(
                 }
             },
             isError = shownError != null,
+            errorMessage = shownError,
             keyboardOptions = KeyboardOptions(
                 capitalization = if (keyboardType == KeyboardType.Text && autoCorrect) {
                     KeyboardCapitalization.Sentences

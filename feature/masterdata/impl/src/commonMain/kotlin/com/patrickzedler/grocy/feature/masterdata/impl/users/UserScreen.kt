@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.forms.PasswordItem
 import com.patrickzedler.grocy.core.forms.PictureDialog
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
@@ -89,33 +90,36 @@ internal fun UserScreen(
         val showsPassword = viewModel.isNew || form.changePassword
         segmentedGroup(key = "general") {
             GroupItems(
-                fieldItem {
-                    TextItem(
-                        state = form.username,
-                        autoFocus = viewModel.isNew,
-                        label = stringResource(Res.string.user_username),
-                        required = true,
-                        error = fieldErrorText(
-                            errors[ObjectField.USERNAME],
-                            Res.string.user_username_required,
-                        ),
-                        autoCorrect = false,
-                    )
-                },
-                fieldRow(
+                // The user's login name and full name belong together
+                connectedFields(
                     fieldItem {
                         TextItem(
-                            state = form.firstName,
-                            label = stringResource(Res.string.user_first_name),
+                            state = form.username,
+                            autoFocus = viewModel.isNew,
+                            label = stringResource(Res.string.user_username),
+                            required = true,
+                            error = fieldErrorText(
+                                errors[ObjectField.USERNAME],
+                                Res.string.user_username_required,
+                            ),
+                            autoCorrect = false,
                         )
                     },
-                    fieldItem {
-                        TextItem(
-                            state = form.lastName,
-                            label = stringResource(Res.string.user_last_name),
-                            isLastField = !showsPassword && !viewModel.hasUserfields,
-                        )
-                    },
+                    fieldRow(
+                        fieldItem {
+                            TextItem(
+                                state = form.firstName,
+                                label = stringResource(Res.string.user_first_name),
+                            )
+                        },
+                        fieldItem {
+                            TextItem(
+                                state = form.lastName,
+                                label = stringResource(Res.string.user_last_name),
+                                isLastField = !showsPassword && !viewModel.hasUserfields,
+                            )
+                        },
+                    ),
                 ),
             )
         }
@@ -135,39 +139,42 @@ internal fun UserScreen(
                         )
                     }
                 },
-                if (showsPassword) {
-                    fieldItem {
-                        PasswordItem(
-                            state = form.password,
-                            label = stringResource(Res.string.user_password),
-                            required = true,
-                            error = fieldErrorText(
-                                errors[ObjectField.PASSWORD],
-                                Res.string.user_password_required,
-                            ),
-                            requestFocus = viewModel.focusPassword,
-                            onFocused = viewModel::onPasswordFocused,
-                        )
-                    }
-                } else {
-                    null
-                },
-                if (showsPassword) {
-                    fieldItem {
-                        PasswordItem(
-                            state = form.passwordConfirm,
-                            label = stringResource(Res.string.user_password_confirm),
-                            required = true,
-                            error = fieldErrorText(
-                                errors[ObjectField.PASSWORD_CONFIRM],
-                                Res.string.user_passwords_mismatch,
-                            ),
-                            isLastField = !viewModel.hasUserfields,
-                        )
-                    }
-                } else {
-                    null
-                },
+                // The password and its confirmation belong together
+                connectedFields(
+                    if (showsPassword) {
+                        fieldItem {
+                            PasswordItem(
+                                state = form.password,
+                                label = stringResource(Res.string.user_password),
+                                required = true,
+                                error = fieldErrorText(
+                                    errors[ObjectField.PASSWORD],
+                                    Res.string.user_password_required,
+                                ),
+                                requestFocus = viewModel.focusPassword,
+                                onFocused = viewModel::onPasswordFocused,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (showsPassword) {
+                        fieldItem {
+                            PasswordItem(
+                                state = form.passwordConfirm,
+                                label = stringResource(Res.string.user_password_confirm),
+                                required = true,
+                                error = fieldErrorText(
+                                    errors[ObjectField.PASSWORD_CONFIRM],
+                                    Res.string.user_passwords_mismatch,
+                                ),
+                                isLastField = !viewModel.hasUserfields,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
             )
         }
     }

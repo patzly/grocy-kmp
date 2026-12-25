@@ -1,14 +1,55 @@
 package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.component.OuterCorners
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class GroupItemsTest {
+
+    @Test
+    fun connectedFieldsRoundTheGroupsOuterCorners() {
+        // Two lines, the second of 2 fields side by side
+        assertEquals(OuterCorners(true, true, false, false), outerCorners(0, 2, 0, 1))
+        assertEquals(OuterCorners(false, false, false, true), outerCorners(1, 2, 0, 2))
+        assertEquals(OuterCorners(false, false, true, false), outerCorners(1, 2, 1, 2))
+        // A field in the middle of 3 lines has only inner corners
+        assertEquals(OuterCorners(false, false, false, false), outerCorners(1, 3, 0, 1))
+        assertEquals(OuterCorners(true, true, true, true), outerCorners(0, 1, 0, 1))
+    }
+
+    @Test
+    fun upTo3FieldsConnect() {
+        val field = fieldItem {}
+        val other = fieldItem {}
+
+        val connected = connectedFields(field, null, fieldRow(other, fieldItem {}))
+
+        assertTrue(connected is GroupItem.Connected)
+        assertEquals(2, connected.parts.size)
+        assertFailsWith<IllegalArgumentException> {
+            connectedFields(field, other, fieldRow(fieldItem {}, fieldItem {}))
+        }
+        assertFailsWith<IllegalArgumentException> {
+            connectedFields(field, rowItem { _, _ -> })
+        }
+    }
+
+    @Test
+    fun oneFieldLeftStandsAlone() {
+        val field = fieldItem {}
+
+        assertSame(field, connectedFields(field, null))
+        assertNull(connectedFields(null, null))
+        // A row on its own stays a row of fields on their own, 16 dp apart
+        val row = fieldRow(field, fieldItem {})
+        assertSame(row, connectedFields(row, null))
+    }
 
     @Test
     fun itemsThatFollowEachOtherAreOneSegmentedRun() {

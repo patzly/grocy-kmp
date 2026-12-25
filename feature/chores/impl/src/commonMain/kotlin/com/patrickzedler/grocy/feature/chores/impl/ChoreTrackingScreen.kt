@@ -35,6 +35,7 @@ import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
@@ -217,36 +218,39 @@ internal fun ChoreTrackingScreen(
                             },
                         )
                     },
-                    fieldItem {
-                        DateTextItem(
-                            withTime = !viewModel.trackDateOnly,
-                            state = viewModel.trackedTime,
-                            label = stringResource(Res.string.chore_tracked_time),
-                            required = true,
-                            error = fieldErrorText(
-                                viewModel.errors[ChoreTrackingField.TRACKED_TIME],
-                                Res.string.chore_date_required,
-                            ),
-                            // Who did it is prefilled, what is left are the userfields
-                            isLastField = !hasUserfields,
-                            focusRequester = timeFocus,
-                        )
-                    },
-                    if (current.users.isNotEmpty()) {
+                    // When and by whom the chore was done belong together
+                    connectedFields(
                         fieldItem {
-                            DropdownItem(
-                                label = stringResource(Res.string.chore_done_by),
-                                options = current.users
-                                    .map { DropdownOption(it.id, it.displayName) },
-                                selectedId = viewModel.doneByUserId,
-                                onSelectedIdChange = { viewModel.doneByUserId = it },
-                                onUnmatchedChange = { viewModel.isDoneByUnmatched = it },
+                            DateTextItem(
+                                withTime = !viewModel.trackDateOnly,
+                                state = viewModel.trackedTime,
+                                label = stringResource(Res.string.chore_tracked_time),
+                                required = true,
+                                error = fieldErrorText(
+                                    viewModel.errors[ChoreTrackingField.TRACKED_TIME],
+                                    Res.string.chore_date_required,
+                                ),
+                                // Who did it is prefilled, what is left are the userfields
                                 isLastField = !hasUserfields,
+                                focusRequester = timeFocus,
                             )
-                        }
-                    } else {
-                        null
-                    },
+                        },
+                        if (current.users.isNotEmpty()) {
+                            fieldItem {
+                                DropdownItem(
+                                    label = stringResource(Res.string.chore_done_by),
+                                    options = current.users
+                                        .map { DropdownOption(it.id, it.displayName) },
+                                    selectedId = viewModel.doneByUserId,
+                                    onSelectedIdChange = { viewModel.doneByUserId = it },
+                                    onUnmatchedChange = { viewModel.isDoneByUnmatched = it },
+                                    isLastField = !hasUserfields,
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                    ),
                 )
             }
             if (viewModel.userfields.isNotEmpty()) {

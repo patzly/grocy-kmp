@@ -46,6 +46,9 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
+import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.connectedFields
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
@@ -230,16 +233,25 @@ private fun LazyListScope.scannerOptions(
             // and this make the space above a field
             val top = FormTextFieldDefaults.SpacingAbove - ListItemDefaults.SegmentedGap
             Column(Modifier.padding(top = top)) {
-                BroadcastField(
-                    state = hardwareFields.action,
-                    label = stringResource(Res.string.scanner_hardware_action),
-                    imeAction = ImeAction.Next,
-                )
-                // The last field of the page: done closes the keyboard
-                BroadcastField(
-                    state = hardwareFields.extra,
-                    label = stringResource(Res.string.scanner_hardware_extra),
-                    imeAction = ImeAction.Done,
+                // The broadcast's action and extra belong together
+                GroupItems(
+                    connectedFields(
+                        fieldItem {
+                            BroadcastField(
+                                state = hardwareFields.action,
+                                label = stringResource(Res.string.scanner_hardware_action),
+                                imeAction = ImeAction.Next,
+                            )
+                        },
+                        // The last field of the page: done closes the keyboard
+                        fieldItem {
+                            BroadcastField(
+                                state = hardwareFields.extra,
+                                label = stringResource(Res.string.scanner_hardware_extra),
+                                imeAction = ImeAction.Done,
+                            )
+                        },
+                    ),
                 )
             }
         }

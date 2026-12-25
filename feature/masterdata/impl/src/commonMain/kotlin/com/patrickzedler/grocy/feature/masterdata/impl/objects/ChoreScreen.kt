@@ -41,6 +41,7 @@ import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.filterChipElevation
 import com.patrickzedler.grocy.core.forms.filterChipShapes
@@ -200,20 +201,6 @@ internal fun ChoreScreen(
                         hint = scheduleInfo(periodType, form.periodInterval.text.toString()),
                     )
                 },
-                if (periodType == ChorePeriodType.MONTHLY) {
-                    fieldItem {
-                        TextItem(
-                            state = form.periodDays,
-                            label = stringResource(Res.string.chore_day_of_month),
-                            required = true,
-                            error = fieldErrorText(errors[ObjectField.PERIOD_DAYS]),
-                            keyboardType = KeyboardType.Number,
-                            stepper = NumberStepper(min = 1.0, max = 31.0),
-                        )
-                    }
-                } else {
-                    null
-                },
                 if (periodType == ChorePeriodType.WEEKLY) {
                     rowItem { index, count ->
                         ChipsItem(
@@ -229,33 +216,51 @@ internal fun ChoreScreen(
                 } else {
                     null
                 },
-                if (periodType.hasInterval) {
+                // The day, interval and start of the schedule belong together; the weekdays
+                // and the day of the month never show both
+                connectedFields(
+                    if (periodType == ChorePeriodType.MONTHLY) {
+                        fieldItem {
+                            TextItem(
+                                state = form.periodDays,
+                                label = stringResource(Res.string.chore_day_of_month),
+                                required = true,
+                                error = fieldErrorText(errors[ObjectField.PERIOD_DAYS]),
+                                keyboardType = KeyboardType.Number,
+                                stepper = NumberStepper(min = 1.0, max = 31.0),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (periodType.hasInterval) {
+                        fieldItem {
+                            TextItem(
+                                state = form.periodInterval,
+                                label = stringResource(Res.string.chore_period_interval),
+                                required = true,
+                                error = fieldErrorText(errors[ObjectField.PERIOD_INTERVAL]),
+                                keyboardType = KeyboardType.Number,
+                                stepper = NumberStepper(min = 1.0),
+                            )
+                        }
+                    } else {
+                        null
+                    },
                     fieldItem {
-                        TextItem(
-                            state = form.periodInterval,
-                            label = stringResource(Res.string.chore_period_interval),
+                        DateTextItem(
+                            withTime = !form.trackDateOnly,
+                            state = form.startDate,
+                            label = stringResource(Res.string.chore_start_date),
                             required = true,
-                            error = fieldErrorText(errors[ObjectField.PERIOD_INTERVAL]),
-                            keyboardType = KeyboardType.Number,
-                            stepper = NumberStepper(min = 1.0),
+                            help = stringResource(Res.string.chore_start_date_hint),
+                            error = fieldErrorText(
+                                errors[ObjectField.START_DATE],
+                                Res.string.chore_start_date_required,
+                            ),
                         )
-                    }
-                } else {
-                    null
-                },
-                fieldItem {
-                    DateTextItem(
-                        withTime = !form.trackDateOnly,
-                        state = form.startDate,
-                        label = stringResource(Res.string.chore_start_date),
-                        required = true,
-                        help = stringResource(Res.string.chore_start_date_hint),
-                        error = fieldErrorText(
-                            errors[ObjectField.START_DATE],
-                            Res.string.chore_start_date_required,
-                        ),
-                    )
-                },
+                    },
+                ),
                 rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.chore_track_date_only),
@@ -342,33 +347,37 @@ internal fun ChoreScreen(
                             count = count,
                         )
                     },
-                    fieldItem {
-                        DropdownItem(
-                            label = stringResource(Res.string.chore_product),
-                            searchable = true,
-                            // Active products; a disabled one stays visible while chosen
-                            options = options.products
-                                .filter { it.active || it.id == form.productId }
-                                .map { DropdownOption(it.id, it.name) },
-                            selectedId = form.productId,
-                            onSelectedIdChange = { form.productId = it },
-                            onUnmatchedChange = { form.setUnmatched(ChoreChoice.PRODUCT, it) },
-                            optional = true,
-                            enabled = consume,
-                        )
-                    },
-                    fieldItem {
-                        TextItem(
-                            state = form.productAmount,
-                            isLastField = !viewModel.hasUserfields,
-                            label = stringResource(Res.string.chore_product_amount),
-                            error = fieldErrorText(errors[ObjectField.PRODUCT_AMOUNT]),
-                            suffix = stockUnit?.let { it.namePlural?.ifBlank { null } ?: it.name },
-                            enabled = consume,
-                            keyboardType = KeyboardType.Decimal,
-                            stepper = NumberStepper.Positive,
-                        )
-                    },
+                    connectedFields(
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(Res.string.chore_product),
+                                searchable = true,
+                                // Active products; a disabled one stays visible while chosen
+                                options = options.products
+                                    .filter { it.active || it.id == form.productId }
+                                    .map { DropdownOption(it.id, it.name) },
+                                selectedId = form.productId,
+                                onSelectedIdChange = { form.productId = it },
+                                onUnmatchedChange = { form.setUnmatched(ChoreChoice.PRODUCT, it) },
+                                optional = true,
+                                enabled = consume,
+                            )
+                        },
+                        fieldItem {
+                            TextItem(
+                                state = form.productAmount,
+                                isLastField = !viewModel.hasUserfields,
+                                label = stringResource(Res.string.chore_product_amount),
+                                error = fieldErrorText(errors[ObjectField.PRODUCT_AMOUNT]),
+                                suffix = stockUnit?.let {
+                                    it.namePlural?.ifBlank { null } ?: it.name
+                                },
+                                enabled = consume,
+                                keyboardType = KeyboardType.Decimal,
+                                stepper = NumberStepper.Positive,
+                            )
+                        },
+                    ),
                 )
             }
         }

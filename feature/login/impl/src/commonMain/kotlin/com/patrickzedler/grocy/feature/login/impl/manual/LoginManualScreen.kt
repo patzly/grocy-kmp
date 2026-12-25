@@ -51,6 +51,7 @@ import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.network.RequestHeaderError
@@ -244,26 +245,33 @@ private fun LazyListScope.grocyGroup(
     segmentedGroup(key = "grocy", title = Res.string.login_manual_group_grocy) {
         GroupItems(
             schemeItem(viewModel.scheme, viewModel::selectScheme, enabled),
-            fieldItem {
-                AddressField(
-                    state = viewModel.grocyUrl,
-                    label = stringResource(Res.string.login_manual_server_url),
-                    isInvalid = viewModel.grocyUrl.text.isNotBlank() &&
-                        viewModel.normalizedGrocyUrl == null,
-                    enabled = enabled,
-                )
-            },
-            fieldItem {
-                SecretField(
-                    state = viewModel.apiKey,
-                    label = stringResource(Res.string.login_manual_api_key),
-                    required = true,
-                    enabled = enabled,
-                    // The headers below come next when there are any
-                    imeAction = if (viewModel.headers.isEmpty()) ImeAction.Done else ImeAction.Next,
-                    onDone = viewModel::connect,
-                )
-            },
+            // Where Grocy is and its key belong together
+            connectedFields(
+                fieldItem {
+                    AddressField(
+                        state = viewModel.grocyUrl,
+                        label = stringResource(Res.string.login_manual_server_url),
+                        isInvalid = viewModel.grocyUrl.text.isNotBlank() &&
+                            viewModel.normalizedGrocyUrl == null,
+                        enabled = enabled,
+                    )
+                },
+                fieldItem {
+                    SecretField(
+                        state = viewModel.apiKey,
+                        label = stringResource(Res.string.login_manual_api_key),
+                        required = true,
+                        enabled = enabled,
+                        // The headers below come next when there are any
+                        imeAction = if (viewModel.headers.isEmpty()) {
+                            ImeAction.Done
+                        } else {
+                            ImeAction.Next
+                        },
+                        onDone = viewModel::connect,
+                    )
+                },
+            ),
             rowItem { index, count ->
                 LinkItem(
                     title = stringResource(Res.string.login_manual_create_key),
@@ -299,8 +307,8 @@ private fun LazyListScope.headersGroup(viewModel: LoginManualViewModel, enabled:
             } else {
                 null
             },
-            *headers.flatMapIndexed { index, header ->
-                headerItems(
+            *headers.mapIndexed { index, header ->
+                headerItem(
                     header = header,
                     error = viewModel.headerErrors.getOrNull(index),
                     isLast = index == headers.lastIndex,
@@ -374,17 +382,17 @@ private fun BrowserLoginItem(
 }
 
 /**
- * Name and value of a header as two fields, the name's last action removes the header; an added
- * one takes the focus for its name.
+ * Name and value of a header as two connected fields, the name's last action removes the header;
+ * an added one takes the focus for its name.
  */
-private fun headerItems(
+private fun headerItem(
     header: HeaderInput,
     error: RequestHeaderError?,
     isLast: Boolean,
     enabled: Boolean,
     onRemove: () -> Unit,
     onDone: () -> Unit,
-): List<GroupItem> {
+): GroupItem {
     val nameError = when (error) {
         RequestHeaderError.InvalidName -> Res.string.login_manual_header_invalid_name
         RequestHeaderError.Reserved -> Res.string.login_manual_header_reserved
@@ -393,49 +401,53 @@ private fun headerItems(
     }
     val valueError = Res.string.login_manual_header_invalid_value
         .takeIf { error == RequestHeaderError.InvalidValue }
-    return listOf(
-        fieldItem(key = header to HeaderPart.NAME) {
-            FormTextField(
-                state = header.name,
-                label = { Text(stringResource(Res.string.login_manual_header_name)) },
-                trailingIcon = {
-                    AppBarIconButton(
-                        painter = painterResource(Res.drawable.ic_rounded_delete),
-                        contentDescription =
-                            stringResource(Res.string.login_manual_header_remove),
-                        onClick = onRemove,
-                    )
-                },
-                supportingText = nameError?.let { { Text(stringResource(it)) } },
-                isError = nameError != null,
-                enabled = enabled,
-                autoFocus = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Ascii,
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Next,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        fieldItem(key = header to HeaderPart.VALUE) {
-            SecretField(
-                state = header.value,
-                label = stringResource(Res.string.login_manual_header_value),
-                enabled = enabled,
-                isError = valueError != null,
-                supportingText = valueError?.let { stringResource(it) },
-                imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
-                onDone = onDone,
-                // A proxy's secret, not the password of an account
-                isPassword = false,
-            )
-        },
+    // A header's name and value belong together; the header keeps their state when one before
+    // it is removed
+    return checkNotNull(
+        connectedFields(
+            fieldItem {
+                val nameText = nameError?.let { stringResource(it) }
+                FormTextField(
+                    state = header.name,
+                    label = { Text(stringResource(Res.string.login_manual_header_name)) },
+                    trailingIcon = {
+                        AppBarIconButton(
+                            painter = painterResource(Res.drawable.ic_rounded_delete),
+                            contentDescription =
+                                stringResource(Res.string.login_manual_header_remove),
+                            onClick = onRemove,
+                        )
+                    },
+                    supportingText = nameText?.let { { Text(it) } },
+                    isError = nameText != null,
+                    errorMessage = nameText,
+                    enabled = enabled,
+                    autoFocus = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Ascii,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Next,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            fieldItem {
+                SecretField(
+                    state = header.value,
+                    label = stringResource(Res.string.login_manual_header_value),
+                    enabled = enabled,
+                    isError = valueError != null,
+                    supportingText = valueError?.let { stringResource(it) },
+                    imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
+                    onDone = onDone,
+                    // A proxy's secret, not the password of an account
+                    isPassword = false,
+                )
+            },
+            key = header,
+        ),
     )
 }
-
-/** The two fields of a header, which keep their state when one before them is removed. */
-private enum class HeaderPart { NAME, VALUE }
 
 private fun LazyListScope.homeAssistantGroups(
     viewModel: LoginManualViewModel,
@@ -573,6 +585,7 @@ private fun AddressField(
         label = { FieldLabel(label, required = true) },
         supportingText = supportingText?.let { { Text(it) } },
         isError = isInvalid,
+        errorMessage = invalidText.takeIf { isInvalid },
         enabled = enabled,
         lineLimits = TextFieldLineLimits.SingleLine,
         // The first thing to enter, unless the address came with the link or scan
@@ -604,6 +617,7 @@ private fun SecretField(
         label = { FieldLabel(label, required) },
         supportingText = supportingText?.let { { Text(it) } },
         isError = isError,
+        errorMessage = supportingText.takeIf { isError },
         enabled = enabled,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password,

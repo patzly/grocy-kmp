@@ -21,6 +21,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.DueType
@@ -120,24 +121,27 @@ private fun LazyListScope.stockSettings(
 
     segmentedGroup(key = "presets", title = Res.string.products_presets) {
         GroupItems(
-            if (config.stockLocationTracking) {
+            // The presets of new products' choices belong together
+            connectedFields(
+                if (config.stockLocationTracking) {
+                    preset(
+                        Res.string.data_location,
+                        StockPresetSetting.LOCATION,
+                        options.locations.map { DropdownOption(it.id, it.name) },
+                    )
+                } else {
+                    null
+                },
                 preset(
-                    Res.string.data_location,
-                    StockPresetSetting.LOCATION,
-                    options.locations.map { DropdownOption(it.id, it.name) },
-                )
-            } else {
-                null
-            },
-            preset(
-                Res.string.data_product_group,
-                StockPresetSetting.PRODUCT_GROUP,
-                options.productGroups.map { DropdownOption(it.id, it.name) },
-            ),
-            preset(
-                Res.string.data_quantity_unit,
-                StockPresetSetting.QUANTITY_UNIT,
-                options.quantityUnits.map { DropdownOption(it.id, it.name) },
+                    Res.string.data_product_group,
+                    StockPresetSetting.PRODUCT_GROUP,
+                    options.productGroups.map { DropdownOption(it.id, it.name) },
+                ),
+                preset(
+                    Res.string.data_quantity_unit,
+                    StockPresetSetting.QUANTITY_UNIT,
+                    options.quantityUnits.map { DropdownOption(it.id, it.name) },
+                ),
             ),
             number(Res.string.stock_settings_default_due_days, StockNumberSetting.PRESET_DUE_DAYS),
             if (config.stockProductOpenedTracking) {
@@ -209,23 +213,29 @@ private fun LazyListScope.stockSettings(
     segmentedGroup(key = "common", title = Res.string.stock_settings_common) {
         val prices = config.stockPriceTracking
         GroupItems(
-            number(Res.string.stock_settings_decimals_amounts, StockNumberSetting.DECIMALS_AMOUNTS),
-            if (prices) {
+            // The decimal places belong together
+            connectedFields(
                 number(
-                    Res.string.stock_settings_decimals_prices_input,
-                    StockNumberSetting.DECIMALS_PRICES_INPUT,
-                )
-            } else {
-                null
-            },
-            if (prices) {
-                number(
-                    Res.string.stock_settings_decimals_prices_display,
-                    StockNumberSetting.DECIMALS_PRICES_DISPLAY,
-                )
-            } else {
-                null
-            },
+                    Res.string.stock_settings_decimals_amounts,
+                    StockNumberSetting.DECIMALS_AMOUNTS,
+                ),
+                if (prices) {
+                    number(
+                        Res.string.stock_settings_decimals_prices_input,
+                        StockNumberSetting.DECIMALS_PRICES_INPUT,
+                    )
+                } else {
+                    null
+                },
+                if (prices) {
+                    number(
+                        Res.string.stock_settings_decimals_prices_display,
+                        StockNumberSetting.DECIMALS_PRICES_DISPLAY,
+                    )
+                } else {
+                    null
+                },
+            ),
             if (prices) {
                 switch(
                     Res.string.stock_settings_auto_decimal_separator,

@@ -32,19 +32,33 @@ those instead of raw Material components.
 
 ## Text fields
 
-Material 3's outlined text fields in their Expressive style (`FormTextField` of `core:design`),
-one variant for every form. `TextFieldsTest` checks the rules that the sources show.
+Material 3's text fields in their Expressive style (`FormTextField` of `core:design`), one
+variant for every form. `TextFieldsTest` checks the rules that the sources show.
 
-- Material's `OutlinedTextField` and `OutlinedSecureTextField` with Material's Expressive
-  settings and nothing of our own: `OutlinedTextFieldDefaults.roundedShape`, `tonalColors()` and
-  the label inside the field (`TextFieldLabelPosition.Inside`), which the tonal colors go with.
-  The outline stays `outlineVariant` with the focus too, which Material marks with the thicker
-  outline and the cursor; in an error Material's error colors and its error icon as the field's
-  first action.
+- On pages Material's filled `TextField` and `SecureTextField` with its Expressive settings:
+  `TextFieldDefaults.roundedShape`, the label inside the field and `tonalColors()`, whose fill
+  (surfaceContainer, the page's own background) is surfaceContainerHighest instead
+  (`FormTextFieldDefaults.filledColors`). In an error Material's error colors and its error icon
+  as the field's first action.
+- In dialogs (`ScrollableAlertDialog` provides `LocalFormFieldStyle`) Material's outlined field
+  with `OutlinedTextFieldDefaults.roundedShape`, `tonalColors()` and the label inside. Expressive's
+  dialogs keep the outline 1 dp with the focus too, which Material's own `OutlinedTextField`
+  cannot (it is 2 dp there), so `FormTextField` builds it from `BasicTextField`, Material's
+  outlined decorator and its container with both thicknesses 1 dp. Dialogs connect no fields.
 - Fields stand on their own on the background, never in a segmented item. Forms build their
-  groups with `GroupItems` of `core:forms`: `fieldItem` (a field), `fieldRow` (two side by side)
-  and `rowItem` (a segmented item, e.g. a switch). Items that follow each other form one
-  segmented run with its own shapes, a field between them starts a new one.
+  groups with `GroupItems` of `core:forms`: `fieldItem` (a field), `fieldRow` (two side by side),
+  `connectedFields` and `rowItem` (a segmented item, e.g. a switch). Items that follow each other
+  form one segmented run with its own shapes, a field between them starts a new one.
+- Up to 3 fields that belong together are connected on pages (`connectedFields`): 2 dp apart,
+  also side by side, the group's outer corners Material's rounded ones and the inner ones the
+  4 dp of segmented items. Only the last line keeps the hint line below it, so fields above it
+  show no hint (nor an item below them); an error below one of them takes the room it needs, so
+  there are Material's 20 dp again. A row of a connected group goes side by side in the same
+  windows as on its own (each field 7 dp wider); a row alone stays 16 dp apart. Connected are
+  e.g. the period day, interval and start of a chore, a unit's names and plural forms, the
+  product's locations, its default units of purchase, consumption and price, its due days after
+  opening, freezing and thawing, a task's name and description, the login's address and key,
+  a header's name and value, a transfer's from and to, and the presets of new products.
 - Spacing is Material's: at least 20 dp between fields one below the other, so a hint or error
   fits without moving what follows. Every field keeps the room of one line of supporting text
   below it (4 dp and a `bodySmall` line, `FormTextFieldDefaults.Spacing`), which is the space to

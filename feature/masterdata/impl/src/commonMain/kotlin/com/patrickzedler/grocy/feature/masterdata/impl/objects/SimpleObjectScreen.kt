@@ -20,6 +20,7 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
@@ -133,52 +134,55 @@ internal fun SimpleObjectScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                fieldRow(
-                    fieldItem {
-                        TextItem(
-                            state = form.name,
-                            autoFocus = viewModel.isNew,
-                            label = stringResource(
-                                if (kind == ObjectListKind.QUANTITY_UNITS) {
-                                    Res.string.quantity_unit_name
-                                } else {
-                                    Res.string.product_name
-                                },
-                            ),
-                            required = true,
-                            error = fieldErrorText(
-                                errors[ObjectField.NAME],
-                                Res.string.product_name_required,
-                            ),
-                        )
-                    },
-                    if (kind == ObjectListKind.QUANTITY_UNITS) {
+                // A unit's names and plural forms belong together
+                connectedFields(
+                    fieldRow(
                         fieldItem {
                             TextItem(
-                                state = form.namePlural,
-                                label = stringResource(Res.string.quantity_unit_name_plural),
+                                state = form.name,
+                                autoFocus = viewModel.isNew,
+                                label = stringResource(
+                                    if (kind == ObjectListKind.QUANTITY_UNITS) {
+                                        Res.string.quantity_unit_name
+                                    } else {
+                                        Res.string.product_name
+                                    },
+                                ),
+                                required = true,
+                                error = fieldErrorText(
+                                    errors[ObjectField.NAME],
+                                    Res.string.product_name_required,
+                                ),
+                            )
+                        },
+                        if (kind == ObjectListKind.QUANTITY_UNITS) {
+                            fieldItem {
+                                TextItem(
+                                    state = form.namePlural,
+                                    label = stringResource(Res.string.quantity_unit_name_plural),
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                        minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    ),
+                    if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
+                        fieldItem {
+                            TextItem(
+                                state = form.pluralForms,
+                                label = stringResource(Res.string.quantity_unit_plural_forms),
+                                hint = stringResource(
+                                    Res.string.quantity_unit_plural_forms_hint,
+                                    viewModel.pluralFormCount,
+                                ),
+                                multiLine = true,
                             )
                         }
                     } else {
                         null
                     },
-                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
                 ),
-                if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
-                    fieldItem {
-                        TextItem(
-                            state = form.pluralForms,
-                            label = stringResource(Res.string.quantity_unit_plural_forms),
-                            hint = stringResource(
-                                Res.string.quantity_unit_plural_forms_hint,
-                                viewModel.pluralFormCount,
-                            ),
-                            multiLine = true,
-                        )
-                    }
-                } else {
-                    null
-                },
                 rowItem { index, count ->
                     SegmentedSwitchItem(
                         headline = stringResource(Res.string.product_active),
@@ -209,32 +213,35 @@ internal fun SimpleObjectScreen(
                 } else {
                     null
                 },
-                if (kind == ObjectListKind.BATTERIES) {
-                    fieldItem {
-                        TextItem(
-                            state = form.usedIn,
-                            label = stringResource(Res.string.battery_used_in),
-                        )
-                    }
-                } else {
-                    null
-                },
-                if (kind == ObjectListKind.BATTERIES) {
-                    fieldItem {
-                        TextItem(
-                            state = form.chargeIntervalDays,
-                            isLastField = !viewModel.hasUserfields,
-                            label = stringResource(Res.string.battery_charge_interval),
-                            required = true,
-                            help = stringResource(Res.string.battery_charge_interval_hint),
-                            error = fieldErrorText(errors[ObjectField.CHARGE_INTERVAL]),
-                            keyboardType = KeyboardType.Number,
-                            stepper = NumberStepper(min = 0.0),
-                        )
-                    }
-                } else {
-                    null
-                },
+                // Where a battery is used and how often it is charged belong together
+                connectedFields(
+                    if (kind == ObjectListKind.BATTERIES) {
+                        fieldItem {
+                            TextItem(
+                                state = form.usedIn,
+                                label = stringResource(Res.string.battery_used_in),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    if (kind == ObjectListKind.BATTERIES) {
+                        fieldItem {
+                            TextItem(
+                                state = form.chargeIntervalDays,
+                                isLastField = !viewModel.hasUserfields,
+                                label = stringResource(Res.string.battery_charge_interval),
+                                required = true,
+                                help = stringResource(Res.string.battery_charge_interval_hint),
+                                error = fieldErrorText(errors[ObjectField.CHARGE_INTERVAL]),
+                                keyboardType = KeyboardType.Number,
+                                stepper = NumberStepper(min = 0.0),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                ),
             )
         }
         if (kind == ObjectListKind.QUANTITY_UNITS && conversions != null) {
