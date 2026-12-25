@@ -70,9 +70,11 @@ form. `TextFieldsTest` checks the rules that the sources show.
 - Required fields, those Grocy's validation needs while they are shown, carry Material's asterisk
   after their label (`required = true`, `FieldLabel`, also the headline of chips or a switch);
   screen readers say "Name, required". The form explains it once at its top, a dialog like its
-  message (`RequiredFieldsNote`), only while a required field is shown. A userfield is required
-  when it is mandatory. Settings save at once and have no asterisk; neither has "product or
-  note" of a shopping list item, one of which is enough.
+  message (`RequiredFieldsNote`), only while a required field is shown. It appears after the
+  fields that need it, so a form at its top scrolls to it then: the list would keep its first
+  field on top, the note pushed out above (`rememberFormFocus` with the list's state). A
+  userfield is required when it is mandatory. Settings save at once and have no asterisk;
+  neither has "product or note" of a shopping list item, one of which is enough.
 
 ## Dialogs
 

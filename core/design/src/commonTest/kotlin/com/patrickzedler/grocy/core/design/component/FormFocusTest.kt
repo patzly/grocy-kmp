@@ -46,4 +46,18 @@ class FormFocusTest {
 
         assertFalse(form.isSeekingError)
     }
+
+    @Test
+    fun theNoteComesIntoViewAtTheTopOfTheForm() {
+        // Before the list measured the note, and after with the field it pushed down on top
+        assertTrue(showsTopForNote(index = 0, offset = 0))
+        assertTrue(showsTopForNote(index = 1, offset = 0))
+    }
+
+    @Test
+    fun theNoteLeavesAScrolledFormWhereItIs() {
+        assertFalse(showsTopForNote(index = 0, offset = 24))
+        assertFalse(showsTopForNote(index = 1, offset = 24))
+        assertFalse(showsTopForNote(index = 3, offset = 0))
+    }
 }

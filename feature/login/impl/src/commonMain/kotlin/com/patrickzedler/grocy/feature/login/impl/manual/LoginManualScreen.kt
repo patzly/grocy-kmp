@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -119,7 +120,8 @@ internal fun LoginManualScreen(
     val isHomeAssistant = viewModel.serverType == ServerType.HOME_ASSISTANT
 
     // A login saves nothing, Ctrl+S stays the browser's
-    val formFocus = rememberFormFocus(saveLabel = null) {
+    val listState = rememberLazyListState()
+    val formFocus = rememberFormFocus(listState, saveLabel = null) {
         viewModel.connect()
         true
     }
@@ -127,6 +129,7 @@ internal fun LoginManualScreen(
         SegmentedListScreen(
             title = stringResource(Res.string.login_title),
             modifier = modifier,
+            listState = listState,
             navigationIcon = { NavigateBackButton(onClick = onBackClick) },
         ) {
             requiredFieldsNote(formFocus)

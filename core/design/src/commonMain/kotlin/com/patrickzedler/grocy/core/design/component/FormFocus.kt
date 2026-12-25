@@ -92,6 +92,7 @@ fun rememberFormFocus(
     if (saveLabel != null) {
         KeyboardShortcutEffect(ShortcutAction.Save, saveLabel, onAction = form::submit)
     }
+    if (listState != null) RequiredNoteInViewEffect(form, listState)
     LaunchedEffect(form, listState) {
         snapshotFlow { form.isSeekingError }.collect { isSeeking ->
             if (!isSeeking) return@collect
@@ -110,6 +111,29 @@ fun rememberFormFocus(
     }
     return form
 }
+
+/**
+ * Keeps the note on required fields ([requiredFieldsNote]) in view when it appears above a form
+ * at its top: the fields that need it come first, and the list would keep its first item at the
+ * top, the note pushed out above it.
+ */
+@Composable
+private fun RequiredNoteInViewEffect(form: FormFocus, listState: LazyListState) {
+    LaunchedEffect(form, listState) {
+        snapshotFlow { form.hasRequiredFields }.collect { isShown ->
+            val index = listState.firstVisibleItemIndex
+            if (isShown && showsTopForNote(index, listState.firstVisibleItemScrollOffset)) {
+                listState.requestScrollToItem(0)
+            }
+        }
+    }
+}
+
+/**
+ * Whether a list at [index] and [offset] shows its top when the note appears: before it measured
+ * the note or after, with the item the note pushed down at the top.
+ */
+internal fun showsTopForNote(index: Int, offset: Int): Boolean = index <= 1 && offset == 0
 
 /**
  * Whether the screen around is still moving in. A field focused meanwhile showed its selection
