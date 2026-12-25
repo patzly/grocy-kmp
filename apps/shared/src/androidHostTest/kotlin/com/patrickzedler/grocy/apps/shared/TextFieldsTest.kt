@@ -42,6 +42,17 @@ class TextFieldsTest {
     }
 
     @Test
+    fun menusOfFieldsOpenAtTheFieldNotBelowItsSupportingLine() {
+        // A popup sits at the layout it is in: the overlay leaves out the supporting line
+        val field = sources.single { it.name == "SearchableDropdownField.kt" }.readText()
+        val overlay = field.indexOf("overlay = {")
+
+        assertTrue(overlay >= 0)
+        assertTrue(field.indexOf("menu()") > overlay)
+        assertTrue(field.indexOf(".onGloballyPositioned {") > overlay)
+    }
+
+    @Test
     fun noFieldIsInAContainer() {
         val contained = sources.flatMap { file ->
             val text = file.readText()

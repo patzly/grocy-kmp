@@ -317,13 +317,84 @@ fun SearchableDropdownField(
         val justClosed = lastClose?.elapsedNow()?.let { it < ReopenDelay }
         expanded = !expanded && justClosed != true
     }
+    val menu: @Composable () -> Unit = {
+        // An expressive menu group instead of ExposedDropdownMenu: that one wraps its items in
+        // the padding of the old menus outside the scrolling, which cuts them off and breaks
+        // the group's concentric corners. Not focusable, so the keyboard stays for typing; a tap
+        // beside it (also on the field) closes it.
+        val density = LocalDensity.current
+        val visibleBounds = visibleWindowBounds()
+        // Only as high as the room the keyboard leaves, which also fits a dialog's menu
+        val menuMaxHeight = with(density) {
+            fieldMenuMaxHeight(
+                fieldTop = fieldBounds.top,
+                fieldBottom = fieldBounds.bottom,
+                visible = visibleBounds,
+                margin = MenuWindowMargin.toPx(),
+                minHeight = MenuMinHeight.toPx(),
+                maxHeight = MenuMaxHeight.toPx(),
+            ).toDp()
+        }
+        DropdownMenuPopup(
+            expanded = isMenuShown,
+            onDismissRequest = { close() },
+            modifier = Modifier.width(with(density) { fieldBounds.width.toDp() }),
+            popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
+                MenuAnchorPosition.Below,
+            ),
+            properties = fieldMenuPopupProperties(),
+        ) {
+            val menuScrollState = rememberScrollState()
+            DropdownMenuGroup(
+                shapes = MenuDefaults.groupShape(index = 0, count = 1),
+                // Scrolls inside the group, so the group's padding scrolls with the items
+                modifier = Modifier
+                    .heightIn(max = menuMaxHeight)
+                    .verticalScrollbar(menuScrollState)
+                    .verticalScroll(menuScrollState),
+            ) {
+                val count = suggestionCount
+                if (showNone) {
+                    OptionItem(
+                        text = noneLabel,
+                        supporting = null,
+                        index = 0,
+                        count = count,
+                        highlighted = highlighted == 0,
+                        onClick = { chooseFromMenu(null) },
+                    )
+                }
+                val offset = if (showNone) 1 else 0
+                matches.forEachIndexed { index, option ->
+                    OptionItem(
+                        text = option.label,
+                        supporting = option.supporting,
+                        index = index + offset,
+                        count = count,
+                        highlighted = highlighted == index + offset,
+                        onClick = { chooseFromMenu(option.id) },
+                    )
+                }
+                if (offersTypedText) {
+                    OptionItem(
+                        text = typedTextLabel,
+                        supporting = null,
+                        index = typedTextIndex,
+                        count = count,
+                        highlighted = highlighted == typedTextIndex,
+                        onClick = ::submitTypedText,
+                        leadingIcon = Res.drawable.ic_rounded_add,
+                    )
+                }
+            }
+        }
+    }
     Box(modifier = modifier) {
         RoundedTextField(
             state = textState,
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focusRequester ?: ownFocusRequester)
-                .onGloballyPositioned { fieldBounds = it.boundsInWindow() }
                 // A combobox: the arrows move through the suggestions, the focus stays here
                 .onPreviewKeyEvent { event ->
                     if (event.key == Key.Escape && event.type == KeyEventType.KeyUp) {
@@ -442,102 +513,40 @@ fun SearchableDropdownField(
                     true
                 } == true
             },
-            overlay = if (!searchable && enabled) {
-                { shape ->
-                    // The whole field opens the choices; the field takes the focus without a
-                    // keyboard, so one being typed into elsewhere closes. Screen readers use the
-                    // field's actions.
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .padding(end = with(LocalDensity.current) { trailingWidth.toDp() })
-                            .focusProperties { canFocus = false }
-                            .clearAndSetSemantics {}
-                            .clickCursor()
-                            .clickable(
-                                interactionSource = null,
-                                // Hover and press like a field that opens a date picker
-                                indication = ripple(focusRingShape = shape),
-                            ) {
-                                (focusRequester ?: ownFocusRequester).requestFocus()
-                                toggleMenu()
-                            },
-                    )
+            // Over the field without its supporting line, so the menu opens right at the field
+            overlay = { shape ->
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .onGloballyPositioned { fieldBounds = it.boundsInWindow() },
+                ) {
+                    if (!searchable && enabled) {
+                        // The whole field opens the choices; the field takes the focus without
+                        // a keyboard, so one being typed into elsewhere closes. Screen readers
+                        // use the field's actions.
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .padding(
+                                    end = with(LocalDensity.current) { trailingWidth.toDp() },
+                                )
+                                .focusProperties { canFocus = false }
+                                .clearAndSetSemantics {}
+                                .clickCursor()
+                                .clickable(
+                                    interactionSource = null,
+                                    // Hover and press like a field that opens a date picker
+                                    indication = ripple(focusRingShape = shape),
+                                ) {
+                                    (focusRequester ?: ownFocusRequester).requestFocus()
+                                    toggleMenu()
+                                },
+                        )
+                    }
+                    menu()
                 }
-            } else {
-                null
             },
         )
-        // An expressive menu group instead of ExposedDropdownMenu: that one wraps its items in
-        // the padding of the old menus outside the scrolling, which cuts them off and breaks
-        // the group's concentric corners. Not focusable, so the keyboard stays for typing; a tap
-        // beside it (also on the field) closes it.
-        val density = LocalDensity.current
-        val visibleBounds = visibleWindowBounds()
-        // Only as high as the room the keyboard leaves, which also fits a dialog's menu
-        val menuMaxHeight = with(density) {
-            fieldMenuMaxHeight(
-                fieldTop = fieldBounds.top,
-                fieldBottom = fieldBounds.bottom,
-                visible = visibleBounds,
-                margin = MenuWindowMargin.toPx(),
-                minHeight = MenuMinHeight.toPx(),
-                maxHeight = MenuMaxHeight.toPx(),
-            ).toDp()
-        }
-        DropdownMenuPopup(
-            expanded = isMenuShown,
-            onDismissRequest = { close() },
-            modifier = Modifier.width(with(density) { fieldBounds.width.toDp() }),
-            popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
-                MenuAnchorPosition.Below,
-            ),
-            properties = fieldMenuPopupProperties(),
-        ) {
-            val menuScrollState = rememberScrollState()
-            DropdownMenuGroup(
-                shapes = MenuDefaults.groupShape(index = 0, count = 1),
-                // Scrolls inside the group, so the group's padding scrolls with the items
-                modifier = Modifier
-                    .heightIn(max = menuMaxHeight)
-                    .verticalScrollbar(menuScrollState)
-                    .verticalScroll(menuScrollState),
-            ) {
-                val count = suggestionCount
-                if (showNone) {
-                    OptionItem(
-                        text = noneLabel,
-                        supporting = null,
-                        index = 0,
-                        count = count,
-                        highlighted = highlighted == 0,
-                        onClick = { chooseFromMenu(null) },
-                    )
-                }
-                val offset = if (showNone) 1 else 0
-                matches.forEachIndexed { index, option ->
-                    OptionItem(
-                        text = option.label,
-                        supporting = option.supporting,
-                        index = index + offset,
-                        count = count,
-                        highlighted = highlighted == index + offset,
-                        onClick = { chooseFromMenu(option.id) },
-                    )
-                }
-                if (offersTypedText) {
-                    OptionItem(
-                        text = typedTextLabel,
-                        supporting = null,
-                        index = typedTextIndex,
-                        count = count,
-                        highlighted = highlighted == typedTextIndex,
-                        onClick = ::submitTypedText,
-                        leadingIcon = Res.drawable.ic_rounded_add,
-                    )
-                }
-            }
-        }
     }
 }
 
