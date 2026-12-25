@@ -86,5 +86,6 @@ internal fun isTrustedCertificate(
     sha256: String,
     trusted: List<TrustedCertificate>,
 ): Boolean = trusted.any {
-    it.host.equals(host, ignoreCase = true) && it.certificate.sha256.equals(sha256, ignoreCase = true)
+    it.host.equals(host, ignoreCase = true) &&
+        it.certificate.sha256.equals(sha256, ignoreCase = true)
 }

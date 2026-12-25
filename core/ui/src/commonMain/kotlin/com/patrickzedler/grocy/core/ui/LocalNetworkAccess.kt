@@ -32,4 +32,6 @@ interface LocalNetworkAccess {
  * user allowed it after [LocalNetworkAccess.request].
  */
 @Composable
-expect fun rememberLocalNetworkAccess(onResult: (granted: Boolean) -> Unit = {}): LocalNetworkAccess?
+expect fun rememberLocalNetworkAccess(
+    onResult: (granted: Boolean) -> Unit = {},
+): LocalNetworkAccess?

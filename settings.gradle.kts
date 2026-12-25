@@ -36,7 +36,9 @@ dependencyResolutionManagement {
             forRepository {
                 ivy("https://nodejs.org/dist") {
                     name = "Node.js"
-                    patternLayout { artifact("v[revision]/[artifact](-v[revision]-[classifier]).[ext]") }
+                    patternLayout {
+                        artifact("v[revision]/[artifact](-v[revision]-[classifier]).[ext]")
+                    }
                     metadataSources { artifact() }
                 }
             }
@@ -56,7 +58,11 @@ dependencyResolutionManagement {
             forRepository {
                 ivy("https://github.com/WebAssembly/binaryen/releases/download") {
                     name = "Binaryen"
-                    patternLayout { artifact("version_[revision]/binaryen-version_[revision]-[classifier].[ext]") }
+                    patternLayout {
+                        artifact(
+                            "version_[revision]/binaryen-version_[revision]-[classifier].[ext]",
+                        )
+                    }
                     metadataSources { artifact() }
                 }
             }

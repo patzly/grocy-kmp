@@ -51,7 +51,8 @@ data class StartLayout(val entries: List<StartLayoutEntry>) {
     fun withHiddenFrom(previous: StartLayout, isHidden: (StartSection) -> Boolean): StartLayout {
         val result = entries.toMutableList()
         previous.entries.forEachIndexed { index, entry ->
-            if (entry !is StartLayoutEntry.Section || !isHidden(entry.section)) return@forEachIndexed
+            val hidden = entry is StartLayoutEntry.Section && isHidden(entry.section)
+            if (!hidden) return@forEachIndexed
             val before = previous.entries.take(index).lastOrNull { it in result }
             val place = if (before == null) 0 else result.lastIndexOf(before) + 1
             result.add(place, entry)

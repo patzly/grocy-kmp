@@ -1031,7 +1031,8 @@ internal class BookingViewModel(
             purchasedDate = form.purchasedDate.text.toString()
                 .takeIf { options.settings.showPurchasedDateOnPurchase },
             price = if (config.stockPriceTracking) {
-                parseNumberInput(form.price.text.toString())?.let { it * (form.unit?.factor ?: 1.0) }
+                parseNumberInput(form.price.text.toString())
+                    ?.let { it * (form.unit?.factor ?: 1.0) }
             } else {
                 null
             },

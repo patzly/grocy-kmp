@@ -77,7 +77,10 @@ class StartLayoutTest {
             StartLayout(listOf(stock, divider, recipes)),
             StartLayout.of("STOCK_OVERVIEW,-,RECIPES"),
         )
-        assertEquals("STOCK_OVERVIEW,-,RECIPES", StartLayout(listOf(stock, divider, recipes)).stored())
+        assertEquals(
+            "STOCK_OVERVIEW,-,RECIPES",
+            StartLayout(listOf(stock, divider, recipes)).stored(),
+        )
     }
 
     @Test

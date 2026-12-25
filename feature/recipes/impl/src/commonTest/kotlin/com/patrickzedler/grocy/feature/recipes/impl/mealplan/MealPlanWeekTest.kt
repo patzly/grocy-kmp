@@ -85,14 +85,18 @@ class MealPlanWeekTest {
         val week = week(entries = emptyList())
 
         assertEquals((0..6).map { monday + it }, week.days.map { it.epochDay })
-        assertEquals(listOf(false, false, true, false, false, false, false), week.days.map { it.isToday })
+        assertEquals(
+            listOf(false, false, true, false, false, false, false),
+            week.days.map { it.isToday },
+        )
         assertTrue(week.isEmpty)
         assertEquals(monday + 6, week.end)
     }
 
     @Test
     fun entriesOfOtherWeeksAreLeftOut() {
-        val week = week(entries = listOf(entry(1, day = "2026-11-09"), entry(2, day = "2026-11-01")))
+        val week =
+            week(entries = listOf(entry(1, day = "2026-11-09"), entry(2, day = "2026-11-01")))
 
         assertTrue(week.isEmpty)
     }

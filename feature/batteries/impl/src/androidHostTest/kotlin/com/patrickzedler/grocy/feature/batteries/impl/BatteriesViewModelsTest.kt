@@ -153,7 +153,10 @@ class BatteriesViewModelsTest {
         viewModel.actions.track(1, "Remote")
         advanceUntilIdle()
 
-        assertEquals(1, environment.server.requestsTo("/api/batteries/1/charge", HttpMethod.Post).size)
+        assertEquals(
+            1,
+            environment.server.requestsTo("/api/batteries/1/charge", HttpMethod.Post).size,
+        )
     }
 
     @Test

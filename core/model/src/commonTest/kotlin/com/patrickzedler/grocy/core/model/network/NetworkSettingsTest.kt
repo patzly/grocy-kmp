@@ -53,7 +53,10 @@ class NetworkSettingsTest {
         val settings = NetworkSettings.of(null, null, null, null, "QUIC", 1)
 
         assertEquals(ProxyType.HTTP, settings.proxyType)
-        assertEquals(NetworkSettings.DEFAULT_LOADING_TIMEOUT_SECONDS, settings.loadingTimeoutSeconds)
+        assertEquals(
+            NetworkSettings.DEFAULT_LOADING_TIMEOUT_SECONDS,
+            settings.loadingTimeoutSeconds,
+        )
     }
 
     @Test

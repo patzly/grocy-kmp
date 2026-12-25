@@ -49,8 +49,9 @@ import kotlinx.coroutines.sync.withLock
  * Grocy's chores, offline first: its overview, journal and overview cards as last downloaded.
  * Tracking and undoing work offline: what the server cannot take now is queued with its time and
  * sent once the server can be reached; an execution someone else tracked meanwhile discards it
- * ([DiscardedExecutionsRepository]), so nothing is done twice, as does one the server refuses. Rescheduling is online only. The
- * next execution is always what the server computed, never computed here.
+ * ([DiscardedExecutionsRepository]), so nothing is done twice, as does one the server refuses.
+ * Rescheduling is online only. The next execution is always what the server computed, never
+ * computed here.
  *
  * @param scope where queued changes are sent, the app's scope.
  * @param connection the logged in server, null after a logout.

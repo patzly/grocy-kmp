@@ -134,7 +134,10 @@ class EquipmentViewModelsTest {
         advanceUntilIdle()
 
         assertIs<FileState.Loaded>(viewModel.fileState)
-        assertEquals(1, environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Get).size)
+        assertEquals(
+            1,
+            environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Get).size,
+        )
     }
 
     @Test
@@ -217,7 +220,10 @@ class EquipmentViewModelsTest {
             advanceUntilIdle()
             assertEquals(ObjectFormEvent.Saved, awaitItem())
         }
-        assertEquals(1, environment.server.requestsTo("/api/objects/equipment", HttpMethod.Post).size)
+        assertEquals(
+            1,
+            environment.server.requestsTo("/api/objects/equipment", HttpMethod.Post).size,
+        )
     }
 
     @Test
@@ -229,7 +235,9 @@ class EquipmentViewModelsTest {
         advanceUntilIdle()
 
         assertEquals(FieldError.Required, viewModel.errors[ObjectField.NAME])
-        assertTrue(environment.server.requestsTo("/api/objects/equipment", HttpMethod.Post).isEmpty())
+        assertTrue(
+            environment.server.requestsTo("/api/objects/equipment", HttpMethod.Post).isEmpty(),
+        )
     }
 
     @Test
@@ -242,13 +250,18 @@ class EquipmentViewModelsTest {
 
         form.manual = PictureChange.Delete
 
-        assertTrue(environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Delete).isEmpty())
+        assertTrue(
+            environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Delete).isEmpty(),
+        )
         assertTrue(viewModel.hasUnsavedChanges)
 
         viewModel.save()
         advanceUntilIdle()
 
-        assertEquals(1, environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Delete).size)
+        assertEquals(
+            1,
+            environment.server.requestsTo(manualPath("abcdrill.pdf"), HttpMethod.Delete).size,
+        )
     }
 
     @Test

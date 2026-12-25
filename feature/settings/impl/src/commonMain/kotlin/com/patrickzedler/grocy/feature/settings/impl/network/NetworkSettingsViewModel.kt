@@ -145,6 +145,7 @@ internal class NetworkSettingsViewModel(
             decimals = 0,
         )
 
-        val PortError = SettingError.InvalidNumber(min = "1", max = MAX_PORT.toString(), decimals = 0)
+        val PortError =
+            SettingError.InvalidNumber(min = "1", max = MAX_PORT.toString(), decimals = 0)
     }
 }

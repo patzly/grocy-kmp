@@ -26,7 +26,9 @@ class ShowNewestSnackbarTest {
         advanceUntilIdle()
         assertEquals("first", shownMessage)
 
-        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { host.showNewestSnackbar("second") }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            host.showNewestSnackbar("second")
+        }
         advanceUntilIdle()
 
         assertEquals("second", shownMessage)

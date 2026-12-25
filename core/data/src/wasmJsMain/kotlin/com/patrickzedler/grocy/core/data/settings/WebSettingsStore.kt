@@ -67,7 +67,8 @@ class WebSettingsStore internal constructor(
         scanDueDatesState.value = scanDueDates
     }
 
-    private val scannerOptionsState = MutableStateFlow(scannerOptionsOf(storage.get(SCANNER_OPTIONS)))
+    private val scannerOptionsState =
+        MutableStateFlow(scannerOptionsOf(storage.get(SCANNER_OPTIONS)))
 
     override val scannerOptions: Flow<ScannerOptions> = scannerOptionsState.asStateFlow()
 

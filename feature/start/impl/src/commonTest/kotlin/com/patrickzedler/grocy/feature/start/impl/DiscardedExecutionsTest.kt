@@ -18,7 +18,10 @@ class DiscardedExecutionsTest {
 
     @Test
     fun everythingIsNewBeforeAnythingWasTold() {
-        assertEquals(listOf(1L, 2L), discardedNews(listOf(discarded(1), discarded(2)), 0).map { it.id })
+        assertEquals(
+            listOf(1L, 2L),
+            discardedNews(listOf(discarded(1), discarded(2)), 0).map { it.id },
+        )
     }
 
     @Test

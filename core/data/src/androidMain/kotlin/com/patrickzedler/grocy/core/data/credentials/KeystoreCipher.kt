@@ -25,8 +25,8 @@ internal class KeystoreCipher(
     }
 
     /**
-     * Returns null if the data cannot be decrypted, e.g. after a backup was restored to a new device
-     * where the key does not exist.
+     * Returns null if the data cannot be decrypted, e.g. after a backup was restored to a new
+     * device where the key does not exist.
      */
     fun decrypt(encoded: String): String? =
         try {

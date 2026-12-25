@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
 /**
- * How the user set up the batteries overview, read once at app start in [scope], so the screen shows
- * its fields, groups and order in its first frame.
+ * How the user set up the batteries overview, read once at app start in [scope], so the screen
+ * shows its fields, groups and order in its first frame.
  */
 class BatteriesOverviewOptionsRepository(
     private val settingsStore: SettingsStore,

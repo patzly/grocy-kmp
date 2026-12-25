@@ -125,7 +125,9 @@ class ProductsViewModelTest {
     @Test
     fun clearFilterResetsFiltersAndSearch() = runTest(dispatcher) {
         val viewModel = viewModel()
-        viewModel.setFilter { it.copy(showDisabled = true, productGroup = ProductGroupFilter.Group(1)) }
+        viewModel.setFilter {
+            it.copy(showDisabled = true, productGroup = ProductGroupFilter.Group(1))
+        }
         viewModel.showSearch()
         viewModel.searchState.setTextAndPlaceCursorAtEnd("milk")
         Snapshot.sendApplyNotifications()

@@ -99,7 +99,8 @@ the web.
 
 - JetBrains' Kotlin coding conventions and Google's Android Kotlin style guide. `.editorconfig`:
   4 spaces, lines of at most 100 characters (docs too), trailing commas allowed, no wildcard
-  imports. Files still indented with 2 spaces are reformatted when touched.
+  imports. Files still indented with 2 spaces are reformatted when touched. `LineLengthTest`
+  checks the lines of every Kotlin source and Gradle script; imports don't count.
 - No compiler warnings in the project's own code.
 - Comments explain why in one short sentence; KDoc on public APIs.
 - `internal` by default for screens, ViewModels, DTOs and helpers.

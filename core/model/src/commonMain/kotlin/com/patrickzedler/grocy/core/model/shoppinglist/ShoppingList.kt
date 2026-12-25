@@ -80,7 +80,9 @@ fun shoppingListSummaryOf(
     )
 }
 
-/** The amount of shopping list items as Grocy shows it: in the item's unit, by the user's settings. */
+/**
+ * The amount of shopping list items as Grocy shows it: in the item's unit, by the user's settings.
+ */
 class ShoppingItemAmounts(
     products: List<Product>,
     quantityUnits: List<QuantityUnit>,

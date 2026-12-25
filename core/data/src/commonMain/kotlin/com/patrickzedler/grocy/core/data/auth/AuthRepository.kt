@@ -46,7 +46,8 @@ class AuthRepository(
      * Checks that [connection] reaches a Grocy server that accepts it, without storing anything.
      *
      * @return who the connection logs in as.
-     * @throws GrocyApiException if the server is unreachable, rejects the key or is no Grocy server.
+     * @throws GrocyApiException if the server is unreachable, rejects the key or is no Grocy
+     *   server.
      */
     suspend fun verify(connection: ServerConnection): User = try {
         systemAndUser(connection)
@@ -114,7 +115,11 @@ class AuthRepository(
         if (keepsSessions) {
             credentialStore.saveSessions(
                 sessions.first().map { session ->
-                    if (session.connection == current) session.copy(connection = renewed) else session
+                    if (session.connection == current) {
+                        session.copy(connection = renewed)
+                    } else {
+                        session
+                    }
                 },
             )
         }

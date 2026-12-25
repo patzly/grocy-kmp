@@ -252,7 +252,9 @@ class TasksViewModelsTest {
         assertEquals("Mow the front lawn", body.getValue("name").jsonPrimitive.content)
         assertTrue(environment.server.requestsTo("/api/objects/tasks/1", HttpMethod.Put).isEmpty())
         val userfields = environment.server.requests
-            .single { it.method == HttpMethod.Put && "/api/userfields/tasks/" in it.url.encodedPath }
+            .single {
+                it.method == HttpMethod.Put && "/api/userfields/tasks/" in it.url.encodedPath
+            }
         val sent = (userfields.body as TextContent).text
         assertTrue(""""area":"Back"""" in sent, sent)
         assertFalse("plan" in sent, sent)

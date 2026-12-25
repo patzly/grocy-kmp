@@ -38,7 +38,12 @@ class MealPlanDialogStateTest {
         units = listOf(piece, pack),
         // 1 Piece is 1/6 Pack
         conversions = listOf(
-            ResolvedQuantityUnitConversion(productId = 1, fromQuId = 1, toQuId = 2, factor = 1.0 / 6),
+            ResolvedQuantityUnitConversion(
+                productId = 1,
+                fromQuId = 1,
+                toQuId = 2,
+                factor = 1.0 / 6,
+            ),
         ),
         decimals = 2,
         decimalSeparator = '.',

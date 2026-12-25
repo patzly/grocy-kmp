@@ -23,7 +23,8 @@ gradlePlugin {
         }
         register("androidApplication") {
             id = libs.plugins.grocy.android.application.get().pluginId
-            implementationClass = "com.patrickzedler.grocy.buildlogic.AndroidApplicationConventionPlugin"
+            implementationClass =
+                "com.patrickzedler.grocy.buildlogic.AndroidApplicationConventionPlugin"
         }
         register("room") {
             id = libs.plugins.grocy.room.get().pluginId
@@ -31,11 +32,13 @@ gradlePlugin {
         }
         register("sqliteHostTests") {
             id = libs.plugins.grocy.sqlite.host.tests.get().pluginId
-            implementationClass = "com.patrickzedler.grocy.buildlogic.SqliteHostTestsConventionPlugin"
+            implementationClass =
+                "com.patrickzedler.grocy.buildlogic.SqliteHostTestsConventionPlugin"
         }
         register("webApplication") {
             id = libs.plugins.grocy.web.application.get().pluginId
-            implementationClass = "com.patrickzedler.grocy.buildlogic.WebApplicationConventionPlugin"
+            implementationClass =
+                "com.patrickzedler.grocy.buildlogic.WebApplicationConventionPlugin"
         }
     }
 }

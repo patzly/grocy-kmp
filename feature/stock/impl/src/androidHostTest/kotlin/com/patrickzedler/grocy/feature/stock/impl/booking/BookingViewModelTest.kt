@@ -603,7 +603,8 @@ class BookingViewModelTest {
         viewModel.viewModelScope.cancel()
 
         assertNull(undo())
-        val undos = environment.server.requestsTo("/api/stock/transactions/t1/undo", HttpMethod.Post)
+        val undos =
+            environment.server.requestsTo("/api/stock/transactions/t1/undo", HttpMethod.Post)
         assertEquals(1, undos.size)
     }
 

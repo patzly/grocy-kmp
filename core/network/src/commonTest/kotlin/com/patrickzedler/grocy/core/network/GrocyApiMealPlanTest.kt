@@ -79,7 +79,12 @@ class GrocyApiMealPlanTest {
         )
         // Entries of old versions are recipes in the default section, one serving
         assertEquals(
-            MealPlanEntry(id = 2, day = "2026-11-03", type = MealPlanEntryType.RECIPE, recipeId = 5),
+            MealPlanEntry(
+                id = 2,
+                day = "2026-11-03",
+                type = MealPlanEntryType.RECIPE,
+                recipeId = 5,
+            ),
             entries[1],
         )
     }

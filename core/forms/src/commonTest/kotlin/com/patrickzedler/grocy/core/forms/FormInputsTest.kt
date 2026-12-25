@@ -71,7 +71,10 @@ class FormInputsTest {
     fun deletedUnitsAreLeftOutInsteadOfFailing() {
         val resolved = listOf(ResolvedQuantityUnitConversion(1, fromQuId = 1, toQuId = 9, 2.0))
 
-        assertEquals(emptyList(), productAmountUnits(1, destinationQuId = 9, resolved, listOf(piece)))
+        assertEquals(
+            emptyList(),
+            productAmountUnits(1, destinationQuId = 9, resolved, listOf(piece)),
+        )
         assertEquals(
             listOf(AmountUnit(piece, 1.0)),
             productAmountUnits(1, destinationQuId = 1, resolved, listOf(piece)),

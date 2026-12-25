@@ -163,7 +163,9 @@ class MealPlanViewModelTest {
         advanceUntilIdle()
 
         assertIs<MealPlanDialog.Entry>(viewModel.dialog)
-        assertTrue(environment.server.requestsTo("/api/objects/meal_plan", HttpMethod.Post).isEmpty())
+        assertTrue(
+            environment.server.requestsTo("/api/objects/meal_plan", HttpMethod.Post).isEmpty(),
+        )
     }
 
     @Test
@@ -181,7 +183,10 @@ class MealPlanViewModelTest {
         viewModel.restore(note)
         advanceUntilIdle()
 
-        assertEquals(1, environment.server.requestsTo("/api/objects/meal_plan/3", HttpMethod.Delete).size)
+        assertEquals(
+            1,
+            environment.server.requestsTo("/api/objects/meal_plan/3", HttpMethod.Delete).size,
+        )
         val post = environment.server.requestsTo("/api/objects/meal_plan", HttpMethod.Post).single()
         val body = (post.body as TextContent).text
         assertTrue(""""note":"Eat out"""" in body)
@@ -203,9 +208,11 @@ class MealPlanViewModelTest {
             assertEquals("Milk", event.name)
             assertEquals(MasterDataJson.TRANSACTION_ID, event.transactionId)
         }
-        val consume = environment.server.requestsTo("/api/stock/products/1/consume", HttpMethod.Post)
+        val consume =
+            environment.server.requestsTo("/api/stock/products/1/consume", HttpMethod.Post)
         assertEquals(1, consume.size)
-        val done = environment.server.requestsTo("/api/objects/meal_plan/2", HttpMethod.Put).single()
+        val done =
+            environment.server.requestsTo("/api/objects/meal_plan/2", HttpMethod.Put).single()
         assertEquals("""{"done":1}""", (done.body as TextContent).text)
     }
 

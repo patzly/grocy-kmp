@@ -216,14 +216,20 @@ class CalendarTest {
     fun eventsAreOrderedByDayWholeDaysFirstThenByTime() {
         val data = CalendarData(
             config = ServerConfig(),
-            tasks = listOf(Task(1, "Next day", dueDate = "2026-11-05"), Task(2, "Task", dueDate = day)),
+            tasks = listOf(
+                Task(1, "Next day", dueDate = "2026-11-05"),
+                Task(2, "Task", dueDate = day),
+            ),
             chores = listOf(
                 CurrentChore(1, "Late", nextEstimatedExecutionTime = "$day 20:00:00"),
                 CurrentChore(2, "Early", nextEstimatedExecutionTime = "$day 07:00:00"),
             ),
         )
 
-        assertEquals(listOf("Task", "Early", "Late", "Next day"), calendarEventsOf(data).map { it.name })
+        assertEquals(
+            listOf("Task", "Early", "Late", "Next day"),
+            calendarEventsOf(data).map { it.name },
+        )
     }
 
     @Test
@@ -249,7 +255,8 @@ class CalendarTest {
 
     @Test
     fun eachViewGoesOnByItsPeriod() {
-        fun after(view: CalendarView, steps: Int) = isoDateOf(calendarDayAfter(view, epochDay, steps))
+        fun after(view: CalendarView, steps: Int) =
+            isoDateOf(calendarDayAfter(view, epochDay, steps))
 
         assertEquals("2026-12-04", after(CalendarView.MONTH, 1))
         assertEquals("2026-10-04", after(CalendarView.MONTH, -1))

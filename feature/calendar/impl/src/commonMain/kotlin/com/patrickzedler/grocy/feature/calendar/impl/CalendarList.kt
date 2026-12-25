@@ -164,8 +164,9 @@ private fun ListNowLine() {
 }
 
 /**
- * An event of the list like one of Google's schedule: its icon and Grocy's title, below them its time,
- * section and who a chore is assigned to, all in its color; it moves to its chip of other views.
+ * An event of the list like one of Google's schedule: its icon and Grocy's title, below them
+ * its time, section and who a chore is assigned to, all in its color; it moves to its chip of
+ * other views.
  */
 @Composable
 private fun ListEventChip(

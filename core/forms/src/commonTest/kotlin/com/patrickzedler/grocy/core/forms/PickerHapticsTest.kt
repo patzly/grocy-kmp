@@ -12,7 +12,8 @@ class PickerHapticsTest {
         selection = listOf(1L),
         displayedMonth = 0L,
     )
-    private val dial = TimePickerSnapshot(isInput = false, hour = 9, minute = 30, selectsHour = true)
+    private val dial =
+        TimePickerSnapshot(isInput = false, hour = 9, minute = 30, selectsHour = true)
 
     @Test
     fun aChosenDayConfirms() {

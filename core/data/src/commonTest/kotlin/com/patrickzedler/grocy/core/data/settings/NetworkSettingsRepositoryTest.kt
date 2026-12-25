@@ -16,7 +16,8 @@ import kotlinx.coroutines.test.runTest
 
 class NetworkSettingsRepositoryTest {
 
-    private val proxySettings = NetworkSettings(httpProxyEnabled = true, httpProxyHost = "proxy.lan")
+    private val proxySettings =
+        NetworkSettings(httpProxyEnabled = true, httpProxyHost = "proxy.lan")
 
     private fun TestScope.repository(settingsStore: FakeSettingsStore) = NetworkSettingsRepository(
         settingsStore,

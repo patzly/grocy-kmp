@@ -30,7 +30,8 @@ class UserPermissionsViewModelTest {
         environment.server.respond(
             "/api/objects/permission_hierarchy",
             body = """[{"id":1,"name":"ADMIN","parent":null},""" +
-                """{"id":2,"name":"STOCK","parent":1},{"id":3,"name":"STOCK_PURCHASE","parent":2}]""",
+                """{"id":2,"name":"STOCK","parent":1},""" +
+                """{"id":3,"name":"STOCK_PURCHASE","parent":2}]""",
         )
         environment.server.respond("/api/users/1/permissions", body = """[{"permission_id":1}]""")
         environment.server.respond("/api/users/2/permissions", body = """[{"permission_id":3}]""")

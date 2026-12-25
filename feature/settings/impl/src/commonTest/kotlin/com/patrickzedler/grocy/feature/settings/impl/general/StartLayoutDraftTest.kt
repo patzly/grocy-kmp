@@ -88,7 +88,10 @@ class StartLayoutDraftTest {
     fun theDraftBecomesTheLayoutWithItsDividers() {
         val draft = draft(section(StartSection.STOCK_OVERVIEW), divider)
 
-        assertEquals(StartLayout(listOf(section(StartSection.STOCK_OVERVIEW), divider)), draft.toLayout())
+        assertEquals(
+            StartLayout(listOf(section(StartSection.STOCK_OVERVIEW), divider)),
+            draft.toLayout(),
+        )
     }
 
     @Test

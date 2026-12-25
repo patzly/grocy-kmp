@@ -125,7 +125,10 @@ private fun datesIn(line: String, order: DateFieldOrder): List<FoundDate> {
     }
     YEAR_FIRST.findAll(line).forEach { match ->
         val (year, _, month, day) = match.destructured
-        add(match, fullDate(match.range.first, year, month.toInt(), day.toInt(), alternative = null))
+        add(
+            match,
+            fullDate(match.range.first, year, month.toInt(), day.toInt(), alternative = null),
+        )
     }
     MONTH_NAME.findAll(line).forEach { match ->
         val (day, name, year) = match.destructured
@@ -195,7 +198,9 @@ private fun epochDayOf(year: String, month: Int, day: Int): Long? {
     return if (month in 1..12 && day in 1..31) epochDayOf(iso) else null
 }
 
-/** Month names and their usual abbreviations in English, German, French, Italian, Spanish, Dutch. */
+/**
+ * Month names and their usual abbreviations in English, German, French, Italian, Spanish, Dutch.
+ */
 private val MONTH_WORDS: Map<String, Int> = listOf(
     "JAN JANUARY JANUAR JÄNNER JANVIER GEN GENNAIO ENE ENERO JANUARI",
     "FEB FEBRUARY FEBRUAR FEV FÉV FÉVRIER FEBBRAIO FEBRERO FEBRUARI",
@@ -227,7 +232,8 @@ private val MONTH_NAME = Regex(
 // Month and year need a real separator, numbers with spaces between them are too common
 private val MONTH_YEAR = Regex("""(?<![\d.:/-])(\d{1,2})\s*[./-]\s*$YEAR(?![.:/-]?\d)""")
 
-private const val DUE_WORDS = """MHD|M\.?H\.?D|HALTBAR|VERBRAUCHEN|BEST|BB|BBE|BBD|EXP|EXPIRY|USE BY|""" +
+private const val DUE_WORDS =
+    """MHD|M\.?H\.?D|HALTBAR|VERBRAUCHEN|BEST|BB|BBE|BBD|EXP|EXPIRY|USE BY|""" +
     """CONSOMMER|DLC|DDM|DLUO|CONSUMIR|CADUCIDAD|CAD|CONSUMARSI|SCAD|TENMINSTE|TGT|THT"""
 private val DUE_KEYWORD = Regex("""(?<![A-Z])(?:$DUE_WORDS)(?![A-Z])""")
 private val OTHER_DATE_KEYWORD = Regex(

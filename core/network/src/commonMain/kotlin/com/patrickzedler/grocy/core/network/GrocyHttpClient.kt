@@ -82,7 +82,8 @@ private fun requestTimeouts(
             } else {
                 minOf(DEFAULT_CONNECT_TIMEOUT_MILLIS, loading)
             }
-            requestTimeoutMillis = if (isTor) maxOf(TOR_REQUEST_TIMEOUT_MILLIS, loading) else loading
+            requestTimeoutMillis =
+                if (isTor) maxOf(TOR_REQUEST_TIMEOUT_MILLIS, loading) else loading
         }
     }
 }

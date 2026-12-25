@@ -344,7 +344,9 @@ class AndroidSettingsStore(
         .distinctUntilChanged()
 
     override val certificateSettings: Flow<CertificateSettings> = preferences
-        .map { stored -> stored[CERTIFICATE_SETTINGS]?.let(::certificateSettingsOf) ?: CertificateSettings() }
+        .map { stored ->
+            stored[CERTIFICATE_SETTINGS]?.let(::certificateSettingsOf) ?: CertificateSettings()
+        }
         .distinctUntilChanged()
 
     override suspend fun setCertificateSettings(settings: CertificateSettings) {

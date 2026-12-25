@@ -43,7 +43,9 @@ internal fun appearanceOf(
 
 private val OptionsJson = Json { ignoreUnknownKeys = true }
 
-/** Stored scanner options; missing or unreadable ones (e.g. of a newer version) are the defaults. */
+/**
+ * Stored scanner options; missing or unreadable ones (e.g. of a newer version) are the defaults.
+ */
 internal fun scannerOptionsOf(stored: String?): ScannerOptions = stored?.let {
     try {
         OptionsJson.decodeFromString<ScannerOptions>(it)

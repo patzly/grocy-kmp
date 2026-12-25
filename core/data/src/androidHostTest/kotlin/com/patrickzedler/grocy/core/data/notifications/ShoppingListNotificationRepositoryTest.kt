@@ -80,7 +80,8 @@ class ShoppingListNotificationRepositoryTest {
 
     /** What others left on the server: Grocy's own two items and [items]. */
     private fun serverHas(vararg items: String) {
-        val all = (MasterDataJson.SHOPPING_LIST_ITEMS.removeSurrounding("[", "]").let(::listOf) + items)
+        val own = MasterDataJson.SHOPPING_LIST_ITEMS.removeSurrounding("[", "]")
+        val all = listOf(own) + items
         server.respond(ITEMS, body = all.joinToString(",", "[", "]"))
     }
 
@@ -122,7 +123,10 @@ class ShoppingListNotificationRepositoryTest {
 
         repository.check()
 
-        assertEquals(listOf(ShoppingListChangeNames(added = listOf("Bread", "Eggs"))), notifier.shown)
+        assertEquals(
+            listOf(ShoppingListChangeNames(added = listOf("Bread", "Eggs"))),
+            notifier.shown,
+        )
     }
 
     @Test
@@ -162,7 +166,10 @@ class ShoppingListNotificationRepositoryTest {
 
         repository.check()
 
-        assertEquals(ShoppingListChangeNames(added = listOf("Bread", "Eggs")), notifier.shown.last())
+        assertEquals(
+            ShoppingListChangeNames(added = listOf("Bread", "Eggs")),
+            notifier.shown.last(),
+        )
     }
 
     @Test

@@ -46,7 +46,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             }
 
             defaultConfig {
-                // Identical for all Android apps: phone and watch must share it for the Wear Data Layer
+                // Identical for all Android apps: phone and watch must share it for the Wear Data
+                // Layer
                 applicationId = "com.patrickzedler.grocy"
                 versionCode = appVersionCode
                 versionName = appVersionName
@@ -89,7 +90,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     versionNameSuffix = nightlyVersionSuffix
                     signingConfig = nightlySigning
                     matchingFallbacks += "release"
-                    // Installs next to the regular app, so it needs to look different in the launcher
+                    // Installs next to the regular app, so it needs to look different in the
+                    // launcher
                     manifestPlaceholders += mapOf(
                         "appIcon" to "@mipmap/ic_launcher_nightly",
                         "appLabel" to "@string/app_name_nightly",
@@ -97,7 +99,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 }
             }
 
-            // Encrypted Google blob, rejected by F-Droid and IzzyOnDroid; still allowed in Play bundles
+            // Encrypted Google blob, rejected by F-Droid and IzzyOnDroid; still allowed in Play
+            // bundles
             dependenciesInfo {
                 includeInApk = false
             }

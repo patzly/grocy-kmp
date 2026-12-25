@@ -22,7 +22,8 @@ import org.jetbrains.compose.resources.getString
 
 /**
  * Tells once when executions tracked offline were not sent because someone else tracked them
- * meanwhile or the server refused them, with "Show" opening the page of pending changes, where they stay until hidden.
+ * meanwhile or the server refused them, with "Show" opening the page of pending changes, where
+ * they stay until hidden.
  */
 @Composable
 internal fun DiscardedExecutionsEffect(

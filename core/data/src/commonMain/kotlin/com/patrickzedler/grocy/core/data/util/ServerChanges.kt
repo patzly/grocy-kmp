@@ -57,7 +57,8 @@ class ServerChanges(
     ) {
         // Asked before downloading: a change during the download makes the next one run again
         val known = currentCoroutineContext()[KnownChangeTime]?.time
-        val state = (known ?: changedTime(connection))?.let { "$GROCY_DATABASE_VERSION $it ${today()}" }
+        val state = (known ?: changedTime(connection))
+            ?.let { "$GROCY_DATABASE_VERSION $it ${today()}" }
         val storageKey = "$KEY_PREFIX$key"
         val skippable = currentCoroutineContext()[SkipUnchanged] != null && state != null &&
             (!oncePerProcess || mutex.withLock { key in downloadedThisProcess }) &&

@@ -260,7 +260,8 @@ internal class ProductViewModel(
         // A copy is unsaved, like a new product typed in
         savedValues = if (copied != null) new else values
         savedUserfields = userfields.associate {
-            it.userfield.name to if (copied != null) defaultUserfieldValue(it.userfield) else it.value
+            val value = if (copied != null) defaultUserfieldValue(it.userfield) else it.value
+            it.userfield.name to value
         }
         loadState = ProductLoadState.Ready(
             // Not saved yet, so they count as changes

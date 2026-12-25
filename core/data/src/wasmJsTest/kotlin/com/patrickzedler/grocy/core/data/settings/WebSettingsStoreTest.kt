@@ -110,7 +110,8 @@ class WebSettingsStoreTest {
     @Test
     fun storedScannerOptionsStayReadable() = runTest {
         val storage = InMemoryStorage(
-            WebSettingsStore.SCANNER_OPTIONS to """{"frontCamera":true,"scanSound":true,"future":1}""",
+            WebSettingsStore.SCANNER_OPTIONS to
+                """{"frontCamera":true,"scanSound":true,"future":1}""",
         )
 
         assertEquals(

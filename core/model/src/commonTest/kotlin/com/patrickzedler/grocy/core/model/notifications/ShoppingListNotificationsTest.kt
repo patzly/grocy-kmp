@@ -22,7 +22,8 @@ class ShoppingListNotificationsTest {
 
     @Test
     fun anItemThatBecameDoneCountsAsCheckedOff() {
-        val changes = shoppingListChangesOf(listOf(item(1)), listOf(item(1, done = true)), emptySet())
+        val changes =
+            shoppingListChangesOf(listOf(item(1)), listOf(item(1, done = true)), emptySet())
 
         assertEquals(listOf(item(1, done = true)), changes.checkedOff)
     }
@@ -36,7 +37,9 @@ class ShoppingListNotificationsTest {
 
     @Test
     fun anItemAddedAlreadyDoneTellsNothing() {
-        assertTrue(shoppingListChangesOf(emptyList(), listOf(item(1, done = true)), emptySet()).isEmpty)
+        assertTrue(
+            shoppingListChangesOf(emptyList(), listOf(item(1, done = true)), emptySet()).isEmpty,
+        )
     }
 
     @Test

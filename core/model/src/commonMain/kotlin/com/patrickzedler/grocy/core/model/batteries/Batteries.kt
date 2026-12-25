@@ -61,7 +61,9 @@ fun batteriesSummaryOf(
     now: String,
     dueSoonDays: Int,
 ): BatteriesSummary {
-    val statuses = batteries.map { batteryDueStatusOf(it.nextEstimatedChargeTime, now, dueSoonDays) }
+    val statuses = batteries.map {
+        batteryDueStatusOf(it.nextEstimatedChargeTime, now, dueSoonDays)
+    }
     val dueToday = statuses.count { it == BatteryDueStatus.DUE_TODAY }
     return BatteriesSummary(
         count = batteries.size,
