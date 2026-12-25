@@ -51,14 +51,14 @@ import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FieldLabel
+import com.patrickzedler.grocy.core.design.component.FormTextField
+import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
-import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -96,7 +96,8 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
 
 /**
  * A text field on its own (see [GroupItems]): [error] below it, else [hint], and [below] for what
- * belongs to the field in a container of its own (e.g. the scanner of [trailingAction]). With
+ * belongs to the field in an item of its own right below it (e.g. the scanner of
+ * [trailingAction]). With
  * [stepper] it gets buttons to count up and down as its last actions, and the arrow keys do so too.
  *
  * @param autoFocus takes the focus once when the form opens; for fields the user types into
@@ -242,7 +243,7 @@ fun TextItem(
             shownError,
         )
             .joinToString(", ")
-        RoundedTextField(
+        FormTextField(
             state = state,
             modifier = Modifier
                 .fillMaxWidth()
@@ -352,7 +353,7 @@ fun TextItem(
     }
 }
 
-/** A field from [field] and, when there is [below], that below it in the field's item. */
+/** A field from [field] and, when there is [below], that in an item of its own below it. */
 @Composable
 private fun FieldWithBelow(
     below: (@Composable () -> Unit)?,
@@ -362,8 +363,9 @@ private fun FieldWithBelow(
     Column(modifier.fillMaxWidth()) {
         field()
         if (below != null) {
-            Spacer(Modifier.height(SegmentedListDefaults.GroupSpacing))
-            below()
+            // Below the field's hint line, then Material's spacing to what follows
+            SegmentedContainer(index = 0, count = 1) { below() }
+            Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
         }
     }
 }

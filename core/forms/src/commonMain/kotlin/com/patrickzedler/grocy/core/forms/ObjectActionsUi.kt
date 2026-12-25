@@ -329,44 +329,42 @@ private fun MergeDialog(
             Column(verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing)) {
                 RequiredFieldsNote(always = true)
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                    // One choice of two objects, connected like Material's fields
+                    // One choice of two objects
                     GroupItems(
-                        connectedFields(
-                            fieldItem {
-                                DropdownItem(
-                                    label = stringResource(texts.keep),
-                                    required = true,
-                                    searchable = true,
-                                    options = options,
-                                    selectedId = keepId,
-                                    onSelectedIdChange = { keepId = it },
-                                    onUnmatchedChange = { keepUnmatched = it },
-                                    help = stringResource(texts.keepHint),
-                                    error = required.takeIf {
-                                        tried && keepId == null && !keepUnmatched
-                                    },
-                                )
-                            },
-                            fieldItem {
-                                DropdownItem(
-                                    label = stringResource(texts.remove),
-                                    required = true,
-                                    searchable = true,
-                                    options = options,
-                                    selectedId = removeId,
-                                    onSelectedIdChange = { removeId = it },
-                                    onUnmatchedChange = { removeUnmatched = it },
-                                    help = stringResource(texts.removeHint),
-                                    error = when {
-                                        !tried || removeUnmatched -> null
-                                        removeId == null -> required
-                                        error == MergeError.SAME ->
-                                            stringResource(Res.string.merge_same, keepName)
-                                        else -> null
-                                    },
-                                )
-                            },
-                        ),
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(texts.keep),
+                                required = true,
+                                searchable = true,
+                                options = options,
+                                selectedId = keepId,
+                                onSelectedIdChange = { keepId = it },
+                                onUnmatchedChange = { keepUnmatched = it },
+                                help = stringResource(texts.keepHint),
+                                error = required.takeIf {
+                                    tried && keepId == null && !keepUnmatched
+                                },
+                            )
+                        },
+                        fieldItem {
+                            DropdownItem(
+                                label = stringResource(texts.remove),
+                                required = true,
+                                searchable = true,
+                                options = options,
+                                selectedId = removeId,
+                                onSelectedIdChange = { removeId = it },
+                                onUnmatchedChange = { removeUnmatched = it },
+                                help = stringResource(texts.removeHint),
+                                error = when {
+                                    !tried || removeUnmatched -> null
+                                    removeId == null -> required
+                                    error == MergeError.SAME ->
+                                        stringResource(Res.string.merge_same, keepName)
+                                    else -> null
+                                },
+                            )
+                        },
                     )
                 }
             }

@@ -5,9 +5,10 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -18,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,10 +31,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
-import com.patrickzedler.grocy.core.design.component.FieldPlacement
+import com.patrickzedler.grocy.core.design.component.FormTextField
+import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
-import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -246,41 +245,36 @@ private fun ProxyItems(settings: NetworkSettings, fields: ProxyFields, actions: 
             shrinkTowards = Alignment.Top,
         ) + fadeOut(motionScheme.defaultEffectsSpec()),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        Column {
             ProxyTypeItem(
                 type = settings.proxyType,
                 onTypeChange = actions.onProxyTypeChange,
                 enabled = !settings.useTor,
             )
-            // Where the proxy is, connected like Material's fields in one item
-            SegmentedContainer(index = PROXY_ROWS_OPEN - 1, count = PROXY_ROWS_OPEN) {
-                CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(0, 2)) {
-                    ProxyHostField(
-                        fields = fields,
-                        storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
-                        enabled = !settings.useTor,
-                    )
-                }
-                CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(1, 2)) {
-                    ProxyPortField(fields = fields, enabled = !settings.useTor)
-                }
-            }
+            // Where the proxy is, on their own below the items like a form's fields
+            Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
+            ProxyHostField(
+                fields = fields,
+                storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
+                enabled = !settings.useTor,
+            )
+            ProxyPortField(fields = fields, enabled = !settings.useTor)
         }
     }
 }
 
-/** Tor, the proxy's switch, its type and the item of host and port. */
-private const val PROXY_ROWS_OPEN = 4
+/** Tor, the proxy's switch and its type; host and port follow as fields. */
+private const val PROXY_ROWS_OPEN = 3
 
 @Composable
 private fun LoadingTimeoutField(timeout: TimeoutField) {
     val error = timeout.error?.let { settingErrorText(it) }
-    SegmentedContainer(index = 0, count = 1) { TimeoutTextField(timeout, error) }
+    TimeoutTextField(timeout, error)
 }
 
 @Composable
 private fun TimeoutTextField(timeout: TimeoutField, error: String?) {
-    RoundedTextField(
+    FormTextField(
         state = timeout.state,
         modifier = Modifier.fillMaxWidth(),
         label = { Text(stringResource(Res.string.settings_network_loading_timeout)) },
@@ -324,7 +318,7 @@ private fun ProxyHostField(fields: ProxyFields, storedHostMissing: Boolean, enab
         storedHostMissing -> stringResource(Res.string.settings_network_proxy_host_missing)
         else -> null
     }
-    RoundedTextField(
+    FormTextField(
         state = fields.host,
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,
@@ -343,7 +337,7 @@ private fun ProxyHostField(fields: ProxyFields, storedHostMissing: Boolean, enab
 @Composable
 private fun ProxyPortField(fields: ProxyFields, enabled: Boolean) {
     val error = fields.portError?.let { settingErrorText(it) }
-    RoundedTextField(
+    FormTextField(
         state = fields.port,
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,

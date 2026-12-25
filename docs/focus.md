@@ -5,8 +5,8 @@ extra taps as possible. It follows Grocy's web forms (`public/viewjs/*.js`) wher
 Android's and Material's guidance on top: the keyboard opens by itself only where typing is the
 main task, and everything works with a hardware keyboard and a mouse.
 
-The pieces: `FormFocus`, `rememberFormFocus`, `AutoFocusEffect` (`core:design`),
-`RoundedTextField`, `SearchableDropdownField`, `ScannerFieldState` (`core:forms`),
+The pieces: `FormFocus`, `rememberFormFocus`, `AutoFocusEffect`, `FormTextField`,
+`SearchableDropdownField` (`core:design`), `ScannerFieldState` (`core:forms`),
 `ScannerFormsRepository` (`core:data`).
 
 ## When a form opens
@@ -125,10 +125,10 @@ text fields keep Ctrl+Z, C, V and A; redo stays with them, Grocy has no redo of 
 - Like Grocy's "MMDD" shorthand, four digits in a date without time are day and month in the
   language's order (month first where the year is), the next such date from today on; leaving
   the field shows its year. Unlike Grocy, today counts as coming, not as passed.
-- Secrets use `RoundedSecureTextField` with `ContentType.Password`, new passwords
+- Secrets use `FormSecureTextField` with `ContentType.Password`, new passwords
   `ContentType.NewPassword`, so password managers help.
 - Stylus handwriting (Android 14+) works in every Compose text field. To keep it, input always
-  goes through `RoundedTextField`; `readOnly` only for fields that are buttons. An area that looks
+  goes through `FormTextField`; `readOnly` only for fields that are buttons. An area that looks
   like a field and opens one gets `Modifier.handwritingDetector`.
 
 ## Checklist for a new form or dialog

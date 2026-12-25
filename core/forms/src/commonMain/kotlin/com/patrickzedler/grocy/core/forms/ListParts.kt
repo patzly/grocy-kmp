@@ -53,7 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.data.util.RefreshState
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -238,9 +238,9 @@ private fun SearchField(
     }
     ExternalScanEffect(enabled = scannable && !isClosing) { scan.onScanned(it) }
 
-    // In an item like a form's field, with the camera below it
-    SegmentedContainer(index = 0, count = 1, modifier = modifier) {
-        RoundedTextField(
+    // On its own like a form's field, with the camera in an item below it
+    Column(modifier.fillMaxWidth()) {
+        FormTextField(
             state = state,
             modifier = Modifier
                 .fillMaxWidth()
@@ -277,15 +277,19 @@ private fun SearchField(
             ),
             // The list filters while typing, the action only makes room to see it
             onKeyboardAction = { focusManager.clearFocus() },
+            // A search shows no hint or error
+            reservesSupportingLine = false,
         )
         if (scannable && scan.isOpen) {
             ScannerBackHandler(onClose = scan::toggle)
             Spacer(Modifier.height(SegmentedListDefaults.GroupSpacing))
-            BarcodeScanner(
-                onBarcodeScanned = { scan.onScanned(it.value) },
-                shape = MaterialTheme.shapes.small,
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            )
+            SegmentedContainer(index = 0, count = 1) {
+                BarcodeScanner(
+                    onBarcodeScanned = { scan.onScanned(it.value) },
+                    shape = MaterialTheme.shapes.small,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                )
+            }
         }
     }
 }

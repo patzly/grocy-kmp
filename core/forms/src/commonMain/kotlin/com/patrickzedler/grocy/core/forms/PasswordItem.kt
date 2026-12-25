@@ -20,7 +20,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
-import com.patrickzedler.grocy.core.design.component.RoundedSecureTextField
+import com.patrickzedler.grocy.core.design.component.FormSecureTextField
 
 /**
  * A field for a new password on its own like [TextItem], hidden while typed; password
@@ -44,7 +44,7 @@ fun PasswordItem(
     val form = LocalFormFocus.current
     val focusRequester = remember { FocusRequester() }
     FocusRequestEffect(requestFocus, focusRequester, onFocused)
-    RoundedSecureTextField(
+    FormSecureTextField(
         state = state,
         modifier = modifier
             .fillMaxWidth()

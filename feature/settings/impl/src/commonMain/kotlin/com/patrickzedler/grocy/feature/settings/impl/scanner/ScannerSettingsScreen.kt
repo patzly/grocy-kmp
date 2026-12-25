@@ -36,17 +36,16 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
+import com.patrickzedler.grocy.core.design.component.FormTextField
+import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
 import com.patrickzedler.grocy.core.design.component.ScreenPane
-import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
-import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
@@ -179,8 +178,9 @@ private class ScannerOptionActions(
 private class HardwareScannerFields(val action: TextFieldState, val extra: TextFieldState)
 
 /**
- * The camera used, chosen in its dialog, and the sound, then the hardware scanner where the platform has one ([hardwareFields]
- * not null), whose broadcast fields show below its switch while it is on.
+ * The camera used, chosen in its dialog, and the sound, then the hardware scanner where the
+ * platform has one ([hardwareFields] not null), whose broadcast fields show below its switch
+ * while it is on.
  */
 private fun LazyListScope.scannerOptions(
     options: ScannerOptions,
@@ -212,7 +212,7 @@ private fun LazyListScope.scannerOptions(
             checked = options.hardwareScanner,
             onCheckedChange = actions.onHardwareScannerChange,
             index = 0,
-            count = if (options.hardwareScanner) 2 else 1,
+            count = 1,
         )
         val motionScheme = MaterialTheme.motionScheme
         AnimatedVisibility(
@@ -226,25 +226,21 @@ private fun LazyListScope.scannerOptions(
                 shrinkTowards = Alignment.Top,
             ) + fadeOut(motionScheme.defaultEffectsSpec()),
         ) {
-            // Below the switch's segment gap, both fields in one item
-            SegmentedContainer(
-                index = 1,
-                count = 2,
-                modifier = Modifier.padding(top = ListItemDefaults.SegmentedGap),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(FieldRowDefaults.Gap)) {
-                    BroadcastField(
-                        state = hardwareFields.action,
-                        label = stringResource(Res.string.scanner_hardware_action),
-                        imeAction = ImeAction.Next,
-                    )
-                    // The last field of the page: done closes the keyboard
-                    BroadcastField(
-                        state = hardwareFields.extra,
-                        label = stringResource(Res.string.scanner_hardware_extra),
-                        imeAction = ImeAction.Done,
-                    )
-                }
+            // Below the switch, on their own like a form's fields: the group's segmented gap
+            // and this make Material's spacing
+            val top = FormTextFieldDefaults.Spacing - ListItemDefaults.SegmentedGap
+            Column(Modifier.padding(top = top)) {
+                BroadcastField(
+                    state = hardwareFields.action,
+                    label = stringResource(Res.string.scanner_hardware_action),
+                    imeAction = ImeAction.Next,
+                )
+                // The last field of the page: done closes the keyboard
+                BroadcastField(
+                    state = hardwareFields.extra,
+                    label = stringResource(Res.string.scanner_hardware_extra),
+                    imeAction = ImeAction.Done,
+                )
             }
         }
     }
@@ -256,7 +252,7 @@ private fun BroadcastField(
     label: String,
     imeAction: ImeAction,
 ) {
-    RoundedTextField(
+    FormTextField(
         state = state,
         modifier = Modifier.fillMaxWidth(),
         label = { Text(label) },

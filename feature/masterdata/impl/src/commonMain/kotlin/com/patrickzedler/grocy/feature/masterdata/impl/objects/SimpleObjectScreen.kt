@@ -163,7 +163,6 @@ internal fun SimpleObjectScreen(
                         null
                     },
                     minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
-                    connected = true,
                 ),
                 if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
                     fieldItem {

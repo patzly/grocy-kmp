@@ -81,7 +81,6 @@ import com.patrickzedler.grocy.core.forms.ScannerToggleButton
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnsavedChangesDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.objectActionItems
@@ -557,45 +556,43 @@ private fun LazyListScope.productForm(
     if (features.locations || features.stores) {
         segmentedGroup(key = "location", title = Res.string.product_group_location) {
             GroupItems(
-                connectedFields(
-                    if (features.locations) {
-                        fieldItem {
-                            DropdownItem(
-                                label = stringResource(Res.string.product_location),
-                                required = true,
-                                options = locations,
-                                selectedId = form.locationId,
-                                onSelectedIdChange = { form.locationId = it },
-                                onUnmatchedChange = {
-                                    form.setUnmatched(ProductChoice.LOCATION, it)
-                                },
-                                error = fieldErrorText(
-                                    errors[ProductField.LOCATION],
-                                    Res.string.product_location_required,
-                                ),
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                    if (features.locations) {
-                        fieldItem {
-                            DropdownItem(
-                                label = stringResource(Res.string.product_consume_location),
-                                options = locations,
-                                selectedId = form.defaultConsumeLocationId,
-                                onSelectedIdChange = { form.defaultConsumeLocationId = it },
-                                onUnmatchedChange = {
-                                    form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
-                                },
-                                help = stringResource(Res.string.product_consume_location_hint),
-                                optional = true,
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                ),
+                if (features.locations) {
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.product_location),
+                            required = true,
+                            options = locations,
+                            selectedId = form.locationId,
+                            onSelectedIdChange = { form.locationId = it },
+                            onUnmatchedChange = {
+                                form.setUnmatched(ProductChoice.LOCATION, it)
+                            },
+                            error = fieldErrorText(
+                                errors[ProductField.LOCATION],
+                                Res.string.product_location_required,
+                            ),
+                        )
+                    }
+                } else {
+                    null
+                },
+                if (features.locations) {
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.product_consume_location),
+                            options = locations,
+                            selectedId = form.defaultConsumeLocationId,
+                            onSelectedIdChange = { form.defaultConsumeLocationId = it },
+                            onUnmatchedChange = {
+                                form.setUnmatched(ProductChoice.CONSUME_LOCATION, it)
+                            },
+                            help = stringResource(Res.string.product_consume_location_hint),
+                            optional = true,
+                        )
+                    }
+                } else {
+                    null
+                },
                 if (features.locations && features.opening) {
                     rowItem { index, count ->
                         SegmentedSwitchItem(

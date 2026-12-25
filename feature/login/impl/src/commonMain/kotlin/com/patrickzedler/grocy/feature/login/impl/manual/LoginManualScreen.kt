@@ -36,8 +36,8 @@ import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
-import com.patrickzedler.grocy.core.design.component.RoundedSecureTextField
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.FormSecureTextField
+import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
@@ -395,7 +395,7 @@ private fun headerItems(
         .takeIf { error == RequestHeaderError.InvalidValue }
     return listOf(
         fieldItem(key = header to HeaderPart.NAME) {
-            RoundedTextField(
+            FormTextField(
                 state = header.name,
                 label = { Text(stringResource(Res.string.login_manual_header_name)) },
                 trailingIcon = {
@@ -483,7 +483,7 @@ private fun LazyListScope.homeAssistantGroups(
     segmentedGroup(key = "addon", title = Res.string.login_manual_group_addon) {
         GroupItems(
             fieldItem {
-                RoundedTextField(
+                FormTextField(
                     state = viewModel.addonSlug,
                     label = {
                         FieldLabel(stringResource(Res.string.login_manual_addon_slug), true)
@@ -567,7 +567,7 @@ private fun AddressField(
 ) {
     val invalidText = stringResource(Res.string.login_manual_url_invalid)
     val supportingText = if (isInvalid) invalidText else hint
-    RoundedTextField(
+    FormTextField(
         state = state,
         // Every address is needed to connect
         label = { FieldLabel(label, required = true) },
@@ -599,7 +599,7 @@ private fun SecretField(
     isPassword: Boolean = true,
     required: Boolean = false,
 ) {
-    RoundedSecureTextField(
+    FormSecureTextField(
         state = state,
         label = { FieldLabel(label, required) },
         supportingText = supportingText?.let { { Text(it) } },

@@ -115,7 +115,7 @@ fun SegmentedGroup(
     }
 }
 
-/** Title of a group, the only content placed directly on the screen background. */
+/** Title of a group, placed directly on the screen background like text fields. */
 @Composable
 fun GroupTitle(
     text: String,
@@ -134,8 +134,8 @@ fun GroupTitle(
 
 /**
  * A non-clickable segmented item for content that is no list item, e.g. buttons or a camera
- * preview, or text fields. Use `SegmentedListItem` for clickable rows; forms put their fields in
- * them with `GroupItems` of `core:forms`.
+ * preview, never text fields, which stand on their own. Use `SegmentedListItem` for clickable
+ * rows.
  */
 @Composable
 fun SegmentedContainer(

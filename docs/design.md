@@ -32,39 +32,32 @@ those instead of raw Material components.
 
 ## Text fields
 
-Material 3 Expressive's text fields (`RoundedTextField` of `core:design`), one variant for every
+Material 3's outlined text fields (`FormTextField` of `core:design`), one variant for every
 form. `TextFieldsTest` checks the rules that the sources show.
 
-- Material's filled `TextField` with its tonal colors (`TextFieldDefaults.tonalColors()`), not
-  changed in any state: the rounded shape (12 dp), the label inside, `surfaceContainer`, no line
-  and no border, also not with the focus, which the label and the cursor show; in an error
-  Material's error colors and its error icon as the field's first action.
-- Fields stand in segmented items (`surface`), like a group's switches, choices and list items:
-  on our `surfaceContainer` background a tonal field alone would vanish. Forms build their groups
-  with `GroupItems` of `core:forms`, each item one segment: `fieldItem` (a field in an item),
-  `connectedFields` and `fieldRow` (fields that belong together sharing one item) and `rowItem`
-  (any other item). Only the list's search and a few settings and dialogs without groups put
-  their fields in a `SegmentedContainer` themselves.
-- Two short fields that belong together stand side by side in their item (`fieldRow`), 16 dp
-  apart, when each gets its least width at the font size inside the item's padding, else one
-  below the other, connected if they were. `MinFieldWidth` (140 dp) is for short values with at
-  most one action besides the error's icon: first and last name, sort number and time; the items
-  of phone screens fit it. `WideMinFieldWidth` (220 dp) is for a stepper (with the error's icon
-  it leaves an amount no room for its label on phones), more actions or longer values: amount and
-  unit, servings and section, both dates, store and location, both units of a conversion, a
-  unit's two names, sort number and type of a userfield. Long labels, long values and three
-  fields never share a row.
-- Hint and error are Material's supporting text below the field in its item, an error replaces
-  the hint.
-- What belongs to a field (a camera, a scanner) is in the field's item right below it.
-- Connected fields: 2 or 3 that belong together and follow each other in one item, 2 dp apart
-  like segmented items (`ListItemDefaults.SegmentedGap`), 4 dp corners between them, a hint
-  only on the last and errors of one line. Errors of numbers, dates with time and the login's
-  headers are too long, such fields stay on their own. Connected (or side by side where they
-  fit) are first and last
-  name (user), the units of a conversion, a product's default and consume location, store and
-  location (purchase, stock entry), purchased and due date (stock entry), due, category and
-  assignee (task), a unit's name and plural, the two objects of a merge, a proxy's host and port.
+- Material's `OutlinedTextField` and `OutlinedSecureTextField`, not changed in any state: its
+  shape, colors and label on the outline; in an error Material's error colors and its error icon
+  as the field's first action.
+- Fields stand on their own on the background, never in a segmented item. Forms build their
+  groups with `GroupItems` of `core:forms`: `fieldItem` (a field), `fieldRow` (two side by side)
+  and `rowItem` (a segmented item, e.g. a switch). Items that follow each other form one
+  segmented run with its own shapes, a field between them starts a new one.
+- Spacing is Material's: at least 20 dp between fields one below the other, so a hint or error
+  fits without moving what follows. Every field keeps the room of one line of supporting text
+  below it (4 dp and a `bodySmall` line, `FormTextFieldDefaults.Spacing`), which is the space to
+  the next field or item; an item before a field keeps the same 20 dp. Only the list's search,
+  which never shows a hint, leaves it out.
+- Two short fields that belong together stand side by side (`fieldRow`), 16 dp apart, when each
+  gets its least width at the font size, else one below the other. `MinFieldWidth` (156 dp) is
+  for short values with at most one action besides the error's icon: first and last name, sort
+  number and time; phone screens fit it. `WideMinFieldWidth` (236 dp) is for a stepper (with the
+  error's icon it leaves an amount no room for its label on phones), more actions or longer
+  values: amount and unit, servings and section, both dates, store and location, both units of a
+  conversion, a unit's two names, sort number and type of a userfield. Both are the 140 and
+  220 dp fields had inside an item plus its 16 dp padding, so they go side by side in the same
+  windows as then. Long labels, long values and three fields never share a row.
+- Hint and error are Material's supporting text below the field, an error replaces the hint.
+- What belongs to a field (a camera, a scanner) is in an item of its own right below it.
 - Number fields of Grocy's number pickers have minus and plus as their last actions, narrow icon
   buttons without a container, and step with the arrow keys (`NumberStepperActions`).
 - Required fields, those Grocy's validation needs while they are shown, carry Material's asterisk

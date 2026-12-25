@@ -50,8 +50,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The daily notification of one feature in groups: whether it comes, then while it does its time;
- * what it tells and whether only what is assigned to the user ([canOnlyMine]); showing it now. Every
- * change counts at once, the dialog only closes.
+ * what it tells and whether only what is assigned to the user ([canOnlyMine]); showing it now.
+ * Every change counts at once, the dialog only closes.
  */
 @Composable
 internal fun NotificationKindDialog(

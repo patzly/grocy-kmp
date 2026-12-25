@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.core.design.component
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.seededColorScheme
 import com.patrickzedler.grocy.core.model.AppContrast
 import com.patrickzedler.grocy.core.model.AppPaletteStyle
@@ -15,31 +14,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class RoundedTextFieldTest {
+class FormTextFieldTest {
 
     private fun contrast(a: Color, b: Color): Float {
         val lighter = max(a.luminance(), b.luminance())
         val darker = min(a.luminance(), b.luminance())
         return (lighter + 0.05f) / (darker + 0.05f)
-    }
-
-    @Test
-    fun aFieldOnItsOwnIsRoundedAllAround() {
-        assertEquals(FieldCorners(12.dp, 12.dp), fieldCorners(FieldPlacement.Single))
-    }
-
-    @Test
-    fun connectedFieldsAreRoundedLessBetweenThem() {
-        val corners = (0 until 3).map { fieldCorners(FieldPlacement(index = it, count = 3)) }
-
-        assertEquals(
-            listOf(
-                FieldCorners(12.dp, 4.dp),
-                FieldCorners(4.dp, 4.dp),
-                FieldCorners(4.dp, 12.dp),
-            ),
-            corners,
-        )
     }
 
     @Test
@@ -54,11 +34,15 @@ class RoundedTextFieldTest {
                         )
                         val case = "hue $hue $style $contrast dark $isDark"
 
-                        // WCAG 1.4.11: the focused label and cursor on the field
-                        assertTrue(
-                            contrast(scheme.primary, scheme.surfaceContainer) >= 3f,
-                            case,
-                        )
+                        // WCAG 1.4.11: the focused outline, label and cursor, and the outline
+                        // without the focus, on the screen's and the dialog's background
+                        for (background in listOf(
+                            scheme.surfaceContainer,
+                            scheme.surfaceContainerHigh,
+                        )) {
+                            assertTrue(contrast(scheme.primary, background) >= 3f, case)
+                            assertTrue(contrast(scheme.outline, background) >= 3f, case)
+                        }
                     }
                 }
             }

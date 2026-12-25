@@ -29,7 +29,7 @@ import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.ListItemOverflowMenu
 import com.patrickzedler.grocy.core.design.component.NumberStepper
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
@@ -135,9 +135,9 @@ private fun userfieldItem(
         }
 
         // Grocy's two inputs below one caption, the error below the link
-        UserfieldType.LINK_WITH_TITLE -> connectedFields(
+        UserfieldType.LINK_WITH_TITLE -> stackedFields(
             fieldItem {
-                RoundedTextField(
+                FormTextField(
                     state = input.title,
                     modifier = Modifier.fillMaxWidth(),
                     label = { FieldLabel(field.caption, required) },
@@ -146,7 +146,7 @@ private fun userfieldItem(
             },
             fieldItem {
                 val errorText = userfieldErrorText(error)
-                RoundedTextField(
+                FormTextField(
                     state = input.link,
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(Res.string.product_userfield_link)) },
@@ -158,7 +158,7 @@ private fun userfieldItem(
                     ),
                 )
             },
-        ) ?: error("Two fields connect")
+        )
 
         UserfieldType.FILE, UserfieldType.IMAGE -> rowItem { index, count ->
             if (input.filesEditable) {

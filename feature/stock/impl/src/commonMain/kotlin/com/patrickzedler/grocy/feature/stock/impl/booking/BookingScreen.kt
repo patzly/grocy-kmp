@@ -372,7 +372,6 @@ private fun LazyListScope.bookingForm(
                         storeItem(viewModel, options),
                         locationItem(viewModel, options),
                         minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
-                        connected = true,
                     ),
                     labelTypeItem(viewModel, options),
                     noteItem(viewModel),

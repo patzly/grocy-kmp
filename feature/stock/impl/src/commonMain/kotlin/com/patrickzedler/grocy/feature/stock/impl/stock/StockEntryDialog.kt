@@ -98,7 +98,6 @@ internal fun StockEntryDialog(
                         null
                     },
                     minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
-                    connected = true,
                 ),
                 if (config.stockBestBeforeDateTracking) {
                     rowItem { index, count ->
@@ -165,7 +164,6 @@ internal fun StockEntryDialog(
                         null
                     },
                     minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
-                    connected = true,
                 ),
                 fieldItem {
                     TextItem(

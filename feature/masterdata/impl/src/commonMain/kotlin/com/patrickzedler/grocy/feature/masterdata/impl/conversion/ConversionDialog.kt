@@ -63,7 +63,7 @@ internal fun ConversionDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                // Both units of the conversion, side by side in wide windows, else connected
+                // Both units of the conversion, side by side in wide windows, else stacked
                 fieldRow(
                     fieldItem {
                         DropdownItem(
@@ -91,7 +91,6 @@ internal fun ConversionDialog(
                         )
                     },
                     minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
-                    connected = true,
                 ),
                 fieldItem {
                     TextItem(

@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.core.forms
 
 import androidx.compose.ui.unit.dp
-import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -12,71 +11,83 @@ import kotlin.test.assertTrue
 class GroupItemsTest {
 
     @Test
-    fun fieldsOfOneItemAreConnected() {
+    fun itemsThatFollowEachOtherAreOneSegmentedRun() {
+        // Switch, field, two switches, field
         assertEquals(
-            listOf(FieldPlacement(0, 3), FieldPlacement(1, 3), FieldPlacement(2, 3)),
-            connectedPlacements(3),
+            listOf(
+                SegmentPlace(0, 1),
+                null,
+                SegmentPlace(0, 2),
+                SegmentPlace(1, 2),
+                null,
+            ),
+            segmentPlaces(listOf(true, false, true, true, false)),
         )
     }
 
     @Test
-    fun aFieldAloneIsOnItsOwn() {
-        assertEquals(listOf(FieldPlacement.Single), connectedPlacements(1))
+    fun aGroupOfFieldsHasNoSegments() {
+        assertEquals(listOf(null, null), segmentPlaces(listOf(false, false)))
+        assertEquals(emptyList(), segmentPlaces(emptyList()))
     }
 
     @Test
-    fun hiddenFieldsLeaveNoGapInTheConnection() {
-        val connected = connectedFields(null, fieldItem {}, fieldItem {})
-
-        assertEquals(2, (connected as GroupItem.Fields).fields.size)
+    fun aFieldKeepsMaterialsSpacingWithItsHintLine() {
+        // The field's reserved hint line is the space, after it nothing more
+        assertEquals(0.dp, gapBefore(previousIsRow = false, isRow = false))
+        assertEquals(0.dp, gapBefore(previousIsRow = false, isRow = true))
     }
 
     @Test
-    fun oneFieldLeftIsNoConnectionAndNoneIsNothing() {
-        assertEquals(1, (connectedFields(fieldItem {}, null) as GroupItem.Fields).fields.size)
-        assertNull(connectedFields(null, null))
+    fun aFieldAfterAnItemKeepsMaterialsSpacing() {
+        assertEquals(20.dp, gapBefore(previousIsRow = true, isRow = false))
     }
 
     @Test
-    fun moreThanThreeFieldsDoNotConnect() {
-        assertFailsWith<IllegalArgumentException> {
-            connectedFields(fieldItem {}, fieldItem {}, fieldItem {}, fieldItem {})
-        }
+    fun itemsKeepTheSegmentedGap() {
+        assertEquals(2.dp, gapBefore(previousIsRow = true, isRow = true))
+        assertEquals(0.dp, gapBefore(previousIsRow = null, isRow = true))
     }
 
     @Test
-    fun rowsDoNotConnect() {
-        assertFailsWith<IllegalArgumentException> {
-            connectedFields(fieldItem {}, rowItem { _, _ -> })
-        }
-    }
-
-    @Test
-    fun twoShortFieldsStandSideBySideInTheItemOfANarrowPhone() {
-        // A 360 dp phone without the screen's margins and the item's padding, 16 dp each
-        assertTrue(fitsSideBySide(296.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1f))
+    fun twoShortFieldsStandSideBySideOnANarrowPhone() {
+        // A 360 dp phone without the screen's margins, 16 dp each
+        assertTrue(fitsSideBySide(328.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1f))
     }
 
     @Test
     fun aLargerFontStacksThemOnAPhone() {
-        assertFalse(fitsSideBySide(296.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1.3f))
+        assertFalse(fitsSideBySide(328.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1.3f))
     }
 
     @Test
     fun wideFieldsStandSideBySideOnlyInWideWindows() {
-        // The items of a large phone, then of a small tablet
-        assertFalse(fitsSideBySide(348.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
-        assertTrue(fitsSideBySide(536.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
+        // A large phone, then a small tablet, without the screen's margins
+        assertFalse(fitsSideBySide(380.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
+        assertTrue(fitsSideBySide(568.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
+    }
+
+    @Test
+    fun theBreakpointsStayWhereTheyWereWithFieldsInItems() {
+        // Fields in items had 16 dp less on each side, with 140 and 220 dp as their least width
+        val itemPadding = 32.dp
+        for (width in listOf(327.dp, 328.dp, 487.dp, 488.dp, 600.dp)) {
+            assertEquals(
+                fitsSideBySide(width - itemPadding, 140.dp, fontScale = 1f),
+                fitsSideBySide(width, FieldRowDefaults.MinFieldWidth, fontScale = 1f),
+                "$width",
+            )
+            assertEquals(
+                fitsSideBySide(width - itemPadding, 220.dp, fontScale = 1f),
+                fitsSideBySide(width, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f),
+                "$width",
+            )
+        }
     }
 
     @Test
     fun theFieldsOfARowAre16DpApart() {
         assertEquals(16.dp, FieldRowDefaults.Gap)
-    }
-
-    @Test
-    fun connectedFieldsAre2DpApartLikeSegmentedItems() {
-        assertEquals(2.dp, FieldRowDefaults.ConnectedGap)
     }
 
     @Test
@@ -91,9 +102,17 @@ class GroupItemsTest {
     @Test
     fun onlySingleFieldsStandInARow() {
         assertFailsWith<IllegalArgumentException> {
-            fieldRow(connectedFields(fieldItem {}, fieldItem {}), fieldItem {})
+            fieldRow(stackedFields(fieldItem {}, fieldItem {}), fieldItem {})
         }
         assertFailsWith<IllegalArgumentException> { fieldRow(rowItem { _, _ -> }, fieldItem {}) }
+    }
+
+    @Test
+    fun onlyFieldsStack() {
+        assertEquals(2, (stackedFields(fieldItem {}, fieldItem {}) as GroupItem.Fields).fields.size)
+        assertFailsWith<IllegalArgumentException> {
+            stackedFields(fieldItem {}, rowItem { _, _ -> })
+        }
     }
 
     @Test

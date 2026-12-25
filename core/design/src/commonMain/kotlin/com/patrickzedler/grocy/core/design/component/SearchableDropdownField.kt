@@ -390,7 +390,7 @@ fun SearchableDropdownField(
         }
     }
     Box(modifier = modifier) {
-        RoundedTextField(
+        FormTextField(
             state = textState,
             modifier = Modifier
                 .fillMaxWidth()

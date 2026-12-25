@@ -116,7 +116,6 @@ internal fun UserScreen(
                             isLastField = !showsPassword && !viewModel.hasUserfields,
                         )
                     },
-                    connected = true,
                 ),
             )
         }

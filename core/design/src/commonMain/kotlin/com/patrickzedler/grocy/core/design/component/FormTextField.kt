@@ -3,7 +3,6 @@ package com.patrickzedler.grocy.core.design.component
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
@@ -12,21 +11,19 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.selectAll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SecureTextField
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldColors
-import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TextFieldLabelPosition
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +33,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -43,73 +41,31 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_error
 import org.jetbrains.compose.resources.painterResource
 
-/** Where a field stands: item [index] of [count] connected fields. */
-@Immutable
-data class FieldPlacement(val index: Int = 0, val count: Int = 1) {
-    companion object {
-        /** A field on its own. */
-        val Single = FieldPlacement()
-    }
+object FormTextFieldDefaults {
+
+    /**
+     * The least space between two fields one below the other, Material's: a line of hint or
+     * error fits in it without moving what follows ([ReservedSupportingLine]).
+     */
+    val Spacing = 20.dp
 }
-
-/** The [FieldPlacement] of the fields inside, given by the form's groups. */
-val LocalFieldPlacement = staticCompositionLocalOf { FieldPlacement.Single }
-
-object RoundedTextFieldDefaults {
-
-    /** Corners of a field on its own and the outer ones of connected fields. */
-    val OuterCorner = 12.dp
-
-    /** Corners between two connected fields. */
-    val InnerCorner = 4.dp
-
-    /** The shape of a field at [placement]: rounded, connected fields less between them. */
-    fun shape(placement: FieldPlacement = FieldPlacement.Single): Shape {
-        val corners = fieldCorners(placement)
-        return RoundedCornerShape(
-            topStart = corners.top,
-            topEnd = corners.top,
-            bottomStart = corners.bottom,
-            bottomEnd = corners.bottom,
-        )
-    }
-
-    /** Material's tonal colors, unchanged: its surfaceContainer on the item's surface. */
-    @Composable
-    fun colors(): TextFieldColors = TextFieldDefaults.tonalColors()
-
-}
-
-/** The top and bottom corners of a field at [placement]. */
-internal data class FieldCorners(val top: Dp, val bottom: Dp)
-
-internal fun fieldCorners(placement: FieldPlacement): FieldCorners = FieldCorners(
-    top = if (placement.index == 0) {
-        RoundedTextFieldDefaults.OuterCorner
-    } else {
-        RoundedTextFieldDefaults.InnerCorner
-    },
-    bottom = if (placement.index >= placement.count - 1) {
-        RoundedTextFieldDefaults.OuterCorner
-    } else {
-        RoundedTextFieldDefaults.InnerCorner
-    },
-)
 
 /**
- * Material's expressive filled text field: rounded, the label inside, no line and the error icon
- * before the [trailingIcon] in an error; its [LocalFieldPlacement] gives the
- * shape and the reserved supporting line. A number's text is selected when it takes the focus,
- * so typing replaces it like in Grocy's forms; in a form ([LocalFormFocus]) it takes part in Enter
- * and in finding the first invalid field.
+ * Material's outlined text field, unchanged: its shape, colors and label on the outline, and the
+ * error icon before the [trailingIcon] in an error. Without a hint or error it keeps the room of
+ * one ([reservesSupportingLine]), Material's least spacing to the next field. A number's text is
+ * selected when it takes the focus, so typing replaces it like in Grocy's forms; in a form
+ * ([LocalFormFocus]) it takes part in Enter and in finding the first invalid field.
  *
  * @param autoFocus takes the focus once when the form opens.
+ * @param reservesSupportingLine keeps the room of a hint below the field without one, off for
+ *   fields that never show one and stand alone, like a list's search.
  * @param onEnterKey lets the field use a hardware Enter itself, true when it did.
  * @param overlay lies over the field without its supporting text, e.g. a button that makes the
  *   field one; it gets the field's shape.
  */
 @Composable
-fun RoundedTextField(
+fun FormTextField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -127,12 +83,12 @@ fun RoundedTextField(
     onKeyboardAction: KeyboardActionHandler? = null,
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.SingleLine,
     autoFocus: Boolean = false,
+    reservesSupportingLine: Boolean = true,
     onEnterKey: (() -> Boolean)? = null,
     overlay: (@Composable BoxScope.(shape: Shape) -> Unit)? = null,
 ) {
     val form = LocalFormFocus.current
-    val placement = LocalFieldPlacement.current
-    val shape = RoundedTextFieldDefaults.shape(placement)
+    val shape = OutlinedTextFieldDefaults.shape
     val focusRequester = remember { FocusRequester() }
     AutoFocusEffect(autoFocus, focusRequester)
     InvalidFieldFocusEffect(form, isError, focusRequester)
@@ -146,18 +102,18 @@ fun RoundedTextField(
     }
     var supportingHeight by remember { mutableIntStateOf(0) }
     val supporting = supportingLine(
-        supportingText = supportingText,
+        supportingText = supportingText ?: ReservedSupportingLine.takeIf { reservesSupportingLine },
         onHeightChange = if (overlay != null) ({ supportingHeight = it }) else null,
     )
+    val labelTop = if (label != null) labelCutoutHeight() else 0.dp
     Box {
-        TextField(
+        OutlinedTextField(
             state = state,
             modifier = modifier
                 .focusRequester(focusRequester)
                 .onFocusChanged { isFocused = it.isFocused }
                 .submitOnEnter(form, lineLimits != TextFieldLineLimits.SingleLine, onEnterKey),
             enabled = enabled,
-            labelPosition = TextFieldLabelPosition.Inside(),
             label = label,
             placeholder = placeholder,
             leadingIcon = leadingIcon,
@@ -171,15 +127,16 @@ fun RoundedTextField(
             keyboardOptions = keyboardOptions,
             onKeyboardAction = onKeyboardAction,
             lineLimits = lineLimits,
-            shape = shape,
-            colors = RoundedTextFieldDefaults.colors(),
         )
         if (overlay != null) {
             val bottom = with(LocalDensity.current) { supportingHeight.toDp() }
             Box(
                 Modifier
                     .matchParentSize()
-                    .padding(bottom = if (supporting == null) 0.dp else bottom + SupportingTop),
+                    .padding(
+                        top = labelTop,
+                        bottom = if (supporting == null) 0.dp else bottom + SupportingTop,
+                    ),
             ) {
                 overlay(shape)
             }
@@ -188,12 +145,12 @@ fun RoundedTextField(
 }
 
 /**
- * The field for secrets such as API keys, looking like a [RoundedTextField].
+ * The field for secrets such as API keys, looking like a [FormTextField].
  *
  * @param autoFocus takes the focus once when the form opens.
  */
 @Composable
-fun RoundedSecureTextField(
+fun FormSecureTextField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -205,30 +162,36 @@ fun RoundedSecureTextField(
     autoFocus: Boolean = false,
 ) {
     val form = LocalFormFocus.current
-    val placement = LocalFieldPlacement.current
     val focusRequester = remember { FocusRequester() }
     AutoFocusEffect(autoFocus, focusRequester)
     InvalidFieldFocusEffect(form, isError, focusRequester)
-    SecureTextField(
+    OutlinedSecureTextField(
         state = state,
         modifier = modifier
             .focusRequester(focusRequester)
             .submitOnEnter(form, isMultiLine = false, onEnter = null),
         enabled = enabled,
-        labelPosition = TextFieldLabelPosition.Inside(),
         label = label,
         trailingIcon = withErrorIcon(isError, null),
-        supportingText = supportingLine(
-            supportingText = supportingText,
-            onHeightChange = null,
-        ),
+        supportingText = supportingText ?: ReservedSupportingLine,
         isError = isError,
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
-        shape = RoundedTextFieldDefaults.shape(placement),
-        colors = RoundedTextFieldDefaults.colors(),
     )
 }
+
+/**
+ * The room of one line of hint below a field without one: Material's spacing between fields,
+ * so a hint or error that appears moves nothing. Screen readers skip it.
+ */
+private val ReservedSupportingLine: @Composable () -> Unit = {
+    Text(text = "", modifier = Modifier.clearAndSetSemantics {})
+}
+
+/** The room Material keeps above an outlined field for its label on the outline. */
+@Composable
+private fun labelCutoutHeight(): Dp =
+    with(LocalDensity.current) { MaterialTheme.typography.bodySmall.lineHeight.toDp() / 2 }
 
 /** The supporting text, with its height to [onHeightChange]. */
 private fun supportingLine(

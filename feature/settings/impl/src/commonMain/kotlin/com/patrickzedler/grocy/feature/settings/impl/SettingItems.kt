@@ -20,7 +20,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
-import com.patrickzedler.grocy.core.design.component.RoundedTextField
+import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -47,7 +47,7 @@ internal fun SettingNumberItem(
     help: String? = null,
 ) {
     val errorText = error?.let { settingErrorText(it) }
-    RoundedTextField(
+    FormTextField(
         state = state,
         modifier = Modifier
             .fillMaxWidth()
