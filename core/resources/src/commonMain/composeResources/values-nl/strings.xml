@@ -652,6 +652,7 @@
   <string name="scanner_scan_due_dates">Vervaldata scannen</string>
   <string name="scanner_scan_due_dates_description">Leest met ML Kit de datum die op verpakkingen is gedrukt</string>
   <string name="scanner_camera">Camera</string>
+  <string name="scanner_camera_used">Gebruikte camera</string>
   <string name="scanner_front_camera">Camera aan de voorkant</string>
   <string name="scanner_front_camera_description">Scant met de camera aan de schermkant, bijv. van een tablet aan de muur</string>
   <string name="scanner_back_camera">Achtercamera</string>
@@ -1703,6 +1704,7 @@
   <string name="behavior_barcode_amount_hint">Wanneer een product tijdens een aankoop wordt aangemaakt, wordt de ingevoerde hoeveelheid gebruikt voor het maken van de barcode</string>
   <string name="behavior_brand_in_name">Merk in productnaam</string>
   <string name="behavior_brand_in_name_hint">Zet het merk voor de naam van een product dat uit een database wordt ingevuld, bijv. “Barilla Spaghetti”</string>
+  <string name="behavior_shortcuts">App-snelkoppelingen</string>
   <string name="behavior_shortcuts_hint">Houd het app-pictogram ingedrukt om een van deze pagina’s direct te openen. De meeste launchers tonen alleen de eerste vier of vijf van de ingeschakelde, in deze volgorde.</string>
   <string name="behavior_shortcuts_selected">%1$d van %2$d geselecteerd</string>
   <string name="product_facts_look_up">Barcode opzoeken</string>
