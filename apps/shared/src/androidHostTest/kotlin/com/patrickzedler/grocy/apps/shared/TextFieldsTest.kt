@@ -33,6 +33,15 @@ class TextFieldsTest {
     }
 
     @Test
+    fun theRoundedFieldsAreFilledWithoutABorder() {
+        // Material's expressive fields have no border, not even with the focus
+        val field = sources.single { it.name == ROUNDED_TEXT_FIELD }.readText()
+
+        assertTrue("Outlined" !in field)
+        assertTrue("TextFieldDefaults.tonalColors()" in field)
+    }
+
+    @Test
     fun noFieldIsInAContainer() {
         val contained = sources.flatMap { file ->
             val text = file.readText()

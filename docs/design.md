@@ -35,13 +35,12 @@ those instead of raw Material components.
 Material 3 Expressive's text fields (`RoundedTextField` of `core:design`), one variant for every
 form. `TextFieldsTest` checks the rules that the sources show.
 
-- Filled look: Material's rounded shape (12 dp), the label inside, the item color `surface`
-  (Material's own container color would vanish on our background), no line. Focused a 2 dp
-  `primary` border, in an error the `errorContainer` with border, label and icons in
-  `onErrorContainer` (`error` is too weak there in higher contrasts) and Material's error icon as
-  the field's first action; the error's text below stays `error`. Technically an
-  `OutlinedTextField` whose border only shows then; `RoundedTextFieldTest` keeps the borders at
-  3:1 in every appearance.
+- Material's filled `TextField` with its tonal colors: the rounded shape (12 dp), the label
+  inside, `surfaceContainerHigh` (Material's own `surfaceContainer` would vanish on our
+  background), no line and no border, also not with the focus, which the label and the cursor
+  show. In an error the `errorContainer` with label and icons in `onErrorContainer` (`error` is
+  too weak there in higher contrasts) and Material's error icon as the field's first action; the
+  error's text below stays `error`. `RoundedTextFieldTest` keeps them at 3:1 in every appearance.
 - A field stands on its own, never in a `SegmentedContainer`; only the group's other items
   (switches, choices, chips, list items) are segmented, each run of them on its own. Forms build
   their groups with `GroupItems` of `core:forms`: `fieldItem`, `rowItem` and `connectedFields`.

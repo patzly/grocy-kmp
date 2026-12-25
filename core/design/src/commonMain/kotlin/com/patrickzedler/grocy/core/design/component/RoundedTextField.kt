@@ -15,11 +15,11 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -102,23 +101,21 @@ object RoundedTextFieldDefaults {
     }
 
     /**
-     * Material's filled field in our layout: the item color [ColorScheme.surface] instead of a
-     * container color that would vanish on the surfaceContainer background, no line, a 2.dp
-     * primary border while focused and the error container in an error.
+     * Material's tonal colors in our layout: `surfaceContainerHigh` instead of a
+     * container color that would vanish on the surfaceContainer background, no line in any state
+     * and the error container in an error.
      */
     @Composable
     fun colors(): TextFieldColors {
         val scheme = MaterialTheme.colorScheme
-        return OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = scheme.surface,
-            unfocusedContainerColor = scheme.surface,
-            disabledContainerColor = scheme.surface.copy(alpha = DisabledContainerAlpha),
+        return TextFieldDefaults.tonalColors().copy(
+            focusedContainerColor = scheme.surfaceContainerHigh,
+            unfocusedContainerColor = scheme.surfaceContainerHigh,
+            disabledContainerColor = scheme.surfaceContainerHigh.copy(
+                alpha = DisabledContainerAlpha,
+            ),
             errorContainerColor = scheme.errorContainer,
-            focusedBorderColor = scheme.primary,
-            unfocusedBorderColor = Color.Transparent,
-            disabledBorderColor = Color.Transparent,
             // On the error container; error itself is too weak there in higher contrasts
-            errorBorderColor = scheme.onErrorContainer,
             errorTextColor = scheme.onErrorContainer,
             errorLabelColor = scheme.onErrorContainer,
             errorLeadingIconColor = scheme.onErrorContainer,
@@ -150,14 +147,11 @@ internal fun fieldCorners(placement: FieldPlacement): FieldCorners = FieldCorner
 )
 
 /**
- * Material's expressive filled text field: rounded, the label inside, a 2.dp border while focused
- * and the error icon before the [trailingIcon] in an error; its [LocalFieldPlacement] gives the
+ * Material's expressive filled text field: rounded, the label inside, no line and the error icon
+ * before the [trailingIcon] in an error; its [LocalFieldPlacement] gives the
  * shape and the reserved supporting line. A number's text is selected when it takes the focus,
  * so typing replaces it like in Grocy's forms; in a form ([LocalFormFocus]) it takes part in Enter
  * and in finding the first invalid field.
- *
- * Technically an outlined field whose border only shows with the focus or an error, the filled
- * one has a line instead.
  *
  * @param autoFocus takes the focus once when the form opens.
  * @param onEnterKey lets the field use a hardware Enter itself, true when it did.
@@ -207,7 +201,7 @@ fun RoundedTextField(
         onHeightChange = if (overlay != null) ({ supportingHeight = it }) else null,
     )
     Box {
-        OutlinedTextField(
+        TextField(
             state = state,
             modifier = modifier
                 .focusRequester(focusRequester)
@@ -266,7 +260,7 @@ fun RoundedSecureTextField(
     val focusRequester = remember { FocusRequester() }
     AutoFocusEffect(autoFocus, focusRequester)
     InvalidFieldFocusEffect(form, isError, focusRequester)
-    OutlinedSecureTextField(
+    SecureTextField(
         state = state,
         modifier = modifier
             .focusRequester(focusRequester)
