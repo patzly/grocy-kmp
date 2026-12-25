@@ -672,6 +672,7 @@
   <string name="scanner_scan_due_dates">Ler datas de validade</string>
   <string name="scanner_scan_due_dates_description">Lê com o ML Kit a data impressa nas embalagens</string>
   <string name="scanner_camera">Câmara</string>
+  <string name="scanner_camera_used">Câmara utilizada</string>
   <string name="scanner_front_camera">Câmara frontal</string>
   <string name="scanner_front_camera_description">Lê com a câmara do lado do ecrã, p. ex. de um tablet na parede</string>
   <string name="scanner_back_camera">Câmara traseira</string>
@@ -1764,6 +1765,7 @@
   <string name="behavior_barcode_amount_hint">Ao criar um produto durante uma compra, a quantidade introduzida é usada para gerar o código de barras</string>
   <string name="behavior_brand_in_name">Marca no nome do produto</string>
   <string name="behavior_brand_in_name_hint">Coloca a marca antes do nome de um produto preenchido a partir de uma base de dados, por exemplo «Barilla Spaghetti»</string>
+  <string name="behavior_shortcuts">Atalhos da aplicação</string>
   <string name="behavior_shortcuts_hint">Mantenha o ícone da aplicação premido para abrir diretamente uma destas páginas. A maioria dos launchers mostra apenas os primeiros quatro ou cinco dos ativados, por esta ordem.</string>
   <string name="behavior_shortcuts_selected">%1$d de %2$d selecionados</string>
   <string name="product_facts_look_up">Procurar código de barras</string>
