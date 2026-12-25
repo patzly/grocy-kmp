@@ -121,6 +121,17 @@ class TextFieldsTest {
     }
 
     @Test
+    fun connectedFieldsKeepTheSegmentedGap() {
+        val groups = sources.single { it.name == GROUP_ITEMS }.readText()
+        val connected = groups.substringAfter("private fun Connected(").substringBefore("\n}\n")
+
+        // Connected fields are placed only in Connected, which spaces them
+        assertEquals(1, Regex("Placed\\([^)]*connectedPlacements").findAll(groups).count())
+        assertTrue("spacedBy(FieldRowDefaults.ConnectedGap)" in connected)
+        assertTrue("connectedPlacements" in connected)
+    }
+
+    @Test
     fun theSourcesHaveConnectedFields() {
         val count = sources.sumOf { connectedCalls(it.readText()).count() }
 

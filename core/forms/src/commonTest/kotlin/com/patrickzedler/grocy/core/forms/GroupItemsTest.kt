@@ -75,6 +75,11 @@ class GroupItemsTest {
     }
 
     @Test
+    fun connectedFieldsAre2DpApartLikeSegmentedItems() {
+        assertEquals(2.dp, FieldRowDefaults.ConnectedGap)
+    }
+
+    @Test
     fun aRowOfOneFieldIsThatFieldAndOfNoneIsNothing() {
         val item = fieldItem {}
 

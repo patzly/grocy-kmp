@@ -57,10 +57,11 @@ form. `TextFieldsTest` checks the rules that the sources show.
 - Hint and error are Material's supporting text below the field in its item, an error replaces
   the hint.
 - What belongs to a field (a camera, a scanner) is in the field's item right below it.
-- Connected fields: 2 or 3 that belong together and follow each other in one item, 4 dp
-  corners between them, a hint only on the last and errors of one line. Errors of numbers, dates
-  with time and the login's headers are too long, such fields stay on their own. Connected (or
-  side by side where they fit) are first and last
+- Connected fields: 2 or 3 that belong together and follow each other in one item, 2 dp apart
+  like segmented items (`ListItemDefaults.SegmentedGap`), 4 dp corners between them, a hint
+  only on the last and errors of one line. Errors of numbers, dates with time and the login's
+  headers are too long, such fields stay on their own. Connected (or side by side where they
+  fit) are first and last
   name (user), the units of a conversion, a product's default and consume location, store and
   location (purchase, stock entry), purchased and due date (stock entry), due, category and
   assignee (task), a unit's name and plural, the two objects of a merge, a proxy's host and port.

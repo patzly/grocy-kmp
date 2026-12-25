@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -73,6 +75,10 @@ object FieldRowDefaults {
     /** The space between two fields side by side. */
     val Gap = 16.dp
 
+    /** The space between connected fields, the gap of Material's segmented list items. */
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
+    val ConnectedGap: Dp = ListItemDefaults.SegmentedGap
+
     /**
      * The least width of fields with short values and at most one action besides the error's
      * icon, e.g. names or a sort number: side by side in the items of phone screens.
@@ -128,13 +134,21 @@ fun GroupItems(vararg items: GroupItem?) {
                 is GroupItem.Fields -> SegmentedContainer(index = index, count = visible.size) {
                     val row = item.row
                     if (row == null) {
-                        Placed(item.fields, connectedPlacements(item.fields.size))
+                        Connected(item.fields)
                     } else {
                         FieldRowLayout(item.fields, row)
                     }
                 }
             }
         }
+    }
+}
+
+/** Connected [fields] one below the other, Material's segmented gap between them. */
+@Composable
+private fun Connected(fields: List<@Composable () -> Unit>) {
+    Column(verticalArrangement = Arrangement.spacedBy(FieldRowDefaults.ConnectedGap)) {
+        Placed(fields, connectedPlacements(fields.size))
     }
 }
 
@@ -158,7 +172,7 @@ private fun FieldRowLayout(fields: List<@Composable () -> Unit>, row: FieldRow) 
                     }
                 }
             }
-            row.connected -> Column { Placed(fields, connectedPlacements(fields.size)) }
+            row.connected -> Connected(fields)
             else -> Column(verticalArrangement = Arrangement.spacedBy(FieldRowDefaults.Gap)) {
                 Placed(fields, List(fields.size) { FieldPlacement.Single })
             }
