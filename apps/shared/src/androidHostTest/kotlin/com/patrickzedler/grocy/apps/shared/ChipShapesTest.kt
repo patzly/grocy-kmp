@@ -52,9 +52,25 @@ class ChipShapesTest {
         val open = text.indexOf("OutlinedButton(", text.indexOf("fun ClearFilterButton("))
         val arguments = arguments(text, open + "OutlinedButton".length)
 
-        assertTrue("shapes = ButtonDefaults.shapesFor(height)" in arguments)
+        val shapes = text.substringAfter("fun clearFilterButtonShapes(").substringBefore("\n}\n")
+
+        // Square, as the migration asks of buttons that replace assist chips
+        assertTrue("shapes = clearFilterButtonShapes(" in arguments)
+        assertTrue("shape = ButtonDefaults.squareShape" in shapes)
         assertTrue("colors =" !in arguments && "border =" !in arguments)
         assertTrue("elevation =" !in arguments)
+    }
+
+    @Test
+    fun filterChipsKeepMaterialsExpressiveColors() {
+        val colored = sources().flatMap { file ->
+            val text = file.readText()
+            CHIP.findAll(text)
+                .filter { "colors =" in arguments(text, it.range.last) }
+                .map { "${file.relativeTo(root).path}:${line(text, it.range.first)}" }
+        }
+
+        assertEquals(emptyList(), colored)
     }
 
     @Test

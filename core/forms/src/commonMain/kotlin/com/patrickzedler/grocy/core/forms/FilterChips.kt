@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.ChipShapes
 import androidx.compose.material3.DropdownMenuGroup
@@ -22,7 +23,6 @@ import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuItemShapes
 import androidx.compose.material3.OutlinedButton
@@ -82,8 +82,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Grocy's filter row as Material 3 chips. Centered on wide screens, scrolls sideways where the
- * chips do not fit; [contentPadding] scrolls along. The row lies on the screen's background, so
- * the outlined chips get a container color of their own and no elevation, not even on hover.
+ * chips do not fit; [contentPadding] scrolls along. The chips keep Material's expressive tonal
+ * colors and no elevation, not even on hover.
  */
 @Composable
 fun FilterChipRow(
@@ -119,7 +119,6 @@ fun ToggleFilterChip(label: String, selected: Boolean, onSelectedChange: (Boolea
         label = {
             Text(label, style = chipTextStyle())
         },
-        colors = filterChipColors(),
         elevation = filterChipElevation(),
         leadingIcon = if (selected) {
             { ChipIcon(Res.drawable.ic_rounded_check) }
@@ -130,7 +129,7 @@ fun ToggleFilterChip(label: String, selected: Boolean, onSelectedChange: (Boolea
 }
 
 /**
- * "Clear filter": an action, so Material's outlined button in extra small (the expressive
+ * "Clear filter": an action, so Material's square outlined button in extra small (the expressive
  * migration replaces assist chips with it), unchanged, with the reset icon. Small in large chips.
  */
 @Composable
@@ -142,7 +141,7 @@ fun ClearFilterButton(onClick: () -> Unit) {
             haptic.confirm()
             onClick()
         },
-        shapes = ButtonDefaults.shapesFor(height),
+        shapes = clearFilterButtonShapes(LocalChipSize.current),
         modifier = Modifier.heightIn(min = height).clickCursor(),
         contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
     ) {
@@ -158,6 +157,16 @@ fun ClearFilterButton(onClick: () -> Unit) {
         )
     }
 }
+
+/** Material's square shape, which the migration asks of buttons that replace assist chips. */
+@Composable
+private fun clearFilterButtonShapes(size: ChipSize): ButtonShapes = ButtonDefaults.shapes(
+    shape = ButtonDefaults.squareShape,
+    pressedShape = when (size) {
+        ChipSize.DEFAULT -> ButtonDefaults.extraSmallPressedShape
+        ChipSize.LARGE -> ButtonDefaults.pressedShape
+    },
+)
 
 /** Material's extra small button beside default chips, its small one beside large chips. */
 internal fun clearFilterButtonHeight(size: ChipSize): Dp = when (size) {
@@ -231,7 +240,6 @@ fun <T> DropdownFilterChip(
                 }
                 .clickCursor(),
             trailingIcon = { ChipIcon(Res.drawable.ic_rounded_arrow_drop_down) },
-            colors = filterChipColors(),
             elevation = filterChipElevation(),
         )
         DropdownMenuPopup(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -283,7 +291,6 @@ fun <T> MultiSelectChip(
             label = { Text(label, style = chipTextStyle(), maxLines = 1) },
             modifier = Modifier.chipMinHeight().semantics { role = Role.Button }.clickCursor(),
             trailingIcon = { ChipIcon(Res.drawable.ic_rounded_arrow_drop_down) },
-            colors = filterChipColors(),
             elevation = filterChipElevation(),
         )
         DropdownMenuPopup(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -460,7 +467,6 @@ fun <F> SortChip(
             }.clickCursor(),
             leadingIcon = { ChipIcon(directionIcon) },
             trailingIcon = { ChipIcon(Res.drawable.ic_rounded_arrow_drop_down) },
-            colors = filterChipColors(),
             elevation = filterChipElevation(),
         )
         DropdownMenuPopup(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -544,11 +550,6 @@ private fun <F> SortDirectionItems(
         )
     }
 }
-
-@Composable
-private fun filterChipColors() = FilterChipDefaults.filterChipColors(
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
 
 /** Material's expressive shapes, which morph as the chip is pressed and selected. */
 @Composable
