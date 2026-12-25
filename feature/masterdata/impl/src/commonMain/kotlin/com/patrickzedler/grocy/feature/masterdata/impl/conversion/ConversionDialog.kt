@@ -7,13 +7,14 @@ import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItems
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
@@ -62,8 +63,8 @@ internal fun ConversionDialog(
     ) {
         SegmentedGroup {
             GroupItems(
-                // Both units of the conversion, connected like Material's fields
-                connectedFields(
+                // Both units of the conversion, side by side in wide windows, else connected
+                fieldRow(
                     fieldItem {
                         DropdownItem(
                             label = stringResource(Res.string.conversion_from),
@@ -89,6 +90,8 @@ internal fun ConversionDialog(
                             },
                         )
                     },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    connected = true,
                 ),
                 fieldItem {
                     TextItem(

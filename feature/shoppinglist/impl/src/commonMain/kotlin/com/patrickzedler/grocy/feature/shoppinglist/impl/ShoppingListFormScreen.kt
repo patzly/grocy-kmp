@@ -9,12 +9,14 @@ import com.patrickzedler.grocy.core.data.shoppinglist.ShoppingListRepository
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.forms.FieldError
 import com.patrickzedler.grocy.core.forms.FormFrame
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.ObjectFormState
 import com.patrickzedler.grocy.core.forms.ObjectFormViewModel
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
 import com.patrickzedler.grocy.core.productcard.validate
 import com.patrickzedler.grocy.core.resources.Res
@@ -105,16 +107,20 @@ internal fun ShoppingListFormScreen(
         modifier = modifier,
     ) { form ->
         segmentedGroup(key = "list") {
-            TextItem(
-                state = form.name,
-                autoFocus = viewModel.isNew,
-                isLastField = !viewModel.hasUserfields,
-                label = stringResource(Res.string.product_name),
-                required = true,
-                error = fieldErrorText(
-                    viewModel.errors[ObjectField.NAME],
-                    Res.string.product_name_required,
-                ),
+            GroupItems(
+                fieldItem {
+                    TextItem(
+                        state = form.name,
+                        autoFocus = viewModel.isNew,
+                        isLastField = !viewModel.hasUserfields,
+                        label = stringResource(Res.string.product_name),
+                        required = true,
+                        error = fieldErrorText(
+                            viewModel.errors[ObjectField.NAME],
+                            Res.string.product_name_required,
+                        ),
+                    )
+                },
             )
         }
     }

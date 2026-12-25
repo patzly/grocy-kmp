@@ -10,13 +10,14 @@ import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UserfieldItems
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.resources.Res
@@ -77,7 +78,7 @@ internal fun StockEntryDialog(
                         stepper = NumberStepper.Positive,
                     )
                 },
-                connectedFields(
+                fieldRow(
                     fieldItem {
                         DateItem(
                             state = state,
@@ -96,6 +97,8 @@ internal fun StockEntryDialog(
                     } else {
                         null
                     },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    connected = true,
                 ),
                 if (config.stockBestBeforeDateTracking) {
                     rowItem { index, count ->
@@ -128,7 +131,7 @@ internal fun StockEntryDialog(
                 } else {
                     null
                 },
-                connectedFields(
+                fieldRow(
                     if (config.stockPriceTracking) {
                         fieldItem {
                             DropdownItem(
@@ -161,6 +164,8 @@ internal fun StockEntryDialog(
                     } else {
                         null
                     },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    connected = true,
                 ),
                 fieldItem {
                     TextItem(

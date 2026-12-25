@@ -26,7 +26,9 @@ import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.DeleteDialog
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormDialogAction
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.text.dateTimeText
 import com.patrickzedler.grocy.core.model.text.grocyDateTimeOf
@@ -166,11 +168,15 @@ private fun NotesDialog(
         onDismissRequest = onDismissRequest,
     ) {
         SegmentedGroup {
-            TextItem(
-                state = editor.text,
-                label = title,
-                multiLine = true,
-                autoFocus = true,
+            GroupItems(
+                fieldItem {
+                    TextItem(
+                        state = editor.text,
+                        label = title,
+                        multiLine = true,
+                        autoFocus = true,
+                    )
+                },
             )
         }
     }

@@ -9,7 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.KeyboardType
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.FormDialog
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.network.isWebAddress
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.recipe_import
@@ -42,16 +44,21 @@ internal fun RecipeImportDialog(
         onDismissRequest = onDismissRequest,
     ) {
         SegmentedGroup {
-            TextItem(
-                state = url,
-                label = stringResource(Res.string.recipe_import_url),
-                required = true,
-                hint = stringResource(Res.string.recipe_import_url_hint),
-                error = stringResource(Res.string.recipe_import_url_invalid).takeIf { showsError },
-                keyboardType = KeyboardType.Uri,
-                autoFocus = true,
-                isLastField = true,
-                autoCorrect = false,
+            GroupItems(
+                fieldItem {
+                    TextItem(
+                        state = url,
+                        label = stringResource(Res.string.recipe_import_url),
+                        required = true,
+                        hint = stringResource(Res.string.recipe_import_url_hint),
+                        error = stringResource(Res.string.recipe_import_url_invalid)
+                            .takeIf { showsError },
+                        keyboardType = KeyboardType.Uri,
+                        autoFocus = true,
+                        isLastField = true,
+                        autoCorrect = false,
+                    )
+                },
             )
         }
     }

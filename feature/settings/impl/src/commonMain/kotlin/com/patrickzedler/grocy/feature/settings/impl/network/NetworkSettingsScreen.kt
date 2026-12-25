@@ -7,9 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -37,7 +35,6 @@ import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
-import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -255,28 +252,34 @@ private fun ProxyItems(settings: NetworkSettings, fields: ProxyFields, actions: 
                 onTypeChange = actions.onProxyTypeChange,
                 enabled = !settings.useTor,
             )
-            Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
-            // Where the proxy is, connected like Material's fields
-            CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(0, 2)) {
-                ProxyHostField(
-                    fields = fields,
-                    storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
-                    enabled = !settings.useTor,
-                )
-            }
-            CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(1, 2)) {
-                ProxyPortField(fields = fields, enabled = !settings.useTor)
+            // Where the proxy is, connected like Material's fields in one item
+            SegmentedContainer(index = PROXY_ROWS_OPEN - 1, count = PROXY_ROWS_OPEN) {
+                CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(0, 2)) {
+                    ProxyHostField(
+                        fields = fields,
+                        storedHostMissing = !isValidProxyHost(settings.httpProxyHost),
+                        enabled = !settings.useTor,
+                    )
+                }
+                CompositionLocalProvider(LocalFieldPlacement provides FieldPlacement(1, 2)) {
+                    ProxyPortField(fields = fields, enabled = !settings.useTor)
+                }
             }
         }
     }
 }
 
-/** Tor, the proxy's switch and its type; host and port are fields below them. */
-private const val PROXY_ROWS_OPEN = 3
+/** Tor, the proxy's switch, its type and the item of host and port. */
+private const val PROXY_ROWS_OPEN = 4
 
 @Composable
 private fun LoadingTimeoutField(timeout: TimeoutField) {
     val error = timeout.error?.let { settingErrorText(it) }
+    SegmentedContainer(index = 0, count = 1) { TimeoutTextField(timeout, error) }
+}
+
+@Composable
+private fun TimeoutTextField(timeout: TimeoutField, error: String?) {
     RoundedTextField(
         state = timeout.state,
         modifier = Modifier.fillMaxWidth(),

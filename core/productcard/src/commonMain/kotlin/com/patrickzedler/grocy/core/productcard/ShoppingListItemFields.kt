@@ -14,6 +14,7 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.forms.AmountUnit
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FieldError
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
@@ -21,6 +22,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.destinationAmount
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.shoppinglist.ShoppingList
@@ -124,44 +126,47 @@ fun ShoppingListItemFields(
             null
         },
         product,
-        fieldItem {
-            TextItem(
-                state = inputs.amount,
-                focusRequester = amountFocusRequester,
-                autoFocus = autoFocusAmount,
-                isLastField = true,
-                label = stringResource(Res.string.data_amount),
-                error = fieldErrorText(errors[ObjectField.AMOUNT]),
-                hint = if (converted != null && stockUnit != null) {
-                    stringResource(
-                        Res.string.data_this_equals,
-                        formatDecimal(converted, inputs.decimals, platformDecimalSeparator()),
-                        stockUnit.nameFor(converted, language),
-                    )
-                } else {
-                    null
-                },
-                keyboardType = KeyboardType.Decimal,
-                // Grocy allows zero
-                stepper = NumberStepper(min = 0.0),
-            )
-        },
-        if (inputs.units.isNotEmpty()) {
+        fieldRow(
             fieldItem {
-                DropdownItem(
-                    label = stringResource(Res.string.data_quantity_unit),
-                    options = inputs.units.map { DropdownOption(it.unit.id, it.unit.name) },
-                    selectedId = inputs.quId,
-                    onSelectedIdChange = { inputs.quId = it },
-                    onUnmatchedChange = { inputs.isUnitUnmatched = it },
-                    optional = true,
-                    // Grocy disables a choice of one
-                    enabled = inputs.units.size > 1,
+                TextItem(
+                    state = inputs.amount,
+                    focusRequester = amountFocusRequester,
+                    autoFocus = autoFocusAmount,
+                    isLastField = true,
+                    label = stringResource(Res.string.data_amount),
+                    error = fieldErrorText(errors[ObjectField.AMOUNT]),
+                    hint = if (converted != null && stockUnit != null) {
+                        stringResource(
+                            Res.string.data_this_equals,
+                            formatDecimal(converted, inputs.decimals, platformDecimalSeparator()),
+                            stockUnit.nameFor(converted, language),
+                        )
+                    } else {
+                        null
+                    },
+                    keyboardType = KeyboardType.Decimal,
+                    // Grocy allows zero
+                    stepper = NumberStepper(min = 0.0),
                 )
-            }
-        } else {
-            null
-        },
+            },
+            if (inputs.units.isNotEmpty()) {
+                fieldItem {
+                    DropdownItem(
+                        label = stringResource(Res.string.data_quantity_unit),
+                        options = inputs.units.map { DropdownOption(it.unit.id, it.unit.name) },
+                        selectedId = inputs.quId,
+                        onSelectedIdChange = { inputs.quId = it },
+                        onUnmatchedChange = { inputs.isUnitUnmatched = it },
+                        optional = true,
+                        // Grocy disables a choice of one
+                        enabled = inputs.units.size > 1,
+                    )
+                }
+            } else {
+                null
+            },
+            minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+        ),
         fieldItem {
             TextItem(
                 state = inputs.note,

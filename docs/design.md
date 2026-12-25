@@ -35,24 +35,34 @@ those instead of raw Material components.
 Material 3 Expressive's text fields (`RoundedTextField` of `core:design`), one variant for every
 form. `TextFieldsTest` checks the rules that the sources show.
 
-- Material's filled `TextField` with its tonal colors: the rounded shape (12 dp), the label
-  inside, `surfaceContainerHigh` (Material's own `surfaceContainer` would vanish on our
-  background), no line and no border, also not with the focus, which the label and the cursor
-  show. In an error the `errorContainer` with label and icons in `onErrorContainer` (`error` is
-  too weak there in higher contrasts) and Material's error icon as the field's first action; the
-  error's text below stays `error`. `RoundedTextFieldTest` keeps them at 3:1 in every appearance.
-- A field stands on its own, never in a `SegmentedContainer`; only the group's other items
-  (switches, choices, chips, list items) are segmented, each run of them on its own. Forms build
-  their groups with `GroupItems` of `core:forms`: `fieldItem`, `rowItem` and `connectedFields`.
-- At least 20 dp from a field to what follows: the field keeps the line of its supporting text
-  free even while empty (`FieldPlacement.reservesSupportingLine`), so a hint or an error fills it
-  instead of moving the form; rows keep the same distance to a field after them.
-- Hint and error are Material's supporting text below the field, an error replaces the hint.
-- What belongs to a field (a camera, the price's per unit or total) is a container of its own
-  right below it.
-- Connected fields: 2 or 3 that belong together and follow each other, 4 dp corners between
-  them, a hint only on the last and errors of one line. Errors of numbers, dates with time and
-  the login's headers are too long, such fields stay on their own. Connected are first and last
+- Material's filled `TextField` with its tonal colors, unchanged: the rounded shape (12 dp), the
+  label inside, `surfaceContainer`, no line and no border, also not with the focus, which the
+  label and the cursor show. In an error the `errorContainer` with label and icons in
+  `onErrorContainer` (`error` is too weak there in higher contrasts) and Material's error icon as
+  the field's first action; the error's text below stays `error`. `RoundedTextFieldTest` keeps
+  them at 3:1 in every appearance.
+- Fields stand in segmented items (`surface`), like a group's switches, choices and list items:
+  on our `surfaceContainer` background a tonal field alone would vanish. Forms build their groups
+  with `GroupItems` of `core:forms`, each item one segment: `fieldItem` (a field in an item),
+  `connectedFields` and `fieldRow` (fields that belong together sharing one item) and `rowItem`
+  (any other item). Only the list's search and a few settings and dialogs without groups put
+  their fields in a `SegmentedContainer` themselves.
+- Two short fields that belong together stand side by side in their item (`fieldRow`), 16 dp
+  apart, when each gets its least width at the font size inside the item's padding, else one
+  below the other, connected if they were. `MinFieldWidth` (140 dp) is for short values with at
+  most one action besides the error's icon: first and last name, sort number and time; the items
+  of phone screens fit it. `WideMinFieldWidth` (220 dp) is for a stepper (with the error's icon
+  it leaves an amount no room for its label on phones), more actions or longer values: amount and
+  unit, servings and section, both dates, store and location, both units of a conversion, a
+  unit's two names, sort number and type of a userfield. Long labels, long values and three
+  fields never share a row.
+- Hint and error are Material's supporting text below the field in its item, an error replaces
+  the hint.
+- What belongs to a field (a camera, a scanner) is in the field's item right below it.
+- Connected fields: 2 or 3 that belong together and follow each other in one item, 4 dp
+  corners between them, a hint only on the last and errors of one line. Errors of numbers, dates
+  with time and the login's headers are too long, such fields stay on their own. Connected (or
+  side by side where they fit) are first and last
   name (user), the units of a conversion, a product's default and consume location, store and
   location (purchase, stock entry), purchased and due date (stock entry), due, category and
   assignee (task), a unit's name and plural, the two objects of a merge, a proxy's host and port.

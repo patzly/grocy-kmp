@@ -1,63 +1,27 @@
 package com.patrickzedler.grocy.core.forms
 
+import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class GroupItemsTest {
 
-    // Field counts of the items: 0 is a row
-    private val row = 0
-    private val field = 1
-
     @Test
-    fun aFieldKeepsItsSupportingLineWhenSomethingFollows() {
-        val slots = groupSlots(listOf(field, field))
-
-        assertEquals(listOf(FieldPlacement(0, 1, true)), slots[0].placements)
-        assertEquals(listOf(FieldPlacement(0, 1, false)), slots[1].placements)
-    }
-
-    @Test
-    fun theLastFieldOfAGroupKeepsNothing() {
-        val slots = groupSlots(listOf(row, field))
-
-        assertFalse(slots.last().placements.single().reservesSupportingLine)
-    }
-
-    @Test
-    fun rowsAreSegmentedByTheirRuns() {
-        val slots = groupSlots(listOf(row, row, field, row, row, row))
-
-        assertEquals(listOf(0 to 2, 1 to 2), slots.take(2).map { it.rowIndex to it.rowCount })
+    fun fieldsOfOneItemAreConnected() {
         assertEquals(
-            listOf(0 to 3, 1 to 3, 2 to 3),
-            slots.drop(3).map { it.rowIndex to it.rowCount },
+            listOf(FieldPlacement(0, 3), FieldPlacement(1, 3), FieldPlacement(2, 3)),
+            connectedPlacements(3),
         )
     }
 
     @Test
-    fun aFieldAfterRowsGetsTheSpaceBeforeIt() {
-        val slots = groupSlots(listOf(row, field, field, row))
-
-        assertEquals(listOf(false, true, false, false), slots.map { it.spaceBefore })
-    }
-
-    @Test
-    fun connectedFieldsKeepTheLineOnlyBelowTheLast() {
-        val slots = groupSlots(listOf(3, row))
-
-        assertEquals(
-            listOf(
-                FieldPlacement(0, 3, false),
-                FieldPlacement(1, 3, false),
-                FieldPlacement(2, 3, true),
-            ),
-            slots[0].placements,
-        )
+    fun aFieldAloneIsOnItsOwn() {
+        assertEquals(listOf(FieldPlacement.Single), connectedPlacements(1))
     }
 
     @Test
@@ -85,6 +49,46 @@ class GroupItemsTest {
         assertFailsWith<IllegalArgumentException> {
             connectedFields(fieldItem {}, rowItem { _, _ -> })
         }
+    }
+
+    @Test
+    fun twoShortFieldsStandSideBySideInTheItemOfANarrowPhone() {
+        // A 360 dp phone without the screen's margins and the item's padding, 16 dp each
+        assertTrue(fitsSideBySide(296.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1f))
+    }
+
+    @Test
+    fun aLargerFontStacksThemOnAPhone() {
+        assertFalse(fitsSideBySide(296.dp, FieldRowDefaults.MinFieldWidth, fontScale = 1.3f))
+    }
+
+    @Test
+    fun wideFieldsStandSideBySideOnlyInWideWindows() {
+        // The items of a large phone, then of a small tablet
+        assertFalse(fitsSideBySide(348.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
+        assertTrue(fitsSideBySide(536.dp, FieldRowDefaults.WideMinFieldWidth, fontScale = 1f))
+    }
+
+    @Test
+    fun theFieldsOfARowAre16DpApart() {
+        assertEquals(16.dp, FieldRowDefaults.Gap)
+    }
+
+    @Test
+    fun aRowOfOneFieldIsThatFieldAndOfNoneIsNothing() {
+        val item = fieldItem {}
+
+        assertEquals(item, fieldRow(null, item))
+        assertNull(fieldRow(null, null))
+        assertTrue((fieldRow(item, fieldItem {}) as GroupItem.Fields).row != null)
+    }
+
+    @Test
+    fun onlySingleFieldsStandInARow() {
+        assertFailsWith<IllegalArgumentException> {
+            fieldRow(connectedFields(fieldItem {}, fieldItem {}), fieldItem {})
+        }
+        assertFailsWith<IllegalArgumentException> { fieldRow(rowItem { _, _ -> }, fieldItem {}) }
     }
 
     @Test

@@ -24,8 +24,9 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   stays; on Android it also declares it works with the keyboard, else it would lie over the
   keys. The menu is only as high as the room the keyboard leaves (also in a dialog's window) and
   opens above the field when about three suggestions don't fit below.
-- `GroupItems` with `fieldItem`, `rowItem` and `connectedFields` lays out a form's group
-  (`docs/design.md`); a `key` keeps an item's state when items before it go.
+- `GroupItems` with `fieldItem`, `rowItem`, `connectedFields` and `fieldRow` lays out a form's
+  group as segmented items, fields in containers (`docs/design.md`); a `key` keeps an item's
+  state when items before it go.
 - `TextItem`, `DropdownItem`, `DateTextItem` (dates are never plain text fields),
   `TimePickerButton`, `SegmentedSwitchItem`, `ChoiceItem`, `PasswordItem`, `UserfieldItems`,
   `TextFieldActions` for several buttons at a field's end. A `stepper` gives a number field

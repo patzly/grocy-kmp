@@ -11,6 +11,7 @@ import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormFrame
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectAction
@@ -19,9 +20,9 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.ObjectField
 import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.battery_charge_interval
@@ -132,7 +133,7 @@ internal fun SimpleObjectScreen(
         val errors = viewModel.errors
         segmentedGroup(key = "general") {
             GroupItems(
-                connectedFields(
+                fieldRow(
                     fieldItem {
                         TextItem(
                             state = form.name,
@@ -161,6 +162,8 @@ internal fun SimpleObjectScreen(
                     } else {
                         null
                     },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    connected = true,
                 ),
                 if (kind == ObjectListKind.QUANTITY_UNITS && viewModel.showPluralForms) {
                     fieldItem {

@@ -20,9 +20,9 @@ import com.patrickzedler.grocy.core.forms.PasswordItem
 import com.patrickzedler.grocy.core.forms.PictureDialog
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
 import com.patrickzedler.grocy.core.forms.TextItem
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_edit_attributes
@@ -102,7 +102,7 @@ internal fun UserScreen(
                         autoCorrect = false,
                     )
                 },
-                connectedFields(
+                fieldRow(
                     fieldItem {
                         TextItem(
                             state = form.firstName,
@@ -116,6 +116,7 @@ internal fun UserScreen(
                             isLastField = !showsPassword && !viewModel.hasUserfields,
                         )
                     },
+                    connected = true,
                 ),
             )
         }

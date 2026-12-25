@@ -13,6 +13,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.forms.ChoiceItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormFrame
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.ObjectField
@@ -20,6 +21,7 @@ import com.patrickzedler.grocy.core.forms.ObjectFormScreen
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_none
@@ -122,34 +124,37 @@ internal fun UserfieldScreen(
                         ),
                     )
                 },
-                fieldItem {
-                    TextItem(
-                        state = form.sortNumber,
-                        label = stringResource(Res.string.userfield_sort_number),
-                        help = stringResource(Res.string.userfield_sort_number_hint),
-                        error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
-                        keyboardType = KeyboardType.Number,
-                        stepper = NumberStepper(min = 0.0),
-                    )
-                },
-                fieldItem {
-                    DropdownItem(
-                        label = stringResource(Res.string.userfield_type),
-                        required = true,
-                        options = GrocyUserfieldTypes.map {
-                            DropdownOption(it.ordinal, stringResource(it.label))
-                        },
-                        selectedId = type?.ordinal,
-                        onSelectedIdChange = { id ->
-                            form.type = GrocyUserfieldTypes.firstOrNull { it.ordinal == id }
-                        },
-                        onUnmatchedChange = { form.setUnmatched(UserfieldChoice.TYPE, it) },
-                        error = fieldErrorText(
-                            errors[ObjectField.TYPE],
-                            Res.string.userfield_type_required,
-                        ),
-                    )
-                },
+                fieldRow(
+                    fieldItem {
+                        TextItem(
+                            state = form.sortNumber,
+                            label = stringResource(Res.string.userfield_sort_number),
+                            help = stringResource(Res.string.userfield_sort_number_hint),
+                            error = fieldErrorText(errors[ObjectField.SORT_NUMBER]),
+                            keyboardType = KeyboardType.Number,
+                            stepper = NumberStepper(min = 0.0),
+                        )
+                    },
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.userfield_type),
+                            required = true,
+                            options = GrocyUserfieldTypes.map {
+                                DropdownOption(it.ordinal, stringResource(it.label))
+                            },
+                            selectedId = type?.ordinal,
+                            onSelectedIdChange = { id ->
+                                form.type = GrocyUserfieldTypes.firstOrNull { it.ordinal == id }
+                            },
+                            onUnmatchedChange = { form.setUnmatched(UserfieldChoice.TYPE, it) },
+                            error = fieldErrorText(
+                                errors[ObjectField.TYPE],
+                                Res.string.userfield_type_required,
+                            ),
+                        )
+                    },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                ),
                 if (type?.hasOptions == true) {
                     fieldItem {
                         TextItem(

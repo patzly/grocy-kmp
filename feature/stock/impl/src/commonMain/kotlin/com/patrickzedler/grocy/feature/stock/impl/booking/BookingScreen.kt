@@ -61,6 +61,7 @@ import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.ExternalLookupResult
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
@@ -72,8 +73,8 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.actionMessage
-import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
@@ -337,8 +338,11 @@ private fun LazyListScope.bookingForm(
         GroupItems(
             productItem(viewModel, options),
             exactAmountItem(viewModel),
-            amountItem(viewModel, options, unitPass),
-            unitItem(viewModel, unitPass),
+            fieldRow(
+                amountItem(viewModel, options, unitPass),
+                unitItem(viewModel, unitPass),
+                minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+            ),
         )
     }
     when (kind) {
@@ -357,13 +361,18 @@ private fun LazyListScope.bookingForm(
             val title = Res.string.booking_applies_to_added.takeIf { kind == BookingKind.INVENTORY }
             segmentedGroup(key = "additions", title = title) {
                 GroupItems(
-                    purchasedDateItem(viewModel, options),
-                    dueDateItem(viewModel, options),
+                    fieldRow(
+                        purchasedDateItem(viewModel, options),
+                        dueDateItem(viewModel, options),
+                        minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                    ),
                     neverOverdueItem(viewModel, options),
                     priceItem(viewModel, options),
-                    connectedFields(
+                    fieldRow(
                         storeItem(viewModel, options),
                         locationItem(viewModel, options),
+                        minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                        connected = true,
                     ),
                     labelTypeItem(viewModel, options),
                     noteItem(viewModel),

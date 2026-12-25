@@ -13,6 +13,7 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FieldError
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
@@ -24,6 +25,7 @@ import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.destinationAmount
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
@@ -115,20 +117,23 @@ internal fun BarcodeDialog(
                         },
                     )
                 },
-                fieldItem { AmountItem(state, errors, unitPass) },
-                fieldItem {
-                    DropdownItem(
-                        label = stringResource(Res.string.data_quantity_unit),
-                        keyboardPass = unitPass,
-                        options = state.units.map { DropdownOption(it.unit.id, it.unit.name) },
-                        selectedId = state.quId,
-                        onSelectedIdChange = { state.quId = it },
-                        onUnmatchedChange = { state.isUnitUnmatched = it },
-                        optional = true,
-                        // Grocy's picker is fixed while the product has only one unit
-                        enabled = state.units.size > 1,
-                    )
-                },
+                fieldRow(
+                    fieldItem { AmountItem(state, errors, unitPass) },
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.data_quantity_unit),
+                            keyboardPass = unitPass,
+                            options = state.units.map { DropdownOption(it.unit.id, it.unit.name) },
+                            selectedId = state.quId,
+                            onSelectedIdChange = { state.quId = it },
+                            onUnmatchedChange = { state.isUnitUnmatched = it },
+                            optional = true,
+                            // Grocy's picker is fixed while the product has only one unit
+                            enabled = state.units.size > 1,
+                        )
+                    },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                ),
                 if (state.showsStore) {
                     fieldItem {
                         DropdownItem(

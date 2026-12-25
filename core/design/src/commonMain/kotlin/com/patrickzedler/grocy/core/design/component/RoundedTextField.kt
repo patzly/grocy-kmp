@@ -11,12 +11,9 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.selectAll
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecureTextField
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
@@ -40,7 +37,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -48,19 +44,11 @@ import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.ic_rounded_error
 import org.jetbrains.compose.resources.painterResource
 
-/**
- * Where a field stands: item [index] of [count] connected fields, and whether it keeps the line
- * of its supporting text free even while it has none ([reservesSupportingLine]), so a hint or an
- * error fills it instead of moving what follows.
- */
+/** Where a field stands: item [index] of [count] connected fields. */
 @Immutable
-data class FieldPlacement(
-    val index: Int = 0,
-    val count: Int = 1,
-    val reservesSupportingLine: Boolean = false,
-) {
+data class FieldPlacement(val index: Int = 0, val count: Int = 1) {
     companion object {
-        /** A field on its own with nothing reserved, e.g. the last of a group. */
+        /** A field on its own. */
         val Single = FieldPlacement()
     }
 }
@@ -69,19 +57,6 @@ data class FieldPlacement(
 val LocalFieldPlacement = staticCompositionLocalOf { FieldPlacement.Single }
 
 object RoundedTextFieldDefaults {
-
-    /**
-     * The room below a field that keeps its supporting line, Material's 4.dp above the text and
-     * one line of it: the least distance to what follows a field.
-     */
-    val FieldSpacing = 20.dp
-
-    /**
-     * The space from segmented rows to a field in a column spaced by the segmented gap, so it is
-     * as far as from a field to what follows it.
-     */
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-    val RowToFieldSpacing = FieldSpacing - ListItemDefaults.SegmentedGap
 
     /** Corners of a field on its own and the outer ones of connected fields. */
     val OuterCorner = 12.dp
@@ -101,21 +76,14 @@ object RoundedTextFieldDefaults {
     }
 
     /**
-     * Material's tonal colors in our layout: `surfaceContainerHigh` instead of a
-     * container color that would vanish on the surfaceContainer background, no line in any state
-     * and the error container in an error.
+     * Material's tonal colors, its surfaceContainer on the item's surface; in an error label and
+     * icons in onErrorContainer, error itself is too weak on the error container in higher
+     * contrasts.
      */
     @Composable
     fun colors(): TextFieldColors {
         val scheme = MaterialTheme.colorScheme
         return TextFieldDefaults.tonalColors().copy(
-            focusedContainerColor = scheme.surfaceContainerHigh,
-            unfocusedContainerColor = scheme.surfaceContainerHigh,
-            disabledContainerColor = scheme.surfaceContainerHigh.copy(
-                alpha = DisabledContainerAlpha,
-            ),
-            errorContainerColor = scheme.errorContainer,
-            // On the error container; error itself is too weak there in higher contrasts
             errorTextColor = scheme.onErrorContainer,
             errorLabelColor = scheme.onErrorContainer,
             errorLeadingIconColor = scheme.onErrorContainer,
@@ -127,7 +95,6 @@ object RoundedTextFieldDefaults {
         )
     }
 
-    private const val DisabledContainerAlpha = 0.38f
 }
 
 /** The top and bottom corners of a field at [placement]. */
@@ -197,7 +164,6 @@ fun RoundedTextField(
     var supportingHeight by remember { mutableIntStateOf(0) }
     val supporting = supportingLine(
         supportingText = supportingText,
-        reserves = placement.reservesSupportingLine,
         onHeightChange = if (overlay != null) ({ supportingHeight = it }) else null,
     )
     Box {
@@ -271,7 +237,6 @@ fun RoundedSecureTextField(
         trailingIcon = withErrorIcon(isError, null),
         supportingText = supportingLine(
             supportingText = supportingText,
-            reserves = placement.reservesSupportingLine,
             onHeightChange = null,
         ),
         isError = isError,
@@ -282,24 +247,13 @@ fun RoundedSecureTextField(
     )
 }
 
-/**
- * The supporting text, or an empty line while [reserves] keeps it free; [onHeightChange] gets its
- * height.
- */
+/** The supporting text, with its height to [onHeightChange]. */
 private fun supportingLine(
     supportingText: @Composable (() -> Unit)?,
-    reserves: Boolean,
     onHeightChange: ((Int) -> Unit)?,
 ): @Composable (() -> Unit)? {
-    val content: @Composable () -> Unit = supportingText
-        ?: if (reserves) {
-            // Only room, nothing to read
-            { Text(text = "", modifier = Modifier.clearAndSetSemantics {}) }
-        } else {
-            return null
-        }
-    if (onHeightChange == null) return content
-    return { Box(Modifier.onSizeChanged { onHeightChange(it.height) }) { content() } }
+    if (supportingText == null || onHeightChange == null) return supportingText
+    return { Box(Modifier.onSizeChanged { onHeightChange(it.height) }) { supportingText() } }
 }
 
 /** Material's error icon as the first action of a field in an error, like the guidelines. */

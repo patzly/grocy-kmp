@@ -20,7 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,14 +52,13 @@ import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.HelpButton
-import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
-import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
@@ -354,33 +352,18 @@ fun TextItem(
     }
 }
 
-/**
- * A field from [field] and, when there is [below], its own container below it: the field keeps
- * its supporting line before it, and the container keeps the room after it that the field would
- * have kept.
- */
+/** A field from [field] and, when there is [below], that below it in the field's item. */
 @Composable
 private fun FieldWithBelow(
     below: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
     field: @Composable () -> Unit,
 ) {
-    if (below == null) {
-        Box(modifier.fillMaxWidth()) { field() }
-        return
-    }
-    val placement = LocalFieldPlacement.current
     Column(modifier.fillMaxWidth()) {
-        CompositionLocalProvider(
-            LocalFieldPlacement provides placement.copy(reservesSupportingLine = true),
-        ) {
-            field()
-        }
-        SegmentedContainer(index = 0, count = 1) {
+        field()
+        if (below != null) {
+            Spacer(Modifier.height(SegmentedListDefaults.GroupSpacing))
             below()
-        }
-        if (placement.reservesSupportingLine) {
-            Spacer(Modifier.height(RoundedTextFieldDefaults.FieldSpacing))
         }
     }
 }

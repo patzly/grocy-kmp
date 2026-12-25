@@ -24,7 +24,9 @@ import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialogConten
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
+import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
+import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
 import com.patrickzedler.grocy.core.resources.data_amount
@@ -79,14 +81,18 @@ private fun PluralTestContent(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(SegmentedListDefaults.GroupSpacing),
         ) {
-            TextItem(
-                state = amount,
-                label = stringResource(Res.string.data_amount),
-                keyboardType = KeyboardType.Decimal,
-                stepper = NumberStepper(min = 0.0),
-                // The dialog's only input, like Grocy's page
-                autoFocus = true,
-                isLastField = true,
+            GroupItems(
+                fieldItem {
+                    TextItem(
+                        state = amount,
+                        label = stringResource(Res.string.data_amount),
+                        keyboardType = KeyboardType.Decimal,
+                        stepper = NumberStepper(min = 0.0),
+                        // The dialog's only input, like Grocy's page
+                        autoFocus = true,
+                        isLastField = true,
+                    )
+                },
             )
             ListItem(
                 modifier = Modifier

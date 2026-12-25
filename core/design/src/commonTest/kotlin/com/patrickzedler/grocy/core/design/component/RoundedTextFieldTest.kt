@@ -43,11 +43,6 @@ class RoundedTextFieldTest {
     }
 
     @Test
-    fun theReservedLineKeepsMaterialsLeastSpaceBetweenFields() {
-        assertEquals(20.dp, RoundedTextFieldDefaults.FieldSpacing)
-    }
-
-    @Test
     fun theFocusAndTheErrorStandOutInEveryAppearance() {
         for (hue in listOf(0f, 60f, 154f, 220f, 300f)) {
             for (style in AppPaletteStyle.entries) {
@@ -62,7 +57,7 @@ class RoundedTextFieldTest {
                         // WCAG 1.4.11: the focused label and cursor on the field, the error's
                         // label and icons on the error container
                         assertTrue(
-                            contrast(scheme.primary, scheme.surfaceContainerHigh) >= 3f,
+                            contrast(scheme.primary, scheme.surfaceContainer) >= 3f,
                             case,
                         )
                         assertTrue(

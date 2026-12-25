@@ -11,6 +11,7 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItems
@@ -22,6 +23,7 @@ import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.forms.saveMessage
@@ -180,36 +182,39 @@ internal fun IngredientDialog(
             // The keyboard goes from the amount past a chosen unit, it rarely changes
             val unitPass = rememberKeyboardPass()
             GroupItems(
-                fieldItem {
-                    TextItem(
-                        state = state.amount,
-                        focusRequester = amountFocus,
-                        autoFocus = !state.isNew,
-                        label = stringResource(Res.string.data_amount),
-                        required = true,
-                        error = fieldErrorText(errors[IngredientField.AMOUNT]),
-                        keyboardType = KeyboardType.Decimal,
-                        stepper = NumberStepper(min = 0.0),
-                        keyboardPass = unitPass,
-                    )
-                },
-                fieldItem {
-                    DropdownItem(
-                        label = stringResource(Res.string.data_quantity_unit),
-                        required = true,
-                        keyboardPass = unitPass,
-                        options = units.map { DropdownOption(it.unit.id, it.unit.name) },
-                        selectedId = state.quId,
-                        onSelectedIdChange = { state.quId = it },
-                        onUnmatchedChange = { state.isUnitUnmatched = it },
-                        error = fieldErrorText(
-                            errors[IngredientField.UNIT],
-                            Res.string.booking_unit_required,
-                        ),
-                        // Grocy's picker is fixed while the product has only one unit
-                        enabled = units.size > 1,
-                    )
-                },
+                fieldRow(
+                    fieldItem {
+                        TextItem(
+                            state = state.amount,
+                            focusRequester = amountFocus,
+                            autoFocus = !state.isNew,
+                            label = stringResource(Res.string.data_amount),
+                            required = true,
+                            error = fieldErrorText(errors[IngredientField.AMOUNT]),
+                            keyboardType = KeyboardType.Decimal,
+                            stepper = NumberStepper(min = 0.0),
+                            keyboardPass = unitPass,
+                        )
+                    },
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.data_quantity_unit),
+                            required = true,
+                            keyboardPass = unitPass,
+                            options = units.map { DropdownOption(it.unit.id, it.unit.name) },
+                            selectedId = state.quId,
+                            onSelectedIdChange = { state.quId = it },
+                            onUnmatchedChange = { state.isUnitUnmatched = it },
+                            error = fieldErrorText(
+                                errors[IngredientField.UNIT],
+                                Res.string.booking_unit_required,
+                            ),
+                            // Grocy's picker is fixed while the product has only one unit
+                            enabled = units.size > 1,
+                        )
+                    },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                ),
                 fieldItem {
                     TextItem(
                         state = state.variableAmount,

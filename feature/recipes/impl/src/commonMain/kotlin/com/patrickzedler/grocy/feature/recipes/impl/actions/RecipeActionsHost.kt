@@ -15,12 +15,14 @@ import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DeleteDialog
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.newWindowMenuItem
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.recipeGrocycode
@@ -209,31 +211,34 @@ private fun MealPlanDialog(
                         ),
                     )
                 },
-                fieldItem {
-                    TextItem(
-                        state = state.servings,
-                        label = stringResource(Res.string.meal_plan_servings),
-                        required = true,
-                        error = fieldErrorText(errors[MealPlanField.SERVINGS]),
-                        keyboardType = KeyboardType.Decimal,
-                        stepper = NumberStepper.Positive,
-                    )
-                },
-                fieldItem {
-                    DropdownItem(
-                        label = stringResource(Res.string.meal_plan_section),
-                        isLastField = true,
-                        // Grocy's default section has no name
-                        options = state.sections.map {
-                            DropdownOption(it.id, it.name.ifBlank { none })
-                        },
-                        selectedId = state.sectionId,
-                        onSelectedIdChange = {
-                            state.sectionId = it ?: MealPlanDialogState.DEFAULT_SECTION_ID
-                        },
-                        onUnmatchedChange = { state.isSectionUnmatched = it },
-                    )
-                },
+                fieldRow(
+                    fieldItem {
+                        TextItem(
+                            state = state.servings,
+                            label = stringResource(Res.string.meal_plan_servings),
+                            required = true,
+                            error = fieldErrorText(errors[MealPlanField.SERVINGS]),
+                            keyboardType = KeyboardType.Decimal,
+                            stepper = NumberStepper.Positive,
+                        )
+                    },
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.meal_plan_section),
+                            isLastField = true,
+                            // Grocy's default section has no name
+                            options = state.sections.map {
+                                DropdownOption(it.id, it.name.ifBlank { none })
+                            },
+                            selectedId = state.sectionId,
+                            onSelectedIdChange = {
+                                state.sectionId = it ?: MealPlanDialogState.DEFAULT_SECTION_ID
+                            },
+                            onUnmatchedChange = { state.isSectionUnmatched = it },
+                        )
+                    },
+                    minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+                ),
             )
         }
     }

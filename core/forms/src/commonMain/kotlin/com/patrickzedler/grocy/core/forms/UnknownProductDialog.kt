@@ -284,15 +284,19 @@ private fun CopiedProductDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                DropdownItem(
-                    label = stringResource(Res.string.data_product),
-                    options = options,
-                    selectedId = productId,
-                    onSelectedIdChange = { productId = it },
-                    onUnmatchedChange = { isUnmatched = it },
-                    autoFocus = true,
-                    searchable = true,
-                    onKeyboardNext = ::copy,
+                GroupItems(
+                    fieldItem {
+                        DropdownItem(
+                            label = stringResource(Res.string.data_product),
+                            options = options,
+                            selectedId = productId,
+                            onSelectedIdChange = { productId = it },
+                            onUnmatchedChange = { isUnmatched = it },
+                            autoFocus = true,
+                            searchable = true,
+                            onKeyboardNext = ::copy,
+                        )
+                    },
                 )
             }
         }

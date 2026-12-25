@@ -12,6 +12,7 @@ import com.patrickzedler.grocy.core.design.component.SegmentedGroup
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DeleteDialog
 import com.patrickzedler.grocy.core.forms.DropdownItem
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormDialog
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
@@ -24,6 +25,7 @@ import com.patrickzedler.grocy.core.forms.TimePickerButton
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.saveMessage
 import com.patrickzedler.grocy.core.model.recipes.MealPlanEntryType
@@ -148,51 +150,59 @@ private fun MealPlanEntryDialog(
                 )
             }
             val typeItems = when (state.type) {
-                MealPlanEntryType.RECIPE -> recipeItems(state)
-                MealPlanEntryType.PRODUCT -> productItems(state, unitPass)
-                MealPlanEntryType.NOTE -> listOf(noteItem(state))
+                MealPlanEntryType.RECIPE -> recipeItems(state, section)
+                MealPlanEntryType.PRODUCT -> productItems(state, unitPass) + section
+                MealPlanEntryType.NOTE -> listOf(noteItem(state), section)
             }
-            GroupItems(day, *typeItems.toTypedArray(), section)
+            GroupItems(day, *typeItems.toTypedArray())
         }
     }
 }
 
-/** The recipe, which brings its servings like Grocy's picker, and the servings. */
-private fun recipeItems(state: MealPlanEntryDialogState): List<GroupItem> = listOf(
-    fieldItem {
-        DropdownItem(
-            label = stringResource(Res.string.recipe_nesting_recipe),
-            required = true,
-            searchable = true,
-            autoFocus = state.isNew,
-            options = state.choices.recipes.map { DropdownOption(it.id, it.name) },
-            selectedId = state.recipeId,
-            onSelectedIdChange = state::selectRecipe,
-            onUnmatchedChange = { state.isRecipeUnmatched = it },
-            error = fieldErrorText(
-                state.errors[MealPlanEntryField.RECIPE],
-                Res.string.recipe_nesting_recipe_required,
-            ),
-        )
-    },
-    fieldItem {
-        TextItem(
-            state = state.servings,
-            autoFocus = !state.isNew,
-            label = stringResource(Res.string.meal_plan_servings),
-            required = true,
-            error = fieldErrorText(state.errors[MealPlanEntryField.SERVINGS]),
-            keyboardType = KeyboardType.Decimal,
-            stepper = NumberStepper.Positive,
-        )
-    },
-)
+/**
+ * The recipe, which brings its servings like Grocy's picker, and the servings beside the
+ * [section].
+ */
+private fun recipeItems(state: MealPlanEntryDialogState, section: GroupItem): List<GroupItem> =
+    listOfNotNull(
+        fieldItem {
+            DropdownItem(
+                label = stringResource(Res.string.recipe_nesting_recipe),
+                required = true,
+                searchable = true,
+                autoFocus = state.isNew,
+                options = state.choices.recipes.map { DropdownOption(it.id, it.name) },
+                selectedId = state.recipeId,
+                onSelectedIdChange = state::selectRecipe,
+                onUnmatchedChange = { state.isRecipeUnmatched = it },
+                error = fieldErrorText(
+                    state.errors[MealPlanEntryField.RECIPE],
+                    Res.string.recipe_nesting_recipe_required,
+                ),
+            )
+        },
+        fieldRow(
+            fieldItem {
+                TextItem(
+                    state = state.servings,
+                    autoFocus = !state.isNew,
+                    label = stringResource(Res.string.meal_plan_servings),
+                    required = true,
+                    error = fieldErrorText(state.errors[MealPlanEntryField.SERVINGS]),
+                    keyboardType = KeyboardType.Decimal,
+                    stepper = NumberStepper.Positive,
+                )
+            },
+            section,
+            minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+        ),
+    )
 
 /** The product, its amount and the unit of the amount, the stock unit at first. */
 private fun productItems(
     state: MealPlanEntryDialogState,
     unitPass: KeyboardPass,
-): List<GroupItem> = listOf(
+): List<GroupItem> = listOfNotNull(
     fieldItem {
         val scanner = state.scanner
         UnknownProductDialog(
@@ -253,43 +263,46 @@ private fun productItems(
             },
         )
     },
-    fieldItem {
-        val amountFocus = remember { FocusRequester() }
-        FocusRequestEffect(
-            state.scanner.focusTarget == FormFocusTarget.NEXT_FIELD,
-            amountFocus,
-            state.scanner::onFocusHandled,
-        )
-        TextItem(
-            state = state.amount,
-            focusRequester = amountFocus,
-            autoFocus = !state.isNew,
-            label = stringResource(Res.string.data_amount),
-            required = true,
-            error = fieldErrorText(state.errors[MealPlanEntryField.AMOUNT]),
-            keyboardType = KeyboardType.Decimal,
-            stepper = NumberStepper.Positive,
-            keyboardPass = unitPass,
-        )
-    },
-    fieldItem {
-        val units = state.units
-        DropdownItem(
-            label = stringResource(Res.string.data_quantity_unit),
-            required = true,
-            keyboardPass = unitPass,
-            options = units.map { DropdownOption(it.unit.id, it.unit.name) },
-            selectedId = state.quId,
-            onSelectedIdChange = { state.quId = it },
-            onUnmatchedChange = { state.isUnitUnmatched = it },
-            error = fieldErrorText(
-                state.errors[MealPlanEntryField.UNIT],
-                Res.string.booking_unit_required,
-            ),
-            // Grocy's picker is fixed while the product has only one unit
-            enabled = units.size > 1,
-        )
-    },
+    fieldRow(
+        fieldItem {
+            val amountFocus = remember { FocusRequester() }
+            FocusRequestEffect(
+                state.scanner.focusTarget == FormFocusTarget.NEXT_FIELD,
+                amountFocus,
+                state.scanner::onFocusHandled,
+            )
+            TextItem(
+                state = state.amount,
+                focusRequester = amountFocus,
+                autoFocus = !state.isNew,
+                label = stringResource(Res.string.data_amount),
+                required = true,
+                error = fieldErrorText(state.errors[MealPlanEntryField.AMOUNT]),
+                keyboardType = KeyboardType.Decimal,
+                stepper = NumberStepper.Positive,
+                keyboardPass = unitPass,
+            )
+        },
+        fieldItem {
+            val units = state.units
+            DropdownItem(
+                label = stringResource(Res.string.data_quantity_unit),
+                required = true,
+                keyboardPass = unitPass,
+                options = units.map { DropdownOption(it.unit.id, it.unit.name) },
+                selectedId = state.quId,
+                onSelectedIdChange = { state.quId = it },
+                onUnmatchedChange = { state.isUnitUnmatched = it },
+                error = fieldErrorText(
+                    state.errors[MealPlanEntryField.UNIT],
+                    Res.string.booking_unit_required,
+                ),
+                // Grocy's picker is fixed while the product has only one unit
+                enabled = units.size > 1,
+            )
+        },
+        minFieldWidth = FieldRowDefaults.WideMinFieldWidth,
+    ),
 )
 
 private fun noteItem(state: MealPlanEntryDialogState): GroupItem = fieldItem {
@@ -386,23 +399,25 @@ internal fun MealPlanSectionDialog(
                         error = fieldErrorText(state.nameError, Res.string.product_name_required),
                     )
                 },
-                fieldItem {
-                    TextItem(
-                        state = state.sortNumber,
-                        label = stringResource(Res.string.objects_column_sort_number),
-                        help = stringResource(Res.string.meal_plan_section_sort_hint),
-                        error = fieldErrorText(state.sortNumberError),
-                        keyboardType = KeyboardType.Number,
-                    )
-                },
-                fieldItem {
-                    TextItem(
-                        state = state.timeInfo,
-                        isLastField = true,
-                        label = stringResource(Res.string.meal_plan_section_time),
-                        trailingAction = { TimePickerButton(state.timeInfo) },
-                    )
-                },
+                fieldRow(
+                    fieldItem {
+                        TextItem(
+                            state = state.sortNumber,
+                            label = stringResource(Res.string.objects_column_sort_number),
+                            help = stringResource(Res.string.meal_plan_section_sort_hint),
+                            error = fieldErrorText(state.sortNumberError),
+                            keyboardType = KeyboardType.Number,
+                        )
+                    },
+                    fieldItem {
+                        TextItem(
+                            state = state.timeInfo,
+                            isLastField = true,
+                            label = stringResource(Res.string.meal_plan_section_time),
+                            trailingAction = { TimePickerButton(state.timeInfo) },
+                        )
+                    },
+                ),
             )
         }
     }

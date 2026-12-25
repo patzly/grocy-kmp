@@ -7,9 +7,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
@@ -22,7 +21,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,18 +33,17 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
-import com.patrickzedler.grocy.core.design.component.FieldPlacement
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
-import com.patrickzedler.grocy.core.design.component.LocalFieldPlacement
 import com.patrickzedler.grocy.core.design.component.RoundedTextField
-import com.patrickzedler.grocy.core.design.component.RoundedTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScreenPane
+import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
+import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.model.ScannerEngine
 import com.patrickzedler.grocy.core.model.scanner.CameraLens
 import com.patrickzedler.grocy.core.model.scanner.ScannerOptions
@@ -205,7 +202,7 @@ private fun LazyListScope.scannerOptions(
             checked = options.hardwareScanner,
             onCheckedChange = actions.onHardwareScannerChange,
             index = 0,
-            count = 1,
+            count = if (options.hardwareScanner) 2 else 1,
         )
         val motionScheme = MaterialTheme.motionScheme
         AnimatedVisibility(
@@ -219,23 +216,25 @@ private fun LazyListScope.scannerOptions(
                 shrinkTowards = Alignment.Top,
             ) + fadeOut(motionScheme.defaultEffectsSpec()),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                Spacer(Modifier.height(RoundedTextFieldDefaults.RowToFieldSpacing))
-                CompositionLocalProvider(
-                    LocalFieldPlacement provides FieldPlacement(reservesSupportingLine = true),
-                ) {
+            // Below the switch's segment gap, both fields in one item
+            SegmentedContainer(
+                index = 1,
+                count = 2,
+                modifier = Modifier.padding(top = ListItemDefaults.SegmentedGap),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(FieldRowDefaults.Gap)) {
                     BroadcastField(
                         state = hardwareFields.action,
                         label = stringResource(Res.string.scanner_hardware_action),
                         imeAction = ImeAction.Next,
                     )
+                    // The last field of the page: done closes the keyboard
+                    BroadcastField(
+                        state = hardwareFields.extra,
+                        label = stringResource(Res.string.scanner_hardware_extra),
+                        imeAction = ImeAction.Done,
+                    )
                 }
-                // The last field of the page: done closes the keyboard
-                BroadcastField(
-                    state = hardwareFields.extra,
-                    label = stringResource(Res.string.scanner_hardware_extra),
-                    imeAction = ImeAction.Done,
-                )
             }
         }
     }
