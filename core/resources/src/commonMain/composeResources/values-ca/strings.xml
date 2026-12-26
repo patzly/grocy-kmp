@@ -365,6 +365,8 @@
   <string name="settings_reset_done">S’ha restablert la configuració</string>
   <string name="settings_server_demo">Servidor de demostració públic</string>
   <string name="settings_server_demo_warning">Tot el que hi introdueixis és visible per a tothom i ho continuarà sent fins que la demostració restableixi els canvis un cop al dia.</string>
+  <string name="settings_server_demo_dialog">Has iniciat la sessió a la demo pública de Grocy amb dades d’exemple. Tothom pot veure i canviar el que hi introdueixis fins que la demo es restableixi un cop al dia, així que no hi introdueixis res personal, com ara noms o adreces. Per a les teves pròpies dades, tanca la sessió a la configuració del servidor i inicia-la al teu propi servidor de Grocy. Allà també pots triar una demo en un altre idioma.</string>
+  <string name="settings_server_demo_open_settings">Obre la configuració del servidor</string>
   <string name="settings_server_demo_choose">Tria un altre servidor de demostració</string>
   <string name="settings_server_demo_servers">Servidors de demostració</string>
   <string name="settings_server_demo_servers_info">Cada demostració pública de Grocy està configurada en un idioma i té les seves pròpies dades.</string>
