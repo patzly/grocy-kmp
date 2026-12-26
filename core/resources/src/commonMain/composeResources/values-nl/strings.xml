@@ -1141,6 +1141,7 @@
   <string name="booking_to_location">Naar locatie</string>
   <string name="booking_no_stock_at_location">Geen voorraad van dit product op deze locatie</string>
   <string name="booking_new_amount">Nieuwe voorraad</string>
+  <string name="booking_applies_to_added">Toegevoegde producten</string>
   <string name="booking_inventory_adds">Dus %1$s wordt aan de voorraad toegevoegd</string>
   <string name="booking_inventory_removes">Dus %1$s wordt uit de voorraad verwijderd</string>
   <string name="booking_purchased">%1$s %2$s toegevoegd aan de voorraad</string>
