@@ -628,6 +628,10 @@
   <string name="product_due_type_expiration_hint">指产品过期后食用不安全</string>
   <string name="product_due_days">默认到期天数</string>
   <string name="product_days_until_due">到期天数</string>
+  <string name="product_due_purchased">购买后</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="other">天</item>
+  </plurals>
   <string name="product_due_days_hint">建议的到期日期，是从采购之日起加上此天数。 (-1表示此产品永不到期)</string>
   <string name="product_due_days_pick">计算到某个日期的天数</string>
   <string name="scanner_due_dates">到期日期</string>
@@ -656,10 +660,13 @@
   <string name="product_due_days_scan_invalid_title">不是将来的日期</string>
   <string name="product_due_days_scan_invalid">扫描的日期 %1$s 不晚于今天，因此无法计算到该日期的天数。</string>
   <string name="product_due_days_after_open">开封后默认到期天数</string>
+  <string name="product_due_opened">开封后</string>
   <string name="product_due_days_after_open_hint">本产品开封后，到期日期替换为开封日期加上此天数，但前提是新生成的日期不在原到期日期之后（值0将禁用此功能）</string>
   <string name="product_due_days_after_freezing">冷冻后默认到期天数</string>
+  <string name="product_due_frozen">冷冻后</string>
   <string name="product_due_days_after_freezing_hint">本产品放入冷冻室时（即冷冻时），到期日期替换为冷冻日期加上此天数 (-1表示此产品永不到期)</string>
   <string name="product_due_days_after_thawing">解冻后默认到期天数</string>
+  <string name="product_due_thawed">解冻后</string>
   <string name="product_due_days_after_thawing_hint">本产品从冷冻室取出时（即解冻时），到期日期替换为解冻日期加上此天数</string>
   <string name="product_should_not_be_frozen">不应冷冻</string>
   <string name="product_should_not_be_frozen_hint">启用后，将此产品移至冷冻室（冷冻）时会显示警告</string>
