@@ -383,8 +383,6 @@
   <string name="settings_reset_done">Настройки сброшены</string>
   <string name="settings_server_demo">Публичный демо-сервер</string>
   <string name="settings_server_demo_warning">Всё, что вы здесь вводите, видно всем и останется видимым, пока демо раз в день не сбросит свои изменения.</string>
-  <string name="settings_server_demo_dialog">Вы вошли в публичную демоверсию Grocy с примерами данных. Любой может видеть и изменять то, что вы здесь вводите, пока демоверсия не сбросится раз в день, поэтому не вводите ничего личного, например имена или адреса. Для своих данных выйдите в настройках сервера и войдите на свой сервер Grocy. Там же можно выбрать демоверсию на другом языке.</string>
-  <string name="settings_server_demo_open_settings">Открыть настройки сервера</string>
   <string name="settings_server_demo_choose">Выбрать другой демо-сервер</string>
   <string name="settings_server_demo_servers">Демо-серверы</string>
   <string name="settings_server_demo_servers_info">Каждое публичное демо Grocy настроено на одном языке и имеет свои собственные данные.</string>
