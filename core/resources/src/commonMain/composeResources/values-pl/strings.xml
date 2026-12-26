@@ -339,6 +339,7 @@
   <string name="settings_network">Sieć</string>
   <string name="settings_network_proxy">Serwer proxy</string>
   <string name="settings_network_connection">Połączenie</string>
+  <string name="settings_network_loading_timeout">Limit czasu ładowania w sekundach</string>
   <string name="settings_network_loading_timeout_hint">Jak długo aplikacja czeka na serwer, zanim pokaże błąd</string>
   <string name="settings_network_tor">Używaj Tor</string>
   <string name="settings_network_tor_hint">Wymaga Orbot</string>
@@ -669,6 +670,7 @@
   <string name="product_location">Domyślne miejsce</string>
   <string name="product_location_required">Miejsce jest wymagane</string>
   <string name="product_consume_location">Domyślne miejsce zużycia</string>
+  <string name="product_consume_location_short">Miejsce zużycia</string>
   <string name="product_consume_location_hint">Zapasy z tego miejsca są zużywane jako pierwsze</string>
   <string name="product_move_on_open">Przenieś po otwarciu</string>
   <string name="product_move_on_open_hint">Po włączeniu otwarta ilość jest przenoszona do domyślnego miejsca zużycia</string>
@@ -685,6 +687,7 @@
   <string name="product_due_type_expiration">Należy spożyć do</string>
   <string name="product_due_type_expiration_hint">Produkt nie jest bezpieczny do spożycia po tej dacie</string>
   <string name="product_due_days">Domyślna liczba dni do terminu</string>
+  <string name="product_days_until_due">Dni do terminu</string>
   <string name="product_due_days_hint">Przy zakupie ta liczba dni jest dodawana do dzisiejszej daty jako propozycja terminu (-1 = bez terminu)</string>
   <string name="product_due_days_pick">Policz dni do daty</string>
   <string name="scanner_due_dates">Terminy ważności</string>
@@ -713,21 +716,28 @@
   <string name="product_due_days_scan_invalid_title">Brak daty w przyszłości</string>
   <string name="product_due_days_scan_invalid">Zeskanowana data %1$s nie jest późniejsza niż dziś, więc nie można policzyć dni do niej.</string>
   <string name="product_due_days_after_open">Domyślna liczba dni do terminu po otwarciu</string>
+  <string name="product_days_after_open">Dni po otwarciu</string>
   <string name="product_due_days_after_open_hint">Po oznaczeniu produktu jako otwarty termin zmienia się na dziś + tyle dni, ale tylko jeśli nie będzie późniejszy niż pierwotny (0 wyłącza)</string>
   <string name="product_due_days_after_freezing">Domyślna liczba dni do terminu po zamrożeniu</string>
+  <string name="product_days_after_freezing">Dni po zamrożeniu</string>
   <string name="product_due_days_after_freezing_hint">Po przeniesieniu produktu do zamrażarki termin zmienia się na dziś + tyle dni (-1 = bez terminu)</string>
   <string name="product_due_days_after_thawing">Domyślna liczba dni do terminu po rozmrożeniu</string>
+  <string name="product_days_after_thawing">Dni po rozmrożeniu</string>
   <string name="product_due_days_after_thawing_hint">Po przeniesieniu produktu z zamrażarki termin zmienia się na dziś + tyle dni</string>
   <string name="product_should_not_be_frozen">Nie powinien być mrożony</string>
   <string name="product_should_not_be_frozen_hint">Po włączeniu przeniesienie produktu do zamrażarki pokazuje ostrzeżenie</string>
   <string name="product_product_group">Grupa produktów</string>
   <string name="product_qu_stock">Jednostka zapasu</string>
+  <string name="product_qu_stock_short">Zapas</string>
   <string name="product_qu_stock_hint">Jeśli ten produkt był już raz na stanie, a żądanej jednostki ilości nie można tu wybrać, najpierw utwórz odpowiednią konwersję jednostek</string>
   <string name="product_qu_purchase">Domyślna jednostka zakupu</string>
+  <string name="product_qu_purchase_short">Zakup</string>
   <string name="product_qu_purchase_hint">Domyślna jednostka przy zakupie i dodawaniu produktu do listy zakupów</string>
   <string name="product_qu_consume">Domyślna jednostka zużycia</string>
+  <string name="product_qu_consume_short">Zużycie</string>
   <string name="product_qu_consume_hint">Domyślna jednostka przy zużywaniu tego produktu</string>
   <string name="product_qu_price">Jednostka cen</string>
+  <string name="product_qu_price_short">Cena</string>
   <string name="product_qu_price_hint">Ceny tego produktu są podawane na tę jednostkę</string>
   <string name="product_qu_required">Jednostka ilości jest wymagana</string>
   <string name="product_tare_weight_handling">Obsługa tary</string>
@@ -749,6 +759,7 @@
   <string name="product_auto_reprint_label">Drukuj etykietę ponownie automatycznie</string>
   <string name="product_auto_reprint_label_hint">Po włączeniu etykieta jest drukowana ponownie, gdy termin pozycji zmienia się automatycznie (przy otwarciu, zamrożeniu lub rozmrożeniu z ustawioną domyślną liczbą dni)</string>
   <string name="product_price_type">Domyślny typ ceny zakupu</string>
+  <string name="product_purchase_price_type">Typ ceny zakupu</string>
   <string name="product_price_type_hint">Domyślnie wybrany typ ceny przy zakupie</string>
   <string name="product_price_type_unspecified">Nieokreślony</string>
   <string name="product_price_type_unit">Cena jednostkowa</string>
@@ -854,6 +865,7 @@
   <string name="battery_form_title">Bateria</string>
   <string name="battery_form_title_new">Nowa bateria</string>
   <string name="battery_used_in">Użyte w</string>
+  <string name="battery_charge_interval">Interwał cyklu ładowania (dni)</string>
   <string name="battery_charge_interval_hint">0 wyłącza propozycje następnego cyklu ładowania</string>
   <string name="task_category_form_title">Kategoria zadania</string>
   <string name="task_category_form_title_new">Nowa kategoria zadania</string>
@@ -1127,6 +1139,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Domyślnie przegląd zapasów pokazuje produkty na stanie lub poniżej min. zapasu. Po włączeniu zawsze pokazywane są wszystkie aktywne produkty</string>
   <string name="stock_settings_purchase">Zakup</string>
   <string name="stock_settings_purchase_amount">Domyślna ilość do zakupu</string>
+  <string name="stock_settings_default_amount">Domyślna ilość</string>
   <string name="stock_settings_show_purchased_date">Pokaż datę zakupu przy zakupie i inwentaryzacji</string>
   <string name="stock_settings_show_purchased_date_hint">W przeciwnym razie datą zakupu jest dzisiaj</string>
   <string name="stock_settings_due_date_warning">Ostrzegaj, gdy termin kupionego produktu jest wcześniejszy niż najbliższy termin w zapasach</string>
@@ -1134,8 +1147,12 @@
   <string name="stock_settings_consume_amount">Domyślna ilość do zużycia</string>
   <string name="stock_settings_use_quick_consume">Używa „Ilość szybkiego zużycia” produktu</string>
   <string name="stock_settings_decimals_amounts">Miejsca po przecinku dla ilości</string>
+  <string name="stock_settings_decimals">Miejsca po przecinku</string>
+  <string name="stock_settings_decimals_amounts_short">Ilości</string>
   <string name="stock_settings_decimals_prices_input">Miejsca po przecinku dla cen (wprowadzanie)</string>
+  <string name="stock_settings_decimals_prices_input_short">Ceny (wprowadzanie)</string>
   <string name="stock_settings_decimals_prices_display">Miejsca po przecinku dla cen (wyświetlanie)</string>
+  <string name="stock_settings_decimals_prices_display_short">Ceny (wyświetlanie)</string>
   <string name="stock_settings_auto_decimal_separator">Wstawiaj separator dziesiętny automatycznie w cenach</string>
   <string name="stock_settings_auto_decimal_separator_hint">Po włączeniu zawsze wpisujesz wartość z miejscami po przecinku, a separator jest wstawiany automatycznie według dozwolonej liczby miejsc</string>
   <string name="data_number_range_invalid">Musi to być liczba od %1$s do %2$s z maks. %3$s miejscami po przecinku</string>
@@ -1506,6 +1523,7 @@
   <string name="recipe_produces_product_hint">Po wybraniu produktu przy zużyciu przepisu do zapasów dodawana jest jedna sztuka na porcję (w jednostce zapasu)</string>
   <string name="recipe_save_hint">Zapisz przepis, aby dodać składniki i dołączone przepisy</string>
   <string name="recipe_import">Importuj przepis</string>
+  <string name="recipe_import_url">Adres strony z przepisem</string>
   <string name="recipe_import_url_hint">Działają Chefkoch, Allrecipes, BBC Good Food i większość innych serwisów z przepisami. Możesz też udostępnić stronę z przepisem z przeglądarki do Grocy.</string>
   <string name="recipe_import_action">Importuj</string>
   <string name="recipe_import_url_invalid">Wpisz adres strony internetowej zaczynający się od https://</string>
