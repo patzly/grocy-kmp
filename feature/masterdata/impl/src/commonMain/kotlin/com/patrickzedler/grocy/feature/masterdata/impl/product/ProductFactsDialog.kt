@@ -2,7 +2,6 @@ package com.patrickzedler.grocy.feature.masterdata.impl.product
 
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,8 +38,6 @@ internal fun ProductFactsDialog(
     val barcode = rememberTextFieldState()
     var isScannerOpen by rememberSaveable { mutableStateOf(false) }
     var showsError by rememberSaveable { mutableStateOf(false) }
-    val scannerShape = MaterialTheme.shapes.small
-    val scannerColor = MaterialTheme.colorScheme.surfaceContainerHighest
 
     FormDialog(
         title = stringResource(Res.string.product_facts_look_up),
@@ -88,8 +85,6 @@ internal fun ProductFactsDialog(
                                         showsError = !isLookupBarcode(scanned.value)
                                         if (!showsError) onLookUp(scanned.value)
                                     },
-                                    shape = scannerShape,
-                                    containerColor = scannerColor,
                                 )
                             }
                         } else {

@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -107,23 +106,21 @@ internal fun scannerHeight(width: Dp, windowHeight: Dp): Dp {
  *
  * Decodes with the engine of [LocalBarcodeDecoderFactory], so ZXing and ML Kit behave the
  * same. The camera starts only when the permission is granted; otherwise the scanner asks
- * for it when the user taps its button, never by itself. Place it as a segmented item: pass the
- * item's [shape], the scanner draws the segmented item background itself. It fills the item's
- * width; its height follows [scannerHeight], so it looks right in every window size.
+ * for it when the user taps its button, never by itself. Place it as a segmented item, up to its
+ * edges: pass the item's [shape] (a single item's by default), the scanner draws the item's
+ * background itself, its messages and buttons stand right on it. It fills the item's width; its
+ * height follows [scannerHeight], so it looks right in every window size.
  *
  * @param formats formats to look for; fewer formats scan faster and avoid wrong matches.
  * @param paused stops decoding while the camera keeps running, e.g. while a scan is processed.
- * @param containerColor behind the permission and error states; a scanner inside an item with
- *   other content takes the color of text fields, so its rectangle stands out.
  */
 @Composable
 fun BarcodeScanner(
     onBarcodeScanned: (Barcode) -> Unit,
     modifier: Modifier = Modifier,
     formats: Set<BarcodeFormat> = BarcodeFormat.Products,
-    shape: Shape = MaterialTheme.shapes.large,
+    shape: Shape = SegmentedListDefaults.shape(index = 0, count = 1),
     paused: Boolean = false,
-    containerColor: Color = SegmentedListDefaults.containerColor,
 ) {
     val decoderFactory = LocalBarcodeDecoderFactory.current
     val haptic = LocalHapticFeedback.current
@@ -136,7 +133,6 @@ fun BarcodeScanner(
     CameraScannerBox(
         modifier = modifier,
         shape = shape,
-        containerColor = containerColor,
     ) { torchEnabled, selection, onStateChange, previewModifier ->
         val decoder = remember(decoderFactory) { decoderFactory.create() }
         DisposableEffect(decoder) {
@@ -174,7 +170,6 @@ fun BarcodeScanner(
 internal fun CameraScannerBox(
     modifier: Modifier,
     shape: Shape,
-    containerColor: Color,
     preview: @Composable (
         torchEnabled: Boolean,
         selection: CameraSelection,
@@ -190,6 +185,7 @@ internal fun CameraScannerBox(
     // Changing it restarts the camera after a failure
     var attempt by remember { mutableIntStateOf(0) }
 
+    val containerColor = SegmentedListDefaults.containerColor
     val density = LocalDensity.current
     val windowHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
 

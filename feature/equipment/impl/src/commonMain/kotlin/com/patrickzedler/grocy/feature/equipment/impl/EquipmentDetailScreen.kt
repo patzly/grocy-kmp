@@ -228,6 +228,8 @@ internal fun EquipmentDetailScreen(
                 checked = tab,
                 onCheckedChange = viewModel::chooseTab,
                 modifier = Modifier.fillMaxWidth(),
+                // On the page's background, where Material's unchecked color would vanish
+                onBackground = true,
                 label = { it.title() },
             )
         }

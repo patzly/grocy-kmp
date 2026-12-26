@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.feature.masterdata.impl.barcode
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
@@ -107,9 +106,6 @@ internal fun BarcodeDialog(
                                         state.barcode.setTextAndPlaceCursorAtEnd(barcode.value)
                                         scanner.onScanned()
                                     },
-                                    shape = MaterialTheme.shapes.small,
-                                    containerColor =
-                                        MaterialTheme.colorScheme.surfaceContainerHighest,
                                 )
                             }
                         } else {

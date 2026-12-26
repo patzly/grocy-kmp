@@ -4,7 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -25,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -32,6 +36,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.HapticTooltipBox
+import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.TextDialog
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -153,7 +158,8 @@ internal fun DueDateScanner(onDate: (epochDay: Long) -> Unit, onClose: () -> Uni
     }
 
     ScannerBackHandler(onClose = onClose)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column {
+        // Up to the item's edges, the texts below it inside the item's padding
         TextScanner(
             onLines = { lines ->
                 val reading = printedDueDateOf(lines, todayEpochDay(), order)
@@ -162,47 +168,56 @@ internal fun DueDateScanner(onDate: (epochDay: Long) -> Unit, onClose: () -> Uni
                     if (date.alternative == null) onDate(date.epochDay) else choice = date
                 }
             },
-            shape = MaterialTheme.shapes.small,
+            shape = topShape(SegmentedListDefaults.shape(index = 0, count = 1)),
             paused = choice != null,
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         )
-        val current = choice
-        Text(
-            text = stringResource(
-                if (current == null) {
-                    Res.string.due_date_scan_hint
-                } else {
-                    Res.string.due_date_scan_choose
-                },
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        val alternative = current?.alternative
-        if (current != null && alternative != null) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf(current.epochDay, alternative).forEach { epochDay ->
-                    OutlinedButton(
-                        onClick = {
-                            haptic.confirm()
-                            choice = null
-                            votes.reset()
-                            onDate(epochDay)
-                        },
-                        modifier = Modifier.weight(1f).clickCursor(),
-                        shapes = ButtonDefaults.shapes(),
-                    ) {
-                        Text(formatDate(epochDay))
+        Column(
+            modifier = Modifier.padding(SegmentedListDefaults.ContainerPadding),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            val current = choice
+            Text(
+                text = stringResource(
+                    if (current == null) {
+                        Res.string.due_date_scan_hint
+                    } else {
+                        Res.string.due_date_scan_choose
+                    },
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            val alternative = current?.alternative
+            if (current != null && alternative != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(current.epochDay, alternative).forEach { epochDay ->
+                        OutlinedButton(
+                            onClick = {
+                                haptic.confirm()
+                                choice = null
+                                votes.reset()
+                                onDate(epochDay)
+                            },
+                            modifier = Modifier.weight(1f).clickCursor(),
+                            shapes = ButtonDefaults.shapes(),
+                        ) {
+                            Text(formatDate(epochDay))
+                        }
                     }
                 }
             }
         }
     }
 }
+
+/** [shape] with its bottom corners square, for what continues below it in the same item. */
+private fun topShape(shape: Shape): Shape =
+    (shape as? CornerBasedShape)?.copy(bottomStart = ZeroCornerSize, bottomEnd = ZeroCornerSize)
+        ?: shape
 
 private val PrintedDueDateSaver = listSaver<PrintedDueDate?, Long>(
     save = { date -> listOfNotNull(date?.epochDay, date?.alternative) },

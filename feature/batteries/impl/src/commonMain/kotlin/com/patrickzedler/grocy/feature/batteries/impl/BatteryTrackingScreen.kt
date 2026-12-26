@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.feature.batteries.impl
 
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -182,9 +181,6 @@ internal fun BatteryTrackingScreen(
                                     ScannerBackHandler(onClose = scanner::onBack)
                                     BarcodeScanner(
                                         onBarcodeScanned = { viewModel.onScanned(it.value) },
-                                        shape = MaterialTheme.shapes.small,
-                                        containerColor =
-                                            MaterialTheme.colorScheme.surfaceContainerHighest,
                                     )
                                 }
                             } else {

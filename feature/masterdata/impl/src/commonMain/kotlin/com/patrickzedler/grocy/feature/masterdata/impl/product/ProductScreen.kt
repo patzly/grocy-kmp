@@ -63,7 +63,9 @@ import com.patrickzedler.grocy.core.design.component.rememberFormFocus
 import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
-import com.patrickzedler.grocy.core.forms.ChoiceItem
+import com.patrickzedler.grocy.core.forms.PurchasePriceTypeItem
+import com.patrickzedler.grocy.core.forms.StockLabelItem
+import com.patrickzedler.grocy.core.forms.dueTypeItems
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.DueDaysPickerButton
 import com.patrickzedler.grocy.core.forms.DueDaysScanButton
@@ -87,12 +89,9 @@ import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.objectActionItems
 import com.patrickzedler.grocy.core.forms.rememberDueDaysScan
 import com.patrickzedler.grocy.core.forms.rowItem
-import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
-import com.patrickzedler.grocy.core.model.masterdata.PurchasePriceType
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
-import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.masterdata.Store
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.navigation.LeaveRequest
@@ -108,7 +107,6 @@ import com.patrickzedler.grocy.core.resources.data_save_offline
 import com.patrickzedler.grocy.core.resources.data_saved
 import com.patrickzedler.grocy.core.resources.grocycode_product
 import com.patrickzedler.grocy.core.resources.grocycode_title
-import com.patrickzedler.grocy.core.resources.help_term
 import com.patrickzedler.grocy.core.resources.ic_rounded_arrow_right
 import com.patrickzedler.grocy.core.resources.ic_rounded_barcode
 import com.patrickzedler.grocy.core.resources.ic_rounded_image
@@ -132,12 +130,6 @@ import com.patrickzedler.grocy.core.resources.product_due_days_after_open_hint
 import com.patrickzedler.grocy.core.resources.product_due_days_after_thawing
 import com.patrickzedler.grocy.core.resources.product_due_days_after_thawing_hint
 import com.patrickzedler.grocy.core.resources.product_due_days_hint
-import com.patrickzedler.grocy.core.resources.product_due_type
-import com.patrickzedler.grocy.core.resources.product_due_type_best_before
-import com.patrickzedler.grocy.core.resources.product_due_type_best_before_hint
-import com.patrickzedler.grocy.core.resources.product_due_type_expiration
-import com.patrickzedler.grocy.core.resources.product_due_type_expiration_hint
-import com.patrickzedler.grocy.core.resources.product_due_type_hint
 import com.patrickzedler.grocy.core.resources.product_energy
 import com.patrickzedler.grocy.core.resources.product_energy_hint
 import com.patrickzedler.grocy.core.resources.product_facts_failed
@@ -177,9 +169,6 @@ import com.patrickzedler.grocy.core.resources.product_picture_will_delete
 import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.product_price_type
 import com.patrickzedler.grocy.core.resources.product_price_type_hint
-import com.patrickzedler.grocy.core.resources.product_price_type_total
-import com.patrickzedler.grocy.core.resources.product_price_type_unit
-import com.patrickzedler.grocy.core.resources.product_price_type_unspecified
 import com.patrickzedler.grocy.core.resources.product_product_group
 import com.patrickzedler.grocy.core.resources.product_qu_consume
 import com.patrickzedler.grocy.core.resources.product_qu_consume_hint
@@ -202,9 +191,6 @@ import com.patrickzedler.grocy.core.resources.product_stock_entries
 import com.patrickzedler.grocy.core.resources.product_stock_journal
 import com.patrickzedler.grocy.core.resources.product_stock_label
 import com.patrickzedler.grocy.core.resources.product_stock_label_hint
-import com.patrickzedler.grocy.core.resources.product_stock_label_none
-import com.patrickzedler.grocy.core.resources.product_stock_label_per_unit
-import com.patrickzedler.grocy.core.resources.product_stock_label_single
 import com.patrickzedler.grocy.core.resources.product_store
 import com.patrickzedler.grocy.core.resources.product_tare_weight
 import com.patrickzedler.grocy.core.resources.product_tare_weight_handling
@@ -931,8 +917,6 @@ private fun GeneralItems(
                         ScannerBackHandler(onClose = { showScanner = false })
                         BarcodeScanner(
                             onBarcodeScanned = { onParentScanned(it.value) },
-                            shape = MaterialTheme.shapes.small,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         )
                     }
                 } else {
@@ -977,42 +961,10 @@ private fun DueDateItems(
     val form = state.form
     val features = state.features
     GroupItems(
-        if (features.dueDates) {
-            rowItem { index, count ->
-                ChoiceItem(
-                    label = stringResource(Res.string.product_due_type),
-                    // Grocy explains each type at its own radio button
-                    help = listOf(
-                        stringResource(Res.string.product_due_type_hint),
-                        stringResource(
-                            Res.string.help_term,
-                            stringResource(Res.string.product_due_type_best_before),
-                            stringResource(Res.string.product_due_type_best_before_hint),
-                        ),
-                        stringResource(
-                            Res.string.help_term,
-                            stringResource(Res.string.product_due_type_expiration),
-                            stringResource(Res.string.product_due_type_expiration_hint),
-                        ),
-                    ).joinToString("\n\n"),
-                    options = DueType.entries,
-                    selected = form.dueType,
-                    onSelect = { form.dueType = it },
-                    optionLabel = {
-                        stringResource(
-                            if (it == DueType.BEST_BEFORE) {
-                                Res.string.product_due_type_best_before
-                            } else {
-                                Res.string.product_due_type_expiration
-                            },
-                        )
-                    },
-                    index = index,
-                    count = count,
-                )
-            }
+        *if (features.dueDates) {
+            dueTypeItems(selected = form.dueType, onSelect = { form.dueType = it })
         } else {
-            null
+            emptyArray()
         },
         if (features.dueDates) {
             fieldItem {
@@ -1185,24 +1137,12 @@ private fun MoreItems(
             },
         ),
         if (features.labelPrinter) {
-            rowItem { index, count ->
-                ChoiceItem(
+            fieldItem {
+                StockLabelItem(
                     label = stringResource(Res.string.product_stock_label),
                     help = stringResource(Res.string.product_stock_label_hint),
-                    options = StockLabelType.entries,
                     selected = form.defaultStockLabelType,
                     onSelect = { form.defaultStockLabelType = it },
-                    optionLabel = {
-                        stringResource(
-                            when (it) {
-                                StockLabelType.NONE -> Res.string.product_stock_label_none
-                                StockLabelType.SINGLE -> Res.string.product_stock_label_single
-                                StockLabelType.PER_UNIT -> Res.string.product_stock_label_per_unit
-                            },
-                        )
-                    },
-                    index = index,
-                    count = count,
                 )
             }
         } else {
@@ -1223,26 +1163,12 @@ private fun MoreItems(
             null
         },
         if (features.stores) {
-            rowItem { index, count ->
-                ChoiceItem(
+            fieldItem {
+                PurchasePriceTypeItem(
                     label = stringResource(Res.string.product_price_type),
                     help = stringResource(Res.string.product_price_type_hint),
-                    options = PurchasePriceType.entries,
                     selected = form.defaultPurchasePriceType,
                     onSelect = { form.defaultPurchasePriceType = it },
-                    optionLabel = {
-                        stringResource(
-                            when (it) {
-                                PurchasePriceType.UNSPECIFIED ->
-                                    Res.string.product_price_type_unspecified
-                                PurchasePriceType.UNIT_PRICE -> Res.string.product_price_type_unit
-                                PurchasePriceType.TOTAL_PRICE ->
-                                    Res.string.product_price_type_total
-                            },
-                        )
-                    },
-                    index = index,
-                    count = count,
                 )
             }
         } else {

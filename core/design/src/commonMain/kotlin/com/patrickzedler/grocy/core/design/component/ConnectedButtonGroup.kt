@@ -16,11 +16,13 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonColors
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,6 +37,10 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Single choice between [options] as connected toggle buttons. Options that do not fit move
  * into an overflow menu.
+ *
+ * @param onBackground the group stands on the page's background, not in an item, e.g. below the
+ *   field it belongs to: unchecked buttons take the fields' fill instead of Material's
+ *   surfaceContainer, which is the background itself ([ConnectedButtonGroupDefaults]).
  */
 @Composable
 fun <T> ConnectedButtonGroup(
@@ -43,9 +49,16 @@ fun <T> ConnectedButtonGroup(
     onCheckedChange: (T) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onBackground: Boolean = false,
     label: @Composable (T) -> String = { it.toString() },
 ) {
     if (options.isEmpty()) return
+    val colors = if (onBackground) {
+        ConnectedButtonGroupDefaults.onBackgroundColors()
+    } else {
+        ToggleButtonDefaults.colors()
+    }
+    val unchecked = colors.containerColor
     val haptic = LocalHapticFeedback.current
 
     // A minimum width (e.g. from fillMaxWidth) breaks the group's overflow measuring once the
@@ -54,7 +67,11 @@ fun <T> ConnectedButtonGroup(
         StandardButtonGroup(
             overflowIndicator = { menuState ->
                 ButtonGroupOverflowIndicator {
-                    OverflowIndicator(menuState = menuState, enabled = enabled)
+                    OverflowIndicator(
+                    menuState = menuState,
+                    enabled = enabled,
+                    containerColor = unchecked,
+                )
                 }
             },
             expandedRatio = 0f,
@@ -75,6 +92,7 @@ fun <T> ConnectedButtonGroup(
                             },
                             enabled = enabled,
                             shapes = connectedShapes(index = index, count = options.size),
+                            colors = colors,
                         ) {
                             Text(
                                 text = label(option),
@@ -103,6 +121,20 @@ fun <T> ConnectedButtonGroup(
     }
 }
 
+/** Colors of [ConnectedButtonGroup]. */
+object ConnectedButtonGroupDefaults {
+
+    /**
+     * Material's toggle button colors, only unchecked in the fields' fill surfaceContainerHighest
+     * (`FormTextFieldDefaults.filledColors`), for a group on the page's background.
+     */
+    @Composable
+    fun onBackgroundColors(): ToggleButtonColors =
+        ToggleButtonDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        )
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun connectedShapes(index: Int, count: Int): ToggleButtonShapes =
@@ -117,6 +149,7 @@ private fun connectedShapes(index: Int, count: Int): ToggleButtonShapes =
 private fun OverflowIndicator(
     menuState: ButtonGroupMenuState,
     enabled: Boolean,
+    containerColor: Color,
 ) {
     val haptic = LocalHapticFeedback.current
     val contentDescription = stringResource(Res.string.action_more_options)
@@ -137,7 +170,8 @@ private fun OverflowIndicator(
                 enabled = enabled,
                 modifier = smallIconButtonSize().clickCursor(enabled = enabled),
                 colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    // Like an unchecked button of the group
+                    containerColor = containerColor,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 shapes = IconButtonDefaults.shapes(),

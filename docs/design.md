@@ -77,7 +77,16 @@ variant for every form. `TextFieldsTest` checks the rules that the sources show.
   220 dp fields had inside an item plus its 16 dp padding, so they go side by side in the same
   windows as then. Long labels, long values and three fields never share a row.
 - Hint and error are Material's supporting text below the field, an error replaces the hint.
-- What belongs to a field (a camera, a scanner) is in an item of its own right below it.
+- A camera that belongs to a field is in an item of its own right below it, up to the item's
+  edges in its shape; its messages and buttons stand right on the item.
+- Buttons that belong to a field, e.g. unit or total price, http or https, stand without an item
+  right by the field on the background (`ConnectedButtonGroup(onBackground = true)`): unchecked
+  in the fields' fill surfaceContainerHighest, since Material's surfaceContainer is the
+  background itself. Button groups in items are for settings with a headline.
+- A choice of its own in a form, e.g. the server type or Grocy's due date type, is an item with
+  its title and a radio button item per option (`radioChoiceItems`), so its options line up
+  with the items around it. Grocy's selects, e.g. the stock entry label or the default price
+  type, are choice fields (`StockLabelItem`, `PurchasePriceTypeItem`).
 - Number fields of Grocy's number pickers have minus and plus as their last actions, narrow icon
   buttons without a container, and step with the arrow keys (`NumberStepperActions`).
 - Required fields, those Grocy's validation needs while they are shown, carry Material's asterisk

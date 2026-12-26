@@ -3,6 +3,7 @@ package com.patrickzedler.grocy.core.forms
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -357,7 +358,10 @@ fun TextItem(
     }
 }
 
-/** A field from [field] and, when there is [below], that in an item of its own below it. */
+/**
+ * A field from [field] and, when there is [below], e.g. a camera, that in an item of its own
+ * below it, up to the item's edges.
+ */
 @Composable
 private fun FieldWithBelow(
     below: (@Composable () -> Unit)?,
@@ -368,7 +372,7 @@ private fun FieldWithBelow(
         field()
         if (below != null) {
             // Below the field's hint line, then the space above a field to what follows
-            SegmentedContainer(index = 0, count = 1) { below() }
+            SegmentedContainer(index = 0, count = 1, contentPadding = PaddingValues()) { below() }
             Spacer(Modifier.height(FormTextFieldDefaults.SpacingAbove))
         }
     }

@@ -39,6 +39,7 @@ import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.FloatingToolbarWithFab
 import com.patrickzedler.grocy.core.design.component.FocusRequestEffect
+import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.HandedOverSnackbar
 import com.patrickzedler.grocy.core.design.component.HandedOverSnackbarEffect
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
@@ -47,10 +48,8 @@ import com.patrickzedler.grocy.core.design.component.LocalSnackbarHandover
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
-import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
-import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
@@ -69,6 +68,7 @@ import com.patrickzedler.grocy.core.forms.KeyboardPass
 import com.patrickzedler.grocy.core.forms.ProductFormRequest
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
+import com.patrickzedler.grocy.core.forms.StockLabelItem
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnknownProductDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
@@ -79,6 +79,7 @@ import com.patrickzedler.grocy.core.forms.fieldRow
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
+import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.stock.BookingKind
 import com.patrickzedler.grocy.core.model.stock.StockEntry
@@ -166,9 +167,6 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_shopping_cart
 import com.patrickzedler.grocy.core.resources.ic_rounded_vertical_align_top
 import com.patrickzedler.grocy.core.resources.product_overview
 import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
-import com.patrickzedler.grocy.core.resources.product_stock_label_none
-import com.patrickzedler.grocy.core.resources.product_stock_label_per_unit
-import com.patrickzedler.grocy.core.resources.product_stock_label_single
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.resources.shopping_list_add_to_stock
 import com.patrickzedler.grocy.core.resources.shopping_list_adding_item
@@ -443,8 +441,6 @@ private fun productItem(
                 ScannerBackHandler(onClose = scanner::onBack)
                 BarcodeScanner(
                     onBarcodeScanned = { barcode -> viewModel.onScanned(barcode.value) },
-                    shape = MaterialTheme.shapes.small,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 )
             }
         } else {
@@ -801,23 +797,26 @@ private fun priceItem(viewModel: BookingViewModel, options: BookingOptions): Gro
         } else {
             null
         }
-        TextItem(
-            state = form.price,
-            isLastField = keyboardEndField(viewModel.kind, options.config) == BookingField.PRICE,
-            label = stringResource(Res.string.data_price),
-            hint = hint,
-            error = form.errors[BookingField.PRICE]?.let {
-                stringResource(Res.string.data_number_invalid, "0", decimals.toString())
-            },
-            suffix = options.config.currency,
-            keyboardType = KeyboardType.Decimal,
-            // Whether the price is per unit or the total belongs to the field
-            below = if (viewModel.kind == BookingKind.PURCHASE) {
-                { PriceTypeButtons(viewModel.form) }
-            } else {
-                null
-            },
-        )
+        // Whether the price is per unit or the total belongs to the field, right below it
+        Column {
+            TextItem(
+                state = form.price,
+                isLastField =
+                    keyboardEndField(viewModel.kind, options.config) == BookingField.PRICE,
+                label = stringResource(Res.string.data_price),
+                hint = hint,
+                error = form.errors[BookingField.PRICE]?.let {
+                    stringResource(Res.string.data_number_invalid, "0", decimals.toString())
+                },
+                suffix = options.config.currency,
+                keyboardType = KeyboardType.Decimal,
+            )
+            if (viewModel.kind == BookingKind.PURCHASE) {
+                PriceTypeButtons(viewModel.form)
+                // The spacing below a field, which the buttons end now
+                Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
+            }
+        }
     }
 }
 
@@ -828,6 +827,7 @@ private fun PriceTypeButtons(form: BookingForm) {
         checked = form.isTotalPrice,
         onCheckedChange = { form.isTotalPrice = it },
         modifier = Modifier.fillMaxWidth(),
+        onBackground = true,
         label = { total ->
             stringResource(
                 if (total) Res.string.booking_total_price else Res.string.booking_unit_price,
@@ -945,26 +945,12 @@ private fun ShoppingListItemHint(item: ShoppingListItemPurchase, onSkip: (() -> 
 
 private fun labelTypeItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
     if (!options.config.labelPrinter) return null
-    return rowItem { index, count ->
-        SegmentedContainer(index = index, count = count) {
-            SegmentedTexts(headline = stringResource(Res.string.booking_label))
-            Spacer(Modifier.height(12.dp))
-            ConnectedButtonGroup(
-                options = LabelTypes,
-                checked = viewModel.form.labelType,
-                onCheckedChange = { viewModel.form.labelType = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { type ->
-                    stringResource(
-                        when (type) {
-                            1 -> Res.string.product_stock_label_single
-                            2 -> Res.string.product_stock_label_per_unit
-                            else -> Res.string.product_stock_label_none
-                        },
-                    )
-                },
-            )
-        }
+    return fieldItem {
+        StockLabelItem(
+            label = stringResource(Res.string.booking_label),
+            selected = StockLabelType.of(viewModel.form.labelType),
+            onSelect = { viewModel.form.labelType = it.value },
+        )
     }
 }
 
@@ -1156,6 +1142,3 @@ private fun dateErrorText(error: BookingError, required: StringResource): String
     BookingError.InvalidDate -> stringResource(Res.string.data_date_invalid)
     else -> null
 }
-
-// Grocy's label types: none, single, per unit
-private val LabelTypes = listOf(0, 1, 2)

@@ -1,6 +1,5 @@
 package com.patrickzedler.grocy.core.scanner
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -8,7 +7,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 
@@ -50,9 +48,8 @@ val LocalTextRecognizerFactory = staticCompositionLocalOf<TextRecognizerFactory?
 fun TextScanner(
     onLines: (List<String>) -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.shapes.large,
+    shape: Shape = SegmentedListDefaults.shape(index = 0, count = 1),
     paused: Boolean = false,
-    containerColor: Color = SegmentedListDefaults.containerColor,
 ) {
     val recognizerFactory = LocalTextRecognizerFactory.current ?: return
     val currentOnLines by rememberUpdatedState(onLines)
@@ -60,7 +57,6 @@ fun TextScanner(
     CameraScannerBox(
         modifier = modifier,
         shape = shape,
-        containerColor = containerColor,
     ) { torchEnabled, selection, onStateChange, previewModifier ->
         val recognizer = remember(recognizerFactory) { recognizerFactory.create() }
         DisposableEffect(recognizer) {

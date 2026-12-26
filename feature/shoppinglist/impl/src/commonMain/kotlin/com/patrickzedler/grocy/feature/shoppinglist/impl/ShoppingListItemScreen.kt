@@ -1,6 +1,5 @@
 package com.patrickzedler.grocy.feature.shoppinglist.impl
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -161,8 +160,6 @@ private fun ProductItem(
                 ScannerBackHandler(onClose = scanner::onBack)
                 BarcodeScanner(
                     onBarcodeScanned = { barcode -> form.onScanned(barcode.value) },
-                    shape = MaterialTheme.shapes.small,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 )
             }
         } else {

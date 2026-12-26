@@ -45,6 +45,10 @@ class FormTextFieldTest {
                         assertTrue(contrast(scheme.onSurfaceVariant, dialog) >= 4.5f, case)
                         assertTrue(contrast(scheme.primary, dialog) >= 3f, case)
                         assertTrue(contrast(scheme.error, dialog) >= 3f, case)
+                        // Unchecked buttons on the page's background in the fields' fill stand
+                        // out from it, Material's unchecked surfaceContainer is the background
+                        val background = scheme.surfaceContainer
+                        assertTrue(contrast(fill, background) > 1f, case)
                     }
                 }
             }

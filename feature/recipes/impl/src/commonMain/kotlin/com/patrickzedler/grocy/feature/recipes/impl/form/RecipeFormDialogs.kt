@@ -1,6 +1,5 @@
 package com.patrickzedler.grocy.feature.recipes.impl.form
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
@@ -142,9 +141,6 @@ internal fun IngredientDialog(
                                 ScannerBackHandler(onClose = scanner::onBack)
                                 BarcodeScanner(
                                     onBarcodeScanned = { state.onScanned(it.value) },
-                                    shape = MaterialTheme.shapes.small,
-                                    containerColor =
-                                        MaterialTheme.colorScheme.surfaceContainerHighest,
                                 )
                             }
                         } else {

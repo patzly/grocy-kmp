@@ -1,8 +1,10 @@
 package com.patrickzedler.grocy.feature.login.impl.manual
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -33,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.design.component.AppBarIconButton
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.FieldLabel
+import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.LocalFormFocus
 import com.patrickzedler.grocy.core.design.component.NavigateBackButton
@@ -41,7 +44,6 @@ import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
-import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
@@ -53,6 +55,7 @@ import com.patrickzedler.grocy.core.forms.GroupItem
 import com.patrickzedler.grocy.core.forms.GroupItems
 import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
+import com.patrickzedler.grocy.core.forms.radioChoiceItems
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.network.RequestHeaderError
 import com.patrickzedler.grocy.core.network.ServerUrl
@@ -135,23 +138,17 @@ internal fun LoginManualScreen(
         ) {
             requiredFieldsNote(formFocus)
             segmentedGroup(key = "type") {
-                SegmentedContainer(index = 0, count = 1) {
-                    SegmentedTexts(
-                        headline = stringResource(Res.string.login_manual_server_type),
-                        supporting = stringResource(
-                            Res.string.login_manual_server_type_description,
-                        ),
-                        modifier = Modifier.padding(bottom = 12.dp),
-                    )
-                    ConnectedButtonGroup(
+                GroupItems(
+                    *radioChoiceItems(
+                        title = { stringResource(Res.string.login_manual_server_type) },
+                        hint = { stringResource(Res.string.login_manual_server_type_description) },
                         options = ServerType.entries,
-                        checked = viewModel.serverType,
-                        onCheckedChange = viewModel::selectServerType,
+                        selected = viewModel.serverType,
+                        onSelect = viewModel::selectServerType,
+                        optionLabel = { it.label() },
                         enabled = isEditable,
-                        label = { it.label() },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+                    ),
+                )
             }
 
             when {
@@ -549,22 +546,27 @@ private fun LazyListScope.homeAssistantUnsupportedGroup(onUseGrocyClick: () -> U
     }
 }
 
-/** The scheme buttons above the address, the scheme applies to it. */
+/**
+ * The scheme buttons right above the address, without an item, as the scheme belongs to it; the
+ * space below them is the one between an item and a field.
+ */
 private fun schemeItem(
     scheme: ServerUrl.Scheme,
     onSchemeChange: (ServerUrl.Scheme) -> Unit,
     enabled: Boolean,
-): GroupItem = rowItem { index, count ->
-    SegmentedContainer(index = index, count = count) {
+): GroupItem = fieldItem {
+    Column {
         ConnectedButtonGroup(
             options = ServerUrl.Scheme.entries,
             checked = scheme,
             onCheckedChange = onSchemeChange,
             enabled = enabled,
+            onBackground = true,
             // Protocol names, not translated
             label = { it.name.uppercase() },
             modifier = Modifier.fillMaxWidth(),
         )
+        Spacer(Modifier.height(FormTextFieldDefaults.SpacingAbove))
     }
 }
 

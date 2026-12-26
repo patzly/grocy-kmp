@@ -17,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +46,7 @@ import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.forms.GroupItems
+import com.patrickzedler.grocy.core.forms.RadioChoiceItem
 import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.model.ScannerEngine
@@ -329,7 +329,7 @@ private fun ScannerEngineChoices(
     ) {
         engines.forEachIndexed { index, engine ->
             val enabled = isSelectable(engine)
-            ScannerChoiceItem(
+            RadioChoiceItem(
                 title = stringResource(engine.title),
                 description = stringResource(engine.description(enabled)),
                 selected = engine == activeEngine,
@@ -340,42 +340,6 @@ private fun ScannerEngineChoices(
             )
         }
     }
-}
-
-/** One of the options of the engine's single choice. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun ScannerChoiceItem(
-    title: String,
-    description: String,
-    selected: Boolean,
-    index: Int,
-    count: Int,
-    onClick: () -> Unit,
-    enabled: Boolean = true,
-) {
-    val haptic = LocalHapticFeedback.current
-
-    SegmentedListItem(
-        selected = selected,
-        onClick = {
-            haptic.confirm()
-            onClick()
-        },
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        colors = SegmentedListDefaults.colors(),
-        modifier = Modifier.fillMaxWidth().clickCursor(enabled = enabled),
-        enabled = enabled,
-        verticalAlignment = Alignment.CenterVertically,
-        leadingContent = {
-            LeadingTrailingContentWrapper {
-                // The item handles the click, the radio button only shows the choice
-                RadioButton(selected = selected, enabled = enabled, onClick = null)
-            }
-        },
-        supportingContent = { Text(description) },
-        content = { Text(title) },
-    )
 }
 
 private val CameraLens.title: StringResource

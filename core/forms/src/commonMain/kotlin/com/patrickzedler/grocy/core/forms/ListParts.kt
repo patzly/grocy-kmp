@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -283,12 +284,8 @@ private fun SearchField(
         if (scannable && scan.isOpen) {
             ScannerBackHandler(onClose = scan::toggle)
             Spacer(Modifier.height(SegmentedListDefaults.GroupSpacing))
-            SegmentedContainer(index = 0, count = 1) {
-                BarcodeScanner(
-                    onBarcodeScanned = { scan.onScanned(it.value) },
-                    shape = MaterialTheme.shapes.small,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                )
+            SegmentedContainer(index = 0, count = 1, contentPadding = PaddingValues()) {
+                BarcodeScanner(onBarcodeScanned = { scan.onScanned(it.value) })
             }
         }
     }
