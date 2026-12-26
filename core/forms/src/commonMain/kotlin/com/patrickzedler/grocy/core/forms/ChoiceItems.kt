@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.patrickzedler.grocy.core.design.component.DropdownOption
+import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -37,8 +38,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * A single choice as segmented items: one with the [title] and [hint], then a radio button item
- * per option with its [optionLabel] and [optionHint]. For a choice of its own, so its options
- * line up with the other items; a choice that belongs to a field stands below it as buttons.
+ * per option with its [optionLabel] and [optionHint], or [optionHelp] behind a question mark at
+ * its end for a long explanation. For a choice of its own, so its options line up with the other
+ * items; a choice that belongs to a field stands below it as buttons.
  */
 fun <T> radioChoiceItems(
     title: @Composable () -> String,
@@ -48,6 +50,7 @@ fun <T> radioChoiceItems(
     optionLabel: @Composable (T) -> String,
     hint: @Composable () -> String? = { null },
     optionHint: @Composable (T) -> String? = { null },
+    optionHelp: @Composable (T) -> String? = { null },
     enabled: Boolean = true,
 ): Array<GroupItem> = arrayOf(
     rowItem { index, count ->
@@ -60,6 +63,7 @@ fun <T> radioChoiceItems(
             RadioChoiceItem(
                 title = optionLabel(option),
                 description = optionHint(option),
+                help = optionHelp(option),
                 selected = option == selected,
                 index = index,
                 count = count,
@@ -70,7 +74,7 @@ fun <T> radioChoiceItems(
     }.toTypedArray(),
 )
 
-/** Grocy's "Due date type" with its radio buttons, each explained like in Grocy. */
+/** Grocy's "Due date type" with its radio buttons, each explained behind a question mark. */
 fun dueTypeItems(selected: DueType, onSelect: (DueType) -> Unit): Array<GroupItem> =
     radioChoiceItems(
         title = { stringResource(Res.string.product_due_type) },
@@ -86,7 +90,7 @@ fun dueTypeItems(selected: DueType, onSelect: (DueType) -> Unit): Array<GroupIte
                 },
             )
         },
-        optionHint = {
+        optionHelp = {
             stringResource(
                 when (it) {
                     DueType.BEST_BEFORE -> Res.string.product_due_type_best_before_hint
@@ -96,7 +100,11 @@ fun dueTypeItems(selected: DueType, onSelect: (DueType) -> Unit): Array<GroupIte
         },
     )
 
-/** One option of a single choice: a segmented item with a radio button, the item takes clicks. */
+/**
+ * One option of a single choice: a segmented item with a radio button, the item takes clicks.
+ * [help] explains the option behind a question mark at its end, for what is too long to stand
+ * below the [title].
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RadioChoiceItem(
@@ -107,6 +115,7 @@ fun RadioChoiceItem(
     count: Int,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    help: String? = null,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -128,6 +137,10 @@ fun RadioChoiceItem(
             }
         },
         supportingContent = description?.let { { Text(it) } },
+        // Stays usable while the option is off limits, it may explain why
+        trailingContent = help?.let {
+            { LeadingTrailingContentWrapper { HelpButton(title = title, text = it) } }
+        },
         content = { Text(title) },
     )
 }

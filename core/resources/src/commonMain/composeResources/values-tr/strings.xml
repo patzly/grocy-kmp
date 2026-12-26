@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">Ürün bu tarihten sonra güvenle tüketilemez</string>
   <string name="product_due_days">Varsayılan son tarih günü</string>
   <string name="product_days_until_due">Son tarihe kalan gün</string>
+  <string name="product_due_purchased">Satın alınmış</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">gün</item>
+    <item quantity="other">gün</item>
+  </plurals>
   <string name="product_due_days_hint">Satın almada önerilen son tarih için bugüne bu kadar gün eklenir (-1: ürünün tarihi hiç geçmez)</string>
   <string name="product_due_days_pick">Bir tarihe kadar olan günleri say</string>
   <string name="scanner_due_dates">Bitiş tarihleri</string>
@@ -676,13 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Gelecekte tarih yok</string>
   <string name="product_due_days_scan_invalid">Taranan %1$s tarihi bugünden sonra değil, bu nedenle ona kadar gün sayılamaz.</string>
   <string name="product_due_days_after_open">Açıldıktan sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_open">Açıldıktan sonraki gün</string>
+  <string name="product_due_opened">Açılmış</string>
   <string name="product_due_days_after_open_hint">Bu ürün açılmış olarak işaretlendiğinde, son tarih; bugün + buradaki gün miktarıyla değiştirilecektir, ancak yalnızca sonuç tarihin orijinal son tarihten sonra olmaması durumunda (0 değeri bunu devre dışı bırakır)</string>
   <string name="product_due_days_after_freezing">Dondurulduktan sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_freezing">Dondurulduktan sonraki gün</string>
+  <string name="product_due_frozen">Dondurulmuş</string>
   <string name="product_due_days_after_freezing_hint">Bu ürün dondurucuya taşındığında (yani dondurulduğunda), son tarih bugün + buradaki gün sayısı olarak değiştirilecektir (-1, bu ürünün hiçbir zaman vadesinin geçmeyeceği anlamına gelir)</string>
   <string name="product_due_days_after_thawing">Çözüldükten sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_thawing">Çözüldükten sonraki gün</string>
+  <string name="product_due_thawed">Çözülmüş</string>
   <string name="product_due_days_after_thawing_hint">Bu ürün dondurucu bir yerden taşındığında (yani çözdürüldüğünde), son tarih bugün + buradaki gün sayısı olarak değiştirilecektir</string>
   <string name="product_should_not_be_frozen">Dondurulmamalı</string>
   <string name="product_should_not_be_frozen_hint">Etkinleştirildiğinde, bu ürün dondurucuya taşınırken (yani dondurulurken) bir uyarı gösterilecektir.</string>

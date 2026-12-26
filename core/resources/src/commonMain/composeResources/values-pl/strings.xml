@@ -688,6 +688,13 @@
   <string name="product_due_type_expiration_hint">Produkt nie jest bezpieczny do spożycia po tej dacie</string>
   <string name="product_due_days">Domyślna liczba dni do terminu</string>
   <string name="product_days_until_due">Dni do terminu</string>
+  <string name="product_due_purchased">Kupiony</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">dzień</item>
+    <item quantity="few">dni</item>
+    <item quantity="many">dni</item>
+    <item quantity="other">dnia</item>
+  </plurals>
   <string name="product_due_days_hint">Przy zakupie ta liczba dni jest dodawana do dzisiejszej daty jako propozycja terminu (-1 = bez terminu)</string>
   <string name="product_due_days_pick">Policz dni do daty</string>
   <string name="scanner_due_dates">Terminy ważności</string>
@@ -716,13 +723,13 @@
   <string name="product_due_days_scan_invalid_title">Brak daty w przyszłości</string>
   <string name="product_due_days_scan_invalid">Zeskanowana data %1$s nie jest późniejsza niż dziś, więc nie można policzyć dni do niej.</string>
   <string name="product_due_days_after_open">Domyślna liczba dni do terminu po otwarciu</string>
-  <string name="product_days_after_open">Dni po otwarciu</string>
+  <string name="product_due_opened">Otwarty</string>
   <string name="product_due_days_after_open_hint">Po oznaczeniu produktu jako otwarty termin zmienia się na dziś + tyle dni, ale tylko jeśli nie będzie późniejszy niż pierwotny (0 wyłącza)</string>
   <string name="product_due_days_after_freezing">Domyślna liczba dni do terminu po zamrożeniu</string>
-  <string name="product_days_after_freezing">Dni po zamrożeniu</string>
+  <string name="product_due_frozen">Zamrożony</string>
   <string name="product_due_days_after_freezing_hint">Po przeniesieniu produktu do zamrażarki termin zmienia się na dziś + tyle dni (-1 = bez terminu)</string>
   <string name="product_due_days_after_thawing">Domyślna liczba dni do terminu po rozmrożeniu</string>
-  <string name="product_days_after_thawing">Dni po rozmrożeniu</string>
+  <string name="product_due_thawed">Rozmrożony</string>
   <string name="product_due_days_after_thawing_hint">Po przeniesieniu produktu z zamrażarki termin zmienia się na dziś + tyle dni</string>
   <string name="product_should_not_be_frozen">Nie powinien być mrożony</string>
   <string name="product_should_not_be_frozen_hint">Po włączeniu przeniesienie produktu do zamrażarki pokazuje ostrzeżenie</string>

@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">El producte no s’ha de consumir després d’aquesta data</string>
   <string name="product_due_days">Dies de consum per defecte</string>
   <string name="product_days_until_due">Dies de consum</string>
+  <string name="product_due_purchased">Comprat</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">dia</item>
+    <item quantity="other">dies</item>
+  </plurals>
   <string name="product_due_days_hint">En comprar, aquests dies se sumen a avui per suggerir la data (-1: no caduca mai)</string>
   <string name="product_due_days_pick">Compta els dies fins a una data</string>
   <string name="scanner_due_dates">Dates de consum preferent</string>
@@ -676,13 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Cap data en el futur</string>
   <string name="product_due_days_scan_invalid">La data escanejada %1$s no és posterior a avui, per tant no es poden comptar dies fins a ella.</string>
   <string name="product_due_days_after_open">Dies de consum després d’obrir</string>
-  <string name="product_days_after_open">Dies després d’obrir</string>
+  <string name="product_due_opened">Obert</string>
   <string name="product_due_days_after_open_hint">En obrir el producte, la data passa a ser avui + aquests dies, si no és posterior a la data original (0 ho desactiva)</string>
   <string name="product_due_days_after_freezing">Dies de consum després de congelar</string>
-  <string name="product_days_after_freezing">Dies després de congelar</string>
+  <string name="product_due_frozen">Congelat</string>
   <string name="product_due_days_after_freezing_hint">En moure el producte a un congelador, la data passa a ser avui + aquests dies (-1: no caduca mai)</string>
   <string name="product_due_days_after_thawing">Dies de consum després de descongelar</string>
-  <string name="product_days_after_thawing">Dies després de descongelar</string>
+  <string name="product_due_thawed">Descongelat</string>
   <string name="product_due_days_after_thawing_hint">En treure el producte d’un congelador, la data passa a ser avui + aquests dies</string>
   <string name="product_should_not_be_frozen">No s’ha de congelar</string>
   <string name="product_should_not_be_frozen_hint">Mostra un avís en moure aquest producte a un congelador</string>

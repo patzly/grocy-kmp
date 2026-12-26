@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">Produktet er ikke trygt å spise etter datoen</string>
   <string name="product_due_days">Standard forfallsdager</string>
   <string name="product_days_until_due">Forfallsdager</string>
+  <string name="product_due_purchased">Kjøpt</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">dag</item>
+    <item quantity="other">dager</item>
+  </plurals>
   <string name="product_due_days_hint">Ved innkjøp legges så mange dager til dagens dato som forslag til forfallsdato (-1 = forfaller aldri)</string>
   <string name="product_due_days_pick">Tell dagene frem til en dato</string>
   <string name="scanner_due_dates">Forfallsdatoer</string>
@@ -676,13 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Ingen dato i fremtiden</string>
   <string name="product_due_days_scan_invalid">Den skannede datoen %1$s er ikke etter i dag, så ingen dager kan telles til den.</string>
   <string name="product_due_days_after_open">Standard forfallsdager etter åpning</string>
-  <string name="product_days_after_open">Dager etter åpning</string>
+  <string name="product_due_opened">Åpnet</string>
   <string name="product_due_days_after_open_hint">Når produktet merkes som åpnet, settes forfallsdatoen til i dag + så mange dager, men bare hvis den ikke blir senere enn den opprinnelige (0 slår dette av)</string>
   <string name="product_due_days_after_freezing">Standard forfallsdager etter frysing</string>
-  <string name="product_days_after_freezing">Dager etter frysing</string>
+  <string name="product_due_frozen">Fryst</string>
   <string name="product_due_days_after_freezing_hint">Når produktet flyttes til en fryser, settes forfallsdatoen til i dag + så mange dager (-1 = forfaller aldri)</string>
   <string name="product_due_days_after_thawing">Standard forfallsdager etter tining</string>
-  <string name="product_days_after_thawing">Dager etter tining</string>
+  <string name="product_due_thawed">Tint</string>
   <string name="product_due_days_after_thawing_hint">Når produktet flyttes ut av en fryser, settes forfallsdatoen til i dag + så mange dager</string>
   <string name="product_should_not_be_frozen">Bør ikke fryses</string>
   <string name="product_should_not_be_frozen_hint">Når dette er på, vises en advarsel når produktet flyttes til en fryser</string>

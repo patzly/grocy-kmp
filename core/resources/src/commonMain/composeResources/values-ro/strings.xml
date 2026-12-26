@@ -668,6 +668,12 @@
   <string name="product_due_type_expiration_hint">Înseamnă că produsul nu mai este sigur pentru consum după atingerea datei scadente</string>
   <string name="product_due_days">Zile implicite până la scadență</string>
   <string name="product_days_until_due">Zile până la scadență</string>
+  <string name="product_due_purchased">Cumpărat</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">zi</item>
+    <item quantity="few">zile</item>
+    <item quantity="other">de zile</item>
+  </plurals>
   <string name="product_due_days_hint">La cumpărare, acest număr de zile va fi adăugat la data de azi pentru data scadentă propusă (-1 înseamnă că produsul nu va fi niciodată depășit)</string>
   <string name="product_due_days_pick">Numără zilele până la o dată</string>
   <string name="scanner_due_dates">Date scadente</string>
@@ -696,13 +702,13 @@
   <string name="product_due_days_scan_invalid_title">Nicio dată în viitor</string>
   <string name="product_due_days_scan_invalid">Data scanată %1$s nu este după ziua de azi, așa că nu se pot număra zile până la ea.</string>
   <string name="product_due_days_after_open">Zile implicite până la scadență după deschidere</string>
-  <string name="product_days_after_open">Zile după deschidere</string>
+  <string name="product_due_opened">Deschis</string>
   <string name="product_due_days_after_open_hint">Când acest produs a fost marcat ca deschis, data scadentă va fi înlocuită cu azi + acest număr de zile, dar numai dacă data rezultată nu este după data scadentă inițială (valoarea 0 dezactivează aceasta)</string>
   <string name="product_due_days_after_freezing">Zile implicite până la scadență după congelare</string>
-  <string name="product_days_after_freezing">Zile după congelare</string>
+  <string name="product_due_frozen">Congelat</string>
   <string name="product_due_days_after_freezing_hint">La mutarea acestui produs într-o locație de tip congelator (deci la congelare), data scadentă va fi înlocuită cu azi + acest număr de zile (-1 înseamnă că produsul nu va fi niciodată depășit)</string>
   <string name="product_due_days_after_thawing">Zile implicite până la scadență după decongelare</string>
-  <string name="product_days_after_thawing">Zile după decongelare</string>
+  <string name="product_due_thawed">Decongelat</string>
   <string name="product_due_days_after_thawing_hint">La mutarea acestui produs dintr-o locație de tip congelator (deci la decongelare), data scadentă va fi înlocuită cu azi + acest număr de zile</string>
   <string name="product_should_not_be_frozen">Nu trebuie congelat</string>
   <string name="product_should_not_be_frozen_hint">Dacă este activat, la mutarea acestui produs într-o locație de tip congelator (deci la congelare), va fi afișat un avertisment</string>

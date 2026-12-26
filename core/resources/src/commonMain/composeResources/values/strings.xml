@@ -673,6 +673,11 @@
   <string name="product_due_type_expiration_hint">Means that the product is not safe to be consumed after its due date is reached</string>
   <string name="product_due_days">Default due days</string>
   <string name="product_days_until_due">Days until due</string>
+  <string name="product_due_purchased">Purchased</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">day</item>
+    <item quantity="other">days</item>
+  </plurals>
   <string name="product_due_days_hint">For purchases this amount of days will be added to today for the due date suggestion (-1 means that this product will be never overdue)</string>
   <string name="product_due_days_pick">Count the days until a date</string>
   <string name="scanner_due_dates">Due dates</string>
@@ -701,13 +706,13 @@
   <string name="product_due_days_scan_invalid_title">No date in the future</string>
   <string name="product_due_days_scan_invalid">The scanned date %1$s is not after today, so no days can be counted until it.</string>
   <string name="product_due_days_after_open">Default due days after opened</string>
-  <string name="product_days_after_open">Days after opening</string>
+  <string name="product_due_opened">Opened</string>
   <string name="product_due_days_after_open_hint">When this product was marked as opened, the due date will be replaced by today + this amount of days, but only if the resulting date is not after the original due date (a value of 0 disables this)</string>
   <string name="product_due_days_after_freezing">Default due days after freezing</string>
-  <string name="product_days_after_freezing">Days after freezing</string>
+  <string name="product_due_frozen">Frozen</string>
   <string name="product_due_days_after_freezing_hint">On moving this product to a freezer location (so when freezing it), the due date will be replaced by today + this amount of days (-1 means that this product will be never overdue)</string>
   <string name="product_due_days_after_thawing">Default due days after thawing</string>
-  <string name="product_days_after_thawing">Days after thawing</string>
+  <string name="product_due_thawed">Thawed</string>
   <string name="product_due_days_after_thawing_hint">On moving this product from a freezer location (so when thawing it), the due date will be replaced by today + this amount of days</string>
   <string name="product_should_not_be_frozen">Should not be frozen</string>
   <string name="product_should_not_be_frozen_hint">When enabled, on moving this product to a freezer location (so when freezing it), a warning will be shown</string>

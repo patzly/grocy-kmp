@@ -100,6 +100,18 @@ class ItemContentTest {
     }
 
     @Test
+    fun theDueTypesExplainThemselvesBehindAQuestionMark() {
+        val choices = source("ChoiceItems.kt")
+        val dueTypes = choices.substring(choices.indexOf("fun dueTypeItems("))
+            .substringBefore("\n\n/**")
+
+        // Grocy's explanations are too long to stand below the options
+        assertTrue("optionHelp = {" in dueTypes)
+        assertTrue("optionHint" !in dueTypes)
+        assertTrue("HelpButton(title = title, text = it)" in choices)
+    }
+
+    @Test
     fun grocysSelectsAreChoiceFields() {
         // Grocy's stock entry label and default price type are selects, not radio buttons
         assertTrue("StockLabelItem(" in source("BookingScreen.kt"))

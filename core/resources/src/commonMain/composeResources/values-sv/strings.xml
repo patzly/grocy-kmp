@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">Betyder att produkten inte är säker att äta efter sista förbrukningsdag</string>
   <string name="product_due_days">Standarddagar till förfallodatum</string>
   <string name="product_days_until_due">Dagar till förfallodatum</string>
+  <string name="product_due_purchased">Köpt</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">dag</item>
+    <item quantity="other">dagar</item>
+  </plurals>
   <string name="product_due_days_hint">Vid inköp läggs så många dagar till dagens datum som förslag på förfallodatum (-1 = går aldrig ut)</string>
   <string name="product_due_days_pick">Räkna dagarna fram till ett datum</string>
   <string name="scanner_due_dates">Förfallodatum</string>
@@ -676,13 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Inget datum i framtiden</string>
   <string name="product_due_days_scan_invalid">Det skannade datumet %1$s ligger inte efter i dag, så inga dagar kan räknas fram till det.</string>
   <string name="product_due_days_after_open">Standarddagar till förfallodatum efter öppning</string>
-  <string name="product_days_after_open">Dagar efter öppning</string>
+  <string name="product_due_opened">Öppnad</string>
   <string name="product_due_days_after_open_hint">När produkten markeras som öppnad ersätts förfallodatumet med dagens datum + så många dagar, men bara om det inte blir senare än det ursprungliga (0 stänger av detta)</string>
   <string name="product_due_days_after_freezing">Standarddagar till förfallodatum efter infrysning</string>
-  <string name="product_days_after_freezing">Dagar efter infrysning</string>
+  <string name="product_due_frozen">Fryst</string>
   <string name="product_due_days_after_freezing_hint">När produkten flyttas till en frysplats ersätts förfallodatumet med dagens datum + så många dagar (-1 = går aldrig ut)</string>
   <string name="product_due_days_after_thawing">Standarddagar till förfallodatum efter upptining</string>
-  <string name="product_days_after_thawing">Dagar efter upptining</string>
+  <string name="product_due_thawed">Tinad</string>
   <string name="product_due_days_after_thawing_hint">När produkten flyttas från en frysplats ersätts förfallodatumet med dagens datum + så många dagar</string>
   <string name="product_should_not_be_frozen">Bör inte frysas</string>
   <string name="product_should_not_be_frozen_hint">När det är på visas en varning om produkten flyttas till en frysplats (det vill säga när den fryses in)</string>

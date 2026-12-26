@@ -63,9 +63,6 @@ import com.patrickzedler.grocy.core.design.component.rememberFormFocus
 import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
-import com.patrickzedler.grocy.core.forms.PurchasePriceTypeItem
-import com.patrickzedler.grocy.core.forms.StockLabelItem
-import com.patrickzedler.grocy.core.forms.dueTypeItems
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.DueDaysPickerButton
 import com.patrickzedler.grocy.core.forms.DueDaysScanButton
@@ -78,12 +75,15 @@ import com.patrickzedler.grocy.core.forms.ObjectActionsHost
 import com.patrickzedler.grocy.core.forms.ObjectActionsViewModel
 import com.patrickzedler.grocy.core.forms.PictureDialog
 import com.patrickzedler.grocy.core.forms.ProductThumbnail
+import com.patrickzedler.grocy.core.forms.PurchasePriceTypeItem
 import com.patrickzedler.grocy.core.forms.ScannerBackHandler
 import com.patrickzedler.grocy.core.forms.ScannerToggleButton
+import com.patrickzedler.grocy.core.forms.StockLabelItem
 import com.patrickzedler.grocy.core.forms.TextItem
 import com.patrickzedler.grocy.core.forms.UnsavedChangesDialog
 import com.patrickzedler.grocy.core.forms.UserfieldItems
 import com.patrickzedler.grocy.core.forms.connectedFields
+import com.patrickzedler.grocy.core.forms.dueTypeItems
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.objectActionItems
@@ -122,10 +122,6 @@ import com.patrickzedler.grocy.core.resources.product_consume_location_hint
 import com.patrickzedler.grocy.core.resources.product_consume_location_short
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock_hint
-import com.patrickzedler.grocy.core.resources.product_days_after_freezing
-import com.patrickzedler.grocy.core.resources.product_days_after_open
-import com.patrickzedler.grocy.core.resources.product_days_after_thawing
-import com.patrickzedler.grocy.core.resources.product_days_until_due
 import com.patrickzedler.grocy.core.resources.product_description
 import com.patrickzedler.grocy.core.resources.product_disable_open
 import com.patrickzedler.grocy.core.resources.product_due_days
@@ -136,6 +132,11 @@ import com.patrickzedler.grocy.core.resources.product_due_days_after_open_hint
 import com.patrickzedler.grocy.core.resources.product_due_days_after_thawing
 import com.patrickzedler.grocy.core.resources.product_due_days_after_thawing_hint
 import com.patrickzedler.grocy.core.resources.product_due_days_hint
+import com.patrickzedler.grocy.core.resources.product_due_days_suffix
+import com.patrickzedler.grocy.core.resources.product_due_frozen
+import com.patrickzedler.grocy.core.resources.product_due_opened
+import com.patrickzedler.grocy.core.resources.product_due_purchased
+import com.patrickzedler.grocy.core.resources.product_due_thawed
 import com.patrickzedler.grocy.core.resources.product_energy
 import com.patrickzedler.grocy.core.resources.product_energy_hint
 import com.patrickzedler.grocy.core.resources.product_facts_failed
@@ -227,6 +228,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -986,7 +988,7 @@ private fun DueDateItems(
             fieldItem {
                 DaysItem(
                     state = form.defaultDueDays,
-                    label = Res.string.product_days_until_due,
+                    label = Res.string.product_due_purchased,
                     fullLabel = Res.string.product_due_days,
                     help = Res.string.product_due_days_hint,
                     error = errors[ProductField.DUE_DAYS],
@@ -1004,7 +1006,7 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterOpen,
-                        label = Res.string.product_days_after_open,
+                        label = Res.string.product_due_opened,
                         fullLabel = Res.string.product_due_days_after_open,
                         help = Res.string.product_due_days_after_open_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
@@ -1018,7 +1020,7 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterFreezing,
-                        label = Res.string.product_days_after_freezing,
+                        label = Res.string.product_due_frozen,
                         fullLabel = Res.string.product_due_days_after_freezing,
                         help = Res.string.product_due_days_after_freezing_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
@@ -1032,7 +1034,7 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterThawing,
-                        label = Res.string.product_days_after_thawing,
+                        label = Res.string.product_due_thawed,
                         fullLabel = Res.string.product_due_days_after_thawing,
                         help = Res.string.product_due_days_after_thawing_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
@@ -1071,10 +1073,17 @@ private fun DaysItem(
     scannable: Boolean = false,
 ) {
     val scan = if (scannable) rememberDueDaysScan(state) else null
+    val days = state.text.toString().trim().toIntOrNull()
     TextItem(
         state = state,
         label = stringResource(label),
         fullLabel = stringResource(fullLabel),
+        // The label names the state, the suffix that its number counts days; -1 never expires
+        suffix = if (days == NEVER_OVERDUE_DAYS) {
+            null
+        } else {
+            pluralStringResource(Res.plurals.product_due_days_suffix, days ?: PLURAL_OTHER)
+        },
         required = true,
         help = stringResource(help),
         error = fieldErrorText(error),
@@ -1306,3 +1315,9 @@ private fun <T> List<T>.toOptions(
 }
 
 private const val PICTURE_WIDTH = 800
+
+/** Grocy's due days of a product that is never overdue. */
+private const val NEVER_OVERDUE_DAYS = -1
+
+/** A count that takes the plural's "other" form while the text is no whole number yet. */
+private const val PLURAL_OTHER = 2

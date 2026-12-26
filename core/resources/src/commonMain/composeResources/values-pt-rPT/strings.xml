@@ -668,6 +668,12 @@
   <string name="product_due_type_expiration_hint">O produto não deve ser consumido depois desta data</string>
   <string name="product_due_days">Dias de validade predefinidos</string>
   <string name="product_days_until_due">Dias de validade</string>
+  <string name="product_due_purchased">Comprado</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">dia</item>
+    <item quantity="many">dias</item>
+    <item quantity="other">dias</item>
+  </plurals>
   <string name="product_due_days_hint">Na compra, estes dias são somados a hoje para sugerir a validade (-1: nunca expira)</string>
   <string name="product_due_days_pick">Contar os dias até uma data</string>
   <string name="scanner_due_dates">Datas de validade</string>
@@ -696,13 +702,13 @@
   <string name="product_due_days_scan_invalid_title">Nenhuma data no futuro</string>
   <string name="product_due_days_scan_invalid">A data lida %1$s não é posterior a hoje, por isso não é possível contar dias até ela.</string>
   <string name="product_due_days_after_open">Dias de validade após abrir</string>
-  <string name="product_days_after_open">Dias após abrir</string>
+  <string name="product_due_opened">Aberto</string>
   <string name="product_due_days_after_open_hint">Ao abrir o produto, a validade passa a ser hoje + estes dias, se isso não for depois da validade original (0 desativa)</string>
   <string name="product_due_days_after_freezing">Dias de validade após congelar</string>
-  <string name="product_days_after_freezing">Dias após congelar</string>
+  <string name="product_due_frozen">Congelado</string>
   <string name="product_due_days_after_freezing_hint">Ao mover o produto para um congelador, a validade passa a ser hoje + estes dias (-1: nunca expira)</string>
   <string name="product_due_days_after_thawing">Dias de validade após descongelar</string>
-  <string name="product_days_after_thawing">Dias após descongelar</string>
+  <string name="product_due_thawed">Descongelado</string>
   <string name="product_due_days_after_thawing_hint">Ao retirar o produto de um congelador, a validade passa a ser hoje + estes dias</string>
   <string name="product_should_not_be_frozen">Não deve ser congelado</string>
   <string name="product_should_not_be_frozen_hint">Mostra um aviso ao mover este produto para um congelador</string>

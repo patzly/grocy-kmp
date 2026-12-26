@@ -668,6 +668,12 @@
   <string name="product_due_type_expiration_hint">Il prodotto non è più sicuro da consumare dopo questa data</string>
   <string name="product_due_days">Giorni alla scadenza predefiniti</string>
   <string name="product_days_until_due">Giorni alla scadenza</string>
+  <string name="product_due_purchased">Acquistato</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">giorno</item>
+    <item quantity="many">giorni</item>
+    <item quantity="other">giorni</item>
+  </plurals>
   <string name="product_due_days_hint">All’acquisto, la data di scadenza proposta è oggi più questo numero di giorni (-1: non scade mai)</string>
   <string name="product_due_days_pick">Conta i giorni fino a una data</string>
   <string name="scanner_due_dates">Date di scadenza</string>
@@ -696,13 +702,13 @@
   <string name="product_due_days_scan_invalid_title">Nessuna data nel futuro</string>
   <string name="product_due_days_scan_invalid">La data scansionata %1$s non è successiva a oggi, quindi non si possono contare giorni fino ad essa.</string>
   <string name="product_due_days_after_open">Giorni alla scadenza dopo l’apertura</string>
-  <string name="product_days_after_open">Giorni dopo l’apertura</string>
+  <string name="product_due_opened">Aperto</string>
   <string name="product_due_days_after_open_hint">Quando questo prodotto viene segnato come aperto, la scadenza diventa oggi più questo numero di giorni, ma solo se non supera quella originale (0 disattiva)</string>
   <string name="product_due_days_after_freezing">Giorni alla scadenza dopo il congelamento</string>
-  <string name="product_days_after_freezing">Giorni dopo il congelamento</string>
+  <string name="product_due_frozen">Congelato</string>
   <string name="product_due_days_after_freezing_hint">Quando questo prodotto viene spostato in un congelatore, la scadenza diventa oggi più questo numero di giorni (-1: non scade mai)</string>
   <string name="product_due_days_after_thawing">Giorni alla scadenza dopo lo scongelamento</string>
-  <string name="product_days_after_thawing">Giorni dopo lo scongelamento</string>
+  <string name="product_due_thawed">Scongelato</string>
   <string name="product_due_days_after_thawing_hint">Quando questo prodotto viene tolto da un congelatore, la scadenza diventa oggi più questo numero di giorni</string>
   <string name="product_should_not_be_frozen">Da non congelare</string>
   <string name="product_should_not_be_frozen_hint">Se attivo, viene mostrato un avviso quando questo prodotto viene spostato in un congelatore</string>

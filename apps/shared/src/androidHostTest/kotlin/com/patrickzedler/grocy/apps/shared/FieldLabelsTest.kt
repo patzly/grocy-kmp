@@ -73,6 +73,22 @@ class FieldLabelsTest {
         assertTrue(settings >= SETTINGS_FULL_LABELS, "$settings in the stock settings")
     }
 
+    @Test
+    fun dueDaysNameTheirStateAndCountDaysInTheirSuffix() {
+        val product = source("ProductScreen.kt")
+        val keys = DAYS_LABEL.findAll(product).map { it.groupValues[1] }.toList()
+        val long = keys.mapNotNull { key ->
+            english.getValue(key).takeIf { it.length > MAX_CROWDED_LABEL }?.let { "$key: $it" }
+        }
+
+        // Help, the date picker, minus and plus leave a label little room on phones
+        assertEquals(DUE_DAYS_FIELDS, keys.size)
+        assertEquals(emptyList(), long)
+        assertTrue("pluralStringResource(Res.plurals.product_due_days_suffix" in product)
+        // -1 is never overdue, no number of days
+        assertTrue("suffix = if (days == NEVER_OVERDUE_DAYS) {" in product)
+    }
+
     /** Whether the label at [index] is a chip's, whose text is no field's label. */
     private fun isChip(text: String, index: Int): Boolean =
         "Chip(" in text.substring(maxOf(0, index - CHIP_REACH), index)
@@ -120,6 +136,8 @@ class FieldLabelsTest {
         const val PRODUCT_FULL_LABELS = 11
         const val SETTINGS_FULL_LABELS = 7
         const val CHIP_REACH = 600
+        const val MAX_CROWDED_LABEL = 12
+        const val DUE_DAYS_FIELDS = 4
 
         val STRING = Regex("""<string name="(\w+)"[^>]*>(.*?)</string>""")
 
@@ -135,6 +153,10 @@ class FieldLabelsTest {
 
         val LABEL = Regex(
             """\blabel = (?:\{ FieldLabel\()?(?:stringResource\()?Res\.string\.(\w+)""",
+        )
+
+        val DAYS_LABEL = Regex(
+            """DaysItem\(\s*state = [\w.]+,\s*label = Res\.string\.(\w+)""",
         )
 
         val FIRST = Regex("""^\(\s*Res\.string\.(\w+)""")

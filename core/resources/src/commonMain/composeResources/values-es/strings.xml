@@ -669,6 +669,12 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_due_type_expiration_hint">El producto ya no es seguro de consumir tras esta fecha</string>
   <string name="product_due_days">Días hasta la fecha límite predeterminados</string>
   <string name="product_days_until_due">Días hasta la fecha límite</string>
+  <string name="product_due_purchased">Comprado</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">día</item>
+    <item quantity="many">días</item>
+    <item quantity="other">días</item>
+  </plurals>
   <string name="product_due_days_hint">Al comprar, la fecha límite propuesta es hoy más este número de días (-1: sin fecha límite)</string>
   <string name="product_due_days_pick">Contar los días hasta una fecha</string>
   <string name="scanner_due_dates">Fechas límite</string>
@@ -697,13 +703,13 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_due_days_scan_invalid_title">Ninguna fecha en el futuro</string>
   <string name="product_due_days_scan_invalid">La fecha escaneada %1$s no es posterior a hoy, así que no se pueden contar días hasta ella.</string>
   <string name="product_due_days_after_open">Días hasta la fecha límite tras abrir</string>
-  <string name="product_days_after_open">Días tras abrir</string>
+  <string name="product_due_opened">Abierto</string>
   <string name="product_due_days_after_open_hint">Al marcar este producto como abierto, la fecha límite pasa a ser hoy más este número de días, pero solo si no es posterior a la original (0 lo desactiva)</string>
   <string name="product_due_days_after_freezing">Días hasta la fecha límite tras congelar</string>
-  <string name="product_days_after_freezing">Días tras congelar</string>
+  <string name="product_due_frozen">Congelado</string>
   <string name="product_due_days_after_freezing_hint">Al mover este producto a un congelador, la fecha límite pasa a ser hoy más este número de días (-1: sin fecha límite)</string>
   <string name="product_due_days_after_thawing">Días hasta la fecha límite tras descongelar</string>
-  <string name="product_days_after_thawing">Días tras descongelar</string>
+  <string name="product_due_thawed">Descongelado</string>
   <string name="product_due_days_after_thawing_hint">Al sacar este producto de un congelador, la fecha límite pasa a ser hoy más este número de días</string>
   <string name="product_should_not_be_frozen">No debe congelarse</string>
   <string name="product_should_not_be_frozen_hint">Si está activado, se muestra un aviso al mover este producto a un congelador</string>
