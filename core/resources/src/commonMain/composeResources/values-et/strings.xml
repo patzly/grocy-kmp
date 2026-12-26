@@ -1141,6 +1141,7 @@
   <string name="booking_to_location">Asukohta</string>
   <string name="booking_no_stock_at_location">Selles asukohas pole ühikuid saadaval</string>
   <string name="booking_new_amount">Uus toote kogus</string>
+  <string name="booking_applies_to_added">Lisatav kogus</string>
   <string name="booking_inventory_adds">See tähendab, et %1$s lisatakse varudesse</string>
   <string name="booking_inventory_removes">See tähendab, et %1$s eemaldatakse varudest</string>
   <string name="booking_purchased">%1$s toodet %2$s lisatud varudesse</string>
