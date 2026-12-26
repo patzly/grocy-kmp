@@ -339,7 +339,6 @@
   <string name="settings_network">Síť</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Připojení</string>
-  <string name="settings_network_loading_timeout">Časový limit načítání v sekundách</string>
   <string name="settings_network_loading_timeout_hint">Jak dlouho aplikace čeká na server, než zobrazí chybu</string>
   <string name="settings_network_tor">Použít Tor</string>
   <string name="settings_network_tor_hint">Vyžaduje Orbot</string>
@@ -670,7 +669,6 @@
   <string name="product_location">Obvyklé umístění</string>
   <string name="product_location_required">Umístění je povinný údaj</string>
   <string name="product_consume_location">Spotřebovávat z umístění</string>
-  <string name="product_consume_location_short">Spotřebovávat z umístění</string>
   <string name="product_consume_location_hint">Zásoby z tohoto umístění se spotřebují jako první</string>
   <string name="product_move_on_open">Při otevření přesunout</string>
   <string name="product_move_on_open_hint">Je-li zapnuto, otevřené množství se přesune do výchozího umístění pro spotřebu</string>
@@ -687,7 +685,6 @@
   <string name="product_due_type_expiration">Datum použitelnosti</string>
   <string name="product_due_type_expiration_hint">Produkt není po tomto datu bezpečný</string>
   <string name="product_due_days">Výchozí počet dní min. trvanlivosti</string>
-  <string name="product_days_until_due">Dny trvanlivosti</string>
   <string name="product_due_days_hint">Při nákupu se tento počet dní přičte k dnešku jako návrh data (-1 = nikdy nepropadá)</string>
   <string name="product_due_days_pick">Spočítat dny do data</string>
   <string name="scanner_due_dates">Data min. trvanlivosti</string>
@@ -716,28 +713,21 @@
   <string name="product_due_days_scan_invalid_title">Žádné datum v budoucnosti</string>
   <string name="product_due_days_scan_invalid">Naskenované datum %1$s není po dnešku, proto nelze spočítat dny do něj.</string>
   <string name="product_due_days_after_open">Výchozí počet dní min. trvanlivosti po otevření</string>
-  <string name="product_days_after_open">Dny po otevření</string>
   <string name="product_due_days_after_open_hint">Při otevření se datum nastaví na dnes + tento počet dní, ale jen pokud nebude pozdější než původní (0 vypíná)</string>
   <string name="product_due_days_after_freezing">Výchozí počet dní min. trvanlivosti po zamražení</string>
-  <string name="product_days_after_freezing">Dny po zamražení</string>
   <string name="product_due_days_after_freezing_hint">Při přesunu do mrazáku se datum nastaví na dnes + tento počet dní (-1 = nikdy nepropadá)</string>
   <string name="product_due_days_after_thawing">Výchozí počet dní min. trvanlivosti po rozmrazení</string>
-  <string name="product_days_after_thawing">Dny po rozmrazení</string>
   <string name="product_due_days_after_thawing_hint">Při přesunu z mrazáku se datum nastaví na dnes + tento počet dní</string>
   <string name="product_should_not_be_frozen">Není určeno ke zmražení</string>
   <string name="product_should_not_be_frozen_hint">Je-li zapnuto, při přesunu produktu do mrazáku se zobrazí varování</string>
   <string name="product_product_group">Skupina produktů</string>
   <string name="product_qu_stock">Měrná jednotka zásoby</string>
-  <string name="product_qu_stock_short">Zásoby</string>
   <string name="product_qu_stock_hint">Pokud byl produkt už jednou na skladě a požadovanou jednotku tu nelze vybrat, vytvořte nejdřív odpovídající převod jednotek</string>
   <string name="product_qu_purchase">Výchozí měrná jednotka pro nákup</string>
-  <string name="product_qu_purchase_short">Nákup</string>
   <string name="product_qu_purchase_hint">Výchozí jednotka při nákupu a při přidání produktu na nákupní seznam</string>
   <string name="product_qu_consume">Výchozí měrná jednotka pro spotřebu</string>
-  <string name="product_qu_consume_short">Spotřeba</string>
   <string name="product_qu_consume_hint">Výchozí jednotka při spotřebě produktu</string>
   <string name="product_qu_price">Měrná jednotka pro ceny</string>
-  <string name="product_qu_price_short">Cena</string>
   <string name="product_qu_price_hint">Zobrazované ceny produktu budou odpovídat této měrné jednotce</string>
   <string name="product_qu_required">Měrná jednotka je povinný údaj</string>
   <string name="product_tare_weight_handling">Použít táru</string>
@@ -759,7 +749,6 @@
   <string name="product_auto_reprint_label">Automaticky znovu vytisknout štítek</string>
   <string name="product_auto_reprint_label_hint">Je-li zapnuto, štítek se znovu vytiskne, když se datum položky změní automaticky (otevřením, zmražením nebo rozmrazením s nastaveným výchozím počtem dní)</string>
   <string name="product_price_type">Výchozí druh ceny</string>
-  <string name="product_purchase_price_type">Druh nákupní ceny</string>
   <string name="product_price_type_hint">Toto bude použito jako výchozí druh ceny při nákupu</string>
   <string name="product_price_type_unspecified">Neurčené</string>
   <string name="product_price_type_unit">Cena za jednotku</string>
@@ -865,7 +854,6 @@
   <string name="battery_form_title">Baterie</string>
   <string name="battery_form_title_new">Nová baterie</string>
   <string name="battery_used_in">Použito v</string>
-  <string name="battery_charge_interval">Interval nabíjení (dny)</string>
   <string name="battery_charge_interval_hint">0 vypne návrh dalšího nabíjecího cyklu</string>
   <string name="task_category_form_title">Kategorie úkolu</string>
   <string name="task_category_form_title_new">Nová kategorie úkolu</string>
@@ -1139,7 +1127,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Přehled zásob ukazuje produkty na skladě nebo pod min. zásobou. Je-li zapnuto, zobrazí se vždy všechny aktivní produkty</string>
   <string name="stock_settings_purchase">Nakoupit</string>
   <string name="stock_settings_purchase_amount">Výchozí množství pro nákup</string>
-  <string name="stock_settings_default_amount">Výchozí množství</string>
   <string name="stock_settings_show_purchased_date">Zobrazit datum nákupu při nákupu a inventuře</string>
   <string name="stock_settings_show_purchased_date_hint">Jinak se jako datum nákupu použije dnešek</string>
   <string name="stock_settings_due_date_warning">Upozornit, když má nakoupený produkt dřívější datum spotřeby než nejbližší datum v zásobách</string>
@@ -1147,12 +1134,8 @@
   <string name="stock_settings_consume_amount">Výchozí množství ke spotřebě</string>
   <string name="stock_settings_use_quick_consume">Použít „Množství pro rychlou spotřebu“ produktu</string>
   <string name="stock_settings_decimals_amounts">Desetinná místa pro množství</string>
-  <string name="stock_settings_decimals">Desetinná místa</string>
-  <string name="stock_settings_decimals_amounts_short">Množství</string>
   <string name="stock_settings_decimals_prices_input">Desetinná místa pro ceny (zadávání)</string>
-  <string name="stock_settings_decimals_prices_input_short">Ceny (zadávání)</string>
   <string name="stock_settings_decimals_prices_display">Desetinná místa pro ceny (zobrazení)</string>
-  <string name="stock_settings_decimals_prices_display_short">Ceny (zobrazení)</string>
   <string name="stock_settings_auto_decimal_separator">Automaticky vkládat desetinnou čárku do cen</string>
   <string name="stock_settings_auto_decimal_separator_hint">Je-li zapnuto, zadáváte cenu vždy včetně desetinných míst a desetinná čárka se vloží automaticky podle povoleného počtu míst</string>
   <string name="data_number_range_invalid">Musí být číslo od %1$s do %2$s s max. %3$s desetinnými místy</string>
@@ -1523,7 +1506,6 @@
   <string name="recipe_produces_product_hint">Je-li vybrán produkt, přidá se při spotřebě receptu do zásob jedna jednotka na porci (v měrné jednotce zásoby)</string>
   <string name="recipe_save_hint">Uložte recept, abyste mohli přidat ingredience a zahrnuté recepty</string>
   <string name="recipe_import">Importovat recept</string>
-  <string name="recipe_import_url">Adresa stránky s receptem</string>
   <string name="recipe_import_url_hint">Fungují Chefkoch, Allrecipes, BBC Good Food a většina dalších receptových webů. Stránku s receptem můžete také sdílet z prohlížeče do Grocy.</string>
   <string name="recipe_import_action">Importovat</string>
   <string name="recipe_import_url_invalid">Zadejte adresu webové stránky začínající https://</string>
