@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.HelpButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
@@ -35,7 +36,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * A number of Grocy's settings pages as its number picker: the field with minus and plus as its
  * last actions, the [error] of the typed number below it; [help] is Grocy's help text of the
- * setting, the tooltip of a [HelpButton] in the field.
+ * setting, the tooltip of a [HelpButton] in the field. [fullLabel] is the full name where the
+ * group gives the short [label] its meaning, what screen readers say and the help's title.
  */
 @Composable
 internal fun SettingNumberItem(
@@ -45,6 +47,7 @@ internal fun SettingNumberItem(
     error: SettingError?,
     enabled: Boolean = true,
     help: String? = null,
+    fullLabel: String? = null,
 ) {
     val errorText = error?.let { settingErrorText(it) }
     FormTextField(
@@ -53,10 +56,10 @@ internal fun SettingNumberItem(
             .fillMaxWidth()
             .stepsWithArrowKeys(state, stepper, enabled),
         enabled = enabled,
-        label = { Text(label) },
+        label = { FieldLabel(label, accessibleText = fullLabel) },
         trailingIcon = {
             TextFieldActions {
-                if (help != null) HelpButton(title = label, text = help)
+                if (help != null) HelpButton(title = fullLabel ?: label, text = help)
                 NumberStepperActions(state = state, stepper = stepper, enabled = enabled)
             }
         },

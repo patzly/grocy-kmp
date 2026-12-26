@@ -22,22 +22,28 @@ import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.resources.Res
+import com.patrickzedler.grocy.core.resources.booking_label
 import com.patrickzedler.grocy.core.resources.data_location
 import com.patrickzedler.grocy.core.resources.data_none
 import com.patrickzedler.grocy.core.resources.data_product_group
 import com.patrickzedler.grocy.core.resources.data_quantity_unit
+import com.patrickzedler.grocy.core.resources.product_days_until_due
 import com.patrickzedler.grocy.core.resources.product_stock_label
 import com.patrickzedler.grocy.core.resources.product_treat_opened_as_out_of_stock
 import com.patrickzedler.grocy.core.resources.products_presets
 import com.patrickzedler.grocy.core.resources.settings_stock
 import com.patrickzedler.grocy.core.resources.stock_settings_auto_decimal_separator
 import com.patrickzedler.grocy.core.resources.stock_settings_auto_decimal_separator_hint
-import com.patrickzedler.grocy.core.resources.stock_settings_common
 import com.patrickzedler.grocy.core.resources.stock_settings_consume
 import com.patrickzedler.grocy.core.resources.stock_settings_consume_amount
+import com.patrickzedler.grocy.core.resources.stock_settings_decimals
 import com.patrickzedler.grocy.core.resources.stock_settings_decimals_amounts
+import com.patrickzedler.grocy.core.resources.stock_settings_decimals_amounts_short
 import com.patrickzedler.grocy.core.resources.stock_settings_decimals_prices_display
+import com.patrickzedler.grocy.core.resources.stock_settings_decimals_prices_display_short
 import com.patrickzedler.grocy.core.resources.stock_settings_decimals_prices_input
+import com.patrickzedler.grocy.core.resources.stock_settings_decimals_prices_input_short
+import com.patrickzedler.grocy.core.resources.stock_settings_default_amount
 import com.patrickzedler.grocy.core.resources.stock_settings_default_due_days
 import com.patrickzedler.grocy.core.resources.stock_settings_due_date_warning
 import com.patrickzedler.grocy.core.resources.stock_settings_due_soon_days
@@ -104,8 +110,12 @@ private fun LazyListScope.stockSettings(
     val config = options.config
     fun preset(label: StringResource, setting: StockPresetSetting, choices: List<DropdownOption>) =
         fieldItem { PresetItem(label, choices, setting, form, viewModel) }
-    fun number(label: StringResource, setting: StockNumberSetting, enabled: Boolean = true) =
-        fieldItem { NumberItem(label, setting, form, enabled) }
+    fun number(
+        label: StringResource,
+        setting: StockNumberSetting,
+        enabled: Boolean = true,
+        fullLabel: StringResource? = null,
+    ) = fieldItem { NumberItem(label, fullLabel, setting, form, enabled) }
     fun switch(label: StringResource, setting: StockSwitchSetting, help: StringResource? = null) =
         rowItem { index, count -> SwitchItem(label, setting, form, viewModel, index, count, help) }
 
@@ -133,7 +143,11 @@ private fun LazyListScope.stockSettings(
                     options.quantityUnits.map { DropdownOption(it.id, it.name) },
                 ),
             ),
-            number(Res.string.stock_settings_default_due_days, StockNumberSetting.PRESET_DUE_DAYS),
+            number(
+                Res.string.product_days_until_due,
+                StockNumberSetting.PRESET_DUE_DAYS,
+                fullLabel = Res.string.stock_settings_default_due_days,
+            ),
             if (config.stockProductOpenedTracking) {
                 switch(
                     Res.string.product_treat_opened_as_out_of_stock,
@@ -150,7 +164,8 @@ private fun LazyListScope.stockSettings(
             if (config.labelPrinter) {
                 fieldItem {
                     StockLabelItem(
-                        label = stringResource(Res.string.product_stock_label),
+                        label = stringResource(Res.string.booking_label),
+                        fullLabel = stringResource(Res.string.product_stock_label),
                         selected = StockLabelType.of(form.labelType),
                         onSelect = { viewModel.setLabelType(it.value) },
                     )
@@ -178,7 +193,11 @@ private fun LazyListScope.stockSettings(
 
     segmentedGroup(key = "purchase", title = Res.string.stock_settings_purchase) {
         GroupItems(
-            number(Res.string.stock_settings_purchase_amount, StockNumberSetting.PURCHASE_AMOUNT),
+            number(
+                Res.string.stock_settings_default_amount,
+                StockNumberSetting.PURCHASE_AMOUNT,
+                fullLabel = Res.string.stock_settings_purchase_amount,
+            ),
             switch(
                 Res.string.stock_settings_show_purchased_date,
                 StockSwitchSetting.SHOW_PURCHASED_DATE,
@@ -194,8 +213,9 @@ private fun LazyListScope.stockSettings(
     segmentedGroup(key = "consume", title = Res.string.stock_settings_consume) {
         GroupItems(
             number(
-                Res.string.stock_settings_consume_amount,
+                Res.string.stock_settings_default_amount,
                 StockNumberSetting.CONSUME_AMOUNT,
+                fullLabel = Res.string.stock_settings_consume_amount,
                 // The product's quick consume amount takes its place
                 enabled = form.switches[StockSwitchSetting.USE_QUICK_CONSUME_AMOUNT] != true,
             ),
@@ -206,27 +226,31 @@ private fun LazyListScope.stockSettings(
         )
     }
 
-    segmentedGroup(key = "common", title = Res.string.stock_settings_common) {
+    // Grocy's "Common": the decimal places and the decimal separator of prices
+    segmentedGroup(key = "decimals", title = Res.string.stock_settings_decimals) {
         val prices = config.stockPriceTracking
         GroupItems(
             // The decimal places belong together
             connectedFields(
                 number(
-                    Res.string.stock_settings_decimals_amounts,
+                    Res.string.stock_settings_decimals_amounts_short,
                     StockNumberSetting.DECIMALS_AMOUNTS,
+                    fullLabel = Res.string.stock_settings_decimals_amounts,
                 ),
                 if (prices) {
                     number(
-                        Res.string.stock_settings_decimals_prices_input,
+                        Res.string.stock_settings_decimals_prices_input_short,
                         StockNumberSetting.DECIMALS_PRICES_INPUT,
+                        fullLabel = Res.string.stock_settings_decimals_prices_input,
                     )
                 } else {
                     null
                 },
                 if (prices) {
                     number(
-                        Res.string.stock_settings_decimals_prices_display,
+                        Res.string.stock_settings_decimals_prices_display_short,
                         StockNumberSetting.DECIMALS_PRICES_DISPLAY,
+                        fullLabel = Res.string.stock_settings_decimals_prices_display,
                     )
                 } else {
                     null
@@ -266,12 +290,14 @@ private fun PresetItem(
 @Composable
 private fun NumberItem(
     label: StringResource,
+    fullLabel: StringResource?,
     setting: StockNumberSetting,
     form: StockSettingsForm,
     enabled: Boolean,
 ) {
     SettingNumberItem(
         label = stringResource(label),
+        fullLabel = fullLabel?.let { stringResource(it) },
         state = form.numbers.getValue(setting),
         stepper = NumberStepper(min = setting.min, max = setting.max),
         error = form.errors[setting],

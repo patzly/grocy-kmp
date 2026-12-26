@@ -406,7 +406,7 @@ private fun headerItem(
                 val nameText = nameError?.let { stringResource(it) }
                 FormTextField(
                     state = header.name,
-                    label = { Text(stringResource(Res.string.login_manual_header_name)) },
+                    label = { FieldLabel(stringResource(Res.string.login_manual_header_name)) },
                     trailingIcon = {
                         AppBarIconButton(
                             painter = painterResource(Res.drawable.ic_rounded_delete),

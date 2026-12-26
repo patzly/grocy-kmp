@@ -113,12 +113,15 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  * @param help explains the field like Grocy's question mark: the tooltip of a [HelpButton], the
  *   first of the field's actions. [hint] stays for what the user should see without asking, e.g.
  *   what an entered value means.
+ * @param fullLabel the field's full name, e.g. Grocy's, where the group around it gives the short
+ *   [label] its meaning: what screen readers say and the title of the [help].
  */
 @Composable
 fun TextItem(
     state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
+    fullLabel: String? = null,
     required: Boolean = false,
     hint: String? = null,
     help: String? = null,
@@ -188,7 +191,9 @@ fun TextItem(
     )
     val parts = end.parts.map<FieldEndPart, @Composable () -> Unit> { part ->
         val content: @Composable () -> Unit = when (part) {
-            FieldEndPart.HELP -> { { HelpButton(title = label, text = help.orEmpty()) } }
+            FieldEndPart.HELP -> {
+                { HelpButton(title = fullLabel ?: label, text = help.orEmpty()) }
+            }
             FieldEndPart.ACTION -> trailingAction ?: {}
             FieldEndPart.BUTTON -> trailingButton ?: {}
             FieldEndPart.STEPPER -> {
@@ -264,7 +269,7 @@ fun TextItem(
             readOnly = onFieldClick != null,
             inputTransformation = inputTransformation,
             outputTransformation = outputTransformation,
-            label = { FieldLabel(label, required) },
+            label = { FieldLabel(label, required, accessibleText = fullLabel) },
             trailingIcon = trailing,
             suffix = suffix?.let { { Text(it) } },
             supportingText = supporting?.let { text ->
@@ -433,7 +438,8 @@ private class TrailingButtonArea {
  * A choice of objects as a field on its own like [TextItem], Grocy's combobox picker: the text
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
  * option, so the form can refuse to save; [focusRequester] focuses the field for typing.
- * [required] and [help] are like [TextItem]'s. [keyboardPass] lets the keyboard's action of a
+ * [required], [help] and [fullLabel] are like [TextItem]'s. [keyboardPass] lets the keyboard's
+ * action of a
  * field before it go past it while a choice is made. The other focus parameters and
  * [searchable] are [SearchableDropdownField]'s.
  */
@@ -445,6 +451,7 @@ fun DropdownItem(
     onSelectedIdChange: (Int?) -> Unit,
     onUnmatchedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    fullLabel: String? = null,
     required: Boolean = false,
     hint: String? = null,
     help: String? = null,
@@ -469,6 +476,7 @@ fun DropdownItem(
     FieldWithBelow(below = below, modifier = modifier) {
         SearchableDropdownField(
             label = label,
+            fullLabel = fullLabel,
             required = required,
             options = options,
             selectedId = selectedId,

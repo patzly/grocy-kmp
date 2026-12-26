@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patrickzedler.grocy.core.data.log.LogSource
 import com.patrickzedler.grocy.core.design.GrocyTheme
 import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.LeadingTrailingContentWrapper
@@ -277,7 +278,7 @@ private fun TimeoutTextField(timeout: TimeoutField, error: String?) {
     FormTextField(
         state = timeout.state,
         modifier = Modifier.fillMaxWidth(),
-        label = { Text(stringResource(Res.string.settings_network_loading_timeout)) },
+        label = { FieldLabel(stringResource(Res.string.settings_network_loading_timeout)) },
         supportingText = {
             Text(error ?: stringResource(Res.string.settings_network_loading_timeout_hint))
         },
@@ -323,7 +324,7 @@ private fun ProxyHostField(fields: ProxyFields, storedHostMissing: Boolean, enab
         state = fields.host,
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,
-        label = { Text(stringResource(Res.string.settings_network_proxy_host)) },
+        label = { FieldLabel(stringResource(Res.string.settings_network_proxy_host)) },
         supportingText = supporting?.let { { Text(it) } },
         isError = fields.hostInvalid,
         errorMessage = supporting,
@@ -343,7 +344,7 @@ private fun ProxyPortField(fields: ProxyFields, enabled: Boolean) {
         state = fields.port,
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,
-        label = { Text(stringResource(Res.string.settings_network_proxy_port)) },
+        label = { FieldLabel(stringResource(Res.string.settings_network_proxy_port)) },
         supportingText = error?.let { { Text(it) } },
         isError = error != null,
         errorMessage = error,

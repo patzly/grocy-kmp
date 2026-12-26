@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
 import com.patrickzedler.grocy.core.design.component.ScrollableAlertDialog
@@ -302,7 +303,7 @@ private fun CalendarColorDialog(
                 FormTextField(
                     state = text,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(Res.string.calendar_color_code)) },
+                    label = { FieldLabel(stringResource(Res.string.calendar_color_code)) },
                     leadingIcon = { ColorMark(chosen.orEmpty()) },
                     isError = invalid != null,
                     errorMessage = invalid,

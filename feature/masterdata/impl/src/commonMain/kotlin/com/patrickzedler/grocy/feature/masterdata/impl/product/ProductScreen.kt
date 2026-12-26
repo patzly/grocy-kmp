@@ -101,6 +101,7 @@ import com.patrickzedler.grocy.core.productcard.LabelPrintViewModel
 import com.patrickzedler.grocy.core.productcard.rememberGrocycodeDownload
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_save
+import com.patrickzedler.grocy.core.resources.booking_label
 import com.patrickzedler.grocy.core.resources.data_save_failed
 import com.patrickzedler.grocy.core.resources.data_save_failed_details
 import com.patrickzedler.grocy.core.resources.data_save_offline
@@ -118,8 +119,13 @@ import com.patrickzedler.grocy.core.resources.product_auto_reprint_label
 import com.patrickzedler.grocy.core.resources.product_auto_reprint_label_hint
 import com.patrickzedler.grocy.core.resources.product_consume_location
 import com.patrickzedler.grocy.core.resources.product_consume_location_hint
+import com.patrickzedler.grocy.core.resources.product_consume_location_short
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock
 import com.patrickzedler.grocy.core.resources.product_cumulate_min_stock_hint
+import com.patrickzedler.grocy.core.resources.product_days_after_freezing
+import com.patrickzedler.grocy.core.resources.product_days_after_open
+import com.patrickzedler.grocy.core.resources.product_days_after_thawing
+import com.patrickzedler.grocy.core.resources.product_days_until_due
 import com.patrickzedler.grocy.core.resources.product_description
 import com.patrickzedler.grocy.core.resources.product_disable_open
 import com.patrickzedler.grocy.core.resources.product_due_days
@@ -170,16 +176,21 @@ import com.patrickzedler.grocy.core.resources.product_picture_will_upload
 import com.patrickzedler.grocy.core.resources.product_price_type
 import com.patrickzedler.grocy.core.resources.product_price_type_hint
 import com.patrickzedler.grocy.core.resources.product_product_group
+import com.patrickzedler.grocy.core.resources.product_purchase_price_type
 import com.patrickzedler.grocy.core.resources.product_qu_consume
 import com.patrickzedler.grocy.core.resources.product_qu_consume_hint
+import com.patrickzedler.grocy.core.resources.product_qu_consume_short
 import com.patrickzedler.grocy.core.resources.product_qu_conversions
 import com.patrickzedler.grocy.core.resources.product_qu_price
 import com.patrickzedler.grocy.core.resources.product_qu_price_hint
+import com.patrickzedler.grocy.core.resources.product_qu_price_short
 import com.patrickzedler.grocy.core.resources.product_qu_purchase
 import com.patrickzedler.grocy.core.resources.product_qu_purchase_hint
+import com.patrickzedler.grocy.core.resources.product_qu_purchase_short
 import com.patrickzedler.grocy.core.resources.product_qu_required
 import com.patrickzedler.grocy.core.resources.product_qu_stock
 import com.patrickzedler.grocy.core.resources.product_qu_stock_hint
+import com.patrickzedler.grocy.core.resources.product_qu_stock_short
 import com.patrickzedler.grocy.core.resources.product_quick_consume_amount
 import com.patrickzedler.grocy.core.resources.product_quick_consume_amount_hint
 import com.patrickzedler.grocy.core.resources.product_quick_open_amount
@@ -568,7 +579,8 @@ private fun LazyListScope.productForm(
                     if (features.locations) {
                         fieldItem {
                             DropdownItem(
-                                label = stringResource(Res.string.product_consume_location),
+                                label = stringResource(Res.string.product_consume_location_short),
+                                fullLabel = stringResource(Res.string.product_consume_location),
                                 options = locations,
                                 selectedId = form.defaultConsumeLocationId,
                                 onSelectedIdChange = { form.defaultConsumeLocationId = it },
@@ -672,7 +684,8 @@ private fun LazyListScope.productForm(
         GroupItems(
             fieldItem {
                 DropdownItem(
-                    label = stringResource(Res.string.product_qu_stock),
+                    label = stringResource(Res.string.product_qu_stock_short),
+                    fullLabel = stringResource(Res.string.product_qu_stock),
                     required = true,
                     options = unitOptions,
                     selectedId = form.quIdStock,
@@ -686,7 +699,8 @@ private fun LazyListScope.productForm(
             connectedFields(
                 fieldItem {
                     DropdownItem(
-                        label = stringResource(Res.string.product_qu_purchase),
+                        label = stringResource(Res.string.product_qu_purchase_short),
+                        fullLabel = stringResource(Res.string.product_qu_purchase),
                         required = true,
                         options = unitOptions,
                         selectedId = form.quIdPurchase,
@@ -698,7 +712,8 @@ private fun LazyListScope.productForm(
                 },
                 fieldItem {
                     DropdownItem(
-                        label = stringResource(Res.string.product_qu_consume),
+                        label = stringResource(Res.string.product_qu_consume_short),
+                        fullLabel = stringResource(Res.string.product_qu_consume),
                         required = true,
                         options = unitOptions,
                         selectedId = form.quIdConsume,
@@ -710,7 +725,8 @@ private fun LazyListScope.productForm(
                 },
                 fieldItem {
                     DropdownItem(
-                        label = stringResource(Res.string.product_qu_price),
+                        label = stringResource(Res.string.product_qu_price_short),
+                        fullLabel = stringResource(Res.string.product_qu_price),
                         required = true,
                         options = unitOptions,
                         selectedId = form.quIdPrice,
@@ -970,7 +986,8 @@ private fun DueDateItems(
             fieldItem {
                 DaysItem(
                     state = form.defaultDueDays,
-                    label = Res.string.product_due_days,
+                    label = Res.string.product_days_until_due,
+                    fullLabel = Res.string.product_due_days,
                     help = Res.string.product_due_days_hint,
                     error = errors[ProductField.DUE_DAYS],
                     min = -1.0,
@@ -987,7 +1004,8 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterOpen,
-                        label = Res.string.product_due_days_after_open,
+                        label = Res.string.product_days_after_open,
+                        fullLabel = Res.string.product_due_days_after_open,
                         help = Res.string.product_due_days_after_open_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_OPEN],
                         min = 0.0,
@@ -1000,7 +1018,8 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterFreezing,
-                        label = Res.string.product_due_days_after_freezing,
+                        label = Res.string.product_days_after_freezing,
+                        fullLabel = Res.string.product_due_days_after_freezing,
                         help = Res.string.product_due_days_after_freezing_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_FREEZING],
                         min = -1.0,
@@ -1013,7 +1032,8 @@ private fun DueDateItems(
                 fieldItem {
                     DaysItem(
                         state = form.defaultDueDaysAfterThawing,
-                        label = Res.string.product_due_days_after_thawing,
+                        label = Res.string.product_days_after_thawing,
+                        fullLabel = Res.string.product_due_days_after_thawing,
                         help = Res.string.product_due_days_after_thawing_hint,
                         error = errors[ProductField.DUE_DAYS_AFTER_THAWING],
                         min = 0.0,
@@ -1044,6 +1064,7 @@ private fun DueDateItems(
 private fun DaysItem(
     state: TextFieldState,
     label: StringResource,
+    fullLabel: StringResource,
     help: StringResource,
     error: FieldError?,
     min: Double,
@@ -1053,6 +1074,7 @@ private fun DaysItem(
     TextItem(
         state = state,
         label = stringResource(label),
+        fullLabel = stringResource(fullLabel),
         required = true,
         help = stringResource(help),
         error = fieldErrorText(error),
@@ -1139,7 +1161,8 @@ private fun MoreItems(
         if (features.labelPrinter) {
             fieldItem {
                 StockLabelItem(
-                    label = stringResource(Res.string.product_stock_label),
+                    label = stringResource(Res.string.booking_label),
+                    fullLabel = stringResource(Res.string.product_stock_label),
                     help = stringResource(Res.string.product_stock_label_hint),
                     selected = form.defaultStockLabelType,
                     onSelect = { form.defaultStockLabelType = it },
@@ -1165,7 +1188,8 @@ private fun MoreItems(
         if (features.stores) {
             fieldItem {
                 PurchasePriceTypeItem(
-                    label = stringResource(Res.string.product_price_type),
+                    label = stringResource(Res.string.product_purchase_price_type),
+                    fullLabel = stringResource(Res.string.product_price_type),
                     help = stringResource(Res.string.product_price_type_hint),
                     selected = form.defaultPurchasePriceType,
                     onSelect = { form.defaultPurchasePriceType = it },

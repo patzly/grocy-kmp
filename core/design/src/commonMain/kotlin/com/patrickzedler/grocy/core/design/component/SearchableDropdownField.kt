@@ -102,6 +102,8 @@ data class DropdownOption(
  * @param required marks a choice the form needs with an asterisk ([FieldLabel]).
  * @param noneLabel makes the choice optional: offered as first suggestion, it clears the field.
  * @param help explains the field in the tooltip of a [HelpButton], the first of its actions.
+ * @param fullLabel the full name where the group around the field gives the short [label] its
+ *   meaning: what screen readers say and the title of the [help].
  * @param trailingAction e.g. a scan button, placed before the dropdown arrow.
  * @param focusRequester focuses the field for typing, e.g. the first field of a new object.
  * @param autoFocus takes the focus once when the form opens.
@@ -125,6 +127,7 @@ fun SearchableDropdownField(
     selectedId: Int?,
     onSelectedIdChange: (Int?) -> Unit,
     modifier: Modifier = Modifier,
+    fullLabel: String? = null,
     required: Boolean = false,
     onUnmatchedChange: (Boolean) -> Unit = {},
     enabled: Boolean = true,
@@ -468,7 +471,7 @@ fun SearchableDropdownField(
                 },
             enabled = enabled,
             readOnly = !searchable,
-            label = { FieldLabel(label, required) },
+            label = { FieldLabel(label, required, accessibleText = fullLabel) },
             trailingIcon = {
                 val arrow = @Composable {
                     DropdownArrow(
@@ -481,7 +484,7 @@ fun SearchableDropdownField(
                 Box(Modifier.onSizeChanged { trailingWidth = it.width }) {
                     if (help != null || trailingAction != null) {
                         TextFieldActions {
-                            if (help != null) HelpButton(title = label, text = help)
+                            if (help != null) HelpButton(title = fullLabel ?: label, text = help)
                             trailingAction?.invoke()
                             arrow()
                         }

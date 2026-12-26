@@ -149,7 +149,7 @@ private fun userfieldItem(
                 FormTextField(
                     state = input.link,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(Res.string.product_userfield_link)) },
+                    label = { FieldLabel(stringResource(Res.string.product_userfield_link)) },
                     supportingText = errorText?.let { { Text(it) } },
                     isError = errorText != null,
                     errorMessage = errorText,

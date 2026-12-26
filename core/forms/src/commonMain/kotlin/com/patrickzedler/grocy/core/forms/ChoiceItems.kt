@@ -139,9 +139,11 @@ fun StockLabelItem(
     selected: StockLabelType,
     onSelect: (StockLabelType) -> Unit,
     help: String? = null,
+    fullLabel: String? = null,
 ) {
     EnumDropdownItem(
         label = label,
+        fullLabel = fullLabel,
         entries = StockLabelType.entries,
         value = StockLabelType::value,
         selected = selected,
@@ -166,9 +168,11 @@ fun PurchasePriceTypeItem(
     selected: PurchasePriceType,
     onSelect: (PurchasePriceType) -> Unit,
     help: String? = null,
+    fullLabel: String? = null,
 ) {
     EnumDropdownItem(
         label = label,
+        fullLabel = fullLabel,
         entries = PurchasePriceType.entries,
         value = PurchasePriceType::value,
         selected = selected,
@@ -196,9 +200,11 @@ private fun <T> EnumDropdownItem(
     onSelect: (T) -> Unit,
     optionLabel: @Composable (T) -> String,
     help: String?,
+    fullLabel: String?,
 ) {
     DropdownItem(
         label = label,
+        fullLabel = fullLabel,
         options = entries.map { DropdownOption(value(it), optionLabel(it)) },
         selectedId = value(selected),
         onSelectedIdChange = { id -> entries.firstOrNull { value(it) == id }?.let(onSelect) },

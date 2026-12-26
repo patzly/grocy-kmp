@@ -71,7 +71,8 @@ fun SegmentedSwitchItem(
             }
         },
     ) {
-        FieldLabel(text = headline, required = required)
+        // A headline wraps, unlike a field's label
+        FieldLabel(text = headline, required = required, maxLines = Int.MAX_VALUE)
     }
 }
 

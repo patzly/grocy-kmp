@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.data.util.RefreshError
 import com.patrickzedler.grocy.core.data.util.RefreshState
+import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
 import com.patrickzedler.grocy.core.design.component.SegmentedListDefaults
@@ -252,7 +253,7 @@ private fun SearchField(
                     if (isEscape && event.type == KeyEventType.KeyDown) onCloseClick()
                     isEscape
                 },
-            label = { Text(stringResource(Res.string.action_search)) },
+            label = { FieldLabel(stringResource(Res.string.action_search)) },
             trailingIcon = {
                 Row {
                     if (scannable) {

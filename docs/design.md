@@ -90,6 +90,12 @@ variant for every form. `TextFieldsTest` checks the rules that the sources show.
   its title and a radio button item per option (`radioChoiceItems`), so its options line up
   with the items around it. Grocy's selects, e.g. the stock entry label or the default price
   type, are choice fields (`StockLabelItem`, `PurchasePriceTypeItem`).
+- A field's label keeps one line, as Material asks: a tall field with a wrapped label breaks the
+  rows on phones. English labels have at most 24 characters (`FieldLabelsTest`), so they fit a
+  phone's field in full; a label that needs more context there, e.g. "Days after opening" for
+  Grocy's "Default due days after opened", says its full name to screen readers and in its help
+  (`fullLabel`). Translations may be longer; what doesn't fit ends with an ellipsis
+  (`FieldLabel`) instead of blocking a translator. Headlines of items wrap.
 - Number fields of Grocy's number pickers have minus and plus as their last actions, narrow icon
   buttons without a container, and step with the arrow keys (`NumberStepperActions`).
 - Required fields, those Grocy's validation needs while they are shown, carry Material's asterisk

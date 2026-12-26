@@ -8,6 +8,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.form_field_required
 import com.patrickzedler.grocy.core.resources.form_required_note
@@ -16,19 +17,40 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The label of a field, with Material's asterisk when the form needs it ([required]); screen
  * readers say "required" instead of the asterisk, and the form explains it
- * ([RequiredFieldsNote]).
+ * ([RequiredFieldsNote]). A field's label is short and keeps one line ([maxLines]), a longer
+ * translation ends in an ellipsis; [accessibleText] is the full name screen readers say where the
+ * group around the field gives the short one its meaning, e.g. "Default quantity unit purchase"
+ * for "Purchase" in the quantity units.
  */
 @Composable
-fun FieldLabel(text: String, required: Boolean = false, modifier: Modifier = Modifier) {
+fun FieldLabel(
+    text: String,
+    required: Boolean = false,
+    modifier: Modifier = Modifier,
+    accessibleText: String? = null,
+    maxLines: Int = 1,
+) {
+    val spoken = accessibleText ?: text
     if (!required) {
-        Text(text = text, modifier = modifier)
+        Text(
+            text = text,
+            modifier = if (accessibleText != null) {
+                modifier.semantics { contentDescription = spoken }
+            } else {
+                modifier
+            },
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+        )
         return
     }
     RequiredFieldEffect()
-    val description = requiredDescription(text)
+    val description = requiredDescription(spoken)
     Text(
         text = requiredLabel(text),
         modifier = modifier.semantics { contentDescription = description },
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
