@@ -312,6 +312,7 @@
   <string name="settings_network">ネットワーク</string>
   <string name="settings_network_proxy">プロキシ</string>
   <string name="settings_network_connection">接続</string>
+  <string name="settings_network_loading_timeout">読み込みのタイムアウト(秒)</string>
   <string name="settings_network_loading_timeout_hint">エラーを表示するまでアプリがサーバーを待つ時間</string>
   <string name="settings_network_tor">Tor を使用</string>
   <string name="settings_network_tor_hint">Orbot が必要です</string>
@@ -609,6 +610,7 @@
   <string name="product_location">既定の保管場所</string>
   <string name="product_location_required">保管場所は必須項目です</string>
   <string name="product_consume_location">既定の優先消費保管場所</string>
+  <string name="product_consume_location_short">優先消費保管場所</string>
   <string name="product_consume_location_hint">設定した保管場所のストックを優先的に消費します</string>
   <string name="product_move_on_open">開封時に移動</string>
   <string name="product_move_on_open_hint">チェックを入れると、この物品を開封済みとしてマークしたとき既定の数量を既定の保管場所に移動します</string>
@@ -625,6 +627,7 @@
   <string name="product_due_type_expiration">消費期限</string>
   <string name="product_due_type_expiration_hint">期限を過ぎると安全に摂取できない物品です</string>
   <string name="product_due_days">既定の期限日数</string>
+  <string name="product_days_until_due">期限日数</string>
   <string name="product_due_days_hint">購入日にこの日数を足した日が期限として提案されます (-1を入力すると、期限がない物品として登録されます)</string>
   <string name="product_due_days_pick">日付までの日数を数える</string>
   <string name="scanner_due_dates">期限</string>
@@ -653,21 +656,28 @@
   <string name="product_due_days_scan_invalid_title">未来の日付ではありません</string>
   <string name="product_due_days_scan_invalid">スキャンした日付 %1$s は今日より後ではないため、日数を数えられません。</string>
   <string name="product_due_days_after_open">既定の開封後期限日数</string>
+  <string name="product_days_after_open">開封後期限日数</string>
   <string name="product_due_days_after_open_hint">この物品が開封済みになると、開封日にこの日数を足した日が期限になります。元の期限より長くなる場合は期限は変更されません(値が0の場合は無効化されます)</string>
   <string name="product_due_days_after_freezing">既定の冷凍後期限日数</string>
+  <string name="product_days_after_freezing">冷凍後期限日数</string>
   <string name="product_due_days_after_freezing_hint">この物品の保管場所を冷凍庫に移動する(冷凍する)と、冷凍日にこの日数を足した日が期限になります (-1を入力すると、期限がない物品として登録されます)</string>
   <string name="product_due_days_after_thawing">既定の解凍後期限日数</string>
+  <string name="product_days_after_thawing">解凍後期限日数</string>
   <string name="product_due_days_after_thawing_hint">この物品の保管場所を冷凍庫から移動する(解凍する)と、解凍日にこの日数を足した日が期限になります</string>
   <string name="product_should_not_be_frozen">冷凍禁止</string>
   <string name="product_should_not_be_frozen_hint">チェックを入れると、この物品を冷凍庫に移動(冷凍)する前に警告が表示されます</string>
   <string name="product_product_group">物品グループ</string>
   <string name="product_qu_stock">ストック単位</string>
+  <string name="product_qu_stock_short">ストック</string>
   <string name="product_qu_stock_hint">この物品がストックありとなった後、ここで希望の数量単位を選択できない場合、まず対応する単位変換を作成してください</string>
   <string name="product_qu_purchase">既定の購入単位</string>
+  <string name="product_qu_purchase_short">購入</string>
   <string name="product_qu_purchase_hint">この物品の購入時および買い物リスト追加時に使用する既定の単位です</string>
   <string name="product_qu_consume">既定の消費単位</string>
+  <string name="product_qu_consume_short">消費</string>
   <string name="product_qu_consume_hint">この物品の消費時に使用する既定の単位です</string>
   <string name="product_qu_price">既定の価格単位</string>
+  <string name="product_qu_price_short">価格</string>
   <string name="product_qu_price_hint">この物品の価格表示に使用する単位です</string>
   <string name="product_qu_required">単位は必須項目です</string>
   <string name="product_tare_weight_handling">容器重量処理を有効化</string>
@@ -689,6 +699,7 @@
   <string name="product_auto_reprint_label">ストックラベルを自動再印刷</string>
   <string name="product_auto_reprint_label_hint">チェックを入れると、(開封/冷凍/解凍などの処理によって)ストックの期限日数が自動変更された際にラベルを再印刷します</string>
   <string name="product_price_type">既定の購入価格タイプ</string>
+  <string name="product_purchase_price_type">購入価格タイプ</string>
   <string name="product_price_type_hint">購入時の既定の価格タイプです</string>
   <string name="product_price_type_unspecified">未指定</string>
   <string name="product_price_type_unit">単価</string>
@@ -791,6 +802,7 @@
   <string name="battery_form_title">電池</string>
   <string name="battery_form_title_new">新規電池</string>
   <string name="battery_used_in">使用保管場所</string>
+  <string name="battery_charge_interval">充電サイクル間隔(日)</string>
   <string name="battery_charge_interval_hint">0にすると次回の充電の提案を無効にします</string>
   <string name="task_category_form_title">タスク分類</string>
   <string name="task_category_form_title_new">新規タスク分類</string>
@@ -1028,6 +1040,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">既定ではストック一覧ページには現在ストックがある物品と最低数量未満の物品が表示されますが、この項目にチェックを入れると、すべての(「表示」している)物品が常に表示されます</string>
   <string name="stock_settings_purchase">購入</string>
   <string name="stock_settings_purchase_amount">既定の購入数量</string>
+  <string name="stock_settings_default_amount">既定の数量</string>
   <string name="stock_settings_show_purchased_date">購入、ストック編集ページに購入日を表示</string>
   <string name="stock_settings_show_purchased_date_hint">表示しない場合は当日が既定の購入日になります</string>
   <string name="stock_settings_due_date_warning">購入した物品の期限が既にストックにある同じ物品より早い場合に警告を表示</string>
@@ -1035,8 +1048,12 @@
   <string name="stock_settings_consume_amount">既定の消費数量</string>
   <string name="stock_settings_use_quick_consume">「クイック消費数量」で指定した数量の物品を消費</string>
   <string name="stock_settings_decimals_amounts">数量に使用できる小数点以下の桁数</string>
+  <string name="stock_settings_decimals">小数点以下の桁数</string>
+  <string name="stock_settings_decimals_amounts_short">数量</string>
   <string name="stock_settings_decimals_prices_input">価格に使用できる小数点以下の桁数(入力)</string>
+  <string name="stock_settings_decimals_prices_input_short">価格(入力)</string>
   <string name="stock_settings_decimals_prices_display">価格に使用できる小数点以下の桁数(表示)</string>
+  <string name="stock_settings_decimals_prices_display_short">価格(表示)</string>
   <string name="stock_settings_auto_decimal_separator">価格入力時に小数点記号を自動的に追加</string>
   <string name="stock_settings_auto_decimal_separator_hint">チェックを入れると、小数点を含む値の入力が必須になり小数点の許容桁数に基づいて小数点記号が自動的に追加されます</string>
   <string name="data_number_range_invalid">%1$s未満または%2$sを超える値は入力できません。小数点以下%3$s桁までの値が有効です</string>
@@ -1368,6 +1385,7 @@
   <string name="recipe_produces_product_hint">指定した物品がこのレシピによって完成し、ストックに(分量1に対応する数量が)追加されます</string>
   <string name="recipe_save_hint">材料と含まれるレシピを追加するには、レシピを保存してください</string>
   <string name="recipe_import">レシピをインポート</string>
+  <string name="recipe_import_url">レシピページのアドレス</string>
   <string name="recipe_import_url_hint">Chefkoch、Allrecipes、BBC Good Food など、ほとんどのレシピサイトに対応しています。ブラウザからレシピページを Grocy に共有することもできます。</string>
   <string name="recipe_import_action">インポート</string>
   <string name="recipe_import_url_invalid">https:// で始まるウェブページのアドレスを入力してください</string>
