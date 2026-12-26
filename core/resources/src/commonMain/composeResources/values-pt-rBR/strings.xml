@@ -330,6 +330,7 @@
   <string name="settings_network">Rede</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Conexão</string>
+  <string name="settings_network_loading_timeout">Tempo limite de carregamento em segundos</string>
   <string name="settings_network_loading_timeout_hint">Quanto tempo o app espera pelo servidor antes de mostrar um erro</string>
   <string name="settings_network_tor">Usar Tor</string>
   <string name="settings_network_tor_hint">Requer o Orbot</string>
@@ -649,6 +650,7 @@
   <string name="product_location">Local padrão</string>
   <string name="product_location_required">O local é obrigatório</string>
   <string name="product_consume_location">Local padrão de consumo</string>
+  <string name="product_consume_location_short">Local de consumo</string>
   <string name="product_consume_location_hint">Os itens do estoque neste local são consumidos primeiro</string>
   <string name="product_move_on_open">Mover quando aberto</string>
   <string name="product_move_on_open_hint">Ao marcar este produto como aberto, a quantidade aberta é movida para o local padrão de consumo</string>
@@ -665,6 +667,7 @@
   <string name="product_due_type_expiration">Data de validade</string>
   <string name="product_due_type_expiration_hint">O produto não deve ser consumido depois dessa data</string>
   <string name="product_due_days">Dias de validade (padrão)</string>
+  <string name="product_days_until_due">Dias de validade</string>
   <string name="product_due_days_hint">Na compra, esses dias são somados à data de hoje para sugerir a validade (-1: nunca vence)</string>
   <string name="product_due_days_pick">Contar os dias até uma data</string>
   <string name="scanner_due_dates">Validades</string>
@@ -693,21 +696,28 @@
   <string name="product_due_days_scan_invalid_title">Nenhuma data no futuro</string>
   <string name="product_due_days_scan_invalid">A data escaneada %1$s não é depois de hoje, então não dá para contar dias até ela.</string>
   <string name="product_due_days_after_open">Dias de validade depois de aberto (padrão)</string>
+  <string name="product_days_after_open">Dias depois de aberto</string>
   <string name="product_due_days_after_open_hint">Ao abrir o produto, a validade passa a ser hoje + estes dias, se isso não for depois da validade original (0 desativa)</string>
   <string name="product_due_days_after_freezing">Dias de validade após colocar no congelador (padrão)</string>
+  <string name="product_days_after_freezing">Dias após congelar</string>
   <string name="product_due_days_after_freezing_hint">Ao mover o produto para um congelador, a validade passa a ser hoje + estes dias (-1: nunca vence)</string>
   <string name="product_due_days_after_thawing">Dias de validade após descongelar (padrão)</string>
+  <string name="product_days_after_thawing">Dias após descongelar</string>
   <string name="product_due_days_after_thawing_hint">Ao retirar o produto de um congelador, a validade passa a ser hoje + estes dias</string>
   <string name="product_should_not_be_frozen">Não deve ser congelado</string>
   <string name="product_should_not_be_frozen_hint">Mostra um aviso ao mover este produto para um congelador</string>
   <string name="product_product_group">Grupo de produtos</string>
   <string name="product_qu_stock">Unidade de estoque</string>
+  <string name="product_qu_stock_short">Estoque</string>
   <string name="product_qu_stock_hint">Depois que o produto tiver estoque, só é possível escolher outra unidade aqui se houver uma conversão para ela</string>
   <string name="product_qu_purchase">Unidade de compra padrão</string>
+  <string name="product_qu_purchase_short">Compra</string>
   <string name="product_qu_purchase_hint">Usada por padrão na compra e na lista de compras</string>
   <string name="product_qu_consume">Unidade padrão de consumo</string>
+  <string name="product_qu_consume_short">Consumo</string>
   <string name="product_qu_consume_hint">Usada por padrão ao consumir este produto</string>
   <string name="product_qu_price">Unidade de preço</string>
+  <string name="product_qu_price_short">Preço</string>
   <string name="product_qu_price_hint">Os preços deste produto são mostrados por esta unidade</string>
   <string name="product_qu_required">A unidade é obrigatória</string>
   <string name="product_tare_weight_handling">Usar peso da tara</string>
@@ -729,6 +739,7 @@
   <string name="product_auto_reprint_label">Reimprimir etiqueta automaticamente</string>
   <string name="product_auto_reprint_label_hint">Reimprime a etiqueta quando a validade de um item muda sozinha (ao abrir, congelar ou descongelar, com os dias padrão definidos)</string>
   <string name="product_price_type">Tipo de preço padrão</string>
+  <string name="product_purchase_price_type">Tipo de preço de compra</string>
   <string name="product_price_type_hint">Pré-selecionado na compra</string>
   <string name="product_price_type_unspecified">Não especificado</string>
   <string name="product_price_type_unit">Valor unitário</string>
@@ -833,6 +844,7 @@
   <string name="battery_form_title">Bateria</string>
   <string name="battery_form_title_new">Nova bateria</string>
   <string name="battery_used_in">Usada em</string>
+  <string name="battery_charge_interval">Intervalo de ciclo de carga (dias)</string>
   <string name="battery_charge_interval_hint">0 desativa a previsão do próximo ciclo de carga</string>
   <string name="task_category_form_title">Categoria de atividade</string>
   <string name="task_category_form_title_new">Nova categoria de atividade</string>
@@ -1094,6 +1106,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Por padrão, a visão geral do estoque lista os produtos em estoque ou abaixo do estoque mínimo. Ativado, mostra sempre todos os produtos ativos.</string>
   <string name="stock_settings_purchase">Compra</string>
   <string name="stock_settings_purchase_amount">Quantidade padrão na compra</string>
+  <string name="stock_settings_default_amount">Quantidade padrão</string>
   <string name="stock_settings_show_purchased_date">Mostrar data de compra na página de compra/inventário</string>
   <string name="stock_settings_show_purchased_date_hint">Se não, a data de compra é hoje</string>
   <string name="stock_settings_due_date_warning">Avisar se a validade do produto comprado for anterior à do estoque</string>
@@ -1101,8 +1114,12 @@
   <string name="stock_settings_consume_amount">Quantidade padrão ao consumir</string>
   <string name="stock_settings_use_quick_consume">Usar a quantidade de consumo rápido do produto</string>
   <string name="stock_settings_decimals_amounts">Casas decimais permitidas para quantidades</string>
+  <string name="stock_settings_decimals">Casas decimais</string>
+  <string name="stock_settings_decimals_amounts_short">Quantidades</string>
   <string name="stock_settings_decimals_prices_input">Casas decimais permitidas para preços (entrada)</string>
+  <string name="stock_settings_decimals_prices_input_short">Preços (entrada)</string>
   <string name="stock_settings_decimals_prices_display">Casas decimais permitidas para preços (visualização)</string>
+  <string name="stock_settings_decimals_prices_display_short">Preços (visualização)</string>
   <string name="stock_settings_auto_decimal_separator">Inserir separador decimal automaticamente em preços</string>
   <string name="stock_settings_auto_decimal_separator_hint">Digite o valor sempre com as casas decimais; o separador é inserido conforme as casas decimais permitidas</string>
   <string name="data_number_range_invalid">Deve ser um número entre %1$s e %2$s com no máx. %3$s casas decimais</string>
@@ -1460,6 +1477,7 @@
   <string name="recipe_produces_product_hint">Ao consumir a receita, uma unidade de estoque deste produto por porção é adicionada ao estoque</string>
   <string name="recipe_save_hint">Salve a receita para adicionar ingredientes e receitas incluídas</string>
   <string name="recipe_import">Importar receita</string>
+  <string name="recipe_import_url">Endereço da página da receita</string>
   <string name="recipe_import_url_hint">Funcionam Chefkoch, Allrecipes, BBC Good Food e a maioria dos outros sites de receitas. Você também pode compartilhar uma página de receita do navegador com o Grocy.</string>
   <string name="recipe_import_action">Importar</string>
   <string name="recipe_import_url_invalid">Digite o endereço de uma página da web começando com https://</string>
