@@ -374,6 +374,8 @@
   <string name="settings_reset_done">Configurações redefinidas</string>
   <string name="settings_server_demo">Servidor de demonstração público</string>
   <string name="settings_server_demo_warning">Tudo o que você inserir aqui fica visível para todos e continua assim até a demonstração redefinir suas alterações uma vez por dia.</string>
+  <string name="settings_server_demo_dialog">Você está conectado à demonstração pública do Grocy com dados de exemplo. Qualquer pessoa pode ver e alterar o que você inserir aqui até que a demonstração seja redefinida uma vez por dia, então não insira nada pessoal, como nomes ou endereços. Para seus próprios dados, saia nas configurações do servidor e entre no seu próprio servidor Grocy. Lá você também pode escolher uma demonstração em outro idioma.</string>
+  <string name="settings_server_demo_open_settings">Abrir configurações do servidor</string>
   <string name="settings_server_demo_choose">Escolher outro servidor de demonstração</string>
   <string name="settings_server_demo_servers">Servidores de demonstração</string>
   <string name="settings_server_demo_servers_info">Cada demonstração pública do Grocy é configurada em um idioma e tem seus próprios dados.</string>
