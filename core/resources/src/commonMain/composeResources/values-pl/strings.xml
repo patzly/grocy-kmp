@@ -383,8 +383,6 @@
   <string name="settings_reset_done">Zresetowano ustawienia</string>
   <string name="settings_server_demo">Publiczny serwer demonstracyjny</string>
   <string name="settings_server_demo_warning">Wszystko, co tu wprowadzisz, jest widoczne dla wszystkich i pozostanie takie, dopóki demo raz dziennie nie zresetuje swoich zmian.</string>
-  <string name="settings_server_demo_dialog">Jesteś zalogowany do publicznej wersji demonstracyjnej Grocy z przykładowymi danymi. Każdy może zobaczyć i zmienić to, co tu wprowadzisz, dopóki demo nie zresetuje się raz dziennie, więc nie wprowadzaj niczego osobistego, np. imion ani adresów. Aby korzystać z własnych danych, wyloguj się w ustawieniach serwera i zaloguj do własnego serwera Grocy. Tam możesz też wybrać demo w innym języku.</string>
-  <string name="settings_server_demo_open_settings">Otwórz ustawienia serwera</string>
   <string name="settings_server_demo_choose">Wybierz inny serwer demo</string>
   <string name="settings_server_demo_servers">Serwery demo</string>
   <string name="settings_server_demo_servers_info">Każde publiczne demo Grocy jest skonfigurowane w jednym języku i ma własne dane.</string>
