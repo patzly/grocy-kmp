@@ -669,6 +669,12 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="product_due_type_expiration_hint">Le produit ne doit plus être consommé après cette date</string>
   <string name="product_due_days">Jours avant péremption par défaut</string>
   <string name="product_days_until_due">Jours avant péremption</string>
+  <string name="product_due_purchased">Acheté</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">jour</item>
+    <item quantity="many">jours</item>
+    <item quantity="other">jours</item>
+  </plurals>
   <string name="product_due_days_hint">À l’achat, la date de péremption proposée est aujourd’hui plus ce nombre de jours (-1 : jamais périmé)</string>
   <string name="product_due_days_pick">Compter les jours jusqu’à une date</string>
   <string name="scanner_due_dates">Dates de péremption</string>
@@ -697,10 +703,13 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="product_due_days_scan_invalid_title">Aucune date dans le futur</string>
   <string name="product_due_days_scan_invalid">La date scannée %1$s n’est pas dans le futur, impossible de compter les jours jusqu’à elle.</string>
   <string name="product_due_days_after_open">Jours avant péremption après ouverture</string>
+  <string name="product_due_opened">Ouvert</string>
   <string name="product_due_days_after_open_hint">À l’ouverture, la date de péremption devient aujourd’hui plus ce nombre de jours, sauf si elle dépasserait la date d’origine (0 désactive ce comportement)</string>
   <string name="product_due_days_after_freezing">Jours avant péremption après congélation</string>
+  <string name="product_due_frozen">Congelé</string>
   <string name="product_due_days_after_freezing_hint">Quand ce produit est placé dans un congélateur, la date de péremption devient aujourd’hui plus ce nombre de jours (-1 : jamais périmé)</string>
   <string name="product_due_days_after_thawing">Jours avant péremption après décongélation</string>
+  <string name="product_due_thawed">Décongelé</string>
   <string name="product_due_days_after_thawing_hint">Quand ce produit est sorti d’un congélateur, la date de péremption devient aujourd’hui plus ce nombre de jours</string>
   <string name="product_should_not_be_frozen">Ne doit pas être congelé</string>
   <string name="product_should_not_be_frozen_hint">Si activé, un avertissement s’affiche quand ce produit est placé dans un congélateur</string>
