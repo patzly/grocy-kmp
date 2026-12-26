@@ -688,6 +688,13 @@
   <string name="product_due_type_expiration_hint">Продукт небезопасно употреблять после этой даты</string>
   <string name="product_due_days">Срок годности по умолчанию</string>
   <string name="product_days_until_due">Срок годности в днях</string>
+  <string name="product_due_purchased">Куплен</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">день</item>
+    <item quantity="few">дня</item>
+    <item quantity="many">дней</item>
+    <item quantity="other">дня</item>
+  </plurals>
   <string name="product_due_days_hint">Данное количество дней будет добавлено к предлагаемому сроку годности при покупке (-1 означает, что у данного продукта бесконечный срок годности)</string>
   <string name="product_due_days_pick">Посчитать дни до даты</string>
   <string name="scanner_due_dates">Сроки годности</string>
@@ -716,10 +723,13 @@
   <string name="product_due_days_scan_invalid_title">Нет даты в будущем</string>
   <string name="product_due_days_scan_invalid">Отсканированная дата %1$s не позже сегодняшнего дня, поэтому дни до неё посчитать нельзя.</string>
   <string name="product_due_days_after_open">Срок годности в днях по умолчанию после открытия</string>
+  <string name="product_due_opened">Открыт</string>
   <string name="product_due_days_after_open_hint">Когда продукт помечается как открытый, срок годности будет изменён на это количество дней, начиная с сегодняшнего, но только если срок годности на упаковке наступает не раньше (значение 0 отключает этот функционал)</string>
   <string name="product_due_days_after_freezing">Срок годности по умолчанию после заморозки</string>
+  <string name="product_due_frozen">Заморожен</string>
   <string name="product_due_days_after_freezing_hint">При перемещении данного продукта в морозильную камеру (т. е. при его заморозке), срок годности заменится по формуле: сегодня + это количество дней (-1 означает, что у данного продукта бесконечный срок годности)</string>
   <string name="product_due_days_after_thawing">Срок годности по умолчанию после разморозки</string>
+  <string name="product_due_thawed">Разморожен</string>
   <string name="product_due_days_after_thawing_hint">При перемещении данного продукта из морозильной камеры (т. е. при его разморозке), срок годности заменится по формуле: сегодня + это количество дней</string>
   <string name="product_should_not_be_frozen">Не замораживать</string>
   <string name="product_should_not_be_frozen_hint">При выполнении перемещения в морозильную камеру (т. е. при замораживании) будет отображаться предупреждение</string>
