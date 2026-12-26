@@ -1207,7 +1207,6 @@
   <string name="booking_to_location">В место хранения</string>
   <string name="booking_no_stock_at_location">В этом месте хранения ничего нет</string>
   <string name="booking_new_amount">Новое кол-во в запасе</string>
-  <string name="booking_applies_to_added">Добавляемое количество</string>
   <string name="booking_inventory_adds">Это значит, что %1$s будет добавлено в запас</string>
   <string name="booking_inventory_removes">Это значит, что %1$s будет убрано из запаса</string>
   <string name="booking_purchased">В запас добавлено %1$s %2$s</string>
