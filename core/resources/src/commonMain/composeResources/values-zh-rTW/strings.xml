@@ -312,6 +312,7 @@
   <string name="settings_network">網路</string>
   <string name="settings_network_proxy">代理伺服器</string>
   <string name="settings_network_connection">連線</string>
+  <string name="settings_network_loading_timeout">載入逾時(秒)</string>
   <string name="settings_network_loading_timeout_hint">應用程式在顯示錯誤前等待伺服器的時間</string>
   <string name="settings_network_tor">使用 Tor</string>
   <string name="settings_network_tor_hint">需要 Orbot</string>
@@ -609,6 +610,7 @@
   <string name="product_location">預設位置</string>
   <string name="product_location_required">位置為必填項目</string>
   <string name="product_consume_location">預設消耗位置</string>
+  <string name="product_consume_location_short">消耗位置</string>
   <string name="product_consume_location_hint">在以下位置的庫存將會先被消耗</string>
   <string name="product_move_on_open">開封時移動</string>
   <string name="product_move_on_open_hint">啟用後，當此物品被標記為已開封，對應數量的物品將被移動到預設消耗位置</string>
@@ -625,6 +627,7 @@
   <string name="product_due_type_expiration">有效期限</string>
   <string name="product_due_type_expiration_hint">代表逾期後物品無法正常使用</string>
   <string name="product_due_days">預設到期天數</string>
+  <string name="product_days_until_due">到期天數</string>
   <string name="product_due_days_hint">所購買物品的建議到期日期為今天的日期加上此天數 (-1表示此物品永不逾期)</string>
   <string name="product_due_days_pick">計算到某個日期的天數</string>
   <string name="scanner_due_dates">到期日</string>
@@ -653,21 +656,28 @@
   <string name="product_due_days_scan_invalid_title">不是未來的日期</string>
   <string name="product_due_days_scan_invalid">掃描的日期 %1$s 不晚於今天，因此無法計算到該日期的天數。</string>
   <string name="product_due_days_after_open">預設開封後到期天數</string>
+  <string name="product_days_after_open">開封後到期天數</string>
   <string name="product_due_days_after_open_hint">當此物品被標記為已開封時，到期日期將由今天加上此天數代替(0表示停用此功能)，新到期日期和舊到期日期以先到者為準</string>
   <string name="product_due_days_after_freezing">預設冷凍後到期天數</string>
+  <string name="product_days_after_freezing">冷凍後到期天數</string>
   <string name="product_due_days_after_freezing_hint">將此物品移至冷凍庫時（將其冷凍時），到期日期將由今天加上此天數代替 (-1表示此物品永不逾期)</string>
   <string name="product_due_days_after_thawing">預設解凍後到期天數</string>
+  <string name="product_days_after_thawing">解凍後到期天數</string>
   <string name="product_due_days_after_thawing_hint">將此物品移出冷凍庫時（將其解凍時），到期日期將由今天加上此天數代替</string>
   <string name="product_should_not_be_frozen">不可冷凍</string>
   <string name="product_should_not_be_frozen_hint">啟用後，將此物品移至冷凍庫時（將其冷凍時），將顯示警告</string>
   <string name="product_product_group">物品分類</string>
   <string name="product_qu_stock">庫存數量單位</string>
+  <string name="product_qu_stock_short">庫存</string>
   <string name="product_qu_stock_hint">此物品曾有庫存後，若此處無法選擇所需的數量單位，請先建立對應的單位轉換</string>
   <string name="product_qu_purchase">預設購買數量單位</string>
+  <string name="product_qu_purchase_short">購買</string>
   <string name="product_qu_purchase_hint">這是購買此物品及將其加入購物清單時使用的預設數量單位</string>
   <string name="product_qu_consume">預設消耗數量單位</string>
+  <string name="product_qu_consume_short">消耗</string>
   <string name="product_qu_consume_hint">這是消耗此物品時使用的預設數量單位</string>
   <string name="product_qu_price">價格數量單位</string>
+  <string name="product_qu_price_short">價格</string>
   <string name="product_qu_price_hint">顯示此物品的價格時，將以此數量單位為準</string>
   <string name="product_qu_required">數量單位為必填項目</string>
   <string name="product_tare_weight_handling">啟用皮重處理</string>
@@ -689,6 +699,7 @@
   <string name="product_auto_reprint_label">自動重新列印庫存條目標籤</string>
   <string name="product_auto_reprint_label_hint">啟用後，當庫存條目的到期日自動變更時（因開封/冷凍/解凍且已設定對應的預設到期天數），將重新列印其標籤</string>
   <string name="product_price_type">預設購買價格類型</string>
+  <string name="product_purchase_price_type">購買價格類型</string>
   <string name="product_price_type_hint">購買時將預設選取此價格類型</string>
   <string name="product_price_type_unspecified">未指定</string>
   <string name="product_price_type_unit">單價</string>
@@ -791,6 +802,7 @@
   <string name="battery_form_title">電池</string>
   <string name="battery_form_title_new">新增電池</string>
   <string name="battery_used_in">使用於</string>
+  <string name="battery_charge_interval">充電間隔(天數)</string>
   <string name="battery_charge_interval_hint">0 代表停用下次充電建議</string>
   <string name="task_category_form_title">任務分類</string>
   <string name="task_category_form_title_new">新增任務分類</string>
@@ -1028,6 +1040,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">預設情況下，庫存總覽會列出所有有庫存或低於最低庫存量的物品；啟用後一律顯示所有（啟用中的）物品</string>
   <string name="stock_settings_purchase">購買</string>
   <string name="stock_settings_purchase_amount">預設購買數量</string>
+  <string name="stock_settings_default_amount">預設數量</string>
   <string name="stock_settings_show_purchased_date">在購買和庫存頁面顯示購買日期欄位</string>
   <string name="stock_settings_show_purchased_date_hint">否則預設購買日期為今天</string>
   <string name="stock_settings_due_date_warning">當所購買物品的到期日期比庫存物品的到期日期早時顯示警告</string>
@@ -1035,8 +1048,12 @@
   <string name="stock_settings_consume_amount">預設消耗數量</string>
   <string name="stock_settings_use_quick_consume">使用物品的「快速消耗數量」</string>
   <string name="stock_settings_decimals_amounts">數量的小數位數</string>
+  <string name="stock_settings_decimals">小數位數</string>
+  <string name="stock_settings_decimals_amounts_short">數量</string>
   <string name="stock_settings_decimals_prices_input">輸入價格時的小數位數</string>
+  <string name="stock_settings_decimals_prices_input_short">輸入價格時</string>
   <string name="stock_settings_decimals_prices_display">顯示價格時的小數位數</string>
+  <string name="stock_settings_decimals_prices_display_short">顯示價格時</string>
   <string name="stock_settings_auto_decimal_separator">自動在輸入的價格中加上小數點</string>
   <string name="stock_settings_auto_decimal_separator_hint">啟用後，輸入的數值必須包含小數位數，小數點將根據設定的小數位數被自動加入</string>
   <string name="data_number_range_invalid">此須為 %3$s 位小數的有效數字且不能小於 %1$s 或大於 %2$s</string>
@@ -1368,6 +1385,7 @@
   <string name="recipe_produces_product_hint">當選擇一項物品後，在消耗此食譜時將一單位(一份庫存數量單位)加到庫存中。</string>
   <string name="recipe_save_hint">儲存食譜後即可新增食材和包含的食譜</string>
   <string name="recipe_import">匯入食譜</string>
+  <string name="recipe_import_url">食譜頁面網址</string>
   <string name="recipe_import_url_hint">支援 Chefkoch、Allrecipes、BBC Good Food 及大多數其他食譜網站。也可以從瀏覽器將食譜頁面分享到 Grocy。</string>
   <string name="recipe_import_action">匯入</string>
   <string name="recipe_import_url_invalid">請輸入以 https:// 開頭的網頁網址</string>
