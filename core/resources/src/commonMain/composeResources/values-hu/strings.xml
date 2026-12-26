@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">Azt jelenti, hogy a termék már nem fogyasztható biztonságosan a lejárati dátum után</string>
   <string name="product_due_days">Alapértelmezett lejárati idő</string>
   <string name="product_days_until_due">Napok a lejáratig</string>
+  <string name="product_due_purchased">Vásárolva</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">nap</item>
+    <item quantity="other">nap</item>
+  </plurals>
   <string name="product_due_days_hint">Vásárlás esetén mától számítva ennyi nap adódik hozzá a felkínált lejárati idő javaslathoz (-1 esetén a termék soha nem jár le)</string>
   <string name="product_due_days_pick">Napok számolása egy dátumig</string>
   <string name="scanner_due_dates">Lejárati idők</string>
@@ -676,10 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Nincs jövőbeli dátum</string>
   <string name="product_due_days_scan_invalid">A beolvasott dátum (%1$s) nem a mai nap utáni, ezért nem számolhatók napok addig.</string>
   <string name="product_due_days_after_open">Alapértelmezett fogyaszthatósági idő felbontás után</string>
+  <string name="product_due_opened">Felbontva</string>
   <string name="product_due_days_after_open_hint">Felbontáskor a lejárati időt kicseréli a mai nap + a megadott napok összegére, azonban csak akkor, ha a számolt dátum az eredetinél nincs később (a 0 érték kikapcsolja a funkciót)</string>
   <string name="product_due_days_after_freezing">Alapértelmezett lejárati idő fagyasztás után</string>
+  <string name="product_due_frozen">Fagyasztva</string>
   <string name="product_due_days_after_freezing_hint">A termék fagyasztóba való mozgatása után (azaz fagyasztás után) a lejárati időt a mai nap + az itt beállított napok összegére cseréljük (-1 esetén a termék soha nem jár le)</string>
   <string name="product_due_days_after_thawing">Alapértelmezett lejárati idő kiolvasztás után</string>
+  <string name="product_due_thawed">Kiolvasztva</string>
   <string name="product_due_days_after_thawing_hint">A termék fagyasztóból való kivétele után (azaz kiolvasztás után) a lejárati időt a mai nap + az itt beállított napok összegére cseréljük</string>
   <string name="product_should_not_be_frozen">Nem szabad lefagyasztani</string>
   <string name="product_should_not_be_frozen_hint">Megjelenít egy figyelmeztetést, amikor ez a termék fagyasztóba (fagyasztóként megjelölt helyre) kerül</string>
