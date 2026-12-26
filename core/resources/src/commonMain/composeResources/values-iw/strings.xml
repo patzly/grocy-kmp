@@ -330,6 +330,7 @@
   <string name="settings_network">רשת</string>
   <string name="settings_network_proxy">פרוקסי</string>
   <string name="settings_network_connection">חיבור</string>
+  <string name="settings_network_loading_timeout">זמן קצוב לטעינה בשניות</string>
   <string name="settings_network_loading_timeout_hint">כמה זמן האפליקציה ממתינה לשרת לפני שהיא מציגה שגיאה</string>
   <string name="settings_network_tor">שימוש ב־Tor</string>
   <string name="settings_network_tor_hint">נדרש Orbot</string>
@@ -649,6 +650,7 @@
   <string name="product_location">מיקום בררת מחדל</string>
   <string name="product_location_required">נדרש מיקום</string>
   <string name="product_consume_location">מיקום ברירת המחדל לצריכה</string>
+  <string name="product_consume_location_short">מיקום לצריכה</string>
   <string name="product_consume_location_hint">רשומות המלאי במיקום זה תיצרכנה תחילה</string>
   <string name="product_move_on_open">העברה עם הפתיחה</string>
   <string name="product_move_on_open_hint">כשהאפשרות מופעלת, בעת סימון פתיחת מוצר, הכמות המתאימה תועבר למיקום הצריכה כברירת מחדל</string>
@@ -665,6 +667,7 @@
   <string name="product_due_type_expiration">תאריך תפוגת התוקף</string>
   <string name="product_due_type_expiration_hint">המוצר אינו בטוח לצריכה אחרי התאריך</string>
   <string name="product_due_days">ימים בתוקף עד כבררת מחדל</string>
+  <string name="product_days_until_due">ימים עד תום התוקף</string>
   <string name="product_due_days_hint">לרכישות תתווסף כמות הימים הזאת ליום הנוכחי להצעת תאריך תפוגת התוקף המיטבי (‎-1 משמעו שתוקף המוצר הזה לא יפוג לעולם)</string>
   <string name="product_due_days_pick">ספירת הימים עד תאריך</string>
   <string name="scanner_due_dates">תאריכי סיום תוקף</string>
@@ -693,21 +696,28 @@
   <string name="product_due_days_scan_invalid_title">אין תאריך בעתיד</string>
   <string name="product_due_days_scan_invalid">התאריך שנסרק %1$s אינו אחרי היום, לכן אי אפשר לספור ימים עד אליו.</string>
   <string name="product_due_days_after_open">ימים לתום התוקף לאחר הפתיחה כבררת מחדל</string>
+  <string name="product_days_after_open">ימים לאחר הפתיחה</string>
   <string name="product_due_days_after_open_hint">כאשר המוצר הזה מסומן כפתוח, תאריך התפוגה יוחלף ביום הנוכחי + כמות כזאת של ימים, אך רק אם התאריך שמתקבל אינו מאוחר מתאריך התפוגה המקורי (0 ישבית את זה)</string>
   <string name="product_due_days_after_freezing">ימים לתום התוקף לאחר ההקפאה כבררת מחדל</string>
+  <string name="product_days_after_freezing">ימים לאחר ההקפאה</string>
   <string name="product_due_days_after_freezing_hint">בהעברת מוצר להקפאה, מועד התוקף יוחלף ביום הנוכחי + כמות זו של ימים (‎-1 משמעו שתוקף המוצר הזה לא יפוג לעולם)</string>
   <string name="product_due_days_after_thawing">ימי תוקף כבררת מחדל לאחר הפשרה</string>
+  <string name="product_days_after_thawing">ימים לאחר ההפשרה</string>
   <string name="product_due_days_after_thawing_hint">בהוצאת מוצר מהקפאה (הפשרה), מועד התוקף יוחלף ביום הנוכחי + כמות זו של ימים</string>
   <string name="product_should_not_be_frozen">לא אמור להיות קפוא</string>
   <string name="product_should_not_be_frozen_hint">כאשר פעיל, בהעברת המוצר הזה להקפאה, תופיע אזהרה</string>
   <string name="product_product_group">קבוצת מוצרים</string>
   <string name="product_qu_stock">יחידת כמות למלאי</string>
+  <string name="product_qu_stock_short">מלאי</string>
   <string name="product_qu_stock_hint">לאחר שהמוצר הזה היה במלאי לפחות פעם אחת וכאשר לא ניתן לבחור כאן את יחידת הכמות הרצויה, יש ליצור את המרת היחידות התואמת תחילה.</string>
   <string name="product_qu_purchase">יחידת כמות בררת מחדל לרכישה</string>
+  <string name="product_qu_purchase_short">רכישה</string>
   <string name="product_qu_purchase_hint">זאת כמות ברירת המחדל שמשמשת לרכישה ובעת הוספת המוצר הזה לרשימת הקניות</string>
   <string name="product_qu_consume">יחידת כמות צריכה כברירת מחדל</string>
+  <string name="product_qu_consume_short">צריכה</string>
   <string name="product_qu_consume_hint">זאת יחידת הכמות כברירת המחדל שתשמש בצריכת המוצר הזה</string>
   <string name="product_qu_price">יחידת כמות למחירים</string>
+  <string name="product_qu_price_short">מחיר</string>
   <string name="product_qu_price_hint">בעת הצגת מחירים למוצר הזה, הם יהיו קשורים ליחידת כמות זו</string>
   <string name="product_qu_required">נדרשת יחידת כמות</string>
   <string name="product_tare_weight_handling">לאפשר טיפול במשקל טרה</string>
@@ -729,6 +739,7 @@
   <string name="product_auto_reprint_label">הדפסה אוטומטית מחדש של תווית הכנסה למלאי</string>
   <string name="product_auto_reprint_label_hint">כשהאפשרות פעילה, שינוי אוטומטי של תאריך התוקף של רשומת מלאי (על ידי פתיחה/הקפאה/הפשרה וימים מוגדרים עד סוף תקופת התפוגה) ידפיס את התווית שלו מחדש</string>
   <string name="product_price_type">סוג מחיר רכישה כברירת מחדל</string>
+  <string name="product_purchase_price_type">סוג מחיר רכישה</string>
   <string name="product_price_type_hint">זה ישמש כבחירת סוג המחיר כברירת המחדל בעת רכישה</string>
   <string name="product_price_type_unspecified">לא צוין</string>
   <string name="product_price_type_unit">מחיר ליחידה</string>
@@ -833,6 +844,7 @@
   <string name="battery_form_title">סוללה</string>
   <string name="battery_form_title_new">סוללה חדשה</string>
   <string name="battery_used_in">בתוך</string>
+  <string name="battery_charge_interval">הפרש מחזור טעינה (ימים)</string>
   <string name="battery_charge_interval_hint">0 אומר שההצעות למחזור הטעינה הבא מושבתות</string>
   <string name="task_category_form_title">קטגוריית משימות</string>
   <string name="task_category_form_title_new">קטגוריית משימות חדשה</string>
@@ -1094,6 +1106,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">כברירת מחדל, עמוד סקירת המלאי מציג את כל המוצרים החדשים שאינם במלאי כרגע או מתחת לכמות המזערית שלהם במלאי - כשהאפשרות פעילה, כל המוצרים (הפעילים) מופיעים תמיד</string>
   <string name="stock_settings_purchase">רכישה</string>
   <string name="stock_settings_purchase_amount">כמות בררת מחדל לרכישה</string>
+  <string name="stock_settings_default_amount">כמות בררת מחדל</string>
   <string name="stock_settings_show_purchased_date">הצגת תאריך הרכישה בעמודי הרכישה והמצאי</string>
   <string name="stock_settings_show_purchased_date_hint">אחרת תאריך הרכישה יוגדר להיום</string>
   <string name="stock_settings_due_date_warning">להציג אזהרה כאשר התאריך בתוקף עד של המוצר הנרכש הוא מוקדם מתאריך התוקף עד הבא במלאי</string>
@@ -1101,8 +1114,12 @@
   <string name="stock_settings_consume_amount">כמות בררת מחדל לצריכה</string>
   <string name="stock_settings_use_quick_consume">להשתמש ב„כמות לצריכה מהירה” של המוצר</string>
   <string name="stock_settings_decimals_amounts">מקומות עשרוניים מותרים לכמויות</string>
+  <string name="stock_settings_decimals">מקומות עשרוניים</string>
+  <string name="stock_settings_decimals_amounts_short">כמויות</string>
   <string name="stock_settings_decimals_prices_input">מקומות אחרי נקודה עשרונית למחירים (קלט)</string>
+  <string name="stock_settings_decimals_prices_input_short">מחירים (קלט)</string>
   <string name="stock_settings_decimals_prices_display">מקומות אחרי נקודה עשרונית למחירים (תצוגה)</string>
+  <string name="stock_settings_decimals_prices_display_short">מחירים (תצוגה)</string>
   <string name="stock_settings_auto_decimal_separator">יש להוסיף נקודה עשרונית לקלט של מחיר</string>
   <string name="stock_settings_auto_decimal_separator_hint">כאשר האפשרות פעילה, עליך תמיד למלא את הערך כולל הספרות אחרי הנקודה, הנקודה העשרונית תתווסף אוטומטית בהתאם לכמות המקומות העשרוניים האפשריים.</string>
   <string name="data_number_range_invalid">לא יכול להיות קטן מ־%1$s או גדול מ־%2$s ועליו להיות מספר תקין עם %3$s מקומות עשרוניים לכל היותר</string>
@@ -1460,6 +1477,7 @@
   <string name="recipe_produces_product_hint">כאשר נבחר מוצר, יחידה אחת (לפי הגשה ביחידת כמות במלאי) תתווסף למלאי בעת צריכת המתכון הזה</string>
   <string name="recipe_save_hint">יש לשמור את המתכון כדי להוסיף רכיבים ומתכונים כלולים</string>
   <string name="recipe_import">ייבוא מתכון</string>
+  <string name="recipe_import_url">כתובת דף המתכון</string>
   <string name="recipe_import_url_hint">Chefkoch,‏ Allrecipes,‏ BBC Good Food ורוב אתרי המתכונים האחרים עובדים. אפשר גם לשתף דף מתכון מהדפדפן ל־Grocy.</string>
   <string name="recipe_import_action">ייבוא</string>
   <string name="recipe_import_url_invalid">יש להזין כתובת של דף אינטרנט שמתחילה ב־https://</string>
