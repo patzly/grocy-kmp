@@ -321,7 +321,6 @@
   <string name="settings_network">Nätverk</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Anslutning</string>
-  <string name="settings_network_loading_timeout">Tidsgräns för laddning i sekunder</string>
   <string name="settings_network_loading_timeout_hint">Hur länge appen väntar på servern innan den visar ett fel</string>
   <string name="settings_network_tor">Använd Tor</string>
   <string name="settings_network_tor_hint">Kräver Orbot</string>
@@ -630,7 +629,6 @@
   <string name="product_location">Standardplats</string>
   <string name="product_location_required">En plats krävs</string>
   <string name="product_consume_location">Standardplats för förbrukning</string>
-  <string name="product_consume_location_short">Plats för förbrukning</string>
   <string name="product_consume_location_hint">Lagerposter på denna plats kommer att förbrukas först</string>
   <string name="product_move_on_open">Flytta vid öppning</string>
   <string name="product_move_on_open_hint">När det är på flyttas motsvarande mängd till standardplatsen för förbrukning när produkten markeras som öppnad</string>
@@ -647,7 +645,6 @@
   <string name="product_due_type_expiration">Sista förbrukningsdag</string>
   <string name="product_due_type_expiration_hint">Betyder att produkten inte är säker att äta efter sista förbrukningsdag</string>
   <string name="product_due_days">Standarddagar till förfallodatum</string>
-  <string name="product_days_until_due">Dagar till förfallodatum</string>
   <string name="product_due_days_hint">Vid inköp läggs så många dagar till dagens datum som förslag på förfallodatum (-1 = går aldrig ut)</string>
   <string name="product_due_days_pick">Räkna dagarna fram till ett datum</string>
   <string name="scanner_due_dates">Förfallodatum</string>
@@ -676,28 +673,21 @@
   <string name="product_due_days_scan_invalid_title">Inget datum i framtiden</string>
   <string name="product_due_days_scan_invalid">Det skannade datumet %1$s ligger inte efter i dag, så inga dagar kan räknas fram till det.</string>
   <string name="product_due_days_after_open">Standarddagar till förfallodatum efter öppning</string>
-  <string name="product_days_after_open">Dagar efter öppning</string>
   <string name="product_due_days_after_open_hint">När produkten markeras som öppnad ersätts förfallodatumet med dagens datum + så många dagar, men bara om det inte blir senare än det ursprungliga (0 stänger av detta)</string>
   <string name="product_due_days_after_freezing">Standarddagar till förfallodatum efter infrysning</string>
-  <string name="product_days_after_freezing">Dagar efter infrysning</string>
   <string name="product_due_days_after_freezing_hint">När produkten flyttas till en frysplats ersätts förfallodatumet med dagens datum + så många dagar (-1 = går aldrig ut)</string>
   <string name="product_due_days_after_thawing">Standarddagar till förfallodatum efter upptining</string>
-  <string name="product_days_after_thawing">Dagar efter upptining</string>
   <string name="product_due_days_after_thawing_hint">När produkten flyttas från en frysplats ersätts förfallodatumet med dagens datum + så många dagar</string>
   <string name="product_should_not_be_frozen">Bör inte frysas</string>
   <string name="product_should_not_be_frozen_hint">När det är på visas en varning om produkten flyttas till en frysplats (det vill säga när den fryses in)</string>
   <string name="product_product_group">Produktgrupp</string>
   <string name="product_qu_stock">Lagrets mängdenhet</string>
-  <string name="product_qu_stock_short">Lager</string>
   <string name="product_qu_stock_hint">När produkten väl har funnits i lager och den önskade mängdenheten inte kan väljas här måste du först skapa en motsvarande omvandling mellan mängdenheter</string>
   <string name="product_qu_purchase">Standardmängdenhet för inköp</string>
-  <string name="product_qu_purchase_short">Inköp</string>
   <string name="product_qu_purchase_hint">Detta är standardmängdenheten som används vid inköp och när produkten läggs till på inköpslistan</string>
   <string name="product_qu_consume">Standardmängdenhet för förbrukning</string>
-  <string name="product_qu_consume_short">Förbrukning</string>
   <string name="product_qu_consume_hint">Detta är standardmängdenheten som används när produkten förbrukas</string>
   <string name="product_qu_price">Mängdenhet för prisvisning</string>
-  <string name="product_qu_price_short">Pris</string>
   <string name="product_qu_price_hint">När priser visas för den här produkten anges de per denna mängdenhet</string>
   <string name="product_qu_required">En mängdenhet krävs</string>
   <string name="product_tare_weight_handling">Aktivera hantering av taravikt</string>
@@ -719,7 +709,6 @@
   <string name="product_auto_reprint_label">Skriv automatiskt ut etiketten för lagerposten igen</string>
   <string name="product_auto_reprint_label_hint">När det är på skrivs etiketten ut igen om lagerpostens förfallodatum ändras automatiskt (vid öppning, infrysning eller upptining och när motsvarande standardantal dagar till förfallodatum har angetts)</string>
   <string name="product_price_type">Standardpristyp för inköp</string>
-  <string name="product_purchase_price_type">Pristyp för inköp</string>
   <string name="product_price_type_hint">Detta används som förvald pristyp vid inköp</string>
   <string name="product_price_type_unspecified">Ospecificerad</string>
   <string name="product_price_type_unit">Enhetspris</string>
@@ -823,7 +812,6 @@
   <string name="battery_form_title">Batteri</string>
   <string name="battery_form_title_new">Nytt batteri</string>
   <string name="battery_used_in">Används i</string>
-  <string name="battery_charge_interval">Laddningscykelintervall (dagar)</string>
   <string name="battery_charge_interval_hint">0 betyder att förslag till nästa laddningscykel är inaktiverade</string>
   <string name="task_category_form_title">Uppgiftskategori</string>
   <string name="task_category_form_title_new">Ny uppgiftskategori</string>
@@ -1073,7 +1061,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Som standard visar lageröversikten alla produkter som finns i lager eller understiger sitt minsta lagersaldo. När det är på visas alltid alla aktiva produkter</string>
   <string name="stock_settings_purchase">Inköp</string>
   <string name="stock_settings_purchase_amount">Standardmängd för inköp</string>
-  <string name="stock_settings_default_amount">Standardmängd</string>
   <string name="stock_settings_show_purchased_date">Visa inköpsdatum på inköps- och inventeringssidan</string>
   <string name="stock_settings_show_purchased_date_hint">Annars används dagens datum som inköpsdatum</string>
   <string name="stock_settings_due_date_warning">Visa en varning när den inköpta produktens förfallodatum är tidigare än nästa förfallodatum i lager</string>
@@ -1081,12 +1068,8 @@
   <string name="stock_settings_consume_amount">Standardmängd för förbrukning</string>
   <string name="stock_settings_use_quick_consume">Använd produktens ”Snabbförbrukningsmängd”</string>
   <string name="stock_settings_decimals_amounts">Tillåtet antal decimaler för mängder</string>
-  <string name="stock_settings_decimals">Decimaler</string>
-  <string name="stock_settings_decimals_amounts_short">Mängder</string>
   <string name="stock_settings_decimals_prices_input">Tillåtet antal decimaler för priser (inmatning)</string>
-  <string name="stock_settings_decimals_prices_input_short">Priser (inmatning)</string>
   <string name="stock_settings_decimals_prices_display">Tillåtet antal decimaler för priser (visning)</string>
-  <string name="stock_settings_decimals_prices_display_short">Priser (visning)</string>
   <string name="stock_settings_auto_decimal_separator">Lägg till decimaltecken automatiskt vid inmatning av priser</string>
   <string name="stock_settings_auto_decimal_separator_hint">När det är på måste du alltid ange värdet inklusive decimaler. Decimaltecknet läggs till automatiskt utifrån antalet tillåtna decimaler</string>
   <string name="data_number_range_invalid">Detta får inte vara mindre än %1$s eller större än %2$s och måste vara ett giltigt tal med högst %3$s decimaler</string>
@@ -1431,7 +1414,6 @@
   <string name="recipe_produces_product_hint">När en produkt har valts läggs en enhet per portion, uttryckt i lagrets mängdenhet, till i lagret när receptet förbrukas</string>
   <string name="recipe_save_hint">Spara receptet för att lägga till ingredienser och inkluderade recept</string>
   <string name="recipe_import">Importera recept</string>
-  <string name="recipe_import_url">Adress till receptsidan</string>
   <string name="recipe_import_url_hint">Chefkoch, Allrecipes, BBC Good Food och de flesta andra receptsajter fungerar. Du kan också dela en receptsida från webbläsaren med Grocy.</string>
   <string name="recipe_import_action">Importera</string>
   <string name="recipe_import_url_invalid">Ange adressen till en webbsida som börjar med https://</string>
