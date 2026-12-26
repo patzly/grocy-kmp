@@ -1141,6 +1141,7 @@
   <string name="booking_to_location">Yere</string>
   <string name="booking_no_stock_at_location">Bu konumda stok yok</string>
   <string name="booking_new_amount">Yeni stok miktarı</string>
+  <string name="booking_applies_to_added">Eklenen miktar</string>
   <string name="booking_inventory_adds">Bu %1$s\'in stoklara ekleneceğini ifade ediyor</string>
   <string name="booking_inventory_removes">Bu %1$s\'in stoklardan silineceğini ifade ediyor</string>
   <string name="booking_purchased">%1$s %2$s stoğa eklendi</string>
