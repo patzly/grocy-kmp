@@ -1174,7 +1174,6 @@
   <string name="booking_to_location">În locația</string>
   <string name="booking_no_stock_at_location">Nu există unități disponibile în această locație</string>
   <string name="booking_new_amount">Noua cantitate din stoc</string>
-  <string name="booking_applies_to_added">Produse adăugate</string>
   <string name="booking_inventory_adds">Aceasta înseamnă că %1$s va fi adăugat în stoc</string>
   <string name="booking_inventory_removes">Aceasta înseamnă că %1$s va fi eliminat din stoc</string>
   <string name="booking_purchased">S-a adăugat %1$s de %2$s în stoc</string>
