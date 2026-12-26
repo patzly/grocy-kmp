@@ -1207,7 +1207,7 @@
   <string name="booking_to_location">Do umístění</string>
   <string name="booking_no_stock_at_location">V tomto umístění nejsou žádné kusy</string>
   <string name="booking_new_amount">Nové množství zásob</string>
-  <string name="booking_applies_to_added">Platí pro přidané produkty</string>
+  <string name="booking_applies_to_added">Přidané produkty</string>
   <string name="booking_inventory_adds">Zásoba se zvýší o %1$s</string>
   <string name="booking_inventory_removes">Zásoba se zmenší o %1$s</string>
   <string name="booking_purchased">Do zásob přidáno %1$s produktu %2$s</string>

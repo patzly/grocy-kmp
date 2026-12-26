@@ -1141,7 +1141,7 @@
   <string name="booking_to_location">Nach Standort</string>
   <string name="booking_no_stock_at_location">Keine Bestandseinträge an diesem Standort verfügbar</string>
   <string name="booking_new_amount">Neuer Bestand</string>
-  <string name="booking_applies_to_added">Dies gilt für hinzugefügte Produkte</string>
+  <string name="booking_applies_to_added">Hinzugefügte Produkte</string>
   <string name="booking_inventory_adds">Das bedeutet: %1$s wird dem Bestand hinzugefügt</string>
   <string name="booking_inventory_removes">Das bedeutet: %1$s wird aus dem Bestand entfernt</string>
   <string name="booking_purchased">%1$s %2$s dem Bestand hinzugefügt</string>

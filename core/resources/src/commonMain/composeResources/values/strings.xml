@@ -1166,7 +1166,7 @@
   <string name="booking_to_location">To location</string>
   <string name="booking_no_stock_at_location">There are no units available at this location</string>
   <string name="booking_new_amount">New stock amount</string>
-  <string name="booking_applies_to_added">This will apply to added products</string>
+  <string name="booking_applies_to_added">Added products</string>
   <string name="booking_inventory_adds">This means %1$s will be added to stock</string>
   <string name="booking_inventory_removes">This means %1$s will be removed from stock</string>
   <string name="booking_purchased">Added %1$s of %2$s to stock</string>

@@ -1141,7 +1141,7 @@
   <string name="booking_to_location">Célhely</string>
   <string name="booking_no_stock_at_location">Nincsenek elérhető egységek ezen a helyen</string>
   <string name="booking_new_amount">Új készletmennyiség</string>
-  <string name="booking_applies_to_added">Ez érvényesülni fog a hozzáadott termékekre</string>
+  <string name="booking_applies_to_added">Hozzáadott termékek</string>
   <string name="booking_inventory_adds">Ez azt jelenti, %1$s hozzá lesz adva a készlethez</string>
   <string name="booking_inventory_removes">Ez azt jelenti, %1$s el lesz távolítva a készletből</string>
   <string name="booking_purchased">%1$s %2$s készletre véve</string>

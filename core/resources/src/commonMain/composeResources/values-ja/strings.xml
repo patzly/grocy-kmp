@@ -1108,7 +1108,7 @@
   <string name="booking_to_location">移動先</string>
   <string name="booking_no_stock_at_location">この保管場所で利用できる単位はありません</string>
   <string name="booking_new_amount">新規ストック数量</string>
-  <string name="booking_applies_to_added">追加された物品に適用します</string>
+  <string name="booking_applies_to_added">追加された物品</string>
   <string name="booking_inventory_adds">ストックに%1$s追加します</string>
   <string name="booking_inventory_removes">ストックから%1$s削除します</string>
   <string name="booking_purchased">ストックに %2$s の %1$s を追加しました</string>

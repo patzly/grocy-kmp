@@ -1174,7 +1174,7 @@
   <string name="booking_to_location">למיקום</string>
   <string name="booking_no_stock_at_location">אין יחידות זמינות למיקום הזה</string>
   <string name="booking_new_amount">כמות חדשה במלאי</string>
-  <string name="booking_applies_to_added">זה יחול על מוצרים שנוספו</string>
+  <string name="booking_applies_to_added">מוצרים שנוספו</string>
   <string name="booking_inventory_adds">המשמעות היא הוספה של %1$s למלאי</string>
   <string name="booking_inventory_removes">המשמעות היא הסרה של %1$s מהמלאי</string>
   <string name="booking_purchased">%1$s מתוך %2$s נוספו למלאי</string>

@@ -1141,7 +1141,7 @@
   <string name="booking_to_location">Till plats</string>
   <string name="booking_no_stock_at_location">Det finns inga enheter tillgängliga på den här platsen</string>
   <string name="booking_new_amount">Nytt lagersaldo</string>
-  <string name="booking_applies_to_added">Detta gäller för tillagda produkter</string>
+  <string name="booking_applies_to_added">Tillagda produkter</string>
   <string name="booking_inventory_adds">Detta betyder att %1$s kommer att läggas till i lager</string>
   <string name="booking_inventory_removes">Detta betyder att %1$s kommer att tas bort från lager</string>
   <string name="booking_purchased">Lade till %1$s av %2$s i lagret</string>

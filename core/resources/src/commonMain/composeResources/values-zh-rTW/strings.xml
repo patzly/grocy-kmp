@@ -1108,7 +1108,7 @@
   <string name="booking_to_location">到</string>
   <string name="booking_no_stock_at_location">此位置沒有可用單位</string>
   <string name="booking_new_amount">新庫存數量</string>
-  <string name="booking_applies_to_added">這將會套用於已加入的物品</string>
+  <string name="booking_applies_to_added">已加入的物品</string>
   <string name="booking_inventory_adds">這代表 %1$s 將加到庫存中</string>
   <string name="booking_inventory_removes">這代表 %1$s 將從庫存中刪除</string>
   <string name="booking_purchased">已將 %2$s 的 %1$s 加到庫存中</string>

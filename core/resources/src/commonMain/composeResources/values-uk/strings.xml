@@ -1207,7 +1207,7 @@
   <string name="booking_to_location">У місце</string>
   <string name="booking_no_stock_at_location">У цьому місці нічого немає</string>
   <string name="booking_new_amount">Нова кількість у наявності</string>
-  <string name="booking_applies_to_added">Це буде застосовано до доданих продуктів</string>
+  <string name="booking_applies_to_added">Додані продукти</string>
   <string name="booking_inventory_adds">Це означає, що %1$s буде додано</string>
   <string name="booking_inventory_removes">Це означає, що %1$s буде прибрано</string>
   <string name="booking_purchased">Додано %1$s %2$s до запасу</string>

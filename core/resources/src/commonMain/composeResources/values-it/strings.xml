@@ -1174,7 +1174,7 @@
   <string name="booking_to_location">Alla posizione</string>
   <string name="booking_no_stock_at_location">Non ci sono unità disponibili in questa posizione</string>
   <string name="booking_new_amount">Nuova quantità in dispensa</string>
-  <string name="booking_applies_to_added">Verrà applicato ai prodotti aggiunti</string>
+  <string name="booking_applies_to_added">Prodotti aggiunti</string>
   <string name="booking_inventory_adds">Verranno aggiunti %1$s alla dispensa</string>
   <string name="booking_inventory_removes">Verranno rimossi %1$s dalla dispensa</string>
   <string name="booking_purchased">%1$s di %2$s aggiunti alla dispensa</string>
