@@ -365,8 +365,6 @@
   <string name="settings_reset_done">Οι ρυθμίσεις επανήλθαν στις προεπιλογές</string>
   <string name="settings_server_demo">Δημόσιος διακομιστής επίδειξης</string>
   <string name="settings_server_demo_warning">Ό,τι εισάγετε εδώ είναι ορατό σε όλους και παραμένει έτσι μέχρι η επίδειξη να επαναφέρει τις αλλαγές της μία φορά την ημέρα.</string>
-  <string name="settings_server_demo_dialog">Έχετε συνδεθεί στη δημόσια επίδειξη του Grocy με δείγματα δεδομένων. Όλοι μπορούν να δουν και να αλλάξουν ό,τι εισάγετε εδώ μέχρι η επίδειξη να επαναφερθεί μία φορά την ημέρα, οπότε μην εισάγετε τίποτα προσωπικό, όπως ονόματα ή διευθύνσεις. Για τα δικά σας δεδομένα, αποσυνδεθείτε στις ρυθμίσεις διακομιστή και συνδεθείτε στον δικό σας διακομιστή Grocy. Εκεί μπορείτε επίσης να επιλέξετε επίδειξη σε άλλη γλώσσα.</string>
-  <string name="settings_server_demo_open_settings">Άνοιγμα ρυθμίσεων διακομιστή</string>
   <string name="settings_server_demo_choose">Επιλογή άλλου διακομιστή επίδειξης</string>
   <string name="settings_server_demo_servers">Διακομιστές επίδειξης</string>
   <string name="settings_server_demo_servers_info">Κάθε δημόσια επίδειξη του Grocy είναι ρυθμισμένη σε μία γλώσσα και έχει τα δικά της δεδομένα.</string>
