@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +16,6 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -26,7 +24,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
@@ -49,8 +46,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
-import com.patrickzedler.grocy.core.design.component.ConnectedButtonGroup
 import com.patrickzedler.grocy.core.design.component.DropdownOption
 import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FormTextField
@@ -61,7 +56,6 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.NumberStepperActions
 import com.patrickzedler.grocy.core.design.component.SearchableDropdownField
 import com.patrickzedler.grocy.core.design.component.SegmentedContainer
-import com.patrickzedler.grocy.core.design.component.SegmentedTexts
 import com.patrickzedler.grocy.core.design.component.TextFieldActions
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
@@ -512,49 +506,6 @@ fun DropdownItem(
             onFocusChange = onFocusChange,
             onUnmatchedTextChange = onUnmatchedTextChange,
             searchable = searchable,
-        )
-    }
-}
-
-/**
- * A choice between a few values as connected buttons, with a headline and [hint] above; [help]
- * explains it in the tooltip of a [HelpButton] at the end of the headline.
- */
-@Composable
-fun <T> ChoiceItem(
-    label: String,
-    options: List<T>,
-    selected: T,
-    onSelect: (T) -> Unit,
-    optionLabel: @Composable (T) -> String,
-    index: Int,
-    count: Int,
-    hint: String? = null,
-    help: String? = null,
-) {
-    SegmentedContainer(index = index, count = count) {
-        if (help == null) {
-            SegmentedTexts(headline = label, supporting = hint)
-        } else {
-            Row(verticalAlignment = Alignment.Top) {
-                SegmentedTexts(modifier = Modifier.weight(1f), headline = label, supporting = hint)
-                HelpButton(
-                    title = label,
-                    text = help,
-                    // Beside the headline's first line, without making the item higher
-                    lineHeight = with(LocalDensity.current) {
-                        MaterialTheme.typography.bodyLarge.lineHeight.toDp()
-                    },
-                )
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        ConnectedButtonGroup(
-            options = options,
-            checked = selected,
-            onCheckedChange = onSelect,
-            modifier = Modifier.fillMaxWidth(),
-            label = optionLabel,
         )
     }
 }

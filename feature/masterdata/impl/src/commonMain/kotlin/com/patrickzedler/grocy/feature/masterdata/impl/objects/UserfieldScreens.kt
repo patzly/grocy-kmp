@@ -11,7 +11,6 @@ import com.patrickzedler.grocy.core.design.component.FloatingToolbarIconButton
 import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
-import com.patrickzedler.grocy.core.forms.ChoiceItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormFrame
@@ -23,6 +22,7 @@ import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldErrorText
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
+import com.patrickzedler.grocy.core.forms.radioChoiceItems
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.data_none
@@ -174,28 +174,24 @@ internal fun UserfieldScreen(
                         null
                     },
                 ),
-                if (type?.hasDefaultValue == true) {
-                    rowItem { index, count ->
-                        ChoiceItem(
-                            label = stringResource(Res.string.userfield_default_value),
-                            options = listOf(null, USERFIELD_DEFAULT_NOW),
-                            selected = form.defaultValue,
-                            onSelect = { form.defaultValue = it },
-                            optionLabel = {
-                                stringResource(
-                                    if (it == null) {
-                                        Res.string.data_none
-                                    } else {
-                                        Res.string.userfield_default_now
-                                    },
-                                )
-                            },
-                            index = index,
-                            count = count,
-                        )
-                    }
+                *if (type?.hasDefaultValue == true) {
+                    radioChoiceItems(
+                        title = { stringResource(Res.string.userfield_default_value) },
+                        options = listOf(null, USERFIELD_DEFAULT_NOW),
+                        selected = form.defaultValue,
+                        onSelect = { form.defaultValue = it },
+                        optionLabel = {
+                            stringResource(
+                                if (it == null) {
+                                    Res.string.data_none
+                                } else {
+                                    Res.string.userfield_default_now
+                                },
+                            )
+                        },
+                    )
                 } else {
-                    null
+                    emptyArray()
                 },
                 rowItem { index, count ->
                     SegmentedSwitchItem(

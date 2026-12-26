@@ -30,7 +30,7 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   their own with Material's spacing, the items between them as segmented runs
   (`docs/design.md`); a `key` keeps an item's state when items before it go.
 - `TextItem`, `DropdownItem`, `DateTextItem` (dates are never plain text fields),
-  `TimePickerButton`, `SegmentedSwitchItem`, `ChoiceItem`, `radioChoiceItems`, `RadioChoiceItem`,
+  `TimePickerButton`, `SegmentedSwitchItem`, `radioChoiceItems`, `RadioChoiceItem`,
   `StockLabelItem`, `PurchasePriceTypeItem`, `PasswordItem`, `UserfieldItems`,
   `TextFieldActions` for several buttons at a field's end. A `stepper` gives a number field
   Grocy's number picker buttons (`NumberStepperActions`).

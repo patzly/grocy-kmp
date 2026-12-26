@@ -93,6 +93,7 @@ class ItemContentTest {
     @Test
     fun choicesOfTheirOwnAreRadioButtons() {
         assertTrue("*radioChoiceItems(" in source("LoginManualScreen.kt"))
+        assertTrue("    radioChoiceItems(" in source("UserfieldScreens.kt"))
         assertTrue("dueTypeItems(" in source("ProductScreen.kt"))
         assertTrue("dueTypeItems(" in source("StockSettingsScreen.kt"))
         assertTrue("RadioChoiceItem(" in source("ScannerSettingsScreen.kt"))
