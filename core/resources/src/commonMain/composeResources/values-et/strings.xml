@@ -321,7 +321,6 @@
   <string name="settings_network">Võrk</string>
   <string name="settings_network_proxy">Puhverserver</string>
   <string name="settings_network_connection">Ühendus</string>
-  <string name="settings_network_loading_timeout">Laadimise ajalõpp sekundites</string>
   <string name="settings_network_loading_timeout_hint">Kui kaua rakendus serverit ootab, enne kui näitab viga</string>
   <string name="settings_network_tor">Kasuta Tori</string>
   <string name="settings_network_tor_hint">Vajab Orboti</string>
@@ -630,7 +629,6 @@
   <string name="product_location">Vaikimisi asukoht</string>
   <string name="product_location_required">Asukoht on nõutud</string>
   <string name="product_consume_location">Vaikimisi tarbimisasukoht</string>
-  <string name="product_consume_location_short">Tarbimisasukoht</string>
   <string name="product_consume_location_hint">Selles asukohas olevad tooted tarbitakse esimesena</string>
   <string name="product_move_on_open">Liiguta avamisel</string>
   <string name="product_move_on_open_hint">Kui see on sees, viiakse avatuks märgitud kogus vaikimisi tarbimisasukohta</string>
@@ -647,7 +645,6 @@
   <string name="product_due_type_expiration">Kõlblik kuni</string>
   <string name="product_due_type_expiration_hint">Toodet ei ole pärast tähtaega ohutu tarbida</string>
   <string name="product_due_days">Vaikimisi päevi tähtajani</string>
-  <string name="product_days_until_due">Päevi tähtajani</string>
   <string name="product_due_days_hint">Ostmisel pakutakse tähtajaks tänane + see arv päevi (-1 tähendab, et toode ei lähe kunagi üle aja)</string>
   <string name="product_due_days_pick">Loe päevad kuupäevani</string>
   <string name="scanner_due_dates">Tähtajad</string>
@@ -676,28 +673,21 @@
   <string name="product_due_days_scan_invalid_title">Kuupäev pole tulevikus</string>
   <string name="product_due_days_scan_invalid">Skannitud kuupäev %1$s ei ole pärast tänast, seega ei saa päevi selleni lugeda.</string>
   <string name="product_due_days_after_open">Vaikimisi tähtaeg pärast avamist</string>
-  <string name="product_days_after_open">Päevi pärast avamist</string>
   <string name="product_due_days_after_open_hint">Avatuks märkimisel asendatakse tähtaeg tänase + nende päevadega, kuid ainult siis, kui see pole hilisem kui algne tähtaeg (0 lülitab välja)</string>
   <string name="product_due_days_after_freezing">Vaikimisi tähtaeg pärast külmutamist</string>
-  <string name="product_days_after_freezing">Päevi pärast külmutamist</string>
   <string name="product_due_days_after_freezing_hint">Sügavkülmikusse viimisel (külmutamisel) asendatakse tähtaeg tänase + nende päevadega (-1 tähendab, et toode ei lähe kunagi üle aja)</string>
   <string name="product_due_days_after_thawing">Vaikimisi tähtaeg pärast sulatamist</string>
-  <string name="product_days_after_thawing">Päevi pärast sulatamist</string>
   <string name="product_due_days_after_thawing_hint">Selle toote sügavkülmast teisaldamisel (seega selle sulatamisel) asendatakse tähtaeg tänasega + selle päevade arvuga</string>
   <string name="product_should_not_be_frozen">Ei peaks olema sügavkülmutatud</string>
   <string name="product_should_not_be_frozen_hint">Kui see on lubatud, kuvatakse selle toote sügavkülmikusse viimisel (seega selle külmutamisel) hoiatus</string>
   <string name="product_product_group">Tootegrupp</string>
   <string name="product_qu_stock">Koguseühik varudes</string>
-  <string name="product_qu_stock_short">Varud</string>
   <string name="product_qu_stock_hint">Kui see toode on kord varudes olnud ja soovitud koguseühikut ei saa siin valida, loo esmalt vastav ühiku teisendus</string>
   <string name="product_qu_purchase">Vaikimisi koguseühik ostmisel</string>
-  <string name="product_qu_purchase_short">Ostmine</string>
   <string name="product_qu_purchase_hint">See on vaikekoguse ühik, mida kasutatakse ostmisel ja selle toote ostunimekirja lisamisel</string>
   <string name="product_qu_consume">Vaikimisi koguseühik tarbimisel</string>
-  <string name="product_qu_consume_short">Tarbimine</string>
   <string name="product_qu_consume_hint">See on selle toote tarbimisel kasutatav vaikimisi koguseühik</string>
   <string name="product_qu_price">Koguseühik hinna jaoks</string>
-  <string name="product_qu_price_short">Hind</string>
   <string name="product_qu_price_hint">Selle toote hindade kuvamisel on need seotud selle koguseühikuga</string>
   <string name="product_qu_required">Koguseühik on nõutud</string>
   <string name="product_tare_weight_handling">Arvesta taara kaalu</string>
@@ -719,7 +709,6 @@
   <string name="product_auto_reprint_label">Prindi laokirje etikett automaatselt uuesti</string>
   <string name="product_auto_reprint_label_hint">Kui see on sees, prinditakse etikett uuesti, kui laokirje tähtaeg muutub automaatselt (avamisel, külmutamisel või sulatamisel, kui vastavad vaikepäevad on määratud)</string>
   <string name="product_price_type">Vaikimisi ostuhinna tüüp</string>
-  <string name="product_purchase_price_type">Ostuhinna tüüp</string>
   <string name="product_price_type_hint">Seda kasutatakse ostmisel vaikimisi valitud hinnatüübina</string>
   <string name="product_price_type_unspecified">Määramata</string>
   <string name="product_price_type_unit">Ühiku hind</string>
@@ -823,7 +812,6 @@
   <string name="battery_form_title">Patarei</string>
   <string name="battery_form_title_new">Uus patarei</string>
   <string name="battery_used_in">Kasutatud</string>
-  <string name="battery_charge_interval">Laadimistsükli intervall (päevad)</string>
   <string name="battery_charge_interval_hint">0 tähendab, et soovitused järgmise laadimistsükli jaoks on keelatud</string>
   <string name="task_category_form_title">Ülesande kategooria</string>
   <string name="task_category_form_title_new">Uus ülesande kategooria</string>
@@ -1073,7 +1061,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Vaikimisi näitab laoülevaade kõiki tooteid, mis on laos või alla miinimumkoguse – kui see on lubatud, näidatakse alati kõiki (aktiivseid) tooteid</string>
   <string name="stock_settings_purchase">Osta</string>
   <string name="stock_settings_purchase_amount">Vaikimisi kogus ostmiseks</string>
-  <string name="stock_settings_default_amount">Vaikimisi kogus</string>
   <string name="stock_settings_show_purchased_date">Näita ostukuupäeva ostmisel ja inventuuril</string>
   <string name="stock_settings_show_purchased_date_hint">Muidu on ostukuupäevaks vaikimisi tänane</string>
   <string name="stock_settings_due_date_warning">Hoiata, kui ostetud toote tähtaeg on varasem kui laos olevatel</string>
@@ -1081,12 +1068,8 @@
   <string name="stock_settings_consume_amount">Vaikimisi kogus tarbimiseks</string>
   <string name="stock_settings_use_quick_consume">Kasuta toodete „kiirtarbimise kogust“</string>
   <string name="stock_settings_decimals_amounts">Komakohti kogustes</string>
-  <string name="stock_settings_decimals">Komakohad</string>
-  <string name="stock_settings_decimals_amounts_short">Kogused</string>
   <string name="stock_settings_decimals_prices_input">Komakohti hindades (sisestus)</string>
-  <string name="stock_settings_decimals_prices_input_short">Hinnad (sisestus)</string>
   <string name="stock_settings_decimals_prices_display">Komakohti hindades (kuvamine)</string>
-  <string name="stock_settings_decimals_prices_display_short">Hinnad (kuvamine)</string>
   <string name="stock_settings_auto_decimal_separator">Lisa hindadele koma automaatselt</string>
   <string name="stock_settings_auto_decimal_separator_hint">Kui see on sees, sisestad väärtuse alati koos komakohtadega ja koma lisatakse lubatud komakohtade arvu järgi</string>
   <string name="data_number_range_invalid">%1$s kuni %2$s, kuni %3$s komakohaga</string>
@@ -1431,7 +1414,6 @@
   <string name="recipe_produces_product_hint">Kui toode on valitud, lisatakse retsepti tarbimisel lattu üks ühik (portsjoni kohta, laoseisu koguseühikus)</string>
   <string name="recipe_save_hint">Salvesta retsept, et lisada koostisosi ja kaasatud retsepte</string>
   <string name="recipe_import">Impordi retsept</string>
-  <string name="recipe_import_url">Retseptilehe aadress</string>
   <string name="recipe_import_url_hint">Töötavad Chefkoch, Allrecipes, BBC Good Food ja enamik teisi retseptisaite. Retseptilehte saad jagada ka brauserist Grocyga.</string>
   <string name="recipe_import_action">Impordi</string>
   <string name="recipe_import_url_invalid">Sisesta veebilehe aadress, mis algab https://</string>
