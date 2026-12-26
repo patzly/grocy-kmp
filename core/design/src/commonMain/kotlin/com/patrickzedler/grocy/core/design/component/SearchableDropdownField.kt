@@ -1,7 +1,6 @@
 package com.patrickzedler.grocy.core.design.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +35,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
@@ -526,25 +523,18 @@ fun SearchableDropdownField(
                         // The whole field opens the choices; the field takes the focus without
                         // a keyboard, so one being typed into elsewhere closes. Screen readers
                         // use the field's actions.
-                        Box(
-                            Modifier
-                                .fillMaxSize()
-                                // Hover and press stay inside the field's rounded corners
-                                .clip(shape)
-                                .padding(
-                                    end = with(LocalDensity.current) { trailingWidth.toDp() },
-                                )
+                        FieldClickArea(
+                            shape = shape,
+                            excludedEnd = with(LocalDensity.current) { trailingWidth.toDp() },
+                            onClick = {
+                                (focusRequester ?: ownFocusRequester).requestFocus()
+                                toggleMenu()
+                            },
+                            // Hover and press like a field that opens a date picker
+                            clickModifier = Modifier
                                 .focusProperties { canFocus = false }
                                 .clearAndSetSemantics {}
-                                .clickCursor()
-                                .clickable(
-                                    interactionSource = null,
-                                    // Hover and press like a field that opens a date picker
-                                    indication = ripple(focusRingShape = shape),
-                                ) {
-                                    (focusRequester ?: ownFocusRequester).requestFocus()
-                                    toggleMenu()
-                                },
+                                .clickCursor(),
                         )
                     }
                     menu()

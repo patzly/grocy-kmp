@@ -5,10 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
@@ -25,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -47,6 +44,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.patrickzedler.grocy.core.design.component.DropdownOption
+import com.patrickzedler.grocy.core.design.component.FieldClickArea
 import com.patrickzedler.grocy.core.design.component.FieldLabel
 import com.patrickzedler.grocy.core.design.component.FormTextField
 import com.patrickzedler.grocy.core.design.component.FormTextFieldDefaults
@@ -325,26 +323,19 @@ fun TextItem(
             },
             overlay = onFieldClick?.let { onClick ->
                 { shape ->
-                    val excludedEnd = with(LocalDensity.current) { buttonArea.endWidth.toDp() }
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .onGloballyPositioned(buttonArea::onFieldPlaced)
-                            // Hover and press stay inside the field's rounded corners
-                            .clip(shape)
-                            .padding(end = excludedEnd)
+                    FieldClickArea(
+                        shape = shape,
+                        excludedEnd = with(LocalDensity.current) { buttonArea.endWidth.toDp() },
+                        onClick = {
+                            haptic.confirm()
+                            onClick()
+                        },
+                        modifier = Modifier.onGloballyPositioned(buttonArea::onFieldPlaced),
+                        enabled = enabled,
+                        role = Role.Button,
+                        clickModifier = Modifier
                             .clickCursor(enabled)
-                            .semantics { contentDescription = description }
-                            .clickable(
-                                enabled = enabled,
-                                role = Role.Button,
-                                interactionSource = null,
-                                // Hover and the keyboard's focus ring in the field's shape
-                                indication = ripple(focusRingShape = shape),
-                            ) {
-                                haptic.confirm()
-                                onClick()
-                            },
+                            .semantics { contentDescription = description },
                     )
                 }
             },

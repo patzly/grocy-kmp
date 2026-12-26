@@ -77,6 +77,9 @@ variant for every form. `TextFieldsTest` checks the rules that the sources show.
   220 dp fields had inside an item plus its 16 dp padding, so they go side by side in the same
   windows as then. Long labels, long values and three fields never share a row.
 - Hint and error are Material's supporting text below the field, an error replaces the hint.
+- A field that opens something on a tap, e.g. a date picker or its choices, shows hover and press
+  over the whole field in its shape, its buttons included, while the tap before them opens it
+  and they keep their own (`FieldClickArea`).
 - A camera that belongs to a field is in an item of its own right below it, up to the item's
   edges in its shape; its messages and buttons stand right on the item.
 - Buttons that belong to a field, e.g. unit or total price, http or https, stand without an item

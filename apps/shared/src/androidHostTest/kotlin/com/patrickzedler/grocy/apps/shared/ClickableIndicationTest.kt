@@ -18,11 +18,39 @@ class ClickableIndicationTest {
 
     @Test
     fun nothingClickableHidesItsIndication() {
-        val hiding = sources.filter { "indication = null" in it.readText() }
-            .map { it.relativeTo(root).path }
+        val hiding = sources.flatMap { file ->
+            val text = file.readText()
+            hiddenIndications(text).map { "${file.relativeTo(root).path}:${line(text, it)}" }
+        }
 
         assertEquals(emptyList(), hiding)
     }
+
+    @Test
+    fun anIndicationDrawnAroundTheClickIsNoHiddenOne() {
+        val hidden = "Modifier.clickable(interactionSource = source, indication = null) {}"
+        val drawnAround = """
+            Box(Modifier.indication(source, ripple())) {
+                Box(Modifier.clickable(interactionSource = source, indication = null) {})
+            }
+        """
+
+        assertEquals(1, hiddenIndications(hidden).size)
+        assertEquals(emptyList(), hiddenIndications(drawnAround))
+    }
+
+    /**
+     * Where a click shows no indication; one drawn around it with the same interactions, e.g.
+     * over a whole field whose click leaves out its buttons, shows it.
+     */
+    private fun hiddenIndications(text: String): List<Int> =
+        Regex("""indication = null""").findAll(text)
+            .filter { match ->
+                val chain = text.substring(0, match.range.first).lines().takeLast(CHAIN_LINES * 2)
+                chain.none { ".indication(" in it }
+            }
+            .map { it.range.first }
+            .toList()
 
     @Test
     fun shapedRipplesStayInsideTheirShape() {
