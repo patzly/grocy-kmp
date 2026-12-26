@@ -1141,6 +1141,7 @@
   <string name="booking_to_location">Til lokasjon</string>
   <string name="booking_no_stock_at_location">Det er ingen enheter på denne lokasjonen</string>
   <string name="booking_new_amount">Ny beholdning</string>
+  <string name="booking_applies_to_added">Produkter som legges til</string>
   <string name="booking_inventory_adds">Dette betyr at %1$s vil bli lagt til i beholdningen</string>
   <string name="booking_inventory_removes">Dette betyr at %1$s vil bli fjernet fra beholdningen</string>
   <string name="booking_purchased">La %1$s av %2$s i beholdningen</string>
