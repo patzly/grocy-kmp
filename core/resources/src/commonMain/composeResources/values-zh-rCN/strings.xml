@@ -356,8 +356,6 @@
   <string name="settings_reset_done">设置已重置</string>
   <string name="settings_server_demo">公共演示服务器</string>
   <string name="settings_server_demo_warning">你在这里输入的所有内容对所有人可见，并会一直保留，直到演示每天重置一次更改。</string>
-  <string name="settings_server_demo_dialog">你已登录到带有示例数据的 Grocy 公开演示。在演示每天重置一次之前，任何人都可以查看和更改你在这里输入的内容，因此请不要输入任何个人信息，例如姓名或地址。如需使用自己的数据，请在服务器设置中退出登录，然后登录到你自己的 Grocy 服务器。你也可以在那里选择其他语言的演示。</string>
-  <string name="settings_server_demo_open_settings">打开服务器设置</string>
   <string name="settings_server_demo_choose">选择其他演示服务器</string>
   <string name="settings_server_demo_servers">演示服务器</string>
   <string name="settings_server_demo_servers_info">Grocy 的每个公开演示都以一种语言设置，并拥有自己的数据。</string>
