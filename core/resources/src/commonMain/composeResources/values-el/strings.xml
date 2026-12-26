@@ -648,6 +648,11 @@
   <string name="product_due_type_expiration_hint">Το προϊόν δεν είναι ασφαλές να καταναλωθεί αφού παρέλθει η ημερομηνία λήξης του</string>
   <string name="product_due_days">Προεπιλεγμένες ημέρες λήξης</string>
   <string name="product_days_until_due">Ημέρες έως τη λήξη</string>
+  <string name="product_due_purchased">Αγορά</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">ημέρα</item>
+    <item quantity="other">ημέρες</item>
+  </plurals>
   <string name="product_due_days_hint">Κατά τις αγορές, αυτός ο αριθμός ημερών θα προστίθεται στη σημερινή ημερομηνία για την προτεινόμενη ημερομηνία λήξης (-1 σημαίνει ότι αυτό το προϊόν δεν θα λήξει ποτέ)</string>
   <string name="product_due_days_pick">Μέτρηση ημερών έως μια ημερομηνία</string>
   <string name="scanner_due_dates">Ημερομηνίες λήξης</string>
@@ -676,10 +681,13 @@
   <string name="product_due_days_scan_invalid_title">Καμία ημερομηνία στο μέλλον</string>
   <string name="product_due_days_scan_invalid">Η σαρωμένη ημερομηνία %1$s δεν είναι μετά από σήμερα, οπότε δεν μετρώνται ημέρες μέχρι αυτήν.</string>
   <string name="product_due_days_after_open">Προεπιλεγμένες ημέρες λήξης μετά το άνοιγμα</string>
+  <string name="product_due_opened">Άνοιγμα</string>
   <string name="product_due_days_after_open_hint">Όταν αυτό το προϊόν επισημανθεί ως ανοιγμένο, η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών, αλλά μόνο αν η νέα ημερομηνία δεν είναι μετά την αρχική ημερομηνία λήξης (η τιμή 0 το απενεργοποιεί)</string>
   <string name="product_due_days_after_freezing">Προεπιλεγμένες ημέρες λήξης μετά την κατάψυξη</string>
+  <string name="product_due_frozen">Κατάψυξη</string>
   <string name="product_due_days_after_freezing_hint">Κατά τη μετακίνηση αυτού του προϊόντος σε τοποθεσία καταψύκτη (δηλαδή κατά την κατάψυξη), η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών (-1 σημαίνει ότι αυτό το προϊόν δεν θα λήξει ποτέ)</string>
   <string name="product_due_days_after_thawing">Προεπιλεγμένες ημέρες λήξης μετά την απόψυξη</string>
+  <string name="product_due_thawed">Απόψυξη</string>
   <string name="product_due_days_after_thawing_hint">Κατά τη μετακίνηση αυτού του προϊόντος από τοποθεσία καταψύκτη (δηλαδή κατά την απόψυξη), η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών</string>
   <string name="product_should_not_be_frozen">Δεν πρέπει να καταψύχεται</string>
   <string name="product_should_not_be_frozen_hint">Όταν είναι ενεργό, κατά τη μετακίνηση αυτού του προϊόντος σε τοποθεσία καταψύκτη (δηλαδή κατά την κατάψυξη), θα εμφανίζεται προειδοποίηση</string>
