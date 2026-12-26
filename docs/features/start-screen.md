@@ -8,6 +8,9 @@ messages above its tables and opens every area.
 - Warnings first, each a group of its own (`WarningItem`): Grocy's public demo, a client
   certificate missing on this device (after moving to a new phone), a Grocy older than the app
   supports, and pending offline changes.
+  The demo's warning opens a dialog that warns in detail (`DemoServerWarning`), with a button
+  below its text to the server settings, where another demo or the own server is chosen; the
+  other warnings lead straight to where they are dealt with.
 - Then one section per area the server has (`StartSection.isAvailable`): stock overview and
   shopping list, recipes and meal plan, chores, tasks, batteries, equipment, calendar, the
   userentities shown in Grocy's sidebar, master data. Each tells about its data in Grocy's

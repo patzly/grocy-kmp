@@ -390,6 +390,8 @@
   <string name="settings_reset_done">Settings reset</string>
   <string name="settings_server_demo">Public demo server</string>
   <string name="settings_server_demo_warning">Everything you enter here is visible to everyone and stays so until the demo resets its changes once a day.</string>
+  <string name="settings_server_demo_dialog">You are logged in to Grocy’s public demo with sample data. Everyone can see and change what you enter here until the demo resets once a day, so don’t enter anything personal like names or addresses. For your own data, log out in the server settings and log in to your own Grocy server. There you can also choose a demo in another language.</string>
+  <string name="settings_server_demo_open_settings">Open server settings</string>
   <string name="settings_server_demo_choose">Choose another demo server</string>
   <string name="settings_server_demo_servers">Demo servers</string>
   <string name="settings_server_demo_servers_info">Each public demo of Grocy is set up in one language and has its own data.</string>

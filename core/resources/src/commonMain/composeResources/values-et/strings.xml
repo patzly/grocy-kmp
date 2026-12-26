@@ -365,6 +365,8 @@
   <string name="settings_reset_done">Seaded nullitud</string>
   <string name="settings_server_demo">Avalik demoserver</string>
   <string name="settings_server_demo_warning">Kõik, mida siia sisestad, on kõigile nähtav ja jääb nii, kuni demo lähtestab oma muudatused kord päevas.</string>
+  <string name="settings_server_demo_dialog">Oled sisse logitud Grocy avalikku demosse näidisandmetega. Igaüks saab näha ja muuta seda, mida siia sisestad, kuni demo kord päevas lähtestatakse, seega ära sisesta midagi isiklikku, näiteks nimesid või aadresse. Oma andmete jaoks logi serveri seadetes välja ja logi sisse oma Grocy serverisse. Seal saad valida ka teises keeles demo.</string>
+  <string name="settings_server_demo_open_settings">Ava serveri seaded</string>
   <string name="settings_server_demo_choose">Vali teine demoserver</string>
   <string name="settings_server_demo_servers">Demoserverid</string>
   <string name="settings_server_demo_servers_info">Iga Grocy avalik demo on seadistatud ühes keeles ja sellel on oma andmed.</string>

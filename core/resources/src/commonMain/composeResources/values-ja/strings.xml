@@ -356,6 +356,8 @@
   <string name="settings_reset_done">設定をリセットしました</string>
   <string name="settings_server_demo">公開デモサーバー</string>
   <string name="settings_server_demo_warning">ここで入力した内容はすべて誰でも見ることができ、デモが1日に1回変更をリセットするまでそのまま残ります。</string>
+  <string name="settings_server_demo_dialog">サンプルデータ入りの Grocy 公開デモにログインしています。デモは1日1回リセットされますが、それまではここに入力した内容を誰でも閲覧・変更できます。名前や住所など個人的な情報は入力しないでください。自分のデータを使うには、サーバー設定でログアウトして自分の Grocy サーバーにログインしてください。そこでは別の言語のデモも選べます。</string>
+  <string name="settings_server_demo_open_settings">サーバー設定を開く</string>
   <string name="settings_server_demo_choose">別のデモサーバーを選択</string>
   <string name="settings_server_demo_servers">デモサーバー</string>
   <string name="settings_server_demo_servers_info">Grocyの公開デモはそれぞれ1つの言語で設定され、独自のデータを持っています。</string>

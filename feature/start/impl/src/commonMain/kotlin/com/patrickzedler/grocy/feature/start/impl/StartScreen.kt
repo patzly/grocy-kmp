@@ -332,10 +332,10 @@ private fun StartContent(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
     ) {
-        // Above everything, the server settings it opens tell more and switch the demo
+        // Above everything, its dialog warns in detail and leads to the server settings
         if (isDemoServer) {
             segmentedGroup(key = "demo") {
-                DemoServerWarning(onClick = onWarningClick)
+                DemoServerWarning(onServerSettingsClick = onWarningClick)
             }
         }
         // The server refuses the requests without it, so this comes first too

@@ -374,6 +374,8 @@
   <string name="settings_reset_done">ההגדרות אופסו</string>
   <string name="settings_server_demo">שרת הדגמה ציבורי</string>
   <string name="settings_server_demo_warning">כל מה שתזינו כאן גלוי לכולם ונשאר כך עד שההדגמה מאפסת את השינויים שלה פעם ביום.</string>
+  <string name="settings_server_demo_dialog">התחברת להדגמה הציבורית של Grocy עם נתונים לדוגמה. כל אחד יכול לראות ולשנות את מה שתזין כאן עד שההדגמה מתאפסת פעם ביום, לכן אל תזין שום דבר אישי, כמו שמות או כתובות. עבור הנתונים שלך, התנתק בהגדרות השרת והתחבר לשרת Grocy משלך. שם תוכל גם לבחור הדגמה בשפה אחרת.</string>
+  <string name="settings_server_demo_open_settings">פתיחת הגדרות השרת</string>
   <string name="settings_server_demo_choose">בחירת שרת הדגמה אחר</string>
   <string name="settings_server_demo_servers">שרתי הדגמה</string>
   <string name="settings_server_demo_servers_info">כל הדגמה ציבורית של Grocy מוגדרת בשפה אחת ויש לה נתונים משלה.</string>

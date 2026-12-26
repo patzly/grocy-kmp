@@ -374,6 +374,8 @@
   <string name="settings_reset_done">Setări resetate</string>
   <string name="settings_server_demo">Server demo public</string>
   <string name="settings_server_demo_warning">Tot ce introduceți aici este vizibil pentru toți și rămâne așa până când demo-ul își resetează modificările o dată pe zi.</string>
+  <string name="settings_server_demo_dialog">Ești conectat la demo-ul public Grocy cu date de exemplu. Oricine poate vedea și modifica ce introduci aici până când demo-ul se resetează o dată pe zi, așa că nu introduce nimic personal, cum ar fi nume sau adrese. Pentru datele tale, deconectează-te din setările serverului și conectează-te la propriul server Grocy. Acolo poți alege și un demo în altă limbă.</string>
+  <string name="settings_server_demo_open_settings">Deschide setările serverului</string>
   <string name="settings_server_demo_choose">Alegeți alt server demo</string>
   <string name="settings_server_demo_servers">Servere demo</string>
   <string name="settings_server_demo_servers_info">Fiecare demo public Grocy este configurat într-o singură limbă și are propriile date.</string>

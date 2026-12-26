@@ -29,8 +29,9 @@ Help, Send feedback and the log in its menu. The app's own settings are kept on 
 
 ## Server
 
-- On a demo the warning first; the address then switches between Grocy's demos in every language
-  (a demo that is down never replaces a working one).
+- On a demo the warning first, its dialog without the way to the settings it is in; the address
+  then switches between Grocy's demos in every language (a demo that is down never replaces a
+  working one).
 - "Logged in as", the Grocy version with a check against Grocy's newest release, "Logout" (no
   question: the session stays), "Reload configuration" (then asks to restart) and the current
   server configuration.
