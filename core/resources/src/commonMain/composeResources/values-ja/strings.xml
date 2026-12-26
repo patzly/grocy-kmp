@@ -628,6 +628,10 @@
   <string name="product_due_type_expiration_hint">期限を過ぎると安全に摂取できない物品です</string>
   <string name="product_due_days">既定の期限日数</string>
   <string name="product_days_until_due">期限日数</string>
+  <string name="product_due_purchased">購入後</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="other">日</item>
+  </plurals>
   <string name="product_due_days_hint">購入日にこの日数を足した日が期限として提案されます (-1を入力すると、期限がない物品として登録されます)</string>
   <string name="product_due_days_pick">日付までの日数を数える</string>
   <string name="scanner_due_dates">期限</string>
@@ -656,10 +660,13 @@
   <string name="product_due_days_scan_invalid_title">未来の日付ではありません</string>
   <string name="product_due_days_scan_invalid">スキャンした日付 %1$s は今日より後ではないため、日数を数えられません。</string>
   <string name="product_due_days_after_open">既定の開封後期限日数</string>
+  <string name="product_due_opened">開封後</string>
   <string name="product_due_days_after_open_hint">この物品が開封済みになると、開封日にこの日数を足した日が期限になります。元の期限より長くなる場合は期限は変更されません(値が0の場合は無効化されます)</string>
   <string name="product_due_days_after_freezing">既定の冷凍後期限日数</string>
+  <string name="product_due_frozen">冷凍後</string>
   <string name="product_due_days_after_freezing_hint">この物品の保管場所を冷凍庫に移動する(冷凍する)と、冷凍日にこの日数を足した日が期限になります (-1を入力すると、期限がない物品として登録されます)</string>
   <string name="product_due_days_after_thawing">既定の解凍後期限日数</string>
+  <string name="product_due_thawed">解凍後</string>
   <string name="product_due_days_after_thawing_hint">この物品の保管場所を冷凍庫から移動する(解凍する)と、解凍日にこの日数を足した日が期限になります</string>
   <string name="product_should_not_be_frozen">冷凍禁止</string>
   <string name="product_should_not_be_frozen_hint">チェックを入れると、この物品を冷凍庫に移動(冷凍)する前に警告が表示されます</string>
