@@ -1141,6 +1141,7 @@
   <string name="booking_to_location">A la ubicació</string>
   <string name="booking_no_stock_at_location">No hi ha estoc d’aquest producte en aquesta ubicació</string>
   <string name="booking_new_amount">Estoc nou</string>
+  <string name="booking_applies_to_added">Productes afegits</string>
   <string name="booking_inventory_adds">És a dir, s’afegiran %1$s a l’estoc</string>
   <string name="booking_inventory_removes">És a dir, es trauran %1$s de l’estoc</string>
   <string name="booking_purchased">%1$s de %2$s afegit a l’estoc</string>
