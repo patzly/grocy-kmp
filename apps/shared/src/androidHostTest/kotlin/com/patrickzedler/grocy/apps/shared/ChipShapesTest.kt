@@ -52,11 +52,10 @@ class ChipShapesTest {
         val open = text.indexOf("OutlinedButton(", text.indexOf("fun ClearFilterButton("))
         val arguments = arguments(text, open + "OutlinedButton".length)
 
-        val shapes = text.substringAfter("fun clearFilterButtonShapes(").substringBefore("\n}\n")
 
-        // Square, as the migration asks of buttons that replace assist chips
-        assertTrue("shapes = clearFilterButtonShapes(" in arguments)
-        assertTrue("shape = ButtonDefaults.squareShape" in shapes)
+        // Round like any button of its size, so it doesn't pass for one of the chips beside it
+        assertTrue("shapes = ButtonDefaults.shapesFor(height)," in arguments)
+        assertTrue("squareShape" !in text)
         assertTrue("colors =" !in arguments && "border =" !in arguments)
         assertTrue("elevation =" !in arguments)
     }

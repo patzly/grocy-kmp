@@ -15,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.ChipShapes
 import androidx.compose.material3.DropdownMenuGroup
@@ -129,8 +128,9 @@ fun ToggleFilterChip(label: String, selected: Boolean, onSelectedChange: (Boolea
 }
 
 /**
- * "Clear filter": an action, so Material's square outlined button in extra small (the expressive
- * migration replaces assist chips with it), unchanged, with the reset icon. Small in large chips.
+ * "Clear filter": an action, so Material's outlined button in extra small, unchanged with its
+ * round shape, so it doesn't pass for one of the chips beside it; with the reset icon. Small in
+ * large chips.
  */
 @Composable
 fun ClearFilterButton(onClick: () -> Unit) {
@@ -141,7 +141,7 @@ fun ClearFilterButton(onClick: () -> Unit) {
             haptic.confirm()
             onClick()
         },
-        shapes = clearFilterButtonShapes(LocalChipSize.current),
+        shapes = ButtonDefaults.shapesFor(height),
         modifier = Modifier.heightIn(min = height).clickCursor(),
         contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
     ) {
@@ -157,16 +157,6 @@ fun ClearFilterButton(onClick: () -> Unit) {
         )
     }
 }
-
-/** Material's square shape, which the migration asks of buttons that replace assist chips. */
-@Composable
-private fun clearFilterButtonShapes(size: ChipSize): ButtonShapes = ButtonDefaults.shapes(
-    shape = ButtonDefaults.squareShape,
-    pressedShape = when (size) {
-        ChipSize.DEFAULT -> ButtonDefaults.extraSmallPressedShape
-        ChipSize.LARGE -> ButtonDefaults.pressedShape
-    },
-)
 
 /** Material's extra small button beside default chips, its small one beside large chips. */
 internal fun clearFilterButtonHeight(size: ChipSize): Dp = when (size) {

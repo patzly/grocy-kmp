@@ -48,9 +48,9 @@ number of objects once known.
   sideways to the screen's edges. Chips keep Material's expressive tonal colors and have no
   elevation in any state, like the guidelines show them (Compose's default raises a selected
   chip on hover, which the web draws as a dark frame).
-  "Clear filter" is an action, and the expressive migration replaces assist chips with square
-  buttons: Material's outlined button in extra small with its square shape, else unchanged
-  (small beside the shopping mode's large chips).
+  "Clear filter" is an action: Material's outlined button in extra small, unchanged with its
+  round shape (small beside the shopping mode's large chips). The square shape the expressive
+  migration suggests for buttons replacing assist chips made it pass for one of the chips.
 - "Ungrouped" for products without a product group is offered like on Grocy's spendings report.
 - The search is an item of its own below the chips; back closes it first.
 - Searches that find barcodes (stock overview, shopping list, products) have a camera button
