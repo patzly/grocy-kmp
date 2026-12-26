@@ -1141,7 +1141,6 @@
   <string name="booking_to_location">Στην τοποθεσία</string>
   <string name="booking_no_stock_at_location">Δεν υπάρχουν διαθέσιμες μονάδες σε αυτήν την τοποθεσία</string>
   <string name="booking_new_amount">Νέα ποσότητα αποθέματος</string>
-  <string name="booking_applies_to_added">Ποσότητα που προστίθεται</string>
   <string name="booking_inventory_adds">Αυτό σημαίνει ότι το %1$s θα προστεθεί στο απόθεμα</string>
   <string name="booking_inventory_removes">Αυτό σημαίνει ότι το %1$s θα αφαιρεθεί από το απόθεμα</string>
   <string name="booking_purchased">Προστέθηκαν %1$s %2$s στο απόθεμα</string>
