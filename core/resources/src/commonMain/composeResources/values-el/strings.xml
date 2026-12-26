@@ -321,6 +321,7 @@
   <string name="settings_network">Δίκτυο</string>
   <string name="settings_network_proxy">Διακομιστής μεσολάβησης</string>
   <string name="settings_network_connection">Σύνδεση</string>
+  <string name="settings_network_loading_timeout">Χρονικό όριο φόρτωσης σε δευτερόλεπτα</string>
   <string name="settings_network_loading_timeout_hint">Πόσο περιμένει η εφαρμογή τον διακομιστή πριν εμφανίσει σφάλμα</string>
   <string name="settings_network_tor">Χρήση Tor</string>
   <string name="settings_network_tor_hint">Απαιτεί το Orbot</string>
@@ -629,6 +630,7 @@
   <string name="product_location">Προεπιλεγμένη τοποθεσία</string>
   <string name="product_location_required">Απαιτείται τοποθεσία</string>
   <string name="product_consume_location">Προεπιλεγμένη τοποθεσία κατανάλωσης</string>
+  <string name="product_consume_location_short">Τοποθεσία κατανάλωσης</string>
   <string name="product_consume_location_hint">Οι καταχωρήσεις αποθεμάτων σε αυτή την τοποθεσία θα καταναλώνονται πρώτες</string>
   <string name="product_move_on_open">Μετακίνηση κατά το άνοιγμα</string>
   <string name="product_move_on_open_hint">Όταν είναι ενεργό, κατά την επισήμανση αυτού του προϊόντος ως ανοιγμένου, η αντίστοιχη ποσότητα θα μετακινείται στην προεπιλεγμένη τοποθεσία κατανάλωσης</string>
@@ -645,6 +647,7 @@
   <string name="product_due_type_expiration">Ανάλωση έως</string>
   <string name="product_due_type_expiration_hint">Το προϊόν δεν είναι ασφαλές να καταναλωθεί αφού παρέλθει η ημερομηνία λήξης του</string>
   <string name="product_due_days">Προεπιλεγμένες ημέρες λήξης</string>
+  <string name="product_days_until_due">Ημέρες έως τη λήξη</string>
   <string name="product_due_days_hint">Κατά τις αγορές, αυτός ο αριθμός ημερών θα προστίθεται στη σημερινή ημερομηνία για την προτεινόμενη ημερομηνία λήξης (-1 σημαίνει ότι αυτό το προϊόν δεν θα λήξει ποτέ)</string>
   <string name="product_due_days_pick">Μέτρηση ημερών έως μια ημερομηνία</string>
   <string name="scanner_due_dates">Ημερομηνίες λήξης</string>
@@ -673,21 +676,28 @@
   <string name="product_due_days_scan_invalid_title">Καμία ημερομηνία στο μέλλον</string>
   <string name="product_due_days_scan_invalid">Η σαρωμένη ημερομηνία %1$s δεν είναι μετά από σήμερα, οπότε δεν μετρώνται ημέρες μέχρι αυτήν.</string>
   <string name="product_due_days_after_open">Προεπιλεγμένες ημέρες λήξης μετά το άνοιγμα</string>
+  <string name="product_days_after_open">Ημέρες μετά το άνοιγμα</string>
   <string name="product_due_days_after_open_hint">Όταν αυτό το προϊόν επισημανθεί ως ανοιγμένο, η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών, αλλά μόνο αν η νέα ημερομηνία δεν είναι μετά την αρχική ημερομηνία λήξης (η τιμή 0 το απενεργοποιεί)</string>
   <string name="product_due_days_after_freezing">Προεπιλεγμένες ημέρες λήξης μετά την κατάψυξη</string>
+  <string name="product_days_after_freezing">Ημέρες μετά την κατάψυξη</string>
   <string name="product_due_days_after_freezing_hint">Κατά τη μετακίνηση αυτού του προϊόντος σε τοποθεσία καταψύκτη (δηλαδή κατά την κατάψυξη), η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών (-1 σημαίνει ότι αυτό το προϊόν δεν θα λήξει ποτέ)</string>
   <string name="product_due_days_after_thawing">Προεπιλεγμένες ημέρες λήξης μετά την απόψυξη</string>
+  <string name="product_days_after_thawing">Ημέρες μετά την απόψυξη</string>
   <string name="product_due_days_after_thawing_hint">Κατά τη μετακίνηση αυτού του προϊόντος από τοποθεσία καταψύκτη (δηλαδή κατά την απόψυξη), η ημερομηνία λήξης θα αντικατασταθεί από τη σημερινή + αυτόν τον αριθμό ημερών</string>
   <string name="product_should_not_be_frozen">Δεν πρέπει να καταψύχεται</string>
   <string name="product_should_not_be_frozen_hint">Όταν είναι ενεργό, κατά τη μετακίνηση αυτού του προϊόντος σε τοποθεσία καταψύκτη (δηλαδή κατά την κατάψυξη), θα εμφανίζεται προειδοποίηση</string>
   <string name="product_product_group">Ομάδα προϊόντων</string>
   <string name="product_qu_stock">Μονάδα ποσότητας αποθέματος</string>
+  <string name="product_qu_stock_short">Απόθεμα</string>
   <string name="product_qu_stock_hint">Αφού αυτό το προϊόν βρεθεί μία φορά σε απόθεμα και η επιθυμητή μονάδα ποσότητας δεν μπορεί να επιλεγεί εδώ, δημιουργήστε πρώτα μια αντίστοιχη μετατροπή μονάδας</string>
   <string name="product_qu_purchase">Προεπιλεγμένη μονάδα ποσότητας αγοράς</string>
+  <string name="product_qu_purchase_short">Αγορά</string>
   <string name="product_qu_purchase_hint">Αυτή είναι η προεπιλεγμένη μονάδα ποσότητας κατά την αγορά και κατά την προσθήκη αυτού του προϊόντος στη λίστα αγορών</string>
   <string name="product_qu_consume">Προεπιλεγμένη μονάδα ποσότητας κατανάλωσης</string>
+  <string name="product_qu_consume_short">Κατανάλωση</string>
   <string name="product_qu_consume_hint">Αυτή είναι η προεπιλεγμένη μονάδα ποσότητας κατά την κατανάλωση αυτού του προϊόντος</string>
   <string name="product_qu_price">Μονάδα ποσότητας για τιμές</string>
+  <string name="product_qu_price_short">Τιμή</string>
   <string name="product_qu_price_hint">Οι τιμές αυτού του προϊόντος θα εμφανίζονται ως προς αυτή τη μονάδα ποσότητας</string>
   <string name="product_qu_required">Απαιτείται μονάδα ποσότητας</string>
   <string name="product_tare_weight_handling">Χειρισμός απόβαρου</string>
@@ -709,6 +719,7 @@
   <string name="product_auto_reprint_label">Αυτόματη επανεκτύπωση ετικέτας καταχώρισης αποθέματος</string>
   <string name="product_auto_reprint_label_hint">Όταν είναι ενεργό, η αυτόματη αλλαγή της ημερομηνίας λήξης μιας καταχώρισης αποθέματος (με άνοιγμα/κατάψυξη/απόψυξη και ορισμένες τις αντίστοιχες προεπιλεγμένες ημέρες λήξης) θα επανεκτυπώνει την ετικέτα της</string>
   <string name="product_price_type">Προεπιλεγμένος τύπος τιμής αγοράς</string>
+  <string name="product_purchase_price_type">Τύπος τιμής αγοράς</string>
   <string name="product_price_type_hint">Θα χρησιμοποιείται ως προεπιλεγμένος τύπος τιμής κατά την αγορά</string>
   <string name="product_price_type_unspecified">Δεν καθορίστηκε</string>
   <string name="product_price_type_unit">Τιμή μονάδας</string>
@@ -812,6 +823,7 @@
   <string name="battery_form_title">Μπαταρία</string>
   <string name="battery_form_title_new">Νέα μπαταρία</string>
   <string name="battery_used_in">Χρησιμοποιείται σε</string>
+  <string name="battery_charge_interval">Διάστημα κύκλου φόρτισης (ημέρες)</string>
   <string name="battery_charge_interval_hint">0 σημαίνει ότι οι προτάσεις για τον επόμενο κύκλο φόρτισης είναι απενεργοποιημένες</string>
   <string name="task_category_form_title">Κατηγορία εργασιών</string>
   <string name="task_category_form_title_new">Νέα κατηγορία εργασιών</string>
@@ -1061,6 +1073,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Από προεπιλογή η επισκόπηση αποθεμάτων εμφανίζει όλα τα προϊόντα που βρίσκονται σε απόθεμα ή κάτω από την ελάχιστη ποσότητά τους - με αυτή τη ρύθμιση εμφανίζονται πάντα όλα τα (ενεργά) προϊόντα</string>
   <string name="stock_settings_purchase">Αγορά</string>
   <string name="stock_settings_purchase_amount">Προεπιλεγμένη ποσότητα αγοράς</string>
+  <string name="stock_settings_default_amount">Προεπιλεγμένη ποσότητα</string>
   <string name="stock_settings_show_purchased_date">Εμφάνιση της ημερομηνίας αγοράς στις σελίδες αγοράς και απογραφής</string>
   <string name="stock_settings_show_purchased_date_hint">Αλλιώς η ημερομηνία αγοράς είναι η σημερινή</string>
   <string name="stock_settings_due_date_warning">Προειδοποίηση όταν το αγορασμένο προϊόν λήγει νωρίτερα από το απόθεμα</string>
@@ -1068,8 +1081,12 @@
   <string name="stock_settings_consume_amount">Προεπιλεγμένη ποσότητα κατανάλωσης</string>
   <string name="stock_settings_use_quick_consume">Χρήση της «ποσότητας γρήγορης κατανάλωσης» του προϊόντος</string>
   <string name="stock_settings_decimals_amounts">Επιτρεπόμενα δεκαδικά ψηφία για ποσότητες</string>
+  <string name="stock_settings_decimals">Δεκαδικά ψηφία</string>
+  <string name="stock_settings_decimals_amounts_short">Ποσότητες</string>
   <string name="stock_settings_decimals_prices_input">Επιτρεπόμενα δεκαδικά ψηφία για τιμές (εισαγωγή)</string>
+  <string name="stock_settings_decimals_prices_input_short">Τιμές (εισαγωγή)</string>
   <string name="stock_settings_decimals_prices_display">Επιτρεπόμενα δεκαδικά ψηφία για τιμές (εμφάνιση)</string>
+  <string name="stock_settings_decimals_prices_display_short">Τιμές (εμφάνιση)</string>
   <string name="stock_settings_auto_decimal_separator">Αυτόματη προσθήκη υποδιαστολής στα πεδία τιμών</string>
   <string name="stock_settings_auto_decimal_separator_hint">Όταν είναι ενεργό, πρέπει πάντα να εισάγετε την τιμή μαζί με τα δεκαδικά ψηφία και η υποδιαστολή προστίθεται αυτόματα με βάση τα επιτρεπόμενα δεκαδικά ψηφία</string>
   <string name="data_number_range_invalid">Από %1$s έως %2$s, με έως %3$s δεκαδικά</string>
@@ -1414,6 +1431,7 @@
   <string name="recipe_produces_product_hint">Όταν επιλεγεί ένα προϊόν, με την κατανάλωση αυτής της συνταγής θα προστεθεί στο απόθεμα μία μονάδα (ανά μερίδα, στη μονάδα αποθέματος)</string>
   <string name="recipe_save_hint">Αποθηκεύστε τη συνταγή για να προσθέσετε συστατικά και συμπεριλαμβανόμενες συνταγές</string>
   <string name="recipe_import">Εισαγωγή συνταγής</string>
+  <string name="recipe_import_url">Διεύθυνση της σελίδας συνταγής</string>
   <string name="recipe_import_url_hint">Λειτουργούν το Chefkoch, το Allrecipes, το BBC Good Food και οι περισσότεροι άλλοι ιστότοποι συνταγών. Μπορείτε επίσης να κοινοποιήσετε μια σελίδα συνταγής από το πρόγραμμα περιήγησης στο Grocy.</string>
   <string name="recipe_import_action">Εισαγωγή</string>
   <string name="recipe_import_url_invalid">Εισαγάγετε τη διεύθυνση μιας ιστοσελίδας που ξεκινά με https://</string>
