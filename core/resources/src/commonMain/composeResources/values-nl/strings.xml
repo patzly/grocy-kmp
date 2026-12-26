@@ -648,11 +648,6 @@
   <string name="product_due_type_expiration_hint">Het product mag na deze datum niet meer worden gebruikt</string>
   <string name="product_due_days">Standaard aantal dagen houdbaar</string>
   <string name="product_days_until_due">Dagen houdbaar</string>
-  <string name="product_due_purchased">Gekocht</string>
-  <plurals name="product_due_days_suffix">
-    <item quantity="one">dag</item>
-    <item quantity="other">dagen</item>
-  </plurals>
   <string name="product_due_days_hint">Bij aankoop worden deze dagen bij vandaag opgeteld als voorgestelde vervaldatum (-1: verloopt nooit)</string>
   <string name="product_due_days_pick">Dagen tot een datum tellen</string>
   <string name="scanner_due_dates">Vervaldata</string>
@@ -681,13 +676,10 @@
   <string name="product_due_days_scan_invalid_title">Geen datum in de toekomst</string>
   <string name="product_due_days_scan_invalid">De gescande datum %1$s ligt niet na vandaag, dus er kunnen geen dagen tot die datum worden geteld.</string>
   <string name="product_due_days_after_open">Dagen houdbaar na openen</string>
-  <string name="product_due_opened">Geopend</string>
   <string name="product_due_days_after_open_hint">Bij openen wordt de vervaldatum vandaag + deze dagen, als dat niet na de oorspronkelijke datum valt (0 schakelt dit uit)</string>
   <string name="product_due_days_after_freezing">Dagen houdbaar na invriezen</string>
-  <string name="product_due_frozen">Ingevroren</string>
   <string name="product_due_days_after_freezing_hint">Bij verplaatsen naar een vriezer wordt de vervaldatum vandaag + deze dagen (-1: verloopt nooit)</string>
   <string name="product_due_days_after_thawing">Dagen houdbaar na ontdooien</string>
-  <string name="product_due_thawed">Ontdooid</string>
   <string name="product_due_days_after_thawing_hint">Bij verplaatsen uit een vriezer wordt de vervaldatum vandaag + deze dagen</string>
   <string name="product_should_not_be_frozen">Mag niet worden ingevroren</string>
   <string name="product_should_not_be_frozen_hint">Toont een waarschuwing bij verplaatsen van dit product naar een vriezer</string>
