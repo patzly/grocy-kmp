@@ -331,7 +331,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="settings_network">Red</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Conexión</string>
-  <string name="settings_network_loading_timeout">Tiempo de espera de carga en segundos</string>
   <string name="settings_network_loading_timeout_hint">Cuánto espera la aplicación al servidor antes de mostrar un error</string>
   <string name="settings_network_tor">Usar Tor</string>
   <string name="settings_network_tor_hint">Requiere Orbot</string>
@@ -651,7 +650,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_location">Ubicación predeterminada</string>
   <string name="product_location_required">Es necesaria una ubicación</string>
   <string name="product_consume_location">Ubicación de consumo predeterminada</string>
-  <string name="product_consume_location_short">Ubicación de consumo</string>
   <string name="product_consume_location_hint">Las entradas de stock en esta ubicación se consumirán primero</string>
   <string name="product_move_on_open">Mover al abrir</string>
   <string name="product_move_on_open_hint">Si está activado, al marcar este producto como abierto, la cantidad abierta se mueve a la ubicación de consumo predeterminada</string>
@@ -668,7 +666,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_due_type_expiration">Fecha de caducidad</string>
   <string name="product_due_type_expiration_hint">El producto ya no es seguro de consumir tras esta fecha</string>
   <string name="product_due_days">Días hasta la fecha límite predeterminados</string>
-  <string name="product_days_until_due">Días hasta la fecha límite</string>
   <string name="product_due_days_hint">Al comprar, la fecha límite propuesta es hoy más este número de días (-1: sin fecha límite)</string>
   <string name="product_due_days_pick">Contar los días hasta una fecha</string>
   <string name="scanner_due_dates">Fechas límite</string>
@@ -697,28 +694,21 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_due_days_scan_invalid_title">Ninguna fecha en el futuro</string>
   <string name="product_due_days_scan_invalid">La fecha escaneada %1$s no es posterior a hoy, así que no se pueden contar días hasta ella.</string>
   <string name="product_due_days_after_open">Días hasta la fecha límite tras abrir</string>
-  <string name="product_days_after_open">Días tras abrir</string>
   <string name="product_due_days_after_open_hint">Al marcar este producto como abierto, la fecha límite pasa a ser hoy más este número de días, pero solo si no es posterior a la original (0 lo desactiva)</string>
   <string name="product_due_days_after_freezing">Días hasta la fecha límite tras congelar</string>
-  <string name="product_days_after_freezing">Días tras congelar</string>
   <string name="product_due_days_after_freezing_hint">Al mover este producto a un congelador, la fecha límite pasa a ser hoy más este número de días (-1: sin fecha límite)</string>
   <string name="product_due_days_after_thawing">Días hasta la fecha límite tras descongelar</string>
-  <string name="product_days_after_thawing">Días tras descongelar</string>
   <string name="product_due_days_after_thawing_hint">Al sacar este producto de un congelador, la fecha límite pasa a ser hoy más este número de días</string>
   <string name="product_should_not_be_frozen">No debe congelarse</string>
   <string name="product_should_not_be_frozen_hint">Si está activado, se muestra un aviso al mover este producto a un congelador</string>
   <string name="product_product_group">Grupo de productos</string>
   <string name="product_qu_stock">Unidad de stock</string>
-  <string name="product_qu_stock_short">Stock</string>
   <string name="product_qu_stock_hint">Si este producto ya ha estado en stock y la unidad deseada no se puede elegir aquí, crea primero la conversión de unidades correspondiente</string>
   <string name="product_qu_purchase">Unidad de compra predeterminada</string>
-  <string name="product_qu_purchase_short">Compra</string>
   <string name="product_qu_purchase_hint">Unidad predeterminada al comprar y al añadir este producto a la lista de la compra</string>
   <string name="product_qu_consume">Unidad de consumo predeterminada</string>
-  <string name="product_qu_consume_short">Consumo</string>
   <string name="product_qu_consume_hint">Unidad predeterminada al consumir este producto</string>
   <string name="product_qu_price">Unidad para los precios</string>
-  <string name="product_qu_price_short">Precio</string>
   <string name="product_qu_price_hint">Los precios de este producto se muestran para esta unidad</string>
   <string name="product_qu_required">Es necesaria una unidad</string>
   <string name="product_tare_weight_handling">Activar gestión de tara</string>
@@ -740,7 +730,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="product_auto_reprint_label">Reimprimir automáticamente la etiqueta de la entrada de stock</string>
   <string name="product_auto_reprint_label_hint">Si está activado, la etiqueta de una entrada de stock se reimprime cuando su fecha límite cambia automáticamente (al abrir, congelar o descongelar con días predeterminados definidos)</string>
   <string name="product_price_type">Tipo de precio de compra predeterminado</string>
-  <string name="product_purchase_price_type">Tipo de precio de compra</string>
   <string name="product_price_type_hint">Tipo de precio elegido por defecto al comprar</string>
   <string name="product_price_type_unspecified">Sin especificar</string>
   <string name="product_price_type_unit">Precio unitario</string>
@@ -845,7 +834,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="battery_form_title">Batería</string>
   <string name="battery_form_title_new">Nueva batería</string>
   <string name="battery_used_in">Usado en</string>
-  <string name="battery_charge_interval">Intervalo del ciclo de carga (días)</string>
   <string name="battery_charge_interval_hint">0 desactiva las sugerencias del siguiente ciclo de carga</string>
   <string name="task_category_form_title">Categoría de tarea</string>
   <string name="task_category_form_title_new">Nueva categoría de tarea</string>
@@ -1107,7 +1095,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="stock_settings_show_all_out_of_stock_hint">Por defecto, el resumen de stock muestra los productos en stock o por debajo de su stock mínimo; si se activa, se muestran siempre todos los productos (activos)</string>
   <string name="stock_settings_purchase">Compra</string>
   <string name="stock_settings_purchase_amount">Cantidad de compra predeterminada</string>
-  <string name="stock_settings_default_amount">Cantidad predeterminada</string>
   <string name="stock_settings_show_purchased_date">Mostrar la fecha de compra en la página de compra e inventario</string>
   <string name="stock_settings_show_purchased_date_hint">Si no, la fecha de compra predeterminada es hoy</string>
   <string name="stock_settings_due_date_warning">Avisar si la fecha límite del producto comprado es anterior a la próxima fecha límite en stock</string>
@@ -1115,12 +1102,8 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="stock_settings_consume_amount">Cantidad de consumo predeterminada</string>
   <string name="stock_settings_use_quick_consume">Usar la «cantidad de consumo rápido» del producto</string>
   <string name="stock_settings_decimals_amounts">Decimales permitidos en cantidades</string>
-  <string name="stock_settings_decimals">Decimales</string>
-  <string name="stock_settings_decimals_amounts_short">Cantidades</string>
   <string name="stock_settings_decimals_prices_input">Decimales permitidos en precios (entrada)</string>
-  <string name="stock_settings_decimals_prices_input_short">Precios (entrada)</string>
   <string name="stock_settings_decimals_prices_display">Decimales permitidos en precios (visualización)</string>
-  <string name="stock_settings_decimals_prices_display_short">Precios (visualización)</string>
   <string name="stock_settings_auto_decimal_separator">Añadir el separador decimal automáticamente en los precios</string>
   <string name="stock_settings_auto_decimal_separator_hint">Si está activado, introduce siempre el valor con sus decimales; el separador se añade automáticamente según los decimales permitidos</string>
   <string name="data_number_range_invalid">Debe ser un número válido entre %1$s y %2$s con un máximo de %3$s decimales</string>
@@ -1478,7 +1461,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="recipe_produces_product_hint">Si se elige un producto, al consumir esta receta se añade al stock una unidad (por ración, en unidades de stock)</string>
   <string name="recipe_save_hint">Guarda primero la receta para añadir ingredientes y recetas incluidas</string>
   <string name="recipe_import">Importar receta</string>
-  <string name="recipe_import_url">Dirección de la página de la receta</string>
   <string name="recipe_import_url_hint">Funcionan Chefkoch, Allrecipes, BBC Good Food y la mayoría de los demás sitios de recetas. También puedes compartir una página de receta desde el navegador con Grocy.</string>
   <string name="recipe_import_action">Importar</string>
   <string name="recipe_import_url_invalid">Introduce la dirección de una página web que empiece por https://</string>
