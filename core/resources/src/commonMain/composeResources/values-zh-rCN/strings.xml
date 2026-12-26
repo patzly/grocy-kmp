@@ -1108,6 +1108,7 @@
   <string name="booking_to_location">现在位置</string>
   <string name="booking_no_stock_at_location">此位置没有库存</string>
   <string name="booking_new_amount">更新库存</string>
+  <string name="booking_applies_to_added">新增产品</string>
   <string name="booking_inventory_adds">新增%1$s库存</string>
   <string name="booking_inventory_removes">移除%1$s库存</string>
   <string name="booking_purchased">%1$s%2$s已添加至库存</string>
