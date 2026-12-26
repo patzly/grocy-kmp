@@ -375,8 +375,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="settings_reset_done">Ajustes restablecidos</string>
   <string name="settings_server_demo">Servidor de demostración público</string>
   <string name="settings_server_demo_warning">Todo lo que introduzcas aquí es visible para todos y lo seguirá siendo hasta que la demostración restablezca sus cambios una vez al día.</string>
-  <string name="settings_server_demo_dialog">Has iniciado sesión en la demo pública de Grocy con datos de ejemplo. Cualquiera puede ver y cambiar lo que introduzcas aquí hasta que la demo se restablezca una vez al día, así que no introduzcas nada personal, como nombres o direcciones. Para tus propios datos, cierra la sesión en los ajustes del servidor e inicia sesión en tu propio servidor de Grocy. Allí también puedes elegir una demo en otro idioma.</string>
-  <string name="settings_server_demo_open_settings">Abrir ajustes del servidor</string>
   <string name="settings_server_demo_choose">Elegir otro servidor de demostración</string>
   <string name="settings_server_demo_servers">Servidores de demostración</string>
   <string name="settings_server_demo_servers_info">Cada demostración pública de Grocy está configurada en un idioma y tiene sus propios datos.</string>
