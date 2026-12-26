@@ -688,6 +688,13 @@
   <string name="product_due_type_expiration_hint">Produkt není po tomto datu bezpečný</string>
   <string name="product_due_days">Výchozí počet dní min. trvanlivosti</string>
   <string name="product_days_until_due">Dny trvanlivosti</string>
+  <string name="product_due_purchased">Zakoupeno</string>
+  <plurals name="product_due_days_suffix">
+    <item quantity="one">den</item>
+    <item quantity="few">dny</item>
+    <item quantity="many">dne</item>
+    <item quantity="other">dní</item>
+  </plurals>
   <string name="product_due_days_hint">Při nákupu se tento počet dní přičte k dnešku jako návrh data (-1 = nikdy nepropadá)</string>
   <string name="product_due_days_pick">Spočítat dny do data</string>
   <string name="scanner_due_dates">Data min. trvanlivosti</string>
@@ -716,10 +723,13 @@
   <string name="product_due_days_scan_invalid_title">Žádné datum v budoucnosti</string>
   <string name="product_due_days_scan_invalid">Naskenované datum %1$s není po dnešku, proto nelze spočítat dny do něj.</string>
   <string name="product_due_days_after_open">Výchozí počet dní min. trvanlivosti po otevření</string>
+  <string name="product_due_opened">Otevřeno</string>
   <string name="product_due_days_after_open_hint">Při otevření se datum nastaví na dnes + tento počet dní, ale jen pokud nebude pozdější než původní (0 vypíná)</string>
   <string name="product_due_days_after_freezing">Výchozí počet dní min. trvanlivosti po zamražení</string>
+  <string name="product_due_frozen">Zmraženo</string>
   <string name="product_due_days_after_freezing_hint">Při přesunu do mrazáku se datum nastaví na dnes + tento počet dní (-1 = nikdy nepropadá)</string>
   <string name="product_due_days_after_thawing">Výchozí počet dní min. trvanlivosti po rozmrazení</string>
+  <string name="product_due_thawed">Rozmraženo</string>
   <string name="product_due_days_after_thawing_hint">Při přesunu z mrazáku se datum nastaví na dnes + tento počet dní</string>
   <string name="product_should_not_be_frozen">Není určeno ke zmražení</string>
   <string name="product_should_not_be_frozen_hint">Je-li zapnuto, při přesunu produktu do mrazáku se zobrazí varování</string>
