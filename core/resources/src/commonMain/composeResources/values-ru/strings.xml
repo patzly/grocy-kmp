@@ -339,7 +339,6 @@
   <string name="settings_network">Сеть</string>
   <string name="settings_network_proxy">Прокси</string>
   <string name="settings_network_connection">Подключение</string>
-  <string name="settings_network_loading_timeout">Тайм-аут загрузки в секундах</string>
   <string name="settings_network_loading_timeout_hint">Сколько приложение ждёт сервер, прежде чем показать ошибку</string>
   <string name="settings_network_tor">Использовать Tor</string>
   <string name="settings_network_tor_hint">Требуется Orbot</string>
@@ -670,7 +669,6 @@
   <string name="product_location">Место хранения по умолчанию</string>
   <string name="product_location_required">Место хранения необходимо</string>
   <string name="product_consume_location">По умолчанию использовать из места хранения</string>
-  <string name="product_consume_location_short">Место потребления</string>
   <string name="product_consume_location_hint">Запасы из этого места хранения употребляются первыми</string>
   <string name="product_move_on_open">Перемещать открытое сюда</string>
   <string name="product_move_on_open_hint">Если включено, заданное количество продукта помеченное открытым будет перемещено в это место хранения</string>
@@ -687,7 +685,6 @@
   <string name="product_due_type_expiration">Употребить до</string>
   <string name="product_due_type_expiration_hint">Продукт небезопасно употреблять после этой даты</string>
   <string name="product_due_days">Срок годности по умолчанию</string>
-  <string name="product_days_until_due">Срок годности в днях</string>
   <string name="product_due_days_hint">Данное количество дней будет добавлено к предлагаемому сроку годности при покупке (-1 означает, что у данного продукта бесконечный срок годности)</string>
   <string name="product_due_days_pick">Посчитать дни до даты</string>
   <string name="scanner_due_dates">Сроки годности</string>
@@ -716,28 +713,21 @@
   <string name="product_due_days_scan_invalid_title">Нет даты в будущем</string>
   <string name="product_due_days_scan_invalid">Отсканированная дата %1$s не позже сегодняшнего дня, поэтому дни до неё посчитать нельзя.</string>
   <string name="product_due_days_after_open">Срок годности в днях по умолчанию после открытия</string>
-  <string name="product_days_after_open">Дней после открытия</string>
   <string name="product_due_days_after_open_hint">Когда продукт помечается как открытый, срок годности будет изменён на это количество дней, начиная с сегодняшнего, но только если срок годности на упаковке наступает не раньше (значение 0 отключает этот функционал)</string>
   <string name="product_due_days_after_freezing">Срок годности по умолчанию после заморозки</string>
-  <string name="product_days_after_freezing">Дней после заморозки</string>
   <string name="product_due_days_after_freezing_hint">При перемещении данного продукта в морозильную камеру (т. е. при его заморозке), срок годности заменится по формуле: сегодня + это количество дней (-1 означает, что у данного продукта бесконечный срок годности)</string>
   <string name="product_due_days_after_thawing">Срок годности по умолчанию после разморозки</string>
-  <string name="product_days_after_thawing">Дней после разморозки</string>
   <string name="product_due_days_after_thawing_hint">При перемещении данного продукта из морозильной камеры (т. е. при его разморозке), срок годности заменится по формуле: сегодня + это количество дней</string>
   <string name="product_should_not_be_frozen">Не замораживать</string>
   <string name="product_should_not_be_frozen_hint">При выполнении перемещения в морозильную камеру (т. е. при замораживании) будет отображаться предупреждение</string>
   <string name="product_product_group">Группа продуктов</string>
   <string name="product_qu_stock">Единица измерения в запасе</string>
-  <string name="product_qu_stock_short">Запас</string>
   <string name="product_qu_stock_hint">Если продукт уже был в запасе, а нужную единицу измерения нельзя выбрать здесь, сначала создайте соответствующее преобразование единиц</string>
   <string name="product_qu_purchase">Единица измерения для покупок по умолчанию</string>
-  <string name="product_qu_purchase_short">Покупка</string>
   <string name="product_qu_purchase_hint">Это единица количества по умолчанию, используемая при покупке и добавлении этого продукта в список покупок.</string>
   <string name="product_qu_consume">Единица измерения потребления по умолчанию</string>
-  <string name="product_qu_consume_short">Потребление</string>
   <string name="product_qu_consume_hint">Это единица измерения по умолчанию, используемая при потреблении этого продукта.</string>
   <string name="product_qu_price">Единица измерения для цен</string>
-  <string name="product_qu_price_short">Цена</string>
   <string name="product_qu_price_hint">При отображении цен на этот продукт они будут относиться к этой единице измерения</string>
   <string name="product_qu_required">Необходима единица измерения</string>
   <string name="product_tare_weight_handling">Включить расчёт с учётом тары</string>
@@ -759,7 +749,6 @@
   <string name="product_auto_reprint_label">Автоматическая печать этикетки запаса</string>
   <string name="product_auto_reprint_label_hint">Когда включено, автоматическое изменение срока годности запаса (путем открытия/замораживания/размораживания и установки соответствующего срока годности по умолчанию) приведет к повторной печати ее метки</string>
   <string name="product_price_type">Тип цены покупки по умолчанию</string>
-  <string name="product_purchase_price_type">Тип цены покупки</string>
   <string name="product_price_type_hint">Будет использоваться как тип цены по умолчанию при покупке</string>
   <string name="product_price_type_unspecified">Не указано</string>
   <string name="product_price_type_unit">Цена за единицу</string>
@@ -865,7 +854,6 @@
   <string name="battery_form_title">Батарея</string>
   <string name="battery_form_title_new">Новая батарея</string>
   <string name="battery_used_in">Используется в</string>
-  <string name="battery_charge_interval">Интервал заряда (дней)</string>
   <string name="battery_charge_interval_hint">0 означает, что предложения следующего цикла заряда выключены</string>
   <string name="task_category_form_title">Категория задач</string>
   <string name="task_category_form_title_new">Новая категория задач</string>
@@ -1139,7 +1127,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">По умолчанию обзор запасов показывает все продукты, которые есть в наличии или ниже минимального количества; если включено, всегда показываются все (активные) продукты</string>
   <string name="stock_settings_purchase">Покупка</string>
   <string name="stock_settings_purchase_amount">Количество покупки по умолчанию</string>
-  <string name="stock_settings_default_amount">Количество по умолчанию</string>
   <string name="stock_settings_show_purchased_date">Показывать дату покупки при покупке и ревизии</string>
   <string name="stock_settings_show_purchased_date_hint">Иначе дата покупки будет сегодняшней</string>
   <string name="stock_settings_due_date_warning">Предупреждать, если срок годности купленного продукта раньше, чем у продукта в запасе</string>
@@ -1147,12 +1134,8 @@
   <string name="stock_settings_consume_amount">Количество потребления по умолчанию</string>
   <string name="stock_settings_use_quick_consume">Использовать «Кол-во быстрого употребления» продуктов</string>
   <string name="stock_settings_decimals_amounts">Знаков после запятой в количествах</string>
-  <string name="stock_settings_decimals">Знаков после запятой</string>
-  <string name="stock_settings_decimals_amounts_short">Количества</string>
   <string name="stock_settings_decimals_prices_input">Знаков после запятой в ценах (ввод)</string>
-  <string name="stock_settings_decimals_prices_input_short">Цены (ввод)</string>
   <string name="stock_settings_decimals_prices_display">Знаков после запятой в ценах (показ)</string>
-  <string name="stock_settings_decimals_prices_display_short">Цены (показ)</string>
   <string name="stock_settings_auto_decimal_separator">Автоматически добавлять десятичный разделитель для ввода цены</string>
   <string name="stock_settings_auto_decimal_separator_hint">Если включено, вам всегда нужно вводить значение, включая десятичные знаки, десятичный разделитель будет автоматически добавлен в зависимости от количества разрешенных десятичных знаков</string>
   <string name="data_number_range_invalid">От %1$s до %2$s, не более %3$s знаков после запятой</string>
@@ -1523,7 +1506,6 @@
   <string name="recipe_produces_product_hint">Когда продукт выбран, одна единица (на порцию в единице запаса) будет добавлена в запас при употреблении этого рецепта</string>
   <string name="recipe_save_hint">Сохраните рецепт, чтобы добавить ингредиенты и включённые рецепты</string>
   <string name="recipe_import">Импортировать рецепт</string>
-  <string name="recipe_import_url">Адрес страницы рецепта</string>
   <string name="recipe_import_url_hint">Поддерживаются Chefkoch, Allrecipes, BBC Good Food и большинство других сайтов с рецептами. Страницу рецепта можно также отправить в Grocy из браузера.</string>
   <string name="recipe_import_action">Импортировать</string>
   <string name="recipe_import_url_invalid">Введите адрес веб-страницы, начинающийся с https://</string>
