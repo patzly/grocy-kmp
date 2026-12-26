@@ -321,7 +321,6 @@
   <string name="settings_network">Hálózat</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Kapcsolat</string>
-  <string name="settings_network_loading_timeout">Betöltési időkorlát másodpercben</string>
   <string name="settings_network_loading_timeout_hint">Mennyit vár az alkalmazás a szerverre, mielőtt hibát jelez</string>
   <string name="settings_network_tor">Tor használata</string>
   <string name="settings_network_tor_hint">Orbot szükséges</string>
@@ -630,7 +629,6 @@
   <string name="product_location">Alapértelmezett hely</string>
   <string name="product_location_required">A hely megadása kötelező</string>
   <string name="product_consume_location">Alapértelmezett felhasználási hely</string>
-  <string name="product_consume_location_short">Felhasználási hely</string>
   <string name="product_consume_location_hint">Az ezen a helyen elérhető termékek kerülnek először felhasználásra</string>
   <string name="product_move_on_open">Felbontáskor áthelyezés</string>
   <string name="product_move_on_open_hint">Bekapcsolva áthelyezi az épp felbontott készletet az alapértelmezett felhasználási helyre</string>
@@ -647,7 +645,6 @@
   <string name="product_due_type_expiration">Fogyaszthatósági dátum</string>
   <string name="product_due_type_expiration_hint">Azt jelenti, hogy a termék már nem fogyasztható biztonságosan a lejárati dátum után</string>
   <string name="product_due_days">Alapértelmezett lejárati idő</string>
-  <string name="product_days_until_due">Napok a lejáratig</string>
   <string name="product_due_days_hint">Vásárlás esetén mától számítva ennyi nap adódik hozzá a felkínált lejárati idő javaslathoz (-1 esetén a termék soha nem jár le)</string>
   <string name="product_due_days_pick">Napok számolása egy dátumig</string>
   <string name="scanner_due_dates">Lejárati idők</string>
@@ -676,28 +673,21 @@
   <string name="product_due_days_scan_invalid_title">Nincs jövőbeli dátum</string>
   <string name="product_due_days_scan_invalid">A beolvasott dátum (%1$s) nem a mai nap utáni, ezért nem számolhatók napok addig.</string>
   <string name="product_due_days_after_open">Alapértelmezett fogyaszthatósági idő felbontás után</string>
-  <string name="product_days_after_open">Napok felbontás után</string>
   <string name="product_due_days_after_open_hint">Felbontáskor a lejárati időt kicseréli a mai nap + a megadott napok összegére, azonban csak akkor, ha a számolt dátum az eredetinél nincs később (a 0 érték kikapcsolja a funkciót)</string>
   <string name="product_due_days_after_freezing">Alapértelmezett lejárati idő fagyasztás után</string>
-  <string name="product_days_after_freezing">Napok fagyasztás után</string>
   <string name="product_due_days_after_freezing_hint">A termék fagyasztóba való mozgatása után (azaz fagyasztás után) a lejárati időt a mai nap + az itt beállított napok összegére cseréljük (-1 esetén a termék soha nem jár le)</string>
   <string name="product_due_days_after_thawing">Alapértelmezett lejárati idő kiolvasztás után</string>
-  <string name="product_days_after_thawing">Napok kiolvasztás után</string>
   <string name="product_due_days_after_thawing_hint">A termék fagyasztóból való kivétele után (azaz kiolvasztás után) a lejárati időt a mai nap + az itt beállított napok összegére cseréljük</string>
   <string name="product_should_not_be_frozen">Nem szabad lefagyasztani</string>
   <string name="product_should_not_be_frozen_hint">Megjelenít egy figyelmeztetést, amikor ez a termék fagyasztóba (fagyasztóként megjelölt helyre) kerül</string>
   <string name="product_product_group">Termékcsoport</string>
   <string name="product_qu_stock">Készletegység</string>
-  <string name="product_qu_stock_short">Készlet</string>
   <string name="product_qu_stock_hint">Ha ez a termék egyszer már készleten volt, és a kívánt mennyiségi egység itt nem választható ki, először hozz létre egy megfelelő egység átváltást</string>
   <string name="product_qu_purchase">Alapértelmezett vásárlási mennyiségi egység</string>
-  <string name="product_qu_purchase_short">Vásárlás</string>
   <string name="product_qu_purchase_hint">Ez a vásárláskor és a termék bevásárlólistára való felvételekor használt alapértelmezett mennyiségi egység</string>
   <string name="product_qu_consume">Alapértelmezett felhasználási mennyiségi egység</string>
-  <string name="product_qu_consume_short">Felhasználás</string>
   <string name="product_qu_consume_hint">Ez az alapértelmezett mennyiségi egység, amivel a terméket felhasználjuk</string>
   <string name="product_qu_price">Mennyiségi egység az árakhoz</string>
-  <string name="product_qu_price_short">Ár</string>
   <string name="product_qu_price_hint">A termék árainak megjelenítésekor ehhez a mennyiségi egységhez kapcsolódnak</string>
   <string name="product_qu_required">A mennyiségi egység megadása kötelező</string>
   <string name="product_tare_weight_handling">Tárasúly kezelésének engedélyezése</string>
@@ -719,7 +709,6 @@
   <string name="product_auto_reprint_label">Készletbejegyzés címke újranyomtatása automatikusan</string>
   <string name="product_auto_reprint_label_hint">Bekapcsolva a lejárati idő automatikus változtatásakor (felbontás/fagyasztás/kiolvasztás és beállított alapértelmezett lejárat idők esetén) automatikusan újranyomtatja a címkét</string>
   <string name="product_price_type">Alapértelmezett vásárlási ártípus</string>
-  <string name="product_purchase_price_type">Vásárlási ártípus</string>
   <string name="product_price_type_hint">Vásárláskor ez lesz az alapértelmezetten kiválasztott ártípus</string>
   <string name="product_price_type_unspecified">Nincs megadva</string>
   <string name="product_price_type_unit">Egységár</string>
@@ -823,7 +812,6 @@
   <string name="battery_form_title">Elem</string>
   <string name="battery_form_title_new">Új elem</string>
   <string name="battery_used_in">Itt használva</string>
-  <string name="battery_charge_interval">Töltési ciklus intervallum (napok)</string>
   <string name="battery_charge_interval_hint">0 azt jelenti, hogy javaslatok a következő töltési ciklusra nincsenek bekapcsolva</string>
   <string name="task_category_form_title">Feladatkategória</string>
   <string name="task_category_form_title_new">Új feladatkategória</string>
@@ -1073,7 +1061,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Alapértelmezetten a készletáttekintés a készleten lévő vagy a minimális mennyiség alatti termékeket mutatja – ha bekapcsolod, mindig az összes (aktív) termék megjelenik</string>
   <string name="stock_settings_purchase">Vásárlás</string>
   <string name="stock_settings_purchase_amount">Alapértelmezett vásárlási mennyiség</string>
-  <string name="stock_settings_default_amount">Alapértelmezett mennyiség</string>
   <string name="stock_settings_show_purchased_date">Vásárlási dátum mutatása a vásárlás és készlet áttekintés oldalakon</string>
   <string name="stock_settings_show_purchased_date_hint">Enélkül a vásárlási dátum a mai napra áll be</string>
   <string name="stock_settings_due_date_warning">Figyelmeztessen, ha a vásárolt termék előbb jár le, mint ami készleten van</string>
@@ -1081,12 +1068,8 @@
   <string name="stock_settings_consume_amount">Alapértelmezett felhasználási mennyiség</string>
   <string name="stock_settings_use_quick_consume">A termékek „gyors felhasználási mennyiségének” használata</string>
   <string name="stock_settings_decimals_amounts">Mennyiségek tizedesjegyei</string>
-  <string name="stock_settings_decimals">Tizedesjegyek</string>
-  <string name="stock_settings_decimals_amounts_short">Mennyiségek</string>
   <string name="stock_settings_decimals_prices_input">Engedélyezett tizedesjegyek az árbevitelhez</string>
-  <string name="stock_settings_decimals_prices_input_short">Árak (bevitel)</string>
   <string name="stock_settings_decimals_prices_display">Engedélyezett tizedesjegyek az ár megjelenítéshez</string>
-  <string name="stock_settings_decimals_prices_display_short">Árak (megjelenítés)</string>
   <string name="stock_settings_auto_decimal_separator">Tizedesvessző automatikus hozzáadása az árbeviteli mezőkhöz</string>
   <string name="stock_settings_auto_decimal_separator_hint">Bekapcsolva mindig tizedesjegyekkel együtt kell megadni az értéket, a tizedesvessző automatikusan hozzáadódik a beállított tizedeshelyek száma alapján</string>
   <string name="data_number_range_invalid">Nem lehet kevesebb, mint %1$s, sem több, mint %2$s, és érvényes számnak kell lennie max. %3$s tizedesjeggyel</string>
@@ -1431,7 +1414,6 @@
   <string name="recipe_produces_product_hint">Ha kiválasztasz itt egy terméket, akkor a recept elkészítése után ebből a termékből egy egységet (adagonként) hozzáadunk a készlethez.</string>
   <string name="recipe_save_hint">Mentsd el a receptet a hozzávalók és a tartalmazott receptek hozzáadásához</string>
   <string name="recipe_import">Recept importálása</string>
-  <string name="recipe_import_url">A receptoldal címe</string>
   <string name="recipe_import_url_hint">A Chefkoch, az Allrecipes, a BBC Good Food és a legtöbb más receptoldal működik. A böngészőből is megoszthatsz egy receptoldalt a Grocyval.</string>
   <string name="recipe_import_action">Importálás</string>
   <string name="recipe_import_url_invalid">Adj meg egy https:// kezdetű weboldalcímet</string>
