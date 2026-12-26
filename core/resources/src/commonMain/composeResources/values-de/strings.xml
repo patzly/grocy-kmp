@@ -648,11 +648,6 @@
   <string name="product_due_type_expiration_hint">Bedeutet, dass das Produkt nach dem Fälligkeitsdatum nicht mehr verzehrt werden kann</string>
   <string name="product_due_days">Standardfälligkeitstage</string>
   <string name="product_days_until_due">Tage bis zur Fälligkeit</string>
-  <string name="product_due_purchased">Gekauft</string>
-  <plurals name="product_due_days_suffix">
-    <item quantity="one">Tag</item>
-    <item quantity="other">Tage</item>
-  </plurals>
   <string name="product_due_days_hint">Bei Einkäufen wird als Fälligkeitsdatum heute plus diese Anzahl Tage vorgeschlagen (-1 bedeutet, dass dieses Produkt nie überfällig wird)</string>
   <string name="product_due_days_pick">Tage bis zu einem Datum zählen</string>
   <string name="scanner_due_dates">Fälligkeitsdaten</string>
@@ -681,13 +676,10 @@
   <string name="product_due_days_scan_invalid_title">Kein Datum in der Zukunft</string>
   <string name="product_due_days_scan_invalid">Das gescannte Datum %1$s liegt nicht in der Zukunft, daher lassen sich keine Tage bis dahin zählen.</string>
   <string name="product_due_days_after_open">Standardfälligkeitstage nach dem Öffnen</string>
-  <string name="product_due_opened">Geöffnet</string>
   <string name="product_due_days_after_open_hint">Wird das Produkt als geöffnet markiert, wird das Fälligkeitsdatum auf heute plus diese Anzahl Tage gesetzt, aber nur, wenn es dadurch nicht nach dem ursprünglichen liegt (0 schaltet das aus)</string>
   <string name="product_due_days_after_freezing">Standardfälligkeitstage nach dem Einfrieren</string>
-  <string name="product_due_frozen">Eingefroren</string>
   <string name="product_due_days_after_freezing_hint">Wird das Produkt an einen Gefrierstandort umgelagert (also eingefroren), wird das Fälligkeitsdatum auf heute plus diese Anzahl Tage gesetzt (-1 bedeutet, dass es nie überfällig wird)</string>
   <string name="product_due_days_after_thawing">Standardfälligkeitstage nach dem Auftauen</string>
-  <string name="product_due_thawed">Aufgetaut</string>
   <string name="product_due_days_after_thawing_hint">Wird das Produkt von einem Gefrierstandort weg umgelagert (also aufgetaut), wird das Fälligkeitsdatum auf heute plus diese Anzahl Tage gesetzt</string>
   <string name="product_should_not_be_frozen">Sollte nicht eingefroren werden</string>
   <string name="product_should_not_be_frozen_hint">Wenn aktiviert, erscheint eine Warnung, sobald das Produkt an einen Gefrierstandort umgelagert (also eingefroren) wird</string>
