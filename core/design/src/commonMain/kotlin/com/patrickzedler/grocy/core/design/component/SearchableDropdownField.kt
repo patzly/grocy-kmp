@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
@@ -528,6 +529,8 @@ fun SearchableDropdownField(
                         Box(
                             Modifier
                                 .fillMaxSize()
+                                // Hover and press stay inside the field's rounded corners
+                                .clip(shape)
                                 .padding(
                                     end = with(LocalDensity.current) { trailingWidth.toDp() },
                                 )

@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -334,6 +335,8 @@ fun TextItem(
                         Modifier
                             .fillMaxSize()
                             .onGloballyPositioned(buttonArea::onFieldPlaced)
+                            // Hover and press stay inside the field's rounded corners
+                            .clip(shape)
                             .padding(end = excludedEnd)
                             .clickCursor(enabled)
                             .semantics { contentDescription = description }
