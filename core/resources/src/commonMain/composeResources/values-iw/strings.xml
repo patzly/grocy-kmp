@@ -668,12 +668,6 @@
   <string name="product_due_type_expiration_hint">המוצר אינו בטוח לצריכה אחרי התאריך</string>
   <string name="product_due_days">ימים בתוקף עד כבררת מחדל</string>
   <string name="product_days_until_due">ימים עד תום התוקף</string>
-  <string name="product_due_purchased">נרכש</string>
-  <plurals name="product_due_days_suffix">
-    <item quantity="one">יום</item>
-    <item quantity="two">ימים</item>
-    <item quantity="other">ימים</item>
-  </plurals>
   <string name="product_due_days_hint">לרכישות תתווסף כמות הימים הזאת ליום הנוכחי להצעת תאריך תפוגת התוקף המיטבי (‎-1 משמעו שתוקף המוצר הזה לא יפוג לעולם)</string>
   <string name="product_due_days_pick">ספירת הימים עד תאריך</string>
   <string name="scanner_due_dates">תאריכי סיום תוקף</string>
@@ -702,13 +696,10 @@
   <string name="product_due_days_scan_invalid_title">אין תאריך בעתיד</string>
   <string name="product_due_days_scan_invalid">התאריך שנסרק %1$s אינו אחרי היום, לכן אי אפשר לספור ימים עד אליו.</string>
   <string name="product_due_days_after_open">ימים לתום התוקף לאחר הפתיחה כבררת מחדל</string>
-  <string name="product_due_opened">נפתח</string>
   <string name="product_due_days_after_open_hint">כאשר המוצר הזה מסומן כפתוח, תאריך התפוגה יוחלף ביום הנוכחי + כמות כזאת של ימים, אך רק אם התאריך שמתקבל אינו מאוחר מתאריך התפוגה המקורי (0 ישבית את זה)</string>
   <string name="product_due_days_after_freezing">ימים לתום התוקף לאחר ההקפאה כבררת מחדל</string>
-  <string name="product_due_frozen">הוקפא</string>
   <string name="product_due_days_after_freezing_hint">בהעברת מוצר להקפאה, מועד התוקף יוחלף ביום הנוכחי + כמות זו של ימים (‎-1 משמעו שתוקף המוצר הזה לא יפוג לעולם)</string>
   <string name="product_due_days_after_thawing">ימי תוקף כבררת מחדל לאחר הפשרה</string>
-  <string name="product_due_thawed">הופשר</string>
   <string name="product_due_days_after_thawing_hint">בהוצאת מוצר מהקפאה (הפשרה), מועד התוקף יוחלף ביום הנוכחי + כמות זו של ימים</string>
   <string name="product_should_not_be_frozen">לא אמור להיות קפוא</string>
   <string name="product_should_not_be_frozen_hint">כאשר פעיל, בהעברת המוצר הזה להקפאה, תופיע אזהרה</string>
