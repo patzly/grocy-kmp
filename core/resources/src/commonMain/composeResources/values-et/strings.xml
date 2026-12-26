@@ -648,11 +648,6 @@
   <string name="product_due_type_expiration_hint">Toodet ei ole pärast tähtaega ohutu tarbida</string>
   <string name="product_due_days">Vaikimisi päevi tähtajani</string>
   <string name="product_days_until_due">Päevi tähtajani</string>
-  <string name="product_due_purchased">Ostetud</string>
-  <plurals name="product_due_days_suffix">
-    <item quantity="one">päev</item>
-    <item quantity="other">päeva</item>
-  </plurals>
   <string name="product_due_days_hint">Ostmisel pakutakse tähtajaks tänane + see arv päevi (-1 tähendab, et toode ei lähe kunagi üle aja)</string>
   <string name="product_due_days_pick">Loe päevad kuupäevani</string>
   <string name="scanner_due_dates">Tähtajad</string>
@@ -681,13 +676,10 @@
   <string name="product_due_days_scan_invalid_title">Kuupäev pole tulevikus</string>
   <string name="product_due_days_scan_invalid">Skannitud kuupäev %1$s ei ole pärast tänast, seega ei saa päevi selleni lugeda.</string>
   <string name="product_due_days_after_open">Vaikimisi tähtaeg pärast avamist</string>
-  <string name="product_due_opened">Avatud</string>
   <string name="product_due_days_after_open_hint">Avatuks märkimisel asendatakse tähtaeg tänase + nende päevadega, kuid ainult siis, kui see pole hilisem kui algne tähtaeg (0 lülitab välja)</string>
   <string name="product_due_days_after_freezing">Vaikimisi tähtaeg pärast külmutamist</string>
-  <string name="product_due_frozen">Külmutatud</string>
   <string name="product_due_days_after_freezing_hint">Sügavkülmikusse viimisel (külmutamisel) asendatakse tähtaeg tänase + nende päevadega (-1 tähendab, et toode ei lähe kunagi üle aja)</string>
   <string name="product_due_days_after_thawing">Vaikimisi tähtaeg pärast sulatamist</string>
-  <string name="product_due_thawed">Sulatatud</string>
   <string name="product_due_days_after_thawing_hint">Selle toote sügavkülmast teisaldamisel (seega selle sulatamisel) asendatakse tähtaeg tänasega + selle päevade arvuga</string>
   <string name="product_should_not_be_frozen">Ei peaks olema sügavkülmutatud</string>
   <string name="product_should_not_be_frozen_hint">Kui see on lubatud, kuvatakse selle toote sügavkülmikusse viimisel (seega selle külmutamisel) hoiatus</string>
