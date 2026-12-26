@@ -321,7 +321,6 @@
   <string name="settings_network">Nettverk</string>
   <string name="settings_network_proxy">Mellomtjener</string>
   <string name="settings_network_connection">Tilkobling</string>
-  <string name="settings_network_loading_timeout">Tidsavbrudd for lasting i sekunder</string>
   <string name="settings_network_loading_timeout_hint">Hvor lenge appen venter på serveren før den viser en feil</string>
   <string name="settings_network_tor">Bruk Tor</string>
   <string name="settings_network_tor_hint">Krever Orbot</string>
@@ -630,7 +629,6 @@
   <string name="product_location">Standardlokasjon</string>
   <string name="product_location_required">En lokasjon kreves</string>
   <string name="product_consume_location">Standardlokasjon for forbruk</string>
-  <string name="product_consume_location_short">Lokasjon for forbruk</string>
   <string name="product_consume_location_hint">Beholdningen på denne lokasjonen forbrukes først</string>
   <string name="product_move_on_open">Flytt ved åpning</string>
   <string name="product_move_on_open_hint">Når dette er på, flyttes mengden til standardlokasjonen for forbruk når produktet merkes som åpnet</string>
@@ -647,7 +645,6 @@
   <string name="product_due_type_expiration">Siste forbruksdag</string>
   <string name="product_due_type_expiration_hint">Produktet er ikke trygt å spise etter datoen</string>
   <string name="product_due_days">Standard forfallsdager</string>
-  <string name="product_days_until_due">Forfallsdager</string>
   <string name="product_due_days_hint">Ved innkjøp legges så mange dager til dagens dato som forslag til forfallsdato (-1 = forfaller aldri)</string>
   <string name="product_due_days_pick">Tell dagene frem til en dato</string>
   <string name="scanner_due_dates">Forfallsdatoer</string>
@@ -676,28 +673,21 @@
   <string name="product_due_days_scan_invalid_title">Ingen dato i fremtiden</string>
   <string name="product_due_days_scan_invalid">Den skannede datoen %1$s er ikke etter i dag, så ingen dager kan telles til den.</string>
   <string name="product_due_days_after_open">Standard forfallsdager etter åpning</string>
-  <string name="product_days_after_open">Dager etter åpning</string>
   <string name="product_due_days_after_open_hint">Når produktet merkes som åpnet, settes forfallsdatoen til i dag + så mange dager, men bare hvis den ikke blir senere enn den opprinnelige (0 slår dette av)</string>
   <string name="product_due_days_after_freezing">Standard forfallsdager etter frysing</string>
-  <string name="product_days_after_freezing">Dager etter frysing</string>
   <string name="product_due_days_after_freezing_hint">Når produktet flyttes til en fryser, settes forfallsdatoen til i dag + så mange dager (-1 = forfaller aldri)</string>
   <string name="product_due_days_after_thawing">Standard forfallsdager etter tining</string>
-  <string name="product_days_after_thawing">Dager etter tining</string>
   <string name="product_due_days_after_thawing_hint">Når produktet flyttes ut av en fryser, settes forfallsdatoen til i dag + så mange dager</string>
   <string name="product_should_not_be_frozen">Bør ikke fryses</string>
   <string name="product_should_not_be_frozen_hint">Når dette er på, vises en advarsel når produktet flyttes til en fryser</string>
   <string name="product_product_group">Produktgruppe</string>
   <string name="product_qu_stock">Enhet for beholdning</string>
-  <string name="product_qu_stock_short">Beholdning</string>
   <string name="product_qu_stock_hint">Har produktet vært på lager og ønsket enhet ikke kan velges her, må du først opprette en tilsvarende enhetskonvertering</string>
   <string name="product_qu_purchase">Standardenhet for innkjøp</string>
-  <string name="product_qu_purchase_short">Innkjøp</string>
   <string name="product_qu_purchase_hint">Standardenheten ved innkjøp og når produktet legges på handlelisten</string>
   <string name="product_qu_consume">Standardenhet for forbruk</string>
-  <string name="product_qu_consume_short">Forbruk</string>
   <string name="product_qu_consume_hint">Standardenheten når produktet forbrukes</string>
   <string name="product_qu_price">Enhet for priser</string>
-  <string name="product_qu_price_short">Pris</string>
   <string name="product_qu_price_hint">Prisene for produktet vises per denne enheten</string>
   <string name="product_qu_required">En enhet kreves</string>
   <string name="product_tare_weight_handling">Bruk taravekt</string>
@@ -719,7 +709,6 @@
   <string name="product_auto_reprint_label">Skriv ut etiketten på nytt automatisk</string>
   <string name="product_auto_reprint_label_hint">Når dette er på, skrives etiketten ut på nytt når forfallsdatoen endres automatisk (ved åpning, frysing eller tining med tilsvarende standard forfallsdager)</string>
   <string name="product_price_type">Standard pristype ved innkjøp</string>
-  <string name="product_purchase_price_type">Pristype ved innkjøp</string>
   <string name="product_price_type_hint">Dette brukes som forhåndsvalgt pristype ved innkjøp</string>
   <string name="product_price_type_unspecified">Ikke angitt</string>
   <string name="product_price_type_unit">Enhetspris</string>
@@ -823,7 +812,6 @@
   <string name="battery_form_title">Batteri</string>
   <string name="battery_form_title_new">Nytt batteri</string>
   <string name="battery_used_in">Brukt</string>
-  <string name="battery_charge_interval">Ladesyklusintervall (dager)</string>
   <string name="battery_charge_interval_hint">0 slår av forslag til neste ladesyklus</string>
   <string name="task_category_form_title">Oppgavekategori</string>
   <string name="task_category_form_title_new">Ny oppgavekategori</string>
@@ -1073,7 +1061,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Beholdningsoversikten viser som standard produkter på lager eller under min. beholdning. Når dette er på, vises alltid alle aktive produkter</string>
   <string name="stock_settings_purchase">Innkjøp</string>
   <string name="stock_settings_purchase_amount">Standard mengde for innkjøp</string>
-  <string name="stock_settings_default_amount">Standard mengde</string>
   <string name="stock_settings_show_purchased_date">Vis innkjøpsdato ved innkjøp og varetelling</string>
   <string name="stock_settings_show_purchased_date_hint">Ellers brukes dagens dato</string>
   <string name="stock_settings_due_date_warning">Vis en advarsel når forfallsdatoen for det kjøpte produktet er tidligere enn neste forfallsdato i beholdningen</string>
@@ -1081,12 +1068,8 @@
   <string name="stock_settings_consume_amount">Standard mengde for forbruk</string>
   <string name="stock_settings_use_quick_consume">Bruk produktets «Hurtigforbruk-mengde»</string>
   <string name="stock_settings_decimals_amounts">Tillatte desimaler for mengder</string>
-  <string name="stock_settings_decimals">Desimaler</string>
-  <string name="stock_settings_decimals_amounts_short">Mengder</string>
   <string name="stock_settings_decimals_prices_input">Tillatte desimaler for priser (inndata)</string>
-  <string name="stock_settings_decimals_prices_input_short">Priser (inndata)</string>
   <string name="stock_settings_decimals_prices_display">Tillatte desimaler for priser (visning)</string>
-  <string name="stock_settings_decimals_prices_display_short">Priser (visning)</string>
   <string name="stock_settings_auto_decimal_separator">Sett inn desimaltegn automatisk i priser</string>
   <string name="stock_settings_auto_decimal_separator_hint">Når dette er på, skriver du alltid verdien med desimaler, og desimaltegnet settes inn automatisk ut fra antall tillatte desimaler</string>
   <string name="data_number_range_invalid">Må være et tall fra %1$s til %2$s med maks %3$s desimaler</string>
@@ -1431,7 +1414,6 @@
   <string name="recipe_produces_product_hint">Når et produkt er valgt, legges én enhet per porsjon (i enheten for beholdning) inn i beholdningen når oppskriften forbrukes</string>
   <string name="recipe_save_hint">Lagre oppskriften for å legge til ingredienser og inkluderte oppskrifter</string>
   <string name="recipe_import">Importer oppskrift</string>
-  <string name="recipe_import_url">Adressen til oppskriftssiden</string>
   <string name="recipe_import_url_hint">Chefkoch, Allrecipes, BBC Good Food og de fleste andre oppskriftsnettsteder fungerer. Du kan også dele en oppskriftsside fra nettleseren med Grocy.</string>
   <string name="recipe_import_action">Importer</string>
   <string name="recipe_import_url_invalid">Skriv inn adressen til en nettside som starter med https://</string>
