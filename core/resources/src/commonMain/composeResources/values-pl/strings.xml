@@ -1207,7 +1207,6 @@
   <string name="booking_to_location">Na miejsce</string>
   <string name="booking_no_stock_at_location">W tym miejscu nie ma żadnych sztuk</string>
   <string name="booking_new_amount">Nowy stan zapasu</string>
-  <string name="booking_applies_to_added">Dodane produkty</string>
   <string name="booking_inventory_adds">Oznacza to, że %1$s zostanie dodane do zapasów</string>
   <string name="booking_inventory_removes">Oznacza to, że %1$s zostanie usunięte z zapasów</string>
   <string name="booking_purchased">%2$s: dodano %1$s do zapasów</string>
