@@ -321,7 +321,6 @@
   <string name="settings_network">Ağ</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Bağlantı</string>
-  <string name="settings_network_loading_timeout">Saniye cinsinden yükleme zaman aşımı</string>
   <string name="settings_network_loading_timeout_hint">Uygulamanın hata göstermeden önce sunucuyu ne kadar beklediği</string>
   <string name="settings_network_tor">Tor kullan</string>
   <string name="settings_network_tor_hint">Orbot gerektirir</string>
@@ -630,7 +629,6 @@
   <string name="product_location">Varsayılan yer</string>
   <string name="product_location_required">Bir konum zorunlu</string>
   <string name="product_consume_location">Varsayılan tüketim konumu</string>
-  <string name="product_consume_location_short">Tüketim konumu</string>
   <string name="product_consume_location_hint">Bu konumdaki stok girişleri ilk önce tüketilecek</string>
   <string name="product_move_on_open">Açınca taşı</string>
   <string name="product_move_on_open_hint">Etkinleştirildiğinde, bu ürün açılmış olarak işaretlendiğinde karşılık gelen miktar varsayılan tüketim konumuna taşınacaktır.</string>
@@ -647,7 +645,6 @@
   <string name="product_due_type_expiration">Son kullanma tarihi</string>
   <string name="product_due_type_expiration_hint">Ürün bu tarihten sonra güvenle tüketilemez</string>
   <string name="product_due_days">Varsayılan son tarih günü</string>
-  <string name="product_days_until_due">Son tarihe kalan gün</string>
   <string name="product_due_days_hint">Satın almada önerilen son tarih için bugüne bu kadar gün eklenir (-1: ürünün tarihi hiç geçmez)</string>
   <string name="product_due_days_pick">Bir tarihe kadar olan günleri say</string>
   <string name="scanner_due_dates">Bitiş tarihleri</string>
@@ -676,28 +673,21 @@
   <string name="product_due_days_scan_invalid_title">Gelecekte tarih yok</string>
   <string name="product_due_days_scan_invalid">Taranan %1$s tarihi bugünden sonra değil, bu nedenle ona kadar gün sayılamaz.</string>
   <string name="product_due_days_after_open">Açıldıktan sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_open">Açıldıktan sonraki gün</string>
   <string name="product_due_days_after_open_hint">Bu ürün açılmış olarak işaretlendiğinde, son tarih; bugün + buradaki gün miktarıyla değiştirilecektir, ancak yalnızca sonuç tarihin orijinal son tarihten sonra olmaması durumunda (0 değeri bunu devre dışı bırakır)</string>
   <string name="product_due_days_after_freezing">Dondurulduktan sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_freezing">Dondurulduktan sonraki gün</string>
   <string name="product_due_days_after_freezing_hint">Bu ürün dondurucuya taşındığında (yani dondurulduğunda), son tarih bugün + buradaki gün sayısı olarak değiştirilecektir (-1, bu ürünün hiçbir zaman vadesinin geçmeyeceği anlamına gelir)</string>
   <string name="product_due_days_after_thawing">Çözüldükten sonra varsayılan son tarih günü</string>
-  <string name="product_days_after_thawing">Çözüldükten sonraki gün</string>
   <string name="product_due_days_after_thawing_hint">Bu ürün dondurucu bir yerden taşındığında (yani çözdürüldüğünde), son tarih bugün + buradaki gün sayısı olarak değiştirilecektir</string>
   <string name="product_should_not_be_frozen">Dondurulmamalı</string>
   <string name="product_should_not_be_frozen_hint">Etkinleştirildiğinde, bu ürün dondurucuya taşınırken (yani dondurulurken) bir uyarı gösterilecektir.</string>
   <string name="product_product_group">Ürün grubu</string>
   <string name="product_qu_stock">Stok miktar birimi</string>
-  <string name="product_qu_stock_short">Stok</string>
   <string name="product_qu_stock_hint">Bu ürün bir kez stokta bulunduktan sonra istenen miktar birimi burada seçilemiyorsa önce ilgili bir birim dönüşümü oluşturun</string>
   <string name="product_qu_purchase">Varsayılan satın alma miktar birimi</string>
-  <string name="product_qu_purchase_short">Satın alma</string>
   <string name="product_qu_purchase_hint">Bu, satın alma sırasında ve bu ürünü alışveriş listesine eklerken kullanılan varsayılan miktar birimidir</string>
   <string name="product_qu_consume">Varsayılan tüketim miktar birimi</string>
-  <string name="product_qu_consume_short">Tüketim</string>
   <string name="product_qu_consume_hint">Bu, bu ürünü tüketirken kullanılan varsayılan miktar birimidir</string>
   <string name="product_qu_price">Fiyatlar için miktar birimi</string>
-  <string name="product_qu_price_short">Fiyat</string>
   <string name="product_qu_price_hint">Bu ürünün fiyatları görüntülenirken bu miktar birimiyle ilişkili olacaktır</string>
   <string name="product_qu_required">Miktar birimi zorunlu</string>
   <string name="product_tare_weight_handling">Dara ağırlığını hesaba kat</string>
@@ -719,7 +709,6 @@
   <string name="product_auto_reprint_label">Stok giriş etiketini otomatik yeniden yazdır</string>
   <string name="product_auto_reprint_label_hint">Etkinleştirildiğinde, stok girişinin son tarihi otomatik değişince (açma, dondurma veya çözme ile) etiketi yeniden yazdırılır</string>
   <string name="product_price_type">Varsayılan satın alma fiyatı türü</string>
-  <string name="product_purchase_price_type">Satın alma fiyatı türü</string>
   <string name="product_price_type_hint">Satın alırken varsayılan fiyat türü olarak bu seçilir</string>
   <string name="product_price_type_unspecified">Belirtilmemiş</string>
   <string name="product_price_type_unit">Birim fiyat</string>
@@ -823,7 +812,6 @@
   <string name="battery_form_title">Pil</string>
   <string name="battery_form_title_new">Yeni pil</string>
   <string name="battery_used_in">Kullanıldığı yer</string>
-  <string name="battery_charge_interval">Şarj döngüsü aralığı (gün)</string>
   <string name="battery_charge_interval_hint">0, sonraki şarj döngüsü için önerilerin devre dışı bırakıldığını ifade eder</string>
   <string name="task_category_form_title">Görev kategorisi</string>
   <string name="task_category_form_title_new">Yeni görev kategorisi</string>
@@ -1073,7 +1061,6 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Varsayılan olarak stok özeti, stokta olan veya minimum stok miktarının altındaki tüm ürünleri gösterir; bu etkinleştirildiğinde her zaman tüm (aktif) ürünler gösterilir</string>
   <string name="stock_settings_purchase">Satın al</string>
   <string name="stock_settings_purchase_amount">Satın almak için varsayılan miktar</string>
-  <string name="stock_settings_default_amount">Varsayılan miktar</string>
   <string name="stock_settings_show_purchased_date">Satın alma tarihini satın alma ve envanter sayfasında göster</string>
   <string name="stock_settings_show_purchased_date_hint">Aksi takdirde satın alma tarihi varsayılan olarak bugün olur</string>
   <string name="stock_settings_due_date_warning">Satın alınan ürünün son tarihi stoktakinden önceyse uyar</string>
@@ -1081,12 +1068,8 @@
   <string name="stock_settings_consume_amount">Tüketmek için varsayılan miktar</string>
   <string name="stock_settings_use_quick_consume">Ürünlerin „hızlı tüketim miktarını” kullan</string>
   <string name="stock_settings_decimals_amounts">Miktarlarda ondalık basamak</string>
-  <string name="stock_settings_decimals">Ondalık basamaklar</string>
-  <string name="stock_settings_decimals_amounts_short">Miktarlar</string>
   <string name="stock_settings_decimals_prices_input">Fiyatlarda ondalık basamak (giriş)</string>
-  <string name="stock_settings_decimals_prices_input_short">Fiyatlar (giriş)</string>
   <string name="stock_settings_decimals_prices_display">Fiyatlarda ondalık basamak (görüntüleme)</string>
-  <string name="stock_settings_decimals_prices_display_short">Fiyatlar (görüntüleme)</string>
   <string name="stock_settings_auto_decimal_separator">Fiyat girişlerine ondalık ayırıcıyı otomatik ekle</string>
   <string name="stock_settings_auto_decimal_separator_hint">Etkinleştirildiğinde, her zaman değeri ondalık basamaklar dahil girmeniz gerekir; ondalık ayırıcı, izin verilen ondalık basamak miktarına göre otomatik olarak eklenecektir</string>
   <string name="data_number_range_invalid">Bu, %1$s’ten küçük veya %2$s’ten büyük olamaz ve maksimum %3$s ondalık basamağa sahip geçerli bir sayı olması gerekir</string>
@@ -1431,7 +1414,6 @@
   <string name="recipe_produces_product_hint">Bir ürün seçildiğinde, bu tarifin tüketilen stoklarına bir birim (stok miktarı birimindeki porsiyon başına) eklenecektir.</string>
   <string name="recipe_save_hint">Malzeme ve dahil edilen tarif eklemek için tarifi kaydedin</string>
   <string name="recipe_import">Tarifi içe aktar</string>
-  <string name="recipe_import_url">Tarif sayfasının adresi</string>
   <string name="recipe_import_url_hint">Chefkoch, Allrecipes, BBC Good Food ve diğer çoğu tarif sitesi çalışır. Bir tarif sayfasını tarayıcınızdan Grocy ile de paylaşabilirsiniz.</string>
   <string name="recipe_import_action">İçe aktar</string>
   <string name="recipe_import_url_invalid">https:// ile başlayan bir web sayfası adresi girin</string>
