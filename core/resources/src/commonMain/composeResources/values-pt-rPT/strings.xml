@@ -1174,6 +1174,7 @@
   <string name="booking_to_location">Para o local</string>
   <string name="booking_no_stock_at_location">Não há stock deste produto neste local</string>
   <string name="booking_new_amount">Nova quantidade de stock</string>
+  <string name="booking_applies_to_added">Produtos adicionados</string>
   <string name="booking_inventory_adds">Ou seja, %1$s será adicionado ao stock</string>
   <string name="booking_inventory_removes">Ou seja, %1$s será removido do stock</string>
   <string name="booking_purchased">%1$s de %2$s adicionado ao stock</string>
