@@ -330,6 +330,7 @@
   <string name="settings_network">Rete</string>
   <string name="settings_network_proxy">Proxy</string>
   <string name="settings_network_connection">Connessione</string>
+  <string name="settings_network_loading_timeout">Timeout di caricamento in secondi</string>
   <string name="settings_network_loading_timeout_hint">Quanto l’app attende il server prima di mostrare un errore</string>
   <string name="settings_network_tor">Usa Tor</string>
   <string name="settings_network_tor_hint">Richiede Orbot</string>
@@ -649,6 +650,7 @@
   <string name="product_location">Posizione predefinita</string>
   <string name="product_location_required">È richiesta una posizione</string>
   <string name="product_consume_location">Posizione di consumo predefinita</string>
+  <string name="product_consume_location_short">Posizione di consumo</string>
   <string name="product_consume_location_hint">Le voci di dispensa in questa posizione vengono consumate per prime</string>
   <string name="product_move_on_open">Sposta all’apertura</string>
   <string name="product_move_on_open_hint">Se attivo, segnando questo prodotto come aperto la quantità aperta viene spostata nella posizione di consumo predefinita</string>
@@ -665,6 +667,7 @@
   <string name="product_due_type_expiration">Da consumarsi entro</string>
   <string name="product_due_type_expiration_hint">Il prodotto non è più sicuro da consumare dopo questa data</string>
   <string name="product_due_days">Giorni alla scadenza predefiniti</string>
+  <string name="product_days_until_due">Giorni alla scadenza</string>
   <string name="product_due_days_hint">All’acquisto, la data di scadenza proposta è oggi più questo numero di giorni (-1: non scade mai)</string>
   <string name="product_due_days_pick">Conta i giorni fino a una data</string>
   <string name="scanner_due_dates">Date di scadenza</string>
@@ -693,21 +696,28 @@
   <string name="product_due_days_scan_invalid_title">Nessuna data nel futuro</string>
   <string name="product_due_days_scan_invalid">La data scansionata %1$s non è successiva a oggi, quindi non si possono contare giorni fino ad essa.</string>
   <string name="product_due_days_after_open">Giorni alla scadenza dopo l’apertura</string>
+  <string name="product_days_after_open">Giorni dopo l’apertura</string>
   <string name="product_due_days_after_open_hint">Quando questo prodotto viene segnato come aperto, la scadenza diventa oggi più questo numero di giorni, ma solo se non supera quella originale (0 disattiva)</string>
   <string name="product_due_days_after_freezing">Giorni alla scadenza dopo il congelamento</string>
+  <string name="product_days_after_freezing">Giorni dopo il congelamento</string>
   <string name="product_due_days_after_freezing_hint">Quando questo prodotto viene spostato in un congelatore, la scadenza diventa oggi più questo numero di giorni (-1: non scade mai)</string>
   <string name="product_due_days_after_thawing">Giorni alla scadenza dopo lo scongelamento</string>
+  <string name="product_days_after_thawing">Giorni dopo lo scongelamento</string>
   <string name="product_due_days_after_thawing_hint">Quando questo prodotto viene tolto da un congelatore, la scadenza diventa oggi più questo numero di giorni</string>
   <string name="product_should_not_be_frozen">Da non congelare</string>
   <string name="product_should_not_be_frozen_hint">Se attivo, viene mostrato un avviso quando questo prodotto viene spostato in un congelatore</string>
   <string name="product_product_group">Gruppo di prodotti</string>
   <string name="product_qu_stock">Unità di dispensa</string>
+  <string name="product_qu_stock_short">Dispensa</string>
   <string name="product_qu_stock_hint">Se questo prodotto è già stato in dispensa e l’unità desiderata non è selezionabile qui, crea prima la conversione di unità corrispondente</string>
   <string name="product_qu_purchase">Unità di acquisto predefinita</string>
+  <string name="product_qu_purchase_short">Acquisto</string>
   <string name="product_qu_purchase_hint">Unità predefinita all’acquisto e quando aggiungi questo prodotto alla lista della spesa</string>
   <string name="product_qu_consume">Unità di consumo predefinita</string>
+  <string name="product_qu_consume_short">Consumo</string>
   <string name="product_qu_consume_hint">Unità predefinita quando consumi questo prodotto</string>
   <string name="product_qu_price">Unità per i prezzi</string>
+  <string name="product_qu_price_short">Prezzo</string>
   <string name="product_qu_price_hint">I prezzi di questo prodotto vengono mostrati per questa unità</string>
   <string name="product_qu_required">È richiesta un’unità di misura</string>
   <string name="product_tare_weight_handling">Abilita la gestione della tara</string>
@@ -729,6 +739,7 @@
   <string name="product_auto_reprint_label">Ristampa automaticamente l’etichetta della voce di dispensa</string>
   <string name="product_auto_reprint_label_hint">Se attivo, l’etichetta di una voce di dispensa viene ristampata quando la sua scadenza cambia automaticamente (all’apertura, al congelamento o allo scongelamento con giorni predefiniti impostati)</string>
   <string name="product_price_type">Tipo di prezzo di acquisto predefinito</string>
+  <string name="product_purchase_price_type">Tipo di prezzo di acquisto</string>
   <string name="product_price_type_hint">Tipo di prezzo selezionato per impostazione predefinita all’acquisto</string>
   <string name="product_price_type_unspecified">Non specificato</string>
   <string name="product_price_type_unit">Prezzo unitario</string>
@@ -833,6 +844,7 @@
   <string name="battery_form_title">Batteria</string>
   <string name="battery_form_title_new">Nuova batteria</string>
   <string name="battery_used_in">Usato in</string>
+  <string name="battery_charge_interval">Intervallo di ricarica (giorni)</string>
   <string name="battery_charge_interval_hint">0 disattiva i suggerimenti per la prossima ricarica</string>
   <string name="task_category_form_title">Categoria di compiti</string>
   <string name="task_category_form_title_new">Nuova categoria di compiti</string>
@@ -1094,6 +1106,7 @@
   <string name="stock_settings_show_all_out_of_stock_hint">Per impostazione predefinita il riepilogo della dispensa elenca i prodotti in dispensa o sotto la scorta minima; se attivo, vengono mostrati sempre tutti i prodotti (attivi)</string>
   <string name="stock_settings_purchase">Acquisto</string>
   <string name="stock_settings_purchase_amount">Quantità predefinita per l’acquisto</string>
+  <string name="stock_settings_default_amount">Quantità predefinita</string>
   <string name="stock_settings_show_purchased_date">Mostra la data di acquisto sulla pagina acquisti ed inventario</string>
   <string name="stock_settings_show_purchased_date_hint">Altrimenti la data di acquisto predefinita è quella odierna</string>
   <string name="stock_settings_due_date_warning">Mostra un avviso quando la data di scadenza del prodotto acquistato è precedente alla successiva data di scadenza in dispensa</string>
@@ -1101,8 +1114,12 @@
   <string name="stock_settings_consume_amount">Quantità predefinita per il consumo</string>
   <string name="stock_settings_use_quick_consume">Usa la «quantità di consumo rapido» del prodotto</string>
   <string name="stock_settings_decimals_amounts">Decimali consentiti per le quantità</string>
+  <string name="stock_settings_decimals">Decimali</string>
+  <string name="stock_settings_decimals_amounts_short">Quantità</string>
   <string name="stock_settings_decimals_prices_input">Decimali consentiti per i prezzi (inserimento)</string>
+  <string name="stock_settings_decimals_prices_input_short">Prezzi (inserimento)</string>
   <string name="stock_settings_decimals_prices_display">Decimali consentiti per i prezzi (visualizzazione)</string>
+  <string name="stock_settings_decimals_prices_display_short">Prezzi (visualizzazione)</string>
   <string name="stock_settings_auto_decimal_separator">Aggiungi automaticamente il separatore decimale ai prezzi</string>
   <string name="stock_settings_auto_decimal_separator_hint">Se attivo, inserisci sempre il valore con i decimali; il separatore viene aggiunto automaticamente in base ai decimali consentiti</string>
   <string name="data_number_range_invalid">Deve essere un numero valido tra %1$s e %2$s con al massimo %3$s decimali</string>
@@ -1460,6 +1477,7 @@
   <string name="recipe_produces_product_hint">Se scegli un prodotto, consumando questa ricetta viene aggiunta alla dispensa un’unità (per porzione, in unità di dispensa)</string>
   <string name="recipe_save_hint">Salva prima la ricetta per aggiungere ingredienti e ricette incluse</string>
   <string name="recipe_import">Importa ricetta</string>
+  <string name="recipe_import_url">Indirizzo della pagina della ricetta</string>
   <string name="recipe_import_url_hint">Funzionano Chefkoch, Allrecipes, BBC Good Food e la maggior parte degli altri siti di ricette. Puoi anche condividere una pagina di ricetta dal browser con Grocy.</string>
   <string name="recipe_import_action">Importa</string>
   <string name="recipe_import_url_invalid">Inserisci l’indirizzo di una pagina web che inizia con https://</string>
