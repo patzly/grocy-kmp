@@ -1175,7 +1175,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="booking_to_location">Ubicación destino</string>
   <string name="booking_no_stock_at_location">No hay unidades disponibles en esta ubicación</string>
   <string name="booking_new_amount">Nueva cantidad en stock</string>
-  <string name="booking_applies_to_added">Productos añadidos</string>
   <string name="booking_inventory_adds">Se añadirán %1$s al stock</string>
   <string name="booking_inventory_removes">Se retirarán %1$s del stock</string>
   <string name="booking_purchased">%1$s de %2$s añadido al stock</string>
