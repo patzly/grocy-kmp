@@ -1171,7 +1171,6 @@
   <string name="booking_transferred">%1$s %2$s verplaatst van %3$s naar %4$s</string>
   <string name="booking_inventoried">Voorraad van %1$s is nu %2$s</string>
   <string name="booking_stock_amount">Op voorraad: %1$s</string>
-  <string name="booking_next_due_date">Volgende vervaldatum: %1$s</string>
   <string name="booking_undone">Transactie ongedaan gemaakt</string>
   <string name="booking_due_earlier">Vervalt eerder dan de producten al in voorraad</string>
   <string name="booking_frozen">Ingevroren</string>
