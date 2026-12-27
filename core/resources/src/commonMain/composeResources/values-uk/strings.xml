@@ -383,7 +383,6 @@
   <string name="settings_reset_done">Налаштування скинуто</string>
   <string name="settings_server_demo">Публічний демосервер</string>
   <string name="settings_server_demo_warning">Усе, що ви тут вводите, видно всім і залишиться видимим, доки демо раз на день не скине свої зміни.</string>
-  <string name="settings_server_demo_dialog">Ви користуєтеся публічною демоверсією Grocy з прикладами даних, щоб спробувати його. Будь-хто може бачити й змінювати те, що ви тут вводите, доки демоверсія не скинеться раз на день, тож не вводьте нічого особистого, наприклад імена, адреси чи фото. Для власного господарства вийдіть і увійдіть на свій сервер Grocy.</string>
   <string name="settings_server_demo_choose">Вибрати інший демосервер</string>
   <string name="settings_server_demo_servers">Демосервери</string>
   <string name="settings_server_demo_servers_info">Кожне публічне демо Grocy налаштоване однією мовою і має власні дані.</string>
