@@ -272,7 +272,7 @@ private fun LazyListScope.serverSettings(
 ) {
     if (server.isDemo) {
         segmentedGroup(key = "demo") {
-            DemoServerWarning()
+            DemoServerWarning(onLogoutClick = onLogoutClick)
         }
     }
     // Grocy's web frontend names the user in its top bar; the app as soon as the login knows it

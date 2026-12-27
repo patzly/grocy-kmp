@@ -1,15 +1,10 @@
 package com.patrickzedler.grocy.core.design.component
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -28,26 +23,22 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
-import com.patrickzedler.grocy.core.resources.ic_rounded_dns
 import com.patrickzedler.grocy.core.resources.ic_rounded_warning
 import com.patrickzedler.grocy.core.resources.settings_server_demo
 import com.patrickzedler.grocy.core.resources.settings_server_demo_dialog
-import com.patrickzedler.grocy.core.resources.settings_server_demo_open_settings
 import com.patrickzedler.grocy.core.resources.settings_server_demo_warning
+import com.patrickzedler.grocy.core.resources.settings_server_logout
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The warning that the app is logged in to Grocy's public demo: everything entered there is
- * public until the daily reset. Tapping it opens a dialog that warns in more detail; with
- * [onServerSettingsClick] the dialog leads to the server settings, where the user chooses another
- * demo or logs out. The server settings themselves leave it out.
+ * public until the daily reset. Tapping it opens a dialog that warns in more detail and offers
+ * the way out of the demo, [onLogoutClick], to log in to an own server. Nothing of the user's is
+ * lost with it, so the dialog is the only question.
  */
 @Composable
-fun DemoServerWarning(
-    modifier: Modifier = Modifier,
-    onServerSettingsClick: (() -> Unit)? = null,
-) {
+fun DemoServerWarning(onLogoutClick: () -> Unit, modifier: Modifier = Modifier) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
 
     WarningItem(
@@ -59,27 +50,19 @@ fun DemoServerWarning(
 
     if (showDialog) {
         DemoServerDialog(
-            onServerSettingsClick = onServerSettingsClick?.let { open ->
-                {
-                    showDialog = false
-                    open()
-                }
+            onLogoutClick = {
+                showDialog = false
+                onLogoutClick()
             },
             onDismissRequest = { showDialog = false },
         )
     }
 }
 
-/**
- * The demo's warning in detail. The way to the server settings is a button below the text, an
- * action of the warning; the dialog's own button only closes it.
- */
+/** The demo's warning in detail, logging out as its main action. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun DemoServerDialog(
-    onServerSettingsClick: (() -> Unit)?,
-    onDismissRequest: () -> Unit,
-) {
+private fun DemoServerDialog(onLogoutClick: () -> Unit, onDismissRequest: () -> Unit) {
     val haptic = LocalHapticFeedback.current
 
     ScrollableAlertDialog(onDismissRequest = onDismissRequest) {
@@ -90,7 +73,20 @@ private fun DemoServerDialog(
             title = { Text(stringResource(Res.string.settings_server_demo)) },
             // A warning, like the item that opens it
             iconContentColor = MaterialTheme.colorScheme.error,
+            // The way out of the demo stands out from closing
             confirmButton = {
+                Button(
+                    onClick = {
+                        haptic.confirm()
+                        onLogoutClick()
+                    },
+                    modifier = Modifier.clickCursor(),
+                    shapes = ButtonDefaults.shapes(),
+                ) {
+                    Text(stringResource(Res.string.settings_server_logout))
+                }
+            },
+            dismissButton = {
                 TextButton(
                     onClick = {
                         haptic.confirm()
@@ -104,30 +100,10 @@ private fun DemoServerDialog(
             },
             scrollableContentPadding = PaddingValues(start = 24.dp, top = 16.dp, end = 24.dp),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                FormattedText(
-                    text = stringResource(Res.string.settings_server_demo_dialog),
-                    isDialog = true,
-                )
-                if (onServerSettingsClick != null) {
-                    FilledTonalButton(
-                        onClick = {
-                            haptic.confirm()
-                            onServerSettingsClick()
-                        },
-                        modifier = Modifier.fillMaxWidth().clickCursor(),
-                        shapes = ButtonDefaults.shapes(),
-                    ) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_rounded_dns),
-                            contentDescription = null,
-                            modifier = Modifier.size(ButtonDefaults.IconSize),
-                        )
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(stringResource(Res.string.settings_server_demo_open_settings))
-                    }
-                }
-            }
+            FormattedText(
+                text = stringResource(Res.string.settings_server_demo_dialog),
+                isDialog = true,
+            )
         }
     }
 }

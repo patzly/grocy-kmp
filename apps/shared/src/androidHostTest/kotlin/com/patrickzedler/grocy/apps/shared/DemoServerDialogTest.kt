@@ -5,8 +5,8 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * The demo's warning opens a dialog that warns in detail, wherever it stands: its way to the
- * server settings is a button below the text, the dialog's own button only closes it.
+ * The demo's warning opens a dialog that warns in detail, wherever it stands, with logging out
+ * as its main action: the way out of the demo to an own server.
  */
 class DemoServerDialogTest {
 
@@ -30,25 +30,27 @@ class DemoServerDialogTest {
     }
 
     @Test
-    fun theServerSettingsAreAButtonBelowTheTextAndCloseTheDialogsButton() {
+    fun loggingOutIsTheDialogsPrimaryButtonBesideClose() {
         val dialog = warning.substring(warning.indexOf("private fun DemoServerDialog("))
-        val text = dialog.indexOf("Res.string.settings_server_demo_dialog")
-        val settings = dialog.indexOf("FilledTonalButton(")
+        val confirm = dialog.substringAfter("confirmButton = {").substringBefore("dismissButton")
+        val dismiss = dialog.substringAfter("dismissButton = {")
 
-        assertTrue(text in 0 until settings, "the button stands below the text")
-        assertTrue("Text(stringResource(Res.string.action_close))" in dialog)
-        // The only button of the dialog's own, the button to the settings is in its content
-        assertTrue("dismissButton" !in dialog && "extraButton" !in dialog)
+        // Material's filled button, the way out of the demo stands out from closing
+        assertTrue("Button(" in confirm && "TextButton(" !in confirm)
+        assertTrue("Res.string.settings_server_logout" in confirm)
+        assertTrue("TextButton(" in dismiss && "Res.string.action_close" in dismiss)
+        // Its actions are the dialog's own buttons, none in the text
+        assertTrue("FilledTonalButton" !in warning && "extraButton" !in dialog)
     }
 
     @Test
-    fun onlyTheStartScreenLeadsToTheServerSettings() {
+    fun bothScreensLogOutOfTheDemo() {
         val start = source("$START/StartScreen.kt")
         val server = source("$SETTINGS/server/ServerSettingsScreen.kt")
 
-        assertTrue("DemoServerWarning(onServerSettingsClick = onWarningClick)" in start)
-        // Already there, its dialog only warns
-        assertTrue("DemoServerWarning()" in server)
+        assertTrue("DemoServerWarning(onLogoutClick = onDemoLogoutClick)" in start)
+        assertTrue("onDemoLogoutClick = sessionsViewModel::logout," in start)
+        assertTrue("DemoServerWarning(onLogoutClick = onLogoutClick)" in server)
     }
 
     private companion object {

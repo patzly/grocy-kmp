@@ -238,6 +238,7 @@ internal fun StartScreen(
         shownSection = shownSection,
         onSectionClick = onSectionClick,
         onWarningClick = onWarningClick,
+        onDemoLogoutClick = sessionsViewModel::logout,
         onStockActionClick = onStockActionClick,
         onScanClick = onScanClick,
         onShoppingListAddClick = { onShoppingListAddClick(viewModel.quickAddListId()) },
@@ -282,6 +283,7 @@ private fun StartContent(
     shownSection: StartSection?,
     onSectionClick: (StartSection) -> Unit,
     onWarningClick: () -> Unit,
+    onDemoLogoutClick: () -> Unit,
     onStockActionClick: (StockAction) -> Unit,
     onScanClick: () -> Unit,
     onShoppingListAddClick: () -> Unit,
@@ -332,10 +334,10 @@ private fun StartContent(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
     ) {
-        // Above everything, its dialog warns in detail and leads to the server settings
+        // Above everything, its dialog warns in detail and logs out of the demo
         if (isDemoServer) {
             segmentedGroup(key = "demo") {
-                DemoServerWarning(onServerSettingsClick = onWarningClick)
+                DemoServerWarning(onLogoutClick = onDemoLogoutClick)
             }
         }
         // The server refuses the requests without it, so this comes first too
@@ -945,6 +947,7 @@ private fun StartScreenPreview() {
             shownSection = null,
             onSectionClick = {},
             onWarningClick = {},
+            onDemoLogoutClick = {},
             onStockActionClick = {},
             onScanClick = {},
             onShoppingListAddClick = {},
