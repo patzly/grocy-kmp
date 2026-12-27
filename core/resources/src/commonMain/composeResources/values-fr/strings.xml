@@ -1206,6 +1206,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="booking_transferred">%1$s de %2$s transféré(s) de %3$s vers %4$s</string>
   <string name="booking_inventoried">La quantité en stock de %1$s est maintenant de %2$s</string>
   <string name="booking_stock_amount">Quantité en stock : %1$s</string>
+  <string name="booking_next_due_date">Prochaine date de péremption : %1$s</string>
   <string name="booking_undone">Transaction annulée</string>
   <string name="booking_due_earlier">Cette date de péremption est antérieure à celle des articles déjà en stock</string>
   <string name="booking_frozen">Congelé</string>

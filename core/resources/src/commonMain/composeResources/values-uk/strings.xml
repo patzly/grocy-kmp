@@ -1239,6 +1239,7 @@
   <string name="booking_transferred">Переміщено %1$s %2$s з %3$s до %4$s</string>
   <string name="booking_inventoried">Тепер у наявності %2$s%1$s</string>
   <string name="booking_stock_amount">Кількість в запасах: %1$s</string>
+  <string name="booking_next_due_date">Наступний термін придатності: %1$s</string>
   <string name="booking_undone">Танзакцію скасовано</string>
   <string name="booking_due_earlier">Термін придатності раніший, ніж у вже наявних запасів</string>
   <string name="booking_frozen">Заморожене</string>

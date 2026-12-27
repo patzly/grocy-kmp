@@ -215,3 +215,32 @@ internal val BookingKind.scannerForm: ScannerForm
         BookingKind.TRANSFER -> ScannerForm.TRANSFER
         BookingKind.INVENTORY -> ScannerForm.INVENTORY
     }
+
+/**
+ * The chosen product's stock as the product field tells it, like Grocy's product card beside its
+ * stock pages, with the next due date as well. Amounts in the stock unit.
+ */
+internal data class StockSummary(
+    val amount: Double,
+    /** Null without opened tracking or with nothing opened. */
+    val opened: Double? = null,
+    /** With the sub products' stock, only for a parent product. */
+    val aggregated: Double? = null,
+    val aggregatedOpened: Double? = null,
+    /** "YYYY-MM-DD", null without due date tracking or without stock. */
+    val nextDueDate: String? = null,
+)
+
+/** The [StockSummary] once the server told the product's stock, otherwise null. */
+internal fun stockSummaryOf(context: ProductContext?, config: ServerConfig): StockSummary? {
+    val details = (context as? ProductContext.Ready)?.details ?: return null
+    fun opened(amount: Double) = amount.takeIf { config.stockProductOpenedTracking && it > 0 }
+    val aggregated = details.stockAmountAggregated.takeIf { details.hasSubProducts }
+    return StockSummary(
+        amount = details.stockAmount,
+        opened = opened(details.stockAmountOpened),
+        aggregated = aggregated,
+        aggregatedOpened = aggregated?.let { opened(details.stockAmountOpenedAggregated) },
+        nextDueDate = details.nextDueDate.takeIf { config.stockBestBeforeDateTracking },
+    )
+}

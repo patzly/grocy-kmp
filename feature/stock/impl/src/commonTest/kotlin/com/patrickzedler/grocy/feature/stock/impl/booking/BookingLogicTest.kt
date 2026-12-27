@@ -359,4 +359,63 @@ class BookingLogicTest {
         assertEquals(BookingField.DUE_DATE, keyboardEndField(BookingKind.PURCHASE, noPrices))
         assertEquals(BookingField.AMOUNT, keyboardEndField(BookingKind.PURCHASE, neither))
     }
+
+    @Test
+    fun theStockSummaryTellsAmountOpenedAndNextDueDate() {
+        val details = ProductStockDetails(
+            1,
+            stockAmount = 5.0,
+            stockAmountOpened = 1.0,
+            nextDueDate = "2026-11-02",
+        )
+
+        assertEquals(
+            StockSummary(amount = 5.0, opened = 1.0, nextDueDate = "2026-11-02"),
+            stockSummaryOf(ProductContext.Ready(details), ServerConfig()),
+        )
+    }
+
+    @Test
+    fun theStockSummaryLeavesOutWhatIsNotTrackedOrNothing() {
+        val details = ProductStockDetails(
+            1,
+            stockAmount = 5.0,
+            stockAmountOpened = 1.0,
+            nextDueDate = "2026-11-02",
+        )
+        val untracked = ServerConfig(
+            stockProductOpenedTracking = false,
+            stockBestBeforeDateTracking = false,
+        )
+
+        assertEquals(
+            StockSummary(amount = 5.0),
+            stockSummaryOf(ProductContext.Ready(details), untracked),
+        )
+        assertEquals(
+            StockSummary(amount = 0.0),
+            stockSummaryOf(ProductContext.Ready(ProductStockDetails(1)), ServerConfig()),
+        )
+    }
+
+    @Test
+    fun theStockSummaryOfAParentAddsItsSubProducts() {
+        val details = ProductStockDetails(
+            2,
+            stockAmountAggregated = 4.0,
+            stockAmountOpenedAggregated = 1.0,
+            hasSubProducts = true,
+        )
+
+        assertEquals(
+            StockSummary(amount = 0.0, aggregated = 4.0, aggregatedOpened = 1.0),
+            stockSummaryOf(ProductContext.Ready(details), ServerConfig()),
+        )
+    }
+
+    @Test
+    fun theStockSummaryWaitsForTheServer() {
+        assertNull(stockSummaryOf(null, ServerConfig()))
+        assertNull(stockSummaryOf(ProductContext.Loading, ServerConfig()))
+    }
 }

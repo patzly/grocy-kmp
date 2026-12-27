@@ -1206,6 +1206,7 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="booking_transferred">%1$s de %2$s trasladado de %3$s a %4$s</string>
   <string name="booking_inventoried">El stock de %1$s es ahora %2$s</string>
   <string name="booking_stock_amount">Stock: %1$s</string>
+  <string name="booking_next_due_date">Próxima fecha límite: %1$s</string>
   <string name="booking_undone">Transacción deshecha</string>
   <string name="booking_due_earlier">Esta fecha límite es anterior a la de los artículos ya en stock</string>
   <string name="booking_frozen">Congelado</string>

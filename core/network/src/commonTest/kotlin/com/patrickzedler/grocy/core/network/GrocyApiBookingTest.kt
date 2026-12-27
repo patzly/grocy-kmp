@@ -75,6 +75,26 @@ class GrocyApiBookingTest {
         assertEquals(2, details.lastStoreId)
         assertEquals("2026-11-02", details.nextDueDate)
         assertTrue(details.hasSubProducts)
+        // Without aggregated amounts the own ones stand in for them
+        assertEquals(3.0, details.stockAmountAggregated)
+        assertEquals(1.0, details.stockAmountOpenedAggregated)
+    }
+
+    @Test
+    fun detailsReadTheAmountsWithSubProducts() = runTest {
+        val api = api {
+            json(
+                """{"stock_amount":"0","stock_amount_opened":"0",""" +
+                    """"stock_amount_aggregated":"4","stock_amount_opened_aggregated":"1",""" +
+                    """"has_childs":true}""",
+            )
+        }
+
+        val details = api.productStockDetails(CONNECTION, 1)
+
+        assertEquals(0.0, details.stockAmount)
+        assertEquals(4.0, details.stockAmountAggregated)
+        assertEquals(1.0, details.stockAmountOpenedAggregated)
     }
 
     @Test

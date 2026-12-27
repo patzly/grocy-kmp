@@ -13,6 +13,9 @@ hidden by feature flag and user setting like Grocy.
 - Choosing a product prefills like Grocy: units, default amounts, store, location, due date, last
   price, the barcode's amount, unit, store, price and note. Its stock comes from the server, so
   offline a product cannot be booked.
+- The product field tells that stock below it on every page, like Grocy's product card beside its
+  pages: the amount with the opened part, a parent's amount with sub products, and the next due
+  date, which Grocy's card leaves out (issue #33).
 - Bookings use Grocy's endpoints with amounts and prices in the stock unit and show Grocy's
   message with "Undo" and its warnings. After a purchase or consume the stock amount is asked from
   the server, never added up here. Userfields of `stock` go with the transaction like Grocy's

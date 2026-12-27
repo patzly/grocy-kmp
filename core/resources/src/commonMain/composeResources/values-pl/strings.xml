@@ -1239,6 +1239,7 @@
   <string name="booking_transferred">%2$s: przeniesiono %1$s z %3$s do %4$s</string>
   <string name="booking_inventoried">Zapas produktu %1$s wynosi teraz %2$s</string>
   <string name="booking_stock_amount">Zapas: %1$s</string>
+  <string name="booking_next_due_date">Następny termin ważności: %1$s</string>
   <string name="booking_undone">Cofnięto transakcję</string>
   <string name="booking_due_earlier">Termin tego produktu upływa wcześniej niż pozycji już w zapasach</string>
   <string name="booking_frozen">Zamrożone</string>

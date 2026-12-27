@@ -8,6 +8,9 @@ data class ProductStockDetails(
     val productId: Int,
     val stockAmount: Double = 0.0,
     val stockAmountOpened: Double = 0.0,
+    /** With the sub products' stock, for a parent product. */
+    val stockAmountAggregated: Double = stockAmount,
+    val stockAmountOpenedAggregated: Double = stockAmountOpened,
     /** Per stock unit, null if never purchased with a price. */
     val lastPrice: Double? = null,
     val lastStoreId: Int? = null,

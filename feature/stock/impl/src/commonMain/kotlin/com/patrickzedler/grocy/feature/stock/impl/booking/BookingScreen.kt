@@ -87,8 +87,11 @@ import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.model.text.formatDecimal
+import com.patrickzedler.grocy.core.model.text.formatRelativeTime
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
+import com.patrickzedler.grocy.core.model.text.timeSpanBetween
+import com.patrickzedler.grocy.core.model.text.todayEpochDay
 import com.patrickzedler.grocy.core.productcard.LabelPrintEffect
 import com.patrickzedler.grocy.core.productcard.ProductOverviewHost
 import com.patrickzedler.grocy.core.productcard.StockPageActions
@@ -118,6 +121,7 @@ import com.patrickzedler.grocy.core.resources.booking_mark_as_opened
 import com.patrickzedler.grocy.core.resources.booking_moved_to
 import com.patrickzedler.grocy.core.resources.booking_new_amount
 import com.patrickzedler.grocy.core.resources.booking_no_stock_at_location
+import com.patrickzedler.grocy.core.resources.booking_next_due_date
 import com.patrickzedler.grocy.core.resources.booking_not_in_stock
 import com.patrickzedler.grocy.core.resources.booking_not_opened
 import com.patrickzedler.grocy.core.resources.booking_opened
@@ -166,6 +170,8 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_info
 import com.patrickzedler.grocy.core.resources.ic_rounded_shopping_cart
 import com.patrickzedler.grocy.core.resources.ic_rounded_vertical_align_top
 import com.patrickzedler.grocy.core.resources.product_overview
+import com.patrickzedler.grocy.core.resources.product_overview_opened
+import com.patrickzedler.grocy.core.resources.product_overview_with_sub_products
 import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.product_userfields
 import com.patrickzedler.grocy.core.resources.shopping_list_add_to_stock
@@ -412,8 +418,11 @@ private fun productItem(
         selectedId = form.product?.id,
         onSelectedIdChange = viewModel::selectProduct,
         onUnmatchedChange = { form.isProductUnmatched = it },
+        // The stock to decide by, like Grocy's product card beside its stock pages
         hint = viewModel.unknownProduct.pendingBarcode
-            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
+            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
+            ?: stockSummaryOf(context, options.config)
+                ?.let { stockSummaryText(it, form.stockUnit, options) },
         help = stringResource(Res.string.product_picker_workflow_hint),
         error = when {
             viewModel.unknownProduct.isNotOffered ->
@@ -454,6 +463,49 @@ private fun productItem(
         },
     )
 }
+
+/** "Stock amount: 5 Pieces (1 opened)", with sub products, and the next due date below. */
+@Composable
+private fun stockSummaryText(
+    summary: StockSummary,
+    unit: QuantityUnit?,
+    options: BookingOptions,
+): String {
+    val decimals = options.settings.stockDecimalPlacesAmounts
+    val language = LocalLocale.current.toLanguageTag()
+    val separator = platformDecimalSeparator()
+    val today = remember { todayEpochDay() }
+    @Composable
+    fun amount(value: Double, opened: Double?): String {
+        val text = amountText(value, unit, decimals, language)
+        val openedText = opened?.let {
+            val number = formatDecimal(it, decimals, separator)
+            stringResource(Res.string.product_overview_opened, number)
+        }
+        return openedText?.let { "$text ($it)" } ?: text
+    }
+    val stock = listOfNotNull(
+        stringResource(Res.string.booking_stock_amount, amount(summary.amount, summary.opened)),
+        summary.aggregated?.let {
+            stringResource(
+                Res.string.product_overview_with_sub_products,
+                amount(it, summary.aggregatedOpened),
+            )
+        },
+    ).joinToString(SUMMARY_SEPARATOR)
+    val due = summary.nextDueDate?.let { date ->
+        val day = epochDayOf(date)
+        val text = when {
+            date == StockEntry.NEVER_OVERDUE -> stringResource(Res.string.data_never_overdue)
+            day == null -> date
+            else -> "${formatDate(day)} (${formatRelativeTime(timeSpanBetween(today, day))})"
+        }
+        stringResource(Res.string.booking_next_due_date, text)
+    }
+    return listOfNotNull(stock, due).joinToString("\n")
+}
+
+private const val SUMMARY_SEPARATOR = " · "
 
 private fun exactAmountItem(viewModel: BookingViewModel): GroupItem? {
     val product = viewModel.form.product

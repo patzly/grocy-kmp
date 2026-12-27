@@ -18,6 +18,9 @@ import kotlinx.serialization.json.put
 internal data class ProductStockDetailsDto(
     @SerialName("stock_amount") val stockAmount: FlexDouble = null,
     @SerialName("stock_amount_opened") val stockAmountOpened: FlexDouble = null,
+    @SerialName("stock_amount_aggregated") val stockAmountAggregated: FlexDouble = null,
+    @SerialName("stock_amount_opened_aggregated")
+    val stockAmountOpenedAggregated: FlexDouble = null,
     @SerialName("last_price") val lastPrice: FlexDouble = null,
     @SerialName("last_shopping_location_id") val lastStoreId: FlexInt = null,
     @SerialName("next_due_date") val nextDueDate: FlexString = null,
@@ -27,6 +30,8 @@ internal data class ProductStockDetailsDto(
         productId = productId,
         stockAmount = stockAmount ?: 0.0,
         stockAmountOpened = stockAmountOpened ?: 0.0,
+        stockAmountAggregated = stockAmountAggregated ?: stockAmount ?: 0.0,
+        stockAmountOpenedAggregated = stockAmountOpenedAggregated ?: stockAmountOpened ?: 0.0,
         lastPrice = lastPrice,
         lastStoreId = lastStoreId,
         nextDueDate = nextDueDate?.toIsoDate(),

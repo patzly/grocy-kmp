@@ -1171,6 +1171,7 @@
   <string name="booking_transferred">Μεταφέρθηκαν %1$s %2$s από %3$s σε %4$s</string>
   <string name="booking_inventoried">Το απόθεμα του %1$s είναι τώρα %2$s</string>
   <string name="booking_stock_amount">Ποσότητα αποθέματος: %1$s</string>
+  <string name="booking_next_due_date">Επόμενη ημερομηνία λήξης: %1$s</string>
   <string name="booking_undone">Η συναλλαγή αναιρέθηκε</string>
   <string name="booking_due_earlier">Αυτό λήγει νωρίτερα από όσα υπάρχουν ήδη στο απόθεμα</string>
   <string name="booking_frozen">Κατεψυγμένο</string>
