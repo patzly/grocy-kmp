@@ -1205,7 +1205,6 @@
   <string name="booking_transferred">%1$s מתוך %2$s הועברו מהמיקום %3$s אל %4$s</string>
   <string name="booking_inventoried">כמות המלאי %1$s היא כעת %2$s</string>
   <string name="booking_stock_amount">כמות במלאי: %1$s</string>
-  <string name="booking_next_due_date">תאריך סיום התוקף הבא: %1$s</string>
   <string name="booking_undone">הפעולה בוטלה</string>
   <string name="booking_due_earlier">יסתיים לפני הפריטים שכבר במלאי</string>
   <string name="booking_frozen">הוקפא</string>

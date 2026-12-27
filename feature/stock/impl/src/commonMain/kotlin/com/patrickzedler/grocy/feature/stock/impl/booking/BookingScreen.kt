@@ -1,6 +1,8 @@
 package com.patrickzedler.grocy.feature.stock.impl.booking
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -50,9 +52,11 @@ import com.patrickzedler.grocy.core.design.component.NumberStepper
 import com.patrickzedler.grocy.core.design.component.ScreenPane
 import com.patrickzedler.grocy.core.design.component.SegmentedListScreen
 import com.patrickzedler.grocy.core.design.component.SegmentedSwitchItem
+import com.patrickzedler.grocy.core.design.component.StatusColors
 import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.rememberFormFocus
+import com.patrickzedler.grocy.core.design.component.rememberStatusColors
 import com.patrickzedler.grocy.core.design.component.requiredFieldsNote
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
 import com.patrickzedler.grocy.core.design.component.showNewestSnackbar
@@ -60,6 +64,8 @@ import com.patrickzedler.grocy.core.forms.ChangeError
 import com.patrickzedler.grocy.core.forms.DateTextItem
 import com.patrickzedler.grocy.core.forms.DropdownItem
 import com.patrickzedler.grocy.core.forms.ExternalLookupResult
+import com.patrickzedler.grocy.core.forms.FieldChip
+import com.patrickzedler.grocy.core.forms.FieldChipView
 import com.patrickzedler.grocy.core.forms.FieldRowDefaults
 import com.patrickzedler.grocy.core.forms.FormFocusTarget
 import com.patrickzedler.grocy.core.forms.GroupItem
@@ -76,18 +82,21 @@ import com.patrickzedler.grocy.core.forms.actionMessage
 import com.patrickzedler.grocy.core.forms.connectedFields
 import com.patrickzedler.grocy.core.forms.fieldItem
 import com.patrickzedler.grocy.core.forms.fieldRow
+import com.patrickzedler.grocy.core.forms.labelled
 import com.patrickzedler.grocy.core.forms.rememberKeyboardPass
 import com.patrickzedler.grocy.core.forms.rowItem
 import com.patrickzedler.grocy.core.model.masterdata.QuantityUnit
 import com.patrickzedler.grocy.core.model.masterdata.StockLabelType
 import com.patrickzedler.grocy.core.model.masterdata.nameFor
 import com.patrickzedler.grocy.core.model.stock.BookingKind
+import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.StockEntry
 import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.formatRelativeTime
+import com.patrickzedler.grocy.core.model.text.formatRelativeTimeLabel
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.model.text.timeSpanBetween
@@ -121,7 +130,6 @@ import com.patrickzedler.grocy.core.resources.booking_mark_as_opened
 import com.patrickzedler.grocy.core.resources.booking_moved_to
 import com.patrickzedler.grocy.core.resources.booking_new_amount
 import com.patrickzedler.grocy.core.resources.booking_no_stock_at_location
-import com.patrickzedler.grocy.core.resources.booking_next_due_date
 import com.patrickzedler.grocy.core.resources.booking_not_in_stock
 import com.patrickzedler.grocy.core.resources.booking_not_opened
 import com.patrickzedler.grocy.core.resources.booking_opened
@@ -166,11 +174,15 @@ import com.patrickzedler.grocy.core.resources.data_this_equals
 import com.patrickzedler.grocy.core.resources.grocycode_stock_entry
 import com.patrickzedler.grocy.core.resources.ic_rounded_box
 import com.patrickzedler.grocy.core.resources.ic_rounded_check
+import com.patrickzedler.grocy.core.resources.ic_rounded_event
+import com.patrickzedler.grocy.core.resources.ic_rounded_functions
 import com.patrickzedler.grocy.core.resources.ic_rounded_info
+import com.patrickzedler.grocy.core.resources.ic_rounded_inventory_2
 import com.patrickzedler.grocy.core.resources.ic_rounded_shopping_cart
 import com.patrickzedler.grocy.core.resources.ic_rounded_vertical_align_top
 import com.patrickzedler.grocy.core.resources.product_overview
 import com.patrickzedler.grocy.core.resources.product_overview_opened
+import com.patrickzedler.grocy.core.resources.product_overview_stock_amount
 import com.patrickzedler.grocy.core.resources.product_overview_with_sub_products
 import com.patrickzedler.grocy.core.resources.product_picker_workflow_hint
 import com.patrickzedler.grocy.core.resources.product_userfields
@@ -178,9 +190,13 @@ import com.patrickzedler.grocy.core.resources.shopping_list_add_to_stock
 import com.patrickzedler.grocy.core.resources.shopping_list_adding_item
 import com.patrickzedler.grocy.core.resources.shopping_list_skip
 import com.patrickzedler.grocy.core.resources.stock_booking_failed
+import com.patrickzedler.grocy.core.resources.stock_entry_due_soon
+import com.patrickzedler.grocy.core.resources.stock_entry_expired
 import com.patrickzedler.grocy.core.resources.stock_entry_opened
+import com.patrickzedler.grocy.core.resources.stock_entry_overdue
 import com.patrickzedler.grocy.core.resources.stock_entry_spoiled
 import com.patrickzedler.grocy.core.resources.stock_overview_default_location
+import com.patrickzedler.grocy.core.resources.stock_overview_next_due_date
 import com.patrickzedler.grocy.core.scanner.BarcodeScanner
 import com.patrickzedler.grocy.core.scanner.ExternalScanEffect
 import kotlinx.coroutines.Job
@@ -342,6 +358,7 @@ private fun LazyListScope.bookingForm(
         val unitPass = rememberKeyboardPass()
         GroupItems(
             productItem(viewModel, options),
+            stockItem(viewModel, options),
             exactAmountItem(viewModel),
             fieldRow(
                 amountItem(viewModel, options, unitPass),
@@ -418,11 +435,8 @@ private fun productItem(
         selectedId = form.product?.id,
         onSelectedIdChange = viewModel::selectProduct,
         onUnmatchedChange = { form.isProductUnmatched = it },
-        // The stock to decide by, like Grocy's product card beside its stock pages
         hint = viewModel.unknownProduct.pendingBarcode
-            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) }
-            ?: stockSummaryOf(context, options.config)
-                ?.let { stockSummaryText(it, form.stockUnit, options) },
+            ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },
         help = stringResource(Res.string.product_picker_workflow_hint),
         error = when {
             viewModel.unknownProduct.isNotOffered ->
@@ -464,17 +478,49 @@ private fun productItem(
     )
 }
 
-/** "Stock amount: 5 Pieces (1 opened)", with sub products, and the next due date below. */
+/**
+ * The chosen product's stock to decide by, like Grocy's product card beside its stock pages:
+ * chips below the product field like the stock overview's, which leave its hint line to hints
+ * and errors. Nothing until the server told the stock.
+ */
+private fun stockItem(viewModel: BookingViewModel, options: BookingOptions): GroupItem? {
+    val form = viewModel.form
+    val summary = stockSummaryOf(
+        context = form.context,
+        product = form.product,
+        config = options.config,
+        dueSoonDays = options.settings.stockDueSoonDays,
+        today = todayEpochDay(),
+    ) ?: return null
+    return fieldItem(key = "stock") {
+        val chips = stockChips(summary, form.stockUnit, options)
+        Column {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(StockChipGap),
+                verticalArrangement = Arrangement.spacedBy(StockChipGap),
+            ) {
+                chips.forEach { FieldChipView(it) }
+            }
+            // The room of a field's hint line, the spacing to the field below
+            Spacer(Modifier.height(FormTextFieldDefaults.Spacing))
+        }
+    }
+}
+
+/** "5 Pieces (1 opened)", with sub products, and the next due date relative to today. */
 @Composable
-private fun stockSummaryText(
+private fun stockChips(
     summary: StockSummary,
     unit: QuantityUnit?,
     options: BookingOptions,
-): String {
+): List<FieldChip> {
     val decimals = options.settings.stockDecimalPlacesAmounts
     val language = LocalLocale.current.toLanguageTag()
     val separator = platformDecimalSeparator()
+    val colors = rememberStatusColors()
     val today = remember { todayEpochDay() }
+    val stockLabel = stringResource(Res.string.product_overview_stock_amount)
+    val dueLabel = stringResource(Res.string.stock_overview_next_due_date)
     @Composable
     fun amount(value: Double, opened: Double?): String {
         val text = amountText(value, unit, decimals, language)
@@ -484,28 +530,60 @@ private fun stockSummaryText(
         }
         return openedText?.let { "$text ($it)" } ?: text
     }
-    val stock = listOfNotNull(
-        stringResource(Res.string.booking_stock_amount, amount(summary.amount, summary.opened)),
+    val own = amount(summary.amount, summary.opened)
+    return listOfNotNull(
+        FieldChip(own, labelled(stockLabel, own), Res.drawable.ic_rounded_inventory_2),
         summary.aggregated?.let {
-            stringResource(
-                Res.string.product_overview_with_sub_products,
-                amount(it, summary.aggregatedOpened),
+            val text = amount(it, summary.aggregatedOpened)
+            FieldChip(
+                text = text,
+                description = stringResource(Res.string.product_overview_with_sub_products, text),
+                // Grocy's sigma before the amount including sub products
+                icon = Res.drawable.ic_rounded_functions,
             )
         },
-    ).joinToString(SUMMARY_SEPARATOR)
-    val due = summary.nextDueDate?.let { date ->
-        val day = epochDayOf(date)
-        val text = when {
-            date == StockEntry.NEVER_OVERDUE -> stringResource(Res.string.data_never_overdue)
-            day == null -> date
-            else -> "${formatDate(day)} (${formatRelativeTime(timeSpanBetween(today, day))})"
-        }
-        stringResource(Res.string.booking_next_due_date, text)
-    }
-    return listOfNotNull(stock, due).joinToString("\n")
+        if (summary.neverOverdue) {
+            val text = stringResource(Res.string.data_never_overdue)
+            FieldChip(text, labelled(dueLabel, text), Res.drawable.ic_rounded_event)
+        } else {
+            summary.dueDay?.let { day -> dueChip(day, summary.dueStatus, today, colors, dueLabel) }
+        },
+    )
 }
 
-private const val SUMMARY_SEPARATOR = " · "
+/** The next due date relative to today, colored by its status like the stock overview's. */
+@Composable
+private fun dueChip(
+    day: Long,
+    status: DueStatus?,
+    today: Long,
+    colors: StatusColors,
+    label: String,
+): FieldChip {
+    val span = timeSpanBetween(today, day)
+    val statusText = when (status) {
+        DueStatus.DUE_SOON -> stringResource(Res.string.stock_entry_due_soon)
+        DueStatus.OVERDUE -> stringResource(Res.string.stock_entry_overdue)
+        DueStatus.EXPIRED -> stringResource(Res.string.stock_entry_expired)
+        null -> null
+    }
+    return FieldChip(
+        text = formatRelativeTimeLabel(span),
+        description = labelled(
+            label,
+            listOfNotNull(formatDate(day), formatRelativeTime(span), statusText)
+                .joinToString(", "),
+        ),
+        icon = Res.drawable.ic_rounded_event,
+        status = when (status) {
+            DueStatus.DUE_SOON -> colors.warning
+            DueStatus.OVERDUE, DueStatus.EXPIRED -> colors.critical
+            null -> null
+        },
+    )
+}
+
+private val StockChipGap = 8.dp
 
 private fun exactAmountItem(viewModel: BookingViewModel): GroupItem? {
     val product = viewModel.form.product

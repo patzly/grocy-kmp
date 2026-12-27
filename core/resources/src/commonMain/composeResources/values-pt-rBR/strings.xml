@@ -1205,7 +1205,6 @@
   <string name="booking_transferred">%1$s de %2$s transferido de %3$s para %4$s</string>
   <string name="booking_inventoried">O estoque de %1$s agora é %2$s</string>
   <string name="booking_stock_amount">Em estoque: %1$s</string>
-  <string name="booking_next_due_date">Próxima validade: %1$s</string>
   <string name="booking_undone">Transação desfeita</string>
   <string name="booking_due_earlier">A validade é anterior à de itens já em estoque</string>
   <string name="booking_frozen">Congelado</string>

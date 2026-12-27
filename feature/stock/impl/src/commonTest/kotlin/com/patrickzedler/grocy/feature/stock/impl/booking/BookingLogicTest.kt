@@ -1,11 +1,13 @@
 package com.patrickzedler.grocy.feature.stock.impl.booking
 
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
 import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.stock.BookingKind
+import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.ProductLocationAmount
 import com.patrickzedler.grocy.core.model.stock.ProductStockDetails
 import com.patrickzedler.grocy.core.model.stock.StockEntry
@@ -360,19 +362,45 @@ class BookingLogicTest {
         assertEquals(BookingField.AMOUNT, keyboardEndField(BookingKind.PURCHASE, neither))
     }
 
+    private fun summary(
+        details: ProductStockDetails,
+        product: Product = milk,
+        config: ServerConfig = ServerConfig(),
+    ) = stockSummaryOf(ProductContext.Ready(details), product, config, DUE_SOON_DAYS, today)
+
     @Test
     fun theStockSummaryTellsAmountOpenedAndNextDueDate() {
         val details = ProductStockDetails(
             1,
             stockAmount = 5.0,
             stockAmountOpened = 1.0,
-            nextDueDate = "2026-11-02",
+            nextDueDate = "2026-11-10",
         )
 
         assertEquals(
-            StockSummary(amount = 5.0, opened = 1.0, nextDueDate = "2026-11-02"),
-            stockSummaryOf(ProductContext.Ready(details), ServerConfig()),
+            StockSummary(amount = 5.0, opened = 1.0, dueDay = epochDayOf("2026-11-10")),
+            summary(details),
         )
+    }
+
+    @Test
+    fun theStockSummaryHighlightsTheDueDateLikeTheStockOverview() {
+        fun status(date: String, product: Product = milk) =
+            summary(ProductStockDetails(1, stockAmount = 1.0, nextDueDate = date), product)
+                ?.dueStatus
+        val expiring = milk.copy(dueType = DueType.EXPIRATION)
+
+        assertEquals(DueStatus.DUE_SOON, status("2026-11-02"))
+        assertEquals(DueStatus.OVERDUE, status("2026-10-29"))
+        assertEquals(DueStatus.EXPIRED, status("2026-10-29", expiring))
+        assertNull(status("2026-11-10"))
+    }
+
+    @Test
+    fun theStockSummaryTellsANeverOverdueProduct() {
+        val details = ProductStockDetails(1, stockAmount = 1.0, nextDueDate = "2999-12-31")
+
+        assertEquals(StockSummary(amount = 1.0, neverOverdue = true), summary(details))
     }
 
     @Test
@@ -388,14 +416,8 @@ class BookingLogicTest {
             stockBestBeforeDateTracking = false,
         )
 
-        assertEquals(
-            StockSummary(amount = 5.0),
-            stockSummaryOf(ProductContext.Ready(details), untracked),
-        )
-        assertEquals(
-            StockSummary(amount = 0.0),
-            stockSummaryOf(ProductContext.Ready(ProductStockDetails(1)), ServerConfig()),
-        )
+        assertEquals(StockSummary(amount = 5.0), summary(details, config = untracked))
+        assertEquals(StockSummary(amount = 0.0), summary(ProductStockDetails(1)))
     }
 
     @Test
@@ -409,13 +431,17 @@ class BookingLogicTest {
 
         assertEquals(
             StockSummary(amount = 0.0, aggregated = 4.0, aggregatedOpened = 1.0),
-            stockSummaryOf(ProductContext.Ready(details), ServerConfig()),
+            summary(details, parent),
         )
     }
 
     @Test
     fun theStockSummaryWaitsForTheServer() {
-        assertNull(stockSummaryOf(null, ServerConfig()))
-        assertNull(stockSummaryOf(ProductContext.Loading, ServerConfig()))
+        val config = ServerConfig()
+
+        assertNull(stockSummaryOf(null, milk, config, DUE_SOON_DAYS, today))
+        assertNull(stockSummaryOf(ProductContext.Loading, milk, config, DUE_SOON_DAYS, today))
     }
 }
+
+private const val DUE_SOON_DAYS = 5

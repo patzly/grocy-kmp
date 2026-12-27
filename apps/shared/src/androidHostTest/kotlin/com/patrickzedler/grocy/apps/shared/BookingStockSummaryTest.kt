@@ -5,8 +5,9 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * The product field of every stock page tells the chosen product's stock and next due date, like
- * Grocy's product card beside its pages, so the booking is decided without leaving the form.
+ * Every stock page tells the chosen product's stock and next due date in chips below the product
+ * field, like Grocy's product card beside its pages, so the booking is decided without leaving
+ * the form. The field's hint line stays for hints and errors.
  */
 class BookingStockSummaryTest {
 
@@ -18,33 +19,45 @@ class BookingStockSummaryTest {
         ).readText()
     }
 
-    @Test
-    fun theProductFieldOfEveryPageTellsTheStock() {
-        val form = screen.substringAfter("private fun LazyListScope.bookingForm(")
-            .substringBefore("\n}\n")
-        val field = screen.substringAfter("private fun productItem(")
-            .substringBefore("private fun stockSummaryText(")
-        val hint = field.substringAfter("hint = ").substringBefore("help = ")
+    private fun function(name: String) =
+        screen.substringAfter("private fun $name(").substringBefore("\n}\n")
 
-        // One product field for all four pages, not tied to a kind
-        assertTrue("productItem(viewModel, options)," in form)
-        assertTrue("kind" !in hint)
-        // A pending barcode's hint goes first, errors replace both as supporting text
-        assertTrue(hint.indexOf("booking_add_barcode_hint") < hint.indexOf("stockSummaryOf("))
-        assertTrue("stockSummaryText(it, form.stockUnit, options)" in hint)
+    @Test
+    fun theChipsFollowTheProductFieldOnEveryPage() {
+        val form = function("LazyListScope.bookingForm")
+
+        // One product group for all four pages, not tied to a kind
+        assertTrue(
+            "productItem(viewModel, options),\n            stockItem(viewModel, options)," in form,
+        )
+        assertTrue("stockSummaryOf" !in function("productItem"))
     }
 
     @Test
-    fun theSummaryNamesAmountOpenedSubProductsAndTheNextDueDate() {
-        val text = screen.substringAfter("private fun stockSummaryText(")
-            .substringBefore("\n}\n")
+    fun theChipsLookLikeTheStockOverviewsAndKeepTheFieldSpacing() {
+        val item = function("stockItem")
 
-        assertTrue("Res.string.booking_stock_amount" in text)
-        assertTrue("Res.string.product_overview_opened" in text)
-        assertTrue("Res.string.product_overview_with_sub_products" in text)
-        assertTrue("Res.string.booking_next_due_date" in text)
-        assertTrue("Res.string.data_never_overdue" in text)
+        assertTrue("FlowRow(" in item && "FieldChipView(it)" in item)
+        assertTrue("Spacer(Modifier.height(FormTextFieldDefaults.Spacing))" in item)
+        // Nothing until the server told the stock
+        assertTrue(") ?: return null" in item)
+    }
+
+    @Test
+    fun theChipsNameAmountOpenedSubProductsAndTheNextDueDate() {
+        val chips = function("stockChips")
+        val due = function("dueChip")
+
+        assertTrue("Res.string.product_overview_opened" in chips)
+        assertTrue("Res.string.product_overview_with_sub_products" in chips)
+        assertTrue("Res.string.data_never_overdue" in chips)
         // The unit and the user's decimals like every amount of the page
-        assertTrue("amountText(value, unit, decimals, language)" in text)
+        assertTrue("amountText(value, unit, decimals, language)" in chips)
+        // Screen readers hear what a chip is
+        assertTrue("labelled(stockLabel, own)" in chips)
+        assertTrue("labelled(\n            label," in due)
+        // The stock overview's status colors
+        assertTrue("DueStatus.DUE_SOON -> colors.warning" in due)
+        assertTrue("DueStatus.OVERDUE, DueStatus.EXPIRED -> colors.critical" in due)
     }
 }

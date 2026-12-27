@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.feature.stock.impl.booking
 
+import com.patrickzedler.grocy.core.model.masterdata.DueType
 import com.patrickzedler.grocy.core.model.masterdata.Location
 import com.patrickzedler.grocy.core.model.masterdata.Product
 import com.patrickzedler.grocy.core.model.masterdata.ProductBarcode
@@ -7,9 +8,12 @@ import com.patrickzedler.grocy.core.model.masterdata.StockAmount
 import com.patrickzedler.grocy.core.model.scanner.ScannerForm
 import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.model.stock.BookingKind
+import com.patrickzedler.grocy.core.model.stock.DueStatus
 import com.patrickzedler.grocy.core.model.stock.ProductGrocycode
 import com.patrickzedler.grocy.core.model.stock.ProductLocationAmount
 import com.patrickzedler.grocy.core.model.stock.StockEntry
+import com.patrickzedler.grocy.core.model.stock.dueStatusOf
+import com.patrickzedler.grocy.core.model.text.epochDayOf
 import com.patrickzedler.grocy.core.model.text.isoDateOf
 
 /**
@@ -217,8 +221,8 @@ internal val BookingKind.scannerForm: ScannerForm
     }
 
 /**
- * The chosen product's stock as the product field tells it, like Grocy's product card beside its
- * stock pages, with the next due date as well. Amounts in the stock unit.
+ * The chosen product's stock as the chips below the product field tell it, like Grocy's product
+ * card beside its stock pages, with the next due date as well. Amounts in the stock unit.
  */
 internal data class StockSummary(
     val amount: Double,
@@ -227,20 +231,36 @@ internal data class StockSummary(
     /** With the sub products' stock, only for a parent product. */
     val aggregated: Double? = null,
     val aggregatedOpened: Double? = null,
-    /** "YYYY-MM-DD", null without due date tracking or without stock. */
-    val nextDueDate: String? = null,
+    /** The next due date as epoch day, null without due date tracking, stock or a date. */
+    val dueDay: Long? = null,
+    val neverOverdue: Boolean = false,
+    /** Grocy's highlighting of [dueDay], like the stock overview's. */
+    val dueStatus: DueStatus? = null,
 )
 
-/** The [StockSummary] once the server told the product's stock, otherwise null. */
-internal fun stockSummaryOf(context: ProductContext?, config: ServerConfig): StockSummary? {
+/** The [StockSummary] of [product] once the server told its stock, otherwise null. */
+internal fun stockSummaryOf(
+    context: ProductContext?,
+    product: Product?,
+    config: ServerConfig,
+    dueSoonDays: Int,
+    today: Long,
+): StockSummary? {
     val details = (context as? ProductContext.Ready)?.details ?: return null
     fun opened(amount: Double) = amount.takeIf { config.stockProductOpenedTracking && it > 0 }
     val aggregated = details.stockAmountAggregated.takeIf { details.hasSubProducts }
+    val date = details.nextDueDate.takeIf { config.stockBestBeforeDateTracking }
+    val neverOverdue = date == StockEntry.NEVER_OVERDUE
+    val dueDay = date?.takeUnless { neverOverdue }?.let(::epochDayOf)
     return StockSummary(
         amount = details.stockAmount,
         opened = opened(details.stockAmountOpened),
         aggregated = aggregated,
         aggregatedOpened = aggregated?.let { opened(details.stockAmountOpenedAggregated) },
-        nextDueDate = details.nextDueDate.takeIf { config.stockBestBeforeDateTracking },
+        dueDay = dueDay,
+        neverOverdue = neverOverdue,
+        dueStatus = dueDay?.let {
+            dueStatusOf(it, today, dueSoonDays, product?.dueType ?: DueType.BEST_BEFORE)
+        },
     )
 }

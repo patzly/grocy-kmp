@@ -1196,7 +1196,6 @@
   <string name="booking_transferred">Transferred %1$s of %2$s from %3$s to %4$s</string>
   <string name="booking_inventoried">Stock amount of %1$s is now %2$s</string>
   <string name="booking_stock_amount">Stock amount: %1$s</string>
-  <string name="booking_next_due_date">Next due date: %1$s</string>
   <string name="booking_undone">Transaction successfully undone</string>
   <string name="booking_due_earlier">This is due earlier than already in stock items</string>
   <string name="booking_frozen">Frozen</string>

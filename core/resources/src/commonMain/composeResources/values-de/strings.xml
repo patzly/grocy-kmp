@@ -1171,7 +1171,6 @@
   <string name="booking_transferred">%1$s %2$s von %3$s nach %4$s umgelagert</string>
   <string name="booking_inventoried">Der Bestand von %1$s ist jetzt %2$s</string>
   <string name="booking_stock_amount">Bestand: %1$s</string>
-  <string name="booking_next_due_date">Nächstes Fälligkeitsdatum: %1$s</string>
   <string name="booking_undone">Transaktion rückgängig gemacht</string>
   <string name="booking_due_earlier">Dies ist früher fällig als die vorrätigen Bestandseinträge</string>
   <string name="booking_frozen">Eingefroren</string>

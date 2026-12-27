@@ -1137,7 +1137,6 @@
   <string name="booking_transferred">從 %3$s 到 %4$s 轉移 %2$s 中的 %1$s</string>
   <string name="booking_inventoried">%1$s 的庫存數量為 %2$s</string>
   <string name="booking_stock_amount">庫存數量：%1$s</string>
-  <string name="booking_next_due_date">最近到期日期：%1$s</string>
   <string name="booking_undone">已復原操作</string>
   <string name="booking_due_earlier">這比已在庫存中的物品更早到期</string>
   <string name="booking_frozen">已冷凍</string>

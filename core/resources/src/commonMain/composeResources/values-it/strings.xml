@@ -1205,7 +1205,6 @@
   <string name="booking_transferred">Trasferiti %1$s di %2$s da %3$s a %4$s</string>
   <string name="booking_inventoried">La quantità in dispensa di %1$s è ora %2$s</string>
   <string name="booking_stock_amount">Quantità dispensa: %1$s</string>
-  <string name="booking_next_due_date">Prossima data di scadenza: %1$s</string>
   <string name="booking_undone">Transazione annullata</string>
   <string name="booking_due_earlier">Scade prima degli articoli già in dispensa</string>
   <string name="booking_frozen">Congelato</string>
