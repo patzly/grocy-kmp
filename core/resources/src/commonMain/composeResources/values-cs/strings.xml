@@ -383,7 +383,6 @@
   <string name="settings_reset_done">Nastavení resetováno</string>
   <string name="settings_server_demo">Veřejný demo server</string>
   <string name="settings_server_demo_warning">Vše, co sem zadáte, je viditelné pro všechny a zůstane tak, dokud demo jednou denně neobnoví své změny.</string>
-  <string name="settings_server_demo_dialog">Používáte veřejnou demoverzi Grocy s ukázkovými daty, určenou k vyzkoušení. Kdokoli může vidět a měnit, co sem zadáte, dokud se demo jednou denně neobnoví, proto sem nezadávejte nic osobního, například jména, adresy nebo fotky. Pro vlastní domácnost se odhlaste a přihlaste se k vlastnímu serveru Grocy.</string>
   <string name="settings_server_demo_choose">Vybrat jiný demo server</string>
   <string name="settings_server_demo_servers">Demo servery</string>
   <string name="settings_server_demo_servers_info">Každé veřejné demo Grocy je nastavené v jednom jazyce a má vlastní data.</string>
