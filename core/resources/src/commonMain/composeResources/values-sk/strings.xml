@@ -1239,7 +1239,6 @@
   <string name="booking_transferred">Presunuté %1$s výrobku %2$s z %3$s do %4$s</string>
   <string name="booking_inventoried">Zásoba výrobku %1$s je teraz %2$s</string>
   <string name="booking_stock_amount">Množstvo zásoby: %1$s</string>
-  <string name="booking_next_due_date">Nasledujúci dátum spotreby: %1$s</string>
   <string name="booking_undone">Transakcia vrátená späť</string>
   <string name="booking_due_earlier">Toto má skorší termín ako položky, ktoré už sú v zásobe</string>
   <string name="booking_frozen">Zmrazené</string>
