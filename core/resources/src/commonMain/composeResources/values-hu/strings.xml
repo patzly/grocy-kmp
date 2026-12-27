@@ -1171,7 +1171,6 @@
   <string name="booking_transferred">%1$s %2$s áthelyezve innen: %3$s, ide: %4$s</string>
   <string name="booking_inventoried">A(z) %1$s készlet jelenleg %2$s</string>
   <string name="booking_stock_amount">Készletmennyiség: %1$s</string>
-  <string name="booking_next_due_date">Következő lejárati dátum: %1$s</string>
   <string name="booking_undone">Művelet visszavonva</string>
   <string name="booking_due_earlier">Ez korábban esedékes, mint a már készleten lévő tételek</string>
   <string name="booking_frozen">Fagyasztott</string>
