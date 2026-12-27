@@ -356,6 +356,7 @@
   <string name="settings_reset_done">設定已重設</string>
   <string name="settings_server_demo">公開示範伺服器</string>
   <string name="settings_server_demo_warning">你在這裡輸入的所有內容對所有人可見，並會一直保留，直到示範每天重設一次變更。</string>
+  <string name="settings_server_demo_dialog">你正在使用含有範例資料的 Grocy 公開展示，用於試用。在展示每天重設一次之前，任何人都能查看及變更你在這裡輸入的內容，因此請勿輸入任何個人資訊，例如姓名、地址或照片。若要管理自己的家庭，請登出，然後登入你自己的 Grocy 伺服器。</string>
   <string name="settings_server_demo_choose">選擇其他示範伺服器</string>
   <string name="settings_server_demo_servers">示範伺服器</string>
   <string name="settings_server_demo_servers_info">Grocy 的每個公開示範都以一種語言設定，並擁有自己的資料。</string>
