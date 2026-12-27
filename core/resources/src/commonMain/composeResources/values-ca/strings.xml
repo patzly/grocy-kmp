@@ -1171,7 +1171,6 @@
   <string name="booking_transferred">%1$s de %2$s transferit de %3$s a %4$s</string>
   <string name="booking_inventoried">L’estoc de %1$s ara és %2$s</string>
   <string name="booking_stock_amount">En estoc: %1$s</string>
-  <string name="booking_next_due_date">Propera data de consum: %1$s</string>
   <string name="booking_undone">Transacció desfeta</string>
   <string name="booking_due_earlier">La data és anterior a la de les entrades que ja hi ha en estoc</string>
   <string name="booking_frozen">Congelat</string>
