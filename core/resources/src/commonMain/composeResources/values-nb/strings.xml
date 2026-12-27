@@ -365,6 +365,7 @@
   <string name="settings_reset_done">Innstillinger tilbakestilt</string>
   <string name="settings_server_demo">Offentlig demoserver</string>
   <string name="settings_server_demo_warning">Alt du skriver inn her er synlig for alle og forblir det til demoen tilbakestiller endringene sine én gang om dagen.</string>
+  <string name="settings_server_demo_dialog">Du bruker Grocys offentlige demo med eksempeldata, for å prøve den ut. Alle kan se og endre det du skriver inn her til demoen tilbakestilles én gang om dagen, så ikke skriv inn noe personlig, som navn, adresser eller bilder. For din egen husholdning logger du ut og logger inn på din egen Grocy-server.</string>
   <string name="settings_server_demo_choose">Velg en annen demoserver</string>
   <string name="settings_server_demo_servers">Demoservere</string>
   <string name="settings_server_demo_servers_info">Hver offentlige demo av Grocy er satt opp på ett språk og har sine egne data.</string>
