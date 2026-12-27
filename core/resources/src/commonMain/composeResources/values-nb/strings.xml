@@ -1171,6 +1171,7 @@
   <string name="booking_transferred">Flyttet %1$s av %2$s fra %3$s til %4$s</string>
   <string name="booking_inventoried">Beholdningen av %1$s er nå %2$s</string>
   <string name="booking_stock_amount">Beholdningsantall: %1$s</string>
+  <string name="booking_next_due_date">Neste forfallsdato: %1$s</string>
   <string name="booking_undone">Transaksjonen er angret</string>
   <string name="booking_due_earlier">Dette forfaller tidligere enn det som allerede er på lager</string>
   <string name="booking_frozen">Fryst</string>
