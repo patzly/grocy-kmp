@@ -1239,6 +1239,7 @@
   <string name="booking_transferred">%1$s %2$s перемещено из %3$s в %4$s</string>
   <string name="booking_inventoried">Запас %1$s теперь %2$s</string>
   <string name="booking_stock_amount">Количество в запасе: %1$s</string>
+  <string name="booking_next_due_date">Следующий срок годности: %1$s</string>
   <string name="booking_undone">Транзакция отменена</string>
   <string name="booking_due_earlier">Срок годности раньше, чем у уже имеющихся в запасе</string>
   <string name="booking_frozen">Заморожен</string>
