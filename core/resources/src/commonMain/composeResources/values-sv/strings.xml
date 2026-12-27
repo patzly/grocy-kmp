@@ -1171,7 +1171,6 @@
   <string name="booking_transferred">Flyttade %1$s av %2$s från %3$s till %4$s</string>
   <string name="booking_inventoried">Mängden %1$s i lager är nu %2$s</string>
   <string name="booking_stock_amount">Lagersaldo: %1$s</string>
-  <string name="booking_next_due_date">Nästa förfallodatum: %1$s</string>
   <string name="booking_undone">Transaktionen har ångrats</string>
   <string name="booking_due_earlier">Produkten har ett tidigare förfallodatum än posterna som redan finns i lager</string>
   <string name="booking_frozen">Fryst</string>
