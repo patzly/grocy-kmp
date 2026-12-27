@@ -1,0 +1,10 @@
+Third release candidate, with your feedback:
+
+- Stock and next due date on the stock pages when choosing a product
+- Add done shopping list items to stock, one after another
+- New product as copy of a known one for an unknown barcode
+- Scan barcodes into the search of product lists
+- Shopping list sizes in the shopping mode, "Tall dialogs" setting
+- Romanian translation
+- Material 3 Expressive text fields
+- Fixes for the camera, menus above the keyboard and notifications
