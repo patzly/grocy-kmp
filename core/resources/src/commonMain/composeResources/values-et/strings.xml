@@ -1171,6 +1171,7 @@
   <string name="booking_transferred">%1$s %2$s viidud kohast %3$s kohta %4$s</string>
   <string name="booking_inventoried">%1$s kogus varudes on nüüd %2$s</string>
   <string name="booking_stock_amount">Kogus varudes: %1$s</string>
+  <string name="booking_next_due_date">Järgmine tähtaeg: %1$s</string>
   <string name="booking_undone">Tehing tagasi võetud</string>
   <string name="booking_due_earlier">See aegub varem kui laos olevad tooted</string>
   <string name="booking_frozen">Sügavkülmutatud</string>
