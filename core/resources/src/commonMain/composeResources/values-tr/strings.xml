@@ -365,6 +365,7 @@
   <string name="settings_reset_done">Ayarlar sıfırlandı</string>
   <string name="settings_server_demo">Herkese açık demo sunucusu</string>
   <string name="settings_server_demo_warning">Buraya girdiğiniz her şey herkes tarafından görülebilir ve demo değişikliklerini günde bir kez sıfırlayana kadar öyle kalır.</string>
+  <string name="settings_server_demo_dialog">Denemek için örnek verilerle Grocy’nin herkese açık demosunu kullanıyorsunuz. Demo günde bir kez sıfırlanana kadar buraya girdiklerinizi herkes görebilir ve değiştirebilir, bu yüzden isim, adres veya fotoğraf gibi kişisel bir şey girmeyin. Kendi haneniz için çıkış yapın ve kendi Grocy sunucunuza giriş yapın.</string>
   <string name="settings_server_demo_choose">Başka bir demo sunucusu seç</string>
   <string name="settings_server_demo_servers">Demo sunucuları</string>
   <string name="settings_server_demo_servers_info">Grocy’nin her herkese açık demosu tek bir dilde kurulmuştur ve kendi verilerine sahiptir.</string>
