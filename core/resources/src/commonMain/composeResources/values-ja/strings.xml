@@ -1137,7 +1137,6 @@
   <string name="booking_transferred">%2$s の %1$s を %3$s から %4$s に移動しました</string>
   <string name="booking_inventoried">現在ストックに %1$s が %2$s あります</string>
   <string name="booking_stock_amount">ストック数量：%1$s</string>
-  <string name="booking_next_due_date">次の期限：%1$s</string>
   <string name="booking_undone">処理を元に戻しました</string>
   <string name="booking_due_earlier">ストックにある物品よりも期限が早いです</string>
   <string name="booking_frozen">冷凍</string>
