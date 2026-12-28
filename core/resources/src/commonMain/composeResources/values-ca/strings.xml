@@ -421,6 +421,8 @@
   <string name="settings_contrast_high">Alt</string>
   <string name="settings_tall_dialogs">Diàlegs alts</string>
   <string name="settings_tall_dialogs_description">Els diàlegs ocupen gairebé tota l’alçada de la pantalla</string>
+  <string name="settings_short_messages">Missatges curts</string>
+  <string name="settings_short_messages_description">Els missatges de la part inferior es tanquen al cap de pocs segons, també els per desfer</string>
   <!-- Common data -->
   <string name="action_add">Afegeix</string>
   <string name="action_add_typed_text">Afegeix «%1$s»…</string>
