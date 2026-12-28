@@ -421,6 +421,8 @@
   <string name="settings_contrast_high">Hoog</string>
   <string name="settings_tall_dialogs">Hoge dialogen</string>
   <string name="settings_tall_dialogs_description">Dialogen gebruiken bijna de volledige schermhoogte</string>
+  <string name="settings_short_messages">Korte meldingen</string>
+  <string name="settings_short_messages_description">Meldingen onderaan sluiten na een paar seconden, ook die om ongedaan te maken</string>
   <!-- Common data -->
   <string name="action_add">Toevoegen</string>
   <string name="action_add_typed_text">“%1$s” toevoegen…</string>
