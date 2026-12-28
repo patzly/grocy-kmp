@@ -96,7 +96,6 @@ import com.patrickzedler.grocy.core.model.text.formatCurrency
 import com.patrickzedler.grocy.core.model.text.formatDate
 import com.patrickzedler.grocy.core.model.text.formatDecimal
 import com.patrickzedler.grocy.core.model.text.formatRelativeTime
-import com.patrickzedler.grocy.core.model.text.formatRelativeTimeLabel
 import com.patrickzedler.grocy.core.model.text.parseNumberInput
 import com.patrickzedler.grocy.core.model.text.platformDecimalSeparator
 import com.patrickzedler.grocy.core.model.text.timeSpanBetween
@@ -507,7 +506,7 @@ private fun stockItem(viewModel: BookingViewModel, options: BookingOptions): Gro
     }
 }
 
-/** "5 Pieces (1 opened)", with sub products, and the next due date relative to today. */
+/** "5 Pieces (1 opened)", with sub products, and the next due date with how far it is. */
 @Composable
 private fun stockChips(
     summary: StockSummary,
@@ -551,7 +550,7 @@ private fun stockChips(
     )
 }
 
-/** The next due date relative to today, colored by its status like the stock overview's. */
+/** The next due date and how far from today, colored by its status like the stock overview's. */
 @Composable
 private fun dueChip(
     day: Long,
@@ -567,11 +566,14 @@ private fun dueChip(
         DueStatus.EXPIRED -> stringResource(Res.string.stock_entry_expired)
         null -> null
     }
+    val date = formatDate(day)
+    val relative = formatRelativeTime(span)
     return FieldChip(
-        text = formatRelativeTimeLabel(span),
+        // The date to find the package by its print, relative to see how soon (issue #33)
+        text = "$date ($relative)",
         description = labelled(
             label,
-            listOfNotNull(formatDate(day), formatRelativeTime(span), statusText)
+            listOfNotNull(date, relative, statusText)
                 .joinToString(", "),
         ),
         icon = Res.drawable.ic_rounded_event,

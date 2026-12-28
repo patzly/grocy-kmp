@@ -56,6 +56,8 @@ class BookingStockSummaryTest {
         // Screen readers hear what a chip is
         assertTrue("labelled(stockLabel, own)" in chips)
         assertTrue("labelled(\n            label," in due)
+        // The printed date to find the package by, how far it is beside it
+        assertTrue("text = \"\$date (\$relative)\"," in due)
         // The stock overview's status colors
         assertTrue("DueStatus.DUE_SOON -> colors.warning" in due)
         assertTrue("DueStatus.OVERDUE, DueStatus.EXPIRED -> colors.critical" in due)

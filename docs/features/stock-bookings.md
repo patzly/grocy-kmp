@@ -15,8 +15,9 @@ hidden by feature flag and user setting like Grocy.
   offline a product cannot be booked.
 - Chips below the product field tell that stock on every page, like Grocy's product card beside
   its pages: the amount with the opened part, a parent's amount with sub products, and the next
-  due date with the stock overview's colors, which Grocy's card leaves out (issue #33). Chips,
-  not the field's hint, so hints and errors never hide the stock.
+  due date with the stock overview's colors, which Grocy's card leaves out (issue #33). Unlike
+  the overview the date itself with how far it is, to find the package by its print. Chips, not
+  the field's hint, so hints and errors never hide the stock.
 - Bookings use Grocy's endpoints with amounts and prices in the stock unit and show Grocy's
   message with "Undo" and its warnings. After a purchase or consume the stock amount is asked from
   the server, never added up here. Userfields of `stock` go with the transaction like Grocy's
