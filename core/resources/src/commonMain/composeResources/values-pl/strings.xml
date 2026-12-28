@@ -439,8 +439,6 @@
   <string name="settings_contrast_high">Wysoki</string>
   <string name="settings_tall_dialogs">Wysokie okna dialogowe</string>
   <string name="settings_tall_dialogs_description">Okna dialogowe zajmują prawie całą wysokość ekranu</string>
-  <string name="settings_short_messages">Krótkie komunikaty</string>
-  <string name="settings_short_messages_description">Komunikaty na dole zamykają się po kilku sekundach, także te do cofnięcia</string>
   <!-- Common data -->
   <string name="action_add">Dodaj</string>
   <string name="action_add_typed_text">Dodaj „%1$s”…</string>
