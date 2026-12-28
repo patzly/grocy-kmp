@@ -439,8 +439,6 @@
   <string name="settings_contrast_high">Vysoký</string>
   <string name="settings_tall_dialogs">Vysoké dialogy</string>
   <string name="settings_tall_dialogs_description">Dialogy využívají téměř celou výšku obrazovky</string>
-  <string name="settings_short_messages">Krátké zprávy</string>
-  <string name="settings_short_messages_description">Zprávy dole se zavřou po několika sekundách, i ty pro vrácení akce</string>
   <!-- Common data -->
   <string name="action_add">Přidat</string>
   <string name="action_add_typed_text">Přidat „%1$s“…</string>
