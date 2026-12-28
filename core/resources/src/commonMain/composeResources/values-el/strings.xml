@@ -421,6 +421,8 @@
   <string name="settings_contrast_high">Υψηλή</string>
   <string name="settings_tall_dialogs">Ψηλά παράθυρα διαλόγου</string>
   <string name="settings_tall_dialogs_description">Τα παράθυρα διαλόγου καλύπτουν σχεδόν όλο το ύψος της οθόνης</string>
+  <string name="settings_short_messages">Σύντομα μηνύματα</string>
+  <string name="settings_short_messages_description">Τα μηνύματα στο κάτω μέρος κλείνουν μετά από λίγα δευτερόλεπτα, ακόμα και αυτά για αναίρεση</string>
   <!-- Common data -->
   <string name="action_add">Προσθήκη</string>
   <string name="action_add_typed_text">Προσθήκη «%1$s»…</string>
