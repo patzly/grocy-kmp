@@ -421,8 +421,6 @@
   <string name="settings_contrast_high">Hoch</string>
   <string name="settings_tall_dialogs">Hohe Dialoge</string>
   <string name="settings_tall_dialogs_description">Dialoge nutzen fast die ganze Bildschirmhöhe</string>
-  <string name="settings_short_messages">Kurze Meldungen</string>
-  <string name="settings_short_messages_description">Meldungen am unteren Rand schließen sich nach wenigen Sekunden, auch die zum Rückgängigmachen</string>
   <!-- Common data -->
   <string name="action_add">Hinzufügen</string>
   <string name="action_add_typed_text">„%1$s“ hinzufügen…</string>
