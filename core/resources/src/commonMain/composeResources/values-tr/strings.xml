@@ -421,8 +421,6 @@
   <string name="settings_contrast_high">Yüksek</string>
   <string name="settings_tall_dialogs">Uzun iletişim kutuları</string>
   <string name="settings_tall_dialogs_description">İletişim kutuları ekran yüksekliğinin neredeyse tamamını kullanır</string>
-  <string name="settings_short_messages">Kısa mesajlar</string>
-  <string name="settings_short_messages_description">Alttaki mesajlar birkaç saniye sonra kapanır, geri alma mesajları da</string>
   <!-- Common data -->
   <string name="action_add">Ekle</string>
   <string name="action_add_typed_text">“%1$s” ekle…</string>
