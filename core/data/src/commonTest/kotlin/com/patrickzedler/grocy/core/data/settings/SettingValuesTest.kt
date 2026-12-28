@@ -36,6 +36,15 @@ class SettingValuesTest {
     }
 
     @Test
+    fun shortMessagesAreReadAndOffWhenNeverStored() {
+        assertEquals(
+            true,
+            appearanceOf(null, null, null, null, shortMessages = true).shortMessages,
+        )
+        assertEquals(false, appearanceOf(null, null, null, null).shortMessages)
+    }
+
+    @Test
     fun tallDialogsAreReadAndOffWhenNeverStored() {
         assertEquals(true, appearanceOf(null, null, null, null, tallDialogs = true).tallDialogs)
         assertEquals(false, appearanceOf(null, null, null, null).tallDialogs)

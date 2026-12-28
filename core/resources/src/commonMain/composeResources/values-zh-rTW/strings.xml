@@ -412,6 +412,8 @@
   <string name="settings_contrast_high">高</string>
   <string name="settings_tall_dialogs">高對話框</string>
   <string name="settings_tall_dialogs_description">對話框幾乎佔滿螢幕高度</string>
+  <string name="settings_short_messages">簡短訊息</string>
+  <string name="settings_short_messages_description">底部訊息幾秒後自動關閉，包括可復原的訊息</string>
   <!-- Common data -->
   <string name="action_add">新增</string>
   <string name="action_add_typed_text">新增「%1$s」…</string>

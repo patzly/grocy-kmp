@@ -26,6 +26,8 @@ Help, Send feedback and the log in its menu. The app's own settings are kept on 
 - "Tall dialogs": dialogs grow to nearly the window's height instead of Material's 600 dp, for
   small phones and large fonts (`LocalTallDialogs`, `ScrollableAlertDialog`). Short dialogs stay
   as high as their content.
+- "Short messages": every snackbar closes after Material's short 4 s, also those with "Undo"
+  (`LocalShortSnackbars`, `ScreenSnackbar`); Android's time to take action still lengthens it.
 
 ## Server
 

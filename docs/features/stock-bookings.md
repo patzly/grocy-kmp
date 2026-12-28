@@ -19,9 +19,9 @@ hidden by feature flag and user setting like Grocy.
   the overview the date itself with how far it is, to find the package by its print. Chips, not
   the field's hint, so hints and errors never hide the stock.
 - Bookings use Grocy's endpoints with amounts and prices in the stock unit and show Grocy's
-  message with "Undo" and its warnings. After a purchase or consume the stock amount is asked from
-  the server, never added up here. Userfields of `stock` go with the transaction like Grocy's
-  pages.
+  message with "Undo" and its warnings, closing after 10 s like Grocy's (issue #34). After a
+  purchase or consume the stock amount is asked from the server, never added up here. Userfields
+  of `stock` go with the transaction like Grocy's pages.
 - The form resets like Grocy's page and starts over at the top (`docs/focus.md`).
 - Grocy's scan mode books a scanned product with one unit once every field is filled and keeps the
   scanner open.
@@ -29,8 +29,7 @@ hidden by feature flag and user setting like Grocy.
   `shopping_list_to_stock_workflow_auto_submit_when_prefilled`, removes the item and goes back, or
   on to the next item for "Add all list items to stock" (with Grocy's "Skip"). It leaves at
   once and hands its message with "Undo" to the page that follows (`SnackbarHandover`), like
-  Grocy shows it on the shopping list; an undo snackbar stays until dismissed, so waiting for it
-  would never leave.
+  Grocy shows it on the shopping list; waiting for its 10 s would hold up the next item.
 - "Create or assign product": `master-data.md`. Consume and transfer only assign, like Grocy. A
   purchase updates the used barcode, and with "Use amount for barcode generation" also its amount
   and unit.

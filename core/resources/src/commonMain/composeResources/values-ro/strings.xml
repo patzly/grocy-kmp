@@ -430,6 +430,8 @@
   <string name="settings_contrast_high">Ridicat</string>
   <string name="settings_tall_dialogs">Dialoguri înalte</string>
   <string name="settings_tall_dialogs_description">Dialogurile folosesc aproape toată înălțimea ecranului</string>
+  <string name="settings_short_messages">Mesaje scurte</string>
+  <string name="settings_short_messages_description">Mesajele din partea de jos se închid după câteva secunde, chiar și cele pentru anulare</string>
   <!-- Common data -->
   <string name="action_add">Adaugă</string>
   <string name="action_add_typed_text">Adaugă „%1$s”…</string>

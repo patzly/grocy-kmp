@@ -421,6 +421,8 @@
   <string name="settings_contrast_high">Høy</string>
   <string name="settings_tall_dialogs">Høye dialoger</string>
   <string name="settings_tall_dialogs_description">Dialoger bruker nesten hele skjermhøyden</string>
+  <string name="settings_short_messages">Korte meldinger</string>
+  <string name="settings_short_messages_description">Meldinger nederst lukkes etter noen sekunder, også de for å angre</string>
   <!-- Common data -->
   <string name="action_add">Legg til</string>
   <string name="action_add_typed_text">Legg til «%1$s»…</string>

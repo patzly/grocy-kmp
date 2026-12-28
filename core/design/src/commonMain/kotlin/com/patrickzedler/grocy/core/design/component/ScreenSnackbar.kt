@@ -25,14 +25,17 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.action_close
 import com.patrickzedler.grocy.core.resources.ic_rounded_close
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -69,6 +72,30 @@ suspend fun SnackbarHostState.showNewestSnackbar(
     return showSnackbar(message, actionLabel, withDismissAction, duration)
 }
 
+/**
+ * Whether every snackbar closes after Material's short time, the appearance setting "Short
+ * messages"; [GrocyTheme][com.patrickzedler.grocy.core.design.GrocyTheme] provides it.
+ */
+val LocalShortSnackbars = staticCompositionLocalOf { false }
+
+/**
+ * How long a snackbar of [duration] stays with [shortOnly] before the app closes it itself: null
+ * where Material's own timer already is the short one. [recommended] is Android's time to take
+ * action for it, which may make even the short time longer.
+ */
+internal fun forcedSnackbarMillis(
+    duration: SnackbarDuration,
+    shortOnly: Boolean,
+    recommended: (Long) -> Long = { it },
+): Long? = if (shortOnly && duration != SnackbarDuration.Short) {
+    recommended(SHORT_SNACKBAR_MILLIS)
+} else {
+    null
+}
+
+// Material's SnackbarDuration.Short
+private const val SHORT_SNACKBAR_MILLIS = 4_000L
+
 /** Whether a snackbar offers to undo what was just done, its action named [undoLabel]. */
 internal fun isUndoSnackbar(visuals: SnackbarVisuals, undoLabel: String): Boolean =
     visuals.actionLabel == undoLabel
@@ -83,6 +110,23 @@ internal fun ScreenSnackbar(data: SnackbarData, maxWidth: Dp) {
     key(data) {
         val swipeState = rememberSwipeToDismissBoxState()
         val haptic = LocalHapticFeedback.current
+        val accessibility = LocalAccessibilityManager.current
+        val visuals = data.visuals
+        val forcedMillis = forcedSnackbarMillis(visuals.duration, LocalShortSnackbars.current) {
+            accessibility?.calculateRecommendedTimeoutMillis(
+                originalTimeoutMillis = it,
+                containsIcons = visuals.withDismissAction,
+                containsText = true,
+                containsControls = visuals.actionLabel != null,
+            ) ?: it
+        }
+        // Before Material's own timer of the longer duration, which stays as it is
+        if (forcedMillis != null) {
+            LaunchedEffect(Unit) {
+                delay(forcedMillis)
+                data.dismiss()
+            }
+        }
 
         LaunchedEffect(swipeState.currentValue) {
             if (swipeState.currentValue != SwipeToDismissBoxValue.Settled) {

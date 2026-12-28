@@ -86,6 +86,7 @@ class WebSettingsStore internal constructor(
             style = storage.get(STYLE),
             dateFormat = storage.get(DATE_FORMAT),
             tallDialogs = storage.get(TALL_DIALOGS)?.toBooleanStrictOrNull(),
+            shortMessages = storage.get(SHORT_MESSAGES)?.toBooleanStrictOrNull(),
         ),
     )
 
@@ -99,6 +100,7 @@ class WebSettingsStore internal constructor(
         storage.set(STYLE, appearance.style.name)
         storage.set(DATE_FORMAT, appearance.dateFormat.name)
         storage.set(TALL_DIALOGS, appearance.tallDialogs.toString())
+        storage.set(SHORT_MESSAGES, appearance.shortMessages.toString())
         appearanceState.value = appearance
     }
 
@@ -421,6 +423,7 @@ class WebSettingsStore internal constructor(
         const val CONTRAST = "grocy.contrast"
         const val DATE_FORMAT = "grocy.date_format"
         const val TALL_DIALOGS = "grocy.tallDialogs"
+        const val SHORT_MESSAGES = "grocy.shortMessages"
         const val STYLE = "grocy.style"
         const val STOCK_OVERVIEW_FIELDS = "grocy.stockOverviewFields"
         const val STOCK_OVERVIEW_GROUPING = "grocy.stockOverviewGrouping"

@@ -446,6 +446,8 @@
   <string name="settings_contrast_high">High</string>
   <string name="settings_tall_dialogs">Tall dialogs</string>
   <string name="settings_tall_dialogs_description">Dialogs use nearly the full screen height</string>
+  <string name="settings_short_messages">Short messages</string>
+  <string name="settings_short_messages_description">Messages at the bottom close after a few seconds, even those to undo</string>
   <!-- Common data -->
   <string name="action_add">Add</string>
   <string name="action_add_typed_text">Add “%1$s”…</string>

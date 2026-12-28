@@ -16,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -1148,6 +1149,8 @@ private fun BookingEvents(
                     message = message,
                     actionLabel = transactionId?.let { getString(Res.string.action_undo) },
                     withDismissAction = true,
+                    // Like the app's other undo messages, Grocy's close by themselves too
+                    duration = SnackbarDuration.Long,
                 )
                 if (result == SnackbarResult.ActionPerformed && transactionId != null) {
                     viewModel.undo(transactionId)

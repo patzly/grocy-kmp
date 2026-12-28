@@ -27,6 +27,7 @@ internal fun appearanceOf(
     style: String? = null,
     dateFormat: String? = null,
     tallDialogs: Boolean? = null,
+    shortMessages: Boolean? = null,
 ): AppearanceSettings {
     val default = AppearanceSettings()
     return AppearanceSettings(
@@ -38,6 +39,7 @@ internal fun appearanceOf(
         dateFormat = AppDateFormat.entries.firstOrNull { it.name == dateFormat }
             ?: default.dateFormat,
         tallDialogs = tallDialogs ?: default.tallDialogs,
+        shortMessages = shortMessages ?: default.shortMessages,
     )
 }
 

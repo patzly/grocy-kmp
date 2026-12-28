@@ -93,6 +93,10 @@ Only one at a time, the newest replaces it at once: screens call `showNewestSnac
 use `collectLatest`. What belongs together is one message, e.g. a booking with Grocy's warning
 below its "Undo". Ctrl+Z runs the newest "Undo".
 
+An "Undo" closes after 10 s (`SnackbarDuration.Long`) like Grocy's messages, which close after
+20 s; only actions that need an answer stay until dismissed. The setting "Short messages" closes
+every snackbar after 4 s instead. Android's time to take action lengthens both.
+
 ## Keyboard and insets
 
 - `WindowInsets.keyboard` is `WindowInsets.ime` on Android (animated). On the web

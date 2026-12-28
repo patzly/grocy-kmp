@@ -1,5 +1,6 @@
 package com.patrickzedler.grocy.core.design.component
 
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -64,6 +65,12 @@ private suspend fun SnackbarHostState.show(snackbar: HandedOverSnackbar) {
         message = snackbar.message,
         actionLabel = snackbar.actionLabel,
         withDismissAction = snackbar.actionLabel != null,
+        // A booking's message like on its own page
+        duration = if (snackbar.actionLabel == null) {
+            SnackbarDuration.Short
+        } else {
+            SnackbarDuration.Long
+        },
     )
     if (result == SnackbarResult.ActionPerformed) {
         snackbar.onAction()?.let { showNewestSnackbar(it) }

@@ -53,6 +53,7 @@ import com.patrickzedler.grocy.core.resources.ic_rounded_dashboard_customize
 import com.patrickzedler.grocy.core.resources.ic_rounded_height
 import com.patrickzedler.grocy.core.resources.ic_rounded_language
 import com.patrickzedler.grocy.core.resources.ic_rounded_palette
+import com.patrickzedler.grocy.core.resources.ic_rounded_schedule
 import com.patrickzedler.grocy.core.resources.settings_contrast
 import com.patrickzedler.grocy.core.resources.settings_contrast_description
 import com.patrickzedler.grocy.core.resources.settings_contrast_dynamic
@@ -68,6 +69,8 @@ import com.patrickzedler.grocy.core.resources.settings_server_demo_switch
 import com.patrickzedler.grocy.core.resources.settings_server_demo_switch_failed
 import com.patrickzedler.grocy.core.resources.settings_server_demo_switch_message
 import com.patrickzedler.grocy.core.resources.settings_server_demo_switch_title
+import com.patrickzedler.grocy.core.resources.settings_short_messages
+import com.patrickzedler.grocy.core.resources.settings_short_messages_description
 import com.patrickzedler.grocy.core.resources.settings_style_monochrome
 import com.patrickzedler.grocy.core.resources.settings_style_neutral
 import com.patrickzedler.grocy.core.resources.settings_style_rainbow
@@ -229,9 +232,10 @@ private fun LazyListScope.generalSettings(
             count = 2,
         )
     }
-    // What the pages show and how: the start screen, dates, dialogs, the start screen's button
+    // What the pages show and how: the start screen, dates, dialogs, messages, the start
+    // screen's button
     segmentedGroup(key = "start_layout") {
-        val count = if (startScanButton == null) 3 else 4
+        val count = if (startScanButton == null) 4 else 5
         StartLayoutItem(onClick = onStartLayoutClick, count = count)
         DateFormatItem(
             selected = appearance.dateFormat,
@@ -248,13 +252,22 @@ private fun LazyListScope.generalSettings(
             count = count,
             leadingContent = { SettingIcon(Res.drawable.ic_rounded_height) },
         )
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.settings_short_messages),
+            supporting = stringResource(Res.string.settings_short_messages_description),
+            checked = appearance.shortMessages,
+            onCheckedChange = { short -> onAppearanceChange { it.copy(shortMessages = short) } },
+            index = 3,
+            count = count,
+            leadingContent = { SettingIcon(Res.drawable.ic_rounded_schedule) },
+        )
         if (startScanButton != null) {
             SegmentedSwitchItem(
                 headline = stringResource(Res.string.start_scan_button),
                 supporting = stringResource(Res.string.start_scan_button_description),
                 checked = startScanButton,
                 onCheckedChange = onStartScanButtonChange,
-                index = 3,
+                index = 4,
                 count = count,
                 leadingContent = { SettingIcon(Res.drawable.ic_rounded_barcode_scanner) },
             )

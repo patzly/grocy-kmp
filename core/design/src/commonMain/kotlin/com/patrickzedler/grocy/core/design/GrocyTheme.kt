@@ -15,6 +15,7 @@ import com.materialkolor.dynamicColorScheme
 import com.materialkolor.hct.Hct
 import com.materialkolor.ktx.toColor
 import com.materialkolor.rememberDynamicColorScheme
+import com.patrickzedler.grocy.core.design.component.LocalShortSnackbars
 import com.patrickzedler.grocy.core.design.component.LocalTallDialogs
 import com.patrickzedler.grocy.core.model.AppColor
 import com.patrickzedler.grocy.core.model.AppContrast
@@ -79,6 +80,7 @@ fun GrocyTheme(
         // Material 3 Expressive's focus ring instead of a faint layer, seen on every surface
         LocalRippleThemeConfiguration provides FocusRingConfiguration,
         LocalTallDialogs provides appearance.tallDialogs,
+        LocalShortSnackbars provides appearance.shortMessages,
     ) {
         MaterialExpressiveTheme(
             colorScheme = shownColorScheme,

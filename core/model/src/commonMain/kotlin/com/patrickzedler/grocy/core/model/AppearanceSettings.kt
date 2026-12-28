@@ -15,6 +15,8 @@ data class AppearanceSettings(
     val dateFormat: AppDateFormat = AppDateFormat.SYSTEM,
     /** Dialogs grow to nearly the window's height instead of Material's 600 dp. */
     val tallDialogs: Boolean = false,
+    /** Every message at the bottom closes after Material's short time, also those to undo. */
+    val shortMessages: Boolean = false,
 ) {
     companion object {
         /** Grocy green. */

@@ -91,6 +91,7 @@ class AndroidSettingsStore(
                 style = it[STYLE],
                 dateFormat = it[DATE_FORMAT],
                 tallDialogs = it[TALL_DIALOGS],
+                shortMessages = it[SHORT_MESSAGES],
             )
         }
         .distinctUntilChanged()
@@ -104,6 +105,7 @@ class AndroidSettingsStore(
             it[STYLE] = appearance.style.name
             it[DATE_FORMAT] = appearance.dateFormat.name
             it[TALL_DIALOGS] = appearance.tallDialogs
+            it[SHORT_MESSAGES] = appearance.shortMessages
         }
     }
 
@@ -409,6 +411,7 @@ class AndroidSettingsStore(
         val CONTRAST = stringPreferencesKey("contrast")
         val DATE_FORMAT = stringPreferencesKey("date_format")
         val TALL_DIALOGS = booleanPreferencesKey("tall_dialogs")
+        val SHORT_MESSAGES = booleanPreferencesKey("short_messages")
         val STYLE = stringPreferencesKey("style")
         val STOCK_OVERVIEW_FIELDS = stringPreferencesKey("stock_overview_fields")
         val STOCK_OVERVIEW_GROUPING = stringPreferencesKey("stock_overview_grouping")
