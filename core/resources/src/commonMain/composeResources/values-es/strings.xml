@@ -431,8 +431,6 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="settings_contrast_high">Alto</string>
   <string name="settings_tall_dialogs">Diálogos altos</string>
   <string name="settings_tall_dialogs_description">Los diálogos ocupan casi toda la altura de la pantalla</string>
-  <string name="settings_short_messages">Mensajes cortos</string>
-  <string name="settings_short_messages_description">Los mensajes de la parte inferior se cierran tras unos segundos, también los de deshacer</string>
   <!-- Common data -->
   <string name="action_add">Añadir</string>
   <string name="action_add_typed_text">Añadir «%1$s»…</string>
