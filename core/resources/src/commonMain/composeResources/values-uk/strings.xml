@@ -439,8 +439,6 @@
   <string name="settings_contrast_high">Високий</string>
   <string name="settings_tall_dialogs">Високі діалоги</string>
   <string name="settings_tall_dialogs_description">Діалоги займають майже всю висоту екрана</string>
-  <string name="settings_short_messages">Короткі повідомлення</string>
-  <string name="settings_short_messages_description">Повідомлення внизу закриваються за кілька секунд, навіть зі скасуванням</string>
   <!-- Common data -->
   <string name="action_add">Додати</string>
   <string name="action_add_typed_text">Додати «%1$s»…</string>
