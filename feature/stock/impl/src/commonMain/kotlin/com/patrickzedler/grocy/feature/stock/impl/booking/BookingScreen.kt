@@ -354,7 +354,9 @@ private fun LazyListScope.bookingForm(
         }
     }
     segmentedGroup(key = "product") {
-        // The keyboard goes from the amount past a chosen unit, it rarely changes
+        // The keyboard goes from the amount past a chosen unit, it rarely changes. Every item has
+        // its key: the stock chips appear after a scan, and the amount, focused by then, would
+        // otherwise be composed anew and lose the focus and the keyboard (issue #36)
         val unitPass = rememberKeyboardPass()
         GroupItems(
             productItem(viewModel, options),
@@ -417,7 +419,7 @@ private fun LazyListScope.bookingForm(
 private fun productItem(
     viewModel: BookingViewModel,
     options: BookingOptions,
-): GroupItem = fieldItem {
+): GroupItem = fieldItem(key = "product") {
     val form = viewModel.form
     val scanner = viewModel.scanner
     val context = form.context
@@ -593,7 +595,7 @@ private fun exactAmountItem(viewModel: BookingViewModel): GroupItem? {
     if (viewModel.kind != BookingKind.CONSUME || product?.enableTareWeightHandling != true) {
         return null
     }
-    return rowItem { index, count ->
+    return rowItem(key = "exact-amount") { index, count ->
         SegmentedSwitchItem(
             headline = stringResource(Res.string.booking_exact_amount),
             checked = viewModel.form.exactAmount,
@@ -609,7 +611,7 @@ private fun amountItem(
     options: BookingOptions,
     unitPass: KeyboardPass,
 ): GroupItem =
-    fieldItem {
+    fieldItem(key = "amount") {
         val form = viewModel.form
         val limits = viewModel.limits(options)
         val language = LocalLocale.current.toLanguageTag()
@@ -675,7 +677,7 @@ private fun amountItem(
     }
 
 private fun unitItem(viewModel: BookingViewModel, unitPass: KeyboardPass): GroupItem =
-    fieldItem {
+    fieldItem(key = "unit") {
         val form = viewModel.form
         DropdownItem(
             label = stringResource(Res.string.data_quantity_unit),

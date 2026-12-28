@@ -37,8 +37,8 @@ the user entered with last (`ScannerForm`):
   focus and the keyboard in the field, already in its first frame.
 - Opening the scanner closes the keyboard, which would cover the camera; closing it focuses the
   field.
-- A scan closes the scanner and moves on to the amount; the next empty form opens with the
-  scanner again. Scan mode keeps it open. Where everything after the scan is prefilled (chore and
+- A scan closes the scanner and moves on to the amount, with the keyboard; the next empty form
+  opens with the scanner again. Scan mode keeps it open. Where everything after the scan is prefilled (chore and
   battery tracking) nothing takes the focus: one tap on the FAB books.
 - Tapping into the field while scanning means the keyboard: the scanner closes, and that is
   remembered.
@@ -63,6 +63,9 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - A picker's keyboard action takes the best suggestion and goes on. A suggestion tapped while the
   field has the focus goes on too; a choice through the arrow leaves the keyboard closed.
 - A chosen product moves on to the amount; without a product the focus stays in the field.
+- What appears once the product is known (the stock pages' chips) must not take the focus away:
+  the items of a group after it need a key (`fieldItem(key = …)`), else they are kept by their
+  place, composed anew and lose the focus and the keyboard.
 - The keyboard's action of an amount goes past its unit while one is chosen, which rarely
   changes (`KeyboardPass`): stock bookings, recipe ingredient, meal plan product, barcode. Tab
   and taps still reach the unit. The shopping list item's amount is its last field anyway.
