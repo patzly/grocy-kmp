@@ -430,8 +430,6 @@
   <string name="settings_contrast_high">גבוהה</string>
   <string name="settings_tall_dialogs">חלונות דו־שיח גבוהים</string>
   <string name="settings_tall_dialogs_description">חלונות דו־שיח תופסים כמעט את כל גובה המסך</string>
-  <string name="settings_short_messages">הודעות קצרות</string>
-  <string name="settings_short_messages_description">הודעות בתחתית נסגרות אחרי כמה שניות, גם אלה לביטול</string>
   <!-- Common data -->
   <string name="action_add">הוספה</string>
   <string name="action_add_typed_text">הוספת „%1$s”…</string>
