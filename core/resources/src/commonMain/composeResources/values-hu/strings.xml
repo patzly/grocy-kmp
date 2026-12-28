@@ -421,8 +421,6 @@
   <string name="settings_contrast_high">Magas</string>
   <string name="settings_tall_dialogs">Magas párbeszédablakok</string>
   <string name="settings_tall_dialogs_description">A párbeszédablakok szinte a teljes képernyőmagasságot kihasználják</string>
-  <string name="settings_short_messages">Rövid üzenetek</string>
-  <string name="settings_short_messages_description">Az alsó üzenetek néhány másodperc után bezárulnak, a visszavonhatók is</string>
   <!-- Common data -->
   <string name="action_add">Hozzáadás</string>
   <string name="action_add_typed_text">„%1$s” hozzáadása…</string>
