@@ -430,6 +430,8 @@
   <string name="settings_contrast_high">Alto</string>
   <string name="settings_tall_dialogs">Diálogos altos</string>
   <string name="settings_tall_dialogs_description">Os diálogos usam quase toda a altura da tela</string>
+  <string name="settings_short_messages">Mensagens curtas</string>
+  <string name="settings_short_messages_description">As mensagens na parte inferior fecham após alguns segundos, até as de desfazer</string>
   <!-- Common data -->
   <string name="action_add">Adicionar</string>
   <string name="action_add_typed_text">Adicionar “%1$s”…</string>
