@@ -421,8 +421,6 @@
   <string name="settings_contrast_high">Hög</string>
   <string name="settings_tall_dialogs">Höga dialogrutor</string>
   <string name="settings_tall_dialogs_description">Dialogrutor använder nästan hela skärmhöjden</string>
-  <string name="settings_short_messages">Korta meddelanden</string>
-  <string name="settings_short_messages_description">Meddelanden längst ner stängs efter några sekunder, även de för att ångra</string>
   <!-- Common data -->
   <string name="action_add">Lägg till</string>
   <string name="action_add_typed_text">Lägg till ”%1$s”…</string>
