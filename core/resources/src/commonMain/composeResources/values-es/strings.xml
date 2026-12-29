@@ -1787,6 +1787,8 @@ Si no, me alegraría mucho una buena valoración en Play Store.</string>
   <string name="behavior_date_order_automatic">Como el idioma (%1$s)</string>
   <string name="behavior_barcode_amount">Usar la cantidad al generar el código de barras</string>
   <string name="behavior_barcode_amount_hint">Al crear un producto durante una compra, la cantidad introducida se usa para generar el código de barras</string>
+  <string name="behavior_cents_prices">Precios sin separador decimal</string>
+  <string name="behavior_cents_prices_hint">Las últimas cifras de un precio escrito son sus decimales, p. ej. 119 para 1,19</string>
   <string name="behavior_brand_in_name">Marca en el nombre del producto</string>
   <string name="behavior_brand_in_name_hint">Pone la marca delante del nombre de un producto rellenado desde una base de datos, p. ej. «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Accesos directos de la aplicación</string>
