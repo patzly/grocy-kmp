@@ -1848,8 +1848,6 @@
   <string name="behavior_date_order_automatic">Podle jazyka (%1$s)</string>
   <string name="behavior_barcode_amount">Použít množství při vytváření čárového kódu</string>
   <string name="behavior_barcode_amount_hint">Při vytváření produktu během nákupu se zadané množství použije pro vytvoření čárového kódu</string>
-  <string name="behavior_cents_prices">Ceny bez desetinného oddělovače</string>
-  <string name="behavior_cents_prices_hint">Poslední číslice zadané ceny jsou desetinná místa, např. 119 pro 1,19</string>
   <string name="behavior_brand_in_name">Značka v názvu produktu</string>
   <string name="behavior_brand_in_name_hint">Doplní značku před název produktu vyplněného z databáze, např. „Barilla Spaghetti“</string>
   <string name="behavior_shortcuts">Zkratky aplikace</string>
