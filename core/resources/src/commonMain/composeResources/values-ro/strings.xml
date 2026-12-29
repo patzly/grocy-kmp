@@ -1786,8 +1786,6 @@
   <string name="behavior_date_order_automatic">Ca limba (%1$s)</string>
   <string name="behavior_barcode_amount">Folosește cantitatea la generarea codului de bare</string>
   <string name="behavior_barcode_amount_hint">La crearea unui produs în timpul unei cumpărări, cantitatea introdusă este folosită la generarea codului de bare</string>
-  <string name="behavior_cents_prices">Prețuri fără separator zecimal</string>
-  <string name="behavior_cents_prices_hint">Ultimele cifre ale unui preț introdus sunt zecimalele, de ex. 119 pentru 1,19</string>
   <string name="behavior_brand_in_name">Marca în numele produsului</string>
   <string name="behavior_brand_in_name_hint">Pune marca înaintea numelui unui produs completat dintr-o bază de date, de ex. „Barilla Spaghete”</string>
   <string name="behavior_shortcuts">Comenzi rapide ale aplicației</string>
