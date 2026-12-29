@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">A nyelv szerint (%1$s)</string>
   <string name="behavior_barcode_amount">Mennyiség használata vonalkód létrehozásához</string>
   <string name="behavior_barcode_amount_hint">Ha a termék vásárlás közben jön létre, a megadott mennyiség a vonalkód létrehozásához is felhasználásra kerül</string>
+  <string name="behavior_cents_prices">Árak tizedesjel nélkül</string>
+  <string name="behavior_cents_prices_hint">A beírt ár utolsó számjegyei a tizedesjegyek, pl. 119 jelentése 1,19</string>
   <string name="behavior_brand_in_name">Márka a termék nevében</string>
   <string name="behavior_brand_in_name_hint">Az adatbázisból kitöltött termék neve elé teszi a márkát, pl. „Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">Alkalmazás-parancsikonok</string>

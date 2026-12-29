@@ -57,12 +57,12 @@ network permission. Browsers always use their own proxy.
 ## Behavior
 
 Product databases (each off, `product-facts.md`) with "Brand in product name", "Enter dates with
-keyboard" with the order of typed dates, "Use amount for barcode generation" (on), and on Android
-"App shortcuts" (`deep-links.md`). The databases and the shortcuts are many switches, so one item
-each opens them in a dialog, which keeps the page short: the databases' item names those turned
-on (or "None"), the shortcuts' item how many are on. The order of typed dates is an item right
-below its switch, disabled while dates are picked, and opens its choice in a dialog; the page
-never gains or loses items by a switch.
+keyboard" with the order of typed dates, "Use amount for barcode generation" (on), "Prices without
+decimal separator" (off, `docs/focus.md`), and on Android "App shortcuts" (`deep-links.md`). The
+databases and the shortcuts are many switches, so one item each opens them in a dialog, which
+keeps the page short: the databases' item names those turned on (or "None"), the shortcuts' item
+how many are on. The order of typed dates is an item right below its switch, disabled while dates
+are picked, and opens its choice in a dialog; the page never gains or loses items by a switch.
 
 ## Scanner
 

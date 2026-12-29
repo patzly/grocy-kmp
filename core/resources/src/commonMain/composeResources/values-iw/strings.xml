@@ -1786,6 +1786,8 @@
   <string name="behavior_date_order_automatic">כמו השפה (%1$s)</string>
   <string name="behavior_barcode_amount">שימוש בכמות ליצירת ברקוד</string>
   <string name="behavior_barcode_amount_hint">ביצירת מוצר במהלך רכישה, הכמות שהוזנה משמשת ליצירת הברקוד</string>
+  <string name="behavior_cents_prices">מחירים ללא נקודה עשרונית</string>
+  <string name="behavior_cents_prices_hint">הספרות האחרונות של מחיר שמוקלד הן הספרות אחרי הנקודה, למשל 119 עבור 1.19</string>
   <string name="behavior_brand_in_name">מותג בשם המוצר</string>
   <string name="behavior_brand_in_name_hint">מוסיף את המותג לפני שם מוצר שמולא ממסד נתונים, למשל „Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">קיצורי דרך לאפליקציה</string>

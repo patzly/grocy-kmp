@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Com l’idioma (%1$s)</string>
   <string name="behavior_barcode_amount">Usa la quantitat per generar el codi de barres</string>
   <string name="behavior_barcode_amount_hint">En crear un producte durant una compra, la quantitat introduïda s’usa per generar el codi de barres</string>
+  <string name="behavior_cents_prices">Preus sense separador decimal</string>
+  <string name="behavior_cents_prices_hint">Les últimes xifres d\'un preu escrit són els decimals, p. ex. 119 per a 1,19</string>
   <string name="behavior_brand_in_name">Marca al nom del producte</string>
   <string name="behavior_brand_in_name_hint">Posa la marca davant del nom d’un producte omplert des d’una base de dades, p. ex. «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Dreceres de l’aplicació</string>

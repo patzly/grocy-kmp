@@ -1848,6 +1848,8 @@
   <string name="behavior_date_order_automatic">Як у мові (%1$s)</string>
   <string name="behavior_barcode_amount">Використовувати кількість під час створення штрихкоду</string>
   <string name="behavior_barcode_amount_hint">Під час створення продукту в межах покупки введена кількість використовується для створення штрихкоду</string>
+  <string name="behavior_cents_prices">Ціни без десяткового роздільника</string>
+  <string name="behavior_cents_prices_hint">Останні цифри введеної ціни — її десяткові знаки, наприклад 119 означає 1,19</string>
   <string name="behavior_brand_in_name">Бренд у назві продукту</string>
   <string name="behavior_brand_in_name_hint">Додає бренд перед назвою продукту, заповненого з бази даних, наприклад «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Ярлики застосунку</string>

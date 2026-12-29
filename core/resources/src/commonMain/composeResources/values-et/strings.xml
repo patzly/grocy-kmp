@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Nagu keel (%1$s)</string>
   <string name="behavior_barcode_amount">Kasuta vöötkoodi loomisel kogust</string>
   <string name="behavior_barcode_amount_hint">Kui toode luuakse ostu käigus, kasutatakse vöötkoodi loomisel sisestatud kogust</string>
+  <string name="behavior_cents_prices">Hinnad ilma komakohata</string>
+  <string name="behavior_cents_prices_hint">Sisestatud hinna viimased numbrid on selle komakohad, nt 119 tähendab 1,19</string>
   <string name="behavior_brand_in_name">Kaubamärk toote nimes</string>
   <string name="behavior_brand_in_name_hint">Lisab andmebaasist täidetud toote nime ette kaubamärgi, nt „Barilla Spaghetti“</string>
   <string name="behavior_shortcuts">Rakenduse otseteed</string>

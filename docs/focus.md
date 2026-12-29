@@ -89,6 +89,12 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - Amount fields with a stepper calculate: "2 × 1,5 + 3" (plus, minus, times, divided by,
   brackets, either decimal separator) becomes its result on Enter, the keyboard action or leaving
   the field; saving reads a calculation still in a field as its result (`parseNumberInput`).
+- "Prices without decimal separator" (behavior setting, off; issue #35): price fields
+  (`TextItem(priceDecimals = …)`) take the last digits as Grocy's decimal places of price inputs,
+  like a cash register: typed digits come in from the right ("8" 0,08, "85" 0,85), the field
+  always shows the price it saves, a typed separator changes nothing and a calculation stays as
+  typed. Prices the app sets get all their places ("2" becomes 2,00), so digits after them count
+  as cents too. Grocy has no such mode; it is opt-in since "2" means 0,02 with it.
 - Arrow up and down step a number field with a stepper like its minus and plus, within Grocy's
   range; with Shift, Ctrl, Alt or Meta they keep their usual meaning.
 - In multi-line fields Ctrl or Cmd with Enter submits.

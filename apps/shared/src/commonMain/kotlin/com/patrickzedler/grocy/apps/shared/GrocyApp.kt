@@ -33,6 +33,7 @@ import com.patrickzedler.grocy.core.design.rememberPointerKindState
 import com.patrickzedler.grocy.core.design.rememberResourcesReady
 import com.patrickzedler.grocy.core.design.trackPointerKind
 import com.patrickzedler.grocy.core.forms.DateInputSettings
+import com.patrickzedler.grocy.core.forms.LocalCentsPrices
 import com.patrickzedler.grocy.core.forms.LocalDateInput
 import com.patrickzedler.grocy.core.forms.LocalDueDateUnlockOffer
 import com.patrickzedler.grocy.core.forms.LocalEverythingDownloaded
@@ -182,6 +183,7 @@ fun GrocyApp(
                 order = behavior?.dateInputOrder?.fixed ?: languageOrder,
             ),
             LocalTimeInput provides timeInput,
+            LocalCentsPrices provides (behavior?.centsPrices == true),
         ) {
             // Screen transitions fade, this keeps the window or page behind them out of sight
             Box(

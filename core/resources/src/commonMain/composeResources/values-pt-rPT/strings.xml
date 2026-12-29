@@ -1786,6 +1786,8 @@
   <string name="behavior_date_order_automatic">Como o idioma (%1$s)</string>
   <string name="behavior_barcode_amount">Usar quantidade ao gerar código de barras</string>
   <string name="behavior_barcode_amount_hint">Ao criar um produto durante uma compra, a quantidade introduzida é usada para gerar o código de barras</string>
+  <string name="behavior_cents_prices">Preços sem separador decimal</string>
+  <string name="behavior_cents_prices_hint">Os últimos dígitos de um preço escrito são as casas decimais, p. ex. 119 para 1,19</string>
   <string name="behavior_brand_in_name">Marca no nome do produto</string>
   <string name="behavior_brand_in_name_hint">Coloca a marca antes do nome de um produto preenchido a partir de uma base de dados, por exemplo «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Atalhos da aplicação</string>

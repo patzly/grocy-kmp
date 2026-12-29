@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Som språket (%1$s)</string>
   <string name="behavior_barcode_amount">Bruk mengde ved oppretting av strekkode</string>
   <string name="behavior_barcode_amount_hint">Når et produkt opprettes under et kjøp, brukes den angitte mengden ved oppretting av strekkoden</string>
+  <string name="behavior_cents_prices">Priser uten desimaltegn</string>
+  <string name="behavior_cents_prices_hint">De siste sifrene i en innskrevet pris er desimalene, f.eks. 119 for 1,19</string>
   <string name="behavior_brand_in_name">Merke i produktnavnet</string>
   <string name="behavior_brand_in_name_hint">Setter merket foran navnet på et produkt som fylles ut fra en database, f.eks. «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Appsnarveier</string>

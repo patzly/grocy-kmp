@@ -1750,6 +1750,8 @@
   <string name="behavior_date_order_automatic">Like the language (%1$s)</string>
   <string name="behavior_barcode_amount">Use amount for barcode generation</string>
   <string name="behavior_barcode_amount_hint">When creating a product as part of a purchase, the entered amount is used for barcode generation</string>
+  <string name="behavior_cents_prices">Prices without decimal separator</string>
+  <string name="behavior_cents_prices_hint">The last digits of a typed price are its decimal places, e.g. 119 for 1.19</string>
   <string name="behavior_brand_in_name">Brand in product name</string>
   <string name="behavior_brand_in_name_hint">Puts the brand before the name of a product filled in from a database, e.g. “Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">App shortcuts</string>

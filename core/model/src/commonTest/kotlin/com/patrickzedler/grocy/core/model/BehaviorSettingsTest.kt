@@ -65,6 +65,15 @@ class BehaviorSettingsTest {
     }
 
     @Test
+    fun pricesTakeTheirSeparatorUntilCentsAreTurnedOn() {
+        val untouched = BehaviorSettings.of(null, null, null, null)
+        val turnedOn = BehaviorSettings.of(null, null, null, null, centsPrices = true)
+
+        assertEquals(false, untouched.centsPrices)
+        assertEquals(true, turnedOn.centsPrices)
+    }
+
+    @Test
     fun timePickersOpenWithTheDialUntilTheInputWasChosen() {
         val untouched = BehaviorSettings.of(null, null, null, null)
         val input = BehaviorSettings.of(null, null, null, null, timeInput = true)

@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Όπως η γλώσσα (%1$s)</string>
   <string name="behavior_barcode_amount">Χρήση ποσότητας για τη δημιουργία barcode</string>
   <string name="behavior_barcode_amount_hint">Κατά τη δημιουργία προϊόντος σε μια αγορά, η ποσότητα που δόθηκε χρησιμοποιείται για τη δημιουργία barcode</string>
+  <string name="behavior_cents_prices">Τιμές χωρίς υποδιαστολή</string>
+  <string name="behavior_cents_prices_hint">Τα τελευταία ψηφία μιας τιμής που πληκτρολογείτε είναι τα δεκαδικά της, π.χ. 119 για 1,19</string>
   <string name="behavior_brand_in_name">Μάρκα στο όνομα προϊόντος</string>
   <string name="behavior_brand_in_name_hint">Βάζει τη μάρκα πριν από το όνομα ενός προϊόντος που συμπληρώνεται από βάση δεδομένων, π.χ. «Barilla Spaghetti»</string>
   <string name="behavior_shortcuts">Συντομεύσεις εφαρμογής</string>

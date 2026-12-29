@@ -242,6 +242,7 @@ class WebSettingsStoreTest {
             launcherShortcuts = setOf(LauncherShortcut.RECIPES),
             startScanButton = false,
             timeInput = true,
+            centsPrices = true,
         )
 
         WebSettingsStore(storage).setBehaviorSettings(settings)

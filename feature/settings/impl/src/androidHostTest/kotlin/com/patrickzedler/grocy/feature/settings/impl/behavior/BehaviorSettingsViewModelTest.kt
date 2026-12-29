@@ -95,11 +95,14 @@ class BehaviorSettingsViewModelTest {
         advanceUntilIdle()
         viewModel.setBrandInProductName(true)
         advanceUntilIdle()
+        viewModel.setCentsPrices(true)
+        advanceUntilIdle()
 
         val settings = store.behaviorSettings.value
         assertEquals(true, settings.dateKeyboard)
         assertEquals(DateInputOrder.YEAR_FIRST, settings.dateInputOrder)
         assertEquals(false, settings.barcodeUsesAmount)
         assertEquals(true, settings.brandInProductName)
+        assertEquals(true, settings.centsPrices)
     }
 }

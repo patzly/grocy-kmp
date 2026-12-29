@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Dildeki gibi (%1$s)</string>
   <string name="behavior_barcode_amount">Barkod oluştururken miktarı kullan</string>
   <string name="behavior_barcode_amount_hint">Satın alma sırasında ürün oluşturulurken girilen miktar barkod oluşturmak için kullanılır</string>
+  <string name="behavior_cents_prices">Ondalık ayırıcı olmadan fiyatlar</string>
+  <string name="behavior_cents_prices_hint">Girilen bir fiyatın son basamakları ondalık basamaklarıdır, ör. 1,19 için 119</string>
   <string name="behavior_brand_in_name">Ürün adında marka</string>
   <string name="behavior_brand_in_name_hint">Veritabanından doldurulan bir ürünün adının önüne markayı ekler, örn. “Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">Uygulama kısayolları</string>

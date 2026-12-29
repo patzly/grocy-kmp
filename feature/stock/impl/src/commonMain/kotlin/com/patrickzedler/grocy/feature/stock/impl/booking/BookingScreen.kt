@@ -945,6 +945,7 @@ private fun priceItem(viewModel: BookingViewModel, options: BookingOptions): Gro
                 },
                 suffix = options.config.currency,
                 keyboardType = KeyboardType.Decimal,
+                priceDecimals = decimals,
             )
             if (viewModel.kind == BookingKind.PURCHASE) {
                 PriceTypeButtons(viewModel.form)

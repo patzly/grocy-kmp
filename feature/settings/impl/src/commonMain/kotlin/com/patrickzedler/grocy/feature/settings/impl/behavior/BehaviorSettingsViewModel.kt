@@ -52,6 +52,8 @@ internal class BehaviorSettingsViewModel(
 
     fun setBrandInProductName(enabled: Boolean) = update { it.copy(brandInProductName = enabled) }
 
+    fun setCentsPrices(enabled: Boolean) = update { it.copy(centsPrices = enabled) }
+
     fun setShortcut(shortcut: LauncherShortcut, enabled: Boolean) = update {
         val shortcuts = it.launcherShortcuts
         it.copy(launcherShortcuts = if (enabled) shortcuts + shortcut else shortcuts - shortcut)

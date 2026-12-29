@@ -21,6 +21,8 @@ import com.patrickzedler.grocy.core.model.server.ServerConfig
 import com.patrickzedler.grocy.core.resources.Res
 import com.patrickzedler.grocy.core.resources.behavior_barcode_amount
 import com.patrickzedler.grocy.core.resources.behavior_barcode_amount_hint
+import com.patrickzedler.grocy.core.resources.behavior_cents_prices
+import com.patrickzedler.grocy.core.resources.behavior_cents_prices_hint
 import com.patrickzedler.grocy.core.resources.behavior_date_keyboard
 import com.patrickzedler.grocy.core.resources.behavior_date_keyboard_hint
 import com.patrickzedler.grocy.core.resources.behavior_date_order
@@ -37,8 +39,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The open product databases first, off until the user turns them on because barcodes then leave
- * the device, chosen in their dialog; below them how dates and barcodes are entered and what the
- * app icon offers.
+ * the device, chosen in their dialog; below them how dates, barcodes and prices are entered and
+ * what the app icon offers.
  */
 @Composable
 internal fun BehaviorSettingsScreen(
@@ -98,6 +100,7 @@ internal fun BehaviorSettingsScreen(
                 onDateKeyboardChange = viewModel::setDateKeyboard,
                 onDateOrderClick = { showsDateOrder = true },
                 onBarcodeUsesAmountChange = viewModel::setBarcodeUsesAmount,
+                onCentsPricesChange = viewModel::setCentsPrices,
             )
             shortcuts?.let { shortcutSettings(it, onClick = { showsShortcuts = true }) }
         }
@@ -110,6 +113,7 @@ private fun LazyListScope.behaviorSettings(
     onDateKeyboardChange: (Boolean) -> Unit,
     onDateOrderClick: () -> Unit,
     onBarcodeUsesAmountChange: (Boolean) -> Unit,
+    onCentsPricesChange: (Boolean) -> Unit,
 ) {
     segmentedGroup(key = "databases") {
         SettingDialogItem(
@@ -125,7 +129,7 @@ private fun LazyListScope.behaviorSettings(
             checked = settings.dateKeyboard,
             onCheckedChange = onDateKeyboardChange,
             index = 0,
-            count = 3,
+            count = 4,
         )
         // Stays in its place, typed dates only follow it while the keyboard is on
         SettingDialogItem(
@@ -133,7 +137,7 @@ private fun LazyListScope.behaviorSettings(
             supporting = dateOrderText(settings.dateInputOrder),
             onClick = onDateOrderClick,
             index = 1,
-            count = 3,
+            count = 4,
             enabled = settings.dateKeyboard,
         )
         SegmentedSwitchItem(
@@ -142,7 +146,15 @@ private fun LazyListScope.behaviorSettings(
             checked = settings.barcodeUsesAmount,
             onCheckedChange = onBarcodeUsesAmountChange,
             index = 2,
-            count = 3,
+            count = 4,
+        )
+        SegmentedSwitchItem(
+            headline = stringResource(Res.string.behavior_cents_prices),
+            supporting = stringResource(Res.string.behavior_cents_prices_hint),
+            checked = settings.centsPrices,
+            onCheckedChange = onCentsPricesChange,
+            index = 3,
+            count = 4,
         )
     }
 }
@@ -181,6 +193,7 @@ private fun BehaviorSettingsPreview() {
                 onDateKeyboardChange = {},
                 onDateOrderClick = {},
                 onBarcodeUsesAmountChange = {},
+                onCentsPricesChange = {},
             )
             shortcutSettings(
                 selection = ShortcutSelection.of(

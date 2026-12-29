@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Som språket (%1$s)</string>
   <string name="behavior_barcode_amount">Använd mängd när streckkod skapas</string>
   <string name="behavior_barcode_amount_hint">När en produkt skapas under ett köp används den angivna mängden när streckkoden skapas</string>
+  <string name="behavior_cents_prices">Priser utan decimaltecken</string>
+  <string name="behavior_cents_prices_hint">De sista siffrorna i ett inskrivet pris är decimalerna, t.ex. 119 för 1,19</string>
   <string name="behavior_brand_in_name">Märke i produktnamnet</string>
   <string name="behavior_brand_in_name_hint">Sätter märket före namnet på en produkt som fylls i från en databas, t.ex. ”Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">Appgenvägar</string>

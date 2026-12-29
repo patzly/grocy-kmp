@@ -125,6 +125,7 @@ internal fun StockEntryDialog(
                             error = fieldErrorText(errors[StockEntryField.PRICE]),
                             keyboardType = KeyboardType.Decimal,
                             stepper = NumberStepper(min = 0.0),
+                            priceDecimals = state.priceDecimals,
                         )
                     }
                 } else {

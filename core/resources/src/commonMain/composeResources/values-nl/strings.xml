@@ -1724,6 +1724,8 @@
   <string name="behavior_date_order_automatic">Zoals de taal (%1$s)</string>
   <string name="behavior_barcode_amount">Hoeveelheid gebruiken voor barcode</string>
   <string name="behavior_barcode_amount_hint">Wanneer een product tijdens een aankoop wordt aangemaakt, wordt de ingevoerde hoeveelheid gebruikt voor het maken van de barcode</string>
+  <string name="behavior_cents_prices">Prijzen zonder decimaalteken</string>
+  <string name="behavior_cents_prices_hint">De laatste cijfers van een getypte prijs zijn de decimalen, bijv. 119 voor 1,19</string>
   <string name="behavior_brand_in_name">Merk in productnaam</string>
   <string name="behavior_brand_in_name_hint">Zet het merk voor de naam van een product dat uit een database wordt ingevuld, bijv. “Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">App-snelkoppelingen</string>

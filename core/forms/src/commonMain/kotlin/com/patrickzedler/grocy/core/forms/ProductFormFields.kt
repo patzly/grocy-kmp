@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.input.then
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -115,6 +116,8 @@ fun fieldErrorText(error: FieldError?, requiredMessage: StringResource? = null):
  *   what an entered value means.
  * @param fullLabel the field's full name, e.g. Grocy's, where the group around it gives the short
  *   [label] its meaning: what screen readers say and the title of the [help].
+ * @param priceDecimals makes the field a price with Grocy's decimal places of prices: with the
+ *   behaviour setting [LocalCentsPrices] its last digits are those places, "119" is 1.19.
  */
 @Composable
 fun TextItem(
@@ -140,6 +143,7 @@ fun TextItem(
     autoCorrect: Boolean = true,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
+    priceDecimals: Int? = null,
     onFieldClick: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     trailingButton: (@Composable () -> Unit)? = null,
@@ -159,6 +163,16 @@ fun TextItem(
         error
     }
     val separator = platformDecimalSeparator()
+    val centsDecimals = priceDecimals?.takeIf { LocalCentsPrices.current && it > 0 }
+    val transformation = remember(inputTransformation, centsDecimals, separator) {
+        val cents = centsDecimals?.let { CentsPriceTransformation(it, separator) }
+        when {
+            cents == null -> inputTransformation
+            inputTransformation == null -> cents
+            else -> inputTransformation.then(cents)
+        }
+    }
+    if (centsDecimals != null) CentsPriceEffect(state, centsDecimals, separator)
     var wasFocused by remember { mutableStateOf(false) }
     // True when the text was a calculation and Enter or the keyboard's action is used up by it;
     // leaving the field calculates too, without the haptic of a key the user just pressed
@@ -267,7 +281,7 @@ fun TextItem(
                 },
             enabled = enabled,
             readOnly = onFieldClick != null,
-            inputTransformation = inputTransformation,
+            inputTransformation = transformation,
             outputTransformation = outputTransformation,
             label = { FieldLabel(label, required, accessibleText = fullLabel) },
             trailingIcon = trailing,

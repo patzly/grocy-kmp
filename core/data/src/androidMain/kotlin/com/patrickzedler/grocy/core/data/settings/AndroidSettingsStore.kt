@@ -166,6 +166,7 @@ class AndroidSettingsStore(
                 launcherShortcuts = it[BEHAVIOR_LAUNCHER_SHORTCUTS],
                 startScanButton = it[BEHAVIOR_START_SCAN_BUTTON],
                 timeInput = it[BEHAVIOR_TIME_INPUT],
+                centsPrices = it[BEHAVIOR_CENTS_PRICES],
             )
         }
         .distinctUntilChanged()
@@ -182,6 +183,7 @@ class AndroidSettingsStore(
                 BehaviorSettings.storedShortcuts(settings.launcherShortcuts)
             it[BEHAVIOR_START_SCAN_BUTTON] = settings.startScanButton
             it[BEHAVIOR_TIME_INPUT] = settings.timeInput
+            it[BEHAVIOR_CENTS_PRICES] = settings.centsPrices
         }
     }
 
@@ -432,6 +434,7 @@ class AndroidSettingsStore(
         val BEHAVIOR_BRAND_IN_NAME = booleanPreferencesKey("behavior_brand_in_name")
         val BEHAVIOR_LAUNCHER_SHORTCUTS = stringPreferencesKey("behavior_launcher_shortcuts")
         val BEHAVIOR_START_SCAN_BUTTON = booleanPreferencesKey("behavior_start_scan_button")
+        val BEHAVIOR_CENTS_PRICES = booleanPreferencesKey("behavior_cents_prices")
         val BEHAVIOR_TIME_INPUT = booleanPreferencesKey("behavior_time_input")
         val SHOPPING_MODE_AUTO_SYNC = booleanPreferencesKey("shopping_mode_auto_sync")
         val SHOPPING_MODE_SYNC_INTERVAL = intPreferencesKey("shopping_mode_sync_interval")

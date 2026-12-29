@@ -1662,6 +1662,8 @@
   <string name="behavior_date_order_automatic">言語に合わせる (%1$s)</string>
   <string name="behavior_barcode_amount">バーコード作成に数量を使用</string>
   <string name="behavior_barcode_amount_hint">購入の途中で物品を作成するときに、入力した数量をバーコード作成に使用します</string>
+  <string name="behavior_cents_prices">小数点なしで価格を入力</string>
+  <string name="behavior_cents_prices_hint">入力した価格の最後の桁が小数部になります（例: 119 で 1.19）</string>
   <string name="behavior_brand_in_name">物品名にブランドを含める</string>
   <string name="behavior_brand_in_name_hint">データベースから入力された物品の名前の前にブランドを付けます（例：「Barilla Spaghetti」）</string>
   <string name="behavior_shortcuts">アプリのショートカット</string>

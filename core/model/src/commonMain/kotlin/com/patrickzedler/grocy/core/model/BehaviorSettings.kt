@@ -23,7 +23,8 @@ enum class ProductFactsSource(val title: String, val domain: String) {
  * How the app behaves, kept on the device: the databases asked about unknown barcodes (none
  * until chosen, a barcode only leaves for them with the user's consent), typed dates instead
  * of the date picker, whether a barcode created by a purchase keeps its amount, what the app
- * icon offers, whether the start screen has its scan button and how time pickers open.
+ * icon offers, whether the start screen has its scan button, how time pickers open and whether
+ * prices are typed without a decimal separator.
  */
 @Serializable
 data class BehaviorSettings(
@@ -39,6 +40,8 @@ data class BehaviorSettings(
     val startScanButton: Boolean = true,
     /** Whether time pickers open with their text input, as the user switched one last. */
     val timeInput: Boolean = false,
+    /** Whether the last digits typed into a price are its decimal places, "119" for 1.19. */
+    val centsPrices: Boolean = false,
 ) {
     companion object {
         /** Settings from their stored parts; missing or unknown values fall back to defaults. */
@@ -51,6 +54,7 @@ data class BehaviorSettings(
             launcherShortcuts: String? = null,
             startScanButton: Boolean? = null,
             timeInput: Boolean? = null,
+            centsPrices: Boolean? = null,
         ): BehaviorSettings {
             val default = BehaviorSettings()
             return BehaviorSettings(
@@ -69,6 +73,7 @@ data class BehaviorSettings(
                     ?: default.launcherShortcuts,
                 startScanButton = startScanButton ?: default.startScanButton,
                 timeInput = timeInput ?: default.timeInput,
+                centsPrices = centsPrices ?: default.centsPrices,
             )
         }
 

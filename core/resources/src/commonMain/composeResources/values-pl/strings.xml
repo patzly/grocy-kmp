@@ -1848,6 +1848,8 @@
   <string name="behavior_date_order_automatic">Jak język (%1$s)</string>
   <string name="behavior_barcode_amount">Użyj ilości przy tworzeniu kodu kreskowego</string>
   <string name="behavior_barcode_amount_hint">Przy tworzeniu produktu podczas zakupu wpisana ilość jest używana do utworzenia kodu kreskowego</string>
+  <string name="behavior_cents_prices">Ceny bez separatora dziesiętnego</string>
+  <string name="behavior_cents_prices_hint">Ostatnie cyfry wpisanej ceny to miejsca po przecinku, np. 119 dla 1,19</string>
   <string name="behavior_brand_in_name">Marka w nazwie produktu</string>
   <string name="behavior_brand_in_name_hint">Dodaje markę przed nazwą produktu uzupełnionego z bazy danych, np. „Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">Skróty aplikacji</string>
