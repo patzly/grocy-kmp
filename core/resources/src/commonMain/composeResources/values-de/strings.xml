@@ -1724,8 +1724,6 @@
   <string name="behavior_date_order_automatic">Wie die Sprache (%1$s)</string>
   <string name="behavior_barcode_amount">Menge für Barcode-Erstellung verwenden</string>
   <string name="behavior_barcode_amount_hint">Wird ein Produkt beim Einkauf angelegt, wird die eingegebene Menge für die Barcode-Erstellung verwendet</string>
-  <string name="behavior_cents_prices">Preise ohne Dezimaltrennzeichen</string>
-  <string name="behavior_cents_prices_hint">Die letzten Ziffern eines eingegebenen Preises sind seine Nachkommastellen, z. B. 119 für 1,19</string>
   <string name="behavior_brand_in_name">Marke im Produktnamen</string>
   <string name="behavior_brand_in_name_hint">Setzt die Marke vor den Namen eines Produkts, das aus einer Datenbank ausgefüllt wird, z. B. „Barilla Spaghetti“</string>
   <string name="behavior_shortcuts">App-Verknüpfungen</string>
