@@ -1662,6 +1662,8 @@
   <string name="behavior_date_order_automatic">跟随语言 (%1$s)</string>
   <string name="behavior_barcode_amount">生成条码时使用数量</string>
   <string name="behavior_barcode_amount_hint">在购买过程中创建产品时，输入的数量将用于生成条码</string>
+  <string name="behavior_cents_prices">无小数点输入价格</string>
+  <string name="behavior_cents_prices_hint">输入价格的最后几位是小数位，例如 119 表示 1.19</string>
   <string name="behavior_brand_in_name">在产品名称中加入品牌</string>
   <string name="behavior_brand_in_name_hint">在从数据库填写的产品名称前加上品牌，例如“Barilla Spaghetti”</string>
   <string name="behavior_shortcuts">应用快捷方式</string>
