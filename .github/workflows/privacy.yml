@@ -1,11 +1,11 @@
-name: Privacy policy
+name: Privacy policy redirect
 
-# The policy is published as soon as it changes on main, independent of app releases
+# The former address of the privacy policy, which published apps and stores link to
 on:
   push:
     branches: [main]
     paths:
-      - privacy/**
+      - privacy/worker/**
       - .github/workflows/privacy.yml
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pages:
+  redirect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,8 +25,8 @@ jobs:
       - name: Test the worker
         run: node --test privacy/worker/worker.test.mjs
 
-      - name: Deploy to grocy.patrickzedler.com/privacy/
+      - name: Redirect grocy.patrickzedler.com/privacy/
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: sh privacy/deploy.sh grocy-privacy https://grocy.patrickzedler.com/privacy/
+        run: sh privacy/worker/deploy.sh https://grocy.patrickzedler.com/privacy/

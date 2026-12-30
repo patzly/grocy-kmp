@@ -7,11 +7,14 @@ class PrivacyPolicyTest {
 
     @Test
     fun germanOpensTheGermanPolicy() {
-        assertEquals("https://grocy.patrickzedler.com/privacy/de/", privacyPolicyUrl("de-AT"))
+        assertEquals(
+            "https://patrickzedler.com/grocy-kmp/privacy/de/",
+            privacyPolicyUrl("de-AT"),
+        )
     }
 
     @Test
     fun everyOtherLanguageOpensTheEnglishPolicy() {
-        assertEquals("https://grocy.patrickzedler.com/privacy/", privacyPolicyUrl("fr"))
+        assertEquals("https://patrickzedler.com/grocy-kmp/privacy/", privacyPolicyUrl("fr"))
     }
 }

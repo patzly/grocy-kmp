@@ -72,7 +72,7 @@ the web.
 - State of the art: no new vulnerabilities, secrets encrypted at rest and never logged or put
   into `toString`, safe defaults everywhere. Routes end up in the browser history and never carry
   secrets.
-- The privacy policy (`privacy/`, English and German, by app: every app, Android, Google Play,
+- The privacy policy (`privacy/en.md` and `privacy/de.md`, by app: every app, Android, Google Play,
   Wear OS, web, self-hosted web) describes every data flow. A change that sends data somewhere
   new, stores it differently or adds a permission updates both languages in the same commit.
 

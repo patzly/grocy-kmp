@@ -1,4 +1,4 @@
-# The worker in front of the privacy policy, deployed by privacy/deploy.sh
+# Redirects the former address of the privacy policy, deployed by deploy.sh
 name = "grocy-privacy"
 main = "worker.js"
 compatibility_date = "2026-12-01"
