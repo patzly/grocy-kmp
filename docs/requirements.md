@@ -75,6 +75,7 @@ the web.
 - The privacy policy (`privacy/en.md` and `privacy/de.md`, by app: every app, Android, Google Play,
   Wear OS, web, self-hosted web) describes every data flow. A change that sends data somewhere
   new, stores it differently or adds a permission updates both languages in the same commit.
+  The website that shows it must be built again afterwards (`docs/architecture/ci.md`).
 
 ## Dependencies
 

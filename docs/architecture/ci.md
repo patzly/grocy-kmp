@@ -14,12 +14,11 @@
   `1.2.3`, `1.2`, `latest`) and the web app on `grocy.patrickzedler.com`. A tag with a suffix
   (`v1.0.0-rc1`) is a pre-release: not deployed to the web, skipped by the update check, older
   than the release of its numbers.
-- `homepage.yml` (changes of `privacy/*.md` on `main`): starts the build of the developer's website
-  (`patzly/pz-homepage`), which shows the privacy policy at `patrickzedler.com/grocy-kmp/privacy/`
-  (English, `de/` German) and reads the newest texts from here, independent of releases. Needs the
-  secret `HOMEPAGE_TOKEN`: a fine-grained token with "Actions: read and write" for that repository
-  only. The texts use the website's subset of Markdown (no italics, numbered lists, tables, HTML or
-  links within the page); with a mistake its build fails and the published policy stays.
+- The privacy policy has no workflow: the developer's website shows `privacy/en.md` and
+  `privacy/de.md` at `patrickzedler.com/grocy-kmp/privacy/` (English, `de/` German) and reads them
+  when it is built. After a change here, start the website's build by hand, until then the former
+  version stays online. The texts use the website's subset of Markdown (no italics, numbered lists,
+  tables, HTML or links within the page); with a mistake its build fails.
   `PrivacyPolicyTextsTest` keeps the structure of both languages the same.
 - `privacy.yml` (changes of `privacy/worker/` on `main`): a Cloudflare Worker redirects the policy's
   former address `grocy.patrickzedler.com/privacy/`, which published apps link to, while the web app
