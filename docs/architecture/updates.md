@@ -10,7 +10,7 @@
   GitHub.
 - Web: every deployment has a build id (the commit), compiled into the app and written into
   `precache.json` with the file list. `sw.js?build=<id>` caches exactly the files of its build,
-  serves them cache first, leaves `privacy/` and other origins to the network and deletes older
+  serves them cache first, leaves other origins to the network and deletes older
   caches. A check fetches `precache.json` with `no-store`; a new build's worker downloads in the
   background, and the update is offered once installed. Builds without id (the dev server)
   register no worker, so local builds always run fresh code.

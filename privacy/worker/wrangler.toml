@@ -1,7 +1,0 @@
-# Redirects the former address of the privacy policy, deployed by deploy.sh
-name = "grocy-privacy"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-workers_dev = false
-preview_urls = false
-routes = [{ pattern = "grocy.patrickzedler.com/privacy*", zone_name = "patrickzedler.com" }]

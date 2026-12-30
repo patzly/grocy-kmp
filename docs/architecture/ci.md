@@ -20,10 +20,6 @@
   version stays online. The texts use the website's subset of Markdown (no italics, numbered lists,
   tables, HTML or links within the page); with a mistake its build fails.
   `PrivacyPolicyTextsTest` keeps the structure of both languages the same.
-- `privacy.yml` (changes of `privacy/worker/` on `main`): a Cloudflare Worker redirects the policy's
-  former address `grocy.patrickzedler.com/privacy/`, which published apps link to, while the web app
-  keeps the rest of the host; the service worker leaves those paths alone. The worker's tests run
-  first.
 - Actions are pinned by commit SHA; Dependabot updates them weekly.
 
 ## Signing
