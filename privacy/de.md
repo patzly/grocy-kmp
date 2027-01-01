@@ -1,6 +1,6 @@
 ---
-title: Datenschutzerklärung der Grocy-Apps
-summary: Wie die Grocy-Apps für Android, Wear OS und das Web mit deinen Daten umgehen.
+title: Datenschutzerklärung von Grocy KMP
+summary: Wie die inoffiziellen Grocy-KMP-Apps für Android, Wear OS und das Web mit deinen Daten umgehen.
 language: de
 parent: /grocy-kmp/
 ---
@@ -12,14 +12,21 @@ parent: /grocy-kmp/
 
 Gültig ab 17. Dezember 2026
 
-Grocy ist ein Client für [Grocy](https://grocy.info), die selbst gehostete Verwaltung von
-Lebensmitteln und Haushalt. Alles, was du eingibst, geht an den Grocy-Server, bei dem du dich
-anmeldest und den du selbst oder jemand deiner Wahl betreibt. Der Entwickler der Apps betreibt
-keinen Server, der deine Lebensmittel, Listen oder Anmeldungen erhält. Die Apps enthalten keine
-Werbung, keine Analyse und keine Absturzberichte, und sie verfolgen dich nicht.
+Grocy KMP sind inoffizielle Apps für Android, Wear OS und das Web, mit denen du einen Server von
+[Grocy](https://grocy.info) bedienst, der selbst gehosteten Verwaltung von Lebensmitteln und
+Haushalt. Auf deinem Gerät heißt die App „Grocy“. Alles, was du eingibst, geht an den Grocy-Server,
+bei dem du dich anmeldest und den du selbst oder jemand deiner Wahl betreibt. Der Entwickler der
+Apps betreibt keinen Server, der deine Lebensmittel, Listen oder Anmeldungen erhält. Die Apps
+enthalten keine Werbung, keine Analyse und keine Absturzberichte, und sie verfolgen dich nicht.
 
 Unten steht zuerst, was für jede App gilt, dann, was nur für eine von ihnen gilt. Für dich zählen
 nur die Teile der App, die du nutzt.
+
+## Nicht das Grocy-Projekt
+
+Patrick Zedler entwickelt diese Apps unabhängig vom Grocy-Projekt und gehört nicht dazu. Diese
+Erklärung gilt nur für die Apps. Sie gilt nicht für die Grocy-Software auf deinem Server, ihre
+eigene Weboberfläche im Browser, die Website grocy.info oder die öffentlichen Demos.
 
 ## Verantwortlicher
 
@@ -159,7 +166,8 @@ Fingerabdruck (Hash) der Adresse deines Servers, nie die Adresse, einen Schlüss
 
 ## Web-App auf grocy.patrickzedler.com
 
-Das gilt für `grocy.patrickzedler.com` und die Nightly-Version auf
+Das ist die Web-Version von Grocy KMP, nicht die Weboberfläche, die jeder Grocy-Server mitbringt.
+Dieser Abschnitt gilt für `grocy.patrickzedler.com` und die Nightly-Version auf
 `grocy-nightly.patrickzedler.com`.
 
 ### Hosting
@@ -189,9 +197,9 @@ deinem Browser, damit sie auch offline startet, und fragt die Seite nach einer n
 
 ## Web-App auf einem eigenen Server
 
-Betreibst du oder jemand anderes die Web-App aus ihrem Docker-Image oder ihren Dateien, ist für das
-Hosting verantwortlich, wer diesen Server betreibt. Die App selbst arbeitet dort genau wie unter „In
-deinem Browser“ beschrieben und sendet nichts an den Entwickler.
+Betreibst du oder jemand anderes die Web-App von Grocy KMP aus ihrem Docker-Image oder ihren
+Dateien, ist für das Hosting verantwortlich, wer diesen Server betreibt. Die App selbst arbeitet
+dort genau wie unter „In deinem Browser“ beschrieben und sendet nichts an den Entwickler.
 
 ## Rechtsgrundlagen und Speicherdauer
 

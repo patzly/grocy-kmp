@@ -1,4 +1,4 @@
-Grocy is a client for <a href="https://grocy.info">Grocy</a>, the self-hosted groceries and household management server. It is the successor of Grocy Android, rebuilt from the ground up.
+This is an unofficial client for <a href="https://grocy.info">Grocy</a>, the self-hosted groceries and household management server. It is the successor of Grocy Android, rebuilt from the ground up. The app is developed independently and is not affiliated with the Grocy project.
 
 <b>This app requires a running Grocy server (4.4.2 or newer).</b> It is a companion app and cannot run standalone. You can try it with the demo server on the login screen.
 

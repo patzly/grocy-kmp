@@ -1,6 +1,6 @@
 ---
-title: Privacy policy of the Grocy apps
-summary: How the Grocy apps for Android, Wear OS and the web handle your data.
+title: Privacy policy of Grocy KMP
+summary: How the unofficial Grocy KMP apps for Android, Wear OS and the web handle your data.
 parent: /grocy-kmp/
 ---
 
@@ -11,13 +11,21 @@ parent: /grocy-kmp/
 
 Valid from 17 December 2026
 
-Grocy is a client for [Grocy](https://grocy.info), the self-hosted groceries and household
-management. Everything you enter goes to the Grocy server you log in to, which you or someone you
-chose runs. The developer of the apps runs no server that receives your groceries, lists or logins.
-The apps contain no advertising, no analytics and no crash reporting, and they do not track you.
+Grocy KMP is a set of unofficial apps for Android, Wear OS and the web for using a server of
+[Grocy](https://grocy.info), the self-hosted groceries and household management. On your device the
+app is called “Grocy”. Everything you enter goes to the Grocy server you log in to, which you or
+someone you chose runs. The developer of the apps runs no server that receives your groceries, lists
+or logins. The apps contain no advertising, no analytics and no crash reporting, and they do not
+track you.
 
 Below you find what applies to every app first, then what applies only to one of them. Only the
 parts of the app you use are relevant to you.
+
+## Not the Grocy project
+
+Patrick Zedler develops these apps independently of the Grocy project and is not part of it. This
+policy applies only to the apps. It does not apply to the Grocy software on your server, its own web
+interface in the browser, the website grocy.info or the public demos.
 
 ## Who is responsible
 
@@ -150,7 +158,8 @@ address to that device, never the address, a key or a cookie.
 
 ## Web app at grocy.patrickzedler.com
 
-This applies to `grocy.patrickzedler.com` and the nightly version at
+This is the web version of Grocy KMP, not the web interface every Grocy server brings along. This
+section applies to `grocy.patrickzedler.com` and the nightly version at
 `grocy-nightly.patrickzedler.com`.
 
 ### Hosting
@@ -179,9 +188,9 @@ checks the site for a new version.
 
 ## Web app on a server of your own
 
-If you or someone else runs the web app from its Docker image or its files, whoever runs that server
-is responsible for the hosting. The app itself works there exactly as described under “In your
-browser” and sends nothing to the developer.
+If you or someone else runs the web app of Grocy KMP from its Docker image or its files, whoever
+runs that server is responsible for the hosting. The app itself works there exactly as described
+under “In your browser” and sends nothing to the developer.
 
 ## Legal bases and storage periods
 

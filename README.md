@@ -6,7 +6,7 @@
 
 > This project is developed with the help of AI. Grocy KMP is a very large undertaking: a complete client for every part of Grocy on phones, tablets, watches and the web. I wouldn't have the time to build it alone, and without AI it would have cost at least several years of my spare time. Every change is still planned, reviewed and tested by me.
 
-Grocy KMP is an open-source client for [Grocy](https://grocy.info/) ([source code](https://github.com/grocy/grocy)), a self-hosted grocery and household management solution for your home.
+Grocy KMP is an unofficial open-source client for [Grocy](https://grocy.info/) ([source code](https://github.com/grocy/grocy)), a self-hosted grocery and household management solution for your home. It is developed independently and is not affiliated with the Grocy project.
 
 It is the successor of [Grocy Android](https://github.com/patzly/grocy-android), rebuilt from the ground up with Kotlin Multiplatform and Compose Multiplatform. It brings all the features Grocy Android was missing, uses the most modern technologies and follows current best practices: Material 3 Expressive, layouts for every screen size, offline-first data and thorough tests. The same code powers the Android app, the Wear OS app and the web app.
 
