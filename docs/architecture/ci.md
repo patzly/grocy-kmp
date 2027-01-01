@@ -72,20 +72,20 @@ the app is for, so that nobody takes it for the Grocy project's own app (at most
 ### Store screenshots
 
 Taken by hand in emulators. When one of these screens changes visibly, take its screenshot again.
-The text stands above the device, in one line:
+The text stands above the phone, in one line:
 
 | File | Screen | Text |
 |---|---|---|
 | `phone_1` | Start screen | Your household at a glance |
 | `phone_2` | Stock overview with pictures and colored due dates | Know what’s in stock |
 | `phone_3` | Shopping list, grouped, a few items checked off | Shop together, even offline |
-| `phone_4` | Purchase, if possible with the scanner visible | Scan instead of typing |
+| `phone_4` | Purchase with a product selected | Restock in a few taps |
 | `phone_5` | Recipes as gallery | Cook with what you have |
 | `phone_6` | Meal plan | Plan your week |
-| `tablet_1` | Start screen with the stock overview beside it | Everything in one place |
-| `tablet_2` | Shopping list with the shopping mode beside it | Ready for the store |
-| `tablet_3` | Recipes with a recipe beside them | Find your next meal |
-| `tablet_4` | Meal plan as week grid | Your whole week of meals |
+| `tablet_1` | Start screen with the stock overview beside it | |
+| `tablet_2` | Shopping list with the shopping mode beside it | |
+| `tablet_3` | Recipes with a recipe beside them | |
+| `tablet_4` | Meal plan as week grid | |
 | `wear_1` | Start page | |
 | `wear_2` | Shopping list | |
 | `wear_3` | Chores | |
@@ -97,9 +97,10 @@ The text stands above the device, in one line:
   `adb exec-out screencap -p > phone_1.png` takes it without the emulator's frame.
 - Phone (upright): saved as `assets/screenshots/raw/phone_<n>.png`, 1280 x 2856 px, with an empty
   status bar and transparent corners; `screenshots.yml` does the rest (below).
-- Tablet (landscape): any current device, finished as 2560 x 1440 px for 7 inch, 10 inch and
-  Chromebook. There is no template for it yet. Google advises against added text on large screens
-  and may cut it off.
+- Tablet (landscape): saved as `assets/screenshots/raw/tablet_<n>.png`, 2560 x 1440 px (an own
+  emulator device, the Pixel Tablet has 16:10), with a tidy status bar and without transparent
+  corners. They stay without frame and text, which Google advises against on large screens. The
+  same pictures serve 7 inch, 10 inch and Chromebook; Google has no place for foldables.
 - Watch ("Wear OS Large Round", 454 x 454 px): Google requires 1:1, at least 384 x 384 px, and
   forbids a watch frame, mask, transparency and added text. Kept in the repository, they go to
   `assets/google-play/wear/`, where the test checks that.
@@ -110,7 +111,8 @@ place of the rectangle `screenshot-bounds`, with its text from the table above (
 the newest stable Android version as the time (`time`, Android 17: 17:00, from endoflife.date). The
 ids in the template must stay. It writes:
 
-- `assets/screenshots/generated/`: 1125 x 2000 px without alpha channel, for the stores.
+- `assets/screenshots/generated/`: 1125 x 2000 px without alpha channel, for the stores. The raw
+  tablet screenshots get here unchanged, after a check of their size and transparency.
 - `assets/screenshots/generated-rounded/`: with round corners and a transparent margin, for the
   README, because GitHub removes styles from it.
 

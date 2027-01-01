@@ -84,18 +84,21 @@ class StoreTextsTest {
     }
 
     @Test
-    fun phoneScreenshotsKeepPlaysRules() {
-        val screenshots = File("../../assets/screenshots/generated")
-            .listFiles { file -> file.extension == "png" }
-            .orEmpty()
+    fun phoneAndTabletScreenshotsKeepPlaysRules() {
+        mapOf("phone" to (9 to 16), "tablet" to (16 to 9)).forEach { (device, ratio) ->
+            val screenshots = File("../../assets/screenshots/generated")
+                .listFiles { file -> file.name.startsWith("${device}_") }
+                .orEmpty()
 
-        // Rendered on GitHub, so they may be missing right after a new raw screenshot
-        assertTrue(screenshots.size <= MAX_SCREENSHOTS)
-        screenshots.forEach { file ->
-            val image = ImageIO.read(file)
-            assertEquals(image.width * 16, image.height * 9, "${file.name} is not 9:16")
-            assertTrue(image.width >= MIN_PHONE_PIXELS, "${file.name} is too small")
-            assertFalse(image.colorModel.hasAlpha(), "${file.name} can be transparent")
+            // Rendered on GitHub, so they may be missing right after a new raw screenshot
+            assertTrue(screenshots.size <= MAX_SCREENSHOTS)
+            screenshots.forEach { file ->
+                val image = ImageIO.read(file)
+                val (width, height) = ratio
+                assertEquals(image.width * height, image.height * width, "${file.name}: ratio")
+                assertTrue(minOf(image.width, image.height) >= MIN_PIXELS, "${file.name}: size")
+                assertFalse(image.colorModel.hasAlpha(), "${file.name} can be transparent")
+            }
         }
     }
 
@@ -118,7 +121,7 @@ class StoreTextsTest {
         const val MAX_CHANGELOG = 500
         const val MAX_APP_ACCESS = 500
         const val MAX_SCREENSHOTS = 8
-        const val MIN_PHONE_PIXELS = 1080
+        const val MIN_PIXELS = 1080
         const val MIN_WATCH_PIXELS = 384
     }
 }

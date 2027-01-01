@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Puts the raw store screenshots into the device frame of the template.
+"""Makes the store screenshots from the raw ones.
 
-Reads assets/screenshots/raw/phone_*.png, the texts from the table in docs/architecture/ci.md and
-assets/screenshots/screen-template.svg. Writes two PNGs for each screenshot:
+Puts assets/screenshots/raw/phone_*.png into the device frame of the template, with the texts from
+the table in docs/architecture/ci.md. Writes two PNGs for each of them:
 
 - generated/: the whole page, for the stores
 - generated-rounded/: with round corners and a transparent margin, for the README
+
+Tablet screenshots (raw/tablet_*.png) stay as they are, without frame and text. They are only
+checked and written to generated/ without an alpha channel.
 
 generated/inputs.json remembers what each was made of, so only changed ones are rendered again.
 
@@ -40,6 +43,8 @@ CORNER_RADIUS = round(60 * HEIGHT / 2500)
 MARGIN = round(32 * HEIGHT / 2500)
 # Free space on both sides of the text, as a part of the page's width
 MIN_TEXT_MARGIN = 0.07
+# Google's minimum for large screens
+MIN_TABLET_HEIGHT = 1080
 
 FONT_URL = (
     "https://raw.githubusercontent.com/google/fonts/"
@@ -67,13 +72,23 @@ def main():
             if raw.stem not in texts:
                 sys.exit(f"{raw.name} has no text in {TEXTS.relative_to(ROOT)}")
             text = texts[raw.stem]
-            inputs = hash_inputs(raw.read_bytes(), text, time)
+            template = TEMPLATE.read_bytes()
+            inputs = hash_inputs(raw.read_bytes(), text.encode(), time.encode(), template)
             if known.get(raw.stem) == inputs and all(path.exists() for path in targets(raw)):
                 print(f"{raw.stem}: unchanged")
                 continue
             render(chrome, font, raw, text, time, Path(temp))
             known[raw.stem] = inputs
             print(f"{raw.stem}: {text}, {time}")
+        for raw in sorted((SCREENSHOTS / "raw").glob("tablet_*.png")):
+            inputs = hash_inputs(raw.read_bytes())
+            target = SCREENSHOTS / "generated" / raw.name
+            if known.get(raw.stem) == inputs and target.exists():
+                print(f"{raw.stem}: unchanged")
+                continue
+            render_tablet(chrome, raw, target, Path(temp))
+            known[raw.stem] = inputs
+            print(f"{raw.stem}: without frame")
     INPUTS.write_text(json.dumps(known, indent=2, sort_keys=True) + "\n")
 
 
@@ -81,8 +96,8 @@ def targets(raw):
     return [SCREENSHOTS / folder / raw.name for folder in ("generated", "generated-rounded")]
 
 
-def hash_inputs(raw, text, time):
-    parts = (raw, text.encode(), time.encode(), TEMPLATE.read_bytes(), Path(__file__).read_bytes())
+def hash_inputs(*inputs):
+    parts = (*inputs, Path(__file__).read_bytes())
     digests = b"".join(hashlib.sha256(part).digest() for part in parts)
     return hashlib.sha256(digests).hexdigest()
 
@@ -169,6 +184,34 @@ def render(chrome, font, raw, text, time, temp):
     screenshot(chrome, page, rounded, width + 2 * MARGIN, HEIGHT + 2 * MARGIN)
 
 
+def render_tablet(chrome, raw, target, temp):
+    width, height = png_size(raw)
+    if not is_tablet_size(width, height):
+        sys.exit(f"{raw.name} is {width} x {height} px, not 16:9 with at least 1080 px height")
+    page = temp / f"{raw.stem}.html"
+    page.write_text(
+        f"<!doctype html><body style='margin:0'><img src='{raw.as_uri()}' style='display:block'>"
+    )
+    rendered = temp / raw.name
+    screenshot(chrome, page, rendered, width, height)
+    if has_alpha(rendered):
+        sys.exit(f"{raw.name} has transparent parts, e.g. round corners")
+    shutil.copyfile(rendered, target)
+
+
+def is_tablet_size(width, height):
+    return width * 9 == height * 16 and height >= MIN_TABLET_HEIGHT
+
+
+def png_size(path):
+    return struct.unpack(">II", path.read_bytes()[16:24])
+
+
+def has_alpha(path):
+    """Chrome writes an alpha channel only if something is transparent."""
+    return path.read_bytes()[25] in (4, 6)
+
+
 def check_text(chrome, root, width, temp):
     """Stops if the font is missing or the text does not fit into one line with a margin."""
     page = temp / "check.html"
@@ -200,7 +243,7 @@ def screenshot(chrome, page, target, width, height):
         f"--window-size={width},{height}",
         "--default-background-color=00000000",
     )
-    size = struct.unpack(">II", target.read_bytes()[16:24])
+    size = png_size(target)
     if size != (width, height):
         sys.exit(f"{target.name} is {size}, not {(width, height)}")
 

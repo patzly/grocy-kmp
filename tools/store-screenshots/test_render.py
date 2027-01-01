@@ -38,6 +38,12 @@ class RenderTest(unittest.TestCase):
         self.assertEqual("Some text", text("description"))
         self.assertEqual("18:00", text("time"))
 
+    def test_tablet_screenshots_are_16_9(self):
+        self.assertTrue(render.is_tablet_size(2560, 1440))
+        self.assertFalse(render.is_tablet_size(2560, 1600))
+        self.assertFalse(render.is_tablet_size(1440, 2560))
+        self.assertFalse(render.is_tablet_size(1280, 720))
+
 
 if __name__ == "__main__":
     unittest.main()
