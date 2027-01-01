@@ -57,3 +57,13 @@ hand; its release notes are the same changelogs. They add the Wear OS app, which
 and the Play-only features, without HTML. They are outside `fastlane/` so that F-Droid does not
 take them. A feature worth a line goes into both descriptions; `StoreTextsTest` checks the limits.
 The store icon (512 x 512 px) is `assets/google-play/icon.png`.
+
+`app_access.txt` there is the instruction for Google's reviewers (Play Console, "App access"): they
+get in with the demo server, no credentials needed. Change it with the login screens; the test
+checks that it names their button.
+
+The watch's screenshots are in `assets/google-play/wear/`: a few of the most important screens, 1:1
+and at least 384 x 384 px, without a watch frame, mask, transparency or added text, as Google
+requires. They show the demo server's data. When the watch app changes visibly, take them again and
+check the "WEAR OS" part of the description, which names tiles, widgets and complications and never
+says "Android Wear".

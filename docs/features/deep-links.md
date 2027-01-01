@@ -31,6 +31,8 @@ a link from anywhere cannot change data. Only while logged in.
 - "Open in new window" (recipes, equipment, shopping list), from Android 12 where the device shows
   windows or is a tablet; the web opens a new tab with `./?open=<link>`, which gets an in-memory
   database.
+- There is no "Open in Grocy" that leads to the web frontend's page, by decision of the project
+  owner.
 
 ## Launcher shortcuts (Android)
 

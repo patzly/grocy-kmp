@@ -1,0 +1,7 @@
+No account or credentials are needed. The app is a client for the user's own Grocy server; a public demo server with sample data works without a login.
+
+Phone and tablet: on the first screen, tap "Demo server".
+
+Watch: scroll down on the first screen and tap "Demo server". A paired phone is not needed.
+
+Only the optional ML Kit barcode scanner and due date scanner need our separate paid unlock app. Scanning barcodes works without it.

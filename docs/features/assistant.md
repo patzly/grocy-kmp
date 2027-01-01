@@ -26,6 +26,8 @@ app.
   may call it.
 - Only the Play app: Google links Gemini's connected apps to a Play listing, and the FOSS app stays
   without `androidx.appfunctions` and its Guava.
-- Gemini calls AppFunctions only in Google's Connected Apps developer preview. On a device they can
+- Gemini calls AppFunctions only once the app is registered as a Connected App in the Google
+  Connected Console and linked to its Play listing, so far only in the developer preview
+  (https://connected.google.com/console/help/?apply). Until then they wait. On a device they can
   be tried with `adb shell cmd app_function list-app-functions --package com.patrickzedler.grocy`
   and `execute-app-function`.

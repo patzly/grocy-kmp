@@ -1,8 +1,10 @@
 package com.patrickzedler.grocy.apps.shared
 
 import java.io.File
+import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** The stores refuse longer texts, and both entries must say that the app is unofficial. */
@@ -46,8 +48,37 @@ class StoreTextsTest {
         assertTrue(Regex("</?[a-z]").find(play.text("full_description")) == null)
     }
 
+    @Test
+    fun reviewersFindTheDemoServersButton() {
+        val resources = File("../../core/resources/src/commonMain/composeResources")
+        val strings = File(resources, "values/strings.xml")
+        val button = Regex("name=\"login_choice_demo_server\">([^<]+)<")
+            .find(strings.readText())!!.groupValues[1]
+        val instructions = play.text("app_access")
+
+        // Once for the phone, once for the watch
+        assertEquals(2, instructions.split("tap \"$button\"").size - 1)
+        assertTrue(instructions.length <= MAX_APP_ACCESS)
+    }
+
+    @Test
+    fun watchScreenshotsKeepPlaysRules() {
+        val screenshots = File("../../assets/google-play/wear").listFiles().orEmpty()
+
+        assertTrue(screenshots.size in 1..MAX_SCREENSHOTS)
+        screenshots.forEach { file ->
+            val image = ImageIO.read(file)
+            assertEquals(image.width, image.height, "${file.name} is not 1:1")
+            assertTrue(image.width >= MIN_WATCH_PIXELS, "${file.name} is too small")
+            assertFalse(image.colorModel.hasAlpha(), "${file.name} can be transparent")
+        }
+    }
+
     private companion object {
         val LIMITS = mapOf("title" to 30, "short_description" to 80, "full_description" to 4000)
         const val MAX_CHANGELOG = 500
+        const val MAX_APP_ACCESS = 500
+        const val MAX_SCREENSHOTS = 8
+        const val MIN_WATCH_PIXELS = 384
     }
 }

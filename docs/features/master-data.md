@@ -18,7 +18,8 @@ number of objects once known.
 - Panes: a `surfaceContainerHighest` background with 16 dp margins, a small bar per pane and a
   rounded `surfaceContainer` surface below, so content looks the same in every window size.
   Material's drag handle between them snaps to 1/3, 1/2, 2/3 and the edges, which fold a pane
-  away; the width is kept for every scene and the next start.
+  away; the width is kept for every scene and the next start. Panes cannot be swapped and toolbars
+  cannot be moved, by decision of the project owner.
 - Book posture shows one pane on each half of the fold without the handle, from the medium width.
 - Each pane is one focus group (F6). The scene never moves the focus into a pane by itself:
   browsers would show the first item focused after a reload.

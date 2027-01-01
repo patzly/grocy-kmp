@@ -59,6 +59,64 @@ stubbed in JVM tests, so tests never call the relative time and duration formatt
 `ZxingBarcodeDecoderTest` renders real QR and EAN codes with ZXing's writer (with a quiet zone,
 also turned by 90 degrees) and decodes them. Camera, permissions and ML Kit need a device.
 
+## By hand, on devices
+
+Only what neither the tests nor everyday use show: other devices, postures and Android versions,
+accessibility services, battery. Repeat a check when its area changes.
+
+XR (emulator "XR Headset"):
+
+- Scanner: Purchase asks for the camera only when the scanner opens, then shows a picture or "No
+  camera", without a crash.
+
+Foldables (emulator "Pixel 9 Pro Fold", the hinge under Extended Controls > Device Pose):
+
+- Book posture: master data's products show list and form on one half each, nothing on the fold; an
+  equipment manual in full screen shows two pages side by side.
+- Tabletop posture, landscape: a recipe's preparation on the upper half, its ingredients on the
+  lower; the dialog that deletes a shopping list item lies completely below the fold.
+- Camera: folded and unfolded, also turned straight by 180°, the preview is upright and undistorted
+  and barcodes are read.
+- Two windows: with a recipe in a new window, a notification or `grocy://` link moves exactly one of
+  them. With the scanner in both, the one without the camera says so and works after "Try again".
+
+Desktop (emulator with a desktop profile, Android 16+, mouse and keyboard):
+
+- Panes: drag the handle to the edge and back, restart the app: the width is kept.
+- Printing: shopping list, week plan, recipe and manual as PDF, with Grocy's options (header,
+  groups, table or list).
+- Drag and drop from the file manager: a JPG onto a product's picture dialog, a PDF onto the manual,
+  a file onto a file userfield.
+
+Home screen widgets (Android 9 and 12, light and dark):
+
+- Each in its smallest and largest size: the background reaches the grid's edges, corners like the
+  system's widgets, nothing cut off, the picker's preview matches.
+
+Wear OS:
+
+- "Wear OS Small Round" with the largest text: start page, shopping list, a detail page, the amount
+  page and the cooking steps scroll to their end without overlaps or cut off text.
+- Ambient mode (power button) on the shopping list and the cooking steps: the open items or the step
+  in white on black, afterwards the same place again. Every other page gives way to the watch face.
+- Login: with a paired phone that has the Play app, logging in and out there does the same on the
+  watch, without a tap.
+- Battery: after `adb shell dumpsys batterystats --reset` and an hour with only widgets and
+  complications, `dumpsys batterystats` shows no wakelocks or jobs besides the updates every 30
+  minutes.
+
+Accessibility (phone and tablet):
+
+- Accessibility Scanner on the start page, shopping list, calendar month, product form and a dialog:
+  no small touch targets, no low contrast. TalkBack through the shopping list and a purchase: every
+  element says something useful.
+
+Assistants (Android 16+, debug build of the Play app, logged in):
+
+- `adb shell cmd app_function list-app-functions --package com.patrickzedler.grocy` lists nine
+  functions with their descriptions. `execute-app-function` (its format: `adb shell cmd app_function
+  help`) with `GrocyAppFunctions#addToShoppingList` and a `productName` puts it on the list.
+
 ## A real Grocy
 
 `GrocyServerTest` (`core:data`) runs the repositories on a real Grocy: login, every download,

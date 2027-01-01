@@ -132,6 +132,14 @@ every snackbar after 4 s instead. Android's time to take action lengthens both.
   `tryOpenUri` where the target app might be missing.
 - "Recommend" uses the share sheet, or a dialog with "Copy" where there is none.
 
+## XR headsets
+
+- The app runs on headsets as it does on a tablet; nothing in it is made for XR yet.
+- Navigation and app bars become orbiters with Material for XR once `androidx.xr.compose` is stable
+  (https://developer.android.com/jetpack/androidx/releases/xr-compose), active only where the device
+  reports XR; list and detail may then be two panels in the room. It needs SceneCore 1.0.0 or newer,
+  the release candidate leaked memory.
+
 ## `FormattedText` markup
 
 Long texts (changelog, licenses) are files in `composeResources/files/`: paragraphs split by blank
