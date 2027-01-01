@@ -84,6 +84,22 @@ class StoreTextsTest {
     }
 
     @Test
+    fun phoneScreenshotsKeepPlaysRules() {
+        val screenshots = File("../../assets/screenshots/generated")
+            .listFiles { file -> file.extension == "png" }
+            .orEmpty()
+
+        // Rendered on GitHub, so they may be missing right after a new raw screenshot
+        assertTrue(screenshots.size <= MAX_SCREENSHOTS)
+        screenshots.forEach { file ->
+            val image = ImageIO.read(file)
+            assertEquals(image.width * 16, image.height * 9, "${file.name} is not 9:16")
+            assertTrue(image.width >= MIN_PHONE_PIXELS, "${file.name} is too small")
+            assertFalse(image.colorModel.hasAlpha(), "${file.name} can be transparent")
+        }
+    }
+
+    @Test
     fun watchScreenshotsKeepPlaysRules() {
         val screenshots = File("../../assets/google-play/wear").listFiles().orEmpty()
 
@@ -102,6 +118,7 @@ class StoreTextsTest {
         const val MAX_CHANGELOG = 500
         const val MAX_APP_ACCESS = 500
         const val MAX_SCREENSHOTS = 8
+        const val MIN_PHONE_PIXELS = 1080
         const val MIN_WATCH_PIXELS = 384
     }
 }

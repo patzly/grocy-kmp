@@ -8,6 +8,8 @@
 - `nightly.yml` (daily 02:00 UTC, skipped without new commits): signed FOSS and Play nightly APKs,
   the web app on `grocy-nightly.patrickzedler.com`, a reproducibility check that builds the
   unsigned FOSS release twice and compares the bytes, then it replaces the `nightly` release.
+- `screenshots.yml` (changed raw screenshots, template or texts, monthly for a new Android version):
+  renders the store screenshots and commits them to `main`.
 - `release.yml` (a tag `v*` equal to `v` + `grocy.versionName`): `allTests`, the signed FOSS and
   Play APKs, `Grocy-web-<tag>.zip` and `SHA256SUMS` on the GitHub release, the Play and Wear
   bundles as artifacts, the Docker image `ghcr.io/<owner>/grocy-kmp-web` (amd64 and arm64;
@@ -69,37 +71,52 @@ the app is for, so that nobody takes it for the Grocy project's own app (at most
 
 ### Store screenshots
 
-Taken by hand in emulators. When one of these screens changes visibly, take its screenshot again:
+Taken by hand in emulators. When one of these screens changes visibly, take its screenshot again.
+The text stands above the device, in one line:
 
-| File | Screen |
-|---|---|
-| `phone_1` | Start screen |
-| `phone_2` | Stock overview with pictures and colored due dates |
-| `phone_3` | Shopping list, grouped, a few items checked off |
-| `phone_4` | Purchase, if possible with the scanner visible |
-| `phone_5` | Recipes as gallery |
-| `phone_6` | Meal plan |
-| `tablet_1` | Start screen with the stock overview beside it |
-| `tablet_2` | Shopping list with the shopping mode beside it |
-| `tablet_3` | Recipes with a recipe beside them |
-| `tablet_4` | Meal plan as week grid |
-| `wear_1` | Start page |
-| `wear_2` | Shopping list |
-| `wear_3` | Chores |
-| `wear_4` | Recipe with its ingredients (the demo's cooking steps are only "Lorem ipsum") |
-| `wear_5` | Shopping list tile |
+| File | Screen | Text |
+|---|---|---|
+| `phone_1` | Start screen | Your household at a glance |
+| `phone_2` | Stock overview with pictures and colored due dates | Know what’s in stock |
+| `phone_3` | Shopping list, grouped, a few items checked off | Shop together, even offline |
+| `phone_4` | Purchase, if possible with the scanner visible | Scan instead of typing |
+| `phone_5` | Recipes as gallery | Cook with what you have |
+| `phone_6` | Meal plan | Plan your week |
+| `tablet_1` | Start screen with the stock overview beside it | Everything in one place |
+| `tablet_2` | Shopping list with the shopping mode beside it | Ready for the store |
+| `tablet_3` | Recipes with a recipe beside them | Find your next meal |
+| `tablet_4` | Meal plan as week grid | Your whole week of meals |
+| `wear_1` | Start page | |
+| `wear_2` | Shopping list | |
+| `wear_3` | Chores | |
+| `wear_4` | Recipe with its ingredients (the demo's cooking steps are only "Lorem ipsum") | |
+| `wear_5` | Shopping list tile | |
 
 - Every screenshot: the app in English, sample data on an own server (the demo's warning would show
   on the start screen), no notifications or carrier in the status bar, battery and Wi-Fi full.
   `adb exec-out screencap -p > phone_1.png` takes it without the emulator's frame.
-- Phone (upright) and tablet (landscape): any current device, because the capture is put into a
-  device frame. The finished picture is 1080 x 1920 px for the phone, with one short line of text
-  above the device, and 2560 x 1440 px for the tablet, without text, which Google may cut off. The
-  tablet's serve 7 inch, 10 inch and Chromebook.
+- Phone (upright): saved as `assets/screenshots/raw/phone_<n>.png`, 1280 x 2856 px, with an empty
+  status bar and transparent corners; `screenshots.yml` does the rest (below).
+- Tablet (landscape): any current device, finished as 2560 x 1440 px for 7 inch, 10 inch and
+  Chromebook. There is no template for it yet. Google advises against added text on large screens
+  and may cut it off.
 - Watch ("Wear OS Large Round", 454 x 454 px): Google requires 1:1, at least 384 x 384 px, and
   forbids a watch frame, mask, transparency and added text. Kept in the repository, they go to
   `assets/google-play/wear/`, where the test checks that.
 - All are JPEG or PNG without an alpha channel, which `screencap` usually adds.
+
+`tools/store-screenshots/render.py` puts each raw phone screenshot into `screen-template.svg`, in
+place of the rectangle `screenshot-bounds`, with its text from the table above (`description`) and
+the newest stable Android version as the time (`time`, Android 17: 17:00, from endoflife.date). The
+ids in the template must stay. It writes:
+
+- `assets/screenshots/generated/`: 1125 x 2000 px without alpha channel, for the stores.
+- `assets/screenshots/generated-rounded/`: with round corners and a transparent margin, for the
+  README, because GitHub removes styles from it.
+
+Chrome renders it, not Inkscape, with a fixed version of Google Sans Flex from Google Fonts that
+the script downloads, so nothing needs to be installed. It stops if a text is too wide for one line
+with a margin. Only screenshots with changed inputs are rendered again (`generated/inputs.json`).
 
 When the watch app changes, also check the "WEAR OS" part of the description, which names tiles,
 widgets and complications and never says "Android Wear".

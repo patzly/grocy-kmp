@@ -1,0 +1,48 @@
+name: Screenshots
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/screenshots/raw/**'
+      - 'assets/screenshots/screen-template.svg'
+      - 'docs/architecture/ci.md'
+      - 'tools/store-screenshots/**'
+  # The time in the status bar follows the newest Android version
+  schedule:
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: screenshots
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Test the script
+        run: python3 -m unittest discover -s tools/store-screenshots
+
+      - name: Render the store screenshots
+        run: python3 tools/store-screenshots/render.py
+
+      - name: Commit changed screenshots
+        run: |
+          git add assets/screenshots/generated assets/screenshots/generated-rounded
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Render the store screenshots"
+          git pull --rebase
+          git push

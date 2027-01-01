@@ -1,0 +1,43 @@
+import unittest
+from pathlib import Path
+
+import render
+
+SVG = render.SVG
+
+
+class RenderTest(unittest.TestCase):
+
+    def test_texts_come_from_the_table(self):
+        table = "| File | Screen | Text |\n| `phone_1` | Start | Hi there |\n| `wear_1` | Start | |"
+        self.assertEqual({"phone_1": "Hi there"}, render.read_texts(table))
+
+    def test_announced_android_versions_do_not_count(self):
+        versions = [
+            {"cycle": "18", "releaseDate": "2027-06-15"},
+            {"cycle": "17", "releaseDate": "2026-06-16"},
+            {"cycle": "12.1", "releaseDate": "2022-03-07"},
+        ]
+        self.assertEqual(17, render.newest_android(versions, "2027-06-14"))
+        self.assertEqual(18, render.newest_android(versions, "2027-06-15"))
+
+    def test_screenshot_takes_the_place_of_the_bounds(self):
+        root = render.fill_template(
+            render.TEMPLATE.read_text(), Path("/raw.png"), "Some text", "18:00", Path("/font.ttf")
+        )
+        ids = [element.get("id") for element in root.iter()]
+        self.assertNotIn("screenshot-bounds", ids)
+        layer = list(root.find(f"{SVG}g"))
+        index = [element.get("id") for element in layer].index("case-outline") + 1
+        self.assertEqual("file:///raw.png", layer[index].get(render.XLINK + "href"))
+        self.assertEqual("cutout", layer[index + 1].get("id"))
+
+        def text(name):
+            return "".join(root.find(f".//{SVG}text[@id='{name}']").itertext()).strip()
+
+        self.assertEqual("Some text", text("description"))
+        self.assertEqual("18:00", text("time"))
+
+
+if __name__ == "__main__":
+    unittest.main()
