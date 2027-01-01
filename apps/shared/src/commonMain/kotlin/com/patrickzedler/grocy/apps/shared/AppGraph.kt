@@ -225,6 +225,7 @@ class AppGraph(
             database = platform.database,
             connection = { platform.credentialStore.connection.first() },
             changes = serverChanges,
+            withShoppingLists = { masterDataRepository.serverConfig.first().shoppingList },
         )
     }
 

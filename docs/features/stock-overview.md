@@ -26,7 +26,8 @@
   Grocy's buttons.
 - Bookings are online only, carry "Undo" for the whole transaction and download the overview
   again. A failed download afterwards never reports the booking as failed, which would invite
-  booking twice.
+  booking twice. Bookings elsewhere (the booking pages, stock entries, the assistant) download
+  it too, since the server computes from the amounts which products are missing.
 - Toolbar: journal, stock entries, reports, search, and the scan FAB as menu of the bookings in
   Grocy's order; each opens its page scanning.
 

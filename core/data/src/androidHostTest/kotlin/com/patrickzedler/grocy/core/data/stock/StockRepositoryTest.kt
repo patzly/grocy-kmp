@@ -109,6 +109,52 @@ class StockRepositoryTest {
     }
 
     @Test
+    fun bookingDownloadsWhichProductsTheServerCountsAsMissing() = runTest {
+        repository.refreshOverview(withShoppingLists = true)
+        repository.refreshStockEntries()
+        val entry = repository.stockEntries.first().first()
+        // Milk is now below its min. stock amount, Yoghurt no longer
+        server.respond(
+            "/api/stock/volatile",
+            body = """{"missing_products":[{"id":1,"name":"Milk","amount_missing":"2",""" +
+                """"is_partly_in_stock":1}]}""",
+        )
+
+        repository.consume(entry, spoiled = false)
+
+        val info = repository.productStockInfo.first()
+        assertEquals(listOf(1), info.map { it.productId })
+        assertEquals(2.0, info.single().amountMissing)
+    }
+
+    @Test
+    fun bookingWithoutShoppingListsNeverAsksForThem() = runTest {
+        val withoutLists = StockRepository(
+            server.api,
+            database,
+            connection,
+            withShoppingLists = { false },
+        )
+
+        withoutLists.undo(10)
+
+        assertTrue("/api/stock/volatile" in server.requestedPaths)
+        assertTrue("/api/objects/shopping_list" !in server.requestedPaths)
+    }
+
+    @Test
+    fun bookingIsDoneEvenWhenTheOverviewDownloadFails() = runTest {
+        repository.refreshStockEntries()
+        val entry = repository.stockEntries.first().first()
+        server.respond("/api/stock/volatile", HttpStatusCode.InternalServerError)
+        server.respond("/api/objects/stock", body = "[]")
+
+        assertEquals(10, repository.consume(entry, spoiled = false))
+        // The entries still download
+        assertTrue(repository.stockEntries.first().isEmpty())
+    }
+
+    @Test
     fun editedEntrySavesTheUserfieldsOfItsStockId() = runTest {
         repository.refreshStockEntries()
         val entry = repository.stockEntries.first().first()

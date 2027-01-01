@@ -32,15 +32,19 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
 /**
  * What only the server knows about stock, offline first: its entries and the stock journal as
  * last downloaded. Bookings (consume, open, edit, undo) are online only and never calculated
- * locally; the entries and amounts are downloaded again after each.
+ * locally; the entries and the stock overview are downloaded again after each, since the server
+ * computes from the amounts which products are missing.
  *
  * @param connection the logged in server, null after a logout.
+ * @param withShoppingLists whether the server has shopping lists, for the overview's download
+ *   after a booking ([refreshOverview]).
  */
 class StockRepository(
     private val api: GrocyApi,
@@ -48,6 +52,7 @@ class StockRepository(
     private val connection: suspend () -> ServerConnection?,
     // One for all repositories, so downloads that start together ask the server once
     private val changes: ServerChanges = ServerChanges(api, database),
+    private val withShoppingLists: suspend () -> Boolean = { true },
 ) {
 
     private val stockDao = database.stockDao()
@@ -356,10 +361,16 @@ class StockRepository(
         api.printStockEntryLabel(requireConnection(), entryId)
     }
 
-    /** Runs a booking, then downloads the entries and amounts it changed. */
+    /**
+     * Runs a booking, then downloads the entries and the stock overview it changed: without the
+     * overview a product would stay below its min. stock amount, or vanish from it at 0 (#39).
+     */
     private suspend fun <T> book(block: suspend (ServerConnection) -> T): T {
         val result = block(requireConnection())
-        afterBooking { refreshStockEntries() }
+        coroutineScope {
+            launch { afterBooking { refreshStockEntries() } }
+            launch { afterBooking { refreshOverview(withShoppingLists()) } }
+        }
         return result
     }
 
