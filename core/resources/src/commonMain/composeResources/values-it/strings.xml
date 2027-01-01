@@ -78,7 +78,6 @@
   <string name="login_choice_title">Ti diamo il benvenuto in Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">Ti serve un tuo server Grocy</string>
-  <string name="login_choice_server_note_text">Questa app non è una lista della spesa autonoma. Si collega a Grocy, un software server gratuito che installi e gestisci per conto tuo, ad es. su un server domestico o un NAS. Servono alcune conoscenze tecniche o un provider di hosting. Tocca per saperne di più.</string>
   <string name="login_choice_own_server">Server personale</string>
   <string name="login_choice_demo_server">Server demo</string>
   <string name="login_choice_own_server_description">Scansiona il codice di accesso o inserisci l’indirizzo</string>
