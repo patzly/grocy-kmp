@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Vitajte v Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Potrebujete vlastný server Grocy</string>
+  <string name="login_choice_server_note_text">Táto aplikácia nie je samostatný nákupný zoznam. Pripája sa ku Grocy, bezplatnému serverovému softvéru, ktorý si sami nainštalujete a prevádzkujete, napr. na domácom serveri alebo NAS. Vyžaduje to určité technické znalosti.</string>
+  <string name="login_choice_server_note_link">Viac informácií na grocy.info</string>
   <string name="login_choice_own_server">Vlastný server</string>
   <string name="login_choice_demo_server">Demo server</string>
   <string name="login_choice_own_server_description">Naskenujte prihlasovací kód alebo zadajte adresu</string>
