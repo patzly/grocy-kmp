@@ -56,3 +56,4 @@ Google Play's are in `assets/google-play/en-US/`, English only too, entered in t
 hand; its release notes are the same changelogs. They add the Wear OS app, which shares the entry,
 and the Play-only features, without HTML. They are outside `fastlane/` so that F-Droid does not
 take them. A feature worth a line goes into both descriptions; `StoreTextsTest` checks the limits.
+The store icon (512 x 512 px) is `assets/google-play/icon.png`.
