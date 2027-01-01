@@ -77,9 +77,6 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Boas-vindas ao Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
-  <string name="login_choice_server_note">Precisas do teu próprio servidor Grocy</string>
-  <string name="login_choice_server_note_text">Esta aplicação não é uma lista de compras independente. Liga-se ao Grocy, um software de servidor gratuito que instalas e manténs por ti, p. ex. num servidor doméstico ou NAS. Isto exige alguns conhecimentos técnicos.</string>
-  <string name="login_choice_server_note_link">Sabe mais em grocy.info</string>
   <string name="login_choice_own_server">Servidor próprio</string>
   <string name="login_choice_demo_server">Servidor de demonstração</string>
   <string name="login_choice_own_server_description">Leia o código de início de sessão ou introduza o endereço</string>
