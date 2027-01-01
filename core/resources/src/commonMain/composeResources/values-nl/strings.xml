@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Welkom bij Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Je hebt een eigen Grocy-server nodig</string>
+  <string name="login_choice_server_note_text">Deze app is geen zelfstandige boodschappenlijst. De app maakt verbinding met Grocy, gratis serversoftware die je zelf installeert en beheert, bijv. op een thuisserver of NAS. Hiervoor is enige technische kennis nodig.</string>
+  <string name="login_choice_server_note_link">Meer informatie op grocy.info</string>
   <string name="login_choice_own_server">Eigen server</string>
   <string name="login_choice_demo_server">Demoserver</string>
   <string name="login_choice_own_server_description">Scan de inlogcode of voer het adres in</string>

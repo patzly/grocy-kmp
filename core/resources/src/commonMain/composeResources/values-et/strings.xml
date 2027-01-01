@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Tere tulemast Grocysse</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Vajad oma Grocy serverit</string>
+  <string name="login_choice_server_note_text">See rakendus ei ole iseseisev ostunimekiri. See ühendub Grocyga, tasuta serveritarkvaraga, mille paigaldad ja mida haldad ise, nt koduserveris või NAS-is. Selleks on vaja mõningaid tehnilisi teadmisi.</string>
+  <string name="login_choice_server_note_link">Lisateave aadressil grocy.info</string>
   <string name="login_choice_own_server">Oma server</string>
   <string name="login_choice_demo_server">Demoserver</string>
   <string name="login_choice_own_server_description">Skanni sisselogimiskood või sisesta aadress</string>

@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Grocyへようこそ</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">自分のGrocyサーバーが必要です</string>
+  <string name="login_choice_server_note_text">このアプリは単体で使える買い物リストではありません。自宅サーバーやNASなどに自分でインストールして運用する無料のサーバーソフトウェア、Grocyに接続します。ある程度の技術的な知識が必要です。</string>
+  <string name="login_choice_server_note_link">詳しくはgrocy.infoへ</string>
   <string name="login_choice_own_server">自分のサーバー</string>
   <string name="login_choice_demo_server">デモサーバー</string>
   <string name="login_choice_own_server_description">ログインコードをスキャンするか、アドレスを入力</string>

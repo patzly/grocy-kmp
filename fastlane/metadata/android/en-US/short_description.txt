@@ -1,1 +1,1 @@
-Unofficial client for Grocy, the self-hosted groceries and household management
+Unofficial client for Grocy. Requires your own self-hosted Grocy server.

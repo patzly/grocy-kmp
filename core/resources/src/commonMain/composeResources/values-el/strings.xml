@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Καλώς ορίσατε στο Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Χρειάζεστε δικό σας διακομιστή Grocy</string>
+  <string name="login_choice_server_note_text">Αυτή η εφαρμογή δεν είναι αυτόνομη λίστα αγορών. Συνδέεται με το Grocy, ένα δωρεάν λογισμικό διακομιστή που εγκαθιστάτε και διαχειρίζεστε εσείς, π.χ. σε οικιακό διακομιστή ή NAS. Απαιτούνται ορισμένες τεχνικές γνώσεις.</string>
+  <string name="login_choice_server_note_link">Μάθετε περισσότερα στο grocy.info</string>
   <string name="login_choice_own_server">Δικός σας διακομιστής</string>
   <string name="login_choice_demo_server">Διακομιστής επίδειξης</string>
   <string name="login_choice_own_server_description">Σαρώστε τον κωδικό σύνδεσης ή εισαγάγετε τη διεύθυνση</string>

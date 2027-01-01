@@ -22,6 +22,14 @@
 - Android's handoff to another device sends only the page's `grocy://` link and a SHA-256 of the
   server address, never the address or a secret.
 
+## First login
+
+Above "Own server" and "Demo server" a note says that the app needs an own Grocy server and some
+technical knowledge: many install it expecting a shopping list that works by itself. It is an item
+in the usual colors that opens grocy.info, not a page or dialog of its own, which would only cost
+everyone with a server a tap. It shows only without saved sessions. The stores' short descriptions
+say the same, so that those people notice before installing.
+
 ## Login on a new device (Play app)
 
 Google Play requires the login to move to a new device without a tap (from April 2027). The

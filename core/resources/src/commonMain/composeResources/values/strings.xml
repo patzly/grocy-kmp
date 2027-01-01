@@ -10,6 +10,7 @@
   <string name="app_vending_app" translatable="false">https://play.google.com/store/apps/details?id=com.patrickzedler.grocy</string>
   <string name="app_vending_key" translatable="false">https://play.google.com/store/apps/details?id=xyz.zedler.patrick.grocy.unlock</string>
   <string name="app_github" translatable="false">https://github.com/patzly/grocy-kmp</string>
+  <string name="grocy_website" translatable="false">https://grocy.info</string>
   <string name="app_translate" translatable="false">https://app.transifex.com/patzly/grocy-kmp/</string>
 
   <!-- Titles -->
@@ -88,6 +89,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Welcome to Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">You need your own Grocy server</string>
+  <string name="login_choice_server_note_text">This app is not a standalone shopping list. It connects to Grocy, a free server software that you install and run yourself, e.g. on a home server or NAS. This takes some technical knowledge.</string>
+  <string name="login_choice_server_note_link">Learn more at grocy.info</string>
   <string name="login_choice_own_server">Own server</string>
   <string name="login_choice_demo_server">Demo server</string>
   <string name="login_choice_own_server_description">Scan the login code or enter the address</string>

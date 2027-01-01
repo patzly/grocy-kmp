@@ -44,6 +44,14 @@ class StoreTextsTest {
     }
 
     @Test
+    fun bothStoresSayFirstThatTheAppNeedsAServer() {
+        listOf(fdroid, play).forEach { store ->
+            val text = store.text("short_description")
+            assertTrue("Requires your own self-hosted Grocy server" in text)
+        }
+    }
+
+    @Test
     fun titlesAreNotTheServersName() {
         assertTrue(play.text("title").startsWith("Grocy KMP: "))
         assertEquals(play.text("title"), fdroid.text("title"))

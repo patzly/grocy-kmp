@@ -1,6 +1,7 @@
 package com.patrickzedler.grocy.feature.login.impl.choice
 
 import com.patrickzedler.grocy.core.data.auth.AuthRepository
+import com.patrickzedler.grocy.core.model.SavedSession
 import com.patrickzedler.grocy.core.model.ServerConnection
 import com.patrickzedler.grocy.core.testing.FakeCredentialStore
 import com.patrickzedler.grocy.core.testing.FakeGrocyServer
@@ -9,6 +10,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -87,5 +89,29 @@ class LoginChoiceViewModelTest {
             server.requestedPaths,
         )
         assertNull(viewModel.uiState.value.error)
+    }
+
+    @Test
+    fun theServerNoteShowsOnlyBeforeTheFirstLogin() = runTest {
+        // Not before the sessions are read
+        assertFalse(viewModel.showServerNote.value)
+        advanceUntilIdle()
+        assertTrue(viewModel.showServerNote.value)
+
+        val known = ServerConnection.ApiKey("https://a.example.com", "a")
+        credentialStore.sessions.value = listOf(SavedSession(known))
+        advanceUntilIdle()
+        assertFalse(viewModel.showServerNote.value)
+    }
+
+    @Test
+    fun theServerNoteStaysWhileTheDemoLoginIsSaved() = runTest {
+        advanceUntilIdle()
+
+        viewModel.loginWithDemoServer()
+        advanceUntilIdle()
+
+        assertEquals(ServerConnection.Demo(), credentialStore.connection.value)
+        assertTrue(viewModel.showServerNote.value)
     }
 }
