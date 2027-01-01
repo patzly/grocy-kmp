@@ -2,7 +2,7 @@
 title: Datenschutzerklärung der Grocy-Apps
 summary: Wie die Grocy-Apps für Android, Wear OS und das Web mit deinen Daten umgehen.
 language: de
-parent: /privacy-policy-de/
+parent: /grocy-kmp/
 ---
 
 ::: switch

@@ -1,7 +1,7 @@
 ---
 title: Privacy policy of the Grocy apps
 summary: How the Grocy apps for Android, Wear OS and the web handle your data.
-parent: /privacy-policy/
+parent: /grocy-kmp/
 ---
 
 ::: switch
