@@ -9,8 +9,8 @@
 - Title "Shopping list" with the total value; the toolbar starts with the shopping mode, then
   stock actions, notes and search, "Add item" as FAB.
 - Rows: a checkbox checks off, a tap edits, swiping towards the end checks off, towards the start
-  "Add this item to stock". Delete has no question, like Grocy. A long press drags the row as text
-  into another app (Android). The amount is blue below the min. stock amount.
+  "Add this item to stock". Delete has no question, like Grocy. The amount is blue below the
+  min. stock amount.
 - Chips: the list (with several), status, sort (the name or a shown column, the userfield columns
   included, like a click on Grocy's headers), group by (product group, default store) and the
   shown fields. The product's picture is off by default, Grocy shows it only in the stock overview.

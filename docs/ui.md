@@ -126,7 +126,7 @@ every snackbar after 4 s instead. Android's time to take action lengthens both.
 - `rememberFileSaver`, `rememberFilePicker`, `rememberImagePicker` (upright, at most 2048 px, no
   location data), `rememberCameraCapture`, `rememberImagePaste`, `rememberFileOpener`.
 - Drag and drop: `fileDropTarget`, `imageDropTarget` (with a visible text, not only an outline),
-  `fileDragSource` and `textDragSource` (Android; browsers take no files out of a canvas).
+  `fileDragSource` (Android; browsers take no files out of a canvas).
 - Links open beside the app while it shares the screen (`AdjacentUriHandler`). Use
   `tryOpenUri` where the target app might be missing.
 - "Recommend" uses the share sheet, or a dialog with "Copy" where there is none.
