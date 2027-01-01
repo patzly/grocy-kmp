@@ -49,7 +49,8 @@ colors: `docs/design.md`; focus and keyboard: `docs/focus.md`.
   `smallIconButtonSize`; Compose extends their touch targets to 48 dp.
 - `AppBarMenuItem(checked)` for checkable menu items (the menu stays open),
   `AppBarMenuItem(selected)` for one of several choices.
-- `WarningItem` for warnings that must not be overlooked, `SyncIndicator` and
+- `WarningItem` for warnings that must not be overlooked (`isFilled` on `error` only for the
+  demo, whose dialog has its buttons in the error color too), `SyncIndicator` and
   `PendingChangesItem` for changes made offline, `DetailPlaceholder` for an empty detail pane
   (its icon in Material's `Cookie9Sided` shape in `primaryContainer`).
 - `PictureViewerDialog`, `PdfDocumentView`, `rememberZoomState` + `Modifier.zoomable`,

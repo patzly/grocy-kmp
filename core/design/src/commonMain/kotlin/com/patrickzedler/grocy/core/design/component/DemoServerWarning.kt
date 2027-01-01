@@ -45,6 +45,7 @@ fun DemoServerWarning(onLogoutClick: () -> Unit, modifier: Modifier = Modifier) 
         title = stringResource(Res.string.settings_server_demo),
         text = stringResource(Res.string.settings_server_demo_warning),
         modifier = modifier,
+        isFilled = true,
         onClick = { showDialog = true },
     )
 
@@ -59,7 +60,7 @@ fun DemoServerWarning(onLogoutClick: () -> Unit, modifier: Modifier = Modifier) 
     }
 }
 
-/** The demo's warning in detail, logging out as its main action. */
+/** The demo's warning in detail in the error color, logging out as its main action. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun DemoServerDialog(onLogoutClick: () -> Unit, onDismissRequest: () -> Unit) {
@@ -82,6 +83,10 @@ private fun DemoServerDialog(onLogoutClick: () -> Unit, onDismissRequest: () -> 
                     },
                     modifier = Modifier.clickCursor(),
                     shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
                 ) {
                     Text(stringResource(Res.string.settings_server_logout))
                 }
@@ -94,6 +99,9 @@ private fun DemoServerDialog(onLogoutClick: () -> Unit, onDismissRequest: () -> 
                     },
                     modifier = Modifier.clickCursor(),
                     shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
                 ) {
                     Text(stringResource(Res.string.action_close))
                 }
@@ -113,6 +121,9 @@ private fun DemoServerDialog(onLogoutClick: () -> Unit, onDismissRequest: () -> 
  * icon and [title] in the error color, so it cannot be taken for a setting; on the item's
  * surface, since an error container stands out too little from the background around it. With
  * [onClick] it leads to where the user deals with it.
+ *
+ * @param isFilled the whole item in the error color with its content on it, for the demo, which
+ *   has to stand out the most.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -120,14 +131,22 @@ fun WarningItem(
     title: String,
     text: String,
     modifier: Modifier = Modifier,
+    isFilled: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
     val error = MaterialTheme.colorScheme.error
     val shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1)
-    val colors = ListItemDefaults.segmentedColors(
-        contentColor = error,
-        leadingContentColor = error,
-    )
+    val colors = if (isFilled) {
+        val onError = MaterialTheme.colorScheme.onError
+        ListItemDefaults.segmentedColors(
+            containerColor = error,
+            contentColor = onError,
+            leadingContentColor = onError,
+            supportingContentColor = onError,
+        )
+    } else {
+        ListItemDefaults.segmentedColors(contentColor = error, leadingContentColor = error)
+    }
     val leading = @Composable {
         LeadingTrailingContentWrapper {
             Icon(painterResource(Res.drawable.ic_rounded_warning), contentDescription = null)

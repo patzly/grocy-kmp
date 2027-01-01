@@ -44,6 +44,29 @@ class DemoServerDialogTest {
     }
 
     @Test
+    fun theWarningIsFilledWithTheErrorColor() {
+        val demo = warning.substringAfter("fun DemoServerWarning(").substringBefore("\n}\n")
+        val filled = warning.substringAfter("if (isFilled) {").substringBefore("} else {")
+
+        assertTrue("isFilled = true," in demo)
+        assertTrue("containerColor = error," in filled)
+        listOf("contentColor", "leadingContentColor", "supportingContentColor").forEach {
+            assertTrue(" $it = onError," in filled, it)
+        }
+    }
+
+    @Test
+    fun theDialogsButtonsHaveTheErrorColor() {
+        val dialog = warning.substringAfter("private fun DemoServerDialog(")
+        val confirm = dialog.substringAfter("confirmButton = {").substringBefore("dismissButton")
+        val dismiss = dialog.substringAfter("dismissButton = {").substringBefore("\n}\n")
+
+        assertTrue("containerColor = MaterialTheme.colorScheme.error," in confirm)
+        assertTrue("contentColor = MaterialTheme.colorScheme.onError," in confirm)
+        assertTrue("contentColor = MaterialTheme.colorScheme.error," in dismiss)
+    }
+
+    @Test
     fun bothScreensLogOutOfTheDemo() {
         val start = source("$START/StartScreen.kt")
         val server = source("$SETTINGS/server/ServerSettingsScreen.kt")
