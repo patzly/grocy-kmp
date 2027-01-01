@@ -16,6 +16,15 @@ Grocy KMP uses Grocy's official API. Its pages, forms and lists match Grocy's we
 It is a **companion** app, therefore it **cannot run standalone** or manage products itself.  
 You can try it using the demo option available on the login screen.
 
+<p align="center">
+  <img alt="Your household at a glance" width="32%" src="assets/screenshots/generated-rounded/phone_1.png" />
+  <img alt="Know what’s in stock" width="32%" src="assets/screenshots/generated-rounded/phone_2.png" />
+  <img alt="Shop together, even offline" width="32%" src="assets/screenshots/generated-rounded/phone_3.png" />
+  <img alt="Scan instead of typing" width="32%" src="assets/screenshots/generated-rounded/phone_4.png" />
+  <img alt="Cook with what you have" width="32%" src="assets/screenshots/generated-rounded/phone_5.png" />
+  <img alt="Plan your week" width="32%" src="assets/screenshots/generated-rounded/phone_6.png" />
+</p>
+
 ## Downloads
 
 <a href='https://play.google.com/store/apps/details?id=com.patrickzedler.grocy'><img alt='Get it on Google Play' height="80" src='assets/badge_playstore.png'/></a><a href='https://github.com/patzly/grocy-kmp/releases'><img alt='Get it on GitHub' height="80" src='assets/badge_github.png'/></a>
