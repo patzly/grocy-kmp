@@ -13,7 +13,8 @@
   bundles as artifacts, the Docker image `ghcr.io/<owner>/grocy-kmp-web` (amd64 and arm64;
   `1.2.3`, `1.2`, `latest`) and the web app on `grocy.patrickzedler.com`. A tag with a suffix
   (`v1.0.0-rc1`) is a pre-release: not deployed to the web, skipped by the update check, older
-  than the release of its numbers.
+  than the release of its numbers. A release created by hand for the tag before the workflow gets
+  there keeps its notes, the workflow only adds the files.
 - The privacy policy has no workflow: the developer's website shows `privacy/en.md` and
   `privacy/de.md` at `patrickzedler.com/grocy-kmp/privacy/` (English, `de/` German) and reads them
   when it is built. After a change here, start the website's build by hand, until then the former
