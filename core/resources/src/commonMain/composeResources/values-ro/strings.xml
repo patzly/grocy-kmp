@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Bun venit la Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Aveți nevoie de propriul server Grocy</string>
+  <string name="login_choice_server_note_text">Această aplicație nu este o listă de cumpărături de sine stătătoare. Se conectează la Grocy, un software de server gratuit pe care îl instalați și îl administrați singur, de ex. pe un server de acasă sau pe un NAS. Sunt necesare câteva cunoștințe tehnice.</string>
+  <string name="login_choice_server_note_link">Aflați mai multe pe grocy.info</string>
   <string name="login_choice_own_server">Server propriu</string>
   <string name="login_choice_demo_server">Server demo</string>
   <string name="login_choice_own_server_description">Scanați codul de autentificare sau introduceți adresa</string>
