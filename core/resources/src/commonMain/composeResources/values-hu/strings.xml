@@ -77,6 +77,9 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Üdvözöl a Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
+  <string name="login_choice_server_note">Saját Grocy szerverre van szükséged</string>
+  <string name="login_choice_server_note_text">Ez az alkalmazás nem önálló bevásárlólista. A Grocyhoz csatlakozik, egy ingyenes szerverszoftverhez, amelyet te telepítesz és üzemeltetsz, pl. otthoni szerveren vagy NAS-on. Ehhez némi műszaki ismeret szükséges.</string>
+  <string name="login_choice_server_note_link">További információ: grocy.info</string>
   <string name="login_choice_own_server">Saját szerver</string>
   <string name="login_choice_demo_server">Demószerver</string>
   <string name="login_choice_own_server_description">Olvasd be a bejelentkezési kódot, vagy add meg a címet</string>
