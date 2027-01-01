@@ -77,9 +77,6 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Grocy’ye hoş geldiniz</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
-  <string name="login_choice_server_note">Kendi Grocy sunucunuz gerekir</string>
-  <string name="login_choice_server_note_text">Bu uygulama tek başına çalışan bir alışveriş listesi değildir. Örneğin bir ev sunucusuna veya NAS cihazına kendiniz kurup çalıştırdığınız ücretsiz bir sunucu yazılımı olan Grocy’ye bağlanır. Bunun için biraz teknik bilgi gerekir.</string>
-  <string name="login_choice_server_note_link">grocy.info adresinde daha fazla bilgi edinin</string>
   <string name="login_choice_own_server">Kendi sunucunuz</string>
   <string name="login_choice_demo_server">Demo sunucu</string>
   <string name="login_choice_own_server_description">Giriş kodunu okutun veya adresi girin</string>
