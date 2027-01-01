@@ -145,9 +145,20 @@ class ScannerFieldStateTest {
         state.onFocusHandled()
         state.onFieldFocusChange(true)
 
-        state.onValueChosen()
+        state.onChosen(1)
 
         assertEquals(FormFocusTarget.NEXT_FIELD, state.focusTarget)
+    }
+
+    @Test
+    fun choosingNothingStaysInTheField() {
+        val state = state()
+        state.onFocusHandled()
+        state.onFieldFocusChange(true)
+
+        state.onChosen(null)
+
+        assertNull(state.focusTarget)
     }
 
     @Test
@@ -155,7 +166,7 @@ class ScannerFieldStateTest {
         val state = state()
         state.onFocusHandled()
 
-        state.onValueChosen()
+        state.onChosen(1)
 
         assertNull(state.focusTarget)
     }

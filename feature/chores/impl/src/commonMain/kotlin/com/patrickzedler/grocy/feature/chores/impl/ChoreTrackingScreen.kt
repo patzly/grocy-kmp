@@ -187,6 +187,7 @@ internal fun ChoreTrackingScreen(
                             options = current.chores.map { DropdownOption(it.id, it.name) },
                             selectedId = viewModel.choreId,
                             onSelectedIdChange = viewModel::selectChore,
+                            onChosen = viewModel.scanner::onChosen,
                             onUnmatchedChange = { viewModel.isChoreUnmatched = it },
                             error = fieldErrorText(
                                 viewModel.errors[ChoreTrackingField.CHORE],

@@ -349,8 +349,22 @@ class BookingViewModelTest {
         viewModel.scanner.onFieldFocusChange(true)
 
         viewModel.selectProduct(1)
+        viewModel.scanner.onChosen(1)
 
         assertEquals(FormFocusTarget.NEXT_FIELD, viewModel.scanner.focusTarget)
+    }
+
+    @Test
+    fun productOnlyTypedStaysInTheFieldForLongerNames() = runTest(dispatcher) {
+        val viewModel = viewModel(BookingKind.CONSUME)
+        viewModel.scanner.onFocusHandled()
+        viewModel.scanner.onFieldFocusChange(true)
+
+        // Issue #37: typing "Cucumber" on the way to "Cucumber Lidl" chooses it for the moment
+        viewModel.selectProduct(1)
+
+        assertEquals(1, viewModel.form.product?.id)
+        assertNull(viewModel.scanner.focusTarget)
     }
 
     @Test

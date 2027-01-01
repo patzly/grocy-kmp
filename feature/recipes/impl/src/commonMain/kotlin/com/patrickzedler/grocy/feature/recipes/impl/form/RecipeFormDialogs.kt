@@ -121,6 +121,7 @@ internal fun IngredientDialog(
                         options = state.products.map { DropdownOption(it.id, it.name) },
                         selectedId = state.productId,
                         onSelectedIdChange = state::selectProduct,
+                        onChosen = scanner::onChosen,
                         onUnmatchedChange = { state.isProductUnmatched = it },
                         hint = state.unknownProduct.pendingBarcode
                             ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },

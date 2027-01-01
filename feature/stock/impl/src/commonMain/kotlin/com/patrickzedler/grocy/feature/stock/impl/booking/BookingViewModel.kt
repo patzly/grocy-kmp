@@ -275,7 +275,6 @@ internal class BookingViewModel(
         unknownProduct.stopWaiting()
         form.usedBarcode = null
         choose(options, product)
-        scanner.onValueChosen()
     }
 
     /** The keyboard's action in the product field: on to the amount, once there is a product. */

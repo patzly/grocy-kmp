@@ -144,7 +144,7 @@ internal class ChoreTrackingViewModel(
             val userId = chores.currentUserId.first()
             if (userId != null) doneByUserId = userId
             options.filterNotNull().first()
-            presetChoreId?.let { select(it, movesOn = false) }
+            presetChoreId?.let { select(it) }
             userfields = freshUserfields()
         }
         viewModelScope.launch {
@@ -161,15 +161,14 @@ internal class ChoreTrackingViewModel(
             choreId = null
             return
         }
-        select(id, movesOn = true)
+        select(id)
     }
 
-    private fun select(id: Int, movesOn: Boolean) {
+    private fun select(id: Int) {
         choreId = id
         errors = errors - ChoreTrackingField.CHORE
         fillInTime()
         shownChoreId.value = id
-        if (movesOn) scanner.onValueChosen()
     }
 
     /** A scanned code: its chore is chosen, one tap tracks it; false if it names none. */
@@ -179,7 +178,7 @@ internal class ChoreTrackingViewModel(
             viewModelScope.launch { eventChannel.send(ChoreTrackingEvent.UnknownCode) }
             return false
         }
-        select(id, movesOn = false)
+        select(id)
         scanner.onScanned()
         return true
     }
@@ -187,7 +186,7 @@ internal class ChoreTrackingViewModel(
     /** Text submitted in the chore's field, which a barcode reader types like a keyboard. */
     fun onTextSubmitted(text: String): Boolean {
         val id = choreOfCode(text) ?: return false
-        select(id, movesOn = false)
+        select(id)
         scanner.requestFocus(FormFocusTarget.NEXT_FIELD)
         return true
     }

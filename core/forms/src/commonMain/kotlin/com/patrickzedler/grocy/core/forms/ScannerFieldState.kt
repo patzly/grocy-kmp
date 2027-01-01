@@ -104,11 +104,11 @@ class ScannerFieldState(
     }
 
     /**
-     * The field got its value from the keyboard: the next field takes over. Chosen with the
-     * arrow, without the field having the focus, the keyboard stays closed.
+     * Option [id] was chosen in the field, not only typed (issue #37): the next field takes over.
+     * Chosen with the arrow, without the field having the focus, the keyboard stays closed.
      */
-    fun onValueChosen() {
-        if (isFieldFocused) focusTarget = FormFocusTarget.NEXT_FIELD
+    fun onChosen(id: Int?) {
+        if (id != null && isFieldFocused) focusTarget = FormFocusTarget.NEXT_FIELD
     }
 
     /** The form is empty again for the next object: back to what the user entered with last. */

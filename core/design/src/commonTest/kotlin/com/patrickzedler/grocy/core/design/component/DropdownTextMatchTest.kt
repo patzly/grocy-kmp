@@ -27,6 +27,22 @@ class DropdownTextMatchTest {
     }
 
     @Test
+    fun aNameOthersGoOnWithKeepsTheSuggestions() {
+        val cucumbers = listOf(DropdownOption(1, "Cucumber"), DropdownOption(2, "Cucumber Lidl"))
+
+        // Issue #37: "Cucumber Lidl" must stay reachable past "Cucumber"
+        assertTrue(showsSuggestionsFor(cucumbers, "cucumber ", match = 1))
+        assertFalse(showsSuggestionsFor(cucumbers, "Cucumber Lidl", match = 2))
+        assertFalse(showsSuggestionsFor(options, "Milk", match = 1))
+    }
+
+    @Test
+    fun textNamingNoOptionShowsTheSuggestions() {
+        assertTrue(showsSuggestionsFor(options, "Mil", match = NoMatch))
+        assertTrue(showsSuggestionsFor(options, "", match = null))
+    }
+
+    @Test
     fun partOfALabelIsNoMatch() {
         assertEquals(NoMatch, dropdownTextMatch(options, "Mil"))
     }

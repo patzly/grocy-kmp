@@ -63,6 +63,10 @@ A new form with a scanner adds a `ScannerForm` entry and gets its state from
 - A picker's keyboard action takes the best suggestion and goes on. A suggestion tapped while the
   field has the focus goes on too; a choice through the arrow leaves the keyboard closed.
 - A chosen product moves on to the amount; without a product the focus stays in the field.
+- A typed name that matches an option chooses it but the focus stays, so longer names stay
+  reachable ("Cucumber" besides "Cucumber Lidl", issue #37); the suggestions stay open while
+  other options contain it. Only a choice moves on (`onChosen`): tapped, taken by the keyboard's
+  action or Enter, also the typed name confirmed by them.
 - What appears once the product is known (the stock pages' chips) must not take the focus away:
   the items of a group after it need a key (`fieldItem(key = …)`), else they are kept by their
   place, composed anew and lose the focus and the keyboard.

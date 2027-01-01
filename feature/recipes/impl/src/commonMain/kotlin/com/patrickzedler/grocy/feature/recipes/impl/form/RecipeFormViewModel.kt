@@ -208,10 +208,7 @@ internal class IngredientDialogState(
 
     /** Grocy's choices for a newly chosen product: its stock unit, its fulfillment check. */
     fun selectProduct(id: Int?) {
-        if (id != null) {
-            unknownProduct.stopWaiting()
-            scanner.onValueChosen()
-        }
+        if (id != null) unknownProduct.stopWaiting()
         productId = id
         val product = products.firstOrNull { it.id == id } ?: return
         if (!onlyCheckSingleUnitInStock) quId = product.quIdStock

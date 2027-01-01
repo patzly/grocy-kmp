@@ -178,10 +178,7 @@ internal class MealPlanEntryDialogState(
     /** Like Grocy's picker: a chosen product starts with 1 in its stock unit. */
     fun selectProduct(id: Int?) {
         val changed = id != productId
-        if (id != null) {
-            unknownProduct.stopWaiting()
-            scanner.onValueChosen()
-        }
+        if (id != null) unknownProduct.stopWaiting()
         productId = id
         if (id == null || !changed) return
         quId = stockUnitOf(id)

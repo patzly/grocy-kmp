@@ -110,7 +110,6 @@ internal class ShoppingListItemFormState(
         if (product != null && inputs.amount.text.isBlank()) {
             inputs.amount.setTextAndPlaceCursorAtEnd("1")
         }
-        if (product != null) scanner.onValueChosen()
     }
 
     /** A scanned code: its product is chosen and the amount is next, else Grocy's question. */

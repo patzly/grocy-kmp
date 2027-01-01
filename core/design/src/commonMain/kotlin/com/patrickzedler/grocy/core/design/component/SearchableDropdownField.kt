@@ -116,6 +116,10 @@ data class DropdownOption(
  * @param onKeyboardNext replaces going on to the next field, e.g. for a field whose next field
  *   only takes the focus after a choice.
  * @param onFocusChange whether the field has the focus.
+ * @param onChosen an option was chosen: tapped, taken by the keyboard or with the arrow keys, also
+ *   a typed name confirmed by the keyboard. Text that only names one reports it through
+ *   [onSelectedIdChange] alone, so typing on, e.g. to "Cucumber organic" past "Cucumber", stays
+ *   in the field; the form goes on to its next field only here (issue #37).
  * @param onUnmatchedTextChange the typed text naming no option, empty without such text.
  * @param searchable whether text can be typed, like Grocy's comboboxes of products and recipes;
  *   always for fields taking codes ([onSubmitText]).
@@ -145,6 +149,7 @@ fun SearchableDropdownField(
     onKeyboardNext: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     onUnmatchedTextChange: (String) -> Unit = {},
+    onChosen: (Int?) -> Unit = {},
     searchable: Boolean = onSubmitText != null,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -200,8 +205,8 @@ fun SearchableDropdownField(
             isTyped = true
             submittedText = null
             val match = dropdownTextMatch(currentOptions, text)
-            // A fully typed option needs no suggestions anymore, typing on shows them again
-            if (isFocused) expanded = match == null || match == NoMatch
+            // A fully typed option needs no suggestions anymore, unless others go on with it
+            if (isFocused) expanded = showsSuggestionsFor(currentOptions, text, match)
             val id = if (match == NoMatch) null else match
             if (id != reportedId) {
                 reportedId = id
@@ -238,6 +243,7 @@ fun SearchableDropdownField(
         reportedId = id
         onSelectedIdChange(id)
         write(options.firstOrNull { it.id == id }?.label.orEmpty())
+        onChosen(id)
     }
 
     fun submitText(text: String): Boolean {
@@ -254,6 +260,7 @@ fun SearchableDropdownField(
         if (named != NoMatch && named != null) {
             close()
             write(selectedLabel)
+            onChosen(named)
             return true
         }
         if (text.isNotEmpty() && submitText(text)) {
@@ -614,6 +621,20 @@ internal fun dropdownTextMatch(options: List<DropdownOption>, text: CharSequence
     if (trimmed.isEmpty()) return null
     return options.firstOrNull { it.label.trim().equals(trimmed.toString(), ignoreCase = true) }
         ?.id ?: NoMatch
+}
+
+/**
+ * Whether typing [text] shows the suggestions: while it names no option ([match]) and while it
+ * names one that others contain too, e.g. "Cucumber" besides "Cucumber organic" (issue #37).
+ */
+internal fun showsSuggestionsFor(
+    options: List<DropdownOption>,
+    text: CharSequence,
+    match: Int?,
+): Boolean {
+    if (match == null || match == NoMatch) return true
+    val trimmed = text.trim()
+    return options.any { it.id != match && it.label.contains(trimmed, ignoreCase = true) }
 }
 
 /**

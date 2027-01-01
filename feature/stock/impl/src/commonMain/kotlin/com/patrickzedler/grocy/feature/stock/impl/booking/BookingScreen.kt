@@ -436,6 +436,7 @@ private fun productItem(
         options = viewModel.offeredProducts(options).map { DropdownOption(it.id, it.name) },
         selectedId = form.product?.id,
         onSelectedIdChange = viewModel::selectProduct,
+        onChosen = scanner::onChosen,
         onUnmatchedChange = { form.isProductUnmatched = it },
         hint = viewModel.unknownProduct.pendingBarcode
             ?.let { stringResource(Res.string.booking_add_barcode_hint, it) },

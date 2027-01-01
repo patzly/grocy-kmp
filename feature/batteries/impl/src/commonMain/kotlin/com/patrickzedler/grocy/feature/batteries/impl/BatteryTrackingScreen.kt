@@ -167,6 +167,7 @@ internal fun BatteryTrackingScreen(
                             options = current.map { DropdownOption(it.id, it.name) },
                             selectedId = viewModel.batteryId,
                             onSelectedIdChange = viewModel::selectBattery,
+                            onChosen = viewModel.scanner::onChosen,
                             onUnmatchedChange = { viewModel.isBatteryUnmatched = it },
                             error = fieldErrorText(
                                 viewModel.errors[BatteryTrackingField.BATTERY],

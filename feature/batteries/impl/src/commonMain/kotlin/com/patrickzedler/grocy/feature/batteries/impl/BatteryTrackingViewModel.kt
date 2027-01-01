@@ -112,7 +112,7 @@ internal class BatteryTrackingViewModel(
     init {
         viewModelScope.launch {
             options.filterNotNull().first()
-            presetBatteryId?.let { select(it, movesOn = false) }
+            presetBatteryId?.let { select(it) }
             userfields = freshUserfields()
         }
         viewModelScope.launch { ignoringServerErrors { batteries.refresh() } }
@@ -125,16 +125,15 @@ internal class BatteryTrackingViewModel(
             batteryId = null
             return
         }
-        select(id, movesOn = true)
+        select(id)
     }
 
-    private fun select(id: Int, movesOn: Boolean) {
+    private fun select(id: Int) {
         batteryId = id
         errors = errors - BatteryTrackingField.BATTERY
         // Grocy's page overwrites a time entered before, which tracked the wrong one (issue 12)
         if (trackedTime.text.toString() == filledInTime) setNow()
         shownBatteryId.value = id
-        if (movesOn) scanner.onValueChosen()
     }
 
     /** A scanned code: its battery is chosen, one tap tracks it; false if it names none. */
@@ -144,7 +143,7 @@ internal class BatteryTrackingViewModel(
             viewModelScope.launch { eventChannel.send(BatteryTrackingEvent.UnknownCode) }
             return false
         }
-        select(id, movesOn = false)
+        select(id)
         scanner.onScanned()
         return true
     }
@@ -152,7 +151,7 @@ internal class BatteryTrackingViewModel(
     /** Text submitted in the battery's field, which a barcode reader types like a keyboard. */
     fun onTextSubmitted(text: String): Boolean {
         val id = batteryOfCode(text) ?: return false
-        select(id, movesOn = false)
+        select(id)
         scanner.requestFocus(FormFocusTarget.NEXT_FIELD)
         return true
     }

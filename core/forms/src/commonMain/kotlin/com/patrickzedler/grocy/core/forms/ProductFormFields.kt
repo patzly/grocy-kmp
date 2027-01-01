@@ -453,9 +453,8 @@ private class TrailingButtonArea {
  * names the option; [optional] ones offer "None". [onUnmatchedChange] reports text naming no
  * option, so the form can refuse to save; [focusRequester] focuses the field for typing.
  * [required], [help] and [fullLabel] are like [TextItem]'s. [keyboardPass] lets the keyboard's
- * action of a
- * field before it go past it while a choice is made. The other focus parameters and
- * [searchable] are [SearchableDropdownField]'s.
+ * action of a field before it go past it while a choice is made. The other focus parameters,
+ * [onChosen] and [searchable] are [SearchableDropdownField]'s.
  */
 @Composable
 fun DropdownItem(
@@ -483,6 +482,7 @@ fun DropdownItem(
     onKeyboardNext: (() -> Unit)? = null,
     onFocusChange: (Boolean) -> Unit = {},
     onUnmatchedTextChange: (String) -> Unit = {},
+    onChosen: (Int?) -> Unit = {},
     searchable: Boolean = onSubmitText != null,
     keyboardPass: KeyboardPass? = null,
 ) {
@@ -495,6 +495,7 @@ fun DropdownItem(
             options = options,
             selectedId = selectedId,
             onSelectedIdChange = onSelectedIdChange,
+            onChosen = onChosen,
             modifier = Modifier.passedBy(
                 keyboardPass,
                 isChoiceMade(selectedId, options, isUnmatched, hasError = error != null),

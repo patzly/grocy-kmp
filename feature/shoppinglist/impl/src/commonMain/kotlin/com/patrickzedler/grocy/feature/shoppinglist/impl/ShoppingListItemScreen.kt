@@ -138,6 +138,7 @@ private fun ProductItem(
         options = form.products.map { DropdownOption(it.id, it.name) },
         selectedId = form.productId,
         onSelectedIdChange = form::selectProduct,
+        onChosen = form.scanner::onChosen,
         onUnmatchedChange = { form.isProductUnmatched = it },
         onUnmatchedTextChange = { form.unmatchedProductText = it },
         error = if (form.unknownProduct.isNotOffered) {
