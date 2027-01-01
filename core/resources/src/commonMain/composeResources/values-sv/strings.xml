@@ -78,7 +78,6 @@
   <string name="login_choice_title">Välkommen till Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">Du behöver en egen Grocy-server</string>
-  <string name="login_choice_server_note_text">Den här appen är ingen fristående inköpslista. Den ansluter till Grocy, en gratis serverprogramvara som du själv installerar och driver, t.ex. på en hemmaserver eller NAS. Det kräver viss teknisk kunskap eller en hostingleverantör. Tryck för att läsa mer.</string>
   <string name="login_choice_own_server">Egen server</string>
   <string name="login_choice_demo_server">Demoserver</string>
   <string name="login_choice_own_server_description">Skanna inloggningskoden eller ange adressen</string>
