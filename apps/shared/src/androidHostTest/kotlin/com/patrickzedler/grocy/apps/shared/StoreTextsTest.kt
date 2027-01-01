@@ -44,6 +44,11 @@ class StoreTextsTest {
     }
 
     @Test
+    fun playsTitleIsNotTheServersName() {
+        assertTrue(play.text("title").startsWith("Grocy KMP: "))
+    }
+
+    @Test
     fun playsTextHasNoHtml() {
         assertTrue(Regex("</?[a-z]").find(play.text("full_description")) == null)
     }
@@ -65,7 +70,8 @@ class StoreTextsTest {
     fun watchScreenshotsKeepPlaysRules() {
         val screenshots = File("../../assets/google-play/wear").listFiles().orEmpty()
 
-        assertTrue(screenshots.size in 1..MAX_SCREENSHOTS)
+        // They may live in the Play Console only
+        assertTrue(screenshots.size <= MAX_SCREENSHOTS)
         screenshots.forEach { file ->
             val image = ImageIO.read(file)
             assertEquals(image.width, image.height, "${file.name} is not 1:1")

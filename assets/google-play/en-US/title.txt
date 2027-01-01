@@ -1,1 +1,1 @@
-Grocy
+Grocy KMP: Grocery Management
