@@ -134,11 +134,14 @@ every snackbar after 4 s instead. Android's time to take action lengthens both.
 
 ## XR headsets
 
-- The app runs on headsets as it does on a tablet; nothing in it is made for XR yet.
-- Navigation and app bars become orbiters with Material for XR once `androidx.xr.compose` is stable
-  (https://developer.android.com/jetpack/androidx/releases/xr-compose), active only where the device
-  reports XR; list and detail may then be two panels in the room. It needs SceneCore 1.0.0 or newer,
-  the release candidate leaked memory.
+The app runs on headsets as it does on a tablet; nothing in it is made for XR yet. Planned, in one
+step, once `androidx.xr.compose` is stable (a release candidate in January 2027, its Material an
+alpha; https://developer.android.com/jetpack/androidx/releases/xr-compose):
+
+- Material for XR, which turns navigation and app bars into orbiters, active only where the device
+  reports XR, with tests of that detection.
+- Optionally list and detail as two panels in the room.
+- SceneCore 1.0.0 or newer: its release candidate leaked memory.
 
 ## `FormattedText` markup
 
