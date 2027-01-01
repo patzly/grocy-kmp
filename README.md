@@ -17,12 +17,12 @@ It is a **companion** app, therefore it **cannot run standalone** or manage prod
 You can try it using the demo option available on the login screen.
 
 <p align="center">
-  <img alt="Your household at a glance" width="32%" src="assets/screenshots/generated-rounded/phone_1.png" />
-  <img alt="Know what’s in stock" width="32%" src="assets/screenshots/generated-rounded/phone_2.png" />
-  <img alt="Shop together, even offline" width="32%" src="assets/screenshots/generated-rounded/phone_3.png" />
-  <img alt="Restock in a few taps" width="32%" src="assets/screenshots/generated-rounded/phone_4.png" />
-  <img alt="Cook with what you have" width="32%" src="assets/screenshots/generated-rounded/phone_5.png" />
-  <img alt="Plan your week" width="32%" src="assets/screenshots/generated-rounded/phone_6.png" />
+  <img alt="Your household at a glance" width="190" src="assets/screenshots/generated-rounded/phone_1.png" />
+  <img alt="Know what’s in stock" width="190" src="assets/screenshots/generated-rounded/phone_2.png" />
+  <img alt="Shop together, even offline" width="190" src="assets/screenshots/generated-rounded/phone_3.png" />
+  <img alt="Restock in a few taps" width="190" src="assets/screenshots/generated-rounded/phone_4.png" />
+  <img alt="Cook with what you have" width="190" src="assets/screenshots/generated-rounded/phone_5.png" />
+  <img alt="Plan your week" width="190" src="assets/screenshots/generated-rounded/phone_6.png" />
 </p>
 
 ## Downloads
