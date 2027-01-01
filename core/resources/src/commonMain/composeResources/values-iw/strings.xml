@@ -77,9 +77,6 @@
   <!-- Login: choice -->
   <string name="login_choice_title">ברוכים הבאים ל־Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
-  <string name="login_choice_server_note">נדרש שרת Grocy משלך</string>
-  <string name="login_choice_server_note_text">האפליקציה הזו אינה רשימת קניות עצמאית. היא מתחברת ל‑Grocy, תוכנת שרת חינמית שיש להתקין ולהפעיל באופן עצמאי, למשל בשרת ביתי או ב‑NAS. לשם כך נדרש ידע טכני מסוים.</string>
-  <string name="login_choice_server_note_link">מידע נוסף באתר grocy.info</string>
   <string name="login_choice_own_server">שרת משלך</string>
   <string name="login_choice_demo_server">שרת הדגמה</string>
   <string name="login_choice_own_server_description">סריקת קוד הכניסה או הזנת הכתובת</string>
