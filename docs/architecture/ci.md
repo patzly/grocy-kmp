@@ -62,8 +62,8 @@ The store icon (512 x 512 px) is `assets/google-play/icon.png`.
 get in with the demo server, no credentials needed. Change it with the login screens; the test
 checks that it names their button.
 
-The title there is longer than the launcher's "Grocy": it names this project and what the app is
-for, so that nobody takes it for the Grocy project's own app (at most 30 characters).
+Both stores have the same title, longer than the launcher's "Grocy": it names this project and what
+the app is for, so that nobody takes it for the Grocy project's own app (at most 30 characters).
 
 Screenshots are taken by hand in emulators. Google requires the watch's to be 1:1, at least
 384 x 384 px, without a watch frame, mask, transparency or added text; kept in the repository, they

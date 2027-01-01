@@ -44,8 +44,9 @@ class StoreTextsTest {
     }
 
     @Test
-    fun playsTitleIsNotTheServersName() {
+    fun titlesAreNotTheServersName() {
         assertTrue(play.text("title").startsWith("Grocy KMP: "))
+        assertEquals(play.text("title"), fdroid.text("title"))
     }
 
     @Test
