@@ -87,10 +87,25 @@ internal val HelpItems = listOf(
     HelpItem(Res.string.help_problems, Res.string.help_problems_answer),
 )
 
+/** Where the help tells how to get a Grocy server. */
+internal val HostingHelpIndex = HelpItems.indexOfFirst { it.question == Res.string.help_hosting }
+
+/** The help, scrolled to how to get a Grocy server with its answer open. */
+@Composable
+fun HostingHelpDialog(onDismissRequest: () -> Unit, modifier: Modifier = Modifier) {
+    HelpDialog(
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        openIndex = HostingHelpIndex,
+    )
+}
+
+/** @param openIndex the item to scroll to and show with its answer, null for none. */
 @Composable
 internal fun HelpDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    openIndex: Int? = null,
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -99,6 +114,7 @@ internal fun HelpDialog(
         modifier = modifier,
     ) {
         HelpDialogContent(
+            openIndex = openIndex,
             onItemClick = { haptic.confirm() },
             onCloseClick = {
                 haptic.confirm()
@@ -112,10 +128,11 @@ internal fun HelpDialog(
 @Composable
 private fun HelpDialogContent(
     modifier: Modifier = Modifier,
+    openIndex: Int? = null,
     onItemClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
 ) {
-    var expandedIndices by rememberSaveable { mutableStateOf(setOf<Int>()) }
+    var expandedIndices by rememberSaveable { mutableStateOf(setOfNotNull(openIndex)) }
 
     ScrollableAlertDialogContent(
         modifier = modifier,
@@ -134,7 +151,7 @@ private fun HelpDialogContent(
         val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
         val colors = SegmentedListDefaults.colors()
 
-        val listState = rememberLazyListState()
+        val listState = rememberLazyListState(openIndex ?: 0)
 
         LazyColumn(
             modifier = Modifier

@@ -78,8 +78,7 @@
   <string name="login_choice_title">Witaj w Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">Potrzebujesz własnego serwera Grocy</string>
-  <string name="login_choice_server_note_text">Ta aplikacja nie jest samodzielną listą zakupów. Łączy się z Grocy, darmowym oprogramowaniem serwerowym, które instalujesz i prowadzisz samodzielnie, np. na serwerze domowym lub NAS. Wymaga to pewnej wiedzy technicznej.</string>
-  <string name="login_choice_server_note_link">Dowiedz się więcej na grocy.info</string>
+  <string name="login_choice_server_note_text">Ta aplikacja nie jest samodzielną listą zakupów. Łączy się z Grocy, darmowym oprogramowaniem serwerowym, które instalujesz i prowadzisz samodzielnie, np. na serwerze domowym lub NAS. Wymaga to pewnej wiedzy technicznej lub dostawcy hostingu. Dotknij, aby dowiedzieć się więcej.</string>
   <string name="login_choice_own_server">Własny serwer</string>
   <string name="login_choice_demo_server">Serwer demo</string>
   <string name="login_choice_own_server_description">Zeskanuj kod logowania lub wpisz adres</string>

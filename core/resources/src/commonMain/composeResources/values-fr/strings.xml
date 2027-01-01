@@ -79,8 +79,7 @@ Sinon, un avis sympathique sur le Play Store me ferait très plaisir.</string>
   <string name="login_choice_title">Bienvenue dans Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">Vous avez besoin de votre propre serveur Grocy</string>
-  <string name="login_choice_server_note_text">Cette application n’est pas une liste de courses autonome. Elle se connecte à Grocy, un logiciel serveur gratuit que vous installez et gérez vous-même, p. ex. sur un serveur domestique ou un NAS. Cela demande quelques connaissances techniques.</string>
-  <string name="login_choice_server_note_link">En savoir plus sur grocy.info</string>
+  <string name="login_choice_server_note_text">Cette application n’est pas une liste de courses autonome. Elle se connecte à Grocy, un logiciel serveur gratuit que vous installez et gérez vous-même, p. ex. sur un serveur domestique ou un NAS. Cela demande quelques connaissances techniques ou un hébergeur. Touchez pour en savoir plus.</string>
   <string name="login_choice_own_server">Votre serveur</string>
   <string name="login_choice_demo_server">Serveur de démo</string>
   <string name="login_choice_own_server_description">Scannez le code de connexion ou saisissez l’adresse</string>

@@ -78,8 +78,7 @@
   <string name="login_choice_title">歡迎使用 Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">你需要自己的 Grocy 伺服器</string>
-  <string name="login_choice_server_note_text">此應用程式不是獨立的購物清單。它會連線到 Grocy，這是一款免費的伺服器軟體，需要你自行安裝和運行，例如在家用伺服器或 NAS 上。這需要一些技術知識。</string>
-  <string name="login_choice_server_note_link">前往 grocy.info 瞭解詳情</string>
+  <string name="login_choice_server_note_text">此應用程式不是獨立的購物清單。它會連線到 Grocy，這是一款免費的伺服器軟體，需要你自行安裝和運行，例如在家用伺服器或 NAS 上。這需要一些技術知識或託管服務商。輕觸即可瞭解詳情。</string>
   <string name="login_choice_own_server">自己的伺服器</string>
   <string name="login_choice_demo_server">示範伺服器</string>
   <string name="login_choice_own_server_description">掃描登入碼或輸入網址</string>

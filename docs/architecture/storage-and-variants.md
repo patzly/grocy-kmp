@@ -25,10 +25,11 @@
 ## First login
 
 Above "Own server" and "Demo server" a note says that the app needs an own Grocy server and some
-technical knowledge: many install it expecting a shopping list that works by itself. It is an item
-in the usual colors that opens grocy.info, not a page or dialog of its own, which would only cost
-everyone with a server a tap. It shows only without saved sessions. The stores' short descriptions
-say the same, so that those people notice before installing.
+technical knowledge or a hosting provider: many install it expecting a shopping list that works by
+itself. It is an item in the usual colors, not a page or dialog of its own, which would only cost
+everyone with a server a tap. It opens the help at the answer about hosting (`HostingHelpDialog`).
+It shows only without saved sessions. The stores' short descriptions say the same, so that those
+people notice before installing.
 
 ## Login on a new device (Play app)
 

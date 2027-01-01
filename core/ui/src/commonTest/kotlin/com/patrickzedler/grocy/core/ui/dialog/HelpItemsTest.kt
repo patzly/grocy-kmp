@@ -25,4 +25,9 @@ class HelpItemsTest {
 
         assertEquals(listOf("help_grocy", "help_hosting"), keys.take(2))
     }
+
+    @Test
+    fun theLoginsNoteOpensTheHelpAtTheHosting() {
+        assertEquals("help_hosting", HelpItems[HostingHelpIndex].question.key)
+    }
 }

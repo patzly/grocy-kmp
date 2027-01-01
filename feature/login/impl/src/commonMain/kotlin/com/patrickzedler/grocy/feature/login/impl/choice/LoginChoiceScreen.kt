@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -42,10 +41,8 @@ import com.patrickzedler.grocy.core.design.component.clickCursor
 import com.patrickzedler.grocy.core.design.component.confirm
 import com.patrickzedler.grocy.core.design.component.insetItem
 import com.patrickzedler.grocy.core.design.component.segmentedGroup
-import com.patrickzedler.grocy.core.design.component.tryOpenUri
 import com.patrickzedler.grocy.core.design.component.verticalScrollbar
 import com.patrickzedler.grocy.core.resources.Res
-import com.patrickzedler.grocy.core.resources.grocy_website
 import com.patrickzedler.grocy.core.resources.ic_rounded_dns
 import com.patrickzedler.grocy.core.resources.ic_rounded_history
 import com.patrickzedler.grocy.core.resources.ic_rounded_info
@@ -55,12 +52,12 @@ import com.patrickzedler.grocy.core.resources.login_choice_demo_server_descripti
 import com.patrickzedler.grocy.core.resources.login_choice_own_server
 import com.patrickzedler.grocy.core.resources.login_choice_own_server_description
 import com.patrickzedler.grocy.core.resources.login_choice_server_note
-import com.patrickzedler.grocy.core.resources.login_choice_server_note_link
 import com.patrickzedler.grocy.core.resources.login_choice_server_note_text
 import com.patrickzedler.grocy.core.resources.login_choice_subtitle
 import com.patrickzedler.grocy.core.resources.login_choice_title
 import com.patrickzedler.grocy.core.resources.sessions_saved
 import com.patrickzedler.grocy.core.resources.sessions_saved_description
+import com.patrickzedler.grocy.core.ui.dialog.HostingHelpDialog
 import com.patrickzedler.grocy.core.ui.sessions.SessionsDialog
 import com.patrickzedler.grocy.core.ui.sessions.SessionsViewModel
 import com.patrickzedler.grocy.feature.login.impl.LoginError
@@ -228,35 +225,33 @@ private val LOGO_SIZE = 100.dp
 
 /**
  * Tells who expects a shopping list that works by itself what the app needs, before they are
- * asked for an address. No error, so in the colors of every item. A tap opens Grocy's website.
+ * asked for an address. No error, so in the colors of every item. A tap opens the help about
+ * hosting.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ServerNoteItem(modifier: Modifier = Modifier) {
     val haptic = LocalHapticFeedback.current
-    val uriHandler = LocalUriHandler.current
-    val website = stringResource(Res.string.grocy_website)
+    var isHelpOpen by rememberSaveable { mutableStateOf(false) }
+
+    if (isHelpOpen) HostingHelpDialog(onDismissRequest = { isHelpOpen = false })
 
     SegmentedListItem(
         onClick = {
             haptic.confirm()
-            uriHandler.tryOpenUri(website)
+            isHelpOpen = true
         },
         shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
         colors = SegmentedListDefaults.colors(),
         modifier = modifier.fillMaxWidth().clickCursor(),
-        verticalAlignment = Alignment.CenterVertically,
+        // Beside the title, the text below it is long
+        verticalAlignment = Alignment.Top,
         leadingContent = {
             LeadingTrailingContentWrapper {
                 Icon(painterResource(Res.drawable.ic_rounded_info), contentDescription = null)
             }
         },
-        supportingContent = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(Res.string.login_choice_server_note_text))
-                Text(stringResource(Res.string.login_choice_server_note_link))
-            }
-        },
+        supportingContent = { Text(stringResource(Res.string.login_choice_server_note_text)) },
         content = { Text(stringResource(Res.string.login_choice_server_note)) },
     )
 }
