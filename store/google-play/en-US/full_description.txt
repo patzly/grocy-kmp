@@ -1,0 +1,45 @@
+This is an unofficial client for Grocy (https://grocy.info), the self-hosted groceries and household management server. It is the successor of Grocy Android, rebuilt from the ground up. The app is developed independently and is not affiliated with the Grocy project.
+
+This app requires a running Grocy server (4.4.2 or newer). It is a companion app and cannot run standalone. You can try it with the demo server on the login screen.
+
+Its pages, forms and lists match Grocy's web frontend, so you find your way immediately, with a native interface, fast barcode scanning and as few taps as possible.
+
+FEATURES
+• Start screen with everything at a glance, in the order you choose
+• Stock overview with its reports, stock entries and stock journal
+• Purchase, consume, transfer and inventory
+• Shopping lists with a shopping mode for the store
+• Recipes and the meal plan, imported from most recipe sites by link or the share menu
+• Chores, tasks, batteries, equipment and the calendar
+• Editing of all master data, including userfields, and of the users and their permissions
+• Fast barcode scanning in every form, also of Grocycodes and with the built-in scanners of devices like Zebra and Honeywell
+• Open Food Facts and its sister databases fill in new products
+• Works offline: check off the shopping list, add to it, complete tasks, track chores and batteries and mark meal plan entries done without a connection, sent when you are back online without overwriting what others changed
+• Daily notifications about what is due
+• Home screen widgets for the shopping list, tasks and the calendar
+• NFC tags and QR codes with grocy:// links, e.g. to open Consume for a product or track a chore
+• Printing of shopping lists, recipes, the meal plan and manuals
+• Several accounts and servers, switched with a swipe
+• Layouts for phones, foldables, tablets and desktops, with several windows, keyboard shortcuts and drag and drop
+• Material 3 Expressive design with dark mode and dynamic colors
+• Accessible with screen readers, keyboard and mouse
+• Still logged in after moving to a new phone with Android's backup
+• No ads or analytics
+
+WEAR OS
+• Check off the shopping list and add to it by voice
+• Track chores and batteries, complete tasks and consume or open due products
+• Today's and tomorrow's meal plan, with recipes to follow step by step
+• Tiles and widgets for every area and complications for your watch face
+• Takes the login from your phone, without typing
+
+UNLOCK APP
+The unlock app is a small separate purchase that supports the development. With it you can use the ML Kit barcode scanner and scan the due dates printed on packages. Everything else works without it.
+
+CONNECTIONS
+• Servers with certificates of a public authority, self-signed certificates from the Android user store and client certificates
+• HTTP and SOCKS5 proxies and Tor
+• Home Assistant ingress of the Grocy add-on
+• Authentication proxies through extra headers or a login in the browser (Authelia, Authentik and others)
+
+The app is open source (https://github.com/patzly/grocy-kmp). There is also a web app that works like this one: https://grocy.patrickzedler.com
