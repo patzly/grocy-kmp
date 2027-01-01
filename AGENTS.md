@@ -53,7 +53,8 @@ General:
 Architecture (`docs/architecture/`):
 
 - `build.md`: setup, commands, convention plugins, R8 and Play's requirements, adding a feature.
-- `ci.md`: workflows, releases, signing, web hosting, reproducible builds.
+- `ci.md`: workflows, releases, store texts and screenshots, signing, web hosting, reproducible
+  builds.
 - `database.md`: repositories, downloads, offline queues, the browser's database.
 - `network.md`: client, errors, API key, Home Assistant, auth proxies, certificates, proxy, Tor.
 - `scanner.md`: barcode engines, camera, hardware scanners, scanning due dates.

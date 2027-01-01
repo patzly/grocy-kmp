@@ -66,8 +66,39 @@ checks that it names their button.
 Both stores have the same title, longer than the launcher's "Grocy": it names this project and what
 the app is for, so that nobody takes it for the Grocy project's own app (at most 30 characters).
 
-Screenshots are taken by hand in emulators. Google requires the watch's to be 1:1, at least
-384 x 384 px, without a watch frame, mask, transparency or added text; kept in the repository, they
-go to `assets/google-play/wear/`, where the test checks that. When the watch app changes visibly,
-take them again and check the "WEAR OS" part of the description, which names tiles, widgets and
-complications and never says "Android Wear".
+### Store screenshots
+
+Taken by hand in emulators. When one of these screens changes visibly, take its screenshot again:
+
+| File | Screen |
+|---|---|
+| `phone_1` | Start screen |
+| `phone_2` | Stock overview with pictures and colored due dates |
+| `phone_3` | Shopping list, grouped, a few items checked off |
+| `phone_4` | Purchase, if possible with the scanner visible |
+| `phone_5` | Recipes as gallery |
+| `phone_6` | Meal plan |
+| `tablet_1` | Start screen with the stock overview beside it |
+| `tablet_2` | Shopping list with the shopping mode beside it |
+| `tablet_3` | Recipes with a recipe beside them |
+| `tablet_4` | Meal plan as week grid |
+| `wear_1` | Start page |
+| `wear_2` | Shopping list |
+| `wear_3` | Chores |
+| `wear_4` | Recipe with its ingredients (the demo's cooking steps are only "Lorem ipsum") |
+| `wear_5` | Shopping list tile |
+
+- Every screenshot: the app in English, sample data on an own server (the demo's warning would show
+  on the start screen), no notifications or carrier in the status bar, battery and Wi-Fi full.
+  `adb exec-out screencap -p > phone_1.png` takes it without the emulator's frame.
+- Phone (upright) and tablet (landscape): any current device, because the capture is put into a
+  device frame. The finished picture is 1080 x 1920 px for the phone, with one short line of text
+  above the device, and 2560 x 1440 px for the tablet, without text, which Google may cut off. The
+  tablet's serve 7 inch, 10 inch and Chromebook.
+- Watch ("Wear OS Large Round", 454 x 454 px): Google requires 1:1, at least 384 x 384 px, and
+  forbids a watch frame, mask, transparency and added text. Kept in the repository, they go to
+  `assets/google-play/wear/`, where the test checks that.
+- All are JPEG or PNG without an alpha channel, which `screencap` usually adds.
+
+When the watch app changes, also check the "WEAR OS" part of the description, which names tiles,
+widgets and complications and never says "Android Wear".
