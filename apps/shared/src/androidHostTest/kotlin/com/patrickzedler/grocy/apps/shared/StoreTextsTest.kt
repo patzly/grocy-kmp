@@ -10,7 +10,7 @@ class StoreTextsTest {
 
     // Gradle runs host tests in the module directory
     private val fdroid = File("../../fastlane/metadata/android/en-US")
-    private val play = File("../../store/google-play/en-US")
+    private val play = File("../../assets/google-play/en-US")
 
     private fun File.text(name: String): String = File(this, "$name.txt").readText().trim()
 
