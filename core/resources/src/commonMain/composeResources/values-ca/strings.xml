@@ -78,7 +78,6 @@
   <string name="login_choice_title">Et donem la benvinguda a Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
   <string name="login_choice_server_note">Necessites el teu propi servidor Grocy</string>
-  <string name="login_choice_server_note_text">Aquesta aplicació no és una llista de la compra independent. Es connecta a Grocy, un programari de servidor gratuït que instal·les i gestiones tu mateix, p. ex. en un servidor domèstic o un NAS. Calen alguns coneixements tècnics o un proveïdor d’allotjament. Toca per saber-ne més.</string>
   <string name="login_choice_own_server">Servidor propi</string>
   <string name="login_choice_demo_server">Servidor de demostració</string>
   <string name="login_choice_own_server_description">Escaneja el codi d’inici de sessió o introdueix l’adreça</string>
