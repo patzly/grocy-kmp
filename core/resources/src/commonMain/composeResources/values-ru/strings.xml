@@ -77,9 +77,6 @@
   <!-- Login: choice -->
   <string name="login_choice_title">Добро пожаловать в Grocy</string>
   <string name="login_choice_subtitle">ERP beyond your fridge</string>
-  <string name="login_choice_server_note">Нужен собственный сервер Grocy</string>
-  <string name="login_choice_server_note_text">Это приложение не является самостоятельным списком покупок. Оно подключается к Grocy — бесплатному серверному ПО, которое вы устанавливаете и обслуживаете сами, например на домашнем сервере или NAS. Для этого нужны некоторые технические знания.</string>
-  <string name="login_choice_server_note_link">Подробнее на grocy.info</string>
   <string name="login_choice_own_server">Свой сервер</string>
   <string name="login_choice_demo_server">Демо-сервер</string>
   <string name="login_choice_own_server_description">Отсканируйте код входа или введите адрес</string>
