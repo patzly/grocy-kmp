@@ -71,6 +71,9 @@ checks that it names their button. Google also wants access to the paid features
 it is only in the Play Console, because this repository is public: keep that paragraph there when
 the text changes (at most 500 characters in total).
 
+The unlock app has its own entry in Google Play; its texts are in
+`assets/google-play/unlock/en-US/`, with `<b>` for the headings. Its code is in another repository (`patzly/grocy-android-unlock`).
+
 Both stores have the same title, longer than the launcher's "Grocy": it names this project and what
 the app is for, so that nobody takes it for the Grocy project's own app (at most 30 characters).
 

@@ -1,0 +1,28 @@
+This is an add-on for Grocy KMP, the unofficial client for the self-hosted groceries and household management server Grocy (https://grocy.info). It has no features of its own and needs the main app from Google Play:
+https://play.google.com/store/apps/details?id=com.patrickzedler.grocy
+
+It also works with the predecessor Grocy Android (2.0.0 or newer). If you already bought it there, you don't need to buy it again.
+
+<b>What it unlocks in Grocy KMP:</b>
+• The ML Kit barcode scanner, as an alternative to the included ZXing scanner
+• Scanning the due dates printed on packages, so you no longer have to decipher and type them
+
+In Grocy Android, it unlocks the ML Kit barcode scanner.
+
+<b>Advantages of ML Kit over ZXing:</b>
+• Uses machine learning
+• Very fast scanning
+• Fewer false results
+• The orientation of barcodes does not matter
+• Works even with blurry or low-contrast barcodes
+
+<b>How to use it:</b>
+Install this app next to the main app, then select ML Kit in the scanner settings. Keep it installed, as the features are locked again without it.
+
+<b>Why a separate app?</b>
+Grocy KMP is free, open source and has no ads. Developing it takes a lot of time and work, and with this one-time purchase you support it. Everything else in the app works without it.
+
+Thank you for your support!
+Patrick Zedler
+
+Grocy KMP and this app are developed independently and are not affiliated with the Grocy project.

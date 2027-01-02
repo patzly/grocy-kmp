@@ -1,0 +1,1 @@
+Unlocks ML Kit and due date scanning in Grocy KMP and supports the development.

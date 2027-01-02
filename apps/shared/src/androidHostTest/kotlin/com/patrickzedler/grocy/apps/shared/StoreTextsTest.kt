@@ -13,12 +13,13 @@ class StoreTextsTest {
     // Gradle runs host tests in the module directory
     private val fdroid = File("../../fastlane/metadata/android/en-US")
     private val play = File("../../assets/google-play/en-US")
+    private val unlock = File("../../assets/google-play/unlock/en-US")
 
     private fun File.text(name: String): String = File(this, "$name.txt").readText().trim()
 
     @Test
     fun textsKeepTheStoresLimits() {
-        listOf(fdroid, play).forEach { store ->
+        listOf(fdroid, play, unlock).forEach { store ->
             LIMITS.forEach { (name, limit) ->
                 val length = store.text(name).length
                 assertTrue(length in 1..limit, "$store/$name has $length characters")
@@ -58,6 +59,15 @@ class StoreTextsTest {
     fun titlesAreNotTheServersName() {
         assertTrue(play.text("title").startsWith("Grocy KMP: "))
         assertEquals(play.text("title"), fdroid.text("title"))
+    }
+
+    @Test
+    fun unlockAppsTextNamesTheAppItBelongsTo() {
+        val text = unlock.text("full_description")
+
+        assertTrue(unlock.text("title").startsWith("Grocy KMP: "))
+        assertTrue("/store/apps/details?id=com.patrickzedler.grocy\n" in text)
+        assertTrue("not affiliated with the Grocy project" in text)
     }
 
     @Test
