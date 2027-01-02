@@ -9,7 +9,7 @@ parent: /grocy-kmp/
 - [Deutsch](/grocy-kmp/privacy/de/)
 :::
 
-Valid from 17 December 2026
+Valid from 1 January 2027
 
 Grocy KMP is a set of unofficial apps for Android, Wear OS and the web for using a server of
 [Grocy](https://grocy.info), the self-hosted groceries and household management. On your device the

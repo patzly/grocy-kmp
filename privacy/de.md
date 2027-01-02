@@ -10,7 +10,7 @@ parent: /grocy-kmp/
 - [Deutsch](/grocy-kmp/privacy/de/)
 :::
 
-Gültig ab 17. Dezember 2026
+Gültig ab 1. Januar 2027
 
 Grocy KMP sind inoffizielle Apps für Android, Wear OS und das Web, mit denen du einen Server von
 [Grocy](https://grocy.info) bedienst, der selbst gehosteten Verwaltung von Lebensmitteln und
