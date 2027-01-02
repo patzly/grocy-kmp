@@ -120,6 +120,8 @@ The ids in the template must stay. It writes:
   README, because GitHub removes styles from it.
 - `assets/google-play/featured.png`: the feature graphic, `raw/phone_1.png` in place of the
   rectangle `screenshot-bounds` of `featured-template.svg`, with the same time and no text.
+  It is rendered six times as large and then reduced with a Lanczos filter, because Chrome's own
+  filter blurs the small screenshot.
 
 Chrome renders it, not Inkscape, with a fixed version of Google Sans Flex from Google Fonts that
 the script downloads, so nothing needs to be installed. It stops if a text is too wide for one line

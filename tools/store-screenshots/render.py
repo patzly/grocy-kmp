@@ -22,6 +22,7 @@ Google Sans Flex. The font is downloaded once, in a fixed version.
 import datetime
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -53,6 +54,8 @@ MIN_TEXT_MARGIN = 0.07
 MIN_TABLET_HEIGHT = 1080
 # Google's fixed size of the feature graphic
 FEATURED_SIZE = (1024, 500)
+# Rendered this much larger first, so that the screenshot is not reduced yet (an even number)
+FEATURED_SCALE = 6
 
 FONT_URL = (
     "https://raw.githubusercontent.com/google/fonts/"
@@ -211,13 +214,75 @@ def render(chrome, font, raw, text, time, temp):
 def render_featured(chrome, font, time, temp):
     root = fill_template(FEATURED_TEMPLATE.read_text(), FEATURED_RAW, None, time, font)
     width, height = FEATURED_SIZE
-    root.set("width", str(width))
-    root.set("height", str(height))
+    large_width, large_height = width * FEATURED_SCALE, height * FEATURED_SCALE
+    root.set("width", str(large_width))
+    root.set("height", str(large_height))
     svg = temp / "featured.svg"
     svg.write_bytes(ET.tostring(root))
     measure_text(chrome, root, "time", temp)
     # The blurred picture fades out a little at the edge, Google allows no transparency
-    screenshot(chrome, svg, FEATURED, width, height, background="ffffffff")
+    large = temp / "featured-large.png"
+    screenshot(chrome, svg, large, large_width, large_height, background="ffffffff")
+    reduce(chrome, large, FEATURED, FEATURED_SCALE, temp)
+
+
+def lanczos_weights(scale, lobes=3):
+    """The weights of the pixels around the middle of a pixel of the reduced picture."""
+    def sinc(x):
+        return math.sin(math.pi * x) / (math.pi * x)
+
+    radius = lobes * scale
+    distances = [(index - radius + 0.5) / scale for index in range(2 * radius)]
+    weights = [sinc(distance) * sinc(distance / lobes) for distance in distances]
+    return [weight / sum(weights) for weight in weights]
+
+
+def reduce(chrome, source, target, scale, temp):
+    """Reduces an opaque picture sharply: Chrome's own filter blurs the screenshot's small text."""
+    width, height = (size // scale for size in png_size(source))
+    script = REDUCE_SCRIPT % (scale, width, height, json.dumps(lanczos_weights(scale)))
+    page = temp / "reduce.html"
+    page.write_text(
+        "<!doctype html><body style='margin:0'>"
+        f"<canvas width='{width}' height='{height}' style='display:block'></canvas>"
+        f"<img src='{source.as_uri()}' style='display:none'><script>{script}</script>"
+    )
+    # Transparent if the script failed
+    reduced = temp / "reduced.png"
+    screenshot(chrome, page, reduced, width, height)
+    if has_alpha(reduced):
+        sys.exit(f"{target.name} could not be reduced")
+    shutil.copyfile(reduced, target)
+
+
+# First the columns, then the rows. It runs when the picture is loaded, before the screenshot
+REDUCE_SCRIPT = """onload = () => {
+  const scale = %d, width = %d, height = %d, weights = %s;
+  const fullWidth = width * scale, fullHeight = height * scale;
+  const large = new OffscreenCanvas(fullWidth, fullHeight).getContext('2d');
+  large.drawImage(document.querySelector('img'), 0, 0);
+  const source = large.getImageData(0, 0, fullWidth, fullHeight).data;
+  const first = scale / 2 - weights.length / 2;
+  const clamp = (value, max) => Math.min(Math.max(value, 0), max);
+  const columns = new Float32Array(width * fullHeight * 3);
+  for (let y = 0; y < fullHeight; y++) for (let x = 0; x < width; x++) {
+    weights.forEach((weight, index) => {
+      const from = (y * fullWidth + clamp(x * scale + first + index, fullWidth - 1)) * 4;
+      const to = (y * width + x) * 3;
+      for (let color = 0; color < 3; color++) columns[to + color] += source[from + color] * weight;
+    });
+  }
+  const result = new ImageData(width, height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const sum = [0, 0, 0];
+    weights.forEach((weight, index) => {
+      const from = (clamp(y * scale + first + index, fullHeight - 1) * width + x) * 3;
+      for (let color = 0; color < 3; color++) sum[color] += columns[from + color] * weight;
+    });
+    result.data.set([...sum, 255], (y * width + x) * 4);
+  }
+  document.querySelector('canvas').getContext('2d').putImageData(result, 0, 0);
+}"""
 
 
 def render_tablet(chrome, raw, target, temp):
