@@ -54,8 +54,8 @@ MIN_TEXT_MARGIN = 0.07
 MIN_TABLET_HEIGHT = 1080
 # Google's fixed size of the feature graphic
 FEATURED_SIZE = (1024, 500)
-# The screenshot gets that small there that its text looks blurred without it. More draws halos
-FEATURED_SHARPENING = 0.2
+# Rendered this much larger first, so that the screenshot is not reduced yet (an even number)
+FEATURED_SCALE = 6
 
 FONT_URL = (
     "https://raw.githubusercontent.com/google/fonts/"
@@ -212,118 +212,76 @@ def render(chrome, font, raw, text, time, temp):
 
 
 def render_featured(chrome, font, time, temp):
-    template = FEATURED_TEMPLATE.read_text()
-    x, y, width, height = whole_bounds(template)
-    small = temp / "featured-screenshot.png"
-    reduce(chrome, FEATURED_RAW, small, width, height, FEATURED_SHARPENING, temp)
-
-    root = fill_template(template, small, None, time, font)
-    image = next(
-        image for image in root.iter(SVG + "image") if image.get(XLINK + "href") == small.as_uri()
-    )
-    # Pixel by pixel, Chrome must not scale it again
-    for key, value in zip(("x", "y", "width", "height"), (x, y, width, height)):
-        image.set(key, str(value))
-    image.set("style", "image-rendering:pixelated")
+    root = fill_template(FEATURED_TEMPLATE.read_text(), FEATURED_RAW, None, time, font)
+    width, height = FEATURED_SIZE
+    large_width, large_height = width * FEATURED_SCALE, height * FEATURED_SCALE
+    root.set("width", str(large_width))
+    root.set("height", str(large_height))
     svg = temp / "featured.svg"
     svg.write_bytes(ET.tostring(root))
     measure_text(chrome, root, "time", temp)
     # The blurred picture fades out a little at the edge, Google allows no transparency
-    screenshot(chrome, svg, FEATURED, *FEATURED_SIZE, background="ffffffff")
+    large = temp / "featured-large.png"
+    screenshot(chrome, svg, large, large_width, large_height, background="ffffffff")
+    reduce(chrome, large, FEATURED, FEATURED_SCALE, temp)
 
 
-def whole_bounds(template):
-    """The place of the screenshot in whole pixels, the frame below covers the rest."""
-    root = ET.fromstring(template)
-    size = tuple(float(value) for value in root.get("viewBox").split())
-    if size != (0, 0, *FEATURED_SIZE) or (root.get("width"), root.get("height")) != tuple(
-        str(value) for value in FEATURED_SIZE
-    ):
-        sys.exit(f"{FEATURED_TEMPLATE.name} is not {FEATURED_SIZE} px large")
-    bounds = root.find(f".//{SVG}rect[@id='screenshot-bounds']")
-    return [round(float(bounds.get(key))) for key in ("x", "y", "width", "height")]
+def lanczos_weights(scale, lobes=3):
+    """The weights of the pixels around the middle of a pixel of the reduced picture."""
+    def sinc(x):
+        return math.sin(math.pi * x) / (math.pi * x)
+
+    radius = lobes * scale
+    distances = [(index - radius + 0.5) / scale for index in range(2 * radius)]
+    weights = [sinc(distance) * sinc(distance / lobes) for distance in distances]
+    return [weight / sum(weights) for weight in weights]
 
 
-def resampling(source, target, sharpening, lobes=3):
-    """For each pixel of the target, the source's pixels and their weights (Lanczos)."""
-    def lanczos(x):
-        if x == 0:
-            return 1
-        if abs(x) >= lobes:
-            return 0
-        return lobes * math.sin(math.pi * x) * math.sin(math.pi * x / lobes) / (math.pi * x) ** 2
-
-    def sharpened(x):
-        neighbors = lanczos(x - 1) + lanczos(x + 1)
-        return (1 + 2 * sharpening) * lanczos(x) - sharpening * neighbors
-
-    scale = source / target
-    rows = []
-    for index in range(target):
-        middle = (index + 0.5) * scale
-        reach = (lobes + 1) * scale
-        pixels = range(math.floor(middle - reach), math.ceil(middle + reach))
-        weights = [sharpened((pixel + 0.5 - middle) / scale) for pixel in pixels]
-        total = sum(weights)
-        rows.append([
-            [min(max(pixel, 0), source - 1), weight / total]
-            for pixel, weight in zip(pixels, weights)
-        ])
-    return rows
-
-
-def reduce(chrome, source, target, width, height, sharpening, temp):
-    """Reduces a picture sharply and keeps its transparency. Chrome's own filter blurs it."""
-    source_width, source_height = png_size(source)
-    columns = json.dumps(resampling(source_width, width, sharpening))
-    rows = json.dumps(resampling(source_height, height, sharpening))
+def reduce(chrome, source, target, scale, temp):
+    """Reduces an opaque picture sharply: Chrome's own filter blurs the screenshot's small text."""
+    width, height = (size // scale for size in png_size(source))
+    script = REDUCE_SCRIPT % (scale, width, height, json.dumps(lanczos_weights(scale)))
     page = temp / "reduce.html"
     page.write_text(
         "<!doctype html><body style='margin:0'>"
         f"<canvas width='{width}' height='{height}' style='display:block'></canvas>"
-        f"<img src='{source.as_uri()}' style='display:none'>"
-        f"<script>{REDUCE_SCRIPT % (columns, rows)}</script>"
+        f"<img src='{source.as_uri()}' style='display:none'><script>{script}</script>"
     )
-    if "data-done" not in run(chrome, "--dump-dom", page):
-        sys.exit(f"{source.name} could not be reduced")
-    screenshot(chrome, page, target, width, height)
+    # Transparent if the script failed
+    reduced = temp / "reduced.png"
+    screenshot(chrome, page, reduced, width, height)
+    if has_alpha(reduced):
+        sys.exit(f"{target.name} could not be reduced")
+    shutil.copyfile(reduced, target)
 
 
 # First the columns, then the rows. It runs when the picture is loaded, before the screenshot
 REDUCE_SCRIPT = """onload = () => {
-  const columns = %s, rows = %s;
-  const image = document.querySelector('img');
-  const fullWidth = image.naturalWidth, fullHeight = image.naturalHeight, width = columns.length;
+  const scale = %d, width = %d, height = %d, weights = %s;
+  const fullWidth = width * scale, fullHeight = height * scale;
   const large = new OffscreenCanvas(fullWidth, fullHeight).getContext('2d');
-  large.drawImage(image, 0, 0);
+  large.drawImage(document.querySelector('img'), 0, 0);
   const source = large.getImageData(0, 0, fullWidth, fullHeight).data;
-  // Colors are multiplied by their opacity, or the transparent corners would darken the edge
-  const narrow = new Float32Array(width * fullHeight * 4);
-  for (let y = 0; y < fullHeight; y++) columns.forEach((pixels, x) => {
-    const to = (y * width + x) * 4;
-    for (const [pixel, weight] of pixels) {
-      const from = (y * fullWidth + pixel) * 4;
-      const alpha = source[from + 3] / 255 * weight;
-      for (let color = 0; color < 3; color++) narrow[to + color] += source[from + color] * alpha;
-      narrow[to + 3] += alpha;
-    }
-  });
-  const result = new ImageData(width, rows.length);
-  rows.forEach((pixels, y) => {
-    for (let x = 0; x < width; x++) {
-      const sum = [0, 0, 0, 0];
-      for (const [pixel, weight] of pixels) {
-        const from = (pixel * width + x) * 4;
-        for (let part = 0; part < 4; part++) sum[part] += narrow[from + part] * weight;
-      }
-      const alpha = sum[3];
-      if (alpha < 0.002) continue;
-      const color = sum.slice(0, 3).map(value => value / alpha);
-      result.data.set([...color, alpha * 255], (y * width + x) * 4);
-    }
-  });
+  const first = scale / 2 - weights.length / 2;
+  const clamp = (value, max) => Math.min(Math.max(value, 0), max);
+  const columns = new Float32Array(width * fullHeight * 3);
+  for (let y = 0; y < fullHeight; y++) for (let x = 0; x < width; x++) {
+    weights.forEach((weight, index) => {
+      const from = (y * fullWidth + clamp(x * scale + first + index, fullWidth - 1)) * 4;
+      const to = (y * width + x) * 3;
+      for (let color = 0; color < 3; color++) columns[to + color] += source[from + color] * weight;
+    });
+  }
+  const result = new ImageData(width, height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const sum = [0, 0, 0];
+    weights.forEach((weight, index) => {
+      const from = (clamp(y * scale + first + index, fullHeight - 1) * width + x) * 3;
+      for (let color = 0; color < 3; color++) sum[color] += columns[from + color] * weight;
+    });
+    result.data.set([...sum, 255], (y * width + x) * 4);
+  }
   document.querySelector('canvas').getContext('2d').putImageData(result, 0, 0);
-  document.body.dataset.done = '';
 }"""
 
 
