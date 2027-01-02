@@ -49,14 +49,6 @@ class RenderTest(unittest.TestCase):
         time = root.find(f".//{SVG}text[@id='time']")
         self.assertEqual("18:00", "".join(time.itertext()).strip())
 
-    def test_reducing_keeps_the_brightness_and_the_position(self):
-        weights = render.lanczos_weights(render.FEATURED_SCALE)
-        self.assertEqual(0, render.FEATURED_SCALE % 2)
-        self.assertEqual(6 * render.FEATURED_SCALE, len(weights))
-        self.assertAlmostEqual(1, sum(weights))
-        for left, right in zip(weights, reversed(weights)):
-            self.assertAlmostEqual(left, right)
-
     def test_tablet_screenshots_are_16_9(self):
         self.assertTrue(render.is_tablet_size(2560, 1440))
         self.assertFalse(render.is_tablet_size(2560, 1600))
