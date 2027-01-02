@@ -9,7 +9,7 @@
   the web app on `grocy-nightly.patrickzedler.com`, a reproducibility check that builds the
   unsigned FOSS release twice and compares the bytes, then it replaces the `nightly` release.
 - `screenshots.yml` (changed raw screenshots, template or texts, monthly for a new Android version):
-  renders the store screenshots and commits them to `main`.
+  renders the store screenshots and the feature graphic and commits them to `main`.
 - `release.yml` (a tag `v*` equal to `v` + `grocy.versionName`): `allTests`, the signed FOSS and
   Play APKs, `Grocy-web-<tag>.zip` and `SHA256SUMS` on the GitHub release, the Play and Wear
   bundles as artifacts, the Docker image `ghcr.io/<owner>/grocy-kmp-web` (amd64 and arm64;
@@ -60,7 +60,8 @@ hand; its release notes are the same changelogs. They add the Wear OS app, which
 and the Play-only features, without HTML. They are outside `fastlane/` so that F-Droid does not
 take them. A feature worth a line goes into both descriptions; `StoreTextsTest` checks the limits.
 The store icon (512 x 512 px) is `assets/google-play/icon.png`. The feature graphic is
-`feature_graphic.png` beside it: 1024 x 500 px without transparency, required by Google.
+`featured.png` beside it: 1024 x 500 px without transparency, required by Google. It is rendered
+from `featured-template.svg` and the first phone screenshot (below).
 
 `app_access.txt` there is the instruction for Google's reviewers (Play Console, "App access"): they
 get in with the demo server, no credentials needed. Change it with the login screens; the test
@@ -108,15 +109,17 @@ The text stands above the phone, in one line:
   `assets/google-play/wear/`, where the test checks that.
 - All are JPEG or PNG without an alpha channel, which `screencap` usually adds.
 
-`tools/store-screenshots/render.py` puts each raw phone screenshot into `screen-template.svg`, in
-place of the rectangle `screenshot-bounds`, with its text from the table above (`description`) and
-the newest stable Android version as the time (`time`, Android 17: 17:00, from endoflife.date). The
-ids in the template must stay. It writes:
+`tools/store-screenshots/render.py` puts each raw phone screenshot into `screenshot-template.svg`,
+in place of the rectangle `screenshot-bounds`, with its text from the table above (`description`)
+and the newest stable Android version as the time (`time`, Android 17: 17:00, from endoflife.date).
+The ids in the template must stay. It writes:
 
 - `assets/screenshots/generated/`: 1125 x 2000 px without alpha channel, for the stores. The raw
   tablet screenshots get here unchanged, after a check of their size and transparency.
 - `assets/screenshots/generated-rounded/`: with round corners and a transparent margin, for the
   README, because GitHub removes styles from it.
+- `assets/google-play/featured.png`: the feature graphic, `raw/phone_1.png` in place of the
+  rectangle `screenshot-bounds` of `featured-template.svg`, with the same time and no text.
 
 Chrome renders it, not Inkscape, with a fixed version of Google Sans Flex from Google Fonts that
 the script downloads, so nothing needs to be installed. It stops if a text is too wide for one line

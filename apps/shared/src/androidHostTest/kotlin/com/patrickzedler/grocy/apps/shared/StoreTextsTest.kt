@@ -79,7 +79,7 @@ class StoreTextsTest {
 
     @Test
     fun featureGraphicKeepsPlaysRules() {
-        val image = ImageIO.read(File("../../assets/google-play/feature_graphic.png"))
+        val image = ImageIO.read(File("../../assets/google-play/featured.png"))
 
         assertEquals(1024 to 500, image.width to image.height)
         assertFalse(image.colorModel.hasAlpha())

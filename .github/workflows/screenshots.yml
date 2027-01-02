@@ -6,7 +6,8 @@ on:
       - main
     paths:
       - 'assets/screenshots/raw/**'
-      - 'assets/screenshots/screen-template.svg'
+      - 'assets/screenshots/screenshot-template.svg'
+      - 'assets/google-play/featured-template.svg'
       - 'docs/architecture/ci.md'
       - 'tools/store-screenshots/**'
   # The time in the status bar follows the newest Android version
@@ -31,12 +32,13 @@ jobs:
       - name: Test the script
         run: python3 -m unittest discover -s tools/store-screenshots
 
-      - name: Render the store screenshots
+      - name: Render the store screenshots and the feature graphic
         run: python3 tools/store-screenshots/render.py
 
       - name: Commit changed screenshots
         run: |
           git add assets/screenshots/generated assets/screenshots/generated-rounded
+          git add assets/google-play/featured.png
           if git diff --cached --quiet; then
             echo "Nothing changed"
             exit 0

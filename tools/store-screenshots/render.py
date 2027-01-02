@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the store screenshots from the raw ones.
+"""Makes the store screenshots and the feature graphic from the raw screenshots.
 
 Puts assets/screenshots/raw/phone_*.png into the device frame of the template, with the texts from
 the table in docs/architecture/ci.md. Writes two PNGs for each of them:
@@ -9,6 +9,9 @@ the table in docs/architecture/ci.md. Writes two PNGs for each of them:
 
 Tablet screenshots (raw/tablet_*.png) stay as they are, without frame and text. They are only
 checked and written to generated/ without an alpha channel.
+
+Also puts raw/phone_1.png into the device of assets/google-play/featured-template.svg and writes
+Google Play's feature graphic to featured.png beside it.
 
 generated/inputs.json remembers what each was made of, so only changed ones are rendered again.
 
@@ -33,7 +36,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCREENSHOTS = ROOT / "assets/screenshots"
-TEMPLATE = SCREENSHOTS / "screen-template.svg"
+TEMPLATE = SCREENSHOTS / "screenshot-template.svg"
+FEATURED_TEMPLATE = ROOT / "assets/google-play/featured-template.svg"
+FEATURED = ROOT / "assets/google-play/featured.png"
+FEATURED_RAW = SCREENSHOTS / "raw/phone_1.png"
 INPUTS = SCREENSHOTS / "generated/inputs.json"
 TEXTS = ROOT / "docs/architecture/ci.md"
 
@@ -45,6 +51,8 @@ MARGIN = round(32 * HEIGHT / 2500)
 MIN_TEXT_MARGIN = 0.07
 # Google's minimum for large screens
 MIN_TABLET_HEIGHT = 1080
+# Google's fixed size of the feature graphic
+FEATURED_SIZE = (1024, 500)
 
 FONT_URL = (
     "https://raw.githubusercontent.com/google/fonts/"
@@ -89,6 +97,14 @@ def main():
             render_tablet(chrome, raw, target, Path(temp))
             known[raw.stem] = inputs
             print(f"{raw.stem}: without frame")
+        template = FEATURED_TEMPLATE.read_bytes()
+        inputs = hash_inputs(FEATURED_RAW.read_bytes(), time.encode(), template)
+        if known.get("featured") == inputs and FEATURED.exists():
+            print("featured: unchanged")
+        else:
+            render_featured(chrome, font, time, Path(temp))
+            known["featured"] = inputs
+            print(f"featured: {time}")
     INPUTS.write_text(json.dumps(known, indent=2, sort_keys=True) + "\n")
 
 
@@ -126,7 +142,10 @@ def status_bar_time():
 
 
 def fill_template(template, screenshot, text, time, font):
-    """The template as SVG root with everything of one screenshot filled in."""
+    """The template as SVG root with everything of one screenshot filled in.
+
+    The feature graphic's template has no text (None).
+    """
     root = ET.fromstring(template)
     by_id = {element.get("id"): element for element in root.iter()}
     parents = {child: parent for parent in root.iter() for child in parent}
@@ -140,17 +159,8 @@ def fill_template(template, screenshot, text, time, font):
     layer = parents[bounds]
     layer[list(layer).index(bounds)] = image
 
-    # Browsers ignore Inkscape's text boxes, so the line is centered on the page here
-    description = by_id["description"]
-    line = next(iter(description))
-    style = next(iter(line)).get("style")
-    baseline = line.get("y")
-    box = by_id[re.search(r"shape-inside:url\(#([\w-]+)\)", description.get("style")).group(1)]
-    for child in list(description):
-        description.remove(child)
-    span = ET.SubElement(description, SVG + "tspan", {"style": style, "y": baseline})
-    span.set("x", str(float(box.get("x")) + float(box.get("width")) / 2))
-    span.text = text
+    if text is not None:
+        fill_description(by_id, text)
 
     list(by_id["time"].iter(SVG + "tspan"))[-1].text = time
 
@@ -161,6 +171,20 @@ def fill_template(template, screenshot, text, time, font):
     )
     root.insert(0, css)
     return root
+
+
+def fill_description(by_id, text):
+    """Browsers ignore Inkscape's text boxes, so the line is centered on the page here."""
+    description = by_id["description"]
+    line = next(iter(description))
+    style = next(iter(line)).get("style")
+    baseline = line.get("y")
+    box = by_id[re.search(r"shape-inside:url\(#([\w-]+)\)", description.get("style")).group(1)]
+    for child in list(description):
+        description.remove(child)
+    span = ET.SubElement(description, SVG + "tspan", {"style": style, "y": baseline})
+    span.set("x", str(float(box.get("x")) + float(box.get("width")) / 2))
+    span.text = text
 
 
 def render(chrome, font, raw, text, time, temp):
@@ -182,6 +206,18 @@ def render(chrome, font, raw, text, time, temp):
         f"style='display:block;margin:{MARGIN}px;border-radius:{CORNER_RADIUS}px'>"
     )
     screenshot(chrome, page, rounded, width + 2 * MARGIN, HEIGHT + 2 * MARGIN)
+
+
+def render_featured(chrome, font, time, temp):
+    root = fill_template(FEATURED_TEMPLATE.read_text(), FEATURED_RAW, None, time, font)
+    width, height = FEATURED_SIZE
+    root.set("width", str(width))
+    root.set("height", str(height))
+    svg = temp / "featured.svg"
+    svg.write_bytes(ET.tostring(root))
+    measure_text(chrome, root, "time", temp)
+    # The blurred picture fades out a little at the edge, Google allows no transparency
+    screenshot(chrome, svg, FEATURED, width, height, background="ffffffff")
 
 
 def render_tablet(chrome, raw, target, temp):
@@ -213,35 +249,41 @@ def has_alpha(path):
 
 
 def check_text(chrome, root, width, temp):
-    """Stops if the font is missing or the text does not fit into one line with a margin."""
-    page = temp / "check.html"
-    page.write_text(
-        "<!doctype html><body style='margin:0'>" + ET.tostring(root, encoding="unicode")
-        .replace("ns0:", "").replace("xmlns:ns0", "xmlns").replace("ns1:href", "href")
-        + """<script>document.fonts.ready.then(() => {
-          const box = document.getElementById('description').getBoundingClientRect();
-          const font = [...document.fonts].every(font => font.status === 'loaded');
-          document.body.innerHTML = `<p>font=${font} left=${box.left} right=${box.right}</p>`;
-        })</script>"""
-    )
-    dom = run(chrome, "--dump-dom", page)
-    result = re.search(r"font=(\w+) left=([-\d.]+) right=([-\d.]+)", dom)
-    if not result or result.group(1) != "true":
-        sys.exit("Google Sans Flex was not loaded")
-    margin = min(float(result.group(2)), width - float(result.group(3))) / width
+    """Stops if the text does not fit into one line with a margin."""
+    left, right = measure_text(chrome, root, "description", temp)
+    margin = min(left, width - right) / width
     if margin < MIN_TEXT_MARGIN:
         text = "".join(root.find(f".//{SVG}text[@id='description']").itertext())
         sys.exit(f"Too long for one line: {text} (margin {margin:.1%})")
 
 
-def screenshot(chrome, page, target, width, height):
+def measure_text(chrome, root, element_id, temp):
+    """The left and right edge of a text. Stops if the font is missing."""
+    page = temp / "check.html"
+    page.write_text(
+        "<!doctype html><body style='margin:0'>" + ET.tostring(root, encoding="unicode")
+        .replace("ns0:", "").replace("xmlns:ns0", "xmlns").replace("ns1:href", "href")
+        + """<script>document.fonts.ready.then(() => {
+          const box = document.getElementById('ELEMENT_ID').getBoundingClientRect();
+          const font = [...document.fonts].every(font => font.status === 'loaded');
+          document.body.innerHTML = `<p>font=${font} left=${box.left} right=${box.right}</p>`;
+        })</script>""".replace("ELEMENT_ID", element_id)
+    )
+    dom = run(chrome, "--dump-dom", page)
+    result = re.search(r"font=(\w+) left=([-\d.]+) right=([-\d.]+)", dom)
+    if not result or result.group(1) != "true":
+        sys.exit("Google Sans Flex was not loaded")
+    return float(result.group(2)), float(result.group(3))
+
+
+def screenshot(chrome, page, target, width, height, background="00000000"):
     target.parent.mkdir(exist_ok=True)
     run(
         chrome,
         f"--screenshot={target}",
         page,
         f"--window-size={width},{height}",
-        "--default-background-color=00000000",
+        f"--default-background-color={background}",
     )
     size = png_size(target)
     if size != (width, height):

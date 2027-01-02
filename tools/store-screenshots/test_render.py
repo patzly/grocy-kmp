@@ -38,6 +38,17 @@ class RenderTest(unittest.TestCase):
         self.assertEqual("Some text", text("description"))
         self.assertEqual("18:00", text("time"))
 
+    def test_feature_graphic_shows_the_screenshot_instead_of_the_bounds(self):
+        root = render.fill_template(
+            render.FEATURED_TEMPLATE.read_text(), Path("/raw.png"), None, "18:00", Path("/f.ttf")
+        )
+        ids = [element.get("id") for element in root.iter()]
+        self.assertNotIn("screenshot-bounds", ids)
+        images = [image.get(render.XLINK + "href") for image in root.iter(f"{SVG}image")]
+        self.assertIn("file:///raw.png", images)
+        time = root.find(f".//{SVG}text[@id='time']")
+        self.assertEqual("18:00", "".join(time.itertext()).strip())
+
     def test_tablet_screenshots_are_16_9(self):
         self.assertTrue(render.is_tablet_size(2560, 1440))
         self.assertFalse(render.is_tablet_size(2560, 1600))
