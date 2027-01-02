@@ -55,6 +55,11 @@ class RenderTest(unittest.TestCase):
         self.assertFalse(render.is_tablet_size(1440, 2560))
         self.assertFalse(render.is_tablet_size(1280, 720))
 
+    def test_watch_screenshots_are_square(self):
+        self.assertTrue(render.is_watch_size(454, 454))
+        self.assertFalse(render.is_watch_size(454, 400))
+        self.assertFalse(render.is_watch_size(360, 360))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,8 +7,8 @@ the table in docs/architecture/ci.md. Writes two PNGs for each of them:
 - generated/: the whole page, for the stores
 - generated-rounded/: with round corners and a transparent margin, for the README
 
-Tablet screenshots (raw/tablet_*.png) stay as they are, without frame and text. They are only
-checked and written to generated/ without an alpha channel.
+Tablet and watch screenshots (raw/tablet_*.png, raw/wear_*.png) stay as they are, without frame and
+text. They are only checked and written to generated/ without an alpha channel.
 
 Also puts raw/phone_1.png into the device of assets/google-play/featured-template.svg and writes
 Google Play's feature graphic to featured.png beside it.
@@ -49,8 +49,9 @@ CORNER_RADIUS = round(60 * HEIGHT / 2500)
 MARGIN = round(32 * HEIGHT / 2500)
 # Free space on both sides of the text, as a part of the page's width
 MIN_TEXT_MARGIN = 0.07
-# Google's minimum for large screens
+# Google's minimum for large screens and for watches
 MIN_TABLET_HEIGHT = 1080
+MIN_WATCH_SIZE = 384
 # Google's fixed size of the feature graphic
 FEATURED_SIZE = (1024, 500)
 
@@ -88,13 +89,15 @@ def main():
             render(chrome, font, raw, text, time, Path(temp))
             known[raw.stem] = inputs
             print(f"{raw.stem}: {text}, {time}")
-        for raw in sorted((SCREENSHOTS / "raw").glob("tablet_*.png")):
+        plain = [*(SCREENSHOTS / "raw").glob("tablet_*.png")]
+        plain += (SCREENSHOTS / "raw").glob("wear_*.png")
+        for raw in sorted(plain):
             inputs = hash_inputs(raw.read_bytes())
             target = SCREENSHOTS / "generated" / raw.name
             if known.get(raw.stem) == inputs and target.exists():
                 print(f"{raw.stem}: unchanged")
                 continue
-            render_tablet(chrome, raw, target, Path(temp))
+            render_plain(chrome, raw, target, Path(temp))
             known[raw.stem] = inputs
             print(f"{raw.stem}: without frame")
         template = FEATURED_TEMPLATE.read_bytes()
@@ -220,9 +223,12 @@ def render_featured(chrome, font, time, temp):
     screenshot(chrome, svg, FEATURED, width, height, background="ffffffff")
 
 
-def render_tablet(chrome, raw, target, temp):
+def render_plain(chrome, raw, target, temp):
     width, height = png_size(raw)
-    if not is_tablet_size(width, height):
+    if raw.stem.startswith("wear_"):
+        if not is_watch_size(width, height):
+            sys.exit(f"{raw.name} is {width} x {height} px, not 1:1 with at least 384 px")
+    elif not is_tablet_size(width, height):
         sys.exit(f"{raw.name} is {width} x {height} px, not 16:9 with at least 1080 px height")
     page = temp / f"{raw.stem}.html"
     page.write_text(
@@ -237,6 +243,10 @@ def render_tablet(chrome, raw, target, temp):
 
 def is_tablet_size(width, height):
     return width * 9 == height * 16 and height >= MIN_TABLET_HEIGHT
+
+
+def is_watch_size(width, height):
+    return width == height >= MIN_WATCH_SIZE
 
 
 def png_size(path):

@@ -106,9 +106,10 @@ class StoreTextsTest {
 
     @Test
     fun watchScreenshotsKeepPlaysRules() {
-        val screenshots = File("../../assets/google-play/wear").listFiles().orEmpty()
+        val screenshots = File("../../assets/screenshots/generated")
+            .listFiles { file -> file.name.startsWith("wear_") }
+            .orEmpty()
 
-        // They may live in the Play Console only
         assertTrue(screenshots.size <= MAX_SCREENSHOTS)
         screenshots.forEach { file ->
             val image = ImageIO.read(file)

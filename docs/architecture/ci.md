@@ -93,7 +93,6 @@ The text stands above the phone, in one line:
 | `wear_2` | Shopping list | |
 | `wear_3` | Chores | |
 | `wear_4` | Recipe with its ingredients (the demo's cooking steps are only "Lorem ipsum") | |
-| `wear_5` | Shopping list tile | |
 
 - Every screenshot: the app in English, sample data on an own server (the demo's warning would show
   on the start screen), no notifications or carrier in the status bar, battery and Wi-Fi full.
@@ -104,10 +103,10 @@ The text stands above the phone, in one line:
   emulator device, the Pixel Tablet has 16:10), with a tidy status bar and without transparent
   corners. They stay without frame and text, which Google advises against on large screens. The
   same pictures serve 7 inch, 10 inch and Chromebook; Google has no place for foldables.
-- Watch ("Wear OS Large Round", 454 x 454 px): Google requires 1:1, at least 384 x 384 px, and
-  forbids a watch frame, mask, transparency and added text. Kept in the repository, they go to
-  `assets/google-play/wear/`, where the test checks that.
-- All are JPEG or PNG without an alpha channel, which `screencap` usually adds.
+- Watch ("Wear OS Large Round"): saved as `assets/screenshots/raw/wear_<n>.png`, 454 x 454 px.
+  Google requires 1:1, at least 384 x 384 px, and forbids a watch frame, mask, transparency and
+  added text. They show the app, not its tiles, which look poor as a picture.
+- Google takes no alpha channel, which `screencap` usually adds: upload the ones of `generated/`.
 
 `tools/store-screenshots/render.py` puts each raw phone screenshot into `screenshot-template.svg`,
 in place of the rectangle `screenshot-bounds`, with its text from the table above (`description`)
@@ -115,7 +114,7 @@ and the newest stable Android version as the time (`time`, Android 17: 17:00, fr
 The ids in the template must stay. It writes:
 
 - `assets/screenshots/generated/`: 1125 x 2000 px without alpha channel, for the stores. The raw
-  tablet screenshots get here unchanged, after a check of their size and transparency.
+  tablet and watch screenshots get here unchanged, after a check of their size and transparency.
 - `assets/screenshots/generated-rounded/`: with round corners and a transparent margin, for the
   README, because GitHub removes styles from it.
 - `assets/google-play/featured.png`: the feature graphic, `raw/phone_1.png` in place of the
