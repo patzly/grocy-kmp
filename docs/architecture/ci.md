@@ -88,7 +88,7 @@ The text stands above the phone, in one line:
 | `phone_5` | Recipes as gallery | Cook with what you have |
 | `phone_6` | Meal plan | Plan your week |
 | `tablet_1` | Start screen with the stock overview beside it | |
-| `tablet_2` | Shopping list with the shopping mode beside it | |
+| `tablet_2` | Shopping list with the form of an item beside it | |
 | `tablet_3` | Recipes with a recipe beside them | |
 | `tablet_4` | Meal plan as week grid | |
 | `wear_1` | Start page | |
@@ -101,9 +101,9 @@ The text stands above the phone, in one line:
   `adb exec-out screencap -p > phone_1.png` takes it without the emulator's frame.
 - Phone (upright): saved as `assets/screenshots/raw/phone_<n>.png`, 1280 x 2856 px, with an empty
   status bar and transparent corners; `screenshots.yml` does the rest (below).
-- Tablet (landscape): saved as `assets/screenshots/raw/tablet_<n>.png`, 2560 x 1440 px (an own
-  emulator device, the Pixel Tablet has 16:10), with a tidy status bar and without transparent
-  corners. They stay without frame and text, which Google advises against on large screens. The
+- Tablet (landscape): saved as `assets/screenshots/raw/tablet_<n>.png`, 2560 x 1440 px (the
+  Pixel Tablet has 16:10: `adb shell wm size 2560x1440`), with a tidy status bar and without
+  transparent corners. They stay without frame and text, which Google advises against on large screens. The
   same pictures serve 7 inch, 10 inch and Chromebook; Google has no place for foldables.
 - Watch ("Wear OS Large Round"): saved as `assets/screenshots/raw/wear_<n>.png`, 454 x 454 px.
   Google requires 1:1, at least 384 x 384 px, and forbids a watch frame, mask, transparency and
