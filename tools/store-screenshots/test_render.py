@@ -50,12 +50,19 @@ class RenderTest(unittest.TestCase):
         self.assertEqual("18:00", "".join(time.itertext()).strip())
 
     def test_reducing_keeps_the_brightness_and_the_position(self):
-        weights = render.lanczos_weights(render.FEATURED_SCALE)
-        self.assertEqual(0, render.FEATURED_SCALE % 2)
-        self.assertEqual(6 * render.FEATURED_SCALE, len(weights))
-        self.assertAlmostEqual(1, sum(weights))
-        for left, right in zip(weights, reversed(weights)):
-            self.assertAlmostEqual(left, right)
+        rows = render.resampling(1280, 258, render.FEATURED_SHARPENING)
+        self.assertEqual(258, len(rows))
+        for index, row in enumerate(rows):
+            self.assertAlmostEqual(1, sum(weight for _, weight in row))
+            self.assertTrue(all(0 <= pixel < 1280 for pixel, _ in row))
+            strongest = max(row, key=lambda entry: entry[1])[0]
+            self.assertAlmostEqual((index + 0.5) * 1280 / 258, strongest + 0.5, delta=1)
+
+    def test_feature_graphic_has_whole_pixels_for_the_screenshot(self):
+        bounds = render.whole_bounds(render.FEATURED_TEMPLATE.read_text())
+        raw_width, raw_height = render.png_size(render.FEATURED_RAW)
+        self.assertTrue(all(isinstance(value, int) for value in bounds))
+        self.assertAlmostEqual(raw_width / raw_height, bounds[2] / bounds[3], delta=0.002)
 
     def test_tablet_screenshots_are_16_9(self):
         self.assertTrue(render.is_tablet_size(2560, 1440))
