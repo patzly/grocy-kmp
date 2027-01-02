@@ -28,11 +28,14 @@ class StoreTextsTest {
 
     @Test
     fun changelogsKeepTheStoresLimit() {
-        val changelogs = File(fdroid, "changelogs").listFiles().orEmpty()
+        // Play's folder has only the watch's, the phone's are the same in both stores
+        listOf(fdroid, play).forEach { store ->
+            val changelogs = File(store, "changelogs").listFiles().orEmpty()
 
-        assertTrue(changelogs.isNotEmpty())
-        val long = changelogs.filter { it.readText().trim().length > MAX_CHANGELOG }
-        assertEquals(emptyList(), long.map { it.name })
+            assertTrue(changelogs.isNotEmpty())
+            val long = changelogs.filter { it.readText().trim().length > MAX_CHANGELOG }
+            assertEquals(emptyList(), long.map { it.name })
+        }
     }
 
     @Test

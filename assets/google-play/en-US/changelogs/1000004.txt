@@ -1,0 +1,8 @@
+This is the first release of Grocy KMP for Wear OS, an unofficial client for your own Grocy server.
+
+• Check off the shopping list and add to it by voice
+• Track chores and batteries, complete tasks and consume or open due products
+• See today's and tomorrow's meal plan and follow recipes step by step
+• Add tiles, widgets and complications
+
+Log in on your phone first, the watch takes over the login.

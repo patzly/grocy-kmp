@@ -56,9 +56,11 @@ description (at most 80 characters), full description (at most 4000), and
 Play-only features.
 
 Google Play's are in `assets/google-play/en-US/`, English only too, entered in the Play Console by
-hand; its release notes are the same changelogs. They add the Wear OS app, which shares the entry,
-and the Play-only features, without HTML. They are outside `fastlane/` so that F-Droid does not
-take them. A feature worth a line goes into both descriptions; `StoreTextsTest` checks the limits.
+hand. The phone's release notes are the same changelogs, the watch has its own in
+`changelogs/<versionCode>.txt` there (1,000,000 more than the phone's code). The texts add the Wear
+OS app, which shares the entry, and the Play-only features, without HTML. They are outside
+`fastlane/` so that F-Droid does not take them. A feature worth a line goes into both descriptions;
+`StoreTextsTest` checks the limits.
 The store icon (512 x 512 px) is `assets/google-play/icon.png`. The feature graphic is
 `featured.png` beside it: 1024 x 500 px without transparency, required by Google. It is rendered
 from `featured-template.svg` and the first phone screenshot (below).
