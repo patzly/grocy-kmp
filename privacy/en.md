@@ -137,7 +137,8 @@ address to that device, never the address, a key or a cookie.
   where only this app can use it. Google cannot read the login. Logging out deletes this key.
 - **ML Kit:** if you choose the ML Kit scanner and when you scan printed due dates, Google's ML Kit
   recognizes barcodes and dates on the device. ML Kit sends Google technical metrics about how it
-  performs and is used, without camera images, barcodes or recognized text.
+  performs and is used, with details of the device and the app and an identifier of this
+  installation, but without camera images, barcodes or recognized text.
 - **Your watch:** the app hands your login (address, key or token, proxy headers and cookies,
   trusted certificates, encryption setting) to your Wear OS watch through Google Play services'
   connection between phone and watch.

@@ -27,6 +27,16 @@ class PrivacyPolicyTextsTest {
         assertTrue("language: de" in german)
     }
 
+    @Test
+    fun bothLanguagesNameTheIdentifierMlKitSends() {
+        // Google Play's data safety form declares it, the policy has to match
+        assertTrue("an identifier of this installation" in textOf(english))
+        assertTrue("einer Kennung dieser Installation" in textOf(german))
+    }
+
+    /** The text without its line breaks. */
+    private fun textOf(lines: List<String>): String = lines.joinToString(" ") { it.trim() }
+
     /** The levels of the headings and the bullets between them. */
     private fun structureOf(lines: List<String>): List<String> =
         lines.map { it.substringBefore(' ') }.filter { it == "-" || it.startsWith("##") }

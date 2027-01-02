@@ -143,7 +143,8 @@ Fingerabdruck (Hash) der Adresse deines Servers, nie die Adresse, einen Schlüss
   Google kann die Anmeldung nicht lesen. Eine Abmeldung löscht diesen Schlüssel.
 - **ML Kit:** Wählst du den Scanner von ML Kit und wenn du aufgedruckte Ablaufdaten scannst, erkennt
   ML Kit von Google Barcodes und Daten auf dem Gerät. ML Kit sendet Google technische Messwerte
-  dazu, wie es arbeitet und genutzt wird, ohne Kamerabilder, Barcodes oder erkannten Text.
+  dazu, wie es arbeitet und genutzt wird, mit Angaben zu Gerät und App und einer Kennung dieser
+  Installation, aber ohne Kamerabilder, Barcodes oder erkannten Text.
 - **Deine Uhr:** Die App übergibt deine Anmeldung (Adresse, Schlüssel oder Token, Proxy-Header und
   -Cookies, vertraute Zertifikate, Verschlüsselungseinstellung) über die Verbindung der Google
   Play-Dienste zwischen Smartphone und Uhr an deine Wear-OS-Uhr.
