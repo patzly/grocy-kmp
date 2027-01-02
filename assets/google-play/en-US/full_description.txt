@@ -4,7 +4,7 @@ This app requires a running Grocy server (4.4.2 or newer). It is a companion app
 
 Its pages, forms and lists match Grocy's web frontend, so you find your way immediately, with a native interface, fast barcode scanning and as few taps as possible.
 
-FEATURES
+Features:
 • Start screen with everything at a glance, in the order you choose
 • Stock overview with its reports, stock entries and stock journal
 • Purchase, consume, transfer and inventory
@@ -26,17 +26,17 @@ FEATURES
 • Still logged in after moving to a new phone with Android's backup
 • No ads or analytics
 
-WEAR OS
+Wear OS:
 • Check off the shopping list and add to it by voice
 • Track chores and batteries, complete tasks and consume or open due products
 • Today's and tomorrow's meal plan, with recipes to follow step by step
 • Tiles and widgets for every area and complications for your watch face
 • Takes the login from your phone, without typing
 
-UNLOCK APP
+Unlock app:
 The unlock app is a small separate purchase that supports the development. With it you can use the ML Kit barcode scanner and scan the due dates printed on packages. Everything else works without it.
 
-CONNECTIONS
+Connections:
 • Servers with certificates of a public authority, self-signed certificates from the Android user store and client certificates
 • HTTP and SOCKS5 proxies and Tor
 • Home Assistant ingress of the Grocy add-on

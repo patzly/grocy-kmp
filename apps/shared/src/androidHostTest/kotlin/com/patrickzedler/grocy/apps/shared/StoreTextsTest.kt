@@ -60,6 +60,8 @@ class StoreTextsTest {
     @Test
     fun playsTextHasNoHtml() {
         assertTrue(Regex("</?[a-z]").find(play.text("full_description")) == null)
+        // Headings are plain words with a colon, not capitals
+        assertTrue(play.text("full_description").lines().none { Regex("[A-Z ]+").matches(it) })
     }
 
     @Test
