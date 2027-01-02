@@ -103,8 +103,9 @@ The text stands above the phone, in one line:
   status bar and transparent corners; `screenshots.yml` does the rest (below).
 - Tablet (landscape): saved as `assets/screenshots/raw/tablet_<n>.png`, 2560 x 1440 px (the
   Pixel Tablet has 16:10: `adb shell wm size 2560x1440`), with a tidy status bar and without
-  transparent corners. They stay without frame and text, which Google advises against on large screens. The
-  same pictures serve 7 inch, 10 inch and Chromebook; Google has no place for foldables.
+  transparent corners. They stay without frame and text, which Google advises against on large
+  screens. The same pictures serve 7 inch, 10 inch and Chromebook; Google has no place for
+  foldables.
 - Watch ("Wear OS Large Round"): saved as `assets/screenshots/raw/wear_<n>.png`, 454 x 454 px.
   Google requires 1:1, at least 384 x 384 px, and forbids a watch frame, mask, transparency and
   added text. They show the app, not its tiles, which look poor as a picture.
