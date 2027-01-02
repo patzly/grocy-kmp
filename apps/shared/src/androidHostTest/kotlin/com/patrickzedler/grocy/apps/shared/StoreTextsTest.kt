@@ -78,15 +78,20 @@ class StoreTextsTest {
     }
 
     @Test
-    fun reviewersFindTheDemoServersButton() {
+    fun reviewersFindTheLoginsButtonsAndFields() {
         val resources = File("../../core/resources/src/commonMain/composeResources")
-        val strings = File(resources, "values/strings.xml")
-        val button = Regex("name=\"login_choice_demo_server\">([^<]+)<")
-            .find(strings.readText())!!.groupValues[1]
+        val strings = File(resources, "values/strings.xml").readText()
+        fun string(name: String) =
+            Regex("name=\"$name\">([^<]+)<").find(strings)!!.groupValues[1]
         val instructions = play.text("app_access")
 
         // Once for the phone, once for the watch
-        assertEquals(2, instructions.split("tap \"$button\"").size - 1)
+        val demoButton = "tap \"${string("login_choice_demo_server")}\""
+        assertEquals(2, instructions.split(demoButton).size - 1)
+        assertTrue("\"${string("login_title")}\" form" in instructions)
+        assertTrue("${string("login_manual_server_url")} = " in instructions)
+        assertTrue("${string("login_manual_api_key")} = " in instructions)
+        assertTrue("tap \"${string("login_manual_connect")}\"" in instructions)
         assertTrue(instructions.length <= MAX_APP_ACCESS)
     }
 

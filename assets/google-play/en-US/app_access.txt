@@ -1,7 +1,10 @@
-No login is needed. The app is a client for the user's own Grocy server; a public demo server has sample data.
+On the "Login" form (server type Grocy, HTTPS):
+Grocy address = en.demo.grocy.info
+API key = demo
+Then tap "Connect".
 
-Phone and tablet: on the first screen, tap "Demo server".
+Or on the first screen, tap "Demo server".
 
-Watch: scroll down on the first screen and tap "Demo server". No paired phone needed.
+Watch: scroll down on the first screen and tap "Demo server". No phone needed.
 
 [The paragraph about the paid features is only in the Play Console.]

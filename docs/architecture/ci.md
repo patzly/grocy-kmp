@@ -65,11 +65,13 @@ The store icon (512 x 512 px) is `assets/google-play/icon.png`. The feature grap
 `featured.png` beside it: 1024 x 500 px without transparency, required by Google. It is rendered
 from `featured-template.svg` and the first phone screenshot (below).
 
-`app_access.txt` there is the instruction for Google's reviewers (Play Console, "App access"): they
-get in with the demo server, no credentials needed. Change it with the login screens; the test
-checks that it names their button. Google also wants access to the paid features. How reviewers get
-it is only in the Play Console, because this repository is public: keep that paragraph there when
-the text changes (at most 500 characters in total).
+`app_access.txt` there is the instruction for Google's reviewers (Play Console, "Sign in details").
+They get in with the demo server, which accepts any API key. Google rejected the app twice while the
+fields for username and password were empty, so they hold the demo's address (`en.demo.grocy.info`)
+and the key `demo`, and the text explains the login form first. Change it with the login screens;
+the test checks that it names their buttons and fields. Google also wants access to the paid
+features. How reviewers get it is only in the Play Console, because this repository is public: keep
+that paragraph there when the text changes (at most 500 characters in total).
 
 The unlock app has its own entry in Google Play; its texts are in
 `assets/google-play/unlock/en-US/`, with `<b>` for the headings. Its code is in another
